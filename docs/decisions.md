@@ -86,3 +86,8 @@ Newest first. Each entry: date, decision, why.
 - Smile band deeper (sag 11 units), even width, round ends, no tongue.
 - Direction note: user likes an Adventure Time-like simplicity. Borrow the
   feel only (simple line faces, noodle limbs); never its characters.
+
+## 2026-12-18 - v13: back to v9, eyes slightly smaller
+- v10 to v12 smiles rejected (looked unsettling). Chosen base: v9 mouths
+  (wide smile with tongue, plain open gasp, no teeth). Eyes reduced about
+  11% (eyeBoost 1.02 instead of 1.15).
