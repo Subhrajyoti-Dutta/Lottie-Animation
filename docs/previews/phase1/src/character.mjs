@@ -175,6 +175,7 @@ export const EXPRESSIONS = {
 
 const CUTE = { smallSmile: 'cuteClosed', smile: 'cuteOpen', open: 'cuteBig' };
 // v7 "grin" set: open grins and gasps with visible top teeth, like classic cartoon mouths
+const REF = { smallSmile: 'cuteClosed', smile: 'dSmile', open: 'dBig', o: 'teethGasp' };
 const GRIN = { smallSmile: 'cuteClosed', smile: 'grin', open: 'grinBig', o: 'gasp' };
 let mid = 0;
 function cuteOpenMouth(ink, paper, w, h) {
@@ -200,7 +201,27 @@ function gaspMouth(ink, paper, w, h) {
     `<ellipse cx="0" cy="${h}" rx="${(w * 0.55).toFixed(1)}" ry="${(h * 0.4).toFixed(1)}" fill="#FF7E8F"/></g>`;
 }
 
+// v8 mouths. dSmile: wide mouth with a gently curved top edge, deep round
+// bottom, small tongue, no teeth. teethGasp: wide rounded open mouth with a
+// band of top teeth.
+function dSmile(ink, w, h) {
+  const cid = `d${++mid}`;
+  const d = `M${-w},0 Q${-w},${-3} ${-w + 4},${-3} Q0,${-1} ${w - 4},${-3} Q${w},${-3} ${w},0 C${w},${h * 0.9} ${w * 0.45},${h} 0,${h} C${-w * 0.45},${h} ${-w},${h * 0.9} ${-w},0 Z`;
+  return `<clipPath id="${cid}"><path d="${d}"/></clipPath><path d="${d}" fill="${ink}"/>` +
+    `<g clip-path="url(#${cid})"><ellipse cx="${(w * 0.1).toFixed(1)}" cy="${(h * 1.02).toFixed(1)}" rx="${(w * 0.62).toFixed(1)}" ry="${(h * 0.42).toFixed(1)}" fill="#FF8FC8"/></g>`;
+}
+function teethGasp(ink, paper, w, h) {
+  const cid = `t${++mid}`;
+  const d = `M${-w},${h * 0.15} C${-w},${-h * 0.25} ${-w * 0.5},${-h * 0.3} 0,${-h * 0.3} C${w * 0.5},${-h * 0.3} ${w},${-h * 0.25} ${w},${h * 0.15} C${w},${h * 0.75} ${w * 0.5},${h * 0.8} 0,${h * 0.8} C${-w * 0.5},${h * 0.8} ${-w},${h * 0.75} ${-w},${h * 0.15} Z`;
+  return `<clipPath id="${cid}"><path d="${d}"/></clipPath><path d="${d}" fill="${ink}"/>` +
+    `<g clip-path="url(#${cid})"><path d="M${-w},${-h} L${w},${-h} L${w},${(-h * 0.02).toFixed(1)} Q0,${(h * 0.06).toFixed(1)} ${-w},${(-h * 0.02).toFixed(1)} Z" fill="${paper}"/></g>`;
+}
+
 const MOUTHS = {
+  dSmall: (ink) => dSmile(ink, 13, 13),
+  dSmile: (ink) => dSmile(ink, 18, 17),
+  dBig: (ink) => dSmile(ink, 21, 21),
+  teethGasp: (ink, paper) => teethGasp(ink, paper, 17, 22),
   grin: (ink, paper) => grinMouth(ink, paper, 19, 18, 3),
   grinBig: (ink, paper) => grinMouth(ink, paper, 22, 23, 4),
   gasp: (ink, paper) => gaspMouth(ink, paper, 12, 17),
@@ -328,7 +349,8 @@ export function character(o) {
   const RX = (eyes === 'pill' ? 18 : 16) * scale;
   const RY = (eyes === 'pill' ? 11.5 : 21) * scale;
   const gaze = E.gaze ?? [0, 0];
-  const pr = 9.6 * (E.pupil ?? 1) * EB * (o.pupilBoost ?? 1);
+  // fullPupil: pupil diameter equals the eye's height (it fills the eye top to bottom)
+  const pr = o.fullPupil ? 11.5 * (E.eye ?? 1) * EB : 9.6 * (E.pupil ?? 1) * EB * (o.pupilBoost ?? 1);
   let eyeSvg = '';
   const eyeClip = id('e');
   let whites = '';
@@ -345,7 +367,7 @@ export function character(o) {
   let pupils = '';
   for (const s of [-1, 1]) {
     const cx = fx + s * EX + (eyes === 'dot' ? gaze[0] * 0.4 : gaze[0]);
-    const cy = fy + (eyes === 'dot' ? gaze[1] * 0.4 : gaze[1]) + (eyes === 'dot' ? 0 : 2);
+    const cy = o.fullPupil ? fy : fy + (eyes === 'dot' ? gaze[1] * 0.4 : gaze[1]) + (eyes === 'dot' ? 0 : 2);
     if (eyes === 'dot') {
       pupils += `<circle cx="${cx}" cy="${cy}" r="${r1(12.5 * scale * (E.pupil ?? 1) ** 0.3)}" fill="${ink}"/>`;
       pupils += `<circle cx="${cx - 3.4}" cy="${cy - 3.6}" r="3" fill="${p.paper}"/>`;
@@ -402,7 +424,7 @@ export function character(o) {
   const blush = o.blush
     ? [-1, 1].map((s) => `<ellipse cx="${r1(fx + s * (EX + RX * 0.55))}" cy="${r1(fy + RY + 9)}" rx="9" ry="5" fill="${o.blush}" opacity="0.55"/>`).join('')
     : '';
-  const mouth = `<g transform="translate(${fx + mouthDx},${r1(mouthY)})">${MOUTHS[(o.mouthSet === 'grin' ? GRIN : o.cute ? CUTE : {})[E.mouth] ?? E.mouth](ink, p.paper)}</g>`;
+  const mouth = `<g transform="translate(${fx + mouthDx},${r1(mouthY)})">${MOUTHS[(o.mouthSet === 'ref' ? REF : o.mouthSet === 'grin' ? GRIN : o.cute ? CUTE : {})[E.mouth] ?? E.mouth](ink, p.paper)}</g>`;
 
   // Ground shadow sits on the side away from the light. Optional soft
   // gradient "cast" shadow behind it (a static radial gradient, cheap to render).

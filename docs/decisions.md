@@ -62,3 +62,9 @@ Newest first. Each entry: date, decision, why.
   and tongue; "gasp" for amazed. Our own drawing of a common cartoon mouth,
   not traced from the reference.
 - New larger-torso shapes: circleBig (r 80), triangleBig.
+
+## 2026-12-18 - v8 sample: reference-style mouths, full-height pupils
+- Smile ("dSmile"): wide mouth, gently curved top edge, deep round bottom,
+  pink tongue, no teeth. Amazed ("teethGasp"): wide rounded open mouth with
+  a thin band of top teeth. Simple geometric mouth shapes, redrawn by us.
+- Pupils: diameter equals eye height, centred vertically, clipped to the eye.
