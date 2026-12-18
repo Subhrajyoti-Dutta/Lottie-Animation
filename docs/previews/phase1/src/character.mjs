@@ -1,0 +1,299 @@
+// Static SVG prototype of the "Behind the Questions" shape characters.
+// Design-only: this is a plain string generator for Phase 1 previews.
+// The real, prop-driven Remotion component is built in Phase 2 and will
+// follow the same geometry and rules.
+//
+// Coordinate space: every character lives in a 200 x 260 box.
+// Light comes from the top-left, so the inner shade sits bottom-right.
+
+let uid = 0;
+const id = (p) => `${p}${++uid}`;
+const r1 = (n) => Math.round(n * 10) / 10;
+
+/** Polygon with rounded corners (radius r), returned as an SVG path. */
+function roundedPolygon(pts, r) {
+  const n = pts.length;
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const p = pts[i];
+    const prev = pts[(i - 1 + n) % n];
+    const next = pts[(i + 1) % n];
+    const toPrev = norm(prev[0] - p[0], prev[1] - p[1]);
+    const toNext = norm(next[0] - p[0], next[1] - p[1]);
+    const a = [p[0] + toPrev[0] * r, p[1] + toPrev[1] * r];
+    const b = [p[0] + toNext[0] * r, p[1] + toNext[1] * r];
+    d += `${i === 0 ? 'M' : 'L'}${r1(a[0])},${r1(a[1])} Q${r1(p[0])},${r1(p[1])} ${r1(b[0])},${r1(b[1])} `;
+  }
+  return d + 'Z';
+}
+function norm(x, y) {
+  const l = Math.hypot(x, y);
+  return [x / l, y / l];
+}
+
+/** Smooth closed path through points (Catmull-Rom converted to Bezier). */
+function smoothClosed(pts) {
+  const n = pts.length;
+  let d = `M${r1(pts[0][0])},${r1(pts[0][1])} `;
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n];
+    const p1 = pts[i];
+    const p2 = pts[(i + 1) % n];
+    const p3 = pts[(i + 2) % n];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += `C${r1(c1[0])},${r1(c1[1])} ${r1(c2[0])},${r1(c2[1])} ${r1(p2[0])},${r1(p2[1])} `;
+  }
+  return d + 'Z';
+}
+
+function starPoints(cx, cy, R, rIn) {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const a = (-90 + i * 36) * (Math.PI / 180);
+    const rad = i % 2 === 0 ? R : rIn;
+    pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]);
+  }
+  return pts;
+}
+
+/**
+ * Body shapes. face = centre of the eye line; shoulders = where arms start
+ * (hidden behind the body); hips = half distance between legs + their y.
+ */
+export const SHAPES = {
+  circle: {
+    d: 'M30,116 a70,70 0 1,0 140,0 a70,70 0 1,0 -140,0 Z',
+    face: [100, 100],
+    shoulders: [[-62, 138], [62, 138]],
+    hips: [24, 176],
+  },
+  square: {
+    d: roundedPolygon([[34, 50], [166, 50], [166, 186], [34, 186]], 26),
+    face: [100, 104],
+    shoulders: [[-60, 136], [60, 136]],
+    hips: [26, 180],
+  },
+  triangle: {
+    d: roundedPolygon([[100, 26], [180, 188], [20, 188]], 22),
+    face: [100, 132],
+    shoulders: [[-46, 150], [46, 150]],
+    hips: [26, 182],
+  },
+  star: {
+    d: roundedPolygon(starPoints(100, 124, 86, 46), 9),
+    face: [100, 118],
+    shoulders: [[-66, 104], [66, 104]],
+    hips: [26, 168],
+  },
+  blob: {
+    d: smoothClosed(
+      [0, 45, 90, 135, 180, 225, 270, 315].map((deg, i) => {
+        const rad = [74, 66, 70, 68, 72, 62, 76, 64][i];
+        const a = (deg * Math.PI) / 180;
+        return [100 + Math.cos(a) * rad * 1.02, 116 + Math.sin(a) * rad * 0.98];
+      }),
+    ),
+    face: [98, 102],
+    shoulders: [[-60, 136], [62, 134]],
+    hips: [24, 178],
+  },
+};
+
+/**
+ * Expressions are pure data: lid coverage/angle, lower lid, brows,
+ * pupil gaze and size, mouth and a default pose.
+ * Per-side values are [left, right].
+ */
+export const EXPRESSIONS = {
+  neutral: { lid: [0.18, 0.18], ang: 0, brow: [[0, 0], [0, 0]], mouth: 'smallSmile', pose: 'relaxed' },
+  happy: { lid: [0.04, 0.04], low: 0.36, ang: 0, gaze: [0, -3], brow: [[4, -6], [4, -6]], mouth: 'smile', pose: 'relaxed' },
+  shocked: { lid: [0, 0], ang: 0, eye: 1.16, pupil: 0.6, brow: [[11, -4], [11, -4]], mouth: 'o', pose: 'shrugUp' },
+  sad: { lid: [0.32, 0.32], ang: -18, gaze: [0, 4], brow: [[2, -24], [2, -24]], mouth: 'frown', pose: 'droop' },
+  worried: { lid: [0.12, 0.12], ang: -12, gaze: [-4, 1], brow: [[7, -26], [7, -26]], mouth: 'wavy', pose: 'hug' },
+  angry: { lid: [0.38, 0.38], ang: 24, brow: [[-3, 28], [-3, 28]], mouth: 'grit', pose: 'fists' },
+  thinking: { lid: [0.28, 0.18], ang: 0, gaze: [5, -6], brow: [[0, 8], [8, -10]], mouth: 'flat', pose: 'chin' },
+  confused: { lid: [0.06, 0.3], ang: 0, gaze: [-3, -3], brow: [[9, -16], [-1, 14]], mouth: 'slant', pose: 'shrug' },
+  excited: { lid: [0, 0], low: 0.12, ang: 0, eye: 1.08, pupil: 1.15, sparkle: true, brow: [[9, -6], [9, -6]], mouth: 'open', pose: 'armsUp' },
+};
+
+const MOUTHS = {
+  smallSmile: (ink) => `<path d="M-8,0 Q0,6 8,0" stroke="${ink}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+  smile: (ink) => `<path d="M-14,-3 Q0,13 14,-3" stroke="${ink}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  o: (ink) => `<ellipse cx="0" cy="4" rx="7.5" ry="10.5" fill="${ink}"/>`,
+  frown: (ink) => `<path d="M-11,7 Q0,-4 11,7" stroke="${ink}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+  wavy: (ink) => `<path d="M-13,3 q4.3,-6 8.6,0 t8.6,0 t8.6,0" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+  grit: (ink, paper) => `<rect x="-12" y="-3" width="24" height="10" rx="5" fill="${ink}"/><line x1="-7" y1="2" x2="7" y2="2" stroke="${paper}" stroke-width="2.4" stroke-linecap="round"/>`,
+  flat: (ink) => `<path d="M-1,2 L13,0" stroke="${ink}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+  slant: (ink) => `<path d="M-10,5 Q0,2 3,0 T12,-3" stroke="${ink}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+  open: (ink) => `<path d="M-17,-4 Q0,28 17,-4 Z" fill="${ink}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><path d="M-7,11 Q0,5 7,11 Q0,17 -7,11Z" fill="#FF7E8F"/>`,
+};
+
+/**
+ * Arm poses, relative to the shoulder (sx, sy) for side s (-1 left, +1 right).
+ * Returns { c: control point, h: hand point, front: draw over the body }.
+ */
+function armPose(pose, s, sx, sy, face) {
+  const P = (c, h, front = false) => ({ c, h, front });
+  switch (pose) {
+    case 'wave':
+      return s > 0 ? P([sx + 40, sy - 6], [sx + 30, sy - 58]) : P([sx - 24, sy + 12], [sx - 20, sy + 48]);
+    case 'armsUp':
+      return P([sx + s * 36, sy - 8], [sx + s * 28, sy - 60]);
+    case 'shrug':
+      return P([sx + s * 22, sy + 30], [sx + s * 42, sy - 10]);
+    case 'shrugUp':
+      return P([sx + s * 34, sy + 8], [sx + s * 40, sy - 34]);
+    case 'droop':
+      return P([sx + s * 14, sy + 14], [sx + s * 10, sy + 50]);
+    case 'hug':
+      return P([sx + s * 22, sy + 26], [sx - s * 18, sy + 34], true);
+    case 'fists':
+      return P([sx + s * 30, sy + 2], [sx + s * 18, sy + 34]);
+    case 'chin':
+      return s > 0
+        ? P([sx + 26, sy + 44], [face[0] + 14, face[1] + 46], true)
+        : P([sx - 24, sy + 12], [sx - 20, sy + 48]);
+    case 'point':
+      return s > 0 ? P([sx + 30, sy - 2], [sx + 58, sy - 18]) : P([sx - 24, sy + 12], [sx - 20, sy + 48]);
+    default: // relaxed
+      return P([sx + s * 26, sy + 10], [sx + s * 22, sy + 48]);
+  }
+}
+
+/**
+ * Render one character as an SVG string.
+ * @param {object} o
+ *  shape, colour, palette, expression, eyes ('capsule' | 'dot' | 'band'),
+ *  limbs ('match' | 'paper'), pose (overrides expression pose), size (px height),
+ *  shade (bool), shadow (bool), x/y offsets not needed for previews.
+ */
+export function character(o) {
+  const p = o.palette;
+  const S = SHAPES[o.shape];
+  const E = EXPRESSIONS[o.expression ?? 'neutral'];
+  const base = o.colour;
+  const shade = o.shadeColour;
+  const limb = o.limbs === 'paper' ? p.paper : base;
+  const ink = p.ink;
+  const pose = o.pose ?? E.pose;
+  const eyes = o.eyes ?? 'capsule';
+  const [fx, fy] = S.face;
+  const clipBody = id('b');
+
+  // ---- limbs -------------------------------------------------------------
+  const LW = 6;
+  const arms = S.shoulders.map(([dx, dy], i) => {
+    const s = i === 0 ? -1 : 1;
+    const sx = 100 + dx;
+    const sy = dy;
+    const a = armPose(pose, s, sx, sy, S.face);
+    // an arm crossing in front of the body uses the shade tone so it stays visible
+    const col = a.front && o.limbs !== 'paper' ? shade : limb;
+    const svg = `<path d="M${sx - s * 10},${sy} Q${r1(a.c[0])},${r1(a.c[1])} ${r1(a.h[0])},${r1(a.h[1])}" stroke="${col}" stroke-width="${LW}" fill="none" stroke-linecap="round"/>` +
+      `<circle cx="${r1(a.h[0])}" cy="${r1(a.h[1])}" r="5.6" fill="${col}"/>`;
+    return { svg, front: a.front };
+  });
+  const [hx, hy] = S.hips;
+  const legs = [-1, 1]
+    .map((s) => {
+      const x0 = 100 + s * hx;
+      return `<path d="M${x0},${hy - 14} Q${x0 + s * -4},${hy + 34} ${x0 + s * 4},${236}" stroke="${limb}" stroke-width="${LW}" fill="none" stroke-linecap="round"/>` +
+        `<ellipse cx="${x0 + s * 9}" cy="238" rx="10" ry="4.6" fill="${limb}"/>`;
+    })
+    .join('');
+
+  // ---- body with inner shade (bottom-right) --------------------------------
+  const body = o.shade === false
+    ? `<path d="${S.d}" fill="${base}"/>`
+    : `<clipPath id="${clipBody}"><path d="${S.d}"/></clipPath>` +
+      `<path d="${S.d}" fill="${shade}"/>` +
+      `<g clip-path="url(#${clipBody})"><path d="${S.d}" fill="${base}" transform="translate(-11,-10)"/></g>`;
+
+  // ---- eyes -------------------------------------------------------------
+  const EX = 26; // half distance between eye centres
+  const scale = E.eye ?? 1;
+  const RX = 16 * scale;
+  const RY = 21 * scale;
+  const gaze = E.gaze ?? [0, 0];
+  const pr = 9.6 * (E.pupil ?? 1);
+  let eyeSvg = '';
+  const eyeClip = id('e');
+  let whites = '';
+  if (eyes === 'capsule') {
+    whites = [-1, 1].map((s) => `<rect x="${r1(fx + s * EX - RX)}" y="${r1(fy - RY)}" width="${r1(RX * 2)}" height="${r1(RY * 2)}" rx="${r1(RX)}"/>`).join('');
+  } else if (eyes === 'band') {
+    whites = `<rect x="${r1(fx - EX - RX - 3)}" y="${r1(fy - RY)}" width="${r1((EX + RX + 3) * 2)}" height="${r1(RY * 2)}" rx="${r1(RY)}"/>`;
+  } else {
+    // dot: the eye is the pupil itself, slightly bigger
+    whites = [-1, 1].map((s) => `<circle cx="${fx + s * EX}" cy="${fy}" r="${r1(12.5 * scale * (E.pupil ?? 1) ** 0.3)}"/>`).join('');
+  }
+
+  // pupils (or dots) + highlight from the top-left
+  let pupils = '';
+  for (const s of [-1, 1]) {
+    const cx = fx + s * EX + (eyes === 'dot' ? gaze[0] * 0.4 : gaze[0]);
+    const cy = fy + (eyes === 'dot' ? gaze[1] * 0.4 : gaze[1]) + (eyes === 'dot' ? 0 : 2);
+    if (eyes === 'dot') {
+      pupils += `<circle cx="${cx}" cy="${cy}" r="${r1(12.5 * scale * (E.pupil ?? 1) ** 0.3)}" fill="${ink}"/>`;
+      pupils += `<circle cx="${cx - 3.4}" cy="${cy - 3.6}" r="3" fill="${p.paper}"/>`;
+    } else {
+      pupils += `<circle cx="${cx}" cy="${cy}" r="${r1(pr)}" fill="${ink}"/>`;
+      pupils += `<circle cx="${r1(cx - pr * 0.36)}" cy="${r1(cy - pr * 0.4)}" r="${r1(Math.max(2.2, pr * 0.3))}" fill="${p.paper}"/>`;
+      if (E.sparkle) pupils += `<circle cx="${r1(cx + pr * 0.4)}" cy="${r1(cy + pr * 0.35)}" r="1.6" fill="${p.paper}"/>`;
+    }
+  }
+  // lid shapes (used as a mask below)
+  let lids = '';
+  const top = fy - RY;
+  const H = RY * 2;
+  for (const [i, s] of [[0, -1], [1, 1]]) {
+    const cx = fx + s * EX;
+    const W = RX + 6;
+    // band eyes share one white shape, so the lid must reach the middle
+    const inner = eyes === 'band' ? fx : cx - s * W;
+    const outer = cx + s * W;
+    const k = Math.tan(((E.ang ?? 0) * Math.PI) / 180) * W;
+    const f = E.lid[i];
+    if (f > 0 || E.ang) {
+      const yb = top + f * H;
+      lids += `<path d="M${r1(inner)},${r1(top - 12)} L${r1(outer)},${r1(top - 12)} L${r1(outer)},${r1(yb - k)} L${r1(inner)},${r1(yb + k)} Z"/>`;
+    }
+    if (E.low) {
+      const yb = top + H - E.low * H;
+      lids += `<path d="M${r1(inner)},${r1(top + H + 12)} L${r1(inner)},${r1(yb + 4)} Q${cx},${r1(yb - 8)} ${r1(outer)},${r1(yb + 4)} L${r1(outer)},${r1(top + H + 12)} Z"/>`;
+    }
+  }
+  // Lids work as a mask: white = visible eye, black = covered by the lid.
+  // A mask (not body-coloured shapes on top) avoids thin anti-alias fringes.
+  eyeSvg += `<mask id="${eyeClip}" maskUnits="userSpaceOnUse" x="-30" y="-30" width="260" height="290">` +
+    `<g fill="#fff">${whites}</g><g fill="#000">${lids}</g></mask>` +
+    `<g mask="url(#${eyeClip})">` +
+    (eyes !== 'dot' ? `<g fill="${p.paper}">${whites}</g>` : '') +
+    `<clipPath id="${eyeClip}c">${whites}</clipPath><g clip-path="url(#${eyeClip}c)">${pupils}</g></g>`;
+
+  // brows: short ink strokes; [lift, angle] per side; +angle = inner end down
+  let brows = '';
+  E.brow.forEach(([lift, ang], i) => {
+    const s = i === 0 ? -1 : 1;
+    const cx = fx + s * EX;
+    const by = top - 9 - lift;
+    const k = Math.tan((ang * Math.PI) / 180) * 9;
+    const ix = cx - s * 9;
+    const ox = cx + s * 9;
+    brows += `<path d="M${r1(ox)},${r1(by - k)} Q${cx},${r1(by - 3.5)} ${r1(ix)},${r1(by + k)}" stroke="${ink}" stroke-width="4.2" fill="none" stroke-linecap="round"/>`;
+  });
+
+  const mouthDx = o.expression === 'thinking' ? 4 : 0;
+  const mouthY = fy + 21 * scale + 14;
+  const mouth = `<g transform="translate(${fx + mouthDx},${r1(mouthY)})">${MOUTHS[E.mouth](ink, p.paper)}</g>`;
+
+  const shadow = o.shadow === false ? '' : `<ellipse cx="100" cy="241" rx="58" ry="8.5" fill="${p.deep}" opacity="0.75"/>`;
+
+  const height = o.size ?? 290; // rendered height in px
+  const width = (height * 260) / 290;
+  const back = arms.filter((a) => !a.front).map((a) => a.svg).join('');
+  const front = arms.filter((a) => a.front).map((a) => a.svg).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 260 290" width="${r1(width)}" height="${r1(height)}" style="overflow:visible">` +
+    shadow + legs + back + body + eyeSvg + brows + mouth + front + `</svg>`;
+}
