@@ -25,3 +25,11 @@ Newest first. Each entry: date, decision, why.
   colour (not one shared dark colour), own sneaker shape, our cast, palette
   and eyes. Changing colours alone would not make a copy safe.
 - Known trade-off: dark limbs have lower contrast on the navy background.
+
+## 2026-12-18 - v4 sample: pill eyes, blush, noodle arms (pending review)
+- Wide pill eyes (17 x 12.5 units at scale 1, shown at 1.15), cheek blush
+  (#FF5C8A at 55%), limbs 60% toward Deep, noodle arms with no ball hands,
+  torso larger relative to eyes and legs.
+- Risk noted: the combination is now close to the LottieFiles mascots.
+  Keep our differentiators (per-colour limbs, cream sneakers, navy world,
+  top-left eye shine, inner shade style, own palette and cast).

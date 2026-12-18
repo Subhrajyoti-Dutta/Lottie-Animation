@@ -227,8 +227,12 @@ export function character(o) {
     const a = a0.front ? a0 : { ...a0, c: sc(a0.c), h: sc(a0.h) };
     // an arm crossing in front of the body uses the shade tone so it stays visible
     const col = a.front && o.limbs === 'match' ? shade : limb;
-    const svg = `<path d="M${sx - s * 10},${sy} Q${r1(a.c[0])},${r1(a.c[1])} ${r1(a.h[0])},${r1(a.h[1])}" stroke="${col}" stroke-width="${LW}" fill="none" stroke-linecap="round"/>` +
-      `<circle cx="${r1(a.h[0])}" cy="${r1(a.h[1])}" r="${r1(LW * 0.95)}" fill="${col}"/>`;
+    // noodle arms: a soft S-curve that ends in a plain round cap (no ball hand)
+    const curve = o.noodle
+      ? `C${r1(a.c[0])},${r1(a.c[1])} ${r1(a.h[0] - s * 14)},${r1(a.h[1] + (a.h[1] < sy ? 18 : -6))} ${r1(a.h[0])},${r1(a.h[1])}`
+      : `Q${r1(a.c[0])},${r1(a.c[1])} ${r1(a.h[0])},${r1(a.h[1])}`;
+    const svg = `<path d="M${sx - s * 10},${sy} ${curve}" stroke="${col}" stroke-width="${LW}" fill="none" stroke-linecap="round"/>` +
+      (o.noodle ? '' : `<circle cx="${r1(a.h[0])}" cy="${r1(a.h[1])}" r="${r1(LW * 0.95)}" fill="${col}"/>`);
     return { svg, front: a.front };
   });
   const [hx, hy] = S.hips;
@@ -256,14 +260,15 @@ export function character(o) {
   const EB = o.eyeBoost ?? 1; // overall eye size multiplier
   const EX = 26 * (o.eyeGap ?? EB); // half distance between eye centres
   const scale = (E.eye ?? 1) * EB;
-  const RX = 16 * scale;
-  const RY = 21 * scale;
+  // capsule = tall; pill = wide horizontal pill
+  const RX = (eyes === 'pill' ? 17 : 16) * scale;
+  const RY = (eyes === 'pill' ? 12.5 : 21) * scale;
   const gaze = E.gaze ?? [0, 0];
   const pr = 9.6 * (E.pupil ?? 1) * EB * (o.pupilBoost ?? 1);
   let eyeSvg = '';
   const eyeClip = id('e');
   let whites = '';
-  if (eyes === 'capsule') {
+  if (eyes === 'capsule' || eyes === 'pill') {
     whites = [-1, 1].map((s) => `<rect x="${r1(fx + s * EX - RX)}" y="${r1(fy - RY)}" width="${r1(RX * 2)}" height="${r1(RY * 2)}" rx="${r1(RX)}"/>`).join('');
   } else if (eyes === 'band') {
     whites = `<rect x="${r1(fx - EX - RX - 3)}" y="${r1(fy - RY)}" width="${r1((EX + RX + 3) * 2)}" height="${r1(RY * 2)}" rx="${r1(RY)}"/>`;
@@ -329,6 +334,10 @@ export function character(o) {
 
   const mouthDx = o.expression === 'thinking' ? 4 : 0;
   const mouthY = fy + RY + 14;
+  // cheeks: soft flat ovals under the outer edge of each eye
+  const blush = o.blush
+    ? [-1, 1].map((s) => `<ellipse cx="${r1(fx + s * (EX + RX * 0.55))}" cy="${r1(fy + RY + 9)}" rx="9" ry="5" fill="${o.blush}" opacity="0.55"/>`).join('')
+    : '';
   const mouth = `<g transform="translate(${fx + mouthDx},${r1(mouthY)})">${MOUTHS[E.mouth](ink, p.paper)}</g>`;
 
   const shadow = o.shadow === false ? '' : `<ellipse cx="100" cy="${241 + EXTRA}" rx="58" ry="8.5" fill="${p.deep}" opacity="0.75"/>`;
@@ -339,5 +348,5 @@ export function character(o) {
   const back = arms.filter((a) => !a.front).map((a) => a.svg).join('');
   const front = arms.filter((a) => a.front).map((a) => a.svg).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 260 ${VH}" width="${r1(width)}" height="${r1(height)}" style="overflow:visible">` +
-    shadow + legs + back + body + eyeSvg + brows + mouth + front + `</svg>`;
+    shadow + legs + back + body + blush + eyeSvg + brows + mouth + front + `</svg>`;
 }
