@@ -81,3 +81,8 @@ Newest first. Each entry: date, decision, why.
 - User preferred v8 over v9/v10. Smile is now one thick curved band of
   even width with semicircle ends (stroked arc, round caps), pink tongue
   inside. Amazed mouth back to the v8 version with the thin teeth band.
+
+## 2026-12-18 - v12: curvier band smiles, no tongue
+- Smile band deeper (sag 11 units), even width, round ends, no tongue.
+- Direction note: user likes an Adventure Time-like simplicity. Borrow the
+  feel only (simple line faces, noodle limbs); never its characters.
