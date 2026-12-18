@@ -120,3 +120,7 @@ Newest first. Each entry: date, decision, why.
 ## 2026-12-18 - v20: softer, slimmer kite
 - Kite toned down toward a diamond (side corners at y 124 instead of 140)
   and slimmer (160 units wide instead of 184).
+
+## 2026-12-18 - v21: pointed woolly hat for the triangle
+- New hat type "pointy": tall knitted hat with a floppy tip, stripes,
+  ribbed cuff and pom-pom. Fully covers pointed heads (triangle apex).

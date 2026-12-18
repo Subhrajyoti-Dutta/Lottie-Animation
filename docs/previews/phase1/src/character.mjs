@@ -51,6 +51,22 @@ function hatInner(x, y, w, h, p) {
   const shade = mixHex(h.colour, p.deep, 0.3);
   const H = w * 0.95;
   const dome = `M${x - w},${y} Q${x - w},${y - H} ${x},${y - H} Q${x + w},${y - H} ${x + w},${y} Z`;
+  if (h.type === 'pointy') {
+    // tall knitted "gnome" hat: covers a pointed head, tip flops to one side
+    const Hp = h.height ?? w * 2.6;
+    const tipX = x - w * 0.55;
+    const tipY = y - Hp;
+    const cone = `M${x - w},${y} C${x - w * 0.9},${y - Hp * 0.55} ${x - w * 0.2},${y - Hp * 0.85} ${tipX},${tipY} C${x + w * 0.4},${y - Hp * 0.8} ${x + w * 0.95},${y - Hp * 0.45} ${x + w},${y} Z`;
+    const cid2 = `h${++mid}`;
+    const bands = h.accent2
+      ? `<clipPath id="${cid2}"><path d="${cone}"/></clipPath><g clip-path="url(#${cid2})" fill="${h.accent2}">` +
+        [0.35, 0.62].map((t) => `<rect x="${x - w * 1.5}" y="${r1(y - Hp * t - 4)}" width="${3 * w}" height="8"/>`).join('') + `</g>`
+      : '';
+    return `<path d="${cone}" fill="${h.colour}"/>` + bands +
+      `<rect x="${x - w - 4}" y="${y - 10}" width="${2 * w + 8}" height="16" rx="8" fill="${shade}"/>` +
+      Array.from({ length: Math.floor((2 * w + 4) / 7) }, (_, i) => `<line x1="${r1(x - w + 1 + i * 7)}" y1="${y - 7}" x2="${r1(x - w + 1 + i * 7)}" y2="${y + 3}" stroke="${mixHex(shade, p.deep, 0.3)}" stroke-width="1.6" stroke-linecap="round"/>`).join('') +
+      `<circle cx="${r1(tipX)}" cy="${r1(tipY)}" r="${r1(Math.max(7, w * 0.26))}" fill="${h.accent ?? p.paper}"/>`;
+  }
   if (h.type === 'cap') {
     return `<path d="${dome}" fill="${h.colour}"/>` +
       `<path d="M${x - w * 0.2},${y - H * 0.98} L${x - w * 0.2},${y}" stroke="${shade}" stroke-width="2.5"/>` +
