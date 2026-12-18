@@ -68,10 +68,10 @@ function smoothClosed(pts) {
   return d + 'Z';
 }
 
-function starPoints(cx, cy, R, rIn) {
+function starPoints(cx, cy, R, rIn, n = 5) {
   const pts = [];
-  for (let i = 0; i < 10; i++) {
-    const a = (-90 + i * 36) * (Math.PI / 180);
+  for (let i = 0; i < n * 2; i++) {
+    const a = (-90 + (i * 180) / n) * (Math.PI / 180);
     const rad = i % 2 === 0 ? R : rIn;
     pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]);
   }
@@ -107,6 +107,20 @@ export const SHAPES = {
     face: [100, 132],
     shoulders: [[-46, 150], [46, 150]],
     hips: [26, 182],
+  },
+  // Six-point star (v5 sample)
+  star6: {
+    d: roundedPolygon(starPoints(100, 118, 90, 56, 6), 10),
+    face: [100, 114],
+    shoulders: [[-64, 128], [64, 128]],
+    hips: [26, 178],
+  },
+  // Tall rounded rectangle (v5 sample)
+  rect: {
+    d: roundedPolygon([[48, 14], [152, 14], [152, 192], [48, 192]], 30),
+    face: [100, 78],
+    shoulders: [[-46, 128], [46, 128]],
+    hips: [24, 186],
   },
   star: {
     d: roundedPolygon(starPoints(100, 124, 86, 46), 9),
@@ -215,6 +229,7 @@ export function character(o) {
   // ---- limbs -------------------------------------------------------------
   // proportion options (defaults = Phase 1 look)
   const LW = o.limbW ?? 6; // limb thickness
+  const LD = o.light === 'right' ? -1 : 1; // light from top-left (1) or top-right (-1)
   const EXTRA = o.legExtra ?? 0; // extra leg length; moves the ground down
   const AS = o.armScale ?? 1; // arm length multiplier
   const SO = o.shadeOff ?? 11; // inner shade offset
@@ -254,7 +269,7 @@ export function character(o) {
     ? `<path d="${S.d}" fill="${base}"/>`
     : `<clipPath id="${clipBody}"><path d="${S.d}"/></clipPath>` +
       `<path d="${S.d}" fill="${shade}"/>` +
-      `<g clip-path="url(#${clipBody})"><path d="${S.d}" fill="${base}" transform="translate(${-SO},${-SO * 0.9})"/></g>`;
+      `<g clip-path="url(#${clipBody})"><path d="${S.d}" fill="${base}" transform="translate(${-SO * LD},${-SO * 0.9})"/></g>`;
 
   // ---- eyes -------------------------------------------------------------
   const EB = o.eyeBoost ?? 1; // overall eye size multiplier
@@ -287,8 +302,8 @@ export function character(o) {
       pupils += `<circle cx="${cx - 3.4}" cy="${cy - 3.6}" r="3" fill="${p.paper}"/>`;
     } else {
       pupils += `<circle cx="${cx}" cy="${cy}" r="${r1(pr)}" fill="${ink}"/>`;
-      pupils += `<circle cx="${r1(cx - pr * 0.36)}" cy="${r1(cy - pr * 0.4)}" r="${r1(Math.max(2.2, pr * 0.3))}" fill="${p.paper}"/>`;
-      if (E.sparkle || o.doubleShine) pupils += `<circle cx="${r1(cx + pr * 0.4)}" cy="${r1(cy + pr * 0.35)}" r="${r1(Math.max(1.6, pr * 0.14))}" fill="${p.paper}"/>`;
+      pupils += `<circle cx="${r1(cx - LD * pr * 0.36)}" cy="${r1(cy - pr * 0.4)}" r="${r1(Math.max(2.2, pr * 0.3))}" fill="${p.paper}"/>`;
+      if (E.sparkle || o.doubleShine) pupils += `<circle cx="${r1(cx + LD * pr * 0.4)}" cy="${r1(cy + pr * 0.35)}" r="${r1(Math.max(1.6, pr * 0.14))}" fill="${p.paper}"/>`;
     }
   }
   // lid shapes (used as a mask below)
@@ -340,7 +355,15 @@ export function character(o) {
     : '';
   const mouth = `<g transform="translate(${fx + mouthDx},${r1(mouthY)})">${MOUTHS[E.mouth](ink, p.paper)}</g>`;
 
-  const shadow = o.shadow === false ? '' : `<ellipse cx="100" cy="${241 + EXTRA}" rx="58" ry="8.5" fill="${p.deep}" opacity="0.75"/>`;
+  // Ground shadow sits on the side away from the light. Optional soft
+  // gradient "cast" shadow behind it (a static radial gradient, cheap to render).
+  const shX = 100 + LD * 10;
+  const gid = id('gs');
+  const soft = o.softShadow
+    ? `<radialGradient id="${gid}"><stop offset="0" stop-color="#000000" stop-opacity="0.55"/><stop offset="1" stop-color="${p.deep}" stop-opacity="0"/></radialGradient>` +
+      `<ellipse cx="${100 + LD * 48}" cy="${238 + EXTRA}" rx="120" ry="24" fill="url(#${gid})"/>`
+    : '';
+  const shadow = o.shadow === false ? '' : soft + `<ellipse cx="${shX}" cy="${241 + EXTRA}" rx="58" ry="8.5" fill="${p.deep}" opacity="0.75"/>`;
 
   const VH = 290 + EXTRA;
   const height = o.size ?? VH; // rendered height in px

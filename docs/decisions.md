@@ -33,3 +33,15 @@ Newest first. Each entry: date, decision, why.
 - Risk noted: the combination is now close to the LottieFiles mascots.
   Keep our differentiators (per-colour limbs, cream sneakers, navy world,
   top-left eye shine, inner shade style, own palette and cast).
+
+## 2026-12-18 - v5 sample: new shapes, light from the right (pending review)
+- Light direction changed to top-right: inner shade on the left, pupil
+  shine on the right, ground shadow offset left plus a soft radial-gradient
+  cast shadow (static, cheap to render).
+- New shapes: six-point star, tall rectangle (plus square, circle).
+- Vivid palette direction with our own hex values: Flamingo #FF5FA8,
+  Tangerine #FF7F2A, Grape #8E5BFF, Aqua Mint #2ED8B6, Lemon #FFCB2E,
+  Cobalt #3D7BFF.
+- Not done on purpose: a seven-point star and colours sampled from the
+  LottieFiles banner. With the other borrowed traits this would recreate
+  their mascots, which the brief forbids and which risks a copyright claim.
