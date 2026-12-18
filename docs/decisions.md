@@ -116,3 +116,7 @@ Newest first. Each entry: date, decision, why.
 ## 2026-12-18 - v19: yellow kite
 - Sixth character is an upside-down kite: long upper triangle, short lower
   triangle (side corners at y 140 of 214). Face in the upper part.
+
+## 2026-12-18 - v20: softer, slimmer kite
+- Kite toned down toward a diamond (side corners at y 124 instead of 140)
+  and slimmer (160 units wide instead of 184).

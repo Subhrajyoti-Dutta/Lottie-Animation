@@ -205,10 +205,10 @@ export const SHAPES = {
   // Diamond (v17, the yellow character)
   diamond: {
     // upside-down kite: long upper triangle, short lower triangle
-    hat: [100, 42, 30],
-    d: roundedPolygon([[100, -6], [192, 140], [100, 208], [8, 140]], 22),
-    face: [100, 112],
-    shoulders: [[-68, 140], [68, 140]],
+    hat: [100, 40, 26],
+    d: roundedPolygon([[100, -6], [180, 124], [100, 208], [20, 124]], 22),
+    face: [100, 100],
+    shoulders: [[-58, 124], [58, 124]],
     hips: [18, 198],
   },
   // Larger blob (v16, the yellow character)
