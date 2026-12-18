@@ -30,7 +30,7 @@ const poses = { zip: { expression: 'amazed' }, bo: { expression: 'happy', pose: 
 
 const castHtml = page(
   'Meet the cast',
-  'Four boys, two girls. Girls get eyelashes and a bow; everything else follows the same rules, so any character can play any role.',
+  'Three girls, three boys. Girls get eyelashes and a bow; everything else follows the same rules, so any character can play any role.',
   `<div class="row" style="position:absolute;left:0;right:0;bottom:22px">${CAST.map(
     (m) => `<div class="cell">${renderMember(m, { size: 268, ...poses[m.id] })}<div class="name">${m.name}</div><div class="tag">${shapeName[m.shape]}</div></div>`,
   ).join('')}</div>`,

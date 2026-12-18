@@ -8,7 +8,7 @@ Exact values: `docs/previews/phase1/src/cast.mjs`.
 
 | Name | Shape | Colour | Default look |
 |---|---|---|---|
-| Zip | Six-point star | Flamingo | Woolly beanie with pom-pom |
+| Zip (girl) | Six-point star | Flamingo | Woolly beanie with pom-pom, bow, lashes |
 | Bo | Square | Grape | Small tilted striped beanie |
 | Reggie | Tall rectangle | Aqua Mint | Striped woolly bobble hat |
 | Ollie | Circle | Cobalt | No hat |

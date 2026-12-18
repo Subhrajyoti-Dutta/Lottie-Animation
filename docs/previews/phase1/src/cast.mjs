@@ -59,8 +59,9 @@ export function baseStyle(colour) {
 /** The six characters. Names are working names. */
 export const CAST = [
   {
-    id: 'zip', name: 'Zip', shape: 'star6', colour: C('Flamingo'), girl: false,
+    id: 'zip', name: 'Zip', shape: 'star6', colour: C('Flamingo'), girl: true,
     hat: { type: 'beanie', ribs: true, colour: C('Aqua Mint'), accent: p.paper },
+    bow: { x: 125, y: 58, colour: C('Flamingo'), size: 14, tilt: 15 },
   },
   {
     id: 'bo', name: 'Bo', shape: 'squareBold', colour: C('Grape'), girl: false,

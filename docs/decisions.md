@@ -135,3 +135,7 @@ Newest first. Each entry: date, decision, why.
 - Angry now uses a frown (the old gritted-teeth mouth had teeth).
 - Values frozen in docs/previews/phase1/src/cast.mjs.
 - Fonts still to confirm (recommendation: Fredoka + Inter).
+
+## 2026-12-18 - Zip is a girl
+- Cast is now three girls (Zip, Kiki, Tess) and three boys (Bo, Reggie,
+  Ollie). Zip gets lashes and a bow on her beanie.
