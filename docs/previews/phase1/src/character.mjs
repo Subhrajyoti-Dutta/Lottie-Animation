@@ -202,6 +202,20 @@ export const SHAPES = {
     shoulders: [[-66, 104], [66, 104]],
     hips: [26, 168],
   },
+  // Larger blob (v16, the yellow character)
+  blobBig: {
+    hat: [98, 40, 52],
+    d: smoothClosed(
+      [0, 45, 90, 135, 180, 225, 270, 315].map((deg, i) => {
+        const rad = [80, 72, 76, 74, 78, 68, 82, 70][i];
+        const a = (deg * Math.PI) / 180;
+        return [100 + Math.cos(a) * rad * 1.04, 112 + Math.sin(a) * rad];
+      }),
+    ),
+    face: [98, 100],
+    shoulders: [[-66, 134], [68, 132]],
+    hips: [26, 182],
+  },
   blob: {
     d: smoothClosed(
       [0, 45, 90, 135, 180, 225, 270, 315].map((deg, i) => {
@@ -414,14 +428,14 @@ export function character(o) {
       // short socks: a thicker band just above the shoe
       const sock = o.socks
         ? (() => {
-            const t0 = 0.68;
+            const t0 = 0.86; // short ankle sock
             const ax = x0 + (fx2 - x0) * t0;
             const ay = hy - 14 + (legEnd - (hy - 14)) * t0;
             const sk = typeof o.socks === 'string' ? { main: o.socks, band: o.socks } : o.socks;
-            const bx = x0 + (fx2 - x0) * (t0 - 0.03);
-            const by = hy - 14 + (legEnd - (hy - 14)) * (t0 - 0.03);
-            return `<path d="M${r1(ax)},${r1(ay)} L${fx2},${legEnd}" stroke="${sk.main}" stroke-width="${LW + 5}" stroke-linecap="round"/>` +
-              `<path d="M${r1(bx)},${r1(by)} L${r1(ax)},${r1(ay)}" stroke="${sk.band}" stroke-width="${LW + 5}" stroke-linecap="round"/>`;
+            const bx = x0 + (fx2 - x0) * (t0 - 0.035);
+            const by = hy - 14 + (legEnd - (hy - 14)) * (t0 - 0.035);
+            return `<path d="M${r1(ax)},${r1(ay)} L${fx2},${legEnd}" stroke="${sk.main}" stroke-width="${LW + 3}" stroke-linecap="round"/>` +
+              `<path d="M${r1(bx)},${r1(by)} L${r1(ax)},${r1(ay)}" stroke="${sk.band}" stroke-width="${LW + 3.5}" stroke-linecap="round"/>`;
           })()
         : '';
       if (o.shoes) return leg + sock + shoe(fx2, 240 + EXTRA, s, o.shoes);

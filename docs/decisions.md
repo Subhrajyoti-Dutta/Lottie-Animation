@@ -102,3 +102,7 @@ Newest first. Each entry: date, decision, why.
   cuff in the character colour. Socks: white with a character-colour band.
 - Hats: woolly beanies with ribbed cuffs; the square gets a smaller tilted
   beanie; the rectangle gets a woolly bobble hat instead of a cap.
+
+## 2026-12-18 - v16: ankle socks, yellow blob
+- Socks shortened to an ankle cuff, slimmer than the shoe, so they read as
+  separate from it. Added a sixth character: a larger yellow blob (Lemon).
