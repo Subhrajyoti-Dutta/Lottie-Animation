@@ -106,3 +106,6 @@ Newest first. Each entry: date, decision, why.
 ## 2026-12-18 - v16: ankle socks, yellow blob
 - Socks shortened to an ankle cuff, slimmer than the shoe, so they read as
   separate from it. Added a sixth character: a larger yellow blob (Lemon).
+
+## 2026-12-18 - v17: yellow diamond
+- The sixth character is a rounded diamond (Lemon) instead of a blob.

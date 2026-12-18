@@ -202,6 +202,14 @@ export const SHAPES = {
     shoulders: [[-66, 104], [66, 104]],
     hips: [26, 168],
   },
+  // Diamond (v17, the yellow character)
+  diamond: {
+    hat: [100, 50, 34],
+    d: roundedPolygon([[100, 14], [184, 108], [100, 202], [16, 108]], 22),
+    face: [100, 102],
+    shoulders: [[-60, 122], [60, 122]],
+    hips: [18, 182],
+  },
   // Larger blob (v16, the yellow character)
   blobBig: {
     hat: [98, 40, 52],
