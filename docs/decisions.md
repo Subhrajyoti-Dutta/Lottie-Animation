@@ -112,3 +112,7 @@ Newest first. Each entry: date, decision, why.
 
 ## 2026-12-18 - v18: bigger diamond
 - Diamond torso taller and wider (214 x 184 units); face moved up to y 84.
+
+## 2026-12-18 - v19: yellow kite
+- Sixth character is an upside-down kite: long upper triangle, short lower
+  triangle (side corners at y 140 of 214). Face in the upper part.
