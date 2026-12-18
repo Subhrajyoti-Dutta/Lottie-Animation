@@ -160,7 +160,22 @@ export const EXPRESSIONS = {
   excited: { lid: [0, 0], low: 0.12, ang: 0, eye: 1.08, pupil: 1.15, sparkle: true, brow: [[9, -6], [9, -6]], mouth: 'open', pose: 'armsUp' },
 };
 
+const CUTE = { smallSmile: 'cuteClosed', smile: 'cuteOpen', open: 'cuteBig' };
+let mid = 0;
+function cuteOpenMouth(ink, paper, w, h) {
+  const cid = `m${++mid}`;
+  const d = `M${-w},-1 Q${-w},${-2.5} ${-w + 3},${-2.5} L${w - 3},-2.5 Q${w},-2.5 ${w},-1 Q${w * 0.8},${h} 0,${h} Q${-w * 0.8},${h} ${-w},-1 Z`;
+  return `<clipPath id="${cid}"><path d="${d}"/></clipPath><path d="${d}" fill="${ink}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>` +
+    `<g clip-path="url(#${cid})"><rect x="${-w * 0.55}" y="-3" width="${w * 1.1}" height="${(h * 0.22).toFixed(1)}" rx="1.5" fill="${paper}"/>` +
+    `<ellipse cx="0" cy="${h}" rx="${w * 0.55}" ry="${h * 0.42}" fill="#FF7E8F"/></g>`;
+}
+
 const MOUTHS = {
+  // "cute" set (v6): soft smile with tiny upturned corners; open mouths show a
+  // thin strip of top teeth that is mostly hidden, plus a small tongue.
+  cuteClosed: (ink) => `<path d="M-12,-3 Q-11.5,0 -9,0.5 Q0,8 9,0.5 Q11.5,0 12,-3" stroke="${ink}" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+  cuteOpen: (ink, paper) => cuteOpenMouth(ink, paper, 10, 11),
+  cuteBig: (ink, paper) => cuteOpenMouth(ink, paper, 14, 15),
   smallSmile: (ink) => `<path d="M-8,0 Q0,6 8,0" stroke="${ink}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
   smile: (ink) => `<path d="M-14,-3 Q0,13 14,-3" stroke="${ink}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
   o: (ink) => `<ellipse cx="0" cy="4" rx="7.5" ry="10.5" fill="${ink}"/>`,
@@ -269,22 +284,23 @@ export function character(o) {
     ? `<path d="${S.d}" fill="${base}"/>`
     : `<clipPath id="${clipBody}"><path d="${S.d}"/></clipPath>` +
       `<path d="${S.d}" fill="${shade}"/>` +
-      `<g clip-path="url(#${clipBody})"><path d="${S.d}" fill="${base}" transform="translate(${-SO * LD},${-SO * 0.9})"/></g>`;
+      (o.bodyGradient ? `<linearGradient id="${clipBody}g" x1="${LD > 0 ? 0 : 1}" y1="0" x2="${LD > 0 ? 1 : 0}" y2="1"><stop offset="0" stop-color="${mixHex(base, '#ffffff', 0.16)}"/><stop offset="0.65" stop-color="${base}"/></linearGradient>` : '') +
+      `<g clip-path="url(#${clipBody})"><path d="${S.d}" fill="${o.bodyGradient ? `url(#${clipBody}g)` : base}" transform="translate(${-SO * LD},${-SO * 0.9})"/></g>`;
 
   // ---- eyes -------------------------------------------------------------
   const EB = o.eyeBoost ?? 1; // overall eye size multiplier
   const EX = 26 * (o.eyeGap ?? EB); // half distance between eye centres
   const scale = (E.eye ?? 1) * EB;
   // capsule = tall; pill = wide horizontal pill
-  const RX = (eyes === 'pill' ? 17 : 16) * scale;
-  const RY = (eyes === 'pill' ? 12.5 : 21) * scale;
+  const RX = (eyes === 'pill' ? 18 : 16) * scale;
+  const RY = (eyes === 'pill' ? 11.5 : 21) * scale;
   const gaze = E.gaze ?? [0, 0];
   const pr = 9.6 * (E.pupil ?? 1) * EB * (o.pupilBoost ?? 1);
   let eyeSvg = '';
   const eyeClip = id('e');
   let whites = '';
   if (eyes === 'capsule' || eyes === 'pill') {
-    whites = [-1, 1].map((s) => `<rect x="${r1(fx + s * EX - RX)}" y="${r1(fy - RY)}" width="${r1(RX * 2)}" height="${r1(RY * 2)}" rx="${r1(RX)}"/>`).join('');
+    whites = [-1, 1].map((s) => `<rect x="${r1(fx + s * EX - RX)}" y="${r1(fy - RY)}" width="${r1(RX * 2)}" height="${r1(RY * 2)}" rx="${r1(eyes === 'pill' ? RY : RX)}"/>`).join('');
   } else if (eyes === 'band') {
     whites = `<rect x="${r1(fx - EX - RX - 3)}" y="${r1(fy - RY)}" width="${r1((EX + RX + 3) * 2)}" height="${r1(RY * 2)}" rx="${r1(RY)}"/>`;
   } else {
@@ -317,13 +333,13 @@ export function character(o) {
     const inner = eyes === 'band' ? fx : cx - s * W;
     const outer = cx + s * W;
     const k = Math.tan(((E.ang ?? 0) * Math.PI) / 180) * W;
-    const f = E.lid[i];
+    const f = E.lid[i] * (o.lidScale ?? 1);
     if (f > 0 || E.ang) {
       const yb = top + f * H;
       lids += `<path d="M${r1(inner)},${r1(top - 12)} L${r1(outer)},${r1(top - 12)} L${r1(outer)},${r1(yb - k)} L${r1(inner)},${r1(yb + k)} Z"/>`;
     }
     if (E.low) {
-      const yb = top + H - E.low * H;
+      const yb = top + H - E.low * (o.lidScale ?? 1) * H;
       lids += `<path d="M${r1(inner)},${r1(top + H + 12)} L${r1(inner)},${r1(yb + 4)} Q${cx},${r1(yb - 8)} ${r1(outer)},${r1(yb + 4)} L${r1(outer)},${r1(top + H + 12)} Z"/>`;
     }
   }
@@ -353,7 +369,7 @@ export function character(o) {
   const blush = o.blush
     ? [-1, 1].map((s) => `<ellipse cx="${r1(fx + s * (EX + RX * 0.55))}" cy="${r1(fy + RY + 9)}" rx="9" ry="5" fill="${o.blush}" opacity="0.55"/>`).join('')
     : '';
-  const mouth = `<g transform="translate(${fx + mouthDx},${r1(mouthY)})">${MOUTHS[E.mouth](ink, p.paper)}</g>`;
+  const mouth = `<g transform="translate(${fx + mouthDx},${r1(mouthY)})">${MOUTHS[o.cute ? CUTE[E.mouth] ?? E.mouth : E.mouth](ink, p.paper)}</g>`;
 
   // Ground shadow sits on the side away from the light. Optional soft
   // gradient "cast" shadow behind it (a static radial gradient, cheap to render).
@@ -371,5 +387,7 @@ export function character(o) {
   const back = arms.filter((a) => !a.front).map((a) => a.svg).join('');
   const front = arms.filter((a) => a.front).map((a) => a.svg).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 260 ${VH}" width="${r1(width)}" height="${r1(height)}" style="overflow:visible">` +
-    shadow + legs + back + body + blush + eyeSvg + brows + mouth + front + `</svg>`;
+    shadow + legs + back + body +
+    `<g transform="translate(${fx},${fy}) scale(${o.faceScale ?? 1}) translate(${-fx},${-fy})">` + blush + eyeSvg + brows + mouth + `</g>` +
+    front + `</svg>`;
 }

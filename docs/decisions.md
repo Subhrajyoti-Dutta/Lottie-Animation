@@ -45,3 +45,12 @@ Newest first. Each entry: date, decision, why.
 - Not done on purpose: a seven-point star and colours sampled from the
   LottieFiles banner. With the other borrowed traits this would recreate
   their mascots, which the brief forbids and which risks a copyright claim.
+
+## 2026-12-18 - v6 sample: stadium eyes, cute smiles, triangle (pending review)
+- Eyes: stadium shape (rect with semicircle ends), 36 x 23 units at scale 1.
+- Face group (eyes, brows, blush, mouth) scaled to 84% so torsos read bigger.
+- Mouths: closed smile with tiny upturned corners; open mouths show a thin
+  top-teeth strip (22% of mouth height) and a small tongue. Teeth only
+  appear when the mouth is open.
+- Slight static body gradient: 16% lighter on the lit (top-right) side.
+- Lids scaled to 45% so stadium eyes do not look sleepy.
