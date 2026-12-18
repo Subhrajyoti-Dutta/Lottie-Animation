@@ -16,3 +16,12 @@ Newest first. Each entry: date, decision, why.
   limbs 8 units (was 6), legs +70 units, arms x1.55, shade offset 15.
 - Kept our differentiators: body-colour limbs, capsule eyes, no outlines,
   no boots or dark shared limb colour.
+
+## 2026-12-18 - v3 sample: dark limbs, sneakers, bigger eyes (pending review)
+- Requested: limbs as a darker tone of each body colour (body mixed 42%
+  toward Deep), straight legs, cream sneakers with a sole in the body shade,
+  eyes 35% bigger with a double shine, new "amazed" expression.
+- Kept apart from the reference: each character's limbs follow its own
+  colour (not one shared dark colour), own sneaker shape, our cast, palette
+  and eyes. Changing colours alone would not make a copy safe.
+- Known trade-off: dark limbs have lower contrast on the navy background.

@@ -7,6 +7,27 @@
 // Light comes from the top-left, so the inner shade sits bottom-right.
 
 let uid = 0;
+
+function mixHex(a, b, t) {
+  const h = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16));
+  const [pa, pb] = [h(a), h(b)];
+  return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * Rounded sneaker, toe pointing outward (side s). Bottom of the sole at y.
+ * shoes = { upper, sole }.
+ */
+function shoe(x, y, s, shoes) {
+  const k = shoes.scale ?? 1.5; // chunky sneaker size
+  const t = (dx) => r1(x + s * dx * k);
+  const v = (dy) => r1(y - dy * k);
+  const upper = `<path d="M${t(-9)},${v(4)} L${t(-9)},${v(13)} Q${t(-9)},${v(19)} ${t(-3)},${v(19)} L${t(3)},${v(19)} Q${t(8)},${v(19)} ${t(9)},${v(13)} Q${t(21)},${v(12)} ${t(22)},${v(5)} L${t(22)},${v(4)} Z" fill="${shoes.upper}"/>`;
+  const x1 = x + s * -11 * k;
+  const x2 = x + s * 24 * k;
+  const sole = `<rect x="${r1(Math.min(x1, x2))}" y="${v(6)}" width="${r1(35 * k)}" height="${r1(6.5 * k)}" rx="${r1(3.2 * k)}" fill="${shoes.sole}"/>`;
+  return upper + sole;
+}
 const id = (p) => `${p}${++uid}`;
 const r1 = (n) => Math.round(n * 10) / 10;
 
@@ -121,6 +142,7 @@ export const EXPRESSIONS = {
   angry: { lid: [0.38, 0.38], ang: 24, brow: [[-3, 28], [-3, 28]], mouth: 'grit', pose: 'fists' },
   thinking: { lid: [0.28, 0.18], ang: 0, gaze: [5, -6], brow: [[0, 8], [8, -10]], mouth: 'flat', pose: 'chin' },
   confused: { lid: [0.06, 0.3], ang: 0, gaze: [-3, -3], brow: [[9, -16], [-1, 14]], mouth: 'slant', pose: 'shrug' },
+  amazed: { lid: [0, 0], ang: 0, eye: 1.1, pupil: 1.3, sparkle: true, brow: [[12, -8], [12, -8]], mouth: 'o', pose: 'shrugUp' },
   excited: { lid: [0, 0], low: 0.12, ang: 0, eye: 1.08, pupil: 1.15, sparkle: true, brow: [[9, -6], [9, -6]], mouth: 'open', pose: 'armsUp' },
 };
 
@@ -181,11 +203,13 @@ export function character(o) {
   const E = EXPRESSIONS[o.expression ?? 'neutral'];
   const base = o.colour;
   const shade = o.shadeColour;
-  const limb = o.limbs === 'paper' ? p.paper : base;
+  // limbs: 'match' (body colour), 'paper' (cream) or 'dark' (darker tone of the body)
+  const limb = o.limbs === 'paper' ? p.paper : o.limbs === 'dark' ? mixHex(base, p.deep, o.darkMix ?? 0.5) : base;
   const ink = p.ink;
   const pose = o.pose ?? E.pose;
   const eyes = o.eyes ?? 'capsule';
-  const [fx, fy] = S.face;
+  const fx = S.face[0];
+  const fy = S.face[1] + (o.faceDy ?? 0); // move the face down for big eyes on small tops
   const clipBody = id('b');
 
   // ---- limbs -------------------------------------------------------------
@@ -202,7 +226,7 @@ export function character(o) {
     const sc = (pt) => [sx + (pt[0] - sx) * AS, sy + (pt[1] - sy) * AS];
     const a = a0.front ? a0 : { ...a0, c: sc(a0.c), h: sc(a0.h) };
     // an arm crossing in front of the body uses the shade tone so it stays visible
-    const col = a.front && o.limbs !== 'paper' ? shade : limb;
+    const col = a.front && o.limbs === 'match' ? shade : limb;
     const svg = `<path d="M${sx - s * 10},${sy} Q${r1(a.c[0])},${r1(a.c[1])} ${r1(a.h[0])},${r1(a.h[1])}" stroke="${col}" stroke-width="${LW}" fill="none" stroke-linecap="round"/>` +
       `<circle cx="${r1(a.h[0])}" cy="${r1(a.h[1])}" r="${r1(LW * 0.95)}" fill="${col}"/>`;
     return { svg, front: a.front };
@@ -213,8 +237,11 @@ export function character(o) {
       const x0 = 100 + s * hx;
       // stride: legs spread like a mid-step
       const fx2 = x0 + s * (o.stride ? 22 : 4);
-      return `<path d="M${x0},${hy - 14} Q${x0 + s * -4},${r1(hy + 34 + EXTRA / 2)} ${fx2},${236 + EXTRA}" stroke="${limb}" stroke-width="${LW}" fill="none" stroke-linecap="round"/>` +
-        `<ellipse cx="${fx2 + s * 5}" cy="${238 + EXTRA}" rx="${r1(LW * 1.7)}" ry="${r1(LW * 0.8)}" fill="${limb}"/>`;
+      const ctrl = o.straightLegs ? `${r1((x0 + fx2) / 2)},${r1(hy + 34 + EXTRA / 2)}` : `${x0 + s * -4},${r1(hy + 34 + EXTRA / 2)}`;
+      const legEnd = o.shoes ? 222 + EXTRA : 236 + EXTRA;
+      const leg = `<path d="M${x0},${hy - 14} Q${ctrl} ${fx2},${legEnd}" stroke="${limb}" stroke-width="${LW}" fill="none" stroke-linecap="round"/>`;
+      if (o.shoes) return leg + shoe(fx2, 240 + EXTRA, s, o.shoes);
+      return leg + `<ellipse cx="${fx2 + s * 5}" cy="${238 + EXTRA}" rx="${r1(LW * 1.7)}" ry="${r1(LW * 0.8)}" fill="${limb}"/>`;
     })
     .join('');
 
@@ -226,12 +253,13 @@ export function character(o) {
       `<g clip-path="url(#${clipBody})"><path d="${S.d}" fill="${base}" transform="translate(${-SO},${-SO * 0.9})"/></g>`;
 
   // ---- eyes -------------------------------------------------------------
-  const EX = 26; // half distance between eye centres
-  const scale = E.eye ?? 1;
+  const EB = o.eyeBoost ?? 1; // overall eye size multiplier
+  const EX = 26 * (o.eyeGap ?? EB); // half distance between eye centres
+  const scale = (E.eye ?? 1) * EB;
   const RX = 16 * scale;
   const RY = 21 * scale;
   const gaze = E.gaze ?? [0, 0];
-  const pr = 9.6 * (E.pupil ?? 1);
+  const pr = 9.6 * (E.pupil ?? 1) * EB * (o.pupilBoost ?? 1);
   let eyeSvg = '';
   const eyeClip = id('e');
   let whites = '';
@@ -255,7 +283,7 @@ export function character(o) {
     } else {
       pupils += `<circle cx="${cx}" cy="${cy}" r="${r1(pr)}" fill="${ink}"/>`;
       pupils += `<circle cx="${r1(cx - pr * 0.36)}" cy="${r1(cy - pr * 0.4)}" r="${r1(Math.max(2.2, pr * 0.3))}" fill="${p.paper}"/>`;
-      if (E.sparkle) pupils += `<circle cx="${r1(cx + pr * 0.4)}" cy="${r1(cy + pr * 0.35)}" r="1.6" fill="${p.paper}"/>`;
+      if (E.sparkle || o.doubleShine) pupils += `<circle cx="${r1(cx + pr * 0.4)}" cy="${r1(cy + pr * 0.35)}" r="${r1(Math.max(1.6, pr * 0.14))}" fill="${p.paper}"/>`;
     }
   }
   // lid shapes (used as a mask below)
@@ -300,7 +328,7 @@ export function character(o) {
   });
 
   const mouthDx = o.expression === 'thinking' ? 4 : 0;
-  const mouthY = fy + 21 * scale + 14;
+  const mouthY = fy + RY + 14;
   const mouth = `<g transform="translate(${fx + mouthDx},${r1(mouthY)})">${MOUTHS[E.mouth](ink, p.paper)}</g>`;
 
   const shadow = o.shadow === false ? '' : `<ellipse cx="100" cy="${241 + EXTRA}" rx="58" ry="8.5" fill="${p.deep}" opacity="0.75"/>`;
