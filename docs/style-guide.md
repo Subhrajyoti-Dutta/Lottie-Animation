@@ -1,6 +1,6 @@
 # Style guide
 
-Status: **characters and palette locked 2026-12-18.** Fonts still to confirm.
+Status: **locked 2026-12-18** (palette, fonts, characters).
 Source of truth for values: `docs/previews/phase1/src/cast.mjs` (moves to
 `shared/brand/palette.ts` in Phase 2). Previews: `docs/previews/phase1/final-*.png`.
 
@@ -29,12 +29,15 @@ Derived tones (computed, never picked by hand):
 
 These colours are our own values. They were not sampled from any reference.
 
-## 2. Fonts (to confirm)
+## 2. Fonts (locked)
 
-| | Heading | Body | Licence |
+| Use | Font | Weights | Licence |
 |---|---|---|---|
-| Pairing 1 (recommended) | Fredoka 600 | Inter 400/600 | SIL OFL 1.1 |
-| Pairing 2 | Baloo 2 800 | DM Sans 400/700 | SIL OFL 1.1 |
+| Headings, hooks, big numbers, names | Fredoka | 600 | SIL OFL 1.1 |
+| Body text, labels, subtitles, sources | Inter | 400, 500, 600 | SIL OFL 1.1 |
+
+Both are loaded from `@fontsource/*` packages so renders work offline.
+Counters use fixed-width digit boxes, so Fredoka's number widths never jitter.
 
 ## 3. Light and depth
 

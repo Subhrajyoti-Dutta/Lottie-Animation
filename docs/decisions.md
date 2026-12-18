@@ -143,3 +143,7 @@ Newest first. Each entry: date, decision, why.
 ## 2026-12-18 - Zip renamed Stella
 - Star renamed Stella (Latin for star); bow changed to Lemon for contrast
   against her pink body.
+
+## 2026-12-18 - Fonts locked: Fredoka + Inter
+- User liked the type on the final sheets (Fredoka 600 titles, Inter
+  labels). Phase 1 complete.
