@@ -76,3 +76,8 @@ Newest first. Each entry: date, decision, why.
 ## 2026-12-18 - v10: curvier smiles
 - Smile corners lifted (32% of mouth height) and the top edge sags into a
   smile curve, matching the reference screenshot more closely.
+
+## 2026-12-18 - v11: band smiles on the v8 base
+- User preferred v8 over v9/v10. Smile is now one thick curved band of
+  even width with semicircle ends (stroked arc, round caps), pink tongue
+  inside. Amazed mouth back to the v8 version with the thin teeth band.

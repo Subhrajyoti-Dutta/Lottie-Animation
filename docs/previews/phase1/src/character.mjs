@@ -177,6 +177,8 @@ const CUTE = { smallSmile: 'cuteClosed', smile: 'cuteOpen', open: 'cuteBig' };
 // v7 "grin" set: open grins and gasps with visible top teeth, like classic cartoon mouths
 // Teeth dropped after review (v9): gasp is a plain open mouth with a tongue.
 const REF = { smallSmile: 'cuteClosed', smile: 'dSmile', open: 'dBig', o: 'gaspPlain' };
+// v11: band smiles, and the v8 gasp with a thin top-teeth band (user preferred v8)
+const BAND = { smallSmile: 'cuteClosed', smile: 'bandSmile', open: 'bandBig', o: 'teethGasp' };
 const GRIN = { smallSmile: 'cuteClosed', smile: 'grin', open: 'grinBig', o: 'gasp' };
 let mid = 0;
 function cuteOpenMouth(ink, paper, w, h) {
@@ -220,7 +222,19 @@ function teethGasp(ink, paper, w, h, teeth = true) {
     `<g clip-path="url(#${cid})">` + (teeth ? '' : `<ellipse cx="0" cy="${(h * 0.85).toFixed(1)}" rx="${(w * 0.55).toFixed(1)}" ry="${(h * 0.35).toFixed(1)}" fill="#FF8FC8"/></g>`) + (!teeth ? '' : `<path d="M${-w},${-h} L${w},${-h} L${w},${(-h * 0.02).toFixed(1)} Q0,${(h * 0.06).toFixed(1)} ${-w},${(-h * 0.02).toFixed(1)} Z" fill="${paper}"/></g>`);
 }
 
+// v11 smile: one thick curved band of even width with semicircle ends
+// (a stroked arc with round caps), with a pink tongue inside its lower middle.
+function bandSmile(ink, w, h, t) {
+  const mk = `b${++mid}`;
+  const arc = `M${-w},0 Q0,${h * 2} ${w},0`;
+  return `<mask id="${mk}" maskUnits="userSpaceOnUse" x="-60" y="-40" width="120" height="100"><path d="${arc}" stroke="#fff" stroke-width="${t}" fill="none" stroke-linecap="round"/></mask>` +
+    `<path d="${arc}" stroke="${ink}" stroke-width="${t}" fill="none" stroke-linecap="round"/>` +
+    `<g mask="url(#${mk})"><ellipse cx="${(w * 0.08).toFixed(1)}" cy="${(h + t * 0.45).toFixed(1)}" rx="${(w * 0.55).toFixed(1)}" ry="${(t * 0.5).toFixed(1)}" fill="#FF8FC8"/></g>`;
+}
+
 const MOUTHS = {
+  bandSmile: (ink) => bandSmile(ink, 20, 6, 12),
+  bandBig: (ink) => bandSmile(ink, 23, 7, 14),
   dSmall: (ink) => dSmile(ink, 13, 13),
   dSmile: (ink) => dSmile(ink, 18, 17),
   dBig: (ink) => dSmile(ink, 21, 21),
@@ -428,7 +442,7 @@ export function character(o) {
   const blush = o.blush
     ? [-1, 1].map((s) => `<ellipse cx="${r1(fx + s * (EX + RX * 0.55))}" cy="${r1(fy + RY + 9)}" rx="9" ry="5" fill="${o.blush}" opacity="0.55"/>`).join('')
     : '';
-  const mouth = `<g transform="translate(${fx + mouthDx},${r1(mouthY)})">${MOUTHS[(o.mouthSet === 'ref' ? REF : o.mouthSet === 'grin' ? GRIN : o.cute ? CUTE : {})[E.mouth] ?? E.mouth](ink, p.paper)}</g>`;
+  const mouth = `<g transform="translate(${fx + mouthDx},${r1(mouthY)})">${MOUTHS[(o.mouthSet === 'band' ? BAND : o.mouthSet === 'ref' ? REF : o.mouthSet === 'grin' ? GRIN : o.cute ? CUTE : {})[E.mouth] ?? E.mouth](ink, p.paper)}</g>`;
 
   // Ground shadow sits on the side away from the light. Optional soft
   // gradient "cast" shadow behind it (a static radial gradient, cheap to render).
