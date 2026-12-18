@@ -124,3 +124,6 @@ Newest first. Each entry: date, decision, why.
 ## 2026-12-18 - v21: pointed woolly hat for the triangle
 - New hat type "pointy": tall knitted hat with a floppy tip, stripes,
   ribbed cuff and pom-pom. Fully covers pointed heads (triangle apex).
+
+## 2026-12-18 - v22: smaller pointed hat
+- Triangle hat at 78% size, height 66, sitting 16 units higher.
