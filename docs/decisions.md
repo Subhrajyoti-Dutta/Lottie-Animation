@@ -109,3 +109,6 @@ Newest first. Each entry: date, decision, why.
 
 ## 2026-12-18 - v17: yellow diamond
 - The sixth character is a rounded diamond (Lemon) instead of a blob.
+
+## 2026-12-18 - v18: bigger diamond
+- Diamond torso taller and wider (214 x 184 units); face moved up to y 84.

@@ -204,11 +204,12 @@ export const SHAPES = {
   },
   // Diamond (v17, the yellow character)
   diamond: {
-    hat: [100, 50, 34],
-    d: roundedPolygon([[100, 14], [184, 108], [100, 202], [16, 108]], 22),
-    face: [100, 102],
-    shoulders: [[-60, 122], [60, 122]],
-    hips: [18, 182],
+    // taller, wider torso; face sits above the widest point
+    hat: [100, 36, 32],
+    d: roundedPolygon([[100, -2], [192, 100], [100, 212], [8, 100]], 24),
+    face: [100, 84],
+    shoulders: [[-66, 115], [66, 115]],
+    hips: [18, 196],
   },
   // Larger blob (v16, the yellow character)
   blobBig: {
