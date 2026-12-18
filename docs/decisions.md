@@ -139,3 +139,7 @@ Newest first. Each entry: date, decision, why.
 ## 2026-12-18 - Zip is a girl
 - Cast is now three girls (Zip, Kiki, Tess) and three boys (Bo, Reggie,
   Ollie). Zip gets lashes and a bow on her beanie.
+
+## 2026-12-18 - Zip renamed Stella
+- Star renamed Stella (Latin for star); bow changed to Lemon for contrast
+  against her pink body.

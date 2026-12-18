@@ -26,7 +26,7 @@ background-image:linear-gradient(${p.grid} 1.2px,transparent 1.2px),linear-gradi
 <div style="font-size:16px;opacity:.8;margin-top:2px;max-width:1100px">${sub}</div></div>${body}</body></html>`;
 
 const shapeName = { star6: 'Six-point star', squareBold: 'Square', rect: 'Tall rectangle', circleBig: 'Circle', diamond: 'Kite', triangleBig: 'Triangle' };
-const poses = { zip: { expression: 'amazed' }, bo: { expression: 'happy', pose: 'wave' }, reggie: { expression: 'excited', stride: true }, ollie: { expression: 'happy' }, kiki: { expression: 'excited' }, tess: { expression: 'happy' } };
+const poses = { stella: { expression: 'amazed' }, bo: { expression: 'happy', pose: 'wave' }, reggie: { expression: 'excited', stride: true }, ollie: { expression: 'happy' }, kiki: { expression: 'excited' }, tess: { expression: 'happy' } };
 
 const castHtml = page(
   'Meet the cast',
