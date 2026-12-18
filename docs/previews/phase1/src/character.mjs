@@ -14,6 +14,48 @@ function mixHex(a, b, t) {
   return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, '0')).join('');
 }
 
+/** Mitten-style glove at the hand point h; prev = a point back along the arm. */
+function glove(h, prev, s, colour, LW) {
+  const dx = h[0] - prev[0];
+  const dy = h[1] - prev[1];
+  const l = Math.hypot(dx, dy) || 1;
+  const [ux, uy] = [dx / l, dy / l];
+  const cx = h[0] + ux * LW * 0.6;
+  const cy = h[1] + uy * LW * 0.6;
+  // thumb sits to the side of the arm direction
+  const tx = cx - uy * LW * 1.05 * s;
+  const ty = cy + ux * LW * 1.05 * s;
+  return `<path d="M${r1(h[0] - ux * LW * 0.9)},${r1(h[1] - uy * LW * 0.9)} L${r1(h[0])},${r1(h[1])}" stroke="${colour}" stroke-width="${LW + 4}" stroke-linecap="round"/>` +
+    `<circle cx="${r1(tx)}" cy="${r1(ty)}" r="${r1(LW * 0.62)}" fill="${colour}"/>` +
+    `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(LW * 1.25)}" fill="${colour}"/>`;
+}
+
+/**
+ * Hats. anchor = [x, bottom y, half width]. hat = { type, colour, accent }.
+ * beanie: dome + folded cuff + pom-pom; stripes: beanie with stripes;
+ * cap: dome + brim pointing toward the light side (right).
+ */
+function hat([x, y, w], h, p) {
+  const shade = mixHex(h.colour, p.deep, 0.3);
+  const H = w * 0.95;
+  const dome = `M${x - w},${y} Q${x - w},${y - H} ${x},${y - H} Q${x + w},${y - H} ${x + w},${y} Z`;
+  if (h.type === 'cap') {
+    return `<path d="${dome}" fill="${h.colour}"/>` +
+      `<path d="M${x - w * 0.2},${y - H * 0.98} L${x - w * 0.2},${y}" stroke="${shade}" stroke-width="2.5"/>` +
+      `<path d="M${x + w * 0.6},${y - 4} Q${x + w * 1.7},${y - 6} ${x + w * 1.75},${y + 2} Q${x + w * 1.2},${y + 5} ${x + w * 0.6},${y + 3} Z" fill="${shade}"/>` +
+      `<rect x="${x - w - 1}" y="${y - 5}" width="${2 * w + 2}" height="8" rx="4" fill="${shade}"/>` +
+      `<circle cx="${x}" cy="${y - H}" r="3.5" fill="${shade}"/>`;
+  }
+  const cid = `h${++mid}`;
+  const stripes = h.type === 'stripes'
+    ? `<clipPath id="${cid}"><path d="${dome}"/></clipPath><g clip-path="url(#${cid})" fill="${h.accent}">` +
+      [0.3, 0.6].map((t) => `<rect x="${x - w}" y="${r1(y - H * t - 4)}" width="${2 * w}" height="7"/>`).join('') + `</g>`
+    : '';
+  return `<path d="${dome}" fill="${h.colour}"/>` + stripes +
+    `<rect x="${x - w - 3}" y="${y - 9}" width="${2 * w + 6}" height="14" rx="7" fill="${shade}"/>` +
+    `<circle cx="${x}" cy="${r1(y - H - 4)}" r="${r1(Math.max(6, w * 0.22))}" fill="${h.accent ?? p.paper}"/>`;
+}
+
 /**
  * Rounded sneaker, toe pointing outward (side s). Bottom of the sole at y.
  * shoes = { upper, sole }.
@@ -97,6 +139,7 @@ export const SHAPES = {
   },
   // Bolder variant (v2 sample): bigger, chunkier body for the same eyes.
   squareBold: {
+    hat: [100, 42, 70],
     d: roundedPolygon([[22, 34], [178, 34], [178, 192], [22, 192]], 32),
     face: [100, 92],
     shoulders: [[-70, 132], [70, 132]],
@@ -110,6 +153,7 @@ export const SHAPES = {
   },
   // Six-point star (v5 sample)
   star6: {
+    hat: [100, 66, 30],
     d: roundedPolygon(starPoints(100, 118, 90, 56, 6), 10),
     face: [100, 114],
     shoulders: [[-64, 128], [64, 128]],
@@ -117,6 +161,7 @@ export const SHAPES = {
   },
   // Tall rounded rectangle (v5 sample)
   rect: {
+    hat: [100, 24, 50],
     d: roundedPolygon([[48, 14], [152, 14], [152, 192], [48, 192]], 30),
     face: [100, 78],
     shoulders: [[-46, 128], [46, 128]],
@@ -124,12 +169,14 @@ export const SHAPES = {
   },
   // Larger-torso variants (v7)
   circleBig: {
+    hat: [100, 50, 54],
     d: 'M20,112 a80,80 0 1,0 160,0 a80,80 0 1,0 -160,0 Z',
     face: [100, 98],
     shoulders: [[-70, 132], [70, 132]],
     hips: [26, 186],
   },
   triangleBig: {
+    hat: [100, 74, 34],
     d: roundedPolygon([[100, 8], [194, 196], [6, 196]], 24),
     face: [100, 128],
     shoulders: [[-54, 150], [54, 150]],
@@ -337,7 +384,8 @@ export function character(o) {
       ? `C${r1(a.c[0])},${r1(a.c[1])} ${r1(a.h[0] - s * 14)},${r1(a.h[1] + (a.h[1] < sy ? 18 : -6))} ${r1(a.h[0])},${r1(a.h[1])}`
       : `Q${r1(a.c[0])},${r1(a.c[1])} ${r1(a.h[0])},${r1(a.h[1])}`;
     const svg = `<path d="M${sx - s * 10},${sy} ${curve}" stroke="${col}" stroke-width="${LW}" fill="none" stroke-linecap="round"/>` +
-      (o.noodle ? '' : `<circle cx="${r1(a.h[0])}" cy="${r1(a.h[1])}" r="${r1(LW * 0.95)}" fill="${col}"/>`);
+      (o.noodle ? '' : `<circle cx="${r1(a.h[0])}" cy="${r1(a.h[1])}" r="${r1(LW * 0.95)}" fill="${col}"/>`) +
+      (o.gloves ? glove(a.h, [a.h[0] - s * 14, a.h[1] + (a.h[1] < sy ? 18 : -6)], s, o.gloves, LW) : '');
     return { svg, front: a.front };
   });
   const [hx, hy] = S.hips;
@@ -349,7 +397,16 @@ export function character(o) {
       const ctrl = o.straightLegs ? `${r1((x0 + fx2) / 2)},${r1(hy + 34 + EXTRA / 2)}` : `${x0 + s * -4},${r1(hy + 34 + EXTRA / 2)}`;
       const legEnd = o.shoes ? 222 + EXTRA : 236 + EXTRA;
       const leg = `<path d="M${x0},${hy - 14} Q${ctrl} ${fx2},${legEnd}" stroke="${limb}" stroke-width="${LW}" fill="none" stroke-linecap="round"/>`;
-      if (o.shoes) return leg + shoe(fx2, 240 + EXTRA, s, o.shoes);
+      // short socks: a thicker band just above the shoe
+      const sock = o.socks
+        ? (() => {
+            const t0 = 0.8;
+            const ax = x0 + (fx2 - x0) * t0;
+            const ay = hy - 14 + (legEnd - (hy - 14)) * t0;
+            return `<path d="M${r1(ax)},${r1(ay)} L${fx2},${legEnd}" stroke="${o.socks}" stroke-width="${LW + 5}" stroke-linecap="round"/>`;
+          })()
+        : '';
+      if (o.shoes) return leg + sock + shoe(fx2, 240 + EXTRA, s, o.shoes);
       return leg + `<ellipse cx="${fx2 + s * 5}" cy="${238 + EXTRA}" rx="${r1(LW * 1.7)}" ry="${r1(LW * 0.8)}" fill="${limb}"/>`;
     })
     .join('');
@@ -465,5 +522,5 @@ export function character(o) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 260 ${VH}" width="${r1(width)}" height="${r1(height)}" style="overflow:visible">` +
     shadow + legs + back + body +
     `<g transform="translate(${fx},${fy}) scale(${o.faceScale ?? 1}) translate(${-fx},${-fy})">` + blush + eyeSvg + brows + mouth + `</g>` +
-    front + `</svg>`;
+    front + (o.hat ? hat(S.hat ?? [100, S.face[1] - 70, 40], o.hat, p) : '') + `</svg>`;
 }

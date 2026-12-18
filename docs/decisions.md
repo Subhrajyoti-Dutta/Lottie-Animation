@@ -91,3 +91,8 @@ Newest first. Each entry: date, decision, why.
 - v10 to v12 smiles rejected (looked unsettling). Chosen base: v9 mouths
   (wide smile with tongue, plain open gasp, no teeth). Eyes reduced about
   11% (eyeBoost 1.02 instead of 1.15).
+
+## 2026-12-18 - v14: accessories test (v13 base)
+- Short socks (band above the shoe) and mitten gloves in the same colour.
+- Hats: beanie with pom-pom, striped beanie, baseball cap. Each shape has a
+  hat anchor (x, bottom y, half width) so hats fit any shape.
