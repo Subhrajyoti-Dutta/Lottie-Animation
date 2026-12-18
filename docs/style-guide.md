@@ -1,59 +1,54 @@
-# Style guide (DRAFT, Phase 1)
+# Style guide
 
-Status: **waiting for choices.** Options are shown below; once picked, the
-unused options are removed and the final values move to `shared/brand/palette.ts`.
-Preview images: `docs/previews/phase1/`.
+Status: **characters and palette locked 2026-12-18.** Fonts still to confirm.
+Source of truth for values: `docs/previews/phase1/src/cast.mjs` (moves to
+`shared/brand/palette.ts` in Phase 2). Previews: `docs/previews/phase1/final-*.png`.
 
-## 1. Palette (pick one)
+## 1. Palette
 
-Every palette shares the same structure: a dark navy base, 5 support tones and
-6 character colours. Inner shade for any colour = that colour mixed 30% toward
-"Deep". All character colours have at least 4.5:1 contrast against the navy
-background (WCAG ratio, computed in `docs/previews/phase1/src/palettes.mjs`).
+| Role | Hex |
+|---|---|
+| Navy (background) | `#0F1630` |
+| Grid lines | `#1C2547` |
+| Deep (shadows, shade mixing) | `#070B1C` |
+| Ink (pupils, mouths, brows) | `#121831` |
+| Paper (text, eye whites, gloves, socks, shoes) | `#F6F2E9` |
+| Flamingo | `#FF5FA8` |
+| Tangerine | `#FF7F2A` |
+| Grape | `#8E5BFF` |
+| Aqua Mint | `#2ED8B6` |
+| Lemon | `#FFCB2E` |
+| Cobalt | `#3D7BFF` |
+| Blush | `#FF5C8A` at 55% |
+| Tongue | `#FF8FC8` |
 
-| Role | A. Candy Pop | B. Night Arcade | C. Print Shop |
+Derived tones (computed, never picked by hand):
+- Inner shade = body colour mixed 30% toward Deep.
+- Limbs = body colour mixed 60% toward Deep.
+- Body gradient far side = body colour mixed 22% toward Deep.
+
+These colours are our own values. They were not sampled from any reference.
+
+## 2. Fonts (to confirm)
+
+| | Heading | Body | Licence |
 |---|---|---|---|
-| Navy (background) | `#0F1630` | `#121638` | `#14213D` |
-| Grid lines | `#1C2547` | `#1F2552` | `#1F2E50` |
-| Deep (ground shadow) | `#070B1C` | `#080A20` | `#0A1226` |
-| Ink (pupils, mouths, brows) | `#121831` | `#13163A` | `#16213B` |
-| Paper (text, eye whites) | `#F6F2E9` | `#FFF4EC` | `#F3EAD7` |
-| Colour 1 | Sun `#FFC83D` | Tangerine `#FF8A2B` | Mustard `#F2B544` |
-| Colour 2 | Coral `#FF6B5E` | Hot Pink `#FF4F8B` | Tomato `#EE5A3F` |
-| Colour 3 | Teal `#22C7B5` | Gold `#FFD53D` | Sage `#8DCBA0` |
-| Colour 4 | Sky `#4FA3F7` | Aqua `#2FE0D2` | Powder `#7DB8EA` |
-| Colour 5 | Lilac `#B08CFF` | Violet `#9D7BFF` | Rose `#F49AB4` |
-| Colour 6 | Mint `#8BE58F` | Lime `#C3F25A` | Sand `#E7D3A8` |
+| Pairing 1 (recommended) | Fredoka 600 | Inter 400/600 | SIL OFL 1.1 |
+| Pairing 2 | Baloo 2 800 | DM Sans 400/700 | SIL OFL 1.1 |
 
-Contrast of each character colour on navy:
-- A: 11.5, 6.4, 8.4, 6.7, 6.8, 11.6
-- B: 7.5, 5.6, 12.4, 10.6, 5.6, 13.5
-- C: 8.7, 4.7, 8.5, 7.5, 7.7, 10.9
+## 3. Light and depth
 
-## 2. Fonts (pick one pairing)
+- Light comes from the **top-right**.
+- **Inner shade:** flat crescent on the bottom-left (lit body shifted 14 units
+  up-right over a shade-coloured copy).
+- **Body gradient:** static, horizontal; base colour on the lit right side,
+  darkening smoothly to the left. Never brighter than the base colour.
+- **Ground shadow:** flat ellipse in Deep at 75%, offset left, plus a soft
+  static radial "cast" shadow further left.
+- No outlines, no moving gradients, no blur, no 3D.
 
-| | Heading (bold, rounded) | Body (clean) | Licence |
-|---|---|---|---|
-| Pairing 1 | Fredoka 600 | Inter 400/600 | SIL Open Font License 1.1 (both) |
-| Pairing 2 | Baloo 2 800 | DM Sans 400/700 | SIL Open Font License 1.1 (both) |
+## 4. Background (built in Phase 4)
 
-All four are on Google Fonts and free for commercial use, including in videos
-and thumbnails. Fonts will be loaded from `@fontsource/*` packages so renders
-work offline.
-
-## 3. Fake depth (fixed)
-
-- Light always comes from the **top-left**.
-- **Inner shade:** a copy of the shape in the shade colour, with the lit body
-  drawn on top shifted 11 px up-left (at 260 px character height). Result: a
-  flat crescent on the bottom-right. Same rule for characters, objects, bars.
-- **Ground shadow:** flat ellipse in "Deep" at 75% opacity, under anything
-  standing on the ground. Never blurred.
-- **Not allowed:** outlines, gradients, glows, blur, real lighting, 3D.
-
-## 4. Background (fixed, built in Phase 4)
-
-- Navy base, grid of 48 px squares in "Grid" colour, drifting very slowly.
-- About 20 to 30 small particles in "Paper" at 12 to 37% opacity.
-- 2 soft wave-shaped parallax layers (navy lightened 3.5% and 6.5%), moving at
-  different speeds when the camera pans.
+- Navy base, 48 px grid in Grid colour, drifting very slowly.
+- About 20 to 30 small Paper particles at 12 to 37% opacity.
+- 2 soft wave-shaped parallax layers moving at different speeds.

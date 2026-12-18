@@ -34,6 +34,15 @@ function glove(h, prev, s, g, LW) {
     `</g>`;
 }
 
+/** Hair bow at { x, y, colour, size, tilt }: two rounded loops and a knot. */
+function bow(b, p) {
+  const k = (b.size ?? 16) / 16;
+  const shade = mixHex(b.colour, p.deep, 0.3);
+  const loop = (s) => `<path d="M0,0 C${s * 6 * k},${-12 * k} ${s * 18 * k},${-12 * k} ${s * 17 * k},${-2 * k} C${s * 18 * k},${9 * k} ${s * 6 * k},${11 * k} 0,0 Z" fill="${b.colour}"/>`;
+  return `<g transform="translate(${b.x},${b.y}) rotate(${b.tilt ?? -15})">${loop(-1)}${loop(1)}` +
+    `<circle r="${r1(4.6 * k)}" fill="${shade}"/></g>`;
+}
+
 /**
  * Hats. anchor = [x, bottom y, half width]. hat = { type, colour, accent }.
  * beanie: dome + folded cuff + pom-pom; stripes: beanie with stripes;
@@ -276,7 +285,7 @@ export const EXPRESSIONS = {
 const CUTE = { smallSmile: 'cuteClosed', smile: 'cuteOpen', open: 'cuteBig' };
 // v7 "grin" set: open grins and gasps with visible top teeth, like classic cartoon mouths
 // Teeth dropped after review (v9): gasp is a plain open mouth with a tongue.
-const REF = { smallSmile: 'cuteClosed', smile: 'dSmile', open: 'dBig', o: 'gaspPlain' };
+const REF = { smallSmile: 'cuteClosed', smile: 'dSmile', open: 'dBig', o: 'gaspPlain', grit: 'frown' };
 // v11: band smiles, and the v8 gasp with a thin top-teeth band (user preferred v8)
 const CURVY = { smallSmile: 'cuteClosed', smile: 'bandCurvy', open: 'bandCurvyBig', o: 'teethGasp' };
 const BAND = { smallSmile: 'cuteClosed', smile: 'bandSmile', open: 'bandBig', o: 'teethGasp' };
@@ -552,6 +561,14 @@ export function character(o) {
     const ox = cx + s * 9;
     brows += `<path d="M${r1(ox)},${r1(by - k)} Q${cx},${r1(by - 3.5)} ${r1(ix)},${r1(by + k)}" stroke="${ink}" stroke-width="4.2" fill="none" stroke-linecap="round"/>`;
   });
+  // lashes: two short flicks at the outer top corner of each eye
+  if (o.lashes) {
+    for (const s of [-1, 1]) {
+      const ex = fx + s * EX + s * RX * 0.72;
+      const ey = top + RY * 0.35;
+      brows += `<path d="M${r1(ex)},${r1(ey)} l${r1(s * 7)},${-5} M${r1(ex - s * 3)},${r1(ey - 4.5)} l${r1(s * 5)},${-6.5}" stroke="${ink}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    }
+  }
 
   const mouthDx = o.expression === 'thinking' ? 4 : 0;
   const mouthY = fy + RY + 14;
@@ -579,5 +596,5 @@ export function character(o) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 260 ${VH}" width="${r1(width)}" height="${r1(height)}" style="overflow:visible">` +
     shadow + legs + back + body +
     `<g transform="translate(${fx},${fy}) scale(${o.faceScale ?? 1}) translate(${-fx},${-fy})">` + blush + eyeSvg + brows + mouth + `</g>` +
-    front + (o.hat ? hat(S.hat ?? [100, S.face[1] - 70, 40], o.hat, p) : '') + `</svg>`;
+    front + (o.hat ? hat(S.hat ?? [100, S.face[1] - 70, 40], o.hat, p) : '') + (o.bow ? bow(o.bow, p) : '') + `</svg>`;
 }

@@ -127,3 +127,11 @@ Newest first. Each entry: date, decision, why.
 
 ## 2026-12-18 - v22: smaller pointed hat
 - Triangle hat at 78% size, height 66, sitting 16 units higher.
+
+## 2026-12-18 - LOCKED: final cast
+- Cast locked with names: Zip (star), Bo (square), Reggie (rectangle),
+  Ollie (circle), Kiki (kite, girl), Tess (triangle, girl).
+- Girls are shown with two lashes per eye and a bow; body rules unchanged.
+- Angry now uses a frown (the old gritted-teeth mouth had teeth).
+- Values frozen in docs/previews/phase1/src/cast.mjs.
+- Fonts still to confirm (recommendation: Fredoka + Inter).
