@@ -14,20 +14,24 @@ function mixHex(a, b, t) {
   return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, '0')).join('');
 }
 
-/** Mitten-style glove at the hand point h; prev = a point back along the arm. */
-function glove(h, prev, s, colour, LW) {
-  const dx = h[0] - prev[0];
-  const dy = h[1] - prev[1];
-  const l = Math.hypot(dx, dy) || 1;
-  const [ux, uy] = [dx / l, dy / l];
-  const cx = h[0] + ux * LW * 0.6;
-  const cy = h[1] + uy * LW * 0.6;
-  // thumb sits to the side of the arm direction
-  const tx = cx - uy * LW * 1.05 * s;
-  const ty = cy + ux * LW * 1.05 * s;
-  return `<path d="M${r1(h[0] - ux * LW * 0.9)},${r1(h[1] - uy * LW * 0.9)} L${r1(h[0])},${r1(h[1])}" stroke="${colour}" stroke-width="${LW + 4}" stroke-linecap="round"/>` +
-    `<circle cx="${r1(tx)}" cy="${r1(ty)}" r="${r1(LW * 0.62)}" fill="${colour}"/>` +
-    `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(LW * 1.25)}" fill="${colour}"/>`;
+/**
+ * Cartoon glove at hand point h. g = { hand, cuff }: a cuff band in the
+ * character's colour, then a rounded hand with a thumb and two finger bumps.
+ * prev = a point back along the arm, used for direction.
+ */
+function glove(h, prev, s, g, LW) {
+  if (typeof g === 'string') g = { hand: g, cuff: g };
+  const ang = (Math.atan2(h[1] - prev[1], h[0] - prev[0]) * 180) / Math.PI;
+  const L = LW;
+  const line = mixHex(g.hand, '#000000', 0.18); // finger separation lines
+  // drawn along +x (the arm direction), then rotated into place; thumb on side s
+  const t = s > 0 ? 1 : -1;
+  return `<g transform="translate(${r1(h[0])},${r1(h[1])}) rotate(${r1(ang)})">` +
+    `<ellipse cx="${r1(L * 0.9)}" cy="${r1(-t * L * 1.05)}" rx="${r1(L * 0.75)}" ry="${r1(L * 0.5)}" transform="rotate(${-t * 35} ${r1(L * 0.9)} ${r1(-t * L * 1.05)})" fill="${g.hand}"/>` +
+    `<rect x="${r1(L * 0.5)}" y="${r1(-L * 1.15)}" width="${r1(L * 2.3)}" height="${r1(L * 2.3)}" rx="${r1(L * 1.1)}" fill="${g.hand}"/>` +
+    `<path d="M${r1(L * 2.2)},${r1(-L * 0.35)} L${r1(L * 2.75)},${r1(-L * 0.35)} M${r1(L * 2.2)},${r1(L * 0.35)} L${r1(L * 2.75)},${r1(L * 0.35)}" stroke="${line}" stroke-width="1.4" stroke-linecap="round"/>` +
+    `<rect x="${r1(-L * 0.15)}" y="${r1(-L * 1.0)}" width="${r1(L * 0.9)}" height="${r1(L * 2.0)}" rx="${r1(L * 0.42)}" fill="${g.cuff}"/>` +
+    `</g>`;
 }
 
 /**
@@ -35,7 +39,15 @@ function glove(h, prev, s, colour, LW) {
  * beanie: dome + folded cuff + pom-pom; stripes: beanie with stripes;
  * cap: dome + brim pointing toward the light side (right).
  */
-function hat([x, y, w], h, p) {
+function hat([x0, y0, w0], h, p) {
+  // optional size, offset and tilt so a hat can sit jauntily on a wide head
+  const w = w0 * (h.scale ?? 1);
+  const x = x0 + (h.dx ?? 0);
+  const y = y0 + (h.dy ?? 0);
+  const inner = hatInner(x, y, w, h, p);
+  return h.tilt ? `<g transform="rotate(${h.tilt} ${x} ${y})">${inner}</g>` : inner;
+}
+function hatInner(x, y, w, h, p) {
   const shade = mixHex(h.colour, p.deep, 0.3);
   const H = w * 0.95;
   const dome = `M${x - w},${y} Q${x - w},${y - H} ${x},${y - H} Q${x + w},${y - H} ${x + w},${y} Z`;
@@ -53,6 +65,8 @@ function hat([x, y, w], h, p) {
     : '';
   return `<path d="${dome}" fill="${h.colour}"/>` + stripes +
     `<rect x="${x - w - 3}" y="${y - 9}" width="${2 * w + 6}" height="14" rx="7" fill="${shade}"/>` +
+    // woolly ribs on the folded cuff
+    (h.ribs ? Array.from({ length: Math.floor((2 * w) / 7) }, (_, i) => `<line x1="${r1(x - w + 3 + i * 7)}" y1="${y - 6}" x2="${r1(x - w + 3 + i * 7)}" y2="${y + 2}" stroke="${mixHex(shade, p.deep, 0.3)}" stroke-width="1.6" stroke-linecap="round"/>`).join('') : '') +
     `<circle cx="${x}" cy="${r1(y - H - 4)}" r="${r1(Math.max(6, w * 0.22))}" fill="${h.accent ?? p.paper}"/>`;
 }
 
@@ -400,10 +414,14 @@ export function character(o) {
       // short socks: a thicker band just above the shoe
       const sock = o.socks
         ? (() => {
-            const t0 = 0.8;
+            const t0 = 0.68;
             const ax = x0 + (fx2 - x0) * t0;
             const ay = hy - 14 + (legEnd - (hy - 14)) * t0;
-            return `<path d="M${r1(ax)},${r1(ay)} L${fx2},${legEnd}" stroke="${o.socks}" stroke-width="${LW + 5}" stroke-linecap="round"/>`;
+            const sk = typeof o.socks === 'string' ? { main: o.socks, band: o.socks } : o.socks;
+            const bx = x0 + (fx2 - x0) * (t0 - 0.03);
+            const by = hy - 14 + (legEnd - (hy - 14)) * (t0 - 0.03);
+            return `<path d="M${r1(ax)},${r1(ay)} L${fx2},${legEnd}" stroke="${sk.main}" stroke-width="${LW + 5}" stroke-linecap="round"/>` +
+              `<path d="M${r1(bx)},${r1(by)} L${r1(ax)},${r1(ay)}" stroke="${sk.band}" stroke-width="${LW + 5}" stroke-linecap="round"/>`;
           })()
         : '';
       if (o.shoes) return leg + sock + shoe(fx2, 240 + EXTRA, s, o.shoes);

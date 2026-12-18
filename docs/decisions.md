@@ -96,3 +96,9 @@ Newest first. Each entry: date, decision, why.
 - Short socks (band above the shoe) and mitten gloves in the same colour.
 - Hats: beanie with pom-pom, striped beanie, baseball cap. Each shape has a
   hat anchor (x, bottom y, half width) so hats fit any shape.
+
+## 2026-12-18 - v15: white gloves and socks, woolly hats
+- Gloves: white cartoon glove (rounded palm, thumb, finger lines) with a
+  cuff in the character colour. Socks: white with a character-colour band.
+- Hats: woolly beanies with ribbed cuffs; the square gets a smaller tilted
+  beanie; the rectangle gets a woolly bobble hat instead of a cap.
