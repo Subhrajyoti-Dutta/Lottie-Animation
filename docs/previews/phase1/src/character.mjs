@@ -122,6 +122,19 @@ export const SHAPES = {
     shoulders: [[-46, 128], [46, 128]],
     hips: [24, 186],
   },
+  // Larger-torso variants (v7)
+  circleBig: {
+    d: 'M20,112 a80,80 0 1,0 160,0 a80,80 0 1,0 -160,0 Z',
+    face: [100, 98],
+    shoulders: [[-70, 132], [70, 132]],
+    hips: [26, 186],
+  },
+  triangleBig: {
+    d: roundedPolygon([[100, 8], [194, 196], [6, 196]], 24),
+    face: [100, 128],
+    shoulders: [[-54, 150], [54, 150]],
+    hips: [30, 190],
+  },
   star: {
     d: roundedPolygon(starPoints(100, 124, 86, 46), 9),
     face: [100, 118],
@@ -161,6 +174,8 @@ export const EXPRESSIONS = {
 };
 
 const CUTE = { smallSmile: 'cuteClosed', smile: 'cuteOpen', open: 'cuteBig' };
+// v7 "grin" set: open grins and gasps with visible top teeth, like classic cartoon mouths
+const GRIN = { smallSmile: 'cuteClosed', smile: 'grin', open: 'grinBig', o: 'gasp' };
 let mid = 0;
 function cuteOpenMouth(ink, paper, w, h) {
   const cid = `m${++mid}`;
@@ -170,7 +185,25 @@ function cuteOpenMouth(ink, paper, w, h) {
     `<ellipse cx="0" cy="${h}" rx="${w * 0.55}" ry="${h * 0.42}" fill="#FF7E8F"/></g>`;
 }
 
+function grinMouth(ink, paper, w, h, tilt) {
+  const cid = `g${++mid}`;
+  const d = `M${-w},${-tilt} Q0,${-2} ${w},${tilt} Q${w * 0.85},${h} ${w * 0.1},${h} Q${-w * 0.9},${h} ${-w},${-tilt} Z`;
+  return `<clipPath id="${cid}"><path d="${d}"/></clipPath><path d="${d}" fill="${ink}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>` +
+    `<g clip-path="url(#${cid})"><path d="M${-w},-8 L${w},-8 L${w},${(h * 0.28 + tilt * 0.4).toFixed(1)} Q0,${(h * 0.34).toFixed(1)} ${-w},${(h * 0.28 - tilt * 0.4).toFixed(1)} Z" fill="${paper}"/>` +
+    `<ellipse cx="${(w * 0.15).toFixed(1)}" cy="${h + 1}" rx="${(w * 0.6).toFixed(1)}" ry="${(h * 0.45).toFixed(1)}" fill="#FF7E8F"/></g>`;
+}
+function gaspMouth(ink, paper, w, h) {
+  const cid = `g${++mid}`;
+  const d = `M${-w * 0.8},0 Q${-w},${-h * 0.35} 0,${-h * 0.35} Q${w},${-h * 0.35} ${w * 0.8},0 Q${w * 0.7},${h} 0,${h} Q${-w * 0.7},${h} ${-w * 0.8},0 Z`;
+  return `<clipPath id="${cid}"><path d="${d}"/></clipPath><path d="${d}" fill="${ink}"/>` +
+    `<g clip-path="url(#${cid})"><rect x="${-w}" y="${-h}" width="${2 * w}" height="${(h * 0.85).toFixed(1)}" rx="3" fill="${paper}"/>` +
+    `<ellipse cx="0" cy="${h}" rx="${(w * 0.55).toFixed(1)}" ry="${(h * 0.4).toFixed(1)}" fill="#FF7E8F"/></g>`;
+}
+
 const MOUTHS = {
+  grin: (ink, paper) => grinMouth(ink, paper, 19, 18, 3),
+  grinBig: (ink, paper) => grinMouth(ink, paper, 22, 23, 4),
+  gasp: (ink, paper) => gaspMouth(ink, paper, 12, 17),
   // "cute" set (v6): soft smile with tiny upturned corners; open mouths show a
   // thin strip of top teeth that is mostly hidden, plus a small tongue.
   cuteClosed: (ink) => `<path d="M-12,-3 Q-11.5,0 -9,0.5 Q0,8 9,0.5 Q11.5,0 12,-3" stroke="${ink}" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
@@ -284,7 +317,7 @@ export function character(o) {
     ? `<path d="${S.d}" fill="${base}"/>`
     : `<clipPath id="${clipBody}"><path d="${S.d}"/></clipPath>` +
       `<path d="${S.d}" fill="${shade}"/>` +
-      (o.bodyGradient ? `<linearGradient id="${clipBody}g" x1="${LD > 0 ? 0 : 1}" y1="0" x2="${LD > 0 ? 1 : 0}" y2="1"><stop offset="0" stop-color="${mixHex(base, '#ffffff', 0.16)}"/><stop offset="0.65" stop-color="${base}"/></linearGradient>` : '') +
+      (o.bodyGradient ? `<linearGradient id="${clipBody}g" x1="${LD > 0 ? 0 : 1}" y1="0" x2="${LD > 0 ? 1 : 0}" y2="0"><stop offset="0.1" stop-color="${base}"/><stop offset="1" stop-color="${mixHex(base, p.deep, 0.22)}"/></linearGradient>` : '') +
       `<g clip-path="url(#${clipBody})"><path d="${S.d}" fill="${o.bodyGradient ? `url(#${clipBody}g)` : base}" transform="translate(${-SO * LD},${-SO * 0.9})"/></g>`;
 
   // ---- eyes -------------------------------------------------------------
@@ -369,7 +402,7 @@ export function character(o) {
   const blush = o.blush
     ? [-1, 1].map((s) => `<ellipse cx="${r1(fx + s * (EX + RX * 0.55))}" cy="${r1(fy + RY + 9)}" rx="9" ry="5" fill="${o.blush}" opacity="0.55"/>`).join('')
     : '';
-  const mouth = `<g transform="translate(${fx + mouthDx},${r1(mouthY)})">${MOUTHS[o.cute ? CUTE[E.mouth] ?? E.mouth : E.mouth](ink, p.paper)}</g>`;
+  const mouth = `<g transform="translate(${fx + mouthDx},${r1(mouthY)})">${MOUTHS[(o.mouthSet === 'grin' ? GRIN : o.cute ? CUTE : {})[E.mouth] ?? E.mouth](ink, p.paper)}</g>`;
 
   // Ground shadow sits on the side away from the light. Optional soft
   // gradient "cast" shadow behind it (a static radial gradient, cheap to render).

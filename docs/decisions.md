@@ -54,3 +54,11 @@ Newest first. Each entry: date, decision, why.
   appear when the mouth is open.
 - Slight static body gradient: 16% lighter on the lit (top-right) side.
 - Lids scaled to 45% so stadium eyes do not look sleepy.
+
+## 2026-12-18 - v7 sample: open grins, side shading, bigger circle/triangle
+- Body gradient changed: horizontal, base colour on the lit right side,
+  smoothly darkening (22% toward Deep) to the left. No brightening.
+- Mouth set "grin": wide, slightly crooked open grin with a top-teeth band
+  and tongue; "gasp" for amazed. Our own drawing of a common cartoon mouth,
+  not traced from the reference.
+- New larger-torso shapes: circleBig (r 80), triangleBig.
