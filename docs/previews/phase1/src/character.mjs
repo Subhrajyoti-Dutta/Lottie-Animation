@@ -74,6 +74,13 @@ export const SHAPES = {
     shoulders: [[-60, 136], [60, 136]],
     hips: [26, 180],
   },
+  // Bolder variant (v2 sample): bigger, chunkier body for the same eyes.
+  squareBold: {
+    d: roundedPolygon([[22, 34], [178, 34], [178, 192], [22, 192]], 32),
+    face: [100, 92],
+    shoulders: [[-70, 132], [70, 132]],
+    hips: [30, 186],
+  },
   triangle: {
     d: roundedPolygon([[100, 26], [180, 188], [20, 188]], 22),
     face: [100, 132],
@@ -182,24 +189,32 @@ export function character(o) {
   const clipBody = id('b');
 
   // ---- limbs -------------------------------------------------------------
-  const LW = 6;
+  // proportion options (defaults = Phase 1 look)
+  const LW = o.limbW ?? 6; // limb thickness
+  const EXTRA = o.legExtra ?? 0; // extra leg length; moves the ground down
+  const AS = o.armScale ?? 1; // arm length multiplier
+  const SO = o.shadeOff ?? 11; // inner shade offset
   const arms = S.shoulders.map(([dx, dy], i) => {
     const s = i === 0 ? -1 : 1;
     const sx = 100 + dx;
     const sy = dy;
-    const a = armPose(pose, s, sx, sy, S.face);
+    const a0 = armPose(pose, s, sx, sy, S.face);
+    const sc = (pt) => [sx + (pt[0] - sx) * AS, sy + (pt[1] - sy) * AS];
+    const a = a0.front ? a0 : { ...a0, c: sc(a0.c), h: sc(a0.h) };
     // an arm crossing in front of the body uses the shade tone so it stays visible
     const col = a.front && o.limbs !== 'paper' ? shade : limb;
     const svg = `<path d="M${sx - s * 10},${sy} Q${r1(a.c[0])},${r1(a.c[1])} ${r1(a.h[0])},${r1(a.h[1])}" stroke="${col}" stroke-width="${LW}" fill="none" stroke-linecap="round"/>` +
-      `<circle cx="${r1(a.h[0])}" cy="${r1(a.h[1])}" r="5.6" fill="${col}"/>`;
+      `<circle cx="${r1(a.h[0])}" cy="${r1(a.h[1])}" r="${r1(LW * 0.95)}" fill="${col}"/>`;
     return { svg, front: a.front };
   });
   const [hx, hy] = S.hips;
   const legs = [-1, 1]
     .map((s) => {
       const x0 = 100 + s * hx;
-      return `<path d="M${x0},${hy - 14} Q${x0 + s * -4},${hy + 34} ${x0 + s * 4},${236}" stroke="${limb}" stroke-width="${LW}" fill="none" stroke-linecap="round"/>` +
-        `<ellipse cx="${x0 + s * 9}" cy="238" rx="10" ry="4.6" fill="${limb}"/>`;
+      // stride: legs spread like a mid-step
+      const fx2 = x0 + s * (o.stride ? 22 : 4);
+      return `<path d="M${x0},${hy - 14} Q${x0 + s * -4},${r1(hy + 34 + EXTRA / 2)} ${fx2},${236 + EXTRA}" stroke="${limb}" stroke-width="${LW}" fill="none" stroke-linecap="round"/>` +
+        `<ellipse cx="${fx2 + s * 5}" cy="${238 + EXTRA}" rx="${r1(LW * 1.7)}" ry="${r1(LW * 0.8)}" fill="${limb}"/>`;
     })
     .join('');
 
@@ -208,7 +223,7 @@ export function character(o) {
     ? `<path d="${S.d}" fill="${base}"/>`
     : `<clipPath id="${clipBody}"><path d="${S.d}"/></clipPath>` +
       `<path d="${S.d}" fill="${shade}"/>` +
-      `<g clip-path="url(#${clipBody})"><path d="${S.d}" fill="${base}" transform="translate(-11,-10)"/></g>`;
+      `<g clip-path="url(#${clipBody})"><path d="${S.d}" fill="${base}" transform="translate(${-SO},${-SO * 0.9})"/></g>`;
 
   // ---- eyes -------------------------------------------------------------
   const EX = 26; // half distance between eye centres
@@ -266,7 +281,7 @@ export function character(o) {
   }
   // Lids work as a mask: white = visible eye, black = covered by the lid.
   // A mask (not body-coloured shapes on top) avoids thin anti-alias fringes.
-  eyeSvg += `<mask id="${eyeClip}" maskUnits="userSpaceOnUse" x="-30" y="-30" width="260" height="290">` +
+  eyeSvg += `<mask id="${eyeClip}" maskUnits="userSpaceOnUse" x="-30" y="-30" width="260" height="${290 + EXTRA}">` +
     `<g fill="#fff">${whites}</g><g fill="#000">${lids}</g></mask>` +
     `<g mask="url(#${eyeClip})">` +
     (eyes !== 'dot' ? `<g fill="${p.paper}">${whites}</g>` : '') +
@@ -288,12 +303,13 @@ export function character(o) {
   const mouthY = fy + 21 * scale + 14;
   const mouth = `<g transform="translate(${fx + mouthDx},${r1(mouthY)})">${MOUTHS[E.mouth](ink, p.paper)}</g>`;
 
-  const shadow = o.shadow === false ? '' : `<ellipse cx="100" cy="241" rx="58" ry="8.5" fill="${p.deep}" opacity="0.75"/>`;
+  const shadow = o.shadow === false ? '' : `<ellipse cx="100" cy="${241 + EXTRA}" rx="58" ry="8.5" fill="${p.deep}" opacity="0.75"/>`;
 
-  const height = o.size ?? 290; // rendered height in px
-  const width = (height * 260) / 290;
+  const VH = 290 + EXTRA;
+  const height = o.size ?? VH; // rendered height in px
+  const width = (height * 260) / VH;
   const back = arms.filter((a) => !a.front).map((a) => a.svg).join('');
   const front = arms.filter((a) => a.front).map((a) => a.svg).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 260 290" width="${r1(width)}" height="${r1(height)}" style="overflow:visible">` +
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 260 ${VH}" width="${r1(width)}" height="${r1(height)}" style="overflow:visible">` +
     shadow + legs + back + body + eyeSvg + brows + mouth + front + `</svg>`;
 }

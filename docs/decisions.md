@@ -10,3 +10,9 @@ Newest first. Each entry: date, decision, why.
   unblurred ground shadows (blur is slow to render on a weak laptop).
 - Eyelids are SVG masks rather than shapes drawn on top, to avoid thin
   anti-aliasing fringes around the eyes.
+
+## 2026-12-18 - v2 proportions sample (pending review)
+- After a reference image was shared, tried a bolder body and longer limbs:
+  limbs 8 units (was 6), legs +70 units, arms x1.55, shade offset 15.
+- Kept our differentiators: body-colour limbs, capsule eyes, no outlines,
+  no boots or dark shared limb colour.
