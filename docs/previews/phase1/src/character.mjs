@@ -175,7 +175,8 @@ export const EXPRESSIONS = {
 
 const CUTE = { smallSmile: 'cuteClosed', smile: 'cuteOpen', open: 'cuteBig' };
 // v7 "grin" set: open grins and gasps with visible top teeth, like classic cartoon mouths
-const REF = { smallSmile: 'cuteClosed', smile: 'dSmile', open: 'dBig', o: 'teethGasp' };
+// Teeth dropped after review (v9): gasp is a plain open mouth with a tongue.
+const REF = { smallSmile: 'cuteClosed', smile: 'dSmile', open: 'dBig', o: 'gaspPlain' };
 const GRIN = { smallSmile: 'cuteClosed', smile: 'grin', open: 'grinBig', o: 'gasp' };
 let mid = 0;
 function cuteOpenMouth(ink, paper, w, h) {
@@ -210,11 +211,11 @@ function dSmile(ink, w, h) {
   return `<clipPath id="${cid}"><path d="${d}"/></clipPath><path d="${d}" fill="${ink}"/>` +
     `<g clip-path="url(#${cid})"><ellipse cx="${(w * 0.1).toFixed(1)}" cy="${(h * 1.02).toFixed(1)}" rx="${(w * 0.62).toFixed(1)}" ry="${(h * 0.42).toFixed(1)}" fill="#FF8FC8"/></g>`;
 }
-function teethGasp(ink, paper, w, h) {
+function teethGasp(ink, paper, w, h, teeth = true) {
   const cid = `t${++mid}`;
   const d = `M${-w},${h * 0.15} C${-w},${-h * 0.25} ${-w * 0.5},${-h * 0.3} 0,${-h * 0.3} C${w * 0.5},${-h * 0.3} ${w},${-h * 0.25} ${w},${h * 0.15} C${w},${h * 0.75} ${w * 0.5},${h * 0.8} 0,${h * 0.8} C${-w * 0.5},${h * 0.8} ${-w},${h * 0.75} ${-w},${h * 0.15} Z`;
   return `<clipPath id="${cid}"><path d="${d}"/></clipPath><path d="${d}" fill="${ink}"/>` +
-    `<g clip-path="url(#${cid})"><path d="M${-w},${-h} L${w},${-h} L${w},${(-h * 0.02).toFixed(1)} Q0,${(h * 0.06).toFixed(1)} ${-w},${(-h * 0.02).toFixed(1)} Z" fill="${paper}"/></g>`;
+    `<g clip-path="url(#${cid})">` + (teeth ? '' : `<ellipse cx="0" cy="${(h * 0.85).toFixed(1)}" rx="${(w * 0.55).toFixed(1)}" ry="${(h * 0.35).toFixed(1)}" fill="#FF8FC8"/></g>`) + (!teeth ? '' : `<path d="M${-w},${-h} L${w},${-h} L${w},${(-h * 0.02).toFixed(1)} Q0,${(h * 0.06).toFixed(1)} ${-w},${(-h * 0.02).toFixed(1)} Z" fill="${paper}"/></g>`);
 }
 
 const MOUTHS = {
@@ -222,6 +223,7 @@ const MOUTHS = {
   dSmile: (ink) => dSmile(ink, 18, 17),
   dBig: (ink) => dSmile(ink, 21, 21),
   teethGasp: (ink, paper) => teethGasp(ink, paper, 17, 22),
+  gaspPlain: (ink, paper) => teethGasp(ink, paper, 15, 22, false),
   grin: (ink, paper) => grinMouth(ink, paper, 19, 18, 3),
   grinBig: (ink, paper) => grinMouth(ink, paper, 22, 23, 4),
   gasp: (ink, paper) => gaspMouth(ink, paper, 12, 17),

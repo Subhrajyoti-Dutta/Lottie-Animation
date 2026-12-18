@@ -68,3 +68,7 @@ Newest first. Each entry: date, decision, why.
   pink tongue, no teeth. Amazed ("teethGasp"): wide rounded open mouth with
   a thin band of top teeth. Simple geometric mouth shapes, redrawn by us.
 - Pupils: diameter equals eye height, centred vertically, clipped to the eye.
+
+## 2026-12-18 - v9: no teeth
+- Teeth removed after review. Amazed/shocked use a plain rounded open
+  mouth with a tongue. Smiles unchanged from v8.
