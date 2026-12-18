@@ -207,8 +207,10 @@ function gaspMouth(ink, paper, w, h) {
 // band of top teeth.
 function dSmile(ink, w, h) {
   const cid = `d${++mid}`;
-  const d = `M${-w},0 Q${-w},${-3} ${-w + 4},${-3} Q0,${-1} ${w - 4},${-3} Q${w},${-3} ${w},0 C${w},${h * 0.9} ${w * 0.45},${h} 0,${h} C${-w * 0.45},${h} ${-w},${h * 0.9} ${-w},0 Z`;
-  return `<clipPath id="${cid}"><path d="${d}"/></clipPath><path d="${d}" fill="${ink}"/>` +
+  // curvy: corners lifted, top edge sags into a smile, deep round bottom
+  const lift = h * 0.32;
+  const d = `M${-w},${-lift} Q0,${h * 0.22} ${w},${-lift} C${w * 0.95},${h * 0.75} ${w * 0.5},${h} 0,${h} C${-w * 0.5},${h} ${-w * 0.95},${h * 0.75} ${-w},${-lift} Z`;
+  return `<clipPath id="${cid}"><path d="${d}"/></clipPath><path d="${d}" fill="${ink}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>` +
     `<g clip-path="url(#${cid})"><ellipse cx="${(w * 0.1).toFixed(1)}" cy="${(h * 1.02).toFixed(1)}" rx="${(w * 0.62).toFixed(1)}" ry="${(h * 0.42).toFixed(1)}" fill="#FF8FC8"/></g>`;
 }
 function teethGasp(ink, paper, w, h, teeth = true) {

@@ -72,3 +72,7 @@ Newest first. Each entry: date, decision, why.
 ## 2026-12-18 - v9: no teeth
 - Teeth removed after review. Amazed/shocked use a plain rounded open
   mouth with a tongue. Smiles unchanged from v8.
+
+## 2026-12-18 - v10: curvier smiles
+- Smile corners lifted (32% of mouth height) and the top edge sags into a
+  smile curve, matching the reference screenshot more closely.
