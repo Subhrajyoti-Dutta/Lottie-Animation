@@ -4,6 +4,7 @@ import React from 'react';
 import { AbsoluteFill, Audio, Sequence, staticFile } from 'remotion';
 import { Scene, SceneData } from '../../shared/engine/Engine';
 import { ChapterCard } from '../../shared/engine/ChapterCard';
+import { SoundLayer, MusicName, Cue } from '../../shared/audio/SoundLayer';
 import scenes from './scenes.json';
 import timing from './narration/timing.json';
 
@@ -33,6 +34,18 @@ const cardLen = (speechAt: number) => Math.max(45, speechAt) + 4;
 
 export const totalFrames = () => Math.round(T.duration * FPS);
 
+/** Music bed per chapter (index from 0): mood follows the story. */
+const MUSIC: Record<number, MusicName> = {
+  0: 'mystery', 1: 'wonder', 2: 'wonder', 3: 'tension', 4: 'tension', 5: 'tension', 6: 'mystery', 7: 'mystery', 8: 'wonder', 9: 'outro',
+};
+/** Chapter cards: a long whoosh as the panel comes in, a swish as it shrinks into the corner. */
+const cardCues = (L: ReturnType<typeof layout>): Cue[] =>
+  T.chapters.flatMap((_, i) => {
+    if (i === 0) return [];
+    const first = L.find((l) => l.chapter === i)!;
+    return [{ frame: first.from, sfx: 'whoosh_long' }, { frame: first.from + Math.max(45, first.speechAt) - 6, sfx: 'swish' }] as Cue[];
+  });
+
 export const BlackHole001: React.FC = () => {
   const L = layout();
   const byId = Object.fromEntries((scenes as SceneData[]).map((s) => [s.id, s]));
@@ -52,6 +65,8 @@ export const BlackHole001: React.FC = () => {
           </Sequence>
         );
       })}
+      <SoundLayer scenes={scenes as SceneData[]} slots={L.map((l) => ({ ...l, startAt: l.firstOfChapter && l.chapter > 0 ? cardLen(l.speechAt) : 0 }))}
+        timing={T as any} fps={FPS} total={totalFrames()} music={MUSIC} cardCues={cardCues(L)} />
       <Audio src={staticFile('001/narration.wav')} />
     </AbsoluteFill>
   );

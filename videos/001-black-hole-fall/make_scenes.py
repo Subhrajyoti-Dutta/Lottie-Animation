@@ -210,7 +210,7 @@ scene('S26', [
     dict(t='ship', x=[[0, 400], [1, 360]], y=480, s=1.1, who='bo', expr='happy', pose='wave'),
     ch('stella', [[0, 560], [1, 1400]], [[0, 520], [1, 560]], 200, 'excited', helmet=True, hat=False, motion='float'),
     tx('640 million km', 960, 160, 72, 'lemon', at=0.2), tx('about 4.3 times Earth to Sun', 960, 240, 44, 'paper', at=0.35),
-    bh(1800, 560, 40),
+    bh(1720, 560, 40),
     cap('NASA', 0.2),
 ], bg='space')
 scene('S27', [
@@ -288,7 +288,7 @@ scene('S38', [
 scene('S39', [
     ch('stella', 960, 640, 360, [[0, 'happy'], [0.7, 'neutral']], helmet=True, hat=False, motion='float'),
     dict(t='line', x=0, y=[[0, 900], [0.3, 200]], dx=1920, dy=0, dashed=True, color='red', w=5, until=0.45),
-    tx('POINT OF NO RETURN', 960, [[0, 860], [0.3, 160]], 56, 'red', until=0.45),
+    tx('POINT OF NO RETURN', 960, 110, 56, 'red', until=0.45),
     tx('(she feels nothing)', 960, 900, 48, 'paper', at=0.5),
     cap('Physics FAQ', 0.5),
 ], bg='space')

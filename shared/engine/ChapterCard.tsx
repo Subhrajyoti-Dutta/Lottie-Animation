@@ -26,7 +26,7 @@ export const ChapterCard: React.FC<{ title: string; cardFrames: number }> = ({ t
     <div style={{ position: 'absolute', inset: 0 }}>
       {/* the full-screen panel shrinks into the corner label's backing pill (a morph, not a fade) */}
       <div style={{
-        position: 'absolute', background: C.navy, opacity: inK * interpolate(m, [0, 0.85, 1], [1, 1, 0.55]),
+        position: 'absolute', background: C.navy, opacity: inK * interpolate(m, [0, 0.85, 1], [1, 1, 0]),
         left: interpolate(m, [0, 1], [0, 24]), top: interpolate(m, [0, 1], [0, 24]),
         width: interpolate(m, [0, 1], [1920, 420]), height: interpolate(m, [0, 1], [1080, 66]),
         borderRadius: interpolate(m, [0, 1], [0, 14]),
