@@ -2,7 +2,20 @@ node_modules/
 out/
 .tmp/
 logs/
+# Media stays on the laptop, never in Git
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.flac
+*.m4a
 public/**/*.wav
 public/**/*.mp3
-*.mp4
+# narrate outputs
 *.narration/
+# user's local project files (laptop only)
+local-files/
+.gitignore.local-backup-*
+__pycache__/
+*.egg-info/
+.pytest_cache/
