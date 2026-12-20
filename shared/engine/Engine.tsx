@@ -5,7 +5,7 @@ import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
 import { C, col } from '../brand/palette';
 import { Character } from '../characters/Character';
-import { blendArms, blendExpr, blendMotion, blinkAt, ease as easeK, lookAround, motion as rigMotion } from '../motions/rig';
+import { blendArms, blendExpr, blendExprState, blendMotion, blinkAt, ease as easeK, lookAround, motion as rigMotion } from '../motions/rig';
 // @ts-ignore
 import { EXPRESSIONS } from '../characters/character.mjs';
 import { Background, BlackHole, Icon, W, H } from './primitives';
@@ -57,10 +57,14 @@ const ident = (el: El) =>
   el.t === 'char' ? 'char|' + el.who : el.t === 'bh' ? 'bh' : el.t === 'ship' ? 'ship|' + (el.who ?? '') : el.t === 'icon' ? 'icon|' + el.k : '';
 /** The property that sets an element's size, so it can grow or shrink while it moves. */
 const SIZE_KEY: Record<string, string> = { char: 'h', bh: 'r', ship: 's', icon: 's' };
-export type Morph = { x: number; y: number; size?: number; o: number };
-const endState = (e: El): Morph => {
+/** How an element looked at the end of the previous scene, so the next scene can carry on from it. */
+export type Morph = { x: number; y: number; size?: number; o: number; src?: El; srcSec?: number };
+export type SceneTiming = { t0: number; sec: number };
+const endState = (e: El, tm?: SceneTiming): Morph => {
   const k = SIZE_KEY[e.t];
-  return { x: kf(e.x, 1, W / 2), y: kf(e.y, 1, H / 2), size: k && e[k] !== undefined ? kf(e[k], 1, 0) : undefined, o: kf(e.opacity, 1, 1) };
+  const m: Morph = { x: kf(e.x, 1, W / 2), y: kf(e.y, 1, H / 2), size: k && e[k] !== undefined ? kf(e[k], 1, 0) : undefined, o: kf(e.opacity, 1, 1) };
+  if (e.t === 'char') { m.src = e; m.srcSec = tm?.sec ?? 10; }
+  return m;
 };
 const startXY = (e: El) => [kf(e.x, 0, W / 2), kf(e.y, 0, H / 2)];
 
@@ -69,7 +73,7 @@ const startXY = (e: El) => [kf(e.x, 0, W / 2), kf(e.y, 0, H / 2)];
  * cast member, black hole, ship or icon somewhere else glides (and resizes) from its old place
  * to its new one instead of cutting. Everything else crossfades.
  */
-export const continuity = (prev: SceneData | undefined, cur: SceneData, next: SceneData | undefined) => {
+export const continuity = (prev: SceneData | undefined, cur: SceneData, next: SceneData | undefined, prevTiming?: SceneTiming) => {
   const pair = (a: El[], b: El[]) => {
     // a: elements still on screen at the end of the earlier scene; b: elements there at the start of the later one
     const used = new Set<number>();
@@ -101,7 +105,7 @@ export const continuity = (prev: SceneData | undefined, cur: SceneData, next: Sc
       if (ai < 0) return;
       const [eb, i] = B[bi];
       carryIn[i] = true;
-      if (lastSig(A[ai][0]) !== sig(eb) || SIZE_KEY[eb.t]) morph[i] = endState(A[ai][0]);
+      if (lastSig(A[ai][0]) !== sig(eb) || SIZE_KEY[eb.t]) morph[i] = endState(A[ai][0], prevTiming);
     });
   }
   const carryOut: boolean[] = cur.els.map(() => false);
@@ -253,11 +257,11 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
     position: 'absolute', left: x, top: y, width: 0, height: 0, opacity: op,
     transform: `rotate(${rot}deg) scale(${sx * sc}, ${sy * sc})`, transformOrigin: '0 0', filter: filter || undefined,
   };
-  return <div style={style}>{el.t === 'char' ? drawChar(el, p, t, dur / fps, idx) : draw(el, p, t, lt, dur / fps)}</div>;
+  return <div style={style}>{el.t === 'char' ? drawChar(el, p, t, dur / fps, idx, morph, Math.max(0, frame) / fps) : draw(el, p, t, lt, dur / fps)}</div>;
 };
 
 /** Keyframed value with the previous value and the seconds since it changed (for smooth blends). */
-const stepWithPrev = (v: any, p: number, sceneSec: number, fallback: string) => {
+function stepWithPrev(v: any, p: number, sceneSec: number, fallback: string) {
   if (v === undefined || v === null) return { cur: fallback, prev: fallback, since: 99, start: 0, prevStart: 0 };
   if (!Array.isArray(v)) return { cur: v ?? fallback, prev: v ?? fallback, since: 99, start: 0, prevStart: 0 };
   let cur = fallback;
@@ -269,28 +273,61 @@ const stepWithPrev = (v: any, p: number, sceneSec: number, fallback: string) => 
 };
 
 /** A cast member driven by the rig: pose and expression blends, motion, blink, gaze. */
-function drawChar(el: El, p: number, t: number, sceneSec: number, idx: number) {
+/** Seconds over which limbs, faces and body motions ease from one state to the next. */
+const EXPR_BLEND = 0.5;
+const POSE_BLEND = 0.8;
+const MOTION_BLEND = 0.7;
+const ENTRY_BLEND = 0.9; // a carried-over cast member eases from how they stood at the end of the last scene
+
+/** The rig state of a cast member at one moment (exported for frame-by-frame checks). */
+export function charRig(el: El, p: number, t: number, sceneSec: number, entry?: Morph, inScene = 99) {
   const seed = [...String(el.who)].reduce((a, c) => a + c.charCodeAt(0), 0) % 97;
-  const ex = stepWithPrev(el.expr, p, sceneSec, 'neutral');
-  const kE = easeK(ex.since / 0.3);
-  const E = blendExpr(ex.prev, ex.cur, kE);
   const defPose = (e: string) => (EXPRESSIONS as any)[e]?.pose ?? 'relaxed';
+  const ex = stepWithPrev(el.expr, p, sceneSec, 'neutral');
+  const E = blendExpr(ex.prev, ex.cur, easeK(ex.since / EXPR_BLEND));
   const po = stepWithPrev(el.pose, p, sceneSec, '');
-  const poseCur = po.cur || defPose(ex.cur);
-  const posePrev = po.since === 99 ? poseCur : po.prev || defPose(ex.prev);
-  const base = blendArms(posePrev, poseCur, easeK(po.since / 0.4));
-  const mo = stepWithPrev(el.motion, p, sceneSec, 'idle');
-  const tm = p * sceneSec - mo.start;
-  // blend out of the previous motion over 0.35 s (no pops between gestures)
-  const rCur = rigMotion(mo.cur, tm, t, seed, base);
-  const r = mo.since < 0.35 && mo.prev !== mo.cur
-    ? blendMotion(rigMotion(mo.prev, p * sceneSec - mo.prevStart, t, seed, base), rCur, easeK(mo.since / 0.35))
-    : rCur;
+  let base;
+  if (po.since === 99 && !po.cur) {
+    // no pose keys: the arms follow the face's default pose, eased whenever the face changes
+    base = blendArms(defPose(ex.prev), defPose(ex.cur), easeK(ex.since / POSE_BLEND));
+  } else {
+    const poseCur = po.cur || defPose(ex.cur);
+    const posePrev = po.since === 99 ? poseCur : po.prev || defPose(ex.prev);
+    base = blendArms(posePrev, poseCur, easeK(po.since / POSE_BLEND));
+  }
+  // motions chain: each new motion eases in from whatever the body was doing at that moment,
+  // even if the previous change hasn't finished blending yet (no snaps on quick changes)
+  const now = p * sceneSec;
+  const keys: [number, string][] = Array.isArray(el.motion)
+    ? (el.motion as [number, string][]).filter(([a]) => a * sceneSec <= now + 1e-6).map(([a, m]) => [a * sceneSec, m ?? 'idle'])
+    : [[0, el.motion ?? 'idle']];
+  if (!keys.length) keys.push([0, 'idle']);
+  let first = 0;
+  for (let j = keys.length - 1; j > 0; j--) if (now - keys[j][0] >= MOTION_BLEND) { first = j; break; }
+  let r = rigMotion(keys[first][1], now - keys[first][0], t, seed, base);
+  for (let j = first + 1; j < keys.length; j++) {
+    r = blendMotion(r, rigMotion(keys[j][1], now - keys[j][0], t, seed, base), easeK((now - keys[j][0]) / MOTION_BLEND));
+  }
+  let Ef = E;
+  if (entry?.src && inScene < ENTRY_BLEND) {
+    // carry on exactly from the last scene (its body keeps doing what it was doing), then ease into this scene's
+    const sec = entry.srcSec ?? 10;
+    const A = charRig(entry.src, 1 + inScene / sec, t, sec);
+    const k = easeK(inScene / ENTRY_BLEND);
+    r = blendMotion(A.r, r, k);
+    Ef = blendExprState(A.E, E, k);
+  }
+  return { r, E: Ef, seed };
+}
+
+function drawChar(el: El, p: number, t: number, sceneSec: number, idx: number, entry?: Morph, inScene = 99) {
+  const { r, E, seed } = charRig(el, p, t, sceneSec, entry, inScene);
+  const Ef = E;
   const gaze: [number, number] = el.look ? el.look : [E.gaze[0] + lookAround(t, seed)[0], 0];
   const hh = kf(el.h, p, 300);
   return (
     <>
-      <Character who={el.who} height={hh} hat={el.hat ?? true} E={E} arms={r.arms} feet={r.feet ?? [[0, 0], [0, 0]]}
+      <Character who={el.who} height={hh} hat={el.hat ?? true} E={Ef} arms={r.arms} feet={r.feet ?? [[0, 0], [0, 0]]}
         gaze={gaze} blink={el.blink === false ? 0 : blinkAt(t, seed)} mouth={r.mouth}
         dx={r.dx} dy={r.dy} rot={r.rot} sx={r.sx} sy={r.sy} />
       {el.helmet && svgLayer(

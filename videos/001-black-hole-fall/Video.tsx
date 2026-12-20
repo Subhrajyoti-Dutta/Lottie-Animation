@@ -96,7 +96,9 @@ export const BlackHole001: React.FC = () => {
         const prev = i > 0 && !l.firstOfChapter ? byId[L[i - 1].id] : undefined;
         const nextInChapter = i + 1 < L.length && !L[i + 1].firstOfChapter;
         const next = nextInChapter ? byId[L[i + 1].id] : undefined;
-        const c = continuity(prev, cur, next);
+        const pl = prev ? L[i - 1] : undefined;
+        const prevTiming = pl ? { t0: (pl.from + startAtOf(pl)) / FPS, sec: (pl.len - startAtOf(pl)) / FPS } : undefined;
+        const c = continuity(prev, cur, next, prevTiming);
         const cPrev = prev ? continuity(i > 1 && !L[i - 1].firstOfChapter ? byId[L[i - 2].id] : undefined, prev, cur) : undefined;
         // how this scene arrives (plan in) and how it leaves (plan out)
         const pin = planTransition(prev, cur, c.carryIn, cPrev?.carryOut ?? []);

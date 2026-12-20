@@ -70,6 +70,15 @@ export const blendExpr = (a: string, b: string, k: number) => {
   };
 };
 
+/** Blend two already-blended expression states (used when a cast member carries into a new scene). */
+export const blendExprState = (A: ReturnType<typeof blendExpr>, B: ReturnType<typeof blendExpr>, k: number): ReturnType<typeof blendExpr> => ({
+  lid: [lerp(A.lid[0], B.lid[0], k), lerp(A.lid[1], B.lid[1], k)],
+  low: lerp(A.low, B.low, k), ang: lerp(A.ang, B.ang, k), eye: lerp(A.eye, B.eye, k), pupil: lerp(A.pupil, B.pupil, k),
+  gaze: lv(A.gaze as V, B.gaze as V, k),
+  brow: [0, 1].map((i) => [lerp(A.brow[i][0], B.brow[i][0], k), lerp(A.brow[i][1], B.brow[i][1], k)]),
+  sparkle: k < 0.5 ? A.sparkle : B.sparkle, mouth: k < 0.5 ? A.mouth : B.mouth,
+});
+
 const hash = (i: number, k = 1) => {
   const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
   return v - Math.floor(v);
@@ -102,6 +111,10 @@ export type MotionName =
  * Body + limb motion layered over a base arm pose.
  * t = seconds since the motion started, T = absolute seconds (for idle layers).
  */
+/** Smooth 0..1..0 pulse with the same rhythm as |sin(w t)| but no hard corner at the bottom. */
+const pulse = (x: number) => (1 - Math.cos(2 * x)) / 2;
+/** Eases a motion in over its first `d` seconds so limbs never start at full speed. */
+const ramp = (t: number, d = 0.5) => ease(t / d);
 export const motion = (name: string, t: number, T: number, seed: number, base: [Arm, Arm]): Partial<RigState> & { arms: [Arm, Arm] } => {
   const arms = base.map((a) => ({ ...a, c: [...a.c] as V, h: [...a.h] as V })) as [Arm, Arm];
   const breathe = Math.sin(T * 2.2 + seed);
@@ -132,21 +145,21 @@ export const motion = (name: string, t: number, T: number, seed: number, base: [
     }
     case 'wave': {
       // right hand waves side to side, body sways with it
-      const w = Math.sin(t * 9);
-      arms[1].h[0] += w * 16; arms[1].c[0] += w * 6; arms[1].h[1] += Math.abs(w) * 4;
+      const w = Math.sin(t * 6) * ramp(t, 0.6);
+      arms[1].h[0] += w * 16; arms[1].c[0] += w * 6; arms[1].h[1] += pulse(t * 3) * 4 * ramp(t, 0.6);
       sway(0);
       out.rot = w * 2.5;
       break;
     }
     case 'point': {
-      const j = Math.sin(t * 6) * 3;
+      const j = Math.sin(t * 3.5) * 3 * ramp(t);
       arms[1].h[0] += j; arms[1].h[1] += j * 0.5;
       sway(0);
       out.rot = 3;
       break;
     }
     case 'shrug': {
-      const k = Math.abs(Math.sin(t * 2.4));
+      const k = pulse(t * 1.8);
       arms[0].h[1] -= k * 12; arms[1].h[1] -= k * 12;
       out.dy = -k * 6;
       out.sy = 1 + k * 0.03;
@@ -154,27 +167,28 @@ export const motion = (name: string, t: number, T: number, seed: number, base: [
     }
     case 'shake': {
       // fear: fast tremble
-      out.dx = Math.sin(t * 55) * 3.5;
-      out.rot = Math.sin(t * 47) * 1.5;
-      arms[0].h[0] += Math.sin(t * 60) * 3; arms[1].h[0] += Math.sin(t * 58 + 1) * 3;
+      const r = ramp(t, 0.4);
+      out.dx = Math.sin(t * 30) * 2.5 * r;
+      out.rot = Math.sin(t * 26) * 1.2 * r;
+      arms[0].h[0] += Math.sin(t * 28) * 2 * r; arms[1].h[0] += Math.sin(t * 27 + 1) * 2 * r;
       break;
     }
     case 'jump':
     case 'celebrate':
     case 'cheer': {
       // crouch, leap, land with squash; repeats every 0.9 s
-      const ph = (t % 0.9) / 0.9;
+      const ph = (t % 1.1) / 1.1;
       let h = 0;
       let sq = 0;
       if (ph < 0.2) sq = Math.sin((ph / 0.2) * Math.PI) * 0.12; // crouch
       else if (ph < 0.8) h = Math.sin(((ph - 0.2) / 0.6) * Math.PI); // airborne
       else sq = Math.sin(((ph - 0.8) / 0.2) * Math.PI) * 0.1; // land
-      out.dy = -h * (name === 'jump' ? 70 : 50);
+      out.dy = -h * (name === 'jump' ? 56 : 42) * ramp(t, 0.3);
       out.sy = 1 - sq + h * 0.06;
       out.sx = 1 + sq * 0.8 - h * 0.03;
       out.feet = [[-h * 6, -h * 10], [h * 6, -h * 10]];
       if (name !== 'jump') {
-        const w = Math.sin(t * 12);
+        const w = Math.sin(t * 7) * ramp(t);
         arms[0].h[0] += w * 8; arms[1].h[0] -= w * 8;
       }
       break;
@@ -182,16 +196,16 @@ export const motion = (name: string, t: number, T: number, seed: number, base: [
     case 'walk':
     case 'hop': {
       // walk-hop: legs alternate, body bobs, arms swing opposite
-      const ph = t * (name === 'hop' ? 7 : 8);
-      const st = Math.sin(ph);
+      const ph = t * (name === 'hop' ? 6 : 6.5);
+      const st = Math.sin(ph) * ramp(t, 0.3);
       out.feet = [[st * 14, -Math.max(0, Math.cos(ph)) * 12], [-st * 14, -Math.max(0, -Math.cos(ph)) * 12]];
-      out.dy = -Math.abs(Math.cos(ph)) * (name === 'hop' ? 22 : 8);
+      out.dy = -pulse(ph + Math.PI / 2) * (name === 'hop' ? 22 : 8) * ramp(t, 0.3);
       arms[0].h[0] -= st * 10; arms[1].h[0] -= st * 10;
       out.rot = st * 2;
       break;
     }
     case 'bounce': {
-      const b = Math.abs(Math.sin(t * 4 + seed));
+      const b = pulse(t * 3) * ramp(t);
       out.dy = -b * 22;
       out.sy = 1 + (b - 0.5) * 0.06;
       sway(0, 5); sway(1, 5);
@@ -199,7 +213,7 @@ export const motion = (name: string, t: number, T: number, seed: number, base: [
     }
     case 'talk': {
       sway(0, 5); sway(1, 7);
-      out.rot = Math.sin(t * 2.5) * 2;
+      out.rot = Math.sin(t * 2.5) * 2 * ramp(t);
       out.mouth = Math.sin(t * 17) > 0.1 ? 'dSmall' : Math.sin(t * 9) > 0 ? 'dSmile' : 'cuteClosed';
       break;
     }
@@ -210,8 +224,8 @@ export const motion = (name: string, t: number, T: number, seed: number, base: [
       break;
     }
     case 'nod': {
-      out.rot = Math.sin(t * 7) * 3;
-      out.dy = Math.abs(Math.sin(t * 7)) * 3;
+      out.rot = Math.sin(t * 5) * 3 * ramp(t, 0.4);
+      out.dy = pulse(t * 5) * 3 * ramp(t, 0.4);
       sway(0); sway(1);
       break;
     }
@@ -228,9 +242,10 @@ export const motion = (name: string, t: number, T: number, seed: number, base: [
     }
     case 'swim': {
       // floating in space: arms paddle in turn, legs kick, body rolls gently
-      const ph = t * 4.2;
-      arms[0].h[1] += Math.sin(ph) * 22; arms[0].h[0] -= Math.cos(ph) * 10;
-      arms[1].h[1] += Math.sin(ph + Math.PI) * 22; arms[1].h[0] += Math.cos(ph + Math.PI) * 10;
+      const ph = t * 3.2;
+      const r = ramp(t, 0.8);
+      arms[0].h[1] += Math.sin(ph) * 22 * r; arms[0].h[0] -= (Math.cos(ph) - 1) * 10 * r;
+      arms[1].h[1] += Math.sin(ph + Math.PI) * 22 * r; arms[1].h[0] += (Math.cos(ph + Math.PI) + 1) * 10 * r;
       out.feet = [[Math.sin(ph * 1.3) * 10, -8 + Math.cos(ph * 1.3) * 8], [-Math.sin(ph * 1.3) * 10, -8 - Math.cos(ph * 1.3) * 8]];
       out.rot = Math.sin(t * 1.4 + seed) * 10;
       out.dy = Math.sin(t * 2.1 + seed) * 12;
@@ -238,10 +253,13 @@ export const motion = (name: string, t: number, T: number, seed: number, base: [
     }
     case 'excite': {
       // quick happy wiggle on the spot: small bounces, arms flap, body rocks
-      const b = Math.abs(Math.sin(t * 7));
-      out.dy = -b * 14; out.sy = 1 + (b - 0.5) * 0.05;
-      arms[0].h[1] -= b * 14; arms[1].h[1] -= b * 14;
-      out.rot = Math.sin(t * 7) * 4;
+      const r = ramp(t);
+      const b = pulse(t * 4.5) * r;
+      out.dy = -b * 14; out.sy = 1 + (b - 0.5 * r) * 0.05;
+      // arms follow the body a beat later (follow-through), never snapping
+      const fb = pulse(t * 4.5 - 0.5) * r;
+      arms[0].h[1] -= fb * 14; arms[1].h[1] -= fb * 14;
+      out.rot = Math.sin(t * 4.5) * 4 * r;
       break;
     }
     case 'slow': {
