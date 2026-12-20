@@ -191,10 +191,26 @@ export const mix = (cues: Cue[], fps: number): Played[] => {
   return out;
 };
 
-/** 0..1 for each frame: 1 while the narrator talks (smoothed over 0.3 s). */
+/**
+ * House rule: the music only swells in a pause longer than this. Shorter pauses
+ * (between sentences and paragraphs) keep it ducked under the voice.
+ */
+export const MUSIC_SWELL_MIN_GAP_SEC = 2.5;
+/** Seconds the music takes to rise into a long pause and to settle back before the voice. */
+const SWELL_RAMP_SEC = 0.8;
+
+/** 0..1 for each frame: 1 while the narrator talks or pauses briefly, 0 only inside long pauses. */
 const speechCurve = (timing: Timing, fps: number) => {
-  const spans = timing.paragraphs.flatMap((p) => p.sentences.map((s) => [s.start * fps, s.end * fps] as const));
-  const ramp = 0.3 * fps;
+  const raw = timing.paragraphs.flatMap((p) => p.sentences.map((s) => [s.start * fps, s.end * fps] as [number, number]))
+    .sort((x, y) => x[0] - y[0]);
+  // bridge every pause shorter than the threshold, so only long pauses are left open
+  const spans: [number, number][] = [];
+  for (const sp of raw) {
+    const last = spans[spans.length - 1];
+    if (last && sp[0] - last[1] < MUSIC_SWELL_MIN_GAP_SEC * fps) last[1] = Math.max(last[1], sp[1]);
+    else spans.push([...sp]);
+  }
+  const ramp = SWELL_RAMP_SEC * fps;
   return (frame: number) => {
     let v = 0;
     for (const [a, b] of spans) {

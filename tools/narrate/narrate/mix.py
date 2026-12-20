@@ -34,9 +34,50 @@ def normalise(src: Path, dst: Path, mix: dict) -> dict:
     return m
 
 
-def duck_music(voice: Path, music: Path, dst: Path, mix: dict, duration: float) -> None:
-    """Loop/trim the music to the narration, level it, duck it under the voice."""
+def swell_gaps(spans: list[tuple[float, float]], duration: float, min_gap: float) -> list[tuple[float, float]]:
+    """Pauses longer than ``min_gap`` seconds (including before the first and after the last
+    sentence). Only these let the music rise; shorter pauses keep it ducked."""
+    gaps, t = [], 0.0
+    for a, b in sorted(spans):
+        if a - t > min_gap:
+            gaps.append((t, a))
+        t = max(t, b)
+    if duration - t > min_gap:
+        gaps.append((t, duration))
+    return gaps
+
+
+def music_gain_expr(gaps: list[tuple[float, float]], duck_db: float, ramp: float) -> str:
+    """ffmpeg volume expression: ``duck_db`` under the voice, 0 dB inside long pauses,
+    with ``ramp`` second eased rises and falls that stay inside the pause."""
+    duck = 10 ** (duck_db / 20)
+    if not gaps:
+        return f"{duck:.5f}"
+    parts = []
+    for a, b in gaps:
+        r = min(ramp, (b - a) / 2)
+        # trapezoid: rise over [a, a+r], hold, fall over [b-r, b]
+        parts.append(f"clip(min((t-{a:.3f})/{r:.3f},({b:.3f}-t)/{r:.3f}),0,1)")
+    up = "max(" + ",".join(parts) + ")" if len(parts) > 1 else parts[0]
+    # max() in ffmpeg takes two arguments: fold the list
+    if len(parts) > 2:
+        up = parts[0]
+        for q in parts[1:]:
+            up = f"max({up},{q})"
+    return f"{duck:.5f}+(1-{duck:.5f})*{up}"
+
+
+def duck_music(voice: Path, music: Path, dst: Path, mix: dict, duration: float,
+               spans: list[tuple[float, float]] | None = None) -> None:
+    """Loop/trim the music to the narration, level it, and keep it ducked under the voice.
+    With sentence ``spans`` the music only rises in pauses longer than
+    ``mix['music_swell_min_gap']`` (default 2.5 s); without them a sidechain compressor ducks it."""
     sr = mix["sample_rate"]
+    if spans is not None:
+        gaps = swell_gaps(spans, duration, float(mix.get("music_swell_min_gap", 2.5)))
+        expr = music_gain_expr(gaps, float(mix.get("music_duck_db", -14.0)), float(mix.get("music_swell_ramp", 0.8)))
+        _mix_with_envelope(voice, music, dst, mix, duration, expr)
+        return
     music_channels = A.channel_count(music)
     fade_start = max(0.0, duration - float(mix["music_fade_out"]))
     graph = (
@@ -73,3 +114,22 @@ def check(path: Path, mix: dict, sr: int) -> dict:
         warnings.append(f"loudness {stats['integrated_lufs']} LUFS is off target {mix['target_lufs']}")
     stats["warnings"] = warnings
     return stats
+
+
+def _mix_with_envelope(voice: Path, music: Path, dst: Path, mix: dict, duration: float, expr: str) -> None:
+    sr = mix["sample_rate"]
+    music_channels = A.channel_count(music)
+    fade_start = max(0.0, duration - float(mix["music_fade_out"]))
+    graph = (
+        f"[1:a]aresample={sr},aformat=channel_layouts=stereo|mono,"
+        f"pan=stereo|c0=c0|c1=c{'1' if music_channels > 1 else '0'},"
+        f"loudnorm=I={mix['music_lufs']}:TP=-3:LRA=11,aresample={sr},"
+        f"atrim=0:{duration:.3f},asetpts=N/SR/TB,"
+        f"volume=eval=frame:volume='{expr}',"
+        f"afade=t=out:st={fade_start:.3f}:d={mix['music_fade_out']}[music];"
+        f"[0:a][music]amix=inputs=2:duration=first:normalize=0,"
+        f"alimiter=limit={10 ** (mix['true_peak_db'] / 20):.4f}:level=false:latency=1[out]"
+    )
+    A.run_ffmpeg(["-y", "-i", str(voice), "-stream_loop", "-1", "-i", str(music),
+                  "-filter_complex", graph, "-map", "[out]", "-ar", str(sr),
+                  "-c:a", "pcm_s24le", "-t", f"{duration:.3f}", str(dst)])

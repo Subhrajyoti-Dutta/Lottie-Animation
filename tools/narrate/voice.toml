@@ -62,6 +62,10 @@ lra = 11.0
 sample_rate = 48000
 # Background music (pass --music FILE).
 music_lufs = -30.0     # music level before ducking
+music_duck_db = -14.0  # music level under the voice and in short pauses
+music_swell_min_gap = 2.5  # house rule: music rises only in pauses longer than this (seconds)
+music_swell_ramp = 0.8     # seconds to rise into / settle out of a long pause
+# Fallback only (used when no sentence timing is available):
 duck_threshold = 0.03  # voice level that starts ducking (0 to 1)
 duck_ratio = 8.0
 duck_attack_ms = 20

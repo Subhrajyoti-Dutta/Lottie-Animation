@@ -177,7 +177,8 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         mixed = out / "mix.wav"
         log(f"Ducking {args.music.name} under the voice...")
-        duck_music(narration, args.music, mixed, mix, tl.duration)
+        spans = [(sn["start"], sn["end"]) for p in tl.paragraphs if not p["heading"] for sn in p["sentences"]]
+        duck_music(narration, args.music, mixed, mix, tl.duration, spans)
         files["mix"] = mixed.name
         report["checks"]["mix"] = check(mixed, mix, sr)
 
