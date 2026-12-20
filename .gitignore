@@ -2,6 +2,6 @@ node_modules/
 out/
 .tmp/
 logs/
+public/**/*.wav
+public/**/*.mp3
 *.mp4
-*.mov
-*.wav
