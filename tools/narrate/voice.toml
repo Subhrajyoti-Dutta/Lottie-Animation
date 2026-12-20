@@ -1,0 +1,69 @@
+# Narration settings for `narrate`.
+# Every key is optional: anything left out falls back to the default shown here.
+# `narrate` looks for voice.toml next to the script first, then in the current
+# folder, then here (tools/narrate/voice.toml). Use --config to pick a file.
+
+[tts]
+# Which text-to-speech backend to use. "edge" is the free Microsoft Edge
+# endpoint (no commercial licence). Add other backends in narrate/tts/.
+backend = "edge"
+voice = "en-US-BrianNeural"
+rate = "-12%"          # slower, calmer
+pitch = "+0Hz"         # default pitch
+volume = "+0%"
+# The best format the free Edge endpoint accepts. 48 kHz, 160 kbps and PCM
+# formats are refused. edge-tts hardcodes 48 kbps; narrate patches it.
+output_format = "audio-24khz-96kbitrate-mono-mp3"
+# Parallel requests to the TTS service. Keep this low to be polite.
+concurrency = 3
+retries = 3
+
+[pauses]
+# Silence in seconds. Edge adds almost nothing between paragraphs, so narrate
+# inserts real silence itself.
+sentence = 0.4         # minimum gap after a sentence (inside a paragraph)
+paragraph = 1.0        # gap after a paragraph (0.8 to 1.2 works well)
+chapter = 2.0          # gap before a new chapter (a markdown heading)
+lead_in = 0.5          # silence at the very start
+tail = 1.5             # silence at the very end
+
+[script]
+# Read headings aloud? Usually not: they are for you, not the viewer.
+speak_headings = false
+# If the file has a "---" line, ignore everything before the first one
+# (title block, cast list and other notes).
+skip_front_matter = true
+# Regexes removed from the text before it is spoken AND from subtitles.
+strip_patterns = [
+  '\s*\[S\d+(?:\s*[,;]\s*S?\d+)*\]',   # citation tags like [S1] or [S2, S7]
+  '\s*\((?:estimate|est\.)[^)]*\)',    # "(estimate)" labels, also "(estimate, ...)"
+]
+
+[enhance]
+# Resemble Enhance, used only with --release.
+# Paths go in env vars, not here:
+#   NARRATE_ENHANCE_VENV   the venv that has resemble-enhance installed
+#   NARRATE_ENHANCE_MODEL  the enhancer_stage2 model folder
+device = "cpu"
+mode = "full"          # "full" = denoise + enhance, "denoise" = denoise only
+nfe = 64               # solver steps (more = slower, slightly cleaner)
+solver = "midpoint"    # midpoint, rk4 or euler
+lambd = 0.9            # denoise strength before enhancement, 0 to 1
+tau = 0.5              # prior temperature, 0 to 1
+chunk_seconds = 6.0    # keeps peak RAM near 3.5 GB instead of 6.6 GB+
+crossfade_seconds = 0.25
+# Chunks this quiet are copied as silence instead of being enhanced.
+silence_dbfs = -60.0
+
+[mix]
+target_lufs = -16.0    # YouTube plays back around -14; -16 leaves headroom
+true_peak_db = -1.5
+lra = 11.0
+sample_rate = 48000
+# Background music (pass --music FILE).
+music_lufs = -30.0     # music level before ducking
+duck_threshold = 0.03  # voice level that starts ducking (0 to 1)
+duck_ratio = 8.0
+duck_attack_ms = 20
+duck_release_ms = 400
+music_fade_out = 3.0
