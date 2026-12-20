@@ -37,18 +37,22 @@ const step = <T,>(v: any, p: number, fallback: T): T => {
   return cur;
 };
 
-export const Scene: React.FC<{ data: SceneData; durationInFrames: number }> = ({ data, durationInFrames }) => {
-  const frame = useCurrentFrame();
+/** startAt: frames to wait (e.g. while a chapter card plays) before the scene's elements start. */
+export const Scene: React.FC<{ data: SceneData; durationInFrames: number; startAt?: number }> = ({ data, durationInFrames: total, startAt = 0 }) => {
+  const frame = useCurrentFrame() - startAt;
+  const durationInFrames = Math.max(1, total - startAt);
   const { fps } = useVideoConfig();
-  const p = Math.min(1, frame / Math.max(1, durationInFrames - 1));
-  const t = frame / fps;
+  const p = Math.max(0, Math.min(1, frame / Math.max(1, durationInFrames - 1)));
+  const t = (frame + startAt) / fps;
   const lens = data.lens ? kf(data.lens.map((v, i) => [i === 0 ? 0 : 1, v]), p) : 0;
   return (
     <div style={{ position: 'absolute', width: W, height: H, overflow: 'hidden' }}>
+     <div style={{ position: 'absolute', width: W, height: H, transform: `scale(${1 + 0.025 * p})`, transformOrigin: '50% 45%' }}>
       <Background t={t} stars={data.bg === 'space'} lens={lens} lensX={data.lensAt?.[0]} lensY={data.lensAt?.[1]} />
-      {data.els.map((el, i) => (
+      {frame >= 0 && data.els.map((el, i) => (
         <Element key={i} el={el} p={p} t={t} frame={frame} fps={fps} dur={durationInFrames} idx={i} />
       ))}
+     </div>
     </div>
   );
 };
@@ -60,12 +64,15 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
   const localFrame = frame - Math.round(at * dur);
   const lt = localFrame / fps; // seconds since this element appeared
   // entrance
-  const enter = el.enter ?? (el.t === 'char' ? 'pop' : 'fade');
+  const enter = el.enter ?? 'rise';
   let sc = 1;
   let op = 1;
-  if (enter === 'pop') sc = spring({ frame: localFrame, fps, config: { damping: 12, stiffness: 160 } });
-  if (enter === 'fade') op = interpolate(localFrame, [0, 10], [0, 1], clamp);
-  if (enter === 'stamp') sc = interpolate(localFrame, [0, 6, 9], [2.2, 0.92, 1], clamp);
+  let dy = 0;
+  // Smooth entrances only (no overshoot "pops"): rise-and-fade, fade, or a soft settle for stamps.
+  const k = interpolate(localFrame, [0, 14], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  if (enter === 'rise' || enter === 'pop') { op = k; dy = (1 - k) * 30; }
+  if (enter === 'fade') op = k;
+  if (enter === 'stamp') { op = k; sc = 1.25 - 0.25 * k; }
   // exit fade in the last 8 frames before `until`
   if (el.until !== undefined) {
     const endF = Math.round(until * dur);
@@ -74,7 +81,7 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
   op *= kf(el.opacity, p, 1);
   // position, with optional keyframes
   let x = kf(el.x, p, W / 2);
-  let y = kf(el.y, p, H / 2);
+  let y = kf(el.y, p, H / 2) + dy;
   let rot = kf(el.rot, p, 0);
   let sx = kf(el.scale, p, 1);
   let sy = sx;
@@ -180,7 +187,7 @@ function draw(el: El, p: number, t: number, lt: number): React.ReactNode {
       return text(`${el.prefix ?? ''}${n}${el.suffix ?? ''}`, { size: el.size ?? 110, color: el.color ?? 'lemon' });
     }
     case 'icon':
-      return <Icon k={el.k} s={el.s ?? 120} t={t} color={el.color} />;
+      return <Icon k={el.k} s={kf(el.s, p, 120)} t={t} color={el.color} />;
     case 'circle':
       return svgLayer(<circle r={kf(el.r, p, 50)} fill={el.fill ? col(el.fill) : 'none'} stroke={el.stroke ? col(el.stroke) : 'none'}
         strokeWidth={el.w ?? 4} strokeDasharray={el.dashed ? '18 14' : undefined} opacity={el.o ?? 1} />);

@@ -168,13 +168,13 @@
     "x": 960,
     "y": 80,
     "dx": 0,
-    "dy": 820,
+    "dy": 700,
     "color": "paper",
     "w": 6
    },
    {
     "t": "text",
-    "s": "BO'S STORY",
+    "s": "Bo's Story",
     "x": 480,
     "y": 150,
     "size": 64,
@@ -182,7 +182,7 @@
    },
    {
     "t": "text",
-    "s": "STELLA'S STORY",
+    "s": "Stella's Story",
     "x": 1440,
     "y": 150,
     "size": 64,
@@ -255,10 +255,10 @@
    },
    {
     "t": "text",
-    "s": "BOTH ARE TRUE",
+    "s": "Both Are True",
     "x": 960,
-    "y": 860,
-    "size": 70,
+    "y": 900,
+    "size": 80,
     "color": "lemon",
     "at": 0.7,
     "enter": "stamp"
@@ -271,7 +271,7 @@
   "els": [
    {
     "t": "text",
-    "s": "WHAT HAPPENS IF YOU FALL\nINTO A BLACK HOLE?",
+    "s": "What Happens If You Fall\nInto a Black Hole?",
     "x": 960,
     "y": 380,
     "size": 110,
@@ -379,7 +379,7 @@
    },
    {
     "t": "text",
-    "s": "NOT A HOLE",
+    "s": "Not a Hole",
     "x": 1250,
     "y": 200,
     "size": 80,
@@ -446,31 +446,8 @@
     "motion": "idle"
    },
    {
-    "t": "rect",
-    "x": 960,
-    "y": [
-     [
-      0,
-      -200
-     ],
-     [
-      0.5,
-      -200
-     ],
-     [
-      0.75,
-      300
-     ]
-    ],
-    "w": 700,
-    "h": 120,
-    "fill": "grid",
-    "stroke": "paper",
-    "at": 0.4
-   },
-   {
     "t": "text",
-    "s": "THE SUN: 1.4 million km",
+    "s": "The Sun: 1.4 million km",
     "x": 960,
     "y": 130,
     "size": 64,
@@ -479,7 +456,7 @@
    },
    {
     "t": "text",
-    "s": "SQUEEZED TO 6 km",
+    "s": "Squeezed to 6 km",
     "x": 960,
     "y": 130,
     "size": 72,
@@ -624,7 +601,7 @@
    },
    {
     "t": "text",
-    "s": "NOTHING GETS OUT",
+    "s": "Nothing Gets Out",
     "x": 960,
     "y": 860,
     "size": 64,
@@ -659,7 +636,7 @@
    },
    {
     "t": "text",
-    "s": "EARTH: 12,742 km",
+    "s": "Earth: 12,742 km",
     "x": 960,
     "y": 140,
     "size": 64,
@@ -668,7 +645,7 @@
    },
    {
     "t": "text",
-    "s": "A MARBLE: under 2 cm",
+    "s": "A Marble: under 2 cm",
     "x": 960,
     "y": 140,
     "size": 72,
@@ -725,7 +702,7 @@
    },
    {
     "t": "text",
-    "s": "EVENT HORIZON",
+    "s": "Event Horizon",
     "x": 960,
     "y": 140,
     "size": 70,
@@ -791,20 +768,11 @@
     "at": 0.6
    },
    {
-    "t": "arrow",
-    "x": 760,
-    "y": 480,
-    "dx": 120,
-    "dy": 0,
-    "color": "red",
-    "at": 0.75
-   },
-   {
     "t": "text",
-    "s": "can't",
-    "x": 700,
-    "y": 420,
-    "size": 44,
+    "s": "can't escape",
+    "x": 960,
+    "y": 480,
+    "size": 40,
     "color": "red",
     "at": 0.75
    }
@@ -817,7 +785,7 @@
    {
     "t": "timeline",
     "x": 960,
-    "y": 300,
+    "y": 260,
     "marks": [
      {
       "year": 1916,
@@ -843,6 +811,18 @@
     "expr": "thinking",
     "pose": "chin",
     "at": 0.2
+   },
+   {
+    "t": "text",
+    "s": "Karl Schwarzschild (1916)",
+    "x": 800,
+    "y": 900,
+    "size": 34,
+    "color": "ink",
+    "bg": "lemon",
+    "font": "body",
+    "at": 0.25,
+    "w": 700
    },
    {
     "t": "cap",
@@ -895,7 +875,7 @@
    {
     "t": "timeline",
     "x": 960,
-    "y": 160,
+    "y": 230,
     "marks": [
      {
       "year": 1916
@@ -954,18 +934,11 @@
    {
     "t": "timeline",
     "x": 960,
-    "y": 160,
+    "y": 230,
     "marks": [
      {
-      "year": 1916
-     },
-     {
-      "year": 2015
-     },
-     {
       "year": 2019,
-      "label": "M87*",
-      "at": 0.0
+      "label": "M87*"
      },
      {
       "year": 2022,
@@ -1141,7 +1114,7 @@
    },
    {
     "t": "text",
-    "s": "CHOOSE YOUR\nBLACK HOLE",
+    "s": "Choose Your\nBlack Hole",
     "x": 1250,
     "y": 300,
     "size": 56,
@@ -1149,7 +1122,7 @@
    },
    {
     "t": "text",
-    "s": "SMALL",
+    "s": "Small",
     "x": 1080,
     "y": 520,
     "size": 64,
@@ -1157,7 +1130,7 @@
    },
    {
     "t": "text",
-    "s": "GIANT",
+    "s": "Giant",
     "x": 1420,
     "y": 520,
     "size": 64,
@@ -1235,7 +1208,7 @@
    },
    {
     "t": "text",
-    "s": "STELLAR BLACK HOLE",
+    "s": "Stellar Black Hole",
     "x": 960,
     "y": 160,
     "size": 70,
@@ -1267,23 +1240,23 @@
    {
     "t": "bh",
     "x": 960,
-    "y": 520,
-    "r": 300,
+    "y": 560,
+    "r": 260,
     "lens": false
    },
    {
     "t": "row",
     "x": 960,
-    "y": 520,
+    "y": 560,
     "n": 18,
-    "r": 17,
-    "gap": 33,
+    "r": 14,
+    "gap": 28,
     "at": 0.55,
     "rate": 10
    },
    {
     "t": "text",
-    "s": "SAGITTARIUS A*",
+    "s": "Sagittarius A*",
     "x": 960,
     "y": 110,
     "size": 70,
@@ -1294,7 +1267,7 @@
     "from": 0,
     "to": 4000000,
     "x": 960,
-    "y": 190,
+    "y": 200,
     "suffix": " Suns",
     "prefix": "",
     "dec": 0,
@@ -1307,7 +1280,7 @@
     "t": "text",
     "s": "25 million km across",
     "x": 960,
-    "y": 900,
+    "y": 920,
     "size": 52,
     "color": "lemon",
     "at": 0.4
@@ -1316,7 +1289,7 @@
     "t": "badge",
     "s": "estimate",
     "x": 1320,
-    "y": 900,
+    "y": 920,
     "at": 0.6
    },
    {
@@ -1336,7 +1309,7 @@
    {
     "t": "circle",
     "x": 960,
-    "y": 490,
+    "y": 540,
     "r": [
      [
       0,
@@ -1344,7 +1317,7 @@
      ],
      [
       0.4,
-      370
+      330
      ]
     ],
     "fill": "deep",
@@ -1354,15 +1327,15 @@
    {
     "t": "orbits",
     "x": 960,
-    "y": 490,
-    "k": 60,
+    "y": 540,
+    "k": 55,
     "at": 0.45
    },
    {
     "t": "text",
     "s": "M87*: 6.5 billion Suns",
     "x": 960,
-    "y": 100,
+    "y": 120,
     "size": 64,
     "color": "lemon"
    },
@@ -1407,7 +1380,7 @@
    },
    {
     "t": "text",
-    "s": "CHOOSE YOUR\nBLACK HOLE",
+    "s": "Choose Your\nBlack Hole",
     "x": 1250,
     "y": 300,
     "size": 56,
@@ -1415,7 +1388,7 @@
    },
    {
     "t": "text",
-    "s": "SMALL",
+    "s": "Small",
     "x": 1080,
     "y": 520,
     "size": 64,
@@ -1423,7 +1396,7 @@
    },
    {
     "t": "text",
-    "s": "GIANT",
+    "s": "Giant",
     "x": 1420,
     "y": 520,
     "size": 64,
@@ -1462,7 +1435,7 @@
     "t": "text",
     "s": "?",
     "x": 1080,
-    "y": 640,
+    "y": 760,
     "size": 90,
     "color": "lemon",
     "at": 0.35,
@@ -1472,7 +1445,7 @@
     "t": "text",
     "s": "?",
     "x": 1420,
-    "y": 640,
+    "y": 760,
     "size": 90,
     "color": "lemon",
     "at": 0.45,
@@ -1596,7 +1569,7 @@
   "els": [
    {
     "t": "text",
-    "s": "TIDAL FORCE",
+    "s": "Tidal Force",
     "x": 960,
     "y": 150,
     "size": 90,
@@ -1733,7 +1706,7 @@
    },
    {
     "t": "text",
-    "s": "SPAGHETTIFICATION",
+    "s": "Spaghettification",
     "x": 960,
     "y": 140,
     "size": 92,
@@ -1790,7 +1763,7 @@
    },
    {
     "t": "text",
-    "s": "GIANT = GENTLE",
+    "s": "Giant = Gentle",
     "x": 960,
     "y": 160,
     "size": 90,
@@ -1844,7 +1817,7 @@
    },
    {
     "t": "text",
-    "s": "NASA SIMULATION, 2024",
+    "s": "NASA Simulation, 2024",
     "x": 960,
     "y": 140,
     "size": 70,
@@ -1853,11 +1826,23 @@
    {
     "t": "char",
     "who": "reggie",
-    "x": 1700,
+    "x": 1680,
     "y": 860,
     "h": 300,
     "expr": "amazed",
-    "at": 0.55
+    "at": 0.15
+   },
+   {
+    "t": "text",
+    "s": "Jeremy Schnittman, NASA",
+    "x": 1640,
+    "y": 900,
+    "size": 34,
+    "color": "ink",
+    "bg": "lemon",
+    "font": "body",
+    "at": 0.2,
+    "w": 700
    },
    {
     "t": "cap",
@@ -2133,7 +2118,7 @@
   "els": [
    {
     "t": "text",
-    "s": "TIME RUNS SLOWER NEAR GRAVITY",
+    "s": "Time Runs Slower Near Gravity",
     "x": 960,
     "y": 140,
     "size": 64,
@@ -2259,7 +2244,7 @@
    },
    {
     "t": "text",
-    "s": "36 MINUTES YOUNGER",
+    "s": "36 Minutes Younger",
     "x": 1300,
     "y": 860,
     "size": 72,
@@ -2314,16 +2299,16 @@
    {
     "t": "bh",
     "x": 960,
-    "y": 640,
-    "r": 300,
+    "y": 600,
+    "r": 240,
     "lens": false
    },
    {
     "t": "char",
     "who": "stella",
     "x": 960,
-    "y": 470,
-    "h": 220,
+    "y": 370,
+    "h": 200,
     "expr": "happy",
     "pose": "wave",
     "helmet": true,
@@ -2353,8 +2338,8 @@
    {
     "t": "scope",
     "x": 960,
-    "y": 470,
-    "r": 360
+    "y": 420,
+    "r": 380
    },
    {
     "t": "char",
@@ -2382,16 +2367,16 @@
    {
     "t": "bh",
     "x": 960,
-    "y": 640,
-    "r": 300,
+    "y": 600,
+    "r": 240,
     "lens": false
    },
    {
     "t": "char",
     "who": "stella",
     "x": 960,
-    "y": 470,
-    "h": 220,
+    "y": 370,
+    "h": 200,
     "expr": "happy",
     "pose": "wave",
     "helmet": true,
@@ -2401,7 +2386,7 @@
    },
    {
     "t": "text",
-    "s": "FROZEN STAR",
+    "s": "Frozen Star",
     "x": 960,
     "y": 160,
     "size": 110,
@@ -2425,16 +2410,16 @@
    {
     "t": "bh",
     "x": 960,
-    "y": 640,
-    "r": 300,
+    "y": 600,
+    "r": 240,
     "lens": false
    },
    {
     "t": "char",
     "who": "stella",
     "x": 960,
-    "y": 470,
-    "h": 220,
+    "y": 370,
+    "h": 200,
     "expr": "happy",
     "pose": "wave",
     "helmet": true,
@@ -2457,7 +2442,7 @@
    },
    {
     "t": "text",
-    "s": "FROZEN FOREVER?",
+    "s": "Frozen Forever?",
     "x": 960,
     "y": 160,
     "size": 90,
@@ -2466,7 +2451,7 @@
    },
    {
     "t": "text",
-    "s": "MYTH",
+    "s": "Myth",
     "x": 960,
     "y": 170,
     "size": 120,
@@ -2479,7 +2464,7 @@
     "t": "text",
     "s": "giant black hole: fades in minutes",
     "x": 960,
-    "y": 860,
+    "y": 930,
     "size": 44,
     "color": "paper",
     "at": 0.65
@@ -2488,14 +2473,14 @@
     "t": "badge",
     "s": "estimate",
     "x": 1440,
-    "y": 860,
+    "y": 930,
     "at": 0.65
    },
    {
     "t": "text",
     "s": "small black hole: a fraction of a second",
     "x": 960,
-    "y": 930,
+    "y": 995,
     "size": 44,
     "color": "paper",
     "at": 0.8
@@ -2604,7 +2589,7 @@
    },
    {
     "t": "text",
-    "s": "POINT OF NO RETURN",
+    "s": "Point of No Return",
     "x": 960,
     "y": [
      [
@@ -2645,7 +2630,7 @@
   "els": [
    {
     "t": "text",
-    "s": "OUTSIDE",
+    "s": "Outside",
     "x": 520,
     "y": 150,
     "size": 64,
@@ -2653,7 +2638,7 @@
    },
    {
     "t": "text",
-    "s": "INSIDE",
+    "s": "Inside",
     "x": 1400,
     "y": 150,
     "size": 64,
@@ -2796,7 +2781,7 @@
    },
    {
     "t": "text",
-    "s": "TOMORROW",
+    "s": "Tomorrow",
     "x": 1400,
     "y": 680,
     "size": 52,
@@ -3021,7 +3006,7 @@
    },
    {
     "t": "text",
-    "s": "MYTH",
+    "s": "Myth",
     "x": 1250,
     "y": 420,
     "size": 120,
@@ -3081,7 +3066,7 @@
    },
    {
     "t": "text",
-    "s": "SINGULARITY",
+    "s": "Singularity",
     "x": 1150,
     "y": 120,
     "size": 80,
@@ -3146,9 +3131,9 @@
    },
    {
     "t": "text",
-    "s": "EQUATION BREAKS",
+    "s": "Equation Breaks",
     "x": 1150,
-    "y": 640,
+    "y": 760,
     "size": 70,
     "color": "red",
     "enter": "stamp",
@@ -3186,7 +3171,7 @@
   "els": [
    {
     "t": "text",
-    "s": "NOT SPINNING",
+    "s": "Not Spinning",
     "x": 520,
     "y": 150,
     "size": 56,
@@ -3194,7 +3179,7 @@
    },
    {
     "t": "text",
-    "s": "SPINNING",
+    "s": "Spinning",
     "x": 1400,
     "y": 150,
     "size": 56,
@@ -3335,7 +3320,7 @@
    },
    {
     "t": "text",
-    "s": "NOBODY KNOWS. YET.",
+    "s": "Nobody Knows. Yet.",
     "x": 960,
     "y": 200,
     "size": 96,
@@ -3351,7 +3336,7 @@
    {
     "t": "timeline",
     "x": 960,
-    "y": 140,
+    "y": 230,
     "marks": [
      {
       "year": 1916
@@ -3366,15 +3351,15 @@
    {
     "t": "bh",
     "x": 960,
-    "y": 560,
+    "y": 580,
     "r": [
      [
       0,
-      150
+      140
      ],
      [
       1,
-      130
+      120
      ]
     ],
     "lens": false
@@ -3382,18 +3367,40 @@
    {
     "t": "hawking",
     "x": 960,
-    "y": 560,
-    "r": 170,
+    "y": 580,
+    "r": 160,
     "at": 0.2
    },
    {
     "t": "text",
     "s": "never observed",
     "x": 960,
-    "y": 900,
+    "y": 820,
     "size": 52,
     "color": "paper",
     "at": 0.75
+   },
+   {
+    "t": "char",
+    "who": "ollie",
+    "x": 1600,
+    "y": 860,
+    "h": 280,
+    "expr": "thinking",
+    "pose": "point",
+    "at": 0.05
+   },
+   {
+    "t": "text",
+    "s": "Stephen Hawking (1974)",
+    "x": 1600,
+    "y": 900,
+    "size": 34,
+    "color": "ink",
+    "bg": "lemon",
+    "font": "body",
+    "at": 0.1,
+    "w": 700
    },
    {
     "t": "cap",
@@ -3497,7 +3504,7 @@
    },
    {
     "t": "text",
-    "s": "LOST?",
+    "s": "Lost?",
     "x": 450,
     "y": 400,
     "size": 64,
@@ -3516,7 +3523,7 @@
    },
    {
     "t": "text",
-    "s": "ESCAPED?",
+    "s": "Escaped?",
     "x": 1470,
     "y": 380,
     "size": 64,
@@ -3563,12 +3570,64 @@
    },
    {
     "t": "text",
-    "s": "FIREWALL?",
+    "s": "Firewall?",
     "x": 960,
     "y": 110,
     "size": 90,
     "color": "tangerine",
     "at": 0.3
+   },
+   {
+    "t": "char",
+    "who": "bo",
+    "x": 180,
+    "y": 880,
+    "h": 170,
+    "expr": "thinking",
+    "at": 0.05,
+    "id": "ampsbo"
+   },
+   {
+    "t": "char",
+    "who": "kiki",
+    "x": 330,
+    "y": 880,
+    "h": 170,
+    "expr": "thinking",
+    "at": 0.05,
+    "id": "ampskiki"
+   },
+   {
+    "t": "char",
+    "who": "ollie",
+    "x": 480,
+    "y": 880,
+    "h": 170,
+    "expr": "thinking",
+    "at": 0.05,
+    "id": "ampsollie"
+   },
+   {
+    "t": "char",
+    "who": "tess",
+    "x": 630,
+    "y": 880,
+    "h": 170,
+    "expr": "thinking",
+    "at": 0.05,
+    "id": "ampstess"
+   },
+   {
+    "t": "text",
+    "s": "Four physicists, 2012",
+    "x": 405,
+    "y": 920,
+    "size": 34,
+    "color": "ink",
+    "bg": "lemon",
+    "font": "body",
+    "at": 0.1,
+    "w": 700
    },
    {
     "t": "char",
@@ -3642,9 +3701,9 @@
    },
    {
     "t": "text",
-    "s": "IDEA, NOT DISCOVERY",
+    "s": "Idea, not Discovery",
     "x": 960,
-    "y": 200,
+    "y": 880,
     "size": 90,
     "color": "lemon",
     "enter": "stamp",
@@ -3682,13 +3741,13 @@
     "x": 960,
     "y": 80,
     "dx": 0,
-    "dy": 820,
+    "dy": 640,
     "color": "paper",
     "w": 6
    },
    {
     "t": "text",
-    "s": "BO SAW",
+    "s": "Bo Saw",
     "x": 480,
     "y": 140,
     "size": 60,
@@ -3696,7 +3755,7 @@
    },
    {
     "t": "text",
-    "s": "STELLA FELT",
+    "s": "Stella Felt",
     "x": 1440,
     "y": 140,
     "size": 60,
@@ -3778,9 +3837,9 @@
    },
    {
     "t": "text",
-    "s": "BOTH TRUE",
+    "s": "Both True",
     "x": 960,
-    "y": 800,
+    "y": 860,
     "size": 90,
     "color": "lemon",
     "at": 0.65,
@@ -3843,7 +3902,7 @@
    },
    {
     "t": "text",
-    "s": "GRAVITY",
+    "s": "Gravity",
     "x": 600,
     "y": 260,
     "size": 56,
@@ -3851,7 +3910,7 @@
    },
    {
     "t": "text",
-    "s": "QUANTUM",
+    "s": "Quantum",
     "x": 1320,
     "y": 260,
     "size": 56,
@@ -3983,7 +4042,7 @@
    },
    {
     "t": "text",
-    "s": "NEXT: THE 2029 ASTEROID",
+    "s": "Next: the 2029 Asteroid",
     "x": 500,
     "y": 760,
     "size": 54,

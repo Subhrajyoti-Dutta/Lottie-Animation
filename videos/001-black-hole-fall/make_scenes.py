@@ -6,14 +6,31 @@ The scene list follows screenplay.md (S01..S58).
 import json, os
 
 def ch(who, x, y, h=320, expr='neutral', **k): return dict(t='char', who=who, x=x, y=y, h=h, expr=expr, **k)
-def tx(s, x=960, y=160, size=72, color='paper', **k): return dict(t='text', s=s, x=x, y=y, size=size, color=color, **k)
+SMALL = {'a', 'an', 'and', 'the', 'of', 'to', 'in', 'on', 'or', 'not', 'for', 'at', 'by', 'is'}
+KEEP = {"BO'S": "Bo's", "STELLA'S": "Stella's", 'TB': 'TB', 'M87*': 'M87*', 'A*': 'A*', 'NASA': 'NASA', '2029': '2029'}
+def title_case(s):
+    """Standing rule: Title Case headings. Turns ALL-CAPS words into Title Case."""
+    out = []
+    for i, w in enumerate(s.split(' ')):
+        core = w.strip('.,?!:')
+        if w in KEEP or core in KEEP: out.append(KEEP.get(w, w)); continue
+        if w == 'A' and i: out.append('a'); continue
+        if len(core) > 1 and core.isupper() and core.isalpha():
+            lw = w.lower()
+            w = lw if (i and core.lower() in SMALL) else lw[:1].upper() + lw[1:]
+        elif len(core) > 1 and core.endswith("'S") and core[:-2].isupper():
+            w = w[:1] + w[1:].lower()
+        out.append(w)
+    return ' '.join(out)
+def tx(s, x=960, y=160, size=72, color='paper', **k): return dict(t='text', s='\n'.join(title_case(l) for l in s.split('\n')), x=x, y=y, size=size, color=color, **k)
+def name_tag(s, x, y, at=0): return dict(t='text', s=s, x=x, y=y, size=34, color='ink', bg='lemon', font='body', at=at, w=700)
 def cap(s, at=0.1): return dict(t='cap', s='Source: ' + s, x=60, y=1000, at=at, until=min(1.0, at + 0.6))
 def badge(x, y, at=0, s='estimate'): return dict(t='badge', s=s, x=x, y=y, at=at)
 def bh(x=960, y=480, r=120, **k): return dict(t='bh', x=x, y=y, r=r, **k)
 def icon(k, x, y, s=120, **kw): return dict(t='icon', k=k, x=x, y=y, s=s, **kw)
 def counter(fr, to, x=960, y=200, suffix='', prefix='', dec=0, size=110, at=0, secs=2, color='lemon'):
     return dict(t='counter', **{'from': fr}, to=to, x=x, y=y, suffix=suffix, prefix=prefix, dec=dec, size=size, at=at, secs=secs, color=color)
-def stamp(s, x=960, y=420, at=0.3, color='red', size=120): return dict(t='text', s=s, x=x, y=y, size=size, color=color, enter='stamp', at=at, rot=-8)
+def stamp(s, x=960, y=420, at=0.3, color='red', size=120): return dict(t='text', s=title_case(s), x=x, y=y, size=size, color=color, enter='stamp', at=at, rot=-8)
 
 S = []
 def scene(id, els, bg='grid', **k): S.append(dict(id=id, bg=bg, els=els, **k))
@@ -36,11 +53,11 @@ scene('S03', [
     tx('???', 420, 200, 80, 'lemon', at=0.6),
 ], bg='space')
 scene('S04', [
-    dict(t='line', x=960, y=80, dx=0, dy=820, color='paper', w=6),
+    dict(t='line', x=960, y=80, dx=0, dy=700, color='paper', w=6),
     tx("BO'S STORY", 480, 150, 64, 'grape'), tx("STELLA'S STORY", 1440, 150, 64, 'flamingo', at=0.2),
     bh(480, 560, 90), ch('stella', 640, 560, 150, 'happy', pose='wave', helmet=True, hat=False, redshift=[[0, 0.2], [1, 0.8]], opacity=[[0, 1], [1, 0.3]]),
     bh(1440, 560, 90), ch('stella', 1440, [[0, 330], [1, 600]], 150, 'amazed', helmet=True, hat=False, at=0.2, motion='float'),
-    tx('BOTH ARE TRUE', 960, 860, 70, 'lemon', at=0.7, enter='stamp'),
+    tx('BOTH ARE TRUE', 960, 900, 80, 'lemon', at=0.7, enter='stamp'),
 ], bg='space')
 scene('S05', [
     tx('WHAT HAPPENS IF YOU FALL\nINTO A BLACK HOLE?', 960, 380, 110, 'paper'),
@@ -58,7 +75,6 @@ scene('S06', [
 scene('S07', [
     dict(t='circle', x=960, y=560, r=[[0, 330], [0.55, 330], [0.75, 30]], fill='lemon', o=0.9, until=0.78),
     ch('ollie', 960, 820, [[0, 520], [0.55, 520], [0.75, 60]], [[0, 'happy'], [0.6, 'shocked']], motion='idle'),
-    dict(t='rect', x=960, y=[[0, -200], [0.5, -200], [0.75, 300]], w=700, h=120, fill='grid', stroke='paper', at=0.4),
     tx('THE SUN: 1.4 million km', 960, 130, 64, 'lemon', until=0.6),
     tx('SQUEEZED TO 6 km', 960, 130, 72, 'lemon', at=0.75),
     dict(t='circle', x=960, y=800, r=26, fill='deep', stroke='paper', w=3, at=0.78),
@@ -84,12 +100,13 @@ scene('S10', [
     tx('EVENT HORIZON', 960, 140, 70, 'paper', at=0.15),
     ch('reggie', [[0, 1800], [0.4, 1650]], 860, 360, [[0, 'neutral'], [0.5, 'thinking'], [0.7, 'happy']], pose=[[0, None], [0.45, 'point']]),
     dict(t='arrow', x=1240, y=560, dx=240, dy=0, color='aqua', at=0.6), tx('can escape', 1360, 500, 40, 'aqua', at=0.6),
-    dict(t='arrow', x=760, y=480, dx=120, dy=0, color='red', at=0.75), tx("can't", 700, 420, 44, 'red', at=0.75),
+    tx("can't escape", 960, 480, 40, 'red', at=0.75),
 ], bg='space')
 scene('S11', [
-    dict(t='timeline', x=960, y=300, marks=[dict(year=1916, label='the maths')], hi=1916),
+    dict(t='timeline', x=960, y=260, marks=[dict(year=1916, label='the maths')], hi=1916),
     icon('notebook', 1300, 650, 200, at=0.3),
     ch('reggie', 800, 860, 360, 'thinking', pose='chin', at=0.2),
+    name_tag('Karl Schwarzschild (1916)', 800, 900, at=0.25),
     cap('EBSCO Research Starters', 0.3),
 ])
 scene('S12', [
@@ -98,14 +115,14 @@ scene('S12', [
     tx('Real, or just maths?', 960, 860, 56, 'paper', at=0.3),
 ])
 scene('S13', [
-    dict(t='timeline', x=960, y=160, marks=[dict(year=1916), dict(year=2015, label='first "shiver"')], hi=2015),
+    dict(t='timeline', x=960, y=230, marks=[dict(year=1916), dict(year=2015, label='first "shiver"')], hi=2015),
     dict(t='ripple', x=960, y=600, at=0.45),
     dict(t='merge', x=960, y=600, secs=4),
     tx('29 Suns', 700, 520, 44, 'lemon', until=0.5), tx('36 Suns', 1220, 520, 44, 'lemon', until=0.5),
     cap('LIGO, 2016'),
 ])
 scene('S14', [
-    dict(t='timeline', x=960, y=160, marks=[dict(year=1916), dict(year=2015), dict(year=2019, label='M87*', at=0.0), dict(year=2022, label='Sgr A*', at=0.55)], hi=2022),
+    dict(t='timeline', x=960, y=230, marks=[dict(year=2019, label='M87*'), dict(year=2022, label='Sgr A*', at=0.55)], hi=2022),
     bh(620, 560, 120, lens=False), tx('M87 (2019)', 620, 820, 48, 'paper'),
     bh(1300, 560, 120, lens=False, at=0.55), tx('Milky Way centre (2022)', 1300, 820, 48, 'paper', at=0.55),
     cap('NASA JPL; NSF / EHT', 0.1),
@@ -132,24 +149,24 @@ scene('S17', [
     cap('NASA', 0.2),
 ], bg='space')
 scene('S18', [
-    bh(960, 520, 300, lens=False),
-    dict(t='row', x=960, y=520, n=18, r=17, gap=33, at=0.55, rate=10),
+    bh(960, 560, 260, lens=False),
+    dict(t='row', x=960, y=560, n=18, r=14, gap=28, at=0.55, rate=10),
     tx('SAGITTARIUS A*', 960, 110, 70, 'paper'),
-    counter(0, 4000000, 960, 190, suffix=' Suns', size=64, at=0.15, secs=2.5),
-    tx('25 million km across', 960, 900, 52, 'lemon', at=0.4),
-    badge(1320, 900, at=0.6),
+    counter(0, 4000000, 960, 200, suffix=' Suns', size=64, at=0.15, secs=2.5),
+    tx('25 million km across', 960, 920, 52, 'lemon', at=0.4),
+    badge(1320, 920, at=0.6),
     cap('NSF; NASA', 0.2),
 ], bg='space')
 scene('S19', [
-    dict(t='circle', x=960, y=490, r=[[0, 60], [0.4, 370]], fill='deep', stroke='paper', w=4),
-    dict(t='orbits', x=960, y=490, k=60, at=0.45),
-    tx('M87*: 6.5 billion Suns', 960, 100, 64, 'lemon'),
+    dict(t='circle', x=960, y=540, r=[[0, 60], [0.4, 330]], fill='deep', stroke='paper', w=4),
+    dict(t='orbits', x=960, y=540, k=55, at=0.45),
+    tx('M87*: 6.5 billion Suns', 960, 120, 64, 'lemon'),
     tx('every planet fits inside', 960, 910, 48, 'paper', at=0.55), badge(1350, 910, at=0.6),
     cap('NASA JPL', 0.1),
 ], bg='space')
 scene('S20', board + [
     ch('stella', 500, 840, 400, [[0, 'thinking'], [0.4, 'confused']], pose=[[0, 'chin'], [0.4, 'shrug']], helmet=True, hat=False),
-    tx('?', 1080, 640, 90, 'lemon', at=0.35, motion='bounce'), tx('?', 1420, 640, 90, 'lemon', at=0.45, motion='bounce'),
+    tx('?', 1080, 760, 90, 'lemon', at=0.35, motion='bounce'), tx('?', 1420, 760, 90, 'lemon', at=0.45, motion='bounce'),
 ])
 scene('S21', [
     bh(260, 480, 110),
@@ -185,7 +202,8 @@ scene('S25', [
     icon('server', 700, 480, 320), counter(0, 10, 700, 760, suffix=' TB', size=80, at=0.3),
     icon('laptop', 1320, 500, 220, at=0.45), tx('more than\n10 years', 1320, 720, 52, 'lemon', at=0.5),
     tx('NASA SIMULATION, 2024', 960, 140, 70, 'paper'),
-    ch('reggie', 1700, 860, 300, 'amazed', at=0.55),
+    ch('reggie', 1680, 860, 300, 'amazed', at=0.15),
+    name_tag('Jeremy Schnittman, NASA', 1640, 900, at=0.2),
     cap('NASA, 2024', 0.1),
 ])
 scene('S26', [
@@ -237,24 +255,24 @@ scene('S33', [
     cap('NASA', 0.3),
 ], bg='space')
 scene('S34', [
-    bh(960, 640, 300, lens=False),
-    ch('stella', 960, 470, 220, 'happy', pose='wave', helmet=True, hat=False, motion='slow', redshift=[[0.45, 0], [1, 0.8]], opacity=[[0.6, 1], [1, 0.55]]),
-    dict(t='scope', x=960, y=470, r=360),
+    bh(960, 600, 240, lens=False),
+    ch('stella', 960, 370, 200, 'happy', pose='wave', helmet=True, hat=False, motion='slow', redshift=[[0.45, 0], [1, 0.8]], opacity=[[0.6, 1], [1, 0.55]]),
+    dict(t='scope', x=960, y=420, r=380),
     ch('bo', 1700, 1000, 300, [[0, 'worried'], [0.7, 'sad']]),
 ], bg='space')
 scene('S35', [
-    bh(960, 640, 300, lens=False),
-    ch('stella', 960, 470, 220, 'happy', pose='wave', helmet=True, hat=False, redshift=0.8, opacity=0.55),
+    bh(960, 600, 240, lens=False),
+    ch('stella', 960, 370, 200, 'happy', pose='wave', helmet=True, hat=False, redshift=0.8, opacity=0.55),
     tx('FROZEN STAR', 960, 160, 110, 'paper', enter='stamp'),
     cap('NASA', 0.2),
 ], bg='space')
 scene('S36', [
-    bh(960, 640, 300, lens=False),
-    ch('stella', 960, 470, 220, 'happy', pose='wave', helmet=True, hat=False, redshift=0.9, opacity=[[0, 0.55], [0.4, 0.55], [0.6, 0]]),
+    bh(960, 600, 240, lens=False),
+    ch('stella', 960, 370, 200, 'happy', pose='wave', helmet=True, hat=False, redshift=0.9, opacity=[[0, 0.55], [0.4, 0.55], [0.6, 0]]),
     tx('FROZEN FOREVER?', 960, 160, 90, 'paper', until=0.35),
     stamp('MYTH', 960, 170, at=0.3),
-    tx('giant black hole: fades in minutes', 960, 860, 44, 'paper', at=0.65), badge(1440, 860, at=0.65),
-    tx('small black hole: a fraction of a second', 960, 930, 44, 'paper', at=0.8),
+    tx('giant black hole: fades in minutes', 960, 930, 44, 'paper', at=0.65), badge(1440, 930, at=0.65),
+    tx('small black hole: a fraction of a second', 960, 995, 44, 'paper', at=0.8),
     cap('Physics FAQ (UC Riverside)', 0.6),
 ], bg='space')
 scene('S37', [
@@ -319,7 +337,7 @@ scene('S45', [
 scene('S46', [
     dict(t='rect', x=1150, y=420, w=900, h=480, fill='paper', o=0.95),
     tx('gravity = ∞', 1150, 420, 100, 'ink', rot=[[0, 0], [0.5, 0], [0.7, 12]], opacity=[[0.5, 1], [0.8, 0.3]]),
-    stamp('EQUATION BREAKS', 1150, 640, at=0.45, size=70),
+    stamp('EQUATION BREAKS', 1150, 760, at=0.45, size=70),
     ch('reggie', 450, 860, 420, [[0, 'thinking'], [0.4, 'confused']], pose=[[0.4, 'shrug']]),
 ])
 scene('S47', [
@@ -337,9 +355,11 @@ scene('S48', [
 
 # ---------------- Act 8: The mystery ----------------
 scene('S49', [
-    dict(t='timeline', x=960, y=140, marks=[dict(year=1916), dict(year=1974, label='Hawking radiation')], hi=1974),
-    bh(960, 560, [[0, 150], [1, 130]], lens=False), dict(t='hawking', x=960, y=560, r=170, at=0.2),
-    tx('never observed', 960, 900, 52, 'paper', at=0.75),
+    dict(t='timeline', x=960, y=230, marks=[dict(year=1916), dict(year=1974, label='Hawking radiation')], hi=1974),
+    bh(960, 580, [[0, 140], [1, 120]], lens=False), dict(t='hawking', x=960, y=580, r=160, at=0.2),
+    tx('never observed', 960, 820, 52, 'paper', at=0.75),
+    ch('ollie', 1600, 860, 280, 'thinking', pose='point', at=0.05),
+    name_tag('Stephen Hawking (1974)', 1600, 900, at=0.1),
     cap('Live Science', 0.3),
 ], bg='space')
 scene('S50', [
@@ -360,6 +380,8 @@ scene('S52', [
     dict(t='circle', x=960, y=480, r=230, stroke='paper', dashed=True, w=4, until=0.3),
     dict(t='firewall', x=960, y=480, r=230, at=0.28),
     tx('FIREWALL?', 960, 110, 90, 'tangerine', at=0.3),
+    *[ch(w, 180 + i * 150, 880, 170, 'thinking', at=0.05, id='amps' + w) for i, w in enumerate(['bo', 'kiki', 'ollie', 'tess'])],
+    name_tag('Four physicists, 2012', 405, 920, at=0.1),
     ch('stella', [[0, 1600], [0.6, 1400]], 860, 300, [[0, 'neutral'], [0.35, 'worried'], [0.6, 'shocked']], helmet=True, hat=False),
     cap('Scientific American', 0.3),
 ], bg='space')
@@ -367,17 +389,17 @@ scene('S53', [
     bh(960, 480, 160, lens=False),
     dict(t='firewall', x=960, y=480, r=230, until=0.5),
     dict(t='circle', x=960, y=480, r=230, stroke='paper', dashed=True, w=4, at=0.5),
-    stamp('IDEA, NOT DISCOVERY', 960, 200, at=0.1, color='lemon', size=90),
+    stamp('IDEA, NOT DISCOVERY', 960, 880, at=0.1, color='lemon', size=90),
     ch('reggie', 400, 880, 320, 'confused', pose='shrug', at=0.5), ch('bo', 1550, 880, 280, 'confused', pose='shrug', at=0.55),
 ], bg='space')
 
 # ---------------- Act 9: Takeaway ----------------
 scene('S54', [
-    dict(t='line', x=960, y=80, dx=0, dy=820, color='paper', w=6),
+    dict(t='line', x=960, y=80, dx=0, dy=640, color='paper', w=6),
     tx("BO SAW", 480, 140, 60, 'grape'), tx("STELLA FELT", 1440, 140, 60, 'flamingo'),
     tx('slow', 480, 300, 56, at=0.1), tx('red', 480, 400, 56, 'red', at=0.2), tx('faint', 480, 500, 56, at=0.3, opacity=0.5), tx('gone', 480, 600, 56, at=0.4, opacity=0.25),
     tx('crossed', 1440, 300, 56, at=0.15), tx('normal time', 1440, 400, 56, at=0.25), tx('12.8 seconds', 1440, 500, 56, 'lemon', at=0.35), tx('the end', 1440, 600, 56, at=0.45),
-    tx('BOTH TRUE', 960, 800, 90, 'lemon', at=0.65, enter='stamp'),
+    tx('BOTH TRUE', 960, 860, 90, 'lemon', at=0.65, enter='stamp'),
 ])
 scene('S55', [
     bh(960, 520, 120, lens=False),

@@ -1,1570 +1,2179 @@
-[
- {
-  "id": "S01",
-  "duration": 5.335,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 3.199,
-    "text": "Stella has just crossed an invisible line in space."
-   },
-   {
-    "start": 3.549,
-    "end": 4.6850000000000005,
-    "text": "She didn't feel a thing."
-   }
+{
+  "version": 1,
+  "script": "script.md",
+  "mode": "draft",
+  "time_unit": "seconds",
+  "note": "Times are on the final audio timeline (same for every output file).",
+  "duration": 947.44,
+  "sample_rate": 48000,
+  "audio": {
+    "narration": "narration.wav",
+    "subtitles": "subtitles.srt"
+  },
+  "chapters": [
+    {
+      "index": 0,
+      "title": "1. Hook",
+      "start": 0.5,
+      "end": 43.44
+    },
+    {
+      "index": 1,
+      "title": "2. What a Black Hole Really Is",
+      "start": 45.44,
+      "end": 204.41
+    },
+    {
+      "index": 2,
+      "title": "3. Choose Your Black Hole",
+      "start": 206.41,
+      "end": 359.88
+    },
+    {
+      "index": 3,
+      "title": "4. The Approach",
+      "start": 361.88,
+      "end": 453.16
+    },
+    {
+      "index": 4,
+      "title": "5. Bo's Story",
+      "start": 455.16,
+      "end": 564.48
+    },
+    {
+      "index": 5,
+      "title": "6. Stella's Story",
+      "start": 566.48,
+      "end": 709.99
+    },
+    {
+      "index": 6,
+      "title": "7. Where Physics Breaks",
+      "start": 711.99,
+      "end": 762.6
+    },
+    {
+      "index": 7,
+      "title": "8. The Unsolved Mystery",
+      "start": 764.6,
+      "end": 873.59
+    },
+    {
+      "index": 8,
+      "title": "9. Both Stories Are True",
+      "start": 875.59,
+      "end": 927.03
+    },
+    {
+      "index": 9,
+      "title": "10. Outro",
+      "start": 929.03,
+      "end": 945.94
+    }
+  ],
+  "paragraphs": [
+    {
+      "index": 0,
+      "chapter": 0,
+      "scene": "S01",
+      "heading": false,
+      "text": "Stella has just crossed an invisible line in space. She didn't feel a thing.",
+      "start": 0.5,
+      "end": 5.19,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Stella has just crossed an invisible line in space.",
+          "start": 0.5,
+          "end": 3.465
+        },
+        {
+          "index": 1,
+          "text": "She didn't feel a thing.",
+          "start": 3.884,
+          "end": 5.16
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "chapter": 0,
+      "scene": "S02",
+      "heading": false,
+      "text": "But in about twelve seconds, she will be gone.",
+      "start": 6.19,
+      "end": 8.51,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But in about twelve seconds, she will be gone.",
+          "start": 6.19,
+          "end": 8.48
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "chapter": 0,
+      "scene": "S03",
+      "heading": false,
+      "text": "Not \"lost in space\" gone. Gone in a way that nothing in the history of the universe has ever come back from. And here is the strange part. Her best friend Bo is watching the whole thing from a spaceship. And Bo will never see her cross that line. Not in twelve seconds. Not ever.",
+      "start": 9.51,
+      "end": 27.29,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Not \"lost in space\" gone.",
+          "start": 9.51,
+          "end": 11.192
+        },
+        {
+          "index": 1,
+          "text": "Gone in a way that nothing in the history of the universe has ever come back from.",
+          "start": 11.611,
+          "end": 15.972
+        },
+        {
+          "index": 2,
+          "text": "And here is the strange part.",
+          "start": 16.384,
+          "end": 18.003
+        },
+        {
+          "index": 3,
+          "text": "Her best friend Bo is watching the whole thing from a spaceship.",
+          "start": 18.415,
+          "end": 21.711
+        },
+        {
+          "index": 4,
+          "text": "And Bo will never see her cross that line.",
+          "start": 22.123,
+          "end": 24.395
+        },
+        {
+          "index": 5,
+          "text": "Not in twelve seconds.",
+          "start": 24.807,
+          "end": 26.157
+        },
+        {
+          "index": 6,
+          "text": "Not ever.",
+          "start": 26.569,
+          "end": 27.26
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "chapter": 0,
+      "scene": "S04",
+      "heading": false,
+      "text": "Two friends. One fall. Two completely different stories about what happened. And according to physics, both of them are right.",
+      "start": 28.29,
+      "end": 36.27,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Two friends.",
+          "start": 28.29,
+          "end": 29.059
+        },
+        {
+          "index": 1,
+          "text": "One fall.",
+          "start": 29.478,
+          "end": 30.231
+        },
+        {
+          "index": 2,
+          "text": "Two completely different stories about what happened.",
+          "start": 30.643,
+          "end": 33.398
+        },
+        {
+          "index": 3,
+          "text": "And according to physics, both of them are right.",
+          "start": 33.81,
+          "end": 36.24
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "chapter": 0,
+      "scene": "S05",
+      "heading": false,
+      "text": "So what really happens if you fall into a black hole? Let's follow Stella all the way down, and find out.",
+      "start": 37.27,
+      "end": 43.44,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So what really happens if you fall into a black hole?",
+          "start": 37.27,
+          "end": 40.231
+        },
+        {
+          "index": 1,
+          "text": "Let's follow Stella all the way down, and find out.",
+          "start": 40.65,
+          "end": 43.41
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "chapter": 1,
+      "scene": "S06",
+      "heading": false,
+      "text": "First, let's clear something up. A black hole is not a hole. It is not a tunnel, and it is not a cosmic vacuum cleaner sucking up everything around it. A black hole is what you get when you squeeze a lot of stuff into a very small space.",
+      "start": 45.44,
+      "end": 59.89,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "First, let's clear something up.",
+          "start": 45.44,
+          "end": 47.003
+        },
+        {
+          "index": 1,
+          "text": "A black hole is not a hole.",
+          "start": 47.422,
+          "end": 49.282
+        },
+        {
+          "index": 2,
+          "text": "It is not a tunnel, and it is not a cosmic vacuum cleaner sucking up everything around it.",
+          "start": 49.694,
+          "end": 54.524
+        },
+        {
+          "index": 3,
+          "text": "A black hole is what you get when you squeeze a lot of stuff into a very small space.",
+          "start": 54.936,
+          "end": 59.86
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "chapter": 1,
+      "scene": "S07",
+      "heading": false,
+      "text": "Meet Ollie. Today, Ollie is playing the Sun. The real Sun is about 1.4 million kilometres across. Now imagine squeezing all of it, every last bit, into a ball just 6 kilometres wide. About the size of a small town.",
+      "start": 60.89,
+      "end": 76.53,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Meet Ollie.",
+          "start": 60.89,
+          "end": 61.432
+        },
+        {
+          "index": 1,
+          "text": "Today, Ollie is playing the Sun.",
+          "start": 61.851,
+          "end": 63.797
+        },
+        {
+          "index": 2,
+          "text": "The real Sun is about 1.4 million kilometres across.",
+          "start": 64.209,
+          "end": 68.498
+        },
+        {
+          "index": 3,
+          "text": "Now imagine squeezing all of it, every last bit, into a ball just 6 kilometres wide.",
+          "start": 68.91,
+          "end": 74.223
+        },
+        {
+          "index": 4,
+          "text": "About the size of a small town.",
+          "start": 74.635,
+          "end": 76.5
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "chapter": 1,
+      "scene": "S08",
+      "heading": false,
+      "text": "Its mass stays the same. But its gravity, right next to it, becomes so strong that nothing can climb back out. Not rockets. Not radio signals. Not even light, the fastest thing there is.",
+      "start": 77.53,
+      "end": 89.7,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Its mass stays the same.",
+          "start": 77.53,
+          "end": 78.768
+        },
+        {
+          "index": 1,
+          "text": "But its gravity, right next to it, becomes so strong that nothing can climb back out.",
+          "start": 79.187,
+          "end": 83.704
+        },
+        {
+          "index": 2,
+          "text": "Not rockets.",
+          "start": 84.116,
+          "end": 85.01
+        },
+        {
+          "index": 3,
+          "text": "Not radio signals.",
+          "start": 85.422,
+          "end": 86.772
+        },
+        {
+          "index": 4,
+          "text": "Not even light, the fastest thing there is.",
+          "start": 87.184,
+          "end": 89.67
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "chapter": 1,
+      "scene": "S09",
+      "heading": false,
+      "text": "Want to make the Earth into a black hole? You would have to crush the whole planet, every ocean, every mountain, everyone on it, down to the size of a marble. Less than 2 centimetres across. That is how extreme a black hole is.",
+      "start": 90.7,
+      "end": 104.79,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Want to make the Earth into a black hole?",
+          "start": 90.7,
+          "end": 92.638
+        },
+        {
+          "index": 1,
+          "text": "You would have to crush the whole planet, every ocean, every mountain, everyone on it, down to the size of a marble.",
+          "start": 93.057,
+          "end": 99.918
+        },
+        {
+          "index": 2,
+          "text": "Less than 2 centimetres across.",
+          "start": 100.33,
+          "end": 102.29
+        },
+        {
+          "index": 3,
+          "text": "That is how extreme a black hole is.",
+          "start": 102.702,
+          "end": 104.76
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "chapter": 1,
+      "scene": "S10",
+      "heading": false,
+      "text": "The edge of this \"no escape\" zone has a name: the event horizon. Here is the important thing. The event horizon is not a wall. There is nothing there to touch. It is just a line in space. Outside it, you can still escape if your rocket is strong enough. Inside it, you can't. No matter what.",
+      "start": 105.79,
+      "end": 124.72,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "The edge of this \"no escape\" zone has a name: the event horizon.",
+          "start": 105.79,
+          "end": 109.678
+        },
+        {
+          "index": 1,
+          "text": "Here is the important thing.",
+          "start": 110.097,
+          "end": 111.347
+        },
+        {
+          "index": 2,
+          "text": "The event horizon is not a wall.",
+          "start": 111.759,
+          "end": 113.932
+        },
+        {
+          "index": 3,
+          "text": "There is nothing there to touch.",
+          "start": 114.344,
+          "end": 115.836
+        },
+        {
+          "index": 4,
+          "text": "It is just a line in space.",
+          "start": 116.248,
+          "end": 117.881
+        },
+        {
+          "index": 5,
+          "text": "Outside it, you can still escape if your rocket is strong enough.",
+          "start": 118.293,
+          "end": 121.702
+        },
+        {
+          "index": 6,
+          "text": "Inside it, you can't.",
+          "start": 122.114,
+          "end": 123.378
+        },
+        {
+          "index": 7,
+          "text": "No matter what.",
+          "start": 123.79,
+          "end": 124.69
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "chapter": 1,
+      "scene": "S11",
+      "heading": false,
+      "text": "The maths behind this is more than a hundred years old. In 1916, a German astronomer called Karl Schwarzschild worked it out from Einstein's brand new theory of gravity. He did it while serving as a soldier in the First World War, and he died that same year.",
+      "start": 125.72,
+      "end": 142.31,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "The maths behind this is more than a hundred years old.",
+          "start": 125.72,
+          "end": 128.624
+        },
+        {
+          "index": 1,
+          "text": "In 1916, a German astronomer called Karl Schwarzschild worked it out from Einstein's brand new theory of gravity.",
+          "start": 129.043,
+          "end": 136.912
+        },
+        {
+          "index": 2,
+          "text": "He did it while serving as a soldier in the First World War, and he died that same year.",
+          "start": 137.324,
+          "end": 142.28
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "chapter": 1,
+      "scene": "S12",
+      "heading": false,
+      "text": "For decades after that, nobody knew if nature actually made such things, or if they were just strange maths on paper. Today we know. Nature makes them.",
+      "start": 143.31,
+      "end": 152.94,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "For decades after that, nobody knew if nature actually made such things, or if they were just strange maths on paper.",
+          "start": 143.31,
+          "end": 150.185
+        },
+        {
+          "index": 1,
+          "text": "Today we know.",
+          "start": 150.604,
+          "end": 151.456
+        },
+        {
+          "index": 2,
+          "text": "Nature makes them.",
+          "start": 151.868,
+          "end": 152.91
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "chapter": 1,
+      "scene": "S13",
+      "heading": false,
+      "text": "In 2015, detectors on Earth felt a tiny shiver in space itself. It came from two black holes, about 29 and 36 times the mass of the Sun, crashing into each other 1.3 billion years ago.",
+      "start": 153.94,
+      "end": 168.51,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "In 2015, detectors on Earth felt a tiny shiver in space itself.",
+          "start": 153.94,
+          "end": 158.885
+        },
+        {
+          "index": 1,
+          "text": "It came from two black holes, about 29 and 36 times the mass of the Sun, crashing into each other 1.3 billion years ago.",
+          "start": 159.304,
+          "end": 168.48
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "chapter": 1,
+      "scene": "S14",
+      "heading": false,
+      "text": "In 2019, astronomers released the first ever image of a black hole: a glowing ring around a dark centre, in a galaxy called M87. And in 2022, they did it again, this time for the giant black hole at the centre of our own galaxy, the Milky Way.",
+      "start": 169.51,
+      "end": 186.63,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "In 2019, astronomers released the first ever image of a black hole: a glowing ring around a dark centre, in a galaxy called M87.",
+          "start": 169.51,
+          "end": 178.806
+        },
+        {
+          "index": 1,
+          "text": "And in 2022, they did it again, this time for the giant black hole at the centre of our own galaxy, the Milky Way.",
+          "start": 179.225,
+          "end": 186.6
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "chapter": 1,
+      "scene": "S15",
+      "heading": false,
+      "text": "The closest black hole we know of is called Gaia BH1. It is about ten times the mass of the Sun, and about 1,600 light-years away. So don't worry. Nobody is falling into one by accident. But today, Stella is going to do it on purpose.",
+      "start": 187.63,
+      "end": 204.41,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "The closest black hole we know of is called Gaia BH1.",
+          "start": 187.63,
+          "end": 191.06
+        },
+        {
+          "index": 1,
+          "text": "It is about ten times the mass of the Sun, and about 1,600 light-years away.",
+          "start": 191.478,
+          "end": 196.933
+        },
+        {
+          "index": 2,
+          "text": "So don't worry.",
+          "start": 197.345,
+          "end": 198.154
+        },
+        {
+          "index": 3,
+          "text": "Nobody is falling into one by accident.",
+          "start": 198.566,
+          "end": 201.024
+        },
+        {
+          "index": 4,
+          "text": "But today, Stella is going to do it on purpose.",
+          "start": 201.436,
+          "end": 204.38
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "chapter": 2,
+      "scene": "S16",
+      "heading": false,
+      "text": "Before Stella jumps, she has to make a choice. And it is a choice that decides whether she even reaches the edge in one piece. Because not all black holes are the same size.",
+      "start": 206.41,
+      "end": 216.96,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Before Stella jumps, she has to make a choice.",
+          "start": 206.41,
+          "end": 208.831
+        },
+        {
+          "index": 1,
+          "text": "And it is a choice that decides whether she even reaches the edge in one piece.",
+          "start": 209.25,
+          "end": 213.781
+        },
+        {
+          "index": 2,
+          "text": "Because not all black holes are the same size.",
+          "start": 214.193,
+          "end": 216.934
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "chapter": 2,
+      "scene": "S17",
+      "heading": false,
+      "text": "Small ones, called stellar black holes, form when a giant star dies. They are a few to a few dozen times the mass of the Sun, and their event horizon is only tens of kilometres across. Gaia BH1's would be about 60 kilometres across, roughly the size of a big city.",
+      "start": 217.96,
+      "end": 235.64,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Small ones, called stellar black holes, form when a giant star dies.",
+          "start": 217.96,
+          "end": 222.081
+        },
+        {
+          "index": 1,
+          "text": "They are a few to a few dozen times the mass of the Sun, and their event horizon is only tens of kilometres across.",
+          "start": 222.5,
+          "end": 229.489
+        },
+        {
+          "index": 2,
+          "text": "Gaia BH1's would be about 60 kilometres across, roughly the size of a big city.",
+          "start": 229.901,
+          "end": 235.61
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "chapter": 2,
+      "scene": "S18",
+      "heading": false,
+      "text": "Giant ones, called supermassive black holes, sit at the centres of galaxies. The one in our galaxy, called Sagittarius A star, has about four million times the mass of the Sun. Its event horizon is about 25 million kilometres across. You could fit about 18 Suns side by side across it.",
+      "start": 236.64,
+      "end": 257.46,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Giant ones, called supermassive black holes, sit at the centres of galaxies.",
+          "start": 236.64,
+          "end": 241.344
+        },
+        {
+          "index": 1,
+          "text": "The one in our galaxy, called Sagittarius A star, has about four million times the mass of the Sun.",
+          "start": 241.763,
+          "end": 249.049
+        },
+        {
+          "index": 2,
+          "text": "Its event horizon is about 25 million kilometres across.",
+          "start": 249.461,
+          "end": 253.808
+        },
+        {
+          "index": 3,
+          "text": "You could fit about 18 Suns side by side across it.",
+          "start": 254.22,
+          "end": 257.43
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "chapter": 2,
+      "scene": "S19",
+      "heading": false,
+      "text": "And the black hole in M87? It is about 6.5 billion times the mass of the Sun. Its event horizon is so big that it would swallow the orbits of every planet in our solar system, with room to spare.",
+      "start": 258.46,
+      "end": 272.07,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And the black hole in M87?",
+          "start": 258.46,
+          "end": 260.157
+        },
+        {
+          "index": 1,
+          "text": "It is about 6.5 billion times the mass of the Sun.",
+          "start": 260.575,
+          "end": 264.482
+        },
+        {
+          "index": 2,
+          "text": "Its event horizon is so big that it would swallow the orbits of every planet in our solar system, with room to spare.",
+          "start": 264.894,
+          "end": 272.04
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "chapter": 2,
+      "scene": "S20",
+      "heading": false,
+      "text": "So which one should Stella pick? Take a second and guess. Which one is more dangerous, the small one or the giant one? Most people say the giant one. It is actually the opposite.",
+      "start": 273.07,
+      "end": 284.16,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So which one should Stella pick?",
+          "start": 273.07,
+          "end": 274.61
+        },
+        {
+          "index": 1,
+          "text": "Take a second and guess.",
+          "start": 275.029,
+          "end": 276.364
+        },
+        {
+          "index": 2,
+          "text": "Which one is more dangerous, the small one or the giant one?",
+          "start": 276.776,
+          "end": 280.015
+        },
+        {
+          "index": 3,
+          "text": "Most people say the giant one.",
+          "start": 280.427,
+          "end": 282.146
+        },
+        {
+          "index": 4,
+          "text": "It is actually the opposite.",
+          "start": 282.558,
+          "end": 284.13
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "chapter": 2,
+      "scene": "S21",
+      "heading": false,
+      "text": "To understand why, let's play a game. Kiki and Tess are holding hands. Kiki is a bit closer to the black hole than Tess. Gravity gets stronger the closer you get, so Kiki is pulled a little harder than Tess. The two of them start to drift apart.",
+      "start": 285.16,
+      "end": 300.94,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "To understand why, let's play a game.",
+          "start": 285.16,
+          "end": 287.151
+        },
+        {
+          "index": 1,
+          "text": "Kiki and Tess are holding hands.",
+          "start": 287.569,
+          "end": 289.53
+        },
+        {
+          "index": 2,
+          "text": "Kiki is a bit closer to the black hole than Tess.",
+          "start": 289.942,
+          "end": 293.052
+        },
+        {
+          "index": 3,
+          "text": "Gravity gets stronger the closer you get, so Kiki is pulled a little harder than Tess.",
+          "start": 293.464,
+          "end": 298.479
+        },
+        {
+          "index": 4,
+          "text": "The two of them start to drift apart.",
+          "start": 298.89,
+          "end": 300.922
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "chapter": 2,
+      "scene": "S22",
+      "heading": false,
+      "text": "That difference in pull is called a tidal force. It is the same effect that the Moon has on Earth's oceans, and it is why we have tides.",
+      "start": 301.94,
+      "end": 309.88,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "That difference in pull is called a tidal force.",
+          "start": 301.94,
+          "end": 304.56
+        },
+        {
+          "index": 1,
+          "text": "It is the same effect that the Moon has on Earth's oceans, and it is why we have tides.",
+          "start": 304.979,
+          "end": 309.85
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "chapter": 2,
+      "scene": "S23",
+      "heading": false,
+      "text": "Now imagine that Kiki is your feet and Tess is your head. Near a small black hole, the pull changes very fast over a short distance. Your feet, pointing down, are pulled much harder than your head. At the same time, you are squeezed in from the sides. You get stretched long and thin, like a noodle. Scientists have a real name for this. They call it spaghettification. Near a small black hole, this happens before you even reach the event horizon. You would be torn apart while you were still outside.",
+      "start": 310.88,
+      "end": 342.48,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now imagine that Kiki is your feet and Tess is your head.",
+          "start": 310.88,
+          "end": 314.092
+        },
+        {
+          "index": 1,
+          "text": "Near a small black hole, the pull changes very fast over a short distance.",
+          "start": 314.511,
+          "end": 319.198
+        },
+        {
+          "index": 2,
+          "text": "Your feet, pointing down, are pulled much harder than your head.",
+          "start": 319.61,
+          "end": 322.792
+        },
+        {
+          "index": 3,
+          "text": "At the same time, you are squeezed in from the sides.",
+          "start": 323.204,
+          "end": 326.13
+        },
+        {
+          "index": 4,
+          "text": "You get stretched long and thin, like a noodle.",
+          "start": 326.542,
+          "end": 328.957
+        },
+        {
+          "index": 5,
+          "text": "Scientists have a real name for this.",
+          "start": 329.369,
+          "end": 331.372
+        },
+        {
+          "index": 6,
+          "text": "They call it spaghettification.",
+          "start": 331.784,
+          "end": 334.184
+        },
+        {
+          "index": 7,
+          "text": "Near a small black hole, this happens before you even reach the event horizon.",
+          "start": 334.596,
+          "end": 339.156
+        },
+        {
+          "index": 8,
+          "text": "You would be torn apart while you were still outside.",
+          "start": 339.568,
+          "end": 342.45
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "chapter": 2,
+      "scene": "S24",
+      "heading": false,
+      "text": "Near a giant black hole, the pull also gets stronger as you go in, but it changes much more gently across the length of your body. At the edge of a supermassive black hole, you would hardly feel a thing. So Stella makes the smart choice. She is going to the giant one.",
+      "start": 343.48,
+      "end": 359.88,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Near a giant black hole, the pull also gets stronger as you go in, but it changes much more gently across the length of your body.",
+          "start": 343.48,
+          "end": 351.029
+        },
+        {
+          "index": 1,
+          "text": "At the edge of a supermassive black hole, you would hardly feel a thing.",
+          "start": 351.448,
+          "end": 355.382
+        },
+        {
+          "index": 2,
+          "text": "So Stella makes the smart choice.",
+          "start": 355.794,
+          "end": 357.769
+        },
+        {
+          "index": 3,
+          "text": "She is going to the giant one.",
+          "start": 358.181,
+          "end": 359.85
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "chapter": 3,
+      "scene": "S25",
+      "heading": false,
+      "text": "To make this as real as possible, we will use real numbers from a real experiment. In 2024, NASA scientist Jeremy Schnittman used a supercomputer to simulate exactly this journey: a camera falling into a black hole with the same mass as the one at the centre of our galaxy. The simulation produced about ten terabytes of data. NASA says it would have taken a normal laptop more than a decade to run. So, let's go.",
+      "start": 361.88,
+      "end": 389.96,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "To make this as real as possible, we will use real numbers from a real experiment.",
+          "start": 361.88,
+          "end": 366.058
+        },
+        {
+          "index": 1,
+          "text": "In 2024, NASA scientist Jeremy Schnittman used a supercomputer to simulate exactly this journey: a camera falling into a black hole with the same mass as the one at the centre of our galaxy.",
+          "start": 366.477,
+          "end": 379.929
+        },
+        {
+          "index": 2,
+          "text": "The simulation produced about ten terabytes of data.",
+          "start": 380.341,
+          "end": 383.565
+        },
+        {
+          "index": 3,
+          "text": "NASA says it would have taken a normal laptop more than a decade to run.",
+          "start": 383.977,
+          "end": 388.366
+        },
+        {
+          "index": 4,
+          "text": "So, let's go.",
+          "start": 388.778,
+          "end": 389.93
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "chapter": 3,
+      "scene": "S26",
+      "heading": false,
+      "text": "Stella starts about 640 million kilometres away. That is a bit more than four times the distance from the Earth to the Sun.",
+      "start": 390.96,
+      "end": 399.1,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Stella starts about 640 million kilometres away.",
+          "start": 390.96,
+          "end": 394.702
+        },
+        {
+          "index": 1,
+          "text": "That is a bit more than four times the distance from the Earth to the Sun.",
+          "start": 395.121,
+          "end": 399.07
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "chapter": 3,
+      "scene": "S27",
+      "heading": false,
+      "text": "At first, the black hole looks like a black disc surrounded by a bright, swirling ring. That ring is not the black hole itself. It is hot, glowing gas circling the hole like water around a drain.",
+      "start": 400.1,
+      "end": 412.37,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "At first, the black hole looks like a black disc surrounded by a bright, swirling ring.",
+          "start": 400.1,
+          "end": 405.177
+        },
+        {
+          "index": 1,
+          "text": "That ring is not the black hole itself.",
+          "start": 405.596,
+          "end": 407.769
+        },
+        {
+          "index": 2,
+          "text": "It is hot, glowing gas circling the hole like water around a drain.",
+          "start": 408.181,
+          "end": 412.34
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "chapter": 3,
+      "scene": "S28",
+      "heading": false,
+      "text": "As Stella gets closer, things start to look very wrong. The light from the ring is bent by the black hole's gravity. So Stella sees the ring not just around the hole, but also above it and below it, as if the whole thing has been folded. The stars behind the black hole are bent and stretched too. Space itself is acting like a giant warped lens. The black hole bends light so much that it shows Stella things that are actually hidden behind it.",
+      "start": 413.37,
+      "end": 439.84,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "As Stella gets closer, things start to look very wrong.",
+          "start": 413.37,
+          "end": 416.444
+        },
+        {
+          "index": 1,
+          "text": "The light from the ring is bent by the black hole's gravity.",
+          "start": 416.863,
+          "end": 420.102
+        },
+        {
+          "index": 2,
+          "text": "So Stella sees the ring not just around the hole, but also above it and below it, as if the whole thing has been folded.",
+          "start": 420.514,
+          "end": 426.977
+        },
+        {
+          "index": 3,
+          "text": "The stars behind the black hole are bent and stretched too.",
+          "start": 427.389,
+          "end": 430.713
+        },
+        {
+          "index": 4,
+          "text": "Space itself is acting like a giant warped lens.",
+          "start": 431.125,
+          "end": 434.377
+        },
+        {
+          "index": 5,
+          "text": "The black hole bends light so much that it shows Stella things that are actually hidden behind it.",
+          "start": 434.789,
+          "end": 439.81
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "chapter": 3,
+      "scene": "S29",
+      "heading": false,
+      "text": "In the NASA simulation, the fall to the event horizon takes about three hours, including almost two full orbits around the hole on the way in.",
+      "start": 440.84,
+      "end": 449.44,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "In the NASA simulation, the fall to the event horizon takes about three hours, including almost two full orbits around the hole on the way in.",
+          "start": 440.84,
+          "end": 449.41
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "chapter": 3,
+      "scene": "S30",
+      "heading": false,
+      "text": "And all this time, back on the ship, Bo is watching.",
+      "start": 450.44,
+      "end": 453.16,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And all this time, back on the ship, Bo is watching.",
+          "start": 450.44,
+          "end": 453.13
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "chapter": 4,
+      "scene": "S31",
+      "heading": false,
+      "text": "Here is where the two stories split apart. Einstein showed that time does not tick at the same speed everywhere. The stronger the gravity, the slower time runs, compared to someone far away. Near a black hole, this effect becomes huge.",
+      "start": 455.16,
+      "end": 469.08,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Here is where the two stories split apart.",
+          "start": 455.16,
+          "end": 457.258
+        },
+        {
+          "index": 1,
+          "text": "Einstein showed that time does not tick at the same speed everywhere.",
+          "start": 457.677,
+          "end": 461.47
+        },
+        {
+          "index": 2,
+          "text": "The stronger the gravity, the slower time runs, compared to someone far away.",
+          "start": 461.882,
+          "end": 466.058
+        },
+        {
+          "index": 3,
+          "text": "Near a black hole, this effect becomes huge.",
+          "start": 466.47,
+          "end": 469.05
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "chapter": 4,
+      "scene": "S32",
+      "heading": false,
+      "text": "NASA's team also simulated a second trip. In this one, the astronaut does not fall in. She just flies close, circles, and comes back. The whole trip takes six hours for her. When she returns to the ship, she is 36 minutes younger than the crew who waited for her. Thirty-six minutes, from one trip. Wait, really? Yes.",
+      "start": 470.08,
+      "end": 492.31,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "NASA's team also simulated a second trip.",
+          "start": 470.08,
+          "end": 472.767
+        },
+        {
+          "index": 1,
+          "text": "In this one, the astronaut does not fall in.",
+          "start": 473.185,
+          "end": 475.771
+        },
+        {
+          "index": 2,
+          "text": "She just flies close, circles, and comes back.",
+          "start": 476.183,
+          "end": 479.166
+        },
+        {
+          "index": 3,
+          "text": "The whole trip takes six hours for her.",
+          "start": 479.578,
+          "end": 481.751
+        },
+        {
+          "index": 4,
+          "text": "When she returns to the ship, she is 36 minutes younger than the crew who waited for her.",
+          "start": 482.163,
+          "end": 487.418
+        },
+        {
+          "index": 5,
+          "text": "Thirty-six minutes, from one trip.",
+          "start": 487.83,
+          "end": 489.933
+        },
+        {
+          "index": 6,
+          "text": "Wait, really?",
+          "start": 490.345,
+          "end": 491.197
+        },
+        {
+          "index": 7,
+          "text": "Yes.",
+          "start": 491.609,
+          "end": 492.28
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "chapter": 4,
+      "scene": "S33",
+      "heading": false,
+      "text": "And if the black hole were spinning fast, like the one in the movie Interstellar, the difference could be years.",
+      "start": 493.31,
+      "end": 498.91,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And if the black hole were spinning fast, like the one in the movie Interstellar, the difference could be years.",
+          "start": 493.31,
+          "end": 498.88
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "chapter": 4,
+      "scene": "S34",
+      "heading": false,
+      "text": "Now think about what this means for Bo, watching Stella fall all the way in. To Bo, Stella's movements start to slow down. Her wave gets slower. And slower. Every second for Stella looks longer and longer from the outside. At the same time, the light coming from her gets stretched out. Her colours shift towards red. She gets dimmer. From Bo's point of view, Stella never quite reaches the edge. She seems to hang there, frozen, just above the event horizon.",
+      "start": 499.91,
+      "end": 528.7,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now think about what this means for Bo, watching Stella fall all the way in.",
+          "start": 499.91,
+          "end": 503.634
+        },
+        {
+          "index": 1,
+          "text": "To Bo, Stella's movements start to slow down.",
+          "start": 504.052,
+          "end": 506.751
+        },
+        {
+          "index": 2,
+          "text": "Her wave gets slower.",
+          "start": 507.163,
+          "end": 508.328
+        },
+        {
+          "index": 3,
+          "text": "And slower.",
+          "start": 508.74,
+          "end": 509.479
+        },
+        {
+          "index": 4,
+          "text": "Every second for Stella looks longer and longer from the outside.",
+          "start": 509.89,
+          "end": 513.74
+        },
+        {
+          "index": 5,
+          "text": "At the same time, the light coming from her gets stretched out.",
+          "start": 514.152,
+          "end": 517.376
+        },
+        {
+          "index": 6,
+          "text": "Her colours shift towards red.",
+          "start": 517.788,
+          "end": 519.535
+        },
+        {
+          "index": 7,
+          "text": "She gets dimmer.",
+          "start": 519.947,
+          "end": 520.927
+        },
+        {
+          "index": 8,
+          "text": "From Bo's point of view, Stella never quite reaches the edge.",
+          "start": 521.339,
+          "end": 524.606
+        },
+        {
+          "index": 9,
+          "text": "She seems to hang there, frozen, just above the event horizon.",
+          "start": 525.018,
+          "end": 528.67
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "chapter": 4,
+      "scene": "S35",
+      "heading": false,
+      "text": "This is why, decades ago, scientists called these objects \"frozen stars\".",
+      "start": 529.7,
+      "end": 534.5,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "This is why, decades ago, scientists called these objects \"frozen stars\".",
+          "start": 529.7,
+          "end": 534.47
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "chapter": 4,
+      "scene": "S36",
+      "heading": false,
+      "text": "But you might have heard that the falling person stays frozen there forever, like a statue. That part is a myth. Stella does not stay visible. Her light fades fast. For a black hole the size of the one in our galaxy, she would dim away to nothing within a few minutes. For a small black hole, it would take a tiny fraction of a second.",
+      "start": 535.5,
+      "end": 555.6,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But you might have heard that the falling person stays frozen there forever, like a statue.",
+          "start": 535.5,
+          "end": 539.92
+        },
+        {
+          "index": 1,
+          "text": "That part is a myth.",
+          "start": 540.338,
+          "end": 541.446
+        },
+        {
+          "index": 2,
+          "text": "Stella does not stay visible.",
+          "start": 541.858,
+          "end": 543.691
+        },
+        {
+          "index": 3,
+          "text": "Her light fades fast.",
+          "start": 544.103,
+          "end": 545.452
+        },
+        {
+          "index": 4,
+          "text": "For a black hole the size of the one in our galaxy, she would dim away to nothing within a few minutes.",
+          "start": 545.864,
+          "end": 551.404
+        },
+        {
+          "index": 5,
+          "text": "For a small black hole, it would take a tiny fraction of a second.",
+          "start": 551.816,
+          "end": 555.57
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "chapter": 4,
+      "scene": "S37",
+      "heading": false,
+      "text": "So Bo sees his friend slow down, turn red, fade and disappear. He never sees her cross. And that is Bo's story.",
+      "start": 556.6,
+      "end": 564.48,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So Bo sees his friend slow down, turn red, fade and disappear.",
+          "start": 556.6,
+          "end": 560.74
+        },
+        {
+          "index": 1,
+          "text": "He never sees her cross.",
+          "start": 561.159,
+          "end": 562.707
+        },
+        {
+          "index": 2,
+          "text": "And that is Bo's story.",
+          "start": 563.119,
+          "end": 564.45
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "chapter": 5,
+      "scene": "S38",
+      "heading": false,
+      "text": "Now let's go back to Stella. Because her story is completely different. For Stella, time feels completely normal. Her watch ticks at one second per second. Her heart beats at its usual rate. She does not feel slow. She does not feel frozen.",
+      "start": 566.48,
+      "end": 582.22,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now let's go back to Stella.",
+          "start": 566.48,
+          "end": 567.803
+        },
+        {
+          "index": 1,
+          "text": "Because her story is completely different.",
+          "start": 568.222,
+          "end": 570.551
+        },
+        {
+          "index": 2,
+          "text": "For Stella, time feels completely normal.",
+          "start": 570.963,
+          "end": 573.335
+        },
+        {
+          "index": 3,
+          "text": "Her watch ticks at one second per second.",
+          "start": 573.747,
+          "end": 576.148
+        },
+        {
+          "index": 4,
+          "text": "Her heart beats at its usual rate.",
+          "start": 576.56,
+          "end": 578.435
+        },
+        {
+          "index": 5,
+          "text": "She does not feel slow.",
+          "start": 578.847,
+          "end": 580.21
+        },
+        {
+          "index": 6,
+          "text": "She does not feel frozen.",
+          "start": 580.622,
+          "end": 582.19
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "chapter": 5,
+      "scene": "S39",
+      "heading": false,
+      "text": "And when she crosses the event horizon... nothing happens. There is no wall. No flash. No sign that says \"point of no return\". At the edge of a giant black hole, there is nothing special to feel, so she would not even notice the moment she crossed it. Wait, really? Yes. And that is the scariest part. The most important line of her life, and she can't feel it.",
+      "start": 583.22,
+      "end": 606.83,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And when she crosses the event horizon... nothing happens.",
+          "start": 583.22,
+          "end": 586.65
+        },
+        {
+          "index": 1,
+          "text": "There is no wall.",
+          "start": 587.068,
+          "end": 587.977
+        },
+        {
+          "index": 2,
+          "text": "No flash.",
+          "start": 588.389,
+          "end": 589.213
+        },
+        {
+          "index": 3,
+          "text": "No sign that says \"point of no return\".",
+          "start": 589.625,
+          "end": 592.068
+        },
+        {
+          "index": 4,
+          "text": "At the edge of a giant black hole, there is nothing special to feel, so she would not even notice the moment she crossed it.",
+          "start": 592.48,
+          "end": 599.0
+        },
+        {
+          "index": 5,
+          "text": "Wait, really?",
+          "start": 599.412,
+          "end": 600.264
+        },
+        {
+          "index": 6,
+          "text": "Yes.",
+          "start": 600.676,
+          "end": 601.33
+        },
+        {
+          "index": 7,
+          "text": "And that is the scariest part.",
+          "start": 601.742,
+          "end": 603.361
+        },
+        {
+          "index": 8,
+          "text": "The most important line of her life, and she can't feel it.",
+          "start": 603.773,
+          "end": 606.8
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "chapter": 5,
+      "scene": "S40",
+      "heading": false,
+      "text": "But something has changed. Something huge. Outside the event horizon, the centre of the black hole was a place. A place you could fly away from. Inside, it is not a place any more. It is a moment in your future. Think of it like this. You can't avoid tomorrow. No matter which way you walk, no matter how fast you run, tomorrow will come. Inside a black hole, the centre becomes like tomorrow. Every direction Stella could turn, every path she could take, leads inwards.",
+      "start": 607.83,
+      "end": 637.82,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But something has changed.",
+          "start": 607.83,
+          "end": 609.058
+        },
+        {
+          "index": 1,
+          "text": "Something huge.",
+          "start": 609.477,
+          "end": 610.499
+        },
+        {
+          "index": 2,
+          "text": "Outside the event horizon, the centre of the black hole was a place.",
+          "start": 610.911,
+          "end": 614.86
+        },
+        {
+          "index": 3,
+          "text": "A place you could fly away from.",
+          "start": 615.272,
+          "end": 616.906
+        },
+        {
+          "index": 4,
+          "text": "Inside, it is not a place any more.",
+          "start": 617.318,
+          "end": 619.477
+        },
+        {
+          "index": 5,
+          "text": "It is a moment in your future.",
+          "start": 619.889,
+          "end": 621.465
+        },
+        {
+          "index": 6,
+          "text": "Think of it like this.",
+          "start": 621.877,
+          "end": 622.957
+        },
+        {
+          "index": 7,
+          "text": "You can't avoid tomorrow.",
+          "start": 623.369,
+          "end": 624.775
+        },
+        {
+          "index": 8,
+          "text": "No matter which way you walk, no matter how fast you run, tomorrow will come.",
+          "start": 625.187,
+          "end": 629.533
+        },
+        {
+          "index": 9,
+          "text": "Inside a black hole, the centre becomes like tomorrow.",
+          "start": 629.945,
+          "end": 632.871
+        },
+        {
+          "index": 10,
+          "text": "Every direction Stella could turn, every path she could take, leads inwards.",
+          "start": 633.283,
+          "end": 637.79
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "chapter": 5,
+      "scene": "S41",
+      "heading": false,
+      "text": "Firing her rockets would not save her. Physicists have done the maths: the best rocket burn in the world only buys her a little extra time, never a way out.",
+      "start": 638.82,
+      "end": 648.53,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Firing her rockets would not save her.",
+          "start": 638.82,
+          "end": 640.832
+        },
+        {
+          "index": 1,
+          "text": "Physicists have done the maths: the best rocket burn in the world only buys her a little extra time, never a way out.",
+          "start": 641.25,
+          "end": 648.5
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "chapter": 5,
+      "scene": "S42",
+      "heading": false,
+      "text": "So how long does she have? In NASA's simulation, once the camera crosses the event horizon, it reaches the point of spaghettification just 12.8 seconds later. The last 128,000 kilometres to the centre, NASA says, are covered \"in the blink of an eye\". Twelve point eight seconds. That is the twelve seconds from the start of this video.",
+      "start": 649.53,
+      "end": 673.56,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So how long does she have?",
+          "start": 649.53,
+          "end": 650.8
+        },
+        {
+          "index": 1,
+          "text": "In NASA's simulation, once the camera crosses the event horizon, it reaches the point of spaghettification just 12.8 seconds later.",
+          "start": 651.219,
+          "end": 661.02
+        },
+        {
+          "index": 2,
+          "text": "The last 128,000 kilometres to the centre, NASA says, are covered \"in the blink of an eye\".",
+          "start": 661.432,
+          "end": 668.236
+        },
+        {
+          "index": 3,
+          "text": "Twelve point eight seconds.",
+          "start": 668.648,
+          "end": 670.339
+        },
+        {
+          "index": 4,
+          "text": "That is the twelve seconds from the start of this video.",
+          "start": 670.75,
+          "end": 673.53
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "chapter": 5,
+      "scene": "S43",
+      "heading": false,
+      "text": "A bigger black hole buys more time. For one like M87, the trip from the horizon to the centre could last up to about a day. A day of falling, knowing exactly how it ends.",
+      "start": 674.56,
+      "end": 685.29,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "A bigger black hole buys more time.",
+          "start": 674.56,
+          "end": 676.356
+        },
+        {
+          "index": 1,
+          "text": "For one like M87, the trip from the horizon to the centre could last up to about a day.",
+          "start": 676.775,
+          "end": 682.201
+        },
+        {
+          "index": 2,
+          "text": "A day of falling, knowing exactly how it ends.",
+          "start": 682.613,
+          "end": 685.26
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "chapter": 5,
+      "scene": "S44",
+      "heading": false,
+      "text": "And here is one more myth to clear up. Some people say that as you fall in, you would look back and see the whole future of the universe flash before your eyes. Billions of years in a second. It's a great story, but for a simple black hole like this one, it's not true. Light from the future can't catch up with her. Stella can still see the stars behind her, bent and warped, but not the end of time.",
+      "start": 686.29,
+      "end": 709.99,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And here is one more myth to clear up.",
+          "start": 686.29,
+          "end": 688.058
+        },
+        {
+          "index": 1,
+          "text": "Some people say that as you fall in, you would look back and see the whole future of the universe flash before your eyes.",
+          "start": 688.476,
+          "end": 695.096
+        },
+        {
+          "index": 2,
+          "text": "Billions of years in a second.",
+          "start": 695.508,
+          "end": 697.226
+        },
+        {
+          "index": 3,
+          "text": "It's a great story, but for a simple black hole like this one, it's not true.",
+          "start": 697.638,
+          "end": 701.8
+        },
+        {
+          "index": 4,
+          "text": "Light from the future can't catch up with her.",
+          "start": 702.212,
+          "end": 704.4
+        },
+        {
+          "index": 5,
+          "text": "Stella can still see the stars behind her, bent and warped, but not the end of time.",
+          "start": 704.812,
+          "end": 709.96
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "chapter": 6,
+      "scene": "S45",
+      "heading": false,
+      "text": "So what is at the very centre? At the centre of a black hole, the equations say gravity becomes infinite. Everything is crushed into a single point with no size at all. Physicists call this the singularity.",
+      "start": 711.99,
+      "end": 725.23,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So what is at the very centre?",
+          "start": 711.99,
+          "end": 713.484
+        },
+        {
+          "index": 1,
+          "text": "At the centre of a black hole, the equations say gravity becomes infinite.",
+          "start": 713.902,
+          "end": 718.121
+        },
+        {
+          "index": 2,
+          "text": "Everything is crushed into a single point with no size at all.",
+          "start": 718.533,
+          "end": 722.453
+        },
+        {
+          "index": 3,
+          "text": "Physicists call this the singularity.",
+          "start": 722.865,
+          "end": 725.2
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "chapter": 6,
+      "scene": "S46",
+      "heading": false,
+      "text": "But when an equation gives you \"infinity\", it usually means the equation has stopped working. Not that nature has actually become infinite.",
+      "start": 726.23,
+      "end": 734.14,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But when an equation gives you \"infinity\", it usually means the equation has stopped working.",
+          "start": 726.23,
+          "end": 731.246
+        },
+        {
+          "index": 1,
+          "text": "Not that nature has actually become infinite.",
+          "start": 731.665,
+          "end": 734.11
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "chapter": 6,
+      "scene": "S47",
+      "heading": false,
+      "text": "Scientists at the University of Colorado point out that we won't know what really happens there until we have a full theory of quantum gravity, which we do not have yet. They also note that most real black holes spin. And inside a spinning black hole, a falling object may end up being squashed flat rather than stretched long. Pancake instead of spaghetti.",
+      "start": 735.14,
+      "end": 756.21,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Scientists at the University of Colorado point out that we won't know what really happens there until we have a full theory of quantum gravity, which we do not have yet.",
+          "start": 735.14,
+          "end": 744.564
+        },
+        {
+          "index": 1,
+          "text": "They also note that most real black holes spin.",
+          "start": 744.983,
+          "end": 747.653
+        },
+        {
+          "index": 2,
+          "text": "And inside a spinning black hole, a falling object may end up being squashed flat rather than stretched long.",
+          "start": 748.065,
+          "end": 754.074
+        },
+        {
+          "index": 3,
+          "text": "Pancake instead of spaghetti.",
+          "start": 754.485,
+          "end": 756.18
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "chapter": 6,
+      "scene": "S48",
+      "heading": false,
+      "text": "So the honest answer to \"what happens at the centre?\" is this: nobody knows. Not yet.",
+      "start": 757.21,
+      "end": 762.6,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So the honest answer to \"what happens at the centre?\" is this: nobody knows.",
+          "start": 757.21,
+          "end": 761.534
+        },
+        {
+          "index": 1,
+          "text": "Not yet.",
+          "start": 761.953,
+          "end": 762.57
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "chapter": 7,
+      "scene": "S49",
+      "heading": false,
+      "text": "And this is where the story gets even stranger. Because physics doesn't just struggle at the centre. It struggles at the edge too. In 1974, Stephen Hawking showed that, thanks to quantum physics, black holes should slowly leak energy, and very slowly shrink. This is called Hawking radiation. For a black hole the mass of the Sun, it would take far longer than the current age of the universe. And it has never been observed. But it creates a big problem.",
+      "start": 764.6,
+      "end": 795.09,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And this is where the story gets even stranger.",
+          "start": 764.6,
+          "end": 767.007
+        },
+        {
+          "index": 1,
+          "text": "Because physics doesn't just struggle at the centre.",
+          "start": 767.426,
+          "end": 770.195
+        },
+        {
+          "index": 2,
+          "text": "It struggles at the edge too.",
+          "start": 770.607,
+          "end": 772.312
+        },
+        {
+          "index": 3,
+          "text": "In 1974, Stephen Hawking showed that, thanks to quantum physics, black holes should slowly leak energy, and very slowly shrink.",
+          "start": 772.724,
+          "end": 782.34
+        },
+        {
+          "index": 4,
+          "text": "This is called Hawking radiation.",
+          "start": 782.752,
+          "end": 785.38
+        },
+        {
+          "index": 5,
+          "text": "For a black hole the mass of the Sun, it would take far longer than the current age of the universe.",
+          "start": 785.792,
+          "end": 791.048
+        },
+        {
+          "index": 6,
+          "text": "And it has never been observed.",
+          "start": 791.46,
+          "end": 793.065
+        },
+        {
+          "index": 7,
+          "text": "But it creates a big problem.",
+          "start": 793.477,
+          "end": 795.06
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "chapter": 7,
+      "scene": "S50",
+      "heading": false,
+      "text": "Quantum physics has a rule: information is never truly destroyed. If you burn a book, the information in it is scrambled into smoke, heat and ash. But in principle, it is still there.",
+      "start": 796.09,
+      "end": 807.52,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Quantum physics has a rule: information is never truly destroyed.",
+          "start": 796.09,
+          "end": 799.941
+        },
+        {
+          "index": 1,
+          "text": "If you burn a book, the information in it is scrambled into smoke, heat and ash.",
+          "start": 800.36,
+          "end": 805.261
+        },
+        {
+          "index": 2,
+          "text": "But in principle, it is still there.",
+          "start": 805.673,
+          "end": 807.49
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "chapter": 7,
+      "scene": "S51",
+      "heading": false,
+      "text": "So what happens to the information about Stella, when the black hole finally evaporates? If it is lost, quantum physics is broken. If it escapes, how did it get out? This is the black hole information paradox, and it is still unsolved.",
+      "start": 808.52,
+      "end": 822.72,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So what happens to the information about Stella, when the black hole finally evaporates?",
+          "start": 808.52,
+          "end": 813.096
+        },
+        {
+          "index": 1,
+          "text": "If it is lost, quantum physics is broken.",
+          "start": 813.515,
+          "end": 816.214
+        },
+        {
+          "index": 2,
+          "text": "If it escapes, how did it get out?",
+          "start": 816.625,
+          "end": 818.273
+        },
+        {
+          "index": 3,
+          "text": "This is the black hole information paradox, and it is still unsolved.",
+          "start": 818.685,
+          "end": 822.69
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "chapter": 7,
+      "scene": "S52",
+      "heading": false,
+      "text": "In 2012, a group of four physicists followed this puzzle to a shocking possibility. Maybe the event horizon is not smooth after all. Maybe, at least for old black holes, it is surrounded by a wall of high-energy particles that would burn anything that touched it. They called it a firewall. If they are right, Stella would not cross the horizon peacefully. She would be destroyed the instant she reached it. But that would break Einstein's theory, which says that a falling person should notice nothing special at the horizon. Many physicists find the firewall hard to believe, but more than a decade later, there is still no agreed answer.",
+      "start": 823.72,
+      "end": 862.51,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "In 2012, a group of four physicists followed this puzzle to a shocking possibility.",
+          "start": 823.72,
+          "end": 829.479
+        },
+        {
+          "index": 1,
+          "text": "Maybe the event horizon is not smooth after all.",
+          "start": 829.898,
+          "end": 832.938
+        },
+        {
+          "index": 2,
+          "text": "Maybe, at least for old black holes, it is surrounded by a wall of high-energy particles that would burn anything that touched it.",
+          "start": 833.35,
+          "end": 840.381
+        },
+        {
+          "index": 3,
+          "text": "They called it a firewall.",
+          "start": 840.793,
+          "end": 842.085
+        },
+        {
+          "index": 4,
+          "text": "If they are right, Stella would not cross the horizon peacefully.",
+          "start": 842.497,
+          "end": 846.091
+        },
+        {
+          "index": 5,
+          "text": "She would be destroyed the instant she reached it.",
+          "start": 846.503,
+          "end": 848.776
+        },
+        {
+          "index": 6,
+          "text": "But that would break Einstein's theory, which says that a falling person should notice nothing special at the horizon.",
+          "start": 849.188,
+          "end": 855.352
+        },
+        {
+          "index": 7,
+          "text": "Many physicists find the firewall hard to believe, but more than a decade later, there is still no agreed answer.",
+          "start": 855.764,
+          "end": 862.48
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "chapter": 7,
+      "scene": "S53",
+      "heading": false,
+      "text": "Important: the firewall is an idea, not a discovery. Nobody has ever seen one. It is one of several possible answers to a puzzle that nobody has solved yet.",
+      "start": 863.51,
+      "end": 873.59,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Important: the firewall is an idea, not a discovery.",
+          "start": 863.51,
+          "end": 866.84
+        },
+        {
+          "index": 1,
+          "text": "Nobody has ever seen one.",
+          "start": 867.259,
+          "end": 868.793
+        },
+        {
+          "index": 2,
+          "text": "It is one of several possible answers to a puzzle that nobody has solved yet.",
+          "start": 869.205,
+          "end": 873.56
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "chapter": 8,
+      "scene": "S54",
+      "heading": false,
+      "text": "So let's put Stella's story back together. She chose the giant black hole, so she reached the edge in one piece. To Bo, she slowed down, turned red, and faded away before she ever crossed. To Stella, she crossed without noticing, and then had seconds, or even hours, depending on the black hole, before the end. And both stories are true. That's not a trick. That's what Einstein's theory of gravity really says: time and space depend on where you are.",
+      "start": 875.59,
+      "end": 904.29,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So let's put Stella's story back together.",
+          "start": 875.59,
+          "end": 877.808
+        },
+        {
+          "index": 1,
+          "text": "She chose the giant black hole, so she reached the edge in one piece.",
+          "start": 878.227,
+          "end": 882.403
+        },
+        {
+          "index": 2,
+          "text": "To Bo, she slowed down, turned red, and faded away before she ever crossed.",
+          "start": 882.815,
+          "end": 887.687
+        },
+        {
+          "index": 3,
+          "text": "To Stella, she crossed without noticing, and then had seconds, or even hours, depending on the black hole, before the end.",
+          "start": 888.099,
+          "end": 895.215
+        },
+        {
+          "index": 4,
+          "text": "And both stories are true.",
+          "start": 895.627,
+          "end": 897.161
+        },
+        {
+          "index": 5,
+          "text": "That's not a trick.",
+          "start": 897.573,
+          "end": 898.539
+        },
+        {
+          "index": 6,
+          "text": "That's what Einstein's theory of gravity really says: time and space depend on where you are.",
+          "start": 898.951,
+          "end": 904.26
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "chapter": 8,
+      "scene": "S55",
+      "heading": false,
+      "text": "But at the very centre, and maybe even at the edge, our two best theories of nature, Einstein's gravity and quantum physics, stop agreeing with each other. A black hole is one of the few places in the universe where we know for sure that our physics is unfinished.",
+      "start": 905.29,
+      "end": 920.72,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But at the very centre, and maybe even at the edge, our two best theories of nature, Einstein's gravity and quantum physics, stop agreeing with each other.",
+          "start": 905.29,
+          "end": 914.284
+        },
+        {
+          "index": 1,
+          "text": "A black hole is one of the few places in the universe where we know for sure that our physics is unfinished.",
+          "start": 914.702,
+          "end": 920.69
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "chapter": 8,
+      "scene": "S56",
+      "heading": false,
+      "text": "And the only way to find out for sure would be to jump in. With no way to ever send the answer back.",
+      "start": 921.72,
+      "end": 927.03,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And the only way to find out for sure would be to jump in.",
+          "start": 921.72,
+          "end": 924.581
+        },
+        {
+          "index": 1,
+          "text": "With no way to ever send the answer back.",
+          "start": 925.0,
+          "end": 927.0
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "chapter": 9,
+      "scene": "S57",
+      "heading": false,
+      "text": "Don't worry about Stella. She is a cartoon. She is fine.",
+      "start": 929.03,
+      "end": 933.12,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Don't worry about Stella.",
+          "start": 929.03,
+          "end": 930.158
+        },
+        {
+          "index": 1,
+          "text": "She is a cartoon.",
+          "start": 930.577,
+          "end": 931.714
+        },
+        {
+          "index": 2,
+          "text": "She is fine.",
+          "start": 932.125,
+          "end": 933.09
+        }
+      ]
+    },
+    {
+      "index": 57,
+      "chapter": 9,
+      "scene": "S58",
+      "heading": false,
+      "text": "If you enjoyed this, next time we look at an asteroid that will pass closer to Earth than some of our satellites, in 2029. Subscribe so you don't miss it. And keep asking the big questions.",
+      "start": 934.12,
+      "end": 945.94,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "If you enjoyed this, next time we look at an asteroid that will pass closer to Earth than some of our satellites, in 2029.",
+          "start": 934.12,
+          "end": 941.47
+        },
+        {
+          "index": 1,
+          "text": "Subscribe so you don't miss it.",
+          "start": 941.889,
+          "end": 943.508
+        },
+        {
+          "index": 2,
+          "text": "And keep asking the big questions.",
+          "start": 943.92,
+          "end": 945.91
+        }
+      ]
+    }
   ]
- },
- {
-  "id": "S02",
-  "duration": 3.305,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 2.655,
-    "text": "But in about twelve seconds, she will be gone."
-   }
-  ]
- },
- {
-  "id": "S03",
-  "duration": 18.298,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 1.8860000000000001,
-    "text": "Not \"lost in space\" gone."
-   },
-   {
-    "start": 2.236,
-    "end": 6.781000000000001,
-    "text": "Gone in a way that nothing in the history of the universe has ever come back from."
-   },
-   {
-    "start": 7.131,
-    "end": 8.715,
-    "text": "And here is the strange part."
-   },
-   {
-    "start": 9.065,
-    "end": 12.385,
-    "text": "Her best friend Bo is watching the whole thing from a spaceship."
-   },
-   {
-    "start": 12.735000000000001,
-    "end": 15.016,
-    "text": "And Bo will never see her cross that line."
-   },
-   {
-    "start": 15.366,
-    "end": 16.636,
-    "text": "Not in twelve seconds."
-   },
-   {
-    "start": 16.985999999999997,
-    "end": 17.648,
-    "text": "Not ever."
-   }
-  ]
- },
- {
-  "id": "S04",
-  "duration": 8.824,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 1.1640000000000001,
-    "text": "Two friends."
-   },
-   {
-    "start": 1.5140000000000002,
-    "end": 2.22,
-    "text": "One fall."
-   },
-   {
-    "start": 2.57,
-    "end": 5.3100000000000005,
-    "text": "Two completely different stories about what happened."
-   },
-   {
-    "start": 5.66,
-    "end": 8.174,
-    "text": "And according to physics, both of them are right."
-   }
-  ]
- },
- {
-  "id": "S05",
-  "duration": 7.065,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 3.14,
-    "text": "So what really happens if you fall into a black hole?"
-   },
-   {
-    "start": 3.491,
-    "end": 6.415,
-    "text": "Let's follow Stella all the way down, and find out."
-   }
-  ]
- },
- {
-  "id": "S06",
-  "duration": 15.229,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 2.092,
-    "text": "First, let's clear something up."
-   },
-   {
-    "start": 2.4419999999999997,
-    "end": 3.948,
-    "text": "A black hole is not a hole."
-   },
-   {
-    "start": 4.298,
-    "end": 9.621,
-    "text": "It is not a tunnel, and it is not a cosmic vacuum cleaner sucking up everything around it."
-   },
-   {
-    "start": 9.971,
-    "end": 14.579,
-    "text": "A black hole is what you get when you squeeze a lot of stuff into a very small space."
-   }
-  ]
- },
- {
-  "id": "S07",
-  "duration": 16.296,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 1.162,
-    "text": "Meet Ollie."
-   },
-   {
-    "start": 1.512,
-    "end": 3.3689999999999998,
-    "text": "Today, Ollie is playing the Sun."
-   },
-   {
-    "start": 3.719,
-    "end": 7.7330000000000005,
-    "text": "The real Sun is about 1.4 million kilometres across."
-   },
-   {
-    "start": 8.083,
-    "end": 13.662,
-    "text": "Now imagine squeezing all of it, every last bit, into a ball just 6 kilometres wide."
-   },
-   {
-    "start": 14.012,
-    "end": 15.646,
-    "text": "About the size of a small town."
-   }
-  ]
- },
- {
-  "id": "S08",
-  "duration": 13.369,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 1.725,
-    "text": "Its mass stays the same."
-   },
-   {
-    "start": 2.075,
-    "end": 7.097,
-    "text": "But its gravity, right next to it, becomes so strong that nothing can climb back out."
-   },
-   {
-    "start": 7.447,
-    "end": 8.361,
-    "text": "Not rockets."
-   },
-   {
-    "start": 8.711,
-    "end": 10.061,
-    "text": "Not radio signals."
-   },
-   {
-    "start": 10.411,
-    "end": 12.719000000000001,
-    "text": "Not even light, the fastest thing there is."
-   }
-  ]
- },
- {
-  "id": "S09",
-  "duration": 14.573,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 2.2560000000000002,
-    "text": "Want to make the Earth into a black hole?"
-   },
-   {
-    "start": 2.606,
-    "end": 9.309000000000001,
-    "text": "You would have to crush the whole planet, every ocean, every mountain, everyone on it, down to the size of a marble."
-   },
-   {
-    "start": 9.659,
-    "end": 11.549,
-    "text": "Less than 2 centimetres across."
-   },
-   {
-    "start": 11.899000000000001,
-    "end": 13.923,
-    "text": "That is how extreme a black hole is."
-   }
-  ]
- },
- {
-  "id": "S10",
-  "duration": 19.567,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 4.229,
-    "text": "The edge of this \"no escape\" zone has a name: the event horizon."
-   },
-   {
-    "start": 4.579000000000001,
-    "end": 6.1850000000000005,
-    "text": "Here is the important thing."
-   },
-   {
-    "start": 6.535,
-    "end": 8.522,
-    "text": "The event horizon is not a wall."
-   },
-   {
-    "start": 8.872,
-    "end": 10.382,
-    "text": "There is nothing there to touch."
-   },
-   {
-    "start": 10.732000000000001,
-    "end": 12.349,
-    "text": "It is just a line in space."
-   },
-   {
-    "start": 12.699,
-    "end": 16.058,
-    "text": "Outside it, you can still escape if your rocket is strong enough."
-   },
-   {
-    "start": 16.407999999999998,
-    "end": 17.595,
-    "text": "Inside it, you can't."
-   },
-   {
-    "start": 17.945,
-    "end": 18.916999999999998,
-    "text": "No matter what."
-   }
-  ]
- },
- {
-  "id": "S11",
-  "duration": 17.287,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 3.364,
-    "text": "The maths behind this is more than a hundred years old."
-   },
-   {
-    "start": 3.714,
-    "end": 11.391,
-    "text": "In 1916, a German astronomer called Karl Schwarzschild worked it out from Einstein's brand new theory of gravity."
-   },
-   {
-    "start": 11.741,
-    "end": 16.636999999999997,
-    "text": "He did it while serving as a soldier in the First World War, and he died that same year."
-   }
-  ]
- },
- {
-  "id": "S12",
-  "duration": 10.954,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 7.69,
-    "text": "For decades after that, nobody knew if nature actually made such things, or if they were just strange maths on paper."
-   },
-   {
-    "start": 8.04,
-    "end": 8.895,
-    "text": "Today we know."
-   },
-   {
-    "start": 9.245000000000001,
-    "end": 10.304,
-    "text": "Nature makes them."
-   }
-  ]
- },
- {
-  "id": "S13",
-  "duration": 15.112,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 5.098000000000001,
-    "text": "In 2015, detectors on Earth felt a tiny shiver in space itself."
-   },
-   {
-    "start": 5.448,
-    "end": 14.462,
-    "text": "It came from two black holes, about 29 and 36 times the mass of the Sun, crashing into each other 1.3 billion years ago."
-   }
-  ]
- },
- {
-  "id": "S14",
-  "duration": 19.189,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 10.46,
-    "text": "In 2019, astronomers released the first ever image of a black hole: a glowing ring around a dark centre, in a galaxy called M87."
-   },
-   {
-    "start": 10.81,
-    "end": 18.538999999999998,
-    "text": "And in 2022, they did it again, this time for the giant black hole at the centre of our own galaxy, the Milky Way."
-   }
-  ]
- },
- {
-  "id": "S15",
-  "duration": 17.02,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 4.15,
-    "text": "The closest black hole we know of is called Gaia BH1."
-   },
-   {
-    "start": 4.5,
-    "end": 9.556000000000001,
-    "text": "It is about ten times the mass of the Sun, and about 1,600 light-years away."
-   },
-   {
-    "start": 9.906,
-    "end": 10.773,
-    "text": "So don't worry."
-   },
-   {
-    "start": 11.123000000000001,
-    "end": 13.514000000000001,
-    "text": "Nobody is falling into one by accident."
-   },
-   {
-    "start": 13.864,
-    "end": 16.37,
-    "text": "But today, Stella is going to do it on purpose."
-   }
-  ]
- },
- {
-  "id": "S16",
-  "duration": 11.001,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 2.8609999999999998,
-    "text": "Before Stella jumps, she has to make a choice."
-   },
-   {
-    "start": 3.211,
-    "end": 7.527,
-    "text": "And it is a choice that decides whether she even reaches the edge in one piece."
-   },
-   {
-    "start": 7.877000000000001,
-    "end": 10.351,
-    "text": "Because not all black holes are the same size."
-   }
-  ]
- },
- {
-  "id": "S17",
-  "duration": 18.559,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 4.516,
-    "text": "Small ones, called stellar black holes, form when a giant star dies."
-   },
-   {
-    "start": 4.8660000000000005,
-    "end": 11.971,
-    "text": "They are a few to a few dozen times the mass of the Sun, and their event horizon is only tens of kilometres across."
-   },
-   {
-    "start": 12.321,
-    "end": 17.909,
-    "text": "Gaia BH1's would be about 60 kilometres across, roughly the size of a big city."
-   }
-  ]
- },
- {
-  "id": "S18",
-  "duration": 20.45,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 5.167000000000001,
-    "text": "Giant ones, called supermassive black holes, sit at the centres of galaxies."
-   },
-   {
-    "start": 5.517,
-    "end": 11.88,
-    "text": "The one in our galaxy, called Sagittarius A star, has about four million times the mass of the Sun."
-   },
-   {
-    "start": 12.23,
-    "end": 16.362,
-    "text": "Its event horizon is about 25 million kilometres across."
-   },
-   {
-    "start": 16.712,
-    "end": 19.799999999999997,
-    "text": "You could fit about 18 Suns side by side across it."
-   }
-  ]
- },
- {
-  "id": "S19",
-  "duration": 14.076,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 2.311,
-    "text": "And the black hole in M87?"
-   },
-   {
-    "start": 2.6599999999999997,
-    "end": 6.107,
-    "text": "It is about 6.5 billion times the mass of the Sun."
-   },
-   {
-    "start": 6.457000000000001,
-    "end": 13.426,
-    "text": "Its event horizon is so big that it would swallow the orbits of every planet in our solar system, with room to spare."
-   }
-  ]
- },
- {
-  "id": "S20",
-  "duration": 11.823,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 1.8210000000000002,
-    "text": "So which one should Stella pick?"
-   },
-   {
-    "start": 2.171,
-    "end": 3.526,
-    "text": "Take a second and guess."
-   },
-   {
-    "start": 3.876,
-    "end": 7.212000000000001,
-    "text": "Which one is more dangerous, the small one or the giant one?"
-   },
-   {
-    "start": 7.562,
-    "end": 9.255,
-    "text": "Most people say the giant one."
-   },
-   {
-    "start": 9.605,
-    "end": 11.173,
-    "text": "It is actually the opposite."
-   }
-  ]
- },
- {
-  "id": "S21",
-  "duration": 15.987,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 2.537,
-    "text": "To understand why, let's play a game."
-   },
-   {
-    "start": 2.887,
-    "end": 4.715000000000001,
-    "text": "Kiki and Tess are holding hands."
-   },
-   {
-    "start": 5.065,
-    "end": 7.892,
-    "text": "Kiki is a bit closer to the black hole than Tess."
-   },
-   {
-    "start": 8.241999999999999,
-    "end": 13.082,
-    "text": "Gravity gets stronger the closer you get, so Kiki is pulled a little harder than Tess."
-   },
-   {
-    "start": 13.432,
-    "end": 15.337,
-    "text": "The two of them start to drift apart."
-   }
-  ]
- },
- {
-  "id": "S22",
-  "duration": 9.529,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 3.3129999999999997,
-    "text": "That difference in pull is called a tidal force."
-   },
-   {
-    "start": 3.663,
-    "end": 8.879,
-    "text": "It is the same effect that the Moon has on Earth's oceans, and it is why we have tides."
-   }
-  ]
- },
- {
-  "id": "S23",
-  "duration": 31.11,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 3.6639999999999997,
-    "text": "Now imagine that Kiki is your feet and Tess is your head."
-   },
-   {
-    "start": 4.014,
-    "end": 8.517000000000001,
-    "text": "Near a small black hole, the pull changes very fast over a short distance."
-   },
-   {
-    "start": 8.867,
-    "end": 12.348,
-    "text": "Your feet, pointing down, are pulled much harder than your head."
-   },
-   {
-    "start": 12.698,
-    "end": 15.569,
-    "text": "At the same time, you are squeezed in from the sides."
-   },
-   {
-    "start": 15.919,
-    "end": 18.296,
-    "text": "You get stretched long and thin, like a noodle."
-   },
-   {
-    "start": 18.645999999999997,
-    "end": 20.639999999999997,
-    "text": "Scientists have a real name for this."
-   },
-   {
-    "start": 20.99,
-    "end": 22.613999999999997,
-    "text": "They call it spaghettification."
-   },
-   {
-    "start": 22.964,
-    "end": 27.642,
-    "text": "Near a small black hole, this happens before you even reach the event horizon."
-   },
-   {
-    "start": 27.991999999999997,
-    "end": 30.459999999999997,
-    "text": "You would be torn apart while you were still outside."
-   }
-  ]
- },
- {
-  "id": "S24",
-  "duration": 17.169,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 8.378,
-    "text": "Near a giant black hole, the pull also gets stronger as you go in, but it changes much more gently across the length of your body."
-   },
-   {
-    "start": 8.728,
-    "end": 12.544,
-    "text": "At the edge of a supermassive black hole, you would hardly feel a thing."
-   },
-   {
-    "start": 12.894,
-    "end": 14.599,
-    "text": "So Stella makes the smart choice."
-   },
-   {
-    "start": 14.949,
-    "end": 16.519,
-    "text": "She is going to the giant one."
-   }
-  ]
- },
- {
-  "id": "S25",
-  "duration": 29.582,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 5.296,
-    "text": "To make this as real as possible, we will use real numbers from a real experiment."
-   },
-   {
-    "start": 5.646000000000001,
-    "end": 19.468999999999998,
-    "text": "In 2024, NASA scientist Jeremy Schnittman used a supercomputer to simulate exactly this journey: a camera falling into a black hole with the same mass as the one at the centre of our galaxy."
-   },
-   {
-    "start": 19.819,
-    "end": 23.075999999999997,
-    "text": "The simulation produced about ten terabytes of data."
-   },
-   {
-    "start": 23.426,
-    "end": 27.671,
-    "text": "NASA says it would have taken a normal laptop more than a decade to run."
-   },
-   {
-    "start": 28.020999999999997,
-    "end": 28.932,
-    "text": "So, let's go."
-   }
-  ]
- },
- {
-  "id": "S26",
-  "duration": 9.229,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 4.2700000000000005,
-    "text": "Stella starts about 640 million kilometres away."
-   },
-   {
-    "start": 4.62,
-    "end": 8.579,
-    "text": "That is a bit more than four times the distance from the Earth to the Sun."
-   }
-  ]
- },
- {
-  "id": "S27",
-  "duration": 12.877,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 5.259,
-    "text": "At first, the black hole looks like a black disc surrounded by a bright, swirling ring."
-   },
-   {
-    "start": 5.609,
-    "end": 7.792000000000001,
-    "text": "That ring is not the black hole itself."
-   },
-   {
-    "start": 8.142,
-    "end": 12.227,
-    "text": "It is hot, glowing gas circling the hole like water around a drain."
-   }
-  ]
- },
- {
-  "id": "S28",
-  "duration": 28.402,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 3.4939999999999998,
-    "text": "As Stella gets closer, things start to look very wrong."
-   },
-   {
-    "start": 3.844,
-    "end": 7.1290000000000004,
-    "text": "The light from the ring is bent by the black hole's gravity."
-   },
-   {
-    "start": 7.48,
-    "end": 14.853,
-    "text": "So Stella sees the ring not just around the hole, but also above it and below it, as if the whole thing has been folded."
-   },
-   {
-    "start": 15.203000000000001,
-    "end": 18.424,
-    "text": "The stars behind the black hole are bent and stretched too."
-   },
-   {
-    "start": 18.773999999999997,
-    "end": 21.814999999999998,
-    "text": "Space itself is acting like a giant warped lens."
-   },
-   {
-    "start": 22.165,
-    "end": 27.752,
-    "text": "The black hole bends light so much that it shows Stella things that are actually hidden behind it."
-   }
-  ]
- },
- {
-  "id": "S29",
-  "duration": 9.88,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 9.23,
-    "text": "In the NASA simulation, the fall to the event horizon takes about three hours, including almost two full orbits around the hole on the way in."
-   }
-  ]
- },
- {
-  "id": "S30",
-  "duration": 3.925,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 3.275,
-    "text": "And all this time, back on the ship, Bo is watching."
-   }
-  ]
- },
- {
-  "id": "S31",
-  "duration": 15.104,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 2.545,
-    "text": "Here is where the two stories split apart."
-   },
-   {
-    "start": 2.895,
-    "end": 6.489000000000001,
-    "text": "Einstein showed that time does not tick at the same speed everywhere."
-   },
-   {
-    "start": 6.839,
-    "end": 11.513,
-    "text": "The stronger the gravity, the slower time runs, compared to someone far away."
-   },
-   {
-    "start": 11.863,
-    "end": 14.454,
-    "text": "Near a black hole, this effect becomes huge."
-   }
-  ]
- },
- {
-  "id": "S32",
-  "duration": 21.264,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 3.1229999999999998,
-    "text": "NASA's team also simulated a second trip."
-   },
-   {
-    "start": 3.473,
-    "end": 5.971,
-    "text": "In this one, the astronaut does not fall in."
-   },
-   {
-    "start": 6.321000000000001,
-    "end": 8.959,
-    "text": "She just flies close, circles, and comes back."
-   },
-   {
-    "start": 9.309000000000001,
-    "end": 11.175,
-    "text": "The whole trip takes six hours for her."
-   },
-   {
-    "start": 11.525,
-    "end": 16.287,
-    "text": "When she returns to the ship, she is 36 minutes younger than the crew who waited for her."
-   },
-   {
-    "start": 16.636999999999997,
-    "end": 18.543999999999997,
-    "text": "Thirty-six minutes, from one trip."
-   },
-   {
-    "start": 18.894,
-    "end": 19.706999999999997,
-    "text": "Wait, really?"
-   },
-   {
-    "start": 20.057,
-    "end": 20.613999999999997,
-    "text": "Yes."
-   }
-  ]
- },
- {
-  "id": "S33",
-  "duration": 6.98,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 6.33,
-    "text": "And if the black hole were spinning fast, like the one in the movie Interstellar, the difference could be years."
-   }
-  ]
- },
- {
-  "id": "S34",
-  "duration": 29.863,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 4.712000000000001,
-    "text": "Now think about what this means for Bo, watching Stella fall all the way in."
-   },
-   {
-    "start": 5.062,
-    "end": 7.626,
-    "text": "To Bo, Stella's movements start to slow down."
-   },
-   {
-    "start": 7.976,
-    "end": 9.191,
-    "text": "Her wave gets slower."
-   },
-   {
-    "start": 9.541,
-    "end": 10.305,
-    "text": "And slower."
-   },
-   {
-    "start": 10.655000000000001,
-    "end": 14.313,
-    "text": "Every second for Stella looks longer and longer from the outside."
-   },
-   {
-    "start": 14.663,
-    "end": 17.999,
-    "text": "At the same time, the light coming from her gets stretched out."
-   },
-   {
-    "start": 18.349,
-    "end": 19.974999999999998,
-    "text": "Her colours shift towards red."
-   },
-   {
-    "start": 20.325,
-    "end": 21.241,
-    "text": "She gets dimmer."
-   },
-   {
-    "start": 21.590999999999998,
-    "end": 24.897,
-    "text": "From Bo's point of view, Stella never quite reaches the edge."
-   },
-   {
-    "start": 25.247,
-    "end": 29.212999999999997,
-    "text": "She seems to hang there, frozen, just above the event horizon."
-   }
-  ]
- },
- {
-  "id": "S35",
-  "duration": 5.759,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 5.109,
-    "text": "This is why, decades ago, scientists called these objects \"frozen stars\"."
-   }
-  ]
- },
- {
-  "id": "S36",
-  "duration": 20.73,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 5.051,
-    "text": "But you might have heard that the falling person stays frozen there forever, like a statue."
-   },
-   {
-    "start": 5.401000000000001,
-    "end": 6.593,
-    "text": "That part is a myth."
-   },
-   {
-    "start": 6.9430000000000005,
-    "end": 8.48,
-    "text": "Stella does not stay visible."
-   },
-   {
-    "start": 8.83,
-    "end": 10.095,
-    "text": "Her light fades fast."
-   },
-   {
-    "start": 10.445,
-    "end": 15.99,
-    "text": "For a black hole the size of the one in our galaxy, she would dim away to nothing within a few minutes."
-   },
-   {
-    "start": 16.34,
-    "end": 20.08,
-    "text": "For a small black hole, it would take a tiny fraction of a second."
-   }
-  ]
- },
- {
-  "id": "S37",
-  "duration": 8.577,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 4.6530000000000005,
-    "text": "So Bo sees his friend slow down, turn red, fade and disappear."
-   },
-   {
-    "start": 5.003,
-    "end": 6.3100000000000005,
-    "text": "He never sees her cross."
-   },
-   {
-    "start": 6.66,
-    "end": 7.9270000000000005,
-    "text": "And that is Bo's story."
-   }
-  ]
- },
- {
-  "id": "S38",
-  "duration": 15.911,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 1.875,
-    "text": "Now let's go back to Stella."
-   },
-   {
-    "start": 2.225,
-    "end": 4.3580000000000005,
-    "text": "Because her story is completely different."
-   },
-   {
-    "start": 4.708,
-    "end": 7.062,
-    "text": "For Stella, time feels completely normal."
-   },
-   {
-    "start": 7.412,
-    "end": 9.516,
-    "text": "Her watch ticks at one second per second."
-   },
-   {
-    "start": 9.866,
-    "end": 11.805,
-    "text": "Her heart beats at its usual rate."
-   },
-   {
-    "start": 12.155000000000001,
-    "end": 13.469000000000001,
-    "text": "She does not feel slow."
-   },
-   {
-    "start": 13.819,
-    "end": 15.261000000000001,
-    "text": "She does not feel frozen."
-   }
-  ]
- },
- {
-  "id": "S39",
-  "duration": 24.279,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 3.747,
-    "text": "And when she crosses the event horizon... nothing happens."
-   },
-   {
-    "start": 4.097,
-    "end": 5.064,
-    "text": "There is no wall."
-   },
-   {
-    "start": 5.414000000000001,
-    "end": 6.260000000000001,
-    "text": "No flash."
-   },
-   {
-    "start": 6.61,
-    "end": 9.006,
-    "text": "No sign that says \"point of no return\"."
-   },
-   {
-    "start": 9.356,
-    "end": 16.157999999999998,
-    "text": "At the edge of a giant black hole, there is nothing special to feel, so she would not even notice the moment she crossed it."
-   },
-   {
-    "start": 16.508,
-    "end": 17.322,
-    "text": "Wait, really?"
-   },
-   {
-    "start": 17.671999999999997,
-    "end": 18.229,
-    "text": "Yes."
-   },
-   {
-    "start": 18.578999999999997,
-    "end": 20.163999999999998,
-    "text": "And that is the scariest part."
-   },
-   {
-    "start": 20.514,
-    "end": 23.628999999999998,
-    "text": "The most important line of her life, and she can't feel it."
-   }
-  ]
- },
- {
-  "id": "S40",
-  "duration": 30.668,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 1.666,
-    "text": "But something has changed."
-   },
-   {
-    "start": 2.016,
-    "end": 2.9939999999999998,
-    "text": "Something huge."
-   },
-   {
-    "start": 3.344,
-    "end": 7.344,
-    "text": "Outside the event horizon, the centre of the black hole was a place."
-   },
-   {
-    "start": 7.694,
-    "end": 9.357000000000001,
-    "text": "A place you could fly away from."
-   },
-   {
-    "start": 9.707,
-    "end": 11.866,
-    "text": "Inside, it is not a place any more."
-   },
-   {
-    "start": 12.216000000000001,
-    "end": 13.860000000000001,
-    "text": "It is a moment in your future."
-   },
-   {
-    "start": 14.21,
-    "end": 15.349,
-    "text": "Think of it like this."
-   },
-   {
-    "start": 15.699,
-    "end": 17.038999999999998,
-    "text": "You can't avoid tomorrow."
-   },
-   {
-    "start": 17.389,
-    "end": 21.837,
-    "text": "No matter which way you walk, no matter how fast you run, tomorrow will come."
-   },
-   {
-    "start": 22.186999999999998,
-    "end": 25.183999999999997,
-    "text": "Inside a black hole, the centre becomes like tomorrow."
-   },
-   {
-    "start": 25.534,
-    "end": 30.017999999999997,
-    "text": "Every direction Stella could turn, every path she could take, leads inwards."
-   }
-  ]
- },
- {
-  "id": "S41",
-  "duration": 10.628,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 2.395,
-    "text": "Firing her rockets would not save her."
-   },
-   {
-    "start": 2.745,
-    "end": 9.978,
-    "text": "Physicists have done the maths: the best rocket burn in the world only buys her a little extra time, never a way out."
-   }
-  ]
- },
- {
-  "id": "S42",
-  "duration": 23.747,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 1.746,
-    "text": "So how long does she have?"
-   },
-   {
-    "start": 2.096,
-    "end": 10.978,
-    "text": "In NASA's simulation, once the camera crosses the event horizon, it reaches the point of spaghettification just 12.8 seconds later."
-   },
-   {
-    "start": 11.328000000000001,
-    "end": 18.014,
-    "text": "The last 128,000 kilometres to the centre, NASA says, are covered \"in the blink of an eye\"."
-   },
-   {
-    "start": 18.363999999999997,
-    "end": 19.756,
-    "text": "Twelve point eight seconds."
-   },
-   {
-    "start": 20.105999999999998,
-    "end": 23.096999999999998,
-    "text": "That is the twelve seconds from the start of this video."
-   }
-  ]
- },
- {
-  "id": "S43",
-  "duration": 12.111,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 2.361,
-    "text": "A bigger black hole buys more time."
-   },
-   {
-    "start": 2.711,
-    "end": 8.375,
-    "text": "For one like M87, the trip from the horizon to the centre could last up to about a day."
-   },
-   {
-    "start": 8.725,
-    "end": 11.461,
-    "text": "A day of falling, knowing exactly how it ends."
-   }
-  ]
- },
- {
-  "id": "S44",
-  "duration": 24.872,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 2.296,
-    "text": "And here is one more myth to clear up."
-   },
-   {
-    "start": 2.646,
-    "end": 9.336,
-    "text": "Some people say that as you fall in, you would look back and see the whole future of the universe flash before your eyes."
-   },
-   {
-    "start": 9.685,
-    "end": 11.33,
-    "text": "Billions of years in a second."
-   },
-   {
-    "start": 11.68,
-    "end": 16.089,
-    "text": "It's a great story, but for a simple black hole like this one, it's not true."
-   },
-   {
-    "start": 16.439,
-    "end": 18.75,
-    "text": "Light from the future can't catch up with her."
-   },
-   {
-    "start": 19.099999999999998,
-    "end": 24.221999999999998,
-    "text": "Stella can still see the stars behind her, bent and warped, but not the end of time."
-   }
-  ]
- },
- {
-  "id": "S45",
-  "duration": 13.854,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 2.027,
-    "text": "So what is at the very centre?"
-   },
-   {
-    "start": 2.3770000000000002,
-    "end": 6.891,
-    "text": "At the centre of a black hole, the equations say gravity becomes infinite."
-   },
-   {
-    "start": 7.2410000000000005,
-    "end": 10.803,
-    "text": "Everything is crushed into a single point with no size at all."
-   },
-   {
-    "start": 11.153,
-    "end": 13.204,
-    "text": "Physicists call this the singularity."
-   }
-  ]
- },
- {
-  "id": "S46",
-  "duration": 9.657,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 5.844,
-    "text": "But when an equation gives you \"infinity\", it usually means the equation has stopped working."
-   },
-   {
-    "start": 6.194,
-    "end": 9.007,
-    "text": "Not that nature has actually become infinite."
-   }
-  ]
- },
- {
-  "id": "S47",
-  "duration": 22.829,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 10.371,
-    "text": "Scientists at the University of Colorado point out that we won't know what really happens there until we have a full theory of quantum gravity, which we do not have yet."
-   },
-   {
-    "start": 10.721,
-    "end": 13.479000000000001,
-    "text": "They also note that most real black holes spin."
-   },
-   {
-    "start": 13.828000000000001,
-    "end": 20.264999999999997,
-    "text": "And inside a spinning black hole, a falling object may end up being squashed flat rather than stretched long."
-   },
-   {
-    "start": 20.615,
-    "end": 22.179,
-    "text": "Pancake instead of spaghetti."
-   }
-  ]
- },
- {
-  "id": "S48",
-  "duration": 6.771,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 5.049,
-    "text": "So the honest answer to \"what happens at the centre?\" is this: nobody knows."
-   },
-   {
-    "start": 5.399,
-    "end": 6.121,
-    "text": "Not yet."
-   }
-  ]
- },
- {
-  "id": "S49",
-  "duration": 29.16,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 2.989,
-    "text": "And this is where the story gets even stranger."
-   },
-   {
-    "start": 3.339,
-    "end": 5.625,
-    "text": "Because physics doesn't just struggle at the centre."
-   },
-   {
-    "start": 5.9750000000000005,
-    "end": 7.401000000000001,
-    "text": "It struggles at the edge too."
-   },
-   {
-    "start": 7.751,
-    "end": 16.698999999999998,
-    "text": "In 1974, Stephen Hawking showed that, thanks to quantum physics, black holes should slowly leak energy, and very slowly shrink."
-   },
-   {
-    "start": 17.049,
-    "end": 18.884999999999998,
-    "text": "This is called Hawking radiation."
-   },
-   {
-    "start": 19.235,
-    "end": 24.732999999999997,
-    "text": "For a black hole the mass of the Sun, it would take far longer than the current age of the universe."
-   },
-   {
-    "start": 25.083,
-    "end": 26.616,
-    "text": "And it has never been observed."
-   },
-   {
-    "start": 26.965999999999998,
-    "end": 28.509999999999998,
-    "text": "But it creates a big problem."
-   }
-  ]
- },
- {
-  "id": "S50",
-  "duration": 12.799,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 4.7170000000000005,
-    "text": "Quantum physics has a rule: information is never truly destroyed."
-   },
-   {
-    "start": 5.067,
-    "end": 9.902000000000001,
-    "text": "If you burn a book, the information in it is scrambled into smoke, heat and ash."
-   },
-   {
-    "start": 10.252,
-    "end": 12.149000000000001,
-    "text": "But in principle, it is still there."
-   }
-  ]
- },
- {
-  "id": "S51",
-  "duration": 15.626,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 5.453,
-    "text": "So what happens to the information about Stella, when the black hole finally evaporates?"
-   },
-   {
-    "start": 5.803,
-    "end": 8.212,
-    "text": "If it is lost, quantum physics is broken."
-   },
-   {
-    "start": 8.562000000000001,
-    "end": 10.497,
-    "text": "If it escapes, how did it get out?"
-   },
-   {
-    "start": 10.847,
-    "end": 14.976,
-    "text": "This is the black hole information paradox, and it is still unsolved."
-   }
-  ]
- },
- {
-  "id": "S52",
-  "duration": 39.912,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 5.758,
-    "text": "In 2012, a group of four physicists followed this puzzle to a shocking possibility."
-   },
-   {
-    "start": 6.1080000000000005,
-    "end": 9.263,
-    "text": "Maybe the event horizon is not smooth after all."
-   },
-   {
-    "start": 9.613,
-    "end": 17.343,
-    "text": "Maybe, at least for old black holes, it is surrounded by a wall of high-energy particles that would burn anything that touched it."
-   },
-   {
-    "start": 17.692999999999998,
-    "end": 18.996,
-    "text": "They called it a firewall."
-   },
-   {
-    "start": 19.346,
-    "end": 22.730999999999998,
-    "text": "If they are right, Stella would not cross the horizon peacefully."
-   },
-   {
-    "start": 23.081,
-    "end": 25.36,
-    "text": "She would be destroyed the instant she reached it."
-   },
-   {
-    "start": 25.709999999999997,
-    "end": 32.217,
-    "text": "But that would break Einstein's theory, which says that a falling person should notice nothing special at the horizon."
-   },
-   {
-    "start": 32.567,
-    "end": 39.262,
-    "text": "Many physicists find the firewall hard to believe, but more than a decade later, there is still no agreed answer."
-   }
-  ]
- },
- {
-  "id": "S53",
-  "duration": 11.55,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 3.907,
-    "text": "Important: the firewall is an idea, not a discovery."
-   },
-   {
-    "start": 4.257000000000001,
-    "end": 5.779,
-    "text": "Nobody has ever seen one."
-   },
-   {
-    "start": 6.1290000000000004,
-    "end": 10.9,
-    "text": "It is one of several possible answers to a puzzle that nobody has solved yet."
-   }
-  ]
- },
- {
-  "id": "S54",
-  "duration": 29.146,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 2.517,
-    "text": "So let's put Stella's story back together."
-   },
-   {
-    "start": 2.867,
-    "end": 6.667000000000001,
-    "text": "She chose the giant black hole, so she reached the edge in one piece."
-   },
-   {
-    "start": 7.017,
-    "end": 11.75,
-    "text": "To Bo, she slowed down, turned red, and faded away before she ever crossed."
-   },
-   {
-    "start": 12.1,
-    "end": 19.468,
-    "text": "To Stella, she crossed without noticing, and then had seconds, or even hours, depending on the black hole, before the end."
-   },
-   {
-    "start": 19.817999999999998,
-    "end": 21.188,
-    "text": "And both stories are true."
-   },
-   {
-    "start": 21.538,
-    "end": 22.520999999999997,
-    "text": "That's not a trick."
-   },
-   {
-    "start": 22.871,
-    "end": 28.496,
-    "text": "That's what Einstein's theory of gravity really says: time and space depend on where you are."
-   }
-  ]
- },
- {
-  "id": "S55",
-  "duration": 16.971,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 9.726,
-    "text": "But at the very centre, and maybe even at the edge, our two best theories of nature, Einstein's gravity and quantum physics, stop agreeing with each other."
-   },
-   {
-    "start": 10.076,
-    "end": 16.320999999999998,
-    "text": "A black hole is one of the few places in the universe where we know for sure that our physics is unfinished."
-   }
-  ]
- },
- {
-  "id": "S56",
-  "duration": 6.607,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 3.506,
-    "text": "And the only way to find out for sure would be to jump in."
-   },
-   {
-    "start": 3.856,
-    "end": 5.957000000000001,
-    "text": "With no way to ever send the answer back."
-   }
-  ]
- },
- {
-  "id": "S57",
-  "duration": 4.792,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 1.5819999999999999,
-    "text": "Don't worry about Stella."
-   },
-   {
-    "start": 1.932,
-    "end": 2.988,
-    "text": "She is a cartoon."
-   },
-   {
-    "start": 3.338,
-    "end": 4.142,
-    "text": "She is fine."
-   }
-  ]
- },
- {
-  "id": "S58",
-  "duration": 12.901,
-  "subs": [
-   {
-    "start": 0.4,
-    "end": 8.14,
-    "text": "If you enjoyed this, next time we look at an asteroid that will pass closer to Earth than some of our satellites, in 2029."
-   },
-   {
-    "start": 8.49,
-    "end": 10.072000000000001,
-    "text": "Subscribe so you don't miss it."
-   },
-   {
-    "start": 10.422,
-    "end": 12.251000000000001,
-    "text": "And keep asking the big questions."
-   }
-  ]
- }
-]
+}

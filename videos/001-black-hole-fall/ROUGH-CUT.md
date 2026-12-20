@@ -24,3 +24,12 @@ review the whole video and give style feedback.
   stretch, squash, redshift, slow). Phase 3 replaces them.
 - Subtitles: one sentence at a time (word level comes with whisperX).
 - No music or sound effects yet. No real photos (EHT/NASA), all drawn.
+
+## Update (standing rules applied, v0.2)
+- Narration now comes from `tools/narrate` (Edge Brian, -12%). Run it on
+  `narration/script.md` (one paragraph per scene, chapters as headings), then
+  `./use_narration.sh <narrate version folder>`.
+- No burned-in subtitles: upload narrate's `subtitles.srt`.
+- Chapter title cards morph into a corner label; scene elements wait for the card.
+- Title Case for headings; smooth rise/fade entrances (no overshoot pops).
+- Real people are played by cast members with name tags.

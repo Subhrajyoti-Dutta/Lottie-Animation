@@ -5,3 +5,4 @@ logs/
 public/**/*.wav
 public/**/*.mp3
 *.mp4
+*.narration/
