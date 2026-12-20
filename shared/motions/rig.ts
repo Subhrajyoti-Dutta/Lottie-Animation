@@ -116,8 +116,11 @@ export const motion = (name: string, t: number, T: number, seed: number, base: [
       break;
     case 'idle':
     default:
-      sway(0); sway(1);
-      out.dy = -Math.max(0, breathe) * 2;
+      // alive but calm: arms drift, weight shifts side to side, small breathing bob
+      sway(0, 5); sway(1, 5);
+      out.dy = -Math.max(0, breathe) * 4;
+      out.rot = Math.sin(T * 0.9 + seed) * 1.6;
+      out.dx = Math.sin(T * 0.9 + seed) * 3;
       break;
     case 'float': {
       // weightless: limbs drift, body turns slowly

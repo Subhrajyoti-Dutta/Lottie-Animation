@@ -494,7 +494,7 @@ def direct(scene, win):
         k = n
         for p in sent_p:
             if p < at + 0.02: continue
-            if any(b0 - frac(1.5) < p < b1 + frac(1.5) for b0, b1 in busy): continue
+            if any(b0 - frac(0.6) < p < b1 + frac(0.6) for b0, b1 in busy): continue
             m = 'float' if rest == 'float' else QUIET[k % len(QUIET)]; k += 1
             if m == rest: continue
             ev.append((p, m, 1.4)); busy.append((p, p + frac(1.4)))
