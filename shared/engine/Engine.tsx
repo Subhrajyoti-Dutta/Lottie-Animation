@@ -5,7 +5,7 @@ import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
 import { C, col } from '../brand/palette';
 import { Character } from '../characters/Character';
-import { blendArms, blendExpr, blinkAt, ease as easeK, lookAround, motion as rigMotion } from '../motions/rig';
+import { blendArms, blendExpr, blendMotion, blinkAt, ease as easeK, lookAround, motion as rigMotion } from '../motions/rig';
 // @ts-ignore
 import { EXPRESSIONS } from '../characters/character.mjs';
 import { Background, BlackHole, Icon, W, H } from './primitives';
@@ -124,13 +124,14 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
 
 /** Keyframed value with the previous value and the seconds since it changed (for smooth blends). */
 const stepWithPrev = (v: any, p: number, sceneSec: number, fallback: string) => {
-  if (v === undefined || v === null) return { cur: fallback, prev: fallback, since: 99, start: 0 };
-  if (!Array.isArray(v)) return { cur: v ?? fallback, prev: v ?? fallback, since: 99, start: 0 };
+  if (v === undefined || v === null) return { cur: fallback, prev: fallback, since: 99, start: 0, prevStart: 0 };
+  if (!Array.isArray(v)) return { cur: v ?? fallback, prev: v ?? fallback, since: 99, start: 0, prevStart: 0 };
   let cur = fallback;
   let prev = fallback;
   let at = -1;
-  for (const [a, val] of v) if (p >= a) { prev = cur; cur = val ?? fallback; at = a; }
-  return { cur, prev, since: at < 0 ? 99 : (p - at) * sceneSec, start: Math.max(0, at) * sceneSec };
+  let prevAt = 0;
+  for (const [a, val] of v) if (p >= a) { prev = cur; prevAt = Math.max(0, at); cur = val ?? fallback; at = a; }
+  return { cur, prev, since: at < 0 ? 99 : (p - at) * sceneSec, start: Math.max(0, at) * sceneSec, prevStart: prevAt * sceneSec };
 };
 
 /** A cast member driven by the rig: pose and expression blends, motion, blink, gaze. */
@@ -146,7 +147,11 @@ function drawChar(el: El, p: number, t: number, sceneSec: number, idx: number) {
   const base = blendArms(posePrev, poseCur, easeK(po.since / 0.4));
   const mo = stepWithPrev(el.motion, p, sceneSec, 'idle');
   const tm = p * sceneSec - mo.start;
-  const r = rigMotion(mo.cur, tm, t, seed, base);
+  // blend out of the previous motion over 0.35 s (no pops between gestures)
+  const rCur = rigMotion(mo.cur, tm, t, seed, base);
+  const r = mo.since < 0.35 && mo.prev !== mo.cur
+    ? blendMotion(rigMotion(mo.prev, p * sceneSec - mo.prevStart, t, seed, base), rCur, easeK(mo.since / 0.35))
+    : rCur;
   const gaze: [number, number] = el.look ? el.look : [E.gaze[0] + lookAround(t, seed)[0], 0];
   const hh = kf(el.h, p, 300);
   return (

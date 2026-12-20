@@ -47,7 +47,20 @@
     "expr": "happy",
     "pose": "wave",
     "helmet": true,
-    "motion": "float",
+    "motion": [
+     [
+      0,
+      "float"
+     ],
+     [
+      0.01,
+      "wave"
+     ],
+     [
+      0.4331,
+      "float"
+     ]
+    ],
     "hat": false
    }
   ]
@@ -71,7 +84,12 @@
     "h": 340,
     "expr": "happy",
     "helmet": true,
-    "motion": "float",
+    "motion": [
+     [
+      0,
+      "float"
+     ]
+    ],
     "hat": false
    },
    {
@@ -224,6 +242,20 @@
       1,
       0.3
      ]
+    ],
+    "motion": [
+     [
+      0,
+      "float"
+     ],
+     [
+      0.01,
+      "wave"
+     ],
+     [
+      0.2554,
+      "float"
+     ]
     ]
    },
    {
@@ -251,7 +283,12 @@
     "helmet": true,
     "hat": false,
     "at": 0.2,
-    "motion": "float"
+    "motion": [
+     [
+      0,
+      "float"
+     ]
+    ]
    },
    {
     "t": "text",
@@ -299,7 +336,13 @@
     "expr": "excited",
     "helmet": true,
     "hat": false,
-    "at": 0.15
+    "at": 0.15,
+    "motion": [
+     [
+      0,
+      "float"
+     ]
+    ]
    }
   ]
  },
@@ -327,7 +370,45 @@
       "happy"
      ]
     ],
-    "pose": "point"
+    "pose": "point",
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.01,
+      "point"
+     ],
+     [
+      0.1495,
+      "idle"
+     ],
+     [
+      0.3,
+      "shrug"
+     ],
+     [
+      0.4116,
+      "idle"
+     ],
+     [
+      0.6537,
+      "nod"
+     ],
+     [
+      0.7514,
+      "idle"
+     ],
+     [
+      0.8,
+      "bounce"
+     ],
+     [
+      0.8837,
+      "idle"
+     ]
+    ]
    },
    {
     "t": "icon",
@@ -443,7 +524,44 @@
       "shocked"
      ]
     ],
-    "motion": "idle"
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.0595,
+      "lean"
+     ],
+     [
+      0.1437,
+      "idle"
+     ],
+     [
+      0.2591,
+      "bounce"
+     ],
+     [
+      0.3433,
+      "idle"
+     ],
+     [
+      0.6,
+      "shake"
+     ],
+     [
+      0.6601,
+      "idle"
+     ],
+     [
+      0.8859,
+      "nod"
+     ],
+     [
+      0.9701,
+      "idle"
+     ]
+    ]
    },
    {
     "t": "text",
@@ -668,7 +786,36 @@
       "amazed"
      ]
     ],
-    "motion": "idle"
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.0662,
+      "nod"
+     ],
+     [
+      0.1589,
+      "idle"
+     ],
+     [
+      0.6,
+      "jump"
+     ],
+     [
+      0.6596,
+      "idle"
+     ],
+     [
+      0.8611,
+      "lean"
+     ],
+     [
+      0.9538,
+      "idle"
+     ]
+    ]
    },
    {
     "t": "cap",
@@ -747,6 +894,52 @@
       0.45,
       "point"
      ]
+    ],
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.005,
+      "walk"
+     ],
+     [
+      0.405,
+      "idle"
+     ],
+     [
+      0.46,
+      "point"
+     ],
+     [
+      0.5603,
+      "idle"
+     ],
+     [
+      0.5653,
+      "think"
+     ],
+     [
+      0.6907,
+      "idle"
+     ],
+     [
+      0.7,
+      "bounce"
+     ],
+     [
+      0.7602,
+      "idle"
+     ],
+     [
+      0.8686,
+      "nod"
+     ],
+     [
+      0.9388,
+      "idle"
+     ]
     ]
    },
    {
@@ -810,7 +1003,37 @@
     "h": 360,
     "expr": "thinking",
     "pose": "chin",
-    "at": 0.2
+    "at": 0.2,
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.2,
+      "hop"
+     ],
+     [
+      0.2342,
+      "idle"
+     ],
+     [
+      0.2392,
+      "think"
+     ],
+     [
+      0.41,
+      "idle"
+     ],
+     [
+      0.7167,
+      "bounce"
+     ],
+     [
+      0.7964,
+      "idle"
+     ]
+    ]
    },
    {
     "t": "text",
@@ -1057,7 +1280,45 @@
       "happy"
      ]
     ],
-    "at": 0.3
+    "at": 0.3,
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.3,
+      "hop"
+     ],
+     [
+      0.3338,
+      "idle"
+     ],
+     [
+      0.4,
+      "bounce"
+     ],
+     [
+      0.4675,
+      "idle"
+     ],
+     [
+      0.6029,
+      "lean"
+     ],
+     [
+      0.6817,
+      "idle"
+     ],
+     [
+      0.8332,
+      "bounce"
+     ],
+     [
+      0.912,
+      "idle"
+     ]
+    ]
    },
    {
     "t": "char",
@@ -1087,7 +1348,21 @@
       "armsUp"
      ]
     ],
-    "at": 0.7
+    "at": 0.7,
+    "motion": [
+     [
+      0,
+      "float"
+     ],
+     [
+      0.75,
+      "tumble"
+     ],
+     [
+      0.8513,
+      "float"
+     ]
+    ]
    },
    {
     "t": "cap",
@@ -1159,7 +1434,29 @@
      ]
     ],
     "helmet": true,
-    "hat": false
+    "hat": false,
+    "motion": [
+     [
+      0,
+      "float"
+     ],
+     [
+      0.4,
+      "think"
+     ],
+     [
+      0.6396,
+      "float"
+     ],
+     [
+      0.6446,
+      "think"
+     ],
+     [
+      0.9321,
+      "float"
+     ]
+    ]
    }
   ]
  },
@@ -1429,7 +1726,29 @@
      ]
     ],
     "helmet": true,
-    "hat": false
+    "hat": false,
+    "motion": [
+     [
+      0,
+      "float"
+     ],
+     [
+      0.01,
+      "think"
+     ],
+     [
+      0.2579,
+      "float"
+     ],
+     [
+      0.4,
+      "shrug"
+     ],
+     [
+      0.5322,
+      "float"
+     ]
+    ]
    },
    {
     "t": "text",
@@ -1489,7 +1808,20 @@
      ]
     ],
     "pose": "armsUp",
-    "motion": "float"
+    "motion": [
+     [
+      0,
+      "float"
+     ],
+     [
+      0.5,
+      "shake"
+     ],
+     [
+      0.5477,
+      "float"
+     ]
+    ]
    },
    {
     "t": "char",
@@ -1521,7 +1853,20 @@
      ]
     ],
     "pose": "armsUp",
-    "motion": "float"
+    "motion": [
+     [
+      0,
+      "float"
+     ],
+     [
+      0.5,
+      "shake"
+     ],
+     [
+      0.5477,
+      "float"
+     ]
+    ]
    },
    {
     "t": "arrow",
@@ -1652,6 +1997,76 @@
       0.55,
       1
      ]
+    ],
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.0311,
+      "lean"
+     ],
+     [
+      0.074,
+      "idle"
+     ],
+     [
+      0.1425,
+      "bounce"
+     ],
+     [
+      0.1854,
+      "idle"
+     ],
+     [
+      0.25,
+      "shake"
+     ],
+     [
+      0.2745,
+      "idle"
+     ],
+     [
+      0.4091,
+      "nod"
+     ],
+     [
+      0.452,
+      "idle"
+     ],
+     [
+      0.5,
+      "jump"
+     ],
+     [
+      0.5276,
+      "idle"
+     ],
+     [
+      0.5982,
+      "lean"
+     ],
+     [
+      0.6411,
+      "idle"
+     ],
+     [
+      0.7586,
+      "nod"
+     ],
+     [
+      0.8015,
+      "idle"
+     ],
+     [
+      0.9111,
+      "lean"
+     ],
+     [
+      0.954,
+      "idle"
+     ]
     ]
    },
    {
@@ -1753,7 +2168,12 @@
     ],
     "helmet": true,
     "hat": false,
-    "motion": "float",
+    "motion": [
+     [
+      0,
+      "float"
+     ]
+    ],
     "pose": [
      [
       0.6,
@@ -1830,7 +2250,37 @@
     "y": 860,
     "h": 300,
     "expr": "amazed",
-    "at": 0.15
+    "at": 0.15,
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.15,
+      "hop"
+     ],
+     [
+      0.1715,
+      "idle"
+     ],
+     [
+      0.6558,
+      "nod"
+     ],
+     [
+      0.7059,
+      "idle"
+     ],
+     [
+      0.7858,
+      "lean"
+     ],
+     [
+      0.8359,
+      "idle"
+     ]
+    ]
    },
    {
     "t": "text",
@@ -1903,7 +2353,12 @@
     "expr": "excited",
     "helmet": true,
     "hat": false,
-    "motion": "float"
+    "motion": [
+     [
+      0,
+      "float"
+     ]
+    ]
    },
    {
     "t": "text",
@@ -2024,7 +2479,12 @@
     ],
     "helmet": true,
     "hat": false,
-    "motion": "float"
+    "motion": [
+     [
+      0,
+      "float"
+     ]
+    ]
    },
    {
     "t": "text",
@@ -2231,7 +2691,12 @@
     "expr": "happy",
     "helmet": true,
     "hat": false,
-    "motion": "float"
+    "motion": [
+     [
+      0,
+      "float"
+     ]
+    ]
    },
    {
     "t": "text",
@@ -2313,7 +2778,68 @@
     "pose": "wave",
     "helmet": true,
     "hat": false,
-    "motion": "slow",
+    "motion": [
+     [
+      0,
+      "slow"
+     ],
+     [
+      0.01,
+      "wave"
+     ],
+     [
+      0.0838,
+      "slow"
+     ],
+     [
+      0.1729,
+      "lean"
+     ],
+     [
+      0.2199,
+      "slow"
+     ],
+     [
+      0.2773,
+      "bounce"
+     ],
+     [
+      0.3243,
+      "slow"
+     ],
+     [
+      0.5118,
+      "nod"
+     ],
+     [
+      0.5588,
+      "slow"
+     ],
+     [
+      0.6338,
+      "lean"
+     ],
+     [
+      0.6808,
+      "slow"
+     ],
+     [
+      0.753,
+      "nod"
+     ],
+     [
+      0.8,
+      "slow"
+     ],
+     [
+      0.8764,
+      "lean"
+     ],
+     [
+      0.9234,
+      "slow"
+     ]
+    ],
     "redshift": [
      [
       0.45,
@@ -2356,6 +2882,68 @@
       0.7,
       "sad"
      ]
+    ],
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.0339,
+      "nod"
+     ],
+     [
+      0.0809,
+      "idle"
+     ],
+     [
+      0.1729,
+      "lean"
+     ],
+     [
+      0.2199,
+      "idle"
+     ],
+     [
+      0.2773,
+      "nod"
+     ],
+     [
+      0.3243,
+      "idle"
+     ],
+     [
+      0.5118,
+      "lean"
+     ],
+     [
+      0.5588,
+      "idle"
+     ],
+     [
+      0.6338,
+      "bounce"
+     ],
+     [
+      0.6808,
+      "idle"
+     ],
+     [
+      0.7,
+      "still"
+     ],
+     [
+      0.7034,
+      "idle"
+     ],
+     [
+      0.8764,
+      "nod"
+     ],
+     [
+      0.9234,
+      "idle"
+     ]
     ]
    }
   ]
@@ -2382,7 +2970,21 @@
     "helmet": true,
     "hat": false,
     "redshift": 0.8,
-    "opacity": 0.55
+    "opacity": 0.55,
+    "motion": [
+     [
+      0,
+      "float"
+     ],
+     [
+      0.01,
+      "wave"
+     ],
+     [
+      0.3893,
+      "float"
+     ]
+    ]
    },
    {
     "t": "text",
@@ -2437,6 +3039,20 @@
      [
       0.6,
       0
+     ]
+    ],
+    "motion": [
+     [
+      0,
+      "float"
+     ],
+     [
+      0.01,
+      "wave"
+     ],
+     [
+      0.1143,
+      "float"
      ]
     ]
    },
@@ -2522,7 +3138,12 @@
     "expr": "happy",
     "helmet": true,
     "hat": false,
-    "motion": "float"
+    "motion": [
+     [
+      0,
+      "float"
+     ]
+    ]
    },
    {
     "t": "clock",
@@ -2565,7 +3186,20 @@
     ],
     "helmet": true,
     "hat": false,
-    "motion": "float"
+    "motion": [
+     [
+      0,
+      "float"
+     ],
+     [
+      0.7,
+      "nod"
+     ],
+     [
+      0.7325,
+      "float"
+     ]
+    ]
    },
    {
     "t": "line",
@@ -2820,7 +3454,21 @@
      ]
     ],
     "helmet": true,
-    "hat": false
+    "hat": false,
+    "motion": [
+     [
+      0,
+      "float"
+     ],
+     [
+      0.5,
+      "still"
+     ],
+     [
+      0.5093,
+      "float"
+     ]
+    ]
    },
    {
     "t": "icon",
@@ -2877,7 +3525,12 @@
     "expr": "neutral",
     "helmet": true,
     "hat": false,
-    "motion": "float"
+    "motion": [
+     [
+      0,
+      "float"
+     ]
+    ]
    },
    {
     "t": "counter",
@@ -2974,7 +3627,21 @@
      ]
     ],
     "helmet": true,
-    "hat": false
+    "hat": false,
+    "motion": [
+     [
+      0,
+      "float"
+     ],
+     [
+      0.55,
+      "shrug"
+     ],
+     [
+      0.6148,
+      "float"
+     ]
+    ]
    },
    {
     "t": "circle",
@@ -3080,7 +3747,37 @@
     "y": 860,
     "h": 420,
     "expr": "thinking",
-    "pose": "point"
+    "pose": "point",
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.01,
+      "point"
+     ],
+     [
+      0.1627,
+      "idle"
+     ],
+     [
+      0.4885,
+      "nod"
+     ],
+     [
+      0.5954,
+      "idle"
+     ],
+     [
+      0.8192,
+      "lean"
+     ],
+     [
+      0.9261,
+      "idle"
+     ]
+    ]
    }
   ]
  },
@@ -3161,6 +3858,28 @@
       0.4,
       "shrug"
      ]
+    ],
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.112,
+      "nod"
+     ],
+     [
+      0.2693,
+      "idle"
+     ],
+     [
+      0.4,
+      "shrug"
+     ],
+     [
+      0.5798,
+      "idle"
+     ]
     ]
    }
   ]
@@ -3195,7 +3914,45 @@
     "expr": "amazed",
     "hat": false,
     "stretch": 0.9,
-    "at": 0.05
+    "at": 0.05,
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.05,
+      "hop"
+     ],
+     [
+      0.0772,
+      "idle"
+     ],
+     [
+      0.4917,
+      "bounce"
+     ],
+     [
+      0.5551,
+      "idle"
+     ],
+     [
+      0.6313,
+      "nod"
+     ],
+     [
+      0.6947,
+      "idle"
+     ],
+     [
+      0.9223,
+      "lean"
+     ],
+     [
+      0.9857,
+      "idle"
+     ]
+    ]
    },
    {
     "t": "bh",
@@ -3224,7 +3981,37 @@
      ]
     ],
     "at": 0.45,
-    "id": "s2"
+    "id": "s2",
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.45,
+      "hop"
+     ],
+     [
+      0.4772,
+      "idle"
+     ],
+     [
+      0.6313,
+      "lean"
+     ],
+     [
+      0.6947,
+      "idle"
+     ],
+     [
+      0.9223,
+      "nod"
+     ],
+     [
+      0.9857,
+      "idle"
+     ]
+    ]
    },
    {
     "t": "text",
@@ -3266,7 +4053,28 @@
     "h": 320,
     "expr": "confused",
     "pose": "shrug",
-    "motion": "bounce"
+    "motion": [
+     [
+      0,
+      "bounce"
+     ],
+     [
+      0.1578,
+      "nod"
+     ],
+     [
+      0.3765,
+      "bounce"
+     ],
+     [
+      0.8989,
+      "lean"
+     ],
+     [
+      0.995,
+      "bounce"
+     ]
+    ]
    },
    {
     "t": "char",
@@ -3276,7 +4084,20 @@
     "h": 320,
     "expr": "confused",
     "pose": "shrug",
-    "motion": "bounce"
+    "motion": [
+     [
+      0,
+      "bounce"
+     ],
+     [
+      0.1578,
+      "lean"
+     ],
+     [
+      0.3765,
+      "bounce"
+     ]
+    ]
    },
    {
     "t": "char",
@@ -3286,7 +4107,20 @@
     "h": 320,
     "expr": "confused",
     "pose": "shrug",
-    "motion": "bounce"
+    "motion": [
+     [
+      0,
+      "bounce"
+     ],
+     [
+      0.8989,
+      "nod"
+     ],
+     [
+      0.995,
+      "bounce"
+     ]
+    ]
    },
    {
     "t": "char",
@@ -3296,7 +4130,28 @@
     "h": 320,
     "expr": "confused",
     "pose": "shrug",
-    "motion": "bounce"
+    "motion": [
+     [
+      0,
+      "bounce"
+     ],
+     [
+      0.1578,
+      "nod"
+     ],
+     [
+      0.3765,
+      "bounce"
+     ],
+     [
+      0.8989,
+      "lean"
+     ],
+     [
+      0.995,
+      "bounce"
+     ]
+    ]
    },
    {
     "t": "char",
@@ -3306,7 +4161,28 @@
     "h": 320,
     "expr": "confused",
     "pose": "shrug",
-    "motion": "bounce"
+    "motion": [
+     [
+      0,
+      "bounce"
+     ],
+     [
+      0.1578,
+      "lean"
+     ],
+     [
+      0.3765,
+      "bounce"
+     ],
+     [
+      0.8989,
+      "nod"
+     ],
+     [
+      0.995,
+      "bounce"
+     ]
+    ]
    },
    {
     "t": "char",
@@ -3316,7 +4192,28 @@
     "h": 320,
     "expr": "confused",
     "pose": "shrug",
-    "motion": "bounce"
+    "motion": [
+     [
+      0,
+      "bounce"
+     ],
+     [
+      0.1578,
+      "nod"
+     ],
+     [
+      0.3765,
+      "bounce"
+     ],
+     [
+      0.8989,
+      "lean"
+     ],
+     [
+      0.995,
+      "bounce"
+     ]
+    ]
    },
    {
     "t": "text",
@@ -3388,7 +4285,61 @@
     "h": 280,
     "expr": "thinking",
     "pose": "point",
-    "at": 0.05
+    "at": 0.05,
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.05,
+      "hop"
+     ],
+     [
+      0.0698,
+      "idle"
+     ],
+     [
+      0.0748,
+      "point"
+     ],
+     [
+      0.1407,
+      "idle"
+     ],
+     [
+      0.1934,
+      "lean"
+     ],
+     [
+      0.2395,
+      "idle"
+     ],
+     [
+      0.5934,
+      "nod"
+     ],
+     [
+      0.6395,
+      "idle"
+     ],
+     [
+      0.6935,
+      "lean"
+     ],
+     [
+      0.7396,
+      "idle"
+     ],
+     [
+      0.8801,
+      "bounce"
+     ],
+     [
+      0.9262,
+      "idle"
+     ]
+    ]
    },
    {
     "t": "text",
@@ -3500,7 +4451,29 @@
     "h": 340,
     "expr": "thinking",
     "pose": "chin",
-    "at": 0.5
+    "at": 0.5,
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.5,
+      "hop"
+     ],
+     [
+      0.5395,
+      "idle"
+     ],
+     [
+      0.5445,
+      "think"
+     ],
+     [
+      0.7419,
+      "idle"
+     ]
+    ]
    },
    {
     "t": "text",
@@ -3519,7 +4492,29 @@
     "h": 380,
     "expr": "thinking",
     "pose": "chin",
-    "at": 0.5
+    "at": 0.5,
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.5,
+      "hop"
+     ],
+     [
+      0.5395,
+      "idle"
+     ],
+     [
+      0.5445,
+      "think"
+     ],
+     [
+      0.7419,
+      "idle"
+     ]
+    ]
    },
    {
     "t": "text",
@@ -3585,7 +4580,61 @@
     "h": 170,
     "expr": "thinking",
     "at": 0.05,
-    "id": "ampsbo"
+    "id": "ampsbo",
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.05,
+      "hop"
+     ],
+     [
+      0.0651,
+      "idle"
+     ],
+     [
+      0.1802,
+      "lean"
+     ],
+     [
+      0.2154,
+      "idle"
+     ],
+     [
+      0.267,
+      "nod"
+     ],
+     [
+      0.3022,
+      "idle"
+     ],
+     [
+      0.4541,
+      "lean"
+     ],
+     [
+      0.4893,
+      "idle"
+     ],
+     [
+      0.5977,
+      "bounce"
+     ],
+     [
+      0.6329,
+      "idle"
+     ],
+     [
+      0.8306,
+      "nod"
+     ],
+     [
+      0.8658,
+      "idle"
+     ]
+    ]
    },
    {
     "t": "char",
@@ -3595,7 +4644,61 @@
     "h": 170,
     "expr": "thinking",
     "at": 0.05,
-    "id": "ampskiki"
+    "id": "ampskiki",
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.05,
+      "hop"
+     ],
+     [
+      0.0651,
+      "idle"
+     ],
+     [
+      0.1802,
+      "nod"
+     ],
+     [
+      0.2154,
+      "idle"
+     ],
+     [
+      0.267,
+      "lean"
+     ],
+     [
+      0.3022,
+      "idle"
+     ],
+     [
+      0.4541,
+      "bounce"
+     ],
+     [
+      0.4893,
+      "idle"
+     ],
+     [
+      0.5977,
+      "nod"
+     ],
+     [
+      0.6329,
+      "idle"
+     ],
+     [
+      0.8306,
+      "lean"
+     ],
+     [
+      0.8658,
+      "idle"
+     ]
+    ]
    },
    {
     "t": "char",
@@ -3605,7 +4708,61 @@
     "h": 170,
     "expr": "thinking",
     "at": 0.05,
-    "id": "ampsollie"
+    "id": "ampsollie",
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.05,
+      "hop"
+     ],
+     [
+      0.0651,
+      "idle"
+     ],
+     [
+      0.1802,
+      "lean"
+     ],
+     [
+      0.2154,
+      "idle"
+     ],
+     [
+      0.267,
+      "bounce"
+     ],
+     [
+      0.3022,
+      "idle"
+     ],
+     [
+      0.4541,
+      "nod"
+     ],
+     [
+      0.4893,
+      "idle"
+     ],
+     [
+      0.5977,
+      "lean"
+     ],
+     [
+      0.6329,
+      "idle"
+     ],
+     [
+      0.8306,
+      "nod"
+     ],
+     [
+      0.8658,
+      "idle"
+     ]
+    ]
    },
    {
     "t": "char",
@@ -3615,7 +4772,61 @@
     "h": 170,
     "expr": "thinking",
     "at": 0.05,
-    "id": "ampstess"
+    "id": "ampstess",
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.05,
+      "hop"
+     ],
+     [
+      0.0651,
+      "idle"
+     ],
+     [
+      0.1802,
+      "bounce"
+     ],
+     [
+      0.2154,
+      "idle"
+     ],
+     [
+      0.267,
+      "nod"
+     ],
+     [
+      0.3022,
+      "idle"
+     ],
+     [
+      0.4541,
+      "lean"
+     ],
+     [
+      0.4893,
+      "idle"
+     ],
+     [
+      0.5977,
+      "nod"
+     ],
+     [
+      0.6329,
+      "idle"
+     ],
+     [
+      0.8306,
+      "lean"
+     ],
+     [
+      0.8658,
+      "idle"
+     ]
+    ]
    },
    {
     "t": "text",
@@ -3659,7 +4870,29 @@
      ]
     ],
     "helmet": true,
-    "hat": false
+    "hat": false,
+    "motion": [
+     [
+      0,
+      "float"
+     ],
+     [
+      0.35,
+      "shake"
+     ],
+     [
+      0.3701,
+      "float"
+     ],
+     [
+      0.6,
+      "shake"
+     ],
+     [
+      0.6251,
+      "float"
+     ]
+    ]
    },
    {
     "t": "cap",
@@ -3718,7 +4951,21 @@
     "h": 320,
     "expr": "confused",
     "pose": "shrug",
-    "at": 0.5
+    "at": 0.5,
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.5,
+      "hop"
+     ],
+     [
+      0.5541,
+      "idle"
+     ]
+    ]
    },
    {
     "t": "char",
@@ -3728,7 +4975,21 @@
     "h": 280,
     "expr": "confused",
     "pose": "shrug",
-    "at": 0.55
+    "at": 0.55,
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.55,
+      "hop"
+     ],
+     [
+      0.6041,
+      "idle"
+     ]
+    ]
    }
   ]
  },
@@ -3980,7 +5241,28 @@
      ]
     ],
     "hat": true,
-    "motion": "bounce"
+    "motion": [
+     [
+      0,
+      "bounce"
+     ],
+     [
+      0.01,
+      "wave"
+     ],
+     [
+      0.5646,
+      "bounce"
+     ],
+     [
+      0.5696,
+      "celebrate"
+     ],
+     [
+      0.995,
+      "bounce"
+     ]
+    ]
    },
    {
     "t": "char",
@@ -3999,7 +5281,28 @@
     "h": 360,
     "expr": "excited",
     "pose": "armsUp",
-    "motion": "bounce"
+    "motion": [
+     [
+      0,
+      "bounce"
+     ],
+     [
+      0.005,
+      "walk"
+     ],
+     [
+      0.455,
+      "bounce"
+     ],
+     [
+      0.46,
+      "cheer"
+     ],
+     [
+      0.9138,
+      "bounce"
+     ]
+    ]
    }
   ]
  },
@@ -4095,7 +5398,36 @@
     "h": 240,
     "expr": "happy",
     "pose": "wave",
-    "motion": "idle",
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.2,
+      "hop"
+     ],
+     [
+      0.242,
+      "idle"
+     ],
+     [
+      0.247,
+      "wave"
+     ],
+     [
+      0.4008,
+      "idle"
+     ],
+     [
+      0.6123,
+      "bounce"
+     ],
+     [
+      0.7102,
+      "idle"
+     ]
+    ],
     "at": 0.2
    }
   ]

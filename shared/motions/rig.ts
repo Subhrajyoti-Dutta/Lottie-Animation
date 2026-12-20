@@ -234,3 +234,19 @@ export const motion = (name: string, t: number, T: number, seed: number, base: [
   }
   return out;
 };
+
+const lerpV = (a: V, b: V, k: number): V => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+
+/** Cross-blend two motion results so a change of motion never pops. k = 0 -> a, 1 -> b. */
+export const blendMotion = (a: ReturnType<typeof motion>, b: ReturnType<typeof motion>, k: number): ReturnType<typeof motion> => {
+  if (k >= 1) return b;
+  const fa = a.feet ?? [[0, 0], [0, 0]];
+  const fb = b.feet ?? [[0, 0], [0, 0]];
+  return {
+    arms: a.arms.map((x, i) => ({ c: lerpV(x.c, b.arms[i].c, k), h: lerpV(x.h, b.arms[i].h, k), front: k < 0.5 ? x.front : b.arms[i].front })) as [Arm, Arm],
+    feet: [lerpV(fa[0], fb[0], k), lerpV(fa[1], fb[1], k)],
+    dx: lerp(a.dx ?? 0, b.dx ?? 0, k), dy: lerp(a.dy ?? 0, b.dy ?? 0, k), rot: lerp(a.rot ?? 0, b.rot ?? 0, k),
+    sx: lerp(a.sx ?? 1, b.sx ?? 1, k), sy: lerp(a.sy ?? 1, b.sy ?? 1, k),
+    mouth: k < 0.5 ? a.mouth : b.mouth,
+  };
+};

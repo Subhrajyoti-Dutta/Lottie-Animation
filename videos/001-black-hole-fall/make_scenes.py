@@ -424,6 +424,100 @@ scene('S58', [
     ch('stella', 960, 900, 240, 'happy', pose='wave', motion='idle', at=0.2),
 ], bg='space')
 
+
+# ---------------- Motion director ----------------
+# Gives every cast member real movement timed to the narration:
+#  - entrances: walk in when sliding sideways on the ground, float when in a helmet
+#  - reactions: a short gesture whenever the expression changes (cheer, shake, shrug...)
+#  - poses: point / wave poses get their matching motion
+#  - quiet stretches: a small nod or lean on sentence starts, so nobody stands frozen
+# Explicit motion keyframe lists in a scene win; plain 'idle'/'bounce'/... strings are
+# treated as the character's resting motion between gestures.
+TIMING = json.load(open(os.path.join(os.path.dirname(__file__), 'narration', 'timing.json')))
+FPS = 30
+GESTURE = {  # expression -> (motion, seconds)
+    'excited': ('celebrate', 1.8), 'happy': ('bounce', 1.2), 'amazed': ('jump', 0.9),
+    'shocked': ('shake', 1.0), 'worried': ('shake', 0.8), 'scared': ('shake', 1.0),
+    'confused': ('shrug', 1.6), 'thinking': ('think', 2.5), 'sad': ('still', 0.1),
+    'love': ('bounce', 1.2), 'proud': ('nod', 1.0), 'neutral': ('nod', 0.8),
+}
+QUIET = ['nod', 'lean', 'bounce', 'nod', 'lean']
+
+def scene_windows():
+    P = TIMING['paragraphs']; out = {}
+    for i, p in enumerate(P):
+        frm = 0 if i == 0 else round(P[i - 1]['end'] * FPS)
+        to = round((TIMING['duration'] if i == len(P) - 1 else p['end']) * FPS)
+        first = i == 0 or P[i - 1]['chapter'] != p['chapter']
+        speech = round(p['start'] * FPS) - frm
+        start_at = max(45, speech) + 4 if first and p['chapter'] > 0 else 0
+        out[p['scene']] = dict(frm=frm, len=to - frm, start_at=start_at, sents=[s['start'] for s in p['sentences']])
+    return out
+
+def keys(v):
+    if isinstance(v, list): return [(a, b) for a, b in v]
+    return [(0, v)]
+
+def direct(scene, win):
+    sec = max(1, (win['len'] - win['start_at']) / FPS)
+    frac = lambda s: s / sec
+    sent_p = [((s * FPS - win['frm'] - win['start_at']) / max(1, win['len'] - win['start_at'])) for s in win['sents']]
+    sent_p = [p for p in sent_p if 0.03 < p < 0.95]
+    for n, el in enumerate(scene['els']):
+        if el.get('t') != 'char': continue
+        if isinstance(el.get('motion'), list): continue  # hand-made, keep
+        rest = el.get('motion') or ('float' if el.get('helmet') else 'idle')
+        at = el.get('at', 0)
+        ev = []  # (p, motion, seconds or None = until next)
+        # entrance: sideways slide on the ground -> walk; otherwise a small hop-in
+        xs = keys(el['x'])
+        for (a0, x0), (a1, x1) in zip(xs, xs[1:]):
+            if abs(x1 - x0) > 60 and rest != 'float':
+                ev.append((max(a0, at), 'walk', (a1 - max(a0, at)) * sec))
+        if at > 0 and rest != 'float' and not any(e[1] == 'walk' for e in ev):
+            ev.append((at, 'hop', 0.6))
+        # reactions to expression changes
+        for a, e in keys(el.get('expr', 'neutral')):
+            if a <= 0 or e not in GESTURE: continue
+            m, s = GESTURE[e]
+            if rest == 'float' and m in ('jump', 'celebrate', 'bounce', 'hop'): m = 'tumble' if e == 'excited' else 'float'
+            ev.append((a, m, s))
+        # poses
+        for a, po in keys(el.get('pose')):
+            if po == 'point': ev.append((max(a, at) + 0.01, 'point', 2.0))
+            if po in ('wave', 'waveL'): ev.append((max(a, at) + 0.01, 'wave', 2.2))
+            if po == 'chin': ev.append((max(a, at) + 0.01, 'think', 3.0))
+            if po == 'armsUp' and rest != 'float': ev.append((max(a, at) + 0.01, 'cheer', 1.8))
+        ev.sort(key=lambda e: e[0])
+        # quiet stretches -> small beat on sentence starts
+        busy = [(p, p + frac(s or 1)) for p, _, s in ev]
+        k = n
+        for p in sent_p:
+            if p < at + 0.02: continue
+            if any(b0 - frac(1.5) < p < b1 + frac(1.5) for b0, b1 in busy): continue
+            m = 'float' if rest == 'float' else QUIET[k % len(QUIET)]; k += 1
+            if m == rest: continue
+            ev.append((p, m, 1.4)); busy.append((p, p + frac(1.4)))
+        ev.sort(key=lambda e: e[0])
+        kf = [[0, rest]]
+        for p, m, s in ev:
+            p = round(min(0.99, max(0, p)), 4)
+            if kf and kf[-1][0] >= p: p = round(kf[-1][0] + 0.005, 4)
+            kf.append([p, m])
+            if s is not None:
+                end = round(p + frac(s), 4)
+                kf.append([min(0.995, end), rest])
+        # drop overlaps: a later gesture cuts the earlier one's return
+        clean = []
+        for a, m in kf:
+            while clean and clean[-1][0] >= a: clean.pop()
+            if clean and clean[-1][1] == m: continue
+            clean.append([a, m])
+        el['motion'] = clean
+
+W = scene_windows()
+for s in S: direct(s, W[s['id']])
+
 ids = [s['id'] for s in S]
 assert ids == [f'S{i:02d}' for i in range(1, 59)], ids
 out = os.path.join(os.path.dirname(__file__), 'scenes.json')
