@@ -1,97 +1,65 @@
-// Rough-cut character component (pre-Phase 2).
-// Wraps the locked Phase 1 SVG generator (cast.mjs / character.mjs) so the
-// look is identical to the approved previews. Phase 2 will replace this with
-// a proper SVG-parts component; scenes only depend on the props below.
-import React, { useMemo } from 'react';
-import { useCurrentFrame } from 'remotion';
+// Character component (Phase 2, first version).
+// Draws a cast member from the locked Phase 1 geometry (cast.mjs /
+// character.mjs), driven every frame by a rig state: arm and foot positions,
+// blended expression, gaze, blink, mouth, plus a body transform for bob,
+// lean and squash-and-stretch. Motions live in shared/motions/rig.ts.
+import React from 'react';
 // @ts-ignore - plain JS module from Phase 1
 import { CAST, renderMember } from './cast.mjs';
-// @ts-ignore
-import { EXPRESSIONS } from './character.mjs';
+import { Arm, V } from '../motions/rig';
 
 export type Who = 'stella' | 'bo' | 'reggie' | 'ollie' | 'kiki' | 'tess';
-export type Expression =
-  | 'neutral' | 'happy' | 'shocked' | 'sad' | 'worried' | 'angry'
-  | 'thinking' | 'confused' | 'amazed' | 'excited';
 
-// Closed-eye variants for blinking, derived once from every expression.
-for (const [name, e] of Object.entries(EXPRESSIONS as Record<string, any>)) {
-  if (name.endsWith('_blink')) continue;
-  (EXPRESSIONS as any)[`${name}_blink`] = { ...e, lid: [2.4, 2.4], low: 0, ang: 0 };
-}
-
-/** View-box geometry of the Phase 1 generator (legExtra = 48). */
-const VB_H = 338; // total height in view-box units
+/** View-box geometry of the generator (legExtra = 48). */
+const VB_H = 338;
 const VB_W = 260;
-const FEET_Y = 318; // feet line, measured from the top of the view box
-
-const cache = new Map<string, string>();
-const svgFor = (key: string, make: () => string) => {
-  let s = cache.get(key);
-  if (!s) {
-    s = make();
-    cache.set(key, s);
-  }
-  return s;
-};
-
-/** Deterministic blink: every 2.5 to 5 s, lasting 4 frames. */
-export const isBlinking = (frame: number, seed: number) => {
-  let t = 0;
-  let i = 0;
-  while (t <= frame) {
-    const r = Math.abs(Math.sin((seed + 1) * 12.9898 + i * 78.233)) % 1;
-    const gap = 75 + Math.floor(r * 75);
-    t += gap;
-    if (frame >= t && frame < t + 4) return true;
-    i++;
-  }
-  return false;
-};
+const FEET_Y = 318; // feet line from the top of the view box
 
 export type CharacterProps = {
   who: Who;
-  expression?: Expression;
-  pose?: string;
   /** Rendered height in px. */
   height: number;
   hat?: boolean;
-  /** Unique per on-screen instance (keeps SVG ids unique). */
-  instance?: string;
-  blink?: boolean;
+  /** Blended expression object (see blendExpr). */
+  E: any;
+  arms: [Arm, Arm];
+  feet: [V, V];
+  gaze: V;
+  blink: number;
+  mouth?: string;
+  /** Body transform, in view-box units (dx, dy) and degrees. */
+  dx?: number;
+  dy?: number;
+  rot?: number;
+  sx?: number;
+  sy?: number;
 };
 
-/** Draws the character with its feet at (0,0) of the parent. */
-export const Character: React.FC<CharacterProps> = ({
-  who, expression = 'neutral', pose, height, hat = true, instance = 'a', blink = true,
-}) => {
-  const frame = useCurrentFrame();
-  const seed = who.length * 7 + instance.length;
-  const closed = blink && isBlinking(frame, seed);
-  const expr = closed ? `${expression}_blink` : expression;
-  const member = useMemo(() => CAST.find((m: any) => m.id === who), [who]);
-  const key = `${who}|${expr}|${pose ?? ''}|${hat}|${instance}`;
-  const svg = svgFor(key, () =>
-    renderMember(member, {
-      expression: expr,
-      ...(pose ? { pose } : {}),
-      ...(hat ? {} : { hat: null }),
-      size: VB_H,
-    }),
-  );
+const round = (n: number) => Math.round(n * 10) / 10;
+
+export const Character: React.FC<CharacterProps> = ({ who, height, hat = true, E, arms, feet, gaze, blink, mouth, dx = 0, dy = 0, rot = 0, sx = 1, sy = 1 }) => {
+  const member = CAST.find((m: any) => m.id === who);
+  // closing lids: push both lids towards fully closed (2.4 = closed at lidScale 0.45)
+  const lid = [E.lid[0] + (2.4 - E.lid[0]) * blink, E.lid[1] + (2.4 - E.lid[1]) * blink];
+  const e = blink > 0.05 ? { ...E, lid, low: E.low * (1 - blink) } : E;
+  const svg: string = renderMember(member, {
+    E: e,
+    arms: arms.map((a) => ({ c: [round(a.c[0]), round(a.c[1])], h: [round(a.h[0]), round(a.h[1])], front: a.front })),
+    feet: feet.map((f) => [round(f[0]), round(f[1])]),
+    gaze: [round(gaze[0]), round(gaze[1])],
+    ...(mouth ? { mouth } : {}),
+    ...(hat ? {} : { hat: null }),
+    size: VB_H,
+  });
   const s = height / VB_H;
   return (
-    <div
-      style={{
-        position: 'absolute',
-        left: (-VB_W * s) / 2,
-        top: -FEET_Y * s,
-        width: VB_W * s,
-        height: VB_H * s,
-      }}
-    >
+    <div style={{ position: 'absolute', left: (-VB_W * s) / 2, top: -FEET_Y * s, width: VB_W * s, height: VB_H * s }}>
       <div
-        style={{ transform: `scale(${s})`, transformOrigin: '0 0', width: VB_W, height: VB_H }}
+        style={{
+          width: VB_W, height: VB_H, transformOrigin: '0 0',
+          // squash/stretch from the feet, lean around the hips
+          transform: `scale(${s}) translate(${dx}px, ${dy}px) translate(130px, ${FEET_Y}px) rotate(${rot}deg) scale(${sx}, ${sy}) translate(-130px, ${-FEET_Y}px)`,
+        }}
         dangerouslySetInnerHTML={{ __html: svg }}
       />
     </div>

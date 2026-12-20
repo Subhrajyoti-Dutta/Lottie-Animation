@@ -56,3 +56,20 @@ export const BlackHole001: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/** Frame ranges of each chapter, for per-chapter draft renders. */
+export const chapterRanges = () => {
+  const L = layout();
+  return T.chapters.map((c, i) => {
+    const from = L.find((l) => l.chapter === i)!.from;
+    const next = L.find((l) => l.chapter === i + 1);
+    return { index: i + 1, title: c.title, from, len: (next ? next.from : totalFrames()) - from };
+  });
+};
+
+/** One chapter of the video, starting at frame 0. */
+export const BlackHole001Chapter: React.FC<{ from: number }> = ({ from }) => (
+  <Sequence from={-from}>
+    <BlackHole001 />
+  </Sequence>
+);

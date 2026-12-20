@@ -5,6 +5,9 @@ import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
 import { C, col } from '../brand/palette';
 import { Character } from '../characters/Character';
+import { blendArms, blendExpr, blinkAt, ease as easeK, lookAround, motion as rigMotion } from '../motions/rig';
+// @ts-ignore
+import { EXPRESSIONS } from '../characters/character.mjs';
 import { Background, BlackHole, Icon, W, H } from './primitives';
 
 export type El = Record<string, any> & { t: string };
@@ -86,7 +89,7 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
   let sx = kf(el.scale, p, 1);
   let sy = sx;
   let filter = '';
-  const motion = step<string>(el.motion, p, 'none');
+  const motion = el.t === 'char' ? 'none' : step<string>(el.motion, p, 'none');
   const seed = idx * 1.7;
   switch (motion) {
     case 'idle': y += Math.sin(t * 2 + seed) * 4; break;
@@ -116,8 +119,47 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
     position: 'absolute', left: x, top: y, width: 0, height: 0, opacity: op,
     transform: `rotate(${rot}deg) scale(${sx * sc}, ${sy * sc})`, transformOrigin: '0 0', filter: filter || undefined,
   };
-  return <div style={style}>{draw(el, p, t, lt)}</div>;
+  return <div style={style}>{el.t === 'char' ? drawChar(el, p, t, dur / fps, idx) : draw(el, p, t, lt, dur / fps)}</div>;
 };
+
+/** Keyframed value with the previous value and the seconds since it changed (for smooth blends). */
+const stepWithPrev = (v: any, p: number, sceneSec: number, fallback: string) => {
+  if (v === undefined || v === null) return { cur: fallback, prev: fallback, since: 99, start: 0 };
+  if (!Array.isArray(v)) return { cur: v ?? fallback, prev: v ?? fallback, since: 99, start: 0 };
+  let cur = fallback;
+  let prev = fallback;
+  let at = -1;
+  for (const [a, val] of v) if (p >= a) { prev = cur; cur = val ?? fallback; at = a; }
+  return { cur, prev, since: at < 0 ? 99 : (p - at) * sceneSec, start: Math.max(0, at) * sceneSec };
+};
+
+/** A cast member driven by the rig: pose and expression blends, motion, blink, gaze. */
+function drawChar(el: El, p: number, t: number, sceneSec: number, idx: number) {
+  const seed = idx * 7 + el.who.length;
+  const ex = stepWithPrev(el.expr, p, sceneSec, 'neutral');
+  const kE = easeK(ex.since / 0.3);
+  const E = blendExpr(ex.prev, ex.cur, kE);
+  const defPose = (e: string) => (EXPRESSIONS as any)[e]?.pose ?? 'relaxed';
+  const po = stepWithPrev(el.pose, p, sceneSec, '');
+  const poseCur = po.cur || defPose(ex.cur);
+  const posePrev = po.since === 99 ? poseCur : po.prev || defPose(ex.prev);
+  const base = blendArms(posePrev, poseCur, easeK(po.since / 0.4));
+  const mo = stepWithPrev(el.motion, p, sceneSec, 'idle');
+  const tm = p * sceneSec - mo.start;
+  const r = rigMotion(mo.cur, tm, t, seed, base);
+  const gaze: [number, number] = el.look ? el.look : [E.gaze[0] + lookAround(t, seed)[0], 0];
+  const hh = kf(el.h, p, 300);
+  return (
+    <>
+      <Character who={el.who} height={hh} hat={el.hat ?? true} E={E} arms={r.arms} feet={r.feet ?? [[0, 0], [0, 0]]}
+        gaze={gaze} blink={el.blink === false ? 0 : blinkAt(t, seed)} mouth={r.mouth}
+        dx={r.dx} dy={r.dy} rot={r.rot} sx={r.sx} sy={r.sy} />
+      {el.helmet && svgLayer(
+        <circle cx={0} cy={-hh * 0.6 + (r.dy ?? 0) * (hh / 338)} r={hh * 0.5} fill={C.paper} fillOpacity={0.12} stroke={C.paper} strokeWidth={4} strokeOpacity={0.8} />,
+      )}
+    </>
+  );
+}
 
 const text = (s: string, o: { size?: number; color?: string; font?: 'head' | 'body'; align?: string; w?: number; bg?: string; weight?: number }) => {
   const w = o.w ?? 1600;
@@ -137,20 +179,8 @@ const svgLayer = (children: React.ReactNode) => (
   <svg style={{ position: 'absolute', overflow: 'visible', left: 0, top: 0 }} width={1} height={1}>{children}</svg>
 );
 
-function draw(el: El, p: number, t: number, lt: number): React.ReactNode {
+function draw(el: El, p: number, t: number, lt: number, sceneSec = 10): React.ReactNode {
   switch (el.t) {
-    case 'char': {
-      const hh = kf(el.h, p, 300);
-      return (
-        <>
-          <Character who={el.who} expression={step(el.expr, p, 'neutral')} pose={step(el.pose, p, undefined)}
-            height={hh} hat={el.hat ?? true} instance={el.id ?? el.who} />
-          {el.helmet && svgLayer(
-            <circle cx={0} cy={-hh * 0.6} r={hh * 0.5} fill={C.paper} fillOpacity={0.12} stroke={C.paper} strokeWidth={4} strokeOpacity={0.8} />,
-          )}
-        </>
-      );
-    }
     case 'bh':
       return <BlackHole r={kf(el.r, p, 100)} t={t} lens={el.lens ?? true} spin={el.spin ?? 1} />;
     case 'ship': {
@@ -168,7 +198,7 @@ function draw(el: El, p: number, t: number, lt: number): React.ReactNode {
           {el.who && (
             <div style={{ position: 'absolute', left: 40 * s - 66 * s, top: -66 * s, width: 132 * s, height: 132 * s, borderRadius: '50%', overflow: 'hidden' }}>
               <div style={{ position: 'absolute', left: 66 * s, top: 190 * s }}>
-                <Character who={el.who} expression={step(el.expr, p, 'neutral')} pose={step(el.pose, p, undefined)} height={240 * s} instance="ship" />
+                {drawChar({ t: 'char', who: el.who, expr: el.expr, pose: el.pose, motion: el.motion ?? 'idle', h: 240 * s }, p, t, sceneSec, 99)}
               </div>
             </div>
           )}
@@ -176,7 +206,7 @@ function draw(el: El, p: number, t: number, lt: number): React.ReactNode {
       );
     }
     case 'text':
-      return text(el.s, el);
+      return text(el.s, el as any);
     case 'cap':
       return text(el.s, { size: 26, font: 'body', color: 'paper', align: 'left', w: 900, weight: 500 });
     case 'badge':

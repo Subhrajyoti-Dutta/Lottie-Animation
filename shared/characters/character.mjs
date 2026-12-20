@@ -413,7 +413,10 @@ function armPose(pose, s, sx, sy, face) {
 export function character(o) {
   const p = o.palette;
   const S = SHAPES[o.shape];
-  const E = EXPRESSIONS[o.expression ?? 'neutral'];
+  // Rig overrides (Phase 2): o.E = blended expression object, o.arms = per-side
+  // {c,h,front} offsets from the shoulder, o.feet = per-side [dx,dy] foot offsets,
+  // o.gaze = pupil offset, o.mouth = mouth key (for talking).
+  const E = { ...(o.E ?? EXPRESSIONS[o.expression ?? 'neutral']), ...(o.gaze ? { gaze: o.gaze } : {}), ...(o.mouth ? { mouth: o.mouth } : {}) };
   const base = o.colour;
   const shade = o.shadeColour;
   // limbs: 'match' (body colour), 'paper' (cream) or 'dark' (darker tone of the body)
@@ -436,7 +439,8 @@ export function character(o) {
     const s = i === 0 ? -1 : 1;
     const sx = 100 + dx;
     const sy = dy;
-    const a0 = armPose(pose, s, sx, sy, S.face);
+    const ov = o.arms?.[i];
+    const a0 = ov ? { c: [sx + ov.c[0], sy + ov.c[1]], h: [sx + ov.h[0], sy + ov.h[1]], front: !!ov.front } : armPose(pose, s, sx, sy, S.face);
     const sc = (pt) => [sx + (pt[0] - sx) * AS, sy + (pt[1] - sy) * AS];
     const a = a0.front ? a0 : { ...a0, c: sc(a0.c), h: sc(a0.h) };
     // an arm crossing in front of the body uses the shade tone so it stays visible
@@ -455,9 +459,10 @@ export function character(o) {
     .map((s) => {
       const x0 = 100 + s * hx;
       // stride: legs spread like a mid-step
-      const fx2 = x0 + s * (o.stride ? 22 : 4);
+      const ft = o.feet?.[s < 0 ? 0 : 1] ?? [0, 0];
+      const fx2 = r1(x0 + s * (o.stride ? 22 : 4) + ft[0]);
       const ctrl = o.straightLegs ? `${r1((x0 + fx2) / 2)},${r1(hy + 34 + EXTRA / 2)}` : `${x0 + s * -4},${r1(hy + 34 + EXTRA / 2)}`;
-      const legEnd = o.shoes ? 222 + EXTRA : 236 + EXTRA;
+      const legEnd = r1((o.shoes ? 222 + EXTRA : 236 + EXTRA) + ft[1]);
       const leg = `<path d="M${x0},${hy - 14} Q${ctrl} ${fx2},${legEnd}" stroke="${limb}" stroke-width="${LW}" fill="none" stroke-linecap="round"/>`;
       // short socks: a thicker band just above the shoe
       const sock = o.socks
@@ -472,7 +477,7 @@ export function character(o) {
               `<path d="M${r1(bx)},${r1(by)} L${r1(ax)},${r1(ay)}" stroke="${sk.band}" stroke-width="${LW + 3.5}" stroke-linecap="round"/>`;
           })()
         : '';
-      if (o.shoes) return leg + sock + shoe(fx2, 240 + EXTRA, s, o.shoes);
+      if (o.shoes) return leg + sock + shoe(fx2, r1(240 + EXTRA + ft[1]), s, o.shoes);
       return leg + `<ellipse cx="${fx2 + s * 5}" cy="${238 + EXTRA}" rx="${r1(LW * 1.7)}" ry="${r1(LW * 0.8)}" fill="${limb}"/>`;
     })
     .join('');
