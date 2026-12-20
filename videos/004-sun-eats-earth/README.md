@@ -39,8 +39,8 @@ My pick: 2 for curiosity, or 1 if search traffic matters more.
 ## Thumbnail concepts (max 3 words)
 
 1. Huge red Sol (mouth open, no teeth) leaning over a tiny dry Earth; Bo
-   in front, shocked. Text: **"7.6 BILLION YEARS"**... but crossed out,
-   with **"1 BILLION"** scrawled above. (Reads as a twist.)
+   in front, shocked. Text: **"7.6B"** crossed out, with **"1B YEARS"**
+   scrawled above (3 words total, reads as a twist).
 2. Split frame: left blue Earth with the cast waving, right same Earth
    brown and cracked, Sol bigger. Text: **"BEFORE THE SUN"**.
 
