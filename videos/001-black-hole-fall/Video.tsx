@@ -1,8 +1,10 @@
 // Video 001: scenes.json (visuals) + narration/timing.json (from tools/narrate).
 // Subtitles are NOT burned in; upload narrate's subtitles.srt separately.
 import React from 'react';
-import { AbsoluteFill, Audio, Sequence, staticFile } from 'remotion';
-import { Scene, SceneData, continuity } from '../../shared/engine/Engine';
+import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
+import { Scene, SceneData, continuity, camera, sceneLens, OVERLAP_FRAMES as XF } from '../../shared/engine/Engine';
+import { Background } from '../../shared/engine/primitives';
+import { MorphBridge, planTransition, EXIT_STAGGER, ENTER_STAGGER, T_LEN, T_MORPH_END } from '../../shared/engine/transitions';
 import { ChapterCard } from '../../shared/engine/ChapterCard';
 import { SoundLayer, MusicName, Cue } from '../../shared/audio/SoundLayer';
 import scenes from './scenes.json';
@@ -46,23 +48,84 @@ const cardCues = (L: ReturnType<typeof layout>): Cue[] =>
     return [{ frame: first.from, fam: 'card', scene: 'card' + i }] as Cue[];
   });
 
+const byId = Object.fromEntries((scenes as SceneData[]).map((s) => [s.id, s]));
+const startAtOf = (l: ReturnType<typeof layout>[number]) => (l.firstOfChapter && l.chapter > 0 ? cardLen(l.speechAt) : 0);
+
+/**
+ * One background for the whole video, on the video's own clock, so stars and glows never
+ * restart at a scene change. When the look changes (grid <-> space, lens on/off) the new
+ * look fades in over the old one.
+ */
+const BackgroundTrack: React.FC<{ L: ReturnType<typeof layout> }> = ({ L }) => {
+  const frame = useCurrentFrame();
+  const t = frame / FPS;
+  let i = L.findIndex((l) => frame >= l.from && frame < l.from + l.len);
+  if (i < 0) i = L.length - 1;
+  const bgAt = (k: number, f: number) => {
+    const l = L[k];
+    const d = byId[l.id] ?? { id: l.id, els: [] };
+    const s = startAtOf(l);
+    const p = Math.max(0, Math.min(1, (f - l.from - s) / Math.max(1, l.len - s - 1)));
+    return <Background t={t} stars={d.bg === 'space'} lens={sceneLens(d, p)} lensX={d.lensAt?.[0]} lensY={d.lensAt?.[1]} />;
+  };
+  const into = frame - L[i].from;
+  const k = interpolate(into, [0, XF], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return (
+    <AbsoluteFill>
+      {i > 0 && k < 1 && bgAt(i - 1, frame)}
+      <AbsoluteFill style={{ opacity: i > 0 ? k : 1 }}>{bgAt(i, frame)}</AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+/** Everything under one slow camera that runs on the video's clock (no jumps at cuts). */
+const CameraRig: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const frame = useCurrentFrame();
+  return <AbsoluteFill style={{ transform: camera(frame / FPS), transformOrigin: '50% 45%' }}>{children}</AbsoluteFill>;
+};
+
 export const BlackHole001: React.FC = () => {
   const L = layout();
-  const byId = Object.fromEntries((scenes as SceneData[]).map((s) => [s.id, s]));
   return (
-    <AbsoluteFill style={{ backgroundColor: '#0F1630' }}>
+    <AbsoluteFill style={{ backgroundColor: '#0F1630', overflow: 'hidden' }}>
+     <CameraRig>
+      <BackgroundTrack L={L} />
       {L.map((l, i) => {
         const cur = byId[l.id] ?? { id: l.id, els: [] };
         // carry-over only inside a chapter; a chapter card always starts fresh
         const prev = i > 0 && !l.firstOfChapter ? byId[L[i - 1].id] : undefined;
-        const next = i + 1 < L.length && !L[i + 1].firstOfChapter ? byId[L[i + 1].id] : undefined;
+        const nextInChapter = i + 1 < L.length && !L[i + 1].firstOfChapter;
+        const next = nextInChapter ? byId[L[i + 1].id] : undefined;
         const c = continuity(prev, cur, next);
+        const cPrev = prev ? continuity(i > 1 && !L[i - 1].firstOfChapter ? byId[L[i - 2].id] : undefined, prev, cur) : undefined;
+        // how this scene arrives (plan in) and how it leaves (plan out)
+        const pin = planTransition(prev, cur, c.carryIn, cPrev?.carryOut ?? []);
+        const pout = next ? planTransition(cur, next, continuity(cur, next, undefined).carryIn, c.carryOut) : undefined;
+        // leaving pieces go one by one, in reading order
+        let n = 0;
+        const exitDelay = cur.els.map((e, k) => (c.carryOut[k] || k === pout?.anchorOut ? 0 : Math.min(9, EXIT_STAGGER * n++)));
+        // arriving pieces wait for the old ones to clear (and for the morph to land), then come one by one
+        let m = 0;
+        const base = prev ? (pin.anchorIn >= 0 ? T_MORPH_END - 2 : 22) : 0;
+        const enterDelay = cur.els.map((e, k) => ((e.at ?? 0) <= 0.01 && !c.carryIn[k] && k !== pin.anchorIn && prev ? base + Math.min(24, ENTER_STAGGER * m++) : 0));
+        // inside a chapter each scene stays on into the next while its pieces leave
+        const seqLen = l.len + (nextInChapter ? T_LEN : 0);
         return (
-          <Sequence key={l.id} from={l.from} durationInFrames={l.len} name={l.id}>
-            <Scene data={cur} durationInFrames={l.len} startAt={l.firstOfChapter && l.chapter > 0 ? cardLen(l.speechAt) : 0} carryIn={c.carryIn} carryOut={c.carryOut} />
-          </Sequence>
+          <React.Fragment key={l.id}>
+            <Sequence from={l.from} durationInFrames={seqLen} name={l.id}>
+              <Scene data={cur} durationInFrames={seqLen} len={l.len} t0={l.from / FPS} startAt={startAtOf(l)}
+                carryIn={c.carryIn} carryOut={c.carryOut} morph={c.morph} ownBg={false} ownCamera={false}
+                enterDelay={enterDelay} exitDelay={exitDelay} anchorIn={pin.anchorIn} anchorOut={pout?.anchorOut ?? -1} />
+            </Sequence>
+            {pin.from && pin.to && (
+              <Sequence from={l.from} durationInFrames={T_LEN} name={'morph ' + l.id}>
+                <MorphBridge from={pin.from} to={pin.to} />
+              </Sequence>
+            )}
+          </React.Fragment>
         );
       })}
+     </CameraRig>
       {T.chapters.map((c, i) => {
         const first = L.find((l) => l.chapter === i)!;
         const end = i + 1 < T.chapters.length ? L.find((l) => l.chapter === i + 1)!.from : totalFrames();

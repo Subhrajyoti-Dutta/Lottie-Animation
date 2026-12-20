@@ -60,8 +60,8 @@ scene('S04', [
     tx('BOTH ARE TRUE', 960, 900, 80, 'lemon', at=0.7, enter='stamp'),
 ], bg='space')
 scene('S05', [
-    tx('WHAT HAPPENS IF YOU FALL\nINTO A BLACK HOLE?', 960, 380, 110, 'paper'),
-    ch('stella', 960, [[0, 760], [0.6, 760], [1, 1500]], 260, 'excited', helmet=True, hat=False, at=0.15),
+    tx('WHAT HAPPENS IF YOU FALL\nINTO A BLACK HOLE?', 960, 300, 110, 'paper'),
+    ch('stella', 960, [[0, 900], [0.7, 900], [1, 940]], 240, 'excited', helmet=True, hat=False, at=0.15, opacity=[[0, 1], [0.72, 1], [0.92, 0]]),
 ])
 
 # ---------------- Act 2: What a black hole is ----------------
@@ -244,7 +244,7 @@ scene('S31', [
 scene('S32', [
     bh(960, 520, 110),
     dict(t='ship', x=320, y=300, s=0.9, who='reggie', expr=[[0, 'neutral'], [0.6, 'amazed']]),
-    ch('tess', [[0, 500], [0.25, 1300], [0.45, 960], [0.65, 600], [0.8, 420]], [[0, 300], [0.25, 520], [0.45, 760], [0.65, 520], [0.8, 360]], 160, 'happy', helmet=True, hat=False, motion='float'),
+    ch('tess', [[0, 500], [0.25, 1300], [0.45, 960], [0.65, 720], [0.8, 640]], [[0, 300], [0.25, 520], [0.45, 760], [0.65, 520], [0.8, 380]], 160, 'happy', helmet=True, hat=False, motion='float'),
     tx('6 hours for her', 1500, 160, 56, 'flamingo', at=0.4),
     tx('36 MINUTES YOUNGER', 1300, 860, 72, 'lemon', at=0.7, enter='stamp'),
     cap('NASA', 0.4),
@@ -262,15 +262,15 @@ scene('S34', [
 ], bg='space')
 scene('S35', [
     bh(960, 600, 240, lens=False),
-    ch('stella', 960, 370, 200, 'happy', pose='wave', helmet=True, hat=False, redshift=0.8, opacity=0.55),
-    tx('FROZEN STAR', 960, 160, 110, 'paper', enter='stamp'),
+    ch('stella', 960, 370, 160, 'happy', pose='wave', helmet=True, hat=False, redshift=0.8, opacity=0.55),
+    tx('FROZEN STAR', 960, 110, 90, 'paper', enter='stamp'),
     cap('NASA', 0.2),
 ], bg='space')
 scene('S36', [
     bh(960, 600, 240, lens=False),
-    ch('stella', 960, 370, 200, 'happy', pose='wave', helmet=True, hat=False, redshift=0.9, opacity=[[0, 0.55], [0.4, 0.55], [0.6, 0]]),
-    tx('FROZEN FOREVER?', 960, 160, 90, 'paper', until=0.35),
-    stamp('MYTH', 960, 170, at=0.3),
+    ch('stella', 960, 370, 160, 'happy', pose='wave', helmet=True, hat=False, redshift=0.9, opacity=[[0, 0.55], [0.3, 0.55], [0.45, 0]]),
+    tx('FROZEN FOREVER?', 960, 110, 80, 'paper', until=0.35),
+    stamp('MYTH', 960, 120, at=0.38, size=110),
     tx('giant black hole: fades in minutes', 960, 930, 44, 'paper', at=0.65), badge(1440, 930, at=0.65),
     tx('small black hole: a fraction of a second', 960, 995, 44, 'paper', at=0.8),
     cap('Physics FAQ (UC Riverside)', 0.6),
@@ -322,7 +322,7 @@ scene('S44', [
     ch('stella', 600, 800, 380, [[0, 'thinking'], [0.55, 'confused']], helmet=True, hat=False),
     dict(t='circle', x=1250, y=420, r=260, fill='grid', stroke='paper', w=4, until=0.6),
     bh(1250, 420, 50, spin=20, until=0.6), tx('billions of years\nin a second?', 1250, 420, 44, 'paper', at=0.1, until=0.6),
-    stamp('MYTH', 1250, 420, at=0.5),
+    stamp('MYTH', 1250, 420, at=0.62),
     tx('She sees the stars behind her,\nbent and warped', 1250, 760, 44, 'paper', at=0.7),
     cap('Physics FAQ', 0.5),
 ], bg='space', lens=[0.3, 0.3], lensAt=[1250, 420])

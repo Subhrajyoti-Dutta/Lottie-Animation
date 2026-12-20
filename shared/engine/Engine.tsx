@@ -9,6 +9,7 @@ import { blendArms, blendExpr, blendMotion, blinkAt, ease as easeK, lookAround, 
 // @ts-ignore
 import { EXPRESSIONS } from '../characters/character.mjs';
 import { Background, BlackHole, Icon, W, H } from './primitives';
+import { EXIT_FRAMES_EACH, T_ANCHOR_IN, T_ANCHOR_OUT } from './transitions';
 
 export type El = Record<string, any> & { t: string };
 export type SceneData = {
@@ -51,56 +52,131 @@ const lastSig = (el: El) => {
   return [el.t, el.who ?? el.k ?? el.s ?? '', Math.round(last(el.x) ?? 0), Math.round(last(el.y) ?? 0)].join('|');
 };
 
+/** What an element is, regardless of where it stands: the same cast member, black hole, ship or icon. */
+const ident = (el: El) =>
+  el.t === 'char' ? 'char|' + el.who : el.t === 'bh' ? 'bh' : el.t === 'ship' ? 'ship|' + (el.who ?? '') : el.t === 'icon' ? 'icon|' + el.k : '';
+/** The property that sets an element's size, so it can grow or shrink while it moves. */
+const SIZE_KEY: Record<string, string> = { char: 'h', bh: 'r', ship: 's', icon: 's' };
+export type Morph = { x: number; y: number; size?: number; o: number };
+const endState = (e: El): Morph => {
+  const k = SIZE_KEY[e.t];
+  return { x: kf(e.x, 1, W / 2), y: kf(e.y, 1, H / 2), size: k && e[k] !== undefined ? kf(e[k], 1, 0) : undefined, o: kf(e.opacity, 1, 1) };
+};
+const startXY = (e: El) => [kf(e.x, 0, W / 2), kf(e.y, 0, H / 2)];
+
 /**
- * Smooth hand-over between scenes: elements that carry on into the next scene stay put
- * (no fade out, no fade in), everything else gently fades out at the end and rises in at the start.
+ * Smooth hand-over between scenes. The same thing in the same place stays put. The same
+ * cast member, black hole, ship or icon somewhere else glides (and resizes) from its old place
+ * to its new one instead of cutting. Everything else crossfades.
  */
 export const continuity = (prev: SceneData | undefined, cur: SceneData, next: SceneData | undefined) => {
-  const before = new Set((prev?.els ?? []).filter((e) => (e.until ?? 1) >= 1).map(lastSig));
-  const after = new Set((next?.els ?? []).filter((e) => (e.at ?? 0) <= 0.01).map(sig));
-  return {
-    carryIn: cur.els.map((e) => (e.at ?? 0) <= 0.01 && before.has(sig(e))),
-    carryOut: cur.els.map((e) => (e.until ?? 1) >= 1 && after.has(lastSig(e))),
+  const pair = (a: El[], b: El[]) => {
+    // a: elements still on screen at the end of the earlier scene; b: elements there at the start of the later one
+    const used = new Set<number>();
+    return b.map((eb) => {
+      let best = -1;
+      let bestD = Infinity;
+      a.forEach((ea, i) => {
+        if (used.has(i)) return;
+        const same = lastSig(ea) === sig(eb);
+        const id = ident(eb);
+        if (!same && (!id || ident(ea) !== id)) return;
+        const e = endState(ea);
+        const [x, y] = startXY(eb);
+        const d = same ? -1 : Math.hypot(e.x - x, e.y - y);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      if (best >= 0) used.add(best);
+      return best;
+    });
   };
+  const live = (els: El[]) => els.map((e, i) => [e, i] as const).filter(([e]) => (e.until ?? 1) >= 1);
+  const born = (els: El[]) => els.map((e, i) => [e, i] as const).filter(([e]) => (e.at ?? 0) <= 0.01);
+  const carryIn: boolean[] = cur.els.map(() => false);
+  const morph: (Morph | undefined)[] = cur.els.map(() => undefined);
+  if (prev) {
+    const A = live(prev.els);
+    const B = born(cur.els);
+    pair(A.map(([e]) => e), B.map(([e]) => e)).forEach((ai, bi) => {
+      if (ai < 0) return;
+      const [eb, i] = B[bi];
+      carryIn[i] = true;
+      if (lastSig(A[ai][0]) !== sig(eb) || SIZE_KEY[eb.t]) morph[i] = endState(A[ai][0]);
+    });
+  }
+  const carryOut: boolean[] = cur.els.map(() => false);
+  if (next) {
+    const A = live(cur.els);
+    pair(A.map(([e]) => e), born(next.els).map(([e]) => e)).forEach((ai) => { if (ai >= 0) carryOut[A[ai][1]] = true; });
+  }
+  return { carryIn, carryOut, morph };
 };
 
-/** Slow camera move per scene: gentle push-in plus a small drift, direction alternating by scene. */
-const camera = (id: string, p: number) => {
-  const h = [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
-  const e = p * p * (3 - 2 * p);
-  const dir = h % 2 ? 1 : -1;
-  const z = 1 + 0.06 * e;
-  return `scale(${z}) translate(${dir * 22 * e}px, ${(h % 3 - 1) * 10 * e}px)`;
+/**
+ * Slow camera that never stops and never jumps: it depends only on the video's clock,
+ * so it flows straight through scene changes. Small enough that edge captions stay on screen.
+ */
+export const camera = (t: number) => {
+  const z = 1.025 + 0.02 * Math.sin(t * 0.11);
+  return `scale(${z}) translate(${12 * Math.sin(t * 0.07)}px, ${7 * Math.sin(t * 0.09 + 1)}px)`;
 };
+/** Frames a moving cast member takes to glide to its place in the next scene. */
+export const MORPH_FRAMES = 36;
+/** Frames two scenes overlap while one fades out and the next fades in. */
+export const OVERLAP_FRAMES = 24;
 
 /** Frames for entrances and scene-end fades (slow and calm on purpose). */
 export const ENTER_FRAMES = 24;
 export const EXIT_FRAMES = 18;
 
-export const Scene: React.FC<{ data: SceneData; durationInFrames: number; startAt?: number; carryIn?: boolean[]; carryOut?: boolean[] }> = ({ data, durationInFrames: total, startAt = 0, carryIn, carryOut }) => {
+/** A scene's lens strength at fraction p (for the background). */
+export const sceneLens = (data: SceneData, p: number) => (data.lens ? kf(data.lens.map((v, i) => [i === 0 ? 0 : 1, v]), p) : 0);
+
+/**
+ * len: the scene's own length; the Sequence may run OVERLAP_FRAMES longer so this scene
+ * fades out while the next one fades in (a crossfade, never a hard cut).
+ * t0: the video clock (seconds) at the Sequence start, so motion and stars never jump.
+ * ownBg / ownCamera: false when the video draws one continuous background and camera itself.
+ */
+export const Scene: React.FC<{ data: SceneData; durationInFrames: number; len?: number; t0?: number; startAt?: number; carryIn?: boolean[]; carryOut?: boolean[]; morph?: (Morph | undefined)[]; ownBg?: boolean; ownCamera?: boolean; enterDelay?: number[]; exitDelay?: number[]; anchorIn?: number; anchorOut?: number }> = ({ data, durationInFrames: total, len, t0 = 0, startAt = 0, carryIn, carryOut, morph, ownBg = true, ownCamera = true, enterDelay, exitDelay, anchorIn = -1, anchorOut = -1 }) => {
   const frame = useCurrentFrame() - startAt;
-  const durationInFrames = Math.max(1, total - startAt);
+  const durationInFrames = Math.max(1, (len ?? total) - startAt);
+  const overlap = (len ?? total) < total;
   const { fps } = useVideoConfig();
   const p = Math.max(0, Math.min(1, frame / Math.max(1, durationInFrames - 1)));
-  const t = (frame + startAt) / fps;
-  const lens = data.lens ? kf(data.lens.map((v, i) => [i === 0 ? 0 : 1, v]), p) : 0;
+  const t = t0 + (frame + startAt) / fps;
+  const lens = sceneLens(data, p);
   return (
     <div style={{ position: 'absolute', width: W, height: H, overflow: 'hidden' }}>
-     <div style={{ position: 'absolute', width: W, height: H, transform: camera(data.id, p), transformOrigin: '50% 45%' }}>
-      <Background t={t} stars={data.bg === 'space'} lens={lens} lensX={data.lensAt?.[0]} lensY={data.lensAt?.[1]} />
+     <div style={{ position: 'absolute', width: W, height: H, transform: ownCamera ? camera(t) : undefined, transformOrigin: '50% 45%' }}>
+      {ownBg && <Background t={t} stars={data.bg === 'space'} lens={lens} lensX={data.lensAt?.[0]} lensY={data.lensAt?.[1]} />}
       {frame >= 0 && data.els.map((el, i) => (
-        <Element key={i} el={el} p={p} t={t} frame={frame} fps={fps} dur={durationInFrames} idx={i} carryIn={!!carryIn?.[i]} carryOut={!!carryOut?.[i]} />
+        <Element key={i} el={el} p={p} t={t} frame={frame} fps={fps} dur={durationInFrames} idx={i} carryIn={!!carryIn?.[i]} carryOut={!!carryOut?.[i]} morph={morph?.[i]} overlap={overlap} enterDelay={enterDelay?.[i] ?? 0} exitDelay={exitDelay?.[i] ?? 0} anchor={i === anchorIn ? 'in' : i === anchorOut ? 'out' : undefined} />
       ))}
      </div>
     </div>
   );
 };
 
-const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: number; dur: number; idx: number; carryIn?: boolean; carryOut?: boolean }> = ({ el, p, t, frame, fps, dur, idx, carryIn, carryOut }) => {
+const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: number; dur: number; idx: number; carryIn?: boolean; carryOut?: boolean; morph?: Morph; overlap?: boolean; enterDelay?: number; exitDelay?: number; anchor?: 'in' | 'out' }> = ({ el: el0, p, t, frame, fps, dur, idx, carryIn, carryOut, morph, overlap, enterDelay = 0, exitDelay = 0, anchor }) => {
+  let el = el0;
   const at = el.at ?? 0;
   const until = el.until ?? 1.01;
   if (p < at || p > until) return null;
-  const localFrame = frame - Math.round(at * dur);
+  // a carried-over element hands over to the next scene's copy the moment that scene starts
+  if (carryOut && overlap && frame >= dur) return null;
+  // glide from where it stood in the previous scene to its new place and size
+  if (morph && frame < MORPH_FRAMES) {
+    const m = Easing.inOut(Easing.cubic)(Math.max(0, frame) / MORPH_FRAMES);
+    const L = (a: number, b: number) => a + (b - a) * m;
+    const k = SIZE_KEY[el.t];
+    el = { ...el, x: L(morph.x, kf(el.x, p, W / 2)), y: L(morph.y, kf(el.y, p, H / 2)), opacity: L(morph.o, kf(el.opacity, p, 1)) };
+    if (k && morph.size !== undefined && el0[k] !== undefined) el[k] = L(morph.size, kf(el0[k], p, morph.size));
+  }
+  // pieces that start with the scene wait their turn (staggered), the key shape waits for the morph
+  const delay = anchor === 'in' ? T_ANCHOR_IN : at <= 0.01 && !carryIn ? enterDelay : 0;
+  if (frame < delay) return null;
+  const localFrame = frame - Math.round(at * dur) - delay;
   const lt = localFrame / fps; // seconds since this element appeared
   // entrance
   const enter = el.enter ?? 'rise';
@@ -114,13 +190,26 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
   else if (enter === 'rise' || enter === 'pop') { op = k; dy = (1 - k) * 22; }
   if (enter === 'fade') op = k;
   if (enter === 'stamp') { op = k; sc = 1.25 - 0.25 * k; }
+  // the new key shape grows out of the morphing shape
+  if (anchor === 'in') { const g = interpolate(localFrame, [0, 16], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) }); op = g; sc = 0.75 + 0.25 * g; dy = 0; }
   // exit fade in the last 8 frames before `until`
   if (el.until !== undefined) {
     const endF = Math.round(until * dur);
     op *= interpolate(frame, [endF - 16, endF], [1, 0], clamp);
   }
-  // calm hand-over to the next scene
-  if (!carryOut) op *= interpolate(frame, [dur - EXIT_FRAMES, dur - 1], [1, 0], clamp);
+  // calm hand-over to the next scene: fade out while the next scene fades in (overlap),
+  // or, before a chapter card, fade out in the scene's last frames
+  if (!carryOut && overlap) {
+    if (anchor === 'out') {
+      // the key shape melts into the flat morph shape
+      const g = interpolate(frame, [dur, dur + T_ANCHOR_OUT], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+      op *= 1 - g; sc *= 1 - 0.2 * g;
+    } else {
+      // everything else leaves one by one: a small eased sink and fade
+      const g = interpolate(frame, [dur + exitDelay, dur + exitDelay + EXIT_FRAMES_EACH], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+      op *= 1 - g; dy += g * 24;
+    }
+  } else if (!carryOut) op *= interpolate(frame, [dur - EXIT_FRAMES, dur - 1], [1, 0], clamp);
   op *= kf(el.opacity, p, 1);
   // position, with optional keyframes
   let x = kf(el.x, p, W / 2);
@@ -131,7 +220,8 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
   let filter = '';
   const defMotion = el.t === 'icon' || el.t === 'badge' ? 'drift' : el.t === 'ship' ? 'float' : 'none';
   const motion = el.t === 'char' ? 'none' : step<string>(el.motion, p, defMotion);
-  const seed = idx * 1.7;
+  const id0 = ident(el);
+  const seed = id0 ? ([...id0].reduce((a, c) => a + c.charCodeAt(0), 0) % 53) * 0.37 : idx * 1.7;
   switch (motion) {
     case 'idle': y += Math.sin(t * 2 + seed) * 4; break;
     case 'float': y += Math.sin(t * 1.3 + seed) * 14; rot += Math.sin(t * 0.9 + seed) * 4; break;
@@ -180,7 +270,7 @@ const stepWithPrev = (v: any, p: number, sceneSec: number, fallback: string) => 
 
 /** A cast member driven by the rig: pose and expression blends, motion, blink, gaze. */
 function drawChar(el: El, p: number, t: number, sceneSec: number, idx: number) {
-  const seed = idx * 7 + el.who.length;
+  const seed = [...String(el.who)].reduce((a, c) => a + c.charCodeAt(0), 0) % 97;
   const ex = stepWithPrev(el.expr, p, sceneSec, 'neutral');
   const kE = easeK(ex.since / 0.3);
   const E = blendExpr(ex.prev, ex.cur, kE);
