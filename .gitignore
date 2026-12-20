@@ -15,6 +15,7 @@ public/**/*.mp3
 *.narration/
 # user's local project files (laptop only)
 local-files/
+.gitignore.local-backup-*
 __pycache__/
 *.egg-info/
 .pytest_cache/
