@@ -16,8 +16,8 @@ export const ChapterCard: React.FC<{ title: string; cardFrames: number }> = ({ t
   const f = useCurrentFrame();
   const [num, name] = split(title);
   // 0 = full card, 1 = corner label
-  const m = cardFrames === 0 ? 1 : interpolate(f, [cardFrames - 14, cardFrames + 4], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
-  const inK = cardFrames === 0 ? 1 : interpolate(f, [0, 14], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const m = cardFrames === 0 ? 1 : interpolate(f, [cardFrames - 26, cardFrames + 6], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const inK = cardFrames === 0 ? 1 : interpolate(f, [0, 24], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
     const x = interpolate(m, [0, 1], [960, 40]);
   const y = interpolate(m, [0, 1], [500, 40]);
   const size = interpolate(m, [0, 1], [104, 26]);

@@ -2,7 +2,7 @@
 // Subtitles are NOT burned in; upload narrate's subtitles.srt separately.
 import React from 'react';
 import { AbsoluteFill, Audio, Sequence, staticFile } from 'remotion';
-import { Scene, SceneData } from '../../shared/engine/Engine';
+import { Scene, SceneData, continuity } from '../../shared/engine/Engine';
 import { ChapterCard } from '../../shared/engine/ChapterCard';
 import { SoundLayer, MusicName, Cue } from '../../shared/audio/SoundLayer';
 import scenes from './scenes.json';
@@ -38,12 +38,12 @@ export const totalFrames = () => Math.round(T.duration * FPS);
 const MUSIC: Record<number, MusicName> = {
   0: 'mystery', 1: 'wonder', 2: 'wonder', 3: 'tension', 4: 'tension', 5: 'tension', 6: 'mystery', 7: 'mystery', 8: 'wonder', 9: 'outro',
 };
-/** Chapter cards: a long whoosh as the panel comes in, a swish as it shrinks into the corner. */
+/** Chapter cards: one soft pad swell as the card arrives. */
 const cardCues = (L: ReturnType<typeof layout>): Cue[] =>
   T.chapters.flatMap((_, i) => {
     if (i === 0) return [];
     const first = L.find((l) => l.chapter === i)!;
-    return [{ frame: first.from, sfx: 'whoosh_long' }, { frame: first.from + Math.max(45, first.speechAt) - 6, sfx: 'swish' }] as Cue[];
+    return [{ frame: first.from, fam: 'card', scene: 'card' + i }] as Cue[];
   });
 
 export const BlackHole001: React.FC = () => {
@@ -51,11 +51,18 @@ export const BlackHole001: React.FC = () => {
   const byId = Object.fromEntries((scenes as SceneData[]).map((s) => [s.id, s]));
   return (
     <AbsoluteFill style={{ backgroundColor: '#0F1630' }}>
-      {L.map((l) => (
-        <Sequence key={l.id} from={l.from} durationInFrames={l.len} name={l.id}>
-          <Scene data={byId[l.id] ?? { id: l.id, els: [] }} durationInFrames={l.len} startAt={l.firstOfChapter && l.chapter > 0 ? cardLen(l.speechAt) : 0} />
-        </Sequence>
-      ))}
+      {L.map((l, i) => {
+        const cur = byId[l.id] ?? { id: l.id, els: [] };
+        // carry-over only inside a chapter; a chapter card always starts fresh
+        const prev = i > 0 && !l.firstOfChapter ? byId[L[i - 1].id] : undefined;
+        const next = i + 1 < L.length && !L[i + 1].firstOfChapter ? byId[L[i + 1].id] : undefined;
+        const c = continuity(prev, cur, next);
+        return (
+          <Sequence key={l.id} from={l.from} durationInFrames={l.len} name={l.id}>
+            <Scene data={cur} durationInFrames={l.len} startAt={l.firstOfChapter && l.chapter > 0 ? cardLen(l.speechAt) : 0} carryIn={c.carryIn} carryOut={c.carryOut} />
+          </Sequence>
+        );
+      })}
       {T.chapters.map((c, i) => {
         const first = L.find((l) => l.chapter === i)!;
         const end = i + 1 < T.chapters.length ? L.find((l) => l.chapter === i + 1)!.from : totalFrames();

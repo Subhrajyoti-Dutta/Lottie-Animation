@@ -41,7 +41,34 @@ const step = <T,>(v: any, p: number, fallback: T): T => {
 };
 
 /** startAt: frames to wait (e.g. while a chapter card plays) before the scene's elements start. */
-export const Scene: React.FC<{ data: SceneData; durationInFrames: number; startAt?: number }> = ({ data, durationInFrames: total, startAt = 0 }) => {
+/** Identity of an element across scenes: the same thing in the same starting place. */
+const sig = (el: El) => {
+  const first = (v: any) => (Array.isArray(v) && Array.isArray(v[0]) ? v[0][1] : v);
+  return [el.t, el.who ?? el.k ?? el.s ?? '', Math.round(first(el.x) ?? 0), Math.round(first(el.y) ?? 0)].join('|');
+};
+const lastSig = (el: El) => {
+  const last = (v: any) => (Array.isArray(v) && Array.isArray(v[0]) ? v[v.length - 1][1] : v);
+  return [el.t, el.who ?? el.k ?? el.s ?? '', Math.round(last(el.x) ?? 0), Math.round(last(el.y) ?? 0)].join('|');
+};
+
+/**
+ * Smooth hand-over between scenes: elements that carry on into the next scene stay put
+ * (no fade out, no fade in), everything else gently fades out at the end and rises in at the start.
+ */
+export const continuity = (prev: SceneData | undefined, cur: SceneData, next: SceneData | undefined) => {
+  const before = new Set((prev?.els ?? []).filter((e) => (e.until ?? 1) >= 1).map(lastSig));
+  const after = new Set((next?.els ?? []).filter((e) => (e.at ?? 0) <= 0.01).map(sig));
+  return {
+    carryIn: cur.els.map((e) => (e.at ?? 0) <= 0.01 && before.has(sig(e))),
+    carryOut: cur.els.map((e) => (e.until ?? 1) >= 1 && after.has(lastSig(e))),
+  };
+};
+
+/** Frames for entrances and scene-end fades (slow and calm on purpose). */
+export const ENTER_FRAMES = 24;
+export const EXIT_FRAMES = 18;
+
+export const Scene: React.FC<{ data: SceneData; durationInFrames: number; startAt?: number; carryIn?: boolean[]; carryOut?: boolean[] }> = ({ data, durationInFrames: total, startAt = 0, carryIn, carryOut }) => {
   const frame = useCurrentFrame() - startAt;
   const durationInFrames = Math.max(1, total - startAt);
   const { fps } = useVideoConfig();
@@ -53,14 +80,14 @@ export const Scene: React.FC<{ data: SceneData; durationInFrames: number; startA
      <div style={{ position: 'absolute', width: W, height: H, transform: `scale(${1 + 0.025 * p})`, transformOrigin: '50% 45%' }}>
       <Background t={t} stars={data.bg === 'space'} lens={lens} lensX={data.lensAt?.[0]} lensY={data.lensAt?.[1]} />
       {frame >= 0 && data.els.map((el, i) => (
-        <Element key={i} el={el} p={p} t={t} frame={frame} fps={fps} dur={durationInFrames} idx={i} />
+        <Element key={i} el={el} p={p} t={t} frame={frame} fps={fps} dur={durationInFrames} idx={i} carryIn={!!carryIn?.[i]} carryOut={!!carryOut?.[i]} />
       ))}
      </div>
     </div>
   );
 };
 
-const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: number; dur: number; idx: number }> = ({ el, p, t, frame, fps, dur, idx }) => {
+const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: number; dur: number; idx: number; carryIn?: boolean; carryOut?: boolean }> = ({ el, p, t, frame, fps, dur, idx, carryIn, carryOut }) => {
   const at = el.at ?? 0;
   const until = el.until ?? 1.01;
   if (p < at || p > until) return null;
@@ -72,15 +99,17 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
   let op = 1;
   let dy = 0;
   // Smooth entrances only (no overshoot "pops"): rise-and-fade, fade, or a soft settle for stamps.
-  const k = interpolate(localFrame, [0, 14], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-  if (enter === 'rise' || enter === 'pop') { op = k; dy = (1 - k) * 30; }
+  const k = carryIn ? 1 : interpolate(localFrame, [0, ENTER_FRAMES], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  if (enter === 'rise' || enter === 'pop') { op = k; dy = (1 - k) * 22; }
   if (enter === 'fade') op = k;
   if (enter === 'stamp') { op = k; sc = 1.25 - 0.25 * k; }
   // exit fade in the last 8 frames before `until`
   if (el.until !== undefined) {
     const endF = Math.round(until * dur);
-    op *= interpolate(frame, [endF - 8, endF], [1, 0], clamp);
+    op *= interpolate(frame, [endF - 16, endF], [1, 0], clamp);
   }
+  // calm hand-over to the next scene
+  if (!carryOut) op *= interpolate(frame, [dur - EXIT_FRAMES, dur - 1], [1, 0], clamp);
   op *= kf(el.opacity, p, 1);
   // position, with optional keyframes
   let x = kf(el.x, p, W / 2);

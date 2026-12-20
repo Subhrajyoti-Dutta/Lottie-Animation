@@ -237,6 +237,45 @@ def zap(sec=0.45):
     return fade(svf(x, 3000) * env_ad(len(tt), 0.001, 2))
 
 
+
+def air(sec=1.1, center=900, width=2.0):
+    """A soft breath of air: much gentler than a whoosh, for calm movement."""
+    tt = t_axis(sec)
+    u = tt / sec
+    e = np.sin(np.pi * u) ** 2
+    x = svf(noise(sec), center * (0.8 + 0.4 * u), q=width, mode='bp')
+    return fade(x * e, 0.02, 0.05)
+
+
+def marimba(f, sec=1.0):
+    """Wooden mallet tone, tuned to the music's keys."""
+    n = int(sec * SR)
+    x = osc(f, n=n) * env_ad(n, 0.001, 4) + 0.35 * osc(f * 3.9, n=n) * env_ad(n, 0.0005, 12) + 0.15 * osc(f * 9.2, n=n) * env_ad(n, 0.0003, 30)
+    return fade(x)
+
+
+def bloop(sec=0.3, f0=380, f1=760):
+    tt = t_axis(sec)
+    u = tt / sec
+    return fade(osc(f0 * (f1 / f0) ** (u ** 0.5), n=len(tt)) * env_ad(len(tt), 0.004, 2.5))
+
+
+def swell(sec=2.8):
+    """Soft pad swell with a little shimmer: the chapter card arriving."""
+    n = int(sec * SR)
+    u = np.linspace(0, 1, n)
+    fr = chord('F', 'add9', 4)
+    x = sum(osc(f * d, n=n, phase=rng.uniform(0, 6)) for f in fr for d in (0.998, 1.002))
+    e = np.where(u < 0.6, (u / 0.6) ** 2, (1 - (u - 0.6) / 0.4) ** 1.5)
+    x = x * e + sparkle(sec, 5)[:n] * 0.5 * u
+    return fade(reverb(x, 1.8, 0.35)[:n], 0.01, 0.2)
+
+
+def click(sec=0.06, f=1800):
+    n = int(sec * SR)
+    return fade(osc(f, n=n) * env_ad(n, 0.0005, 12) + svf(noise(sec), 3000) * env_ad(n, 0.0002, 40) * 0.4)
+
+
 SFX = {
     'whoosh': lambda: whoosh(0.7),
     'whoosh_long': lambda: whoosh(1.3, 200, 2800, 0.55),
@@ -258,6 +297,22 @@ SFX = {
     'step': step,
     'stretch': stretch,
     'zap': zap,
+    'air_1': lambda: air(1.1, 700),
+    'air_2': lambda: air(1.3, 1100, 1.6),
+    'air_3': lambda: air(0.9, 1600, 2.5),
+    'whoosh_b': lambda: whoosh(0.9, 250, 2200, 0.5),
+    'mallet_c': lambda: marimba(hz('C', 5)),
+    'mallet_e': lambda: marimba(hz('E', 5)),
+    'mallet_g': lambda: marimba(hz('G', 5)),
+    'mallet_a': lambda: marimba(hz('A', 5)),
+    'mallet_d': lambda: marimba(hz('D', 6)),
+    'bloop': lambda: bloop(),
+    'bloop_low': lambda: bloop(0.35, 220, 440),
+    'chime_hi': lambda: ding(1.6, 1567.98),
+    'chime_lo': lambda: ding(1.8, 783.99),
+    'swell': swell,
+    'click': lambda: click(),
+    'click_lo': lambda: click(0.07, 1100),
 }
 
 

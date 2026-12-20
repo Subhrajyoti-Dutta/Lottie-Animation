@@ -9,22 +9,59 @@ import { Audio, Sequence, interpolate, staticFile } from 'remotion';
 import type { SceneData, El } from '../engine/Engine';
 
 export type SfxName =
-  | 'whoosh' | 'whoosh_long' | 'swish' | 'pop' | 'pop_soft' | 'boing' | 'boing_small' | 'thud' | 'boom'
-  | 'rumble_loop' | 'riser' | 'sparkle' | 'ding' | 'tick' | 'slide' | 'slide_down' | 'wobble' | 'step' | 'stretch' | 'zap';
+  | 'whoosh' | 'whoosh_b' | 'whoosh_long' | 'swish' | 'pop' | 'pop_soft' | 'boing' | 'boing_small' | 'thud' | 'boom'
+  | 'rumble_loop' | 'riser' | 'sparkle' | 'ding' | 'tick' | 'slide' | 'slide_down' | 'wobble' | 'step' | 'stretch' | 'zap'
+  | 'air_1' | 'air_2' | 'air_3' | 'mallet_c' | 'mallet_e' | 'mallet_g' | 'mallet_a' | 'mallet_d'
+  | 'bloop' | 'bloop_low' | 'chime_hi' | 'chime_lo' | 'swell' | 'click' | 'click_lo';
 export type MusicName = 'wonder' | 'tension' | 'mystery' | 'outro';
 
 /** Level of each effect relative to the narrator (1.0). Pure tones sit lower. */
 export const SFX_GAIN: Record<SfxName, number> = {
-  whoosh: 0.32, whoosh_long: 0.38, swish: 0.2, pop: 0.26, pop_soft: 0.2, boing: 0.2, boing_small: 0.16,
-  thud: 0.4, boom: 0.5, rumble_loop: 0.22, riser: 0.24, sparkle: 0.2, ding: 0.16, tick: 0.1,
-  slide: 0.07, slide_down: 0.07, wobble: 0.07, step: 0.16, stretch: 0.26, zap: 0.2,
+  whoosh: 0.24, whoosh_b: 0.24, whoosh_long: 0.3, swish: 0.15, pop: 0.2, pop_soft: 0.16, boing: 0.16, boing_small: 0.13,
+  thud: 0.34, boom: 0.45, rumble_loop: 0.2, riser: 0.2, sparkle: 0.17, ding: 0.13, tick: 0.07,
+  slide: 0.06, slide_down: 0.06, wobble: 0.06, step: 0.12, stretch: 0.22, zap: 0.16,
+  air_1: 0.22, air_2: 0.2, air_3: 0.18, mallet_c: 0.13, mallet_e: 0.13, mallet_g: 0.13, mallet_a: 0.12, mallet_d: 0.11,
+  bloop: 0.12, bloop_low: 0.14, chime_hi: 0.1, chime_lo: 0.12, swell: 0.3, click: 0.1, click_lo: 0.1,
 };
+
+/**
+ * Sound families. A cue asks for a family; the mixer picks a member so that the same
+ * sound never plays twice in a row and each family rotates through its variety.
+ */
+const FAMILY = {
+  appear: ['mallet_c', 'bloop', 'mallet_g', 'pop_soft', 'mallet_e', 'bloop_low', 'mallet_a', 'mallet_d', 'pop'],
+  move: ['air_1', 'air_2', 'air_3'],
+  fast: ['whoosh', 'whoosh_b'],
+  reveal: ['chime_lo', 'sparkle', 'chime_hi'],
+  impact: ['thud'],
+  big: ['boom'],
+  jump: ['boing', 'boing_small'],
+  step: ['step'],
+  tick: ['tick', 'click', 'click_lo'],
+  fear: ['wobble'],
+  glide_up: ['slide'],
+  glide_down: ['slide_down'],
+  stretch: ['stretch'],
+  zap: ['zap'],
+  rise: ['riser'],
+  card: ['swell'],
+  rumble: ['rumble_loop'],
+} as const satisfies Record<string, readonly SfxName[]>;
+type Family = keyof typeof FAMILY;
+/** Important sounds that always play; everything else obeys spacing and the per-scene budget. */
+const ALWAYS: Family[] = ['impact', 'big', 'card', 'rumble', 'stretch'];
+/** Families that may repeat quickly (footsteps, counter ticks). */
+const RHYTHM: Family[] = ['step', 'tick'];
+const MIN_GAP_SEC = 1.2;
+const SCENE_BUDGET = 3;
+
 /** Music level while the narrator talks, and in pauses. */
 const MUSIC_UNDER_VOICE = 0.11;
-const MUSIC_IN_GAPS = 0.32;
+const MUSIC_IN_GAPS = 0.3;
 
 export type SceneSlot = { id: string; from: number; len: number; startAt: number; chapter: number; firstOfChapter: boolean };
-export type Cue = { frame: number; sfx: SfxName; gain?: number; len?: number };
+export type Cue = { frame: number; fam: Family; gain?: number; len?: number; scene?: string; prio?: number };
+type Played = { frame: number; sfx: SfxName; gain: number; len?: number };
 type Timing = { paragraphs: { sentences: { start: number; end: number }[] }[] };
 
 const fr = (slot: SceneSlot, at: number) => {
@@ -32,11 +69,6 @@ const fr = (slot: SceneSlot, at: number) => {
   return slot.from + slot.startAt + Math.ceil(Math.max(0, at) * (dur - 1));
 };
 const keys = (v: any): [number, any][] => (Array.isArray(v) && Array.isArray(v[0]) ? v : [[0, v]]);
-const moves = (v: any) => {
-  const k = keys(v);
-  return k.length > 1 && Math.abs(Number(k[k.length - 1][1]) - Number(k[0][1])) > 150 ? k[0][0] : null;
-};
-
 /** Start fraction and size of each change in a keyframed number list. */
 const segments = (v: any): [number, number][] => {
   if (!Array.isArray(v) || !Array.isArray(v[0])) return [];
@@ -48,104 +80,113 @@ const segments = (v: any): [number, number][] => {
   return out;
 };
 
-/** Sound cues for one scene, derived from what appears and moves in it. */
+/**
+ * Sound cues for one scene, derived from what appears and moves in it. Deliberately sparse:
+ * only real events (a thing arrives, something big moves, a character jumps or walks).
+ * prio: higher wins when the scene budget is full.
+ */
 export const sceneCues = (scene: SceneData, slot: SceneSlot, fps: number): Cue[] => {
   const out: Cue[] = [];
-  const add = (at: number, sfx: SfxName, gain?: number) => out.push({ frame: fr(slot, at), sfx, gain });
+  const add = (at: number, fam: Family, prio = 1, gain?: number) => out.push({ frame: fr(slot, at), fam, prio, gain, scene: scene.id });
   const sec = (slot.len - slot.startAt) / fps;
-  // scene change inside a chapter: a soft swish (chapter cards have their own whoosh)
-  if (!slot.firstOfChapter) out.push({ frame: slot.from, sfx: 'swish', gain: 0.7 });
   const hasBigHole = scene.els.some((e) => e.t === 'bh' && (e.r ?? 100) >= 60);
-  if (scene.bg === 'space' && hasBigHole) out.push({ frame: slot.from, sfx: 'rumble_loop', len: slot.len });
+  if (scene.bg === 'space' && hasBigHole) out.push({ frame: slot.from, fam: 'rumble', len: slot.len, scene: scene.id, prio: 9 });
 
+  let appears = 0;
   for (const el of scene.els as El[]) {
     const at = el.at ?? 0;
     const late = at > 0.02;
-    // anything that travels or changes size on screen gets a whoosh or a glide
-    for (const prop of ['x', 'y', 'r', 'h', 's'] as const) {
+    // large travel on screen: a soft air, or a real whoosh for something falling fast
+    for (const prop of ['x', 'y'] as const) {
       for (const [a, d] of segments(el[prop])) {
-        const big = prop === 'x' || prop === 'y' ? Math.abs(d) > 180 : Math.abs(d) > 60;
-        if (!big || a < at - 0.001) continue;
-        if (prop === 'x' || prop === 'y') { if (el.t !== 'char' || !keys(el.motion).some(([, m]) => m === 'walk')) add(a, 'whoosh', 0.8); }
-        else add(a, d > 0 ? 'slide' : 'slide_down', 1.2);
+        if (Math.abs(d) < 400 || a < at - 0.001) continue;
+        const walking = el.t === 'char' && keys(el.motion).some(([, m]) => m === 'walk');
+        if (!walking) add(a, el.t === 'char' && prop === 'y' && d > 0 ? 'fast' : 'move', 2);
       }
+    }
+    for (const prop of ['r', 'h', 's'] as const) {
+      for (const [a, d] of segments(el[prop])) if (Math.abs(d) > 150 && a >= at - 0.001) add(a, d > 0 ? 'glide_up' : 'glide_down', 1);
     }
     switch (el.t) {
       case 'text':
-        if (el.enter === 'stamp') add(at, 'thud');
-        else if ((el.size ?? 64) >= 100) add(at, 'whoosh');
-        else if (late) add(at, 'swish');
+        if (el.enter === 'stamp') add(at, 'impact', 5);
+        else if ((el.size ?? 64) >= 100 && late) add(at, 'reveal', 3);
         break;
       case 'icon':
-        add(at, 'pop');
-        if (moves(el.x) !== null || moves(el.y) !== null) add(Math.max(at, moves(el.x) ?? moves(el.y) ?? 0) + 0.01, 'whoosh', 0.8);
+        if (appears++ < 2) add(at, 'appear', 2);
         break;
-      case 'badge': add(at, 'ding'); break;
+      case 'badge': add(at, 'reveal', 1); break;
       case 'counter': {
-        add(at, 'riser', 0.8);
-        const n = Math.min(14, Math.round((el.secs ?? 2) * 6));
-        for (let i = 0; i < n; i++) add(at + (i / 6) / sec, 'tick');
+        const n = Math.min(6, Math.round((el.secs ?? 2) * 3));
+        for (let i = 0; i < n; i++) add(at + (i / 3) / sec, 'tick', 1);
         break;
       }
-      case 'bh': if (late) add(at, (el.r ?? 100) >= 100 ? 'boom' : 'whoosh'); break;
-      case 'merge': add(at + 3.6 / sec, 'boom'); break;
-      case 'ripple': add(at, 'riser'); break;
-      case 'hawking': add(at, 'sparkle'); break;
-      case 'firewall': add(at, 'zap'); break;
-      case 'spiral': add(at, 'whoosh_long'); break;
-      case 'ship': if (late) add(at, 'whoosh'); break;
-      case 'timeline': add(at, 'slide', 1.2); break;
-      case 'arrow': add(at, 'swish', 0.8); break;
-      case 'circle': case 'rect': if (late) add(at, 'pop_soft', 0.7); break;
+      case 'bh': if (late) add(at, (el.r ?? 100) >= 100 ? 'big' : 'appear', 4); break;
+      case 'merge': add(at + 3.6 / sec, 'big', 5); break;
+      case 'ripple': add(at, 'rise', 3); break;
+      case 'hawking': add(at, 'reveal', 3); break;
+      case 'firewall': add(at, 'zap', 3); break;
+      case 'spiral': add(at, 'move', 2); break;
+      case 'timeline': add(at, 'tick', 1); break;
       case 'char': charCues(el, at, sec, add); break;
     }
   }
   return out;
 };
 
-function charCues(el: El, at: number, sec: number, add: (at: number, s: SfxName, g?: number) => void) {
-  if (at > 0.02) add(at, 'pop_soft');
-  // stretch keyframes (spaghettification)
-  for (const [a, v] of keys(el.stretch)) if (a > 0 && Number(v) > 1.2) add(a, 'stretch');
+function charCues(el: El, at: number, sec: number, add: (at: number, f: Family, prio?: number, g?: number) => void) {
+  for (const [a, v] of keys(el.stretch)) if (a > 0 && Number(v) > 1.2) add(a, 'stretch', 6);
   const mk = keys(el.motion ?? 'idle');
+  let jumped = false;
   mk.forEach(([a, m], i) => {
     const end = i + 1 < mk.length ? mk[i + 1][0] : 1;
     const len = (end - a) * sec;
     const start = Math.max(a, at);
     switch (m) {
-      case 'jump': case 'celebrate': case 'cheer': {
-        const n = Math.max(1, Math.min(3, Math.floor(len / 0.9)));
-        for (let k = 0; k < n; k++) add(start + (0.2 + k * 0.9) / sec, 'boing', m === 'jump' ? 1 : 0.8);
-        if (m !== 'jump') add(start, 'sparkle', 0.7);
+      case 'jump': case 'celebrate': case 'cheer':
+        if (!jumped) { add(start + 0.2 / sec, 'jump', 3); jumped = true; }
         break;
-      }
-      case 'hop': add(start, 'boing_small'); break;
       case 'walk': {
-        // footfalls every half cycle of the walk (phase speed 8 rad/s)
-        const n = Math.min(12, Math.floor(len / (Math.PI / 8)));
-        for (let k = 0; k < n; k++) add(start + (k * Math.PI / 8) / sec, 'step', 0.8);
+        const n = Math.min(8, Math.floor(len / (Math.PI / 8)));
+        for (let k = 0; k < n; k++) add(start + (k * Math.PI / 8) / sec, 'step', 1, 0.8);
         break;
       }
-      case 'shake': add(start, 'wobble'); break;
-      case 'shrug': add(start, 'slide_down', 0.8); break;
-      case 'tumble': add(start, 'whoosh', 0.7); break;
-      case 'bounce': add(start, 'boing_small', 0.6); break;
-      case 'slow': add(start, 'slide_down'); break;
+      case 'shake': add(start, 'fear', 2); break;
+      case 'slow': add(start, 'glide_down', 2); break;
     }
   });
 }
 
-/** Keeps the mix clean: drops repeats of the same effect within 5 frames and limits pile-ups. */
-const thin = (cues: Cue[]) => {
-  const sorted = [...cues].sort((a, b) => a.frame - b.frame);
-  const last: Record<string, number> = {};
-  const out: Cue[] = [];
-  for (const c of sorted) {
-    if (c.sfx !== 'tick' && c.sfx !== 'step' && (last[c.sfx] ?? -99) > c.frame - 5) continue;
-    const crowd = out.filter((o) => o.frame > c.frame - 4 && o.sfx !== 'rumble_loop').length;
-    if (crowd >= 3 && c.sfx !== 'thud' && c.sfx !== 'boom') continue;
-    last[c.sfx] = c.frame;
-    out.push(c);
+/**
+ * Turns cues into sounds: keeps at most SCENE_BUDGET effects per scene, at least
+ * MIN_GAP_SEC between effects, and never the same sound twice in a row.
+ */
+export const mix = (cues: Cue[], fps: number): Played[] => {
+  // budget per scene: keep the highest-priority events
+  const byScene: Record<string, Cue[]> = {};
+  for (const c of cues) (byScene[c.scene ?? ''] ??= []).push(c);
+  const kept: Cue[] = [];
+  for (const list of Object.values(byScene)) {
+    const special = list.filter((c) => ALWAYS.includes(c.fam) || RHYTHM.includes(c.fam));
+    const rest = list.filter((c) => !special.includes(c)).sort((a, b) => (b.prio ?? 1) - (a.prio ?? 1)).slice(0, SCENE_BUDGET);
+    kept.push(...special, ...rest);
+  }
+  kept.sort((a, b) => a.frame - b.frame);
+  const out: Played[] = [];
+  const turn: Partial<Record<Family, number>> = {};
+  let lastFrame = -1e9;
+  let lastSfx = '';
+  for (const c of kept) {
+    const rhythm = RHYTHM.includes(c.fam);
+    const always = ALWAYS.includes(c.fam);
+    if (!rhythm && !always && c.frame - lastFrame < MIN_GAP_SEC * fps) continue;
+    const members = FAMILY[c.fam] as readonly SfxName[];
+    let pick = members[(turn[c.fam] ?? 0) % members.length];
+    if (pick === lastSfx && !rhythm && members.length > 1) { turn[c.fam] = (turn[c.fam] ?? 0) + 1; pick = members[(turn[c.fam] ?? 0) % members.length]; }
+    if (pick === lastSfx && !rhythm && !always) continue; // a one-member family would repeat: skip it
+    turn[c.fam] = (turn[c.fam] ?? 0) + 1;
+    out.push({ frame: c.frame, sfx: pick, gain: SFX_GAIN[pick] * (c.gain ?? 1), len: c.len });
+    if (c.fam !== 'rumble') { lastFrame = c.frame; if (!rhythm) lastSfx = pick; }
   }
   return out;
 };
@@ -169,11 +210,11 @@ export const SoundLayer: React.FC<{
   music: Record<number, MusicName>; cardCues?: Cue[];
 }> = ({ scenes, slots, timing, fps, total, music, cardCues = [] }) => {
   const byId = Object.fromEntries(scenes.map((s) => [s.id, s]));
-  const cues = thin([...slots.flatMap((sl) => (byId[sl.id] ? sceneCues(byId[sl.id], sl, fps) : [])), ...cardCues]);
+  const cues = mix([...slots.flatMap((sl) => (byId[sl.id] ? sceneCues(byId[sl.id], sl, fps) : [])), ...cardCues], fps);
   const talk = speechCurve(timing, fps);
   // music: one bed per chapter, 1.5 s fades at chapter edges
   const chapters = [...new Set(slots.map((s) => s.chapter))];
-  const fadeF = Math.round(1.5 * fps);
+  const fadeF = Math.round(2.5 * fps);
   return (
     <>
       {chapters.map((c) => {
@@ -193,7 +234,7 @@ export const SoundLayer: React.FC<{
         );
       })}
       {cues.map((c, i) => {
-        const g = SFX_GAIN[c.sfx] * (c.gain ?? 1);
+        const g = c.gain;
         const len = c.len ?? Math.round(4.5 * fps);
         return (
           <Sequence key={'s' + i} from={c.frame} durationInFrames={len} name={c.sfx}>
