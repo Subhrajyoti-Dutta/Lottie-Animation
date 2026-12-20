@@ -1,0 +1,25 @@
+# Hard names -> phonetic respellings for the TTS voice.
+#
+# The respelling is what the voice reads. Subtitles and the timing JSON still
+# show the real spelling. Matching is whole-word and case-sensitive by
+# default, and possessives work ("Gödel's" -> "GER-dul's").
+#
+# Write respellings the way an English speaker would read them aloud
+# (Brian is an en-US voice). Hyphens and capitals help with stress.
+# Listen to a draft and adjust.
+
+[words]
+"Riemann" = "REE-mahn"
+"Gödel" = "GER-dul"
+"Godel" = "GER-dul"
+"Hilbert" = "HIL-bert"
+"Euler" = "OY-ler"
+"Poincaré" = "pwan-kah-RAY"
+"Schwarzschild" = "SHVARTS-shild"
+"Chandrasekhar" = "chun-druh-SAY-kar"
+"Penrose" = "PEN-rohz"
+"Apophis" = "uh-POF-iss"
+"Toxoplasma" = "tox-oh-PLAZ-muh"
+
+# Optional: case-insensitive entries go here.
+[words_ignore_case]

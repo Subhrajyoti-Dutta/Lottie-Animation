@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "narrate"
+version = "0.1.0"
+description = "Free narration pipeline for YouTube voiceovers (Edge TTS + Resemble Enhance + ffmpeg mixing)"
+requires-python = ">=3.11"
+dependencies = [
+  "edge-tts>=7.2,<8",   # output-format patch tested on 7.4.2
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+narrate = "narrate.cli:main"
+
+[tool.setuptools]
+packages = ["narrate", "narrate.tts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
