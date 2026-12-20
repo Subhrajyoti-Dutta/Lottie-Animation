@@ -40,6 +40,7 @@
 - Every uncertain number has an on-screen tag in the screenplay.
 
 ## Open questions for you
-- Sun with a face (variation of the circle body) or a faceless prop?
-  Screenplay assumes a face, as it makes the "aging Sun" funnier.
+- The Sun is a faceless prop, matching the rule from the black hole video
+  (only the cast have faces). A Sun with a face would be funnier as it
+  ages; say if you want that exception.
 - Title pick.

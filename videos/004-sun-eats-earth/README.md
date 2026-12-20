@@ -9,7 +9,7 @@ Shorts ideas and YouTube description are paused at your request.
 | `script.md` | Narration, ~2,830 words, about 18.5 minutes |
 | `screenplay.md` | 42 scenes, cast, props, components, visual notes |
 | `sources.md` | 20 numbered sources covering every claim |
-| `review-notes.md` | What changed in each self-review pass |
+| `review.md` | What changed in each self-review pass |
 
 ## Topic check
 
@@ -38,11 +38,11 @@ My pick: 2 for curiosity, or 1 if search traffic matters more.
 
 ## Thumbnail concepts (max 3 words)
 
-1. Huge red Sol (mouth open, no teeth) leaning over a tiny dry Earth; Bo
+1. Huge red Sun leaning over a tiny dry Earth; Bo
    in front, shocked. Text: **"7.6B"** crossed out, with **"1B YEARS"**
    scrawled above (3 words total, reads as a twist).
 2. Split frame: left blue Earth with the cast waving, right same Earth
-   brown and cracked, Sol bigger. Text: **"BEFORE THE SUN"**.
+   brown and cracked, the Sun bigger. Text: **"BEFORE THE SUN"**.
 
 ## Runtime
 

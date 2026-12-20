@@ -35,11 +35,10 @@ to four minutes, and a very cheap set to animate.
 
 Props (drawn in the channel style: flat, inner shade bottom-left, light from
 top-right, no outlines):
-- **Sol, the Sun:** a big circle using the shared face rig (stadium eyes,
-  blush, no teeth). Colour shifts with age: Lemon (today), Lemon mixed
-  toward Paper (hottest), then Tangerine and finally Flamingo-red as a red
-  giant. Treated as a variation of the circle body with no limbs.
-  *Option:* a faceless Sun if you prefer the cast to be the only faces.
+- **The Sun:** a big flat circle prop with NO face (channel rule: only
+  the cast have faces). Its colour shows its age: Lemon (today), Lemon
+  mixed toward Paper (hottest), then Tangerine and finally Flamingo-red as
+  a red giant. Size and colour do the acting; the cast react to it.
 - **Earth:** a faceless globe, Cobalt with Aqua Mint continents and Paper
   cloud blobs. States: blue, browning, dry tan, glowing orange.
 - **Moon:** small Paper circle with Grid-colour craters.
@@ -57,9 +56,9 @@ Format: **id - duration - component** / characters / visual notes.
 ### 1. Hook
 
 **SC01 - 0:23 - HookText + ImageScene**
-- Sol (red giant, Flamingo-red, huge, half off-screen right), Earth tiny.
-- Text slams in: "7.5 BILLION YEARS". Sol slowly opens its mouth toward
-  Earth (mouth open, rounded, with tongue, no teeth).
+- The Sun (red giant, Flamingo-red, huge, half off-screen right), Earth tiny.
+- Text slams in: "7.5 BILLION YEARS". The Sun's edge slowly bulges toward
+  Earth. Bo, small in the corner, covers his eyes.
 - On "nothing left alive", Earth is already tan and dry: freeze-frame,
   then text "THE REAL DEADLINE IS CLOSER" with a record-scratch pop.
 
@@ -77,14 +76,14 @@ Format: **id - duration - component** / characters / visual notes.
 ### 2. Ground floor: today
 
 **SC04 - 0:15 - Elevator doors open, ImageScene**
-- Ding. Doors open onto a calm blue Earth below and Sol (Lemon, happy,
-  slightly sleepy lids) in the sky. Counter: "0 - TODAY".
+- Ding. Doors open onto a calm blue Earth below and the Sun (Lemon) in
+  the sky. Counter: "0 - TODAY".
 - Text: "4.57 BILLION YEARS OLD". Source chip: ESA Gaia.
-- On "It is neither": Sol's smile freezes, eyes glance sideways (look
-  around). Comic beat.
+- On "It is neither": Ollie, who was leaning on the handrail
+  relaxed, slowly straightens up (look around). Comic beat.
 
 **SC05 - 0:34 - Counter + ScaleCompare**
-- Cut-away diagram of Sol: core in Paper, layers in Lemon/Tangerine.
+- Cut-away diagram of the Sun: core in Paper, layers in Lemon/Tangerine.
 - Counter 1: "600,000,000 TONNES OF HYDROGEN / SECOND".
 - Counter 2: "4,000,000 TONNES TURN INTO ENERGY / SECOND".
 - On "every second you've been watching": a running counter in the
@@ -109,7 +108,7 @@ Format: **id - duration - component** / characters / visual notes.
 ### 3. Floor one: one billion years
 
 **SC09 - 0:22 - Elevator doors open**
-- Ding. Counter lands on "1,000,000,000". Sol slightly bigger and brighter
+- Ding. Counter lands on "1,000,000,000". The Sun is slightly bigger and brighter
   (Lemon mixed 15% toward Paper).
 - Earth looks normal. Ollie looks around, then shrugs: "fine?".
 - On "Rocks.": hard cut to a single grey rock with a dramatic zoom. Comic
@@ -150,8 +149,8 @@ Format: **id - duration - component** / characters / visual notes.
 - Elevator interior. Ollie and Bo face camera.
 - Text in stages: "THE SUN WON'T EAT US FOR BILLIONS OF YEARS" ->
   "BUT LIFE ENDS MUCH SOONER" -> "~1 TO 2 BILLION YEARS".
-- On "turn up the heat a little": Sol through the window gives a small,
-  innocent smile (happy). Bo shocked.
+- On "turn up the heat a little": the Sun through the window pulses
+  one shade brighter. Bo shocked.
 
 **SC15 - 0:22 - ScaleCompare**
 - Timeline bar. A tiny sliver at the left labelled "HOMO SAPIENS: ~300,000
@@ -168,7 +167,7 @@ Format: **id - duration - component** / characters / visual notes.
 - Ollie's eyes go wide (amazed). Bo hides behind the handrail (shake).
 
 **SC17 - 0:22 - LineChart (Sun temperature)**
-- Sol is at its whitest-yellow, wearing sunglasses (fun prop), excited.
+- The Sun is at its whitest-yellow. Kiki puts on sunglasses (fun prop).
 - Line chart "SUN'S SURFACE TEMPERATURE" rising to a peak at "SUN AGE ~8
   BILLION YEARS" then dipping. Source chip: ESA Gaia, 2022.
 
@@ -184,28 +183,28 @@ Format: **id - duration - component** / characters / visual notes.
 - New text: "~50% WITHIN 10 BILLION YEARS" and "~2% HEAD-ON IN 4 TO 5
   BILLION". A coin flips (2D squash) and lands.
 - Kiki catches the coin, celebrates (celebrate). Then on "Our Sun is a
-  different story", Sol behind her frowns. Kiki freezes. Doors close.
+  different story", the Sun behind her swells a little. Kiki freezes. Doors close.
 
 ### 5. Floor three: five to six and a half billion years
 
 **SC20 - 0:15 - Elevator doors open**
 - Ding. Counter rolls with a range: "5,000,000,000 TO 6,500,000,000".
-- Sol looks tired: heavy lids (sleepy), colour starting to shift to
-  Tangerine.
+- The Sun's colour starts to shift toward Tangerine and it flickers
+  slightly, like a tired light bulb.
 
 **SC21 - 0:33 - Diagram (core and shell)**
-- Cut-away of Sol: core fills with grey "ash" dots (helium), a bright
+- Cut-away of the Sun: core fills with grey "ash" dots (helium), a bright
   Paper ring (hydrogen shell) moves outward.
 - On "They puff up": the outer layers inflate with squash and stretch.
 - Stella watches, hand on chest (worried): bubble "is that... normal?".
 
 **SC22 - 0:31 - Comparison + Counter**
 - Left "TODAY: ~6,000 K" (Lemon), right "RED GIANT: ~2,600 K"
-  (Flamingo-red). Sol swells while turning red.
+  (Flamingo-red). The Sun swells while turning red.
 - Counter: "x 2,700 BRIGHTER". Tag: "MODEL".
 
 **SC23 - 0:29 - ImageScene (view from Earth)**
-- Ground-level view on a cracked, glowing Earth. The red Sol fills half
+- Ground-level view on a cracked, glowing Earth. The red Sun fills half
   the sky, like a wall. Heat shimmer done as a slow wavy line overlay
   (cheap, no blur).
 - Text: "HOT ENOUGH TO MELT ROCK". Tag: "ROUGH CALCULATION".
@@ -215,11 +214,11 @@ Format: **id - duration - component** / characters / visual notes.
 
 **SC24 - 0:21 - Diagram (mass loss)**
 - Ding. Counter rolls on (no number change needed, label "RED GIANT").
-- Sol puffs out rings of particles (Paper dots at 20% opacity drifting
+- The Sun puffs out rings of particles (Paper dots at 20% opacity drifting
   outward). A mass gauge on the side drops from "100%" to "~67%".
 
 **SC25 - 0:22 - Diagram (orbits)**
-- Top-down solar system: Sol in the centre, orbit rings in Grid colour.
+- Top-down solar system: the Sun in the centre, orbit rings in Grid colour.
 - As the gauge drops, Earth's ring grows to "UP TO 1.5x". Earth gets a
   tiny pair of running legs (comic) as it drifts outward.
 - Bo cheers (jump). Bubble: "we're escaping!".
@@ -239,7 +238,7 @@ Format: **id - duration - component** / characters / visual notes.
 
 **SC28 - 0:30 - Diagram (tides)**
 - Ding. Counter: "7,590,000,000". Tag: "MODEL".
-- Sol is huge and red with a bulge on one side that points at Earth. A
+- The Sun is huge and red with a bulge on one side that points at Earth. A
   dashed arrow pulls Earth backward. Earth's running legs slow, then it
   starts sliding inward along a spiral path.
 - Bo's celebration freezes mid-jump (shocked).
@@ -251,7 +250,7 @@ Format: **id - duration - component** / characters / visual notes.
   one after the other with a soft "plop" and a little flare.
 
 **SC30 - 0:23 - ScaleCompare**
-- Sol's edge reaches Earth's original orbit ring. Text: "~250x WIDER THAN
+- The Sun's edge reaches Earth's original orbit ring. Text: "~250x WIDER THAN
   TODAY". A tiny today-Sun icon next to the giant one for scale.
 - Earth touches the glowing edge.
 
@@ -299,12 +298,12 @@ Format: **id - duration - component** / characters / visual notes.
 
 **SC37 - 0:29 - Diagram (helium flash)**
 - Ding. Counter: "TOP FLOOR".
-- Sol's core flashes Paper ("HELIUM FLASH"), then Sol shrinks to a
+- The Sun's core flashes Paper ("HELIUM FLASH"), then the Sun shrinks to a
   medium orange ball, then swells again a bit less.
 - Tess, at the panel, does a small "phew" shrug.
 
 **SC38 - 0:32 - ImageScene (planetary nebula)**
-- Sol's outer layers drift away as soft concentric rings in Aqua Mint,
+- The Sun's outer layers drift away as soft concentric rings in Aqua Mint,
   Grape and Flamingo at low opacity, a glowing ring around a bright dot.
 - Label: "GLOWS FOR ~10,000 YEARS". Second label (smaller): "OR A FAINTER
   SHELL? MODELS DISAGREE".
@@ -325,7 +324,7 @@ Format: **id - duration - component** / characters / visual notes.
 
 **SC41 - 0:21 - Elevator set**
 - Back to ground floor. Counter rolls all the way down to "0".
-- The whole cast stands on a blue Earth under a friendly Lemon Sol.
+- The whole cast stands on a blue Earth under a friendly Lemon Sun.
 - Text: "~1,000,000,000 YEARS OF LIVABLE EARTH LEFT". On "Let's not waste it",
   everyone celebrates (celebrate).
 
