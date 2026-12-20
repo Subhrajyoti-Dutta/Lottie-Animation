@@ -1,0 +1,52 @@
+# 004 - The Sun Will Eat Earth
+
+Status: script and screenplay draft v3, self-reviewed three times. Waiting
+for your notes from the black hole video review before polishing.
+Shorts ideas and YouTube description are paused at your request.
+
+| File | What it is |
+|---|---|
+| `script.md` | Narration, ~2,830 words, about 18.5 minutes |
+| `screenplay.md` | 42 scenes, cast, props, components, visual notes |
+| `sources.md` | 20 numbered sources covering every claim |
+| `review-notes.md` | What changed in each self-review pass |
+
+## Topic check
+
+- **Playlist:** Big Questions.
+- **Why it gets clicks:** everyone knows "the Sun will die one day", but
+  very few know the order of events or that life on Earth ends billions
+  of years before the Sun touches us. That gap is the "wait, really?"
+- **Angle (unique to this video):** a "time elevator" that stops at each
+  floor of the future. Twist in the first minute: the real deadline is
+  about 1 billion years, not 7.6 billion.
+- **Fresh hook material:** a star caught eating a planet (2023), a planet
+  that should not exist (2023), the Andromeda collision becoming a coin
+  flip (2025).
+- **Honesty check:** "exact timeline" is only fair if we show ranges.
+  The script says which numbers are models or rough, and on-screen tags
+  ("MODEL", "ESTIMATE") back that up.
+
+## Title options
+
+1. The Sun Will Eat Earth. Here Is the Exact Timeline (your working title;
+   fair because the video gives every step with its number and range)
+2. The Sun Won't Kill Us the Way You Think
+3. What Happens to Earth Before the Sun Swallows It
+
+My pick: 2 for curiosity, or 1 if search traffic matters more.
+
+## Thumbnail concepts (max 3 words)
+
+1. Huge red Sol (mouth open, no teeth) leaning over a tiny dry Earth; Bo
+   in front, shocked. Text: **"7.6 BILLION YEARS"**... but crossed out,
+   with **"1 BILLION"** scrawled above. (Reads as a twist.)
+2. Split frame: left blue Earth with the cast waving, right same Earth
+   brown and cracked, Sol bigger. Text: **"BEFORE THE SUN"**.
+
+## Runtime
+
+Narration ~2,830 words. At 150 to 165 words per minute that is 17.2 to
+18.9 minutes; with the elevator transitions and the two silent beats, the
+finished video should land at about 18.5 to 19 minutes. Inside the 15 to
+20 minute target.
