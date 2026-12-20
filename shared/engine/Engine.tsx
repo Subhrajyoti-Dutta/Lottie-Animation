@@ -64,6 +64,15 @@ export const continuity = (prev: SceneData | undefined, cur: SceneData, next: Sc
   };
 };
 
+/** Slow camera move per scene: gentle push-in plus a small drift, direction alternating by scene. */
+const camera = (id: string, p: number) => {
+  const h = [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
+  const e = p * p * (3 - 2 * p);
+  const dir = h % 2 ? 1 : -1;
+  const z = 1 + 0.06 * e;
+  return `scale(${z}) translate(${dir * 22 * e}px, ${(h % 3 - 1) * 10 * e}px)`;
+};
+
 /** Frames for entrances and scene-end fades (slow and calm on purpose). */
 export const ENTER_FRAMES = 24;
 export const EXIT_FRAMES = 18;
@@ -77,7 +86,7 @@ export const Scene: React.FC<{ data: SceneData; durationInFrames: number; startA
   const lens = data.lens ? kf(data.lens.map((v, i) => [i === 0 ? 0 : 1, v]), p) : 0;
   return (
     <div style={{ position: 'absolute', width: W, height: H, overflow: 'hidden' }}>
-     <div style={{ position: 'absolute', width: W, height: H, transform: `scale(${1 + 0.025 * p})`, transformOrigin: '50% 45%' }}>
+     <div style={{ position: 'absolute', width: W, height: H, transform: camera(data.id, p), transformOrigin: '50% 45%' }}>
       <Background t={t} stars={data.bg === 'space'} lens={lens} lensX={data.lensAt?.[0]} lensY={data.lensAt?.[1]} />
       {frame >= 0 && data.els.map((el, i) => (
         <Element key={i} el={el} p={p} t={t} frame={frame} fps={fps} dur={durationInFrames} idx={i} carryIn={!!carryIn?.[i]} carryOut={!!carryOut?.[i]} />
@@ -100,7 +109,9 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
   let dy = 0;
   // Smooth entrances only (no overshoot "pops"): rise-and-fade, fade, or a soft settle for stamps.
   const k = carryIn ? 1 : interpolate(localFrame, [0, ENTER_FRAMES], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-  if (enter === 'rise' || enter === 'pop') { op = k; dy = (1 - k) * 22; }
+  const wordByWord = el.t === 'text' && !el.bg && enter !== 'stamp' && !carryIn;
+  if (wordByWord) { /* each word rises on its own (see words()) */ }
+  else if (enter === 'rise' || enter === 'pop') { op = k; dy = (1 - k) * 22; }
   if (enter === 'fade') op = k;
   if (enter === 'stamp') { op = k; sc = 1.25 - 0.25 * k; }
   // exit fade in the last 8 frames before `until`
@@ -118,7 +129,8 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
   let sx = kf(el.scale, p, 1);
   let sy = sx;
   let filter = '';
-  const motion = el.t === 'char' ? 'none' : step<string>(el.motion, p, 'none');
+  const defMotion = el.t === 'icon' || el.t === 'badge' ? 'drift' : el.t === 'ship' ? 'float' : 'none';
+  const motion = el.t === 'char' ? 'none' : step<string>(el.motion, p, defMotion);
   const seed = idx * 1.7;
   switch (motion) {
     case 'idle': y += Math.sin(t * 2 + seed) * 4; break;
@@ -134,7 +146,10 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
       break;
     }
     case 'spin': rot += t * 40; break;
+    case 'drift': y += Math.sin(t * 1.6 + seed) * 7; rot += Math.sin(t * 1.1 + seed) * 3.5; sx *= 1 + Math.sin(t * 2.2 + seed) * 0.015; sy = sx; break;
   }
+  // headings breathe and float a little once they are on screen
+  if (el.t === 'text' && !el.bg && el.enter !== 'stamp') { y += Math.sin(t * 1.2 + seed) * 4; }
   // shape distortions
   const stretch = kf(el.stretch, p, 0); // 0..1
   if (stretch) { sy *= 1 + stretch * 1.8; sx *= 1 - stretch * 0.5; }
@@ -209,6 +224,33 @@ const text = (s: string, o: { size?: number; color?: string; font?: 'head' | 'bo
   );
 };
 
+/** Text that arrives word by word (each word rises and fades in, 0.13 s apart). */
+const words = (s: string, o: { size?: number; color?: string; font?: 'head' | 'body'; align?: string; w?: number; weight?: number }, lt: number) => {
+  const w = o.w ?? 1600;
+  let n = 0;
+  return (
+    <div style={{
+      position: 'absolute', left: o.align === 'left' ? 0 : -w / 2, top: 0, width: w, transform: 'translateY(-50%)',
+      textAlign: (o.align as any) ?? 'center', fontFamily: o.font === 'body' ? 'Inter' : 'Fredoka',
+      fontWeight: o.weight ?? 600, fontSize: o.size ?? 64, color: col(o.color), lineHeight: 1.1,
+    }}>
+      {s.split('\n').map((line, li) => (
+        <div key={li}>
+          {line.split(' ').map((wd, wi) => {
+            const k = Math.max(0, Math.min(1, (lt - n++ * 0.13) / 0.6));
+            const e = 1 - Math.pow(1 - k, 3);
+            return (
+              <span key={wi} style={{ display: 'inline-block', opacity: e, transform: `translateY(${(1 - e) * 26}px) rotate(${(1 - e) * -6}deg)`, whiteSpace: 'pre' }}>
+                {wd + (wi < line.split(' ').length - 1 ? ' ' : '')}
+              </span>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+};
+
 const svgLayer = (children: React.ReactNode) => (
   <svg style={{ position: 'absolute', overflow: 'visible', left: 0, top: 0 }} width={1} height={1}>{children}</svg>
 );
@@ -240,7 +282,7 @@ function draw(el: El, p: number, t: number, lt: number, sceneSec = 10): React.Re
       );
     }
     case 'text':
-      return text(el.s, el as any);
+      return el.bg || el.enter === 'stamp' ? text(el.s, el as any) : words(el.s, el as any, lt);
     case 'cap':
       return text(el.s, { size: 26, font: 'body', color: 'paper', align: 'left', w: 900, weight: 500 });
     case 'badge':

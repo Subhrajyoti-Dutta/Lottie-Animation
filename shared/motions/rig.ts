@@ -226,6 +226,24 @@ export const motion = (name: string, t: number, T: number, seed: number, base: [
       out.feet = [[Math.sin(T * 3) * 10, -10], [Math.cos(T * 3) * 10, -10]];
       break;
     }
+    case 'swim': {
+      // floating in space: arms paddle in turn, legs kick, body rolls gently
+      const ph = t * 4.2;
+      arms[0].h[1] += Math.sin(ph) * 22; arms[0].h[0] -= Math.cos(ph) * 10;
+      arms[1].h[1] += Math.sin(ph + Math.PI) * 22; arms[1].h[0] += Math.cos(ph + Math.PI) * 10;
+      out.feet = [[Math.sin(ph * 1.3) * 10, -8 + Math.cos(ph * 1.3) * 8], [-Math.sin(ph * 1.3) * 10, -8 - Math.cos(ph * 1.3) * 8]];
+      out.rot = Math.sin(t * 1.4 + seed) * 10;
+      out.dy = Math.sin(t * 2.1 + seed) * 12;
+      break;
+    }
+    case 'excite': {
+      // quick happy wiggle on the spot: small bounces, arms flap, body rocks
+      const b = Math.abs(Math.sin(t * 7));
+      out.dy = -b * 14; out.sy = 1 + (b - 0.5) * 0.05;
+      arms[0].h[1] -= b * 14; arms[1].h[1] -= b * 14;
+      out.rot = Math.sin(t * 7) * 4;
+      break;
+    }
     case 'slow': {
       // waving that slows to a stop (time dilation seen from outside)
       const tt = 3 * Math.log(1 + t);

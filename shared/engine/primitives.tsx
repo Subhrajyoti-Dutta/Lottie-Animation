@@ -17,9 +17,10 @@ export const Background: React.FC<{ t: number; stars?: boolean; lens?: number; l
 }) => {
   const off = (t * 6) % 48;
   const starList = stars
-    ? Array.from({ length: 140 }, (_, i) => {
-        let x = rnd(i, 1) * W;
-        let y = rnd(i, 2) * H;
+    ? Array.from({ length: 160 }, (_, i) => {
+        const depth = 0.3 + rnd(i, 11) * 0.7; // near stars drift faster (parallax)
+        let x = (((rnd(i, 1) * W - t * 9 * depth) % W) + W) % W;
+        let y = rnd(i, 2) * H + Math.sin(t * 0.3 + i) * 3 * depth;
         let len = 0;
         if (lens > 0) {
           // push stars away from the lens centre and stretch them into arcs
@@ -33,12 +34,18 @@ export const Background: React.FC<{ t: number; stars?: boolean; lens?: number; l
         }
         const r = 1 + rnd(i, 3) * 2;
         const ang = (Math.atan2(y - lensY, x - lensX) * 180) / Math.PI + 90;
-        return { x, y, r, len, ang, o: 0.35 + rnd(i, 4) * 0.6 };
+        const tw = 0.55 + 0.45 * Math.sin(t * (1.2 + rnd(i, 12) * 2.5) + i * 1.7);
+        return { x, y, r: r * (0.8 + 0.3 * tw), len, ang, o: (0.3 + rnd(i, 4) * 0.6) * tw };
       })
     : [];
   return (
     <svg width={W} height={H} style={{ position: 'absolute', left: 0, top: 0 }}>
       <rect width={W} height={H} fill={C.navy} />
+      {/* slow flat 'nebula' glows drifting across the sky */}
+      {[0, 1, 2, 3].map((i) => (
+        <circle key={'n' + i} cx={(rnd(i, 21) * W + Math.sin(t * 0.07 + i) * 160)} cy={rnd(i, 22) * H * 0.8 + Math.cos(t * 0.05 + i * 2) * 90}
+          r={260 + rnd(i, 23) * 220 + Math.sin(t * 0.4 + i) * 20} fill={[C.grape, C.cobalt, C.flamingo, C.aqua][i]} opacity={stars ? 0.045 : 0.03} />
+      ))}
       {grid && (
         <g stroke={C.grid} strokeWidth={2} opacity={stars ? 0.5 : 1}>
           {Array.from({ length: 42 }, (_, i) => (
@@ -62,9 +69,29 @@ export const Background: React.FC<{ t: number; stars?: boolean; lens?: number; l
           cy={(rnd(i, 7) * H - t * (4 + rnd(i, 8) * 6) + H * 10) % H} r={2 + rnd(i, 9) * 3}
           fill={C.paper} opacity={0.12 + rnd(i, 10) * 0.25} />
       ))}
+      {stars && shooting(t)}
       <path d={wave(H - 120, 40, t * 20, 0.004)} fill={C.grid} opacity={0.55} />
       <path d={wave(H - 70, 30, -t * 35, 0.006)} fill={C.deep} opacity={0.55} />
     </svg>
+  );
+};
+
+/** A shooting star every ~6 s, each on its own path. */
+const shooting = (t: number) => {
+  const period = 6.3;
+  const n = Math.floor(t / period);
+  const u = (t - n * period) / 1.1; // visible for 1.1 s
+  if (u > 1) return null;
+  const x0 = 200 + rnd(n, 31) * 1300;
+  const y0 = 60 + rnd(n, 32) * 380;
+  const x = x0 + u * 520;
+  const y = y0 + u * 200;
+  const o = Math.sin(Math.PI * u);
+  return (
+    <g opacity={o}>
+      <line x1={x - 140} y1={y - 54} x2={x} y2={y} stroke={C.paper} strokeWidth={3} strokeLinecap="round" opacity={0.5} />
+      <circle cx={x} cy={y} r={4} fill={C.paper} />
+    </g>
   );
 };
 
@@ -90,6 +117,17 @@ export const BlackHole: React.FC<{ r: number; t: number; lens?: boolean; spin?: 
       if (front ? y < 0 : y >= 0) return null;
       return <circle key={i} cx={Math.cos(a) * rr} cy={y} r={r * 0.05} fill={C.deep} opacity={0.25} />;
     });
+  // gas spiralling in: each blob circles faster and fades as it nears the edge
+  const gas = (front: boolean) =>
+    Array.from({ length: 14 }, (_, i) => {
+      const life = (t * 0.22 + i / 14) % 1;
+      const rr = r * (2.4 - 1.35 * life);
+      const a = (i * 2.4 + life * 9 * spin) % (Math.PI * 2);
+      const y = Math.sin(a) * rr * ry;
+      if (front ? y < 0 : y >= 0) return null;
+      return <circle key={'g' + i} cx={Math.cos(a) * rr} cy={y} r={Math.max(1.5, r * 0.045 * (1 - life * 0.6))}
+        fill={i % 3 ? C.lemon : C.tangerine} opacity={Math.sin(Math.PI * life) * 0.85} />;
+    });
   return (
     <svg style={{ position: 'absolute', overflow: 'visible', left: 0, top: 0 }} width={1} height={1}>
       {/* back half of the disc */}
@@ -100,12 +138,14 @@ export const BlackHole: React.FC<{ r: number; t: number; lens?: boolean; spin?: 
       {stripes(r * 1.9, false)}
       {lens && (
         <>
-          <ellipse cx={0} cy={0} rx={r * 1.28} ry={r * 1.22} fill="none" stroke={C.lemon} strokeWidth={r * 0.16} opacity={0.65} />
+          <ellipse cx={0} cy={0} rx={r * (1.28 + 0.02 * Math.sin(t * 1.7))} ry={r * (1.22 + 0.02 * Math.sin(t * 1.7))} fill="none" stroke={C.lemon} strokeWidth={r * 0.16} opacity={0.55 + 0.15 * Math.sin(t * 1.3)} />
           <ellipse cx={0} cy={0} rx={r * 1.12} ry={r * 1.1} fill="none" stroke={C.paper} strokeWidth={r * 0.06} opacity={0.9} />
         </>
       )}
+      {gas(false)}
       <circle r={r} fill={C.deep} />
-      <circle r={r * 1.02} fill="none" stroke={C.paper} strokeWidth={Math.max(2, r * 0.03)} opacity={0.8} />
+      <circle r={r * 1.02} fill="none" stroke={C.paper} strokeWidth={Math.max(2, r * 0.03) * (1 + 0.35 * Math.sin(t * 3))} opacity={0.7 + 0.25 * Math.sin(t * 2.3)} />
+      {gas(true)}
       {/* front half of the disc, over the hole */}
       {bands.map((b, i) => (
         <path key={'f' + i} d={`M${-r * b.k},0 A${r * b.k},${r * b.k * ry} 0 0 0 ${r * b.k},0 L${r * (b.k - 0.3)},0 A${r * (b.k - 0.3)},${r * (b.k - 0.3) * ry} 0 0 1 ${-r * (b.k - 0.3)},0 Z`}

@@ -441,7 +441,7 @@ GESTURE = {  # expression -> (motion, seconds)
     'confused': ('shrug', 1.6), 'thinking': ('think', 2.5), 'sad': ('still', 0.1),
     'love': ('bounce', 1.2), 'proud': ('nod', 1.0), 'neutral': ('nod', 0.8),
 }
-QUIET = ['nod', 'lean', 'bounce', 'nod', 'lean']
+QUIET = ['nod', 'bounce', 'lean', 'excite', 'hop', 'nod', 'think', 'bounce']
 
 def scene_windows():
     P = TIMING['paragraphs']; out = {}
@@ -462,7 +462,8 @@ def direct(scene, win):
     sec = max(1, (win['len'] - win['start_at']) / FPS)
     frac = lambda s: s / sec
     sent_p = [((s * FPS - win['frm'] - win['start_at']) / max(1, win['len'] - win['start_at'])) for s in win['sents']]
-    sent_p = [p for p in sent_p if 0.03 < p < 0.95]
+    mids = [(a + b) / 2 for a, b in zip(sent_p, sent_p[1:] + [1.0]) if b - a > 0.3]
+    sent_p = sorted(p for p in sent_p + mids if 0.03 < p < 0.95)
     for n, el in enumerate(scene['els']):
         if el.get('t') != 'char': continue
         if isinstance(el.get('motion'), list): continue  # hand-made, keep
@@ -480,7 +481,7 @@ def direct(scene, win):
         for a, e in keys(el.get('expr', 'neutral')):
             if a <= 0 or e not in GESTURE: continue
             m, s = GESTURE[e]
-            if rest == 'float' and m in ('jump', 'celebrate', 'bounce', 'hop'): m = 'tumble' if e == 'excited' else 'float'
+            if rest == 'float' and m in ('jump', 'celebrate', 'bounce', 'hop'): m = 'swim'
             ev.append((a, m, s))
         # poses
         for a, po in keys(el.get('pose')):
@@ -494,10 +495,10 @@ def direct(scene, win):
         k = n
         for p in sent_p:
             if p < at + 0.02: continue
-            if any(b0 - frac(0.6) < p < b1 + frac(0.6) for b0, b1 in busy): continue
-            m = 'float' if rest == 'float' else QUIET[k % len(QUIET)]; k += 1
+            if any(b0 - frac(0.2) < p < b1 + frac(0.2) for b0, b1 in busy): continue
+            m = 'swim' if rest == 'float' else QUIET[k % len(QUIET)]; k += 1
             if m == rest: continue
-            ev.append((p, m, 1.4)); busy.append((p, p + frac(1.4)))
+            ev.append((p, m, 1.8)); busy.append((p, p + frac(1.8)))
         ev.sort(key=lambda e: e[0])
         kf = [[0, rest]]
         for p, m, s in ev:
