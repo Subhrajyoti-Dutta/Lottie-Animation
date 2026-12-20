@@ -102,7 +102,9 @@ const wave = (y0: number, amp: number, shift: number, k: number) => {
 };
 
 /** Flat black hole: disc, photon ring, accretion bands (back and front), lensing arcs. */
-export const BlackHole: React.FC<{ r: number; t: number; lens?: boolean; spin?: number }> = ({ r, t, lens = true, spin = 1 }) => {
+export const BlackHole: React.FC<{ r: number; t: number; lens?: boolean | number; spin?: number }> = ({ r, t, lens = true, spin = 1 }) => {
+  // lens can fade (0..1) so a black hole can gain or lose its glowing ring smoothly
+  const lk = lens === true ? 1 : lens === false ? 0 : lens;
   const bands = [
     { k: 2.3, c: C.tangerine, o: 0.35 },
     { k: 1.95, c: C.lemon, o: 0.55 },
@@ -136,10 +138,10 @@ export const BlackHole: React.FC<{ r: number; t: number; lens?: boolean; spin?: 
           fill={b.c} opacity={b.o * 0.7} />
       ))}
       {stripes(r * 1.9, false)}
-      {lens && (
+      {lk > 0 && (
         <>
-          <ellipse cx={0} cy={0} rx={r * (1.28 + 0.02 * Math.sin(t * 1.7))} ry={r * (1.22 + 0.02 * Math.sin(t * 1.7))} fill="none" stroke={C.lemon} strokeWidth={r * 0.16} opacity={0.55 + 0.15 * Math.sin(t * 1.3)} />
-          <ellipse cx={0} cy={0} rx={r * 1.12} ry={r * 1.1} fill="none" stroke={C.paper} strokeWidth={r * 0.06} opacity={0.9} />
+          <ellipse cx={0} cy={0} rx={r * (1.28 + 0.02 * Math.sin(t * 1.7))} ry={r * (1.22 + 0.02 * Math.sin(t * 1.7))} fill="none" stroke={C.lemon} strokeWidth={r * 0.16} opacity={(0.55 + 0.15 * Math.sin(t * 1.3)) * lk} />
+          <ellipse cx={0} cy={0} rx={r * 1.12} ry={r * 1.1} fill="none" stroke={C.paper} strokeWidth={r * 0.06} opacity={0.9 * lk} />
         </>
       )}
       {gas(false)}

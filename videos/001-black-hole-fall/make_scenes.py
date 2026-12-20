@@ -169,7 +169,7 @@ scene('S20', board + [
     tx('?', 1080, 760, 90, 'lemon', at=0.35, motion='bounce'), tx('?', 1420, 760, 90, 'lemon', at=0.45, motion='bounce'),
 ])
 scene('S21', [
-    bh(260, 480, 110),
+    bh(340, 480, 110),
     ch('kiki', [[0, 760], [1, 680]], 700, 300, [[0, 'happy'], [0.5, 'worried']], pose='armsUp', motion='float'),
     ch('tess', [[0, 1000], [1, 1150]], 700, 300, [[0, 'happy'], [0.5, 'worried'], [0.85, 'happy']], pose='armsUp', motion='float'),
     dict(t='arrow', x=700, y=760, dx=-260, dy=0, color='red', w=12, at=0.35), dict(t='arrow', x=1000, y=760, dx=-120, dy=0, color='lemon', w=12, at=0.4),
@@ -193,8 +193,8 @@ scene('S23', [
 ], bg='space')
 scene('S24', [
     bh(960, 1500, 900, lens=False),
-    ch('stella', 960, 640, 330, [[0, 'neutral'], [0.4, 'happy']], helmet=True, hat=False, motion='float', pose=[[0.6, 'armsUp']]),
-    tx('GIANT = GENTLE', 960, 160, 90, 'lemon', at=0.55, enter='stamp'),
+    ch('stella', 960, 700, 330, [[0, 'neutral'], [0.4, 'happy']], helmet=True, hat=False, motion='float', pose=[[0.6, 'armsUp']]),
+    tx('GIANT = GENTLE', 960, 110, 84, 'lemon', at=0.55, enter='stamp'),
 ], bg='space')
 
 # ---------------- Act 4: The approach ----------------
@@ -321,7 +321,7 @@ scene('S43', [
 scene('S44', [
     ch('stella', 600, 800, 380, [[0, 'thinking'], [0.55, 'confused']], helmet=True, hat=False),
     dict(t='circle', x=1250, y=420, r=260, fill='grid', stroke='paper', w=4, until=0.6),
-    bh(1250, 420, 50, spin=20, until=0.6), tx('billions of years\nin a second?', 1250, 420, 44, 'paper', at=0.1, until=0.6),
+    bh(1250, 320, 50, spin=20, until=0.6), tx('billions of years\nin a second?', 1250, 540, 44, 'paper', at=0.1, until=0.6),
     stamp('MYTH', 1250, 420, at=0.62),
     tx('She sees the stars behind her,\nbent and warped', 1250, 760, 44, 'paper', at=0.7),
     cap('Physics FAQ', 0.5),
@@ -369,10 +369,10 @@ scene('S50', [
     tx('scrambled, not gone', 960, 880, 60, 'lemon', at=0.75),
 ])
 scene('S51', [
-    bh(960, 480, [[0, 140], [0.4, 0.1]], lens=False, until=0.45),
-    tx('?', 960, 480, 260, 'lemon', at=0.45),
-    ch('bo', 450, 860, 340, 'thinking', pose='chin', at=0.5), tx('LOST?', 450, 400, 64, 'red', at=0.55),
-    ch('reggie', 1470, 860, 380, 'thinking', pose='chin', at=0.5), tx('ESCAPED?', 1470, 380, 64, 'aqua', at=0.6),
+    bh(960, 480, [[0, 140], [0.3, 40]], lens=False, until=0.32),
+    tx('?', 960, 480, 260, 'lemon', at=0.25),
+    ch('bo', 450, 860, 340, 'thinking', pose='chin', at=0.33), tx('LOST?', 450, 400, 64, 'red', at=0.38),
+    ch('reggie', 1470, 860, 380, 'thinking', pose='chin', at=0.36), tx('ESCAPED?', 1470, 380, 64, 'aqua', at=0.42),
     cap('Live Science', 0.6),
 ])
 scene('S52', [
@@ -408,7 +408,7 @@ scene('S55', [
     tx("they don't fit (yet)", 960, 860, 56, 'paper', at=0.55),
 ], bg='space')
 scene('S56', [
-    bh(960, 540, [[0, 140], [1, 1400]], lens=False),
+    bh(960, 540, [[0, 140], [1, 470]], lens=False),
 ], bg='space')
 
 # ---------------- Act 10: Outro ----------------

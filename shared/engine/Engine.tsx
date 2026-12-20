@@ -58,12 +58,13 @@ const ident = (el: El) =>
 /** The property that sets an element's size, so it can grow or shrink while it moves. */
 const SIZE_KEY: Record<string, string> = { char: 'h', bh: 'r', ship: 's', icon: 's' };
 /** How an element looked at the end of the previous scene, so the next scene can carry on from it. */
-export type Morph = { x: number; y: number; size?: number; o: number; src?: El; srcSec?: number };
+export type Morph = { x: number; y: number; size?: number; o: number; src?: El; srcSec?: number; lens?: number };
 export type SceneTiming = { t0: number; sec: number };
 const endState = (e: El, tm?: SceneTiming): Morph => {
   const k = SIZE_KEY[e.t];
   const m: Morph = { x: kf(e.x, 1, W / 2), y: kf(e.y, 1, H / 2), size: k && e[k] !== undefined ? kf(e[k], 1, 0) : undefined, o: kf(e.opacity, 1, 1) };
   if (e.t === 'char') { m.src = e; m.srcSec = tm?.sec ?? 10; }
+  if (e.t === 'bh') m.lens = e.lens === false ? 0 : 1;
   return m;
 };
 const startXY = (e: El) => [kf(e.x, 0, W / 2), kf(e.y, 0, H / 2)];
@@ -176,6 +177,7 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
     const k = SIZE_KEY[el.t];
     el = { ...el, x: L(morph.x, kf(el.x, p, W / 2)), y: L(morph.y, kf(el.y, p, H / 2)), opacity: L(morph.o, kf(el.opacity, p, 1)) };
     if (k && morph.size !== undefined && el0[k] !== undefined) el[k] = L(morph.size, kf(el0[k], p, morph.size));
+    if (el.t === 'bh' && morph.lens !== undefined) el.lens = L(morph.lens, el0.lens === false ? 0 : 1);
   }
   // pieces that start with the scene wait their turn (staggered), the key shape waits for the morph
   const delay = anchor === 'in' ? T_ANCHOR_IN : at <= 0.01 && !carryIn ? enterDelay : 0;

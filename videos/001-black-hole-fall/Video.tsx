@@ -108,7 +108,7 @@ export const BlackHole001: React.FC = () => {
         const exitDelay = cur.els.map((e, k) => (c.carryOut[k] || k === pout?.anchorOut ? 0 : Math.min(9, EXIT_STAGGER * n++)));
         // arriving pieces wait for the old ones to clear (and for the morph to land), then come one by one
         let m = 0;
-        const base = prev ? (pin.anchorIn >= 0 ? T_MORPH_END - 2 : 22) : 0;
+        const base = prev ? (pin.anchorIn >= 0 ? T_MORPH_END - 10 : 22) : 0;
         const enterDelay = cur.els.map((e, k) => ((e.at ?? 0) <= 0.01 && !c.carryIn[k] && k !== pin.anchorIn && prev ? base + Math.min(24, ENTER_STAGGER * m++) : 0));
         // inside a chapter each scene stays on into the next while its pieces leave
         const seqLen = l.len + (nextInChapter ? T_LEN : 0);
