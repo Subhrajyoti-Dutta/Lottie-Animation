@@ -1,1 +1,5 @@
-[]
+[
+ {"scene": "S52", "p": 0.9, "title": "Earth Gets Pulled Apart", "sub": "What if a neutron star hit Earth?", "color": "flamingo", "titleY": 860},
+ {"scene": "S02", "p": 0.85, "title": "5 Days Left", "sub": "A dead star is coming", "color": "lemon", "titleY": 860},
+ {"scene": "S15", "p": 0.95, "title": "1 Sugar Cube = 1 Mountain", "color": "lemon", "titleY": 860}
+]

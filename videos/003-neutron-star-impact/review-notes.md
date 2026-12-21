@@ -88,3 +88,18 @@ waiting for them. These were my calls, and each one can be changed later.
 4. **Real person:** Jocelyn Bell (1967 pulsar discovery) is played by Kiki
    with a name tag, following the 001 rule.
 5. **Outro:** points to video 004 (the Sun eats Earth) as the next video.
+6. **Music beds:** tension for the hook, wonder for chapters 2, 3 and 10,
+   mystery for 4, 6 and 9, tension for 5, 7 and 8, outro music at the end.
+7. **Thumbnail pick:** "Earth Gets Pulled Apart" (S52). Two others in
+   `thumbs.json`.
+8. **"Hit" in the title:** kept, even though the video says it never really
+   hits; the video answers the question people search for.
+9. **YouTube chapter for the hook** is called "Five days from now" instead of
+   "Hook".
+
+## Words to listen to in the release narration
+
+Respelled in `narration/pronunciation.toml` and checked in the cloud with
+`narrate --dry-run`, but nobody has listened to them yet: "RX J1856.5-3754"
+(S25), "SGR 1806-20" (S61), "Gliese" (S27), "Roche" (S49), "magnetar" (S19,
+S61), "LGM" (S11), "NICER" (S13), "joules" (S55, S56), "Jocelyn Bell" (S10).
