@@ -12,7 +12,10 @@ from the narration timing, not from this file.
   the character, Inter 500, "as Hermann Ebbinghaus"):
   - Reggie: Hermann Ebbinghaus (ch 2, no hat, small notebook), Henry
     Molaison (ch 6, no hat, cardigan-coloured scarf prop).
-  - Bo: Gert Storms (ch 2, cap), "S" (ch 6, default striped beanie).
+  - Bo: Gert Storms (ch 2, his usual woolly hat, name tag), "S" (ch 6, same look, name tag).
+    Hats are on or off only (no cap variant), so name tags tell the roles apart.
+  - Note (draft 4 build): the animated scenes in make_scenes.py are the final staging;
+    where they differ from this page (for example S05 panels, S07 desk, S18 Kiki), make_scenes.py wins.
   - Kiki: "AJ" (ch 6).
   - Tess and Stella: Elizabeth Loftus and John Palmer (ch 7), then Blake
     Richards and Paul Frankland (ch 9).
@@ -120,7 +123,7 @@ top edge.
 
 **S13** "But what about real life?". Ollie flicks the last tile away on
 "real life". Bo walks in from the left carrying a thick diary under his arm
-(cap, name tag "as Gert Storms"). On "twenty-four years", the diary's pages
+(name tag "as Gert Storms"). On "twenty-four years", the diary's pages
 riffle and a Counter on its cover runs 0 → 24 years. On "2021" Bo opens it;
 on "two thousand five hundred events" a stream of small cards flies out and
 tiles the screen in a grid.
