@@ -77,7 +77,7 @@ These use textbook physics. They are illustrations, not measurements.
 | S14 | Within a few percent of terminal velocity after about 12 s and about 450 m | Quadratic drag model, v(t) = vt x tanh(g t / vt), with vt = 55 m/s: v(12 s) = 97% of vt; distance = (vt² / g) x ln cosh(g t / vt) = 450 m |
 | S35 | 800 m is enough to reach terminal velocity | Follows from the line above (450 m) |
 | S42 | About 50 g if stopped over 3 m, about 150 g over 1 m, thousands over a few cm, from 55 m/s | Average deceleration a = v² / (2d): 3,025 / 6 = 504 m/s² = 51 g; 3,025 / 2 = 1,512 m/s² = 154 g; d = 5 cm gives about 3,100 g |
-| S48-S49 | A body toppling like a plank hits head-first faster than a dropped stone; about 25 km/h | Tip of a rigid rod pivoting from upright: v = sqrt(3 g L). L = 1.7 m gives 7.1 m/s = 25 km/h. Free drop from 1.6 m: sqrt(2 g h) = 5.6 m/s. Real falls bend, twist and use arms, so this is a simple upper-end model |
+| S48-S49 | A body toppling like a plank hits head-first faster than a dropped stone; about 25 km/h | Tip of a rigid rod pivoting from upright: v = sqrt(3 g L). L = 1.7 m gives 7.1 m/s = 25 km/h. Free drop from 1.6 m: sqrt(2 g h) = 5.6 m/s. Real falls bend, twist and use arms, so this is a simple upper-end model. The narration says the head starts about 1.5 m up (L = 1.5 m gives 6.6 m/s = 24 km/h; free drop 5.4 m/s = 20 km/h), so the on-screen "About 25 km/h" and "About 20 km/h" hold for heights of 1.5 to 1.7 m |
 | S50 | A few hundred g on the head for a few milliseconds on a hard floor | a = v² / (2d) with v = 7.1 m/s and d = 1 cm: 255 g; stop time about 2d / v = 3 ms |
 
 ## Notes and caveats kept in the script

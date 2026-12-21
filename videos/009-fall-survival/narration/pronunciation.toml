@@ -1,7 +1,7 @@
 # Video 009 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
 # is loaded too; entries here win. Subtitles keep the real spelling.
 # Lowercase, hyphens, never capital syllables. Names in their own language.
-reviewed = ["Ollie", "Kiki", "Tess", "Stella", "Reggie", "Bo"]
+reviewed = ["Ollie", "Kiki", "Tess", "Stella", "Reggie", "Bo", "supervolcano", "ripcord", "Skydivers", "Stapp", "Halve", "Yellowstone", "Czechoslovakia", "Peruvian", "Everest", "Natasha", "Guinness", "Prague"]
 
 [words]
 # Serbian: VU-lo-vich, soft "ch".

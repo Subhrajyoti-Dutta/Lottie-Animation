@@ -1,1 +1,26 @@
-[]
+[
+ {
+  "scene": "S06",
+  "p": 0.85,
+  "title": "Survive 10 km, Die From 1.7 m?",
+  "sub": "It's not the fall. It's the stop.",
+  "color": "lemon",
+  "titleY": 820
+ },
+ {
+  "scene": "S01",
+  "p": 0.8,
+  "title": "She Fell 10 km and Lived",
+  "sub": "Then why do tiny falls kill?",
+  "color": "lemon",
+  "titleY": 820
+ },
+ {
+  "scene": "S47",
+  "p": 0.9,
+  "title": "The Deadliest Fall Is Tiny",
+  "sub": "",
+  "color": "flamingo",
+  "titleY": 820
+ }
+]

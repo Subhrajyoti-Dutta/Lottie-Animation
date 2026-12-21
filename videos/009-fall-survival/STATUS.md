@@ -1,18 +1,21 @@
 # 009 Fall survival - status
 
-Phase: A done (script v4). Next: narrate-draft (queued), then animation when the engine kit is READY.
+Phase: animation QA in the cloud (laptop offline). Next: copy files to the laptop, queue the final job.
 Updated: 2026-12-21
 
 | Piece | State |
 |---|---|
-| narration/script.md | v4, 69 scenes, 8 chapters, about 2,520 words (about 18 min at 001 pacing) |
-| narration/voice.toml | same as 001 (rate -15%, pauses 0.75 / 2.2 / 4.5) |
-| narration/pronunciation.toml | first pass; checking with narrate-draft |
-| screenplay.md | v4, matches S01-S69 (v3 kept as screenplay-v3.md) |
-| sources.md | v4, source ids R1-R27, scene map added |
-| make_scenes.py | not started (engine kit not ready) |
-| QA | not started |
-| final render | not started |
+| narration/script.md | v4, 69 scenes, 8 chapters, about 2,520 words |
+| narration (cloud draft) | 18.4 min (1104.5 s), Edge TTS Brian -15%; release narration to be made on the laptop |
+| narration/pronunciation.toml | extended reviewed list (cloud copy newer than the laptop copy) |
+| screenplay.md | v4, matches S01-S69 |
+| sources.md | v4, R1-R27 |
+| props.tsx | about 45 custom x009_* props, all drawn in code |
+| make_scenes.py | all 69 scenes, word-timed cues, keyframes de-tied |
+| index.ts / thumbs.json | music per chapter / 3 thumbnail frames |
+| UPLOAD.md / CREDITS.md | title pick, description, chapters (draft times), tags, checklist / credits |
+| QA | rounds 1-4 done (qa-log.md), round 5 (all chapters) running |
+| final render | waiting for the laptop |
 
 Decisions made without the user (see review-notes.md): Natasha Richardson named and played by Kiki; outro points to 010; title as in the topic list.
 
