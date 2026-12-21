@@ -408,7 +408,7 @@ scene('S19', [
     dict(t='strike', x=900, y=480, s=180, at=at('not the problem'), until=c(s3 - 0.2)),
     dict(t='rect', x=1550, y=480, w=620, h=170, rx=36, fill='grid', stroke='red', sw=5, at=at('infection afterwards', -0.2), until=c(s3 - 0.2)),
     tx('The Infection After', 1550, 480, 56, 'red', at=at('infection afterwards'), until=c(s3 - 0.2)),
-    {**TRAP, 'x': 1200, 'at': c(s3 - 0.3), 'net': [[0, 1], [at('taken away', -0.2), 1], [at('taken away', 1.8), 0]], 'swing': [[0, 22], [at('trapeze'), 30]],
+    {**TRAP, 'x': 1200, 'at': c(s3 - 0.3), 'net': [[0, 1], [at('taken away', -0.2), 1], [at('taken away', 1.8), 0]], 'swing': [[0, 22], [at('trapeze'), 30]], 'fall': [[at('Until one', 0.3), 0], [at('goes wrong', 0.6), 1]],
      'sfx': [[at('taken away', 0.2), 'glide_down', 2]]},
     tx('Modern Medicine', 1200, 140, 76, 'paper', at=c(s3)),
     tx('The Tricks Still Work...', 1200, 900, 56, 'aqua', at=at('tricks'), until=at('Until one', -0.1)),

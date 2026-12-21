@@ -373,6 +373,7 @@ registerElement('x013_trapeze', (el, p, t) => {
   const net = K(el.net, p, 1);
   const a = Math.sin(t * 1.6) * K(el.swing, p, 22);
   const acro = K(el.acro, p, 1);
+  const fall = c01(K(el.fall, p, 0));
   const w = K(el.w, p, 900);
   const ny = 260 + (1 - net) * 420;
   return S(
@@ -384,7 +385,7 @@ registerElement('x013_trapeze', (el, p, t) => {
         <line x1={-70} y1={0} x2={-70} y2={250} stroke={C.paper} strokeWidth={5} />
         <line x1={70} y1={0} x2={70} y2={250} stroke={C.paper} strokeWidth={5} />
         <rect x={-84} y={246} width={168} height={14} rx={7} fill={C.tangerine} />
-        {acro > 0 && <g opacity={acro} transform={`translate(0,${253}) rotate(${-a * 0.6})`}>
+        {acro > 0 && fall < 1 && <g opacity={acro * (1 - ez((fall - 0.6) / 0.4))} transform={`translate(0,${253 + 520 * fall * fall}) rotate(${-a * 0.6 * (1 - fall) + 25 * fall})`}>
           {/* a faceless acrobat hanging by the hands: arms up to the bar, body, legs swinging a little behind */}
           <path d="M-26,0 L-18,70 M26,0 L18,70" stroke={C.paper} strokeWidth={9} strokeLinecap="round" />
           <rect x={-30} y={64} width={60} height={96} rx={28} fill={C.flamingo} />
