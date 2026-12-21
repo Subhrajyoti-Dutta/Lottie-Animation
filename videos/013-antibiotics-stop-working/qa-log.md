@@ -39,3 +39,34 @@ per second, pop/snap detector on every frame, strips at every scene change).
   podium; S21 tissue then strep at "caused by bacteria"; S22 a germ near Tess; S25 pills
   fall at "given"; S28 pill on stage from the start and moves down; S09 pills die at
   "switch"; S07 phage from the right.
+
+## Round 3 (all 11 chapters, 43 sheets, 57 strips, 8 flags)
+
+- Checked the 8 flags and the sheets for every scene changed in round 2.
+- Confirmed fixed: trapeze glides into S18 with its acrobat; S36 vial grows smoothly; S41
+  starts with one germ; S44 and S69 labels clear; S48 hospital and date; scan grid visible;
+  lighter people; S70 text clears the sign.
+- Still wrong, now fixed: S13->S14 bar re-faded (fixed on main: carried elements no longer
+  restart their fade-in); skin germs popped in (now fade and grow); S60->S61 bed appeared on
+  the last frame (now comes in as Tom fades, and the germ glides between scenes); source
+  caption sat under the name tags of cast on the left (captions now slide right to clear
+  them); S31 Fleming now on stage from the start, calendar stays until the dishes; S34
+  "Fever Down" off the bed; S35 dose calendar clear of the year tag; S39 a Nobel medal for
+  the first sentence, microphone leaves before the quote box; S49 no empty beat; S50
+  "estimate" badge off the bar value; S51 a forecast paper fills the first 8 s; S61/S62 bed
+  moved right so Kiki stands clear, chips and texts moved off the bed; S62 badge off the
+  sign; S19 the acrobat now falls (and fades) on "until one goes wrong".
+- Accepted: S06 and S65 calendar page flips (intended motion).
+
+## Round 4 (all 11 chapters, 43 sheets, 57 strips, 5 flags)
+
+- Flags: S06, S62 and S65 are calendar page flips (intended); S26->S27 is the last word
+  of the heading still revealing while the timeline and Stella leave (accepted);
+  S31->S32 the dish jumped from big to small (now glides and shrinks from where S31
+  left it; checked on stills).
+- Sheets: all round 3 fixes confirmed (S13/S14 no flicker, skin germs fade in, S60/S61
+  bed, captions clear of name tags, S39 medal, S51 forecast paper, S62 sign and badge).
+  S61 chips overlapped the bed: now a vertical list on the right (checked on a still).
+- Accepted: S19 opens with about 3 s of heading only ("Notice the pattern"); the acrobat's
+  fall lands in the last second of S19 as the scene fades.
+- Status: clean. Final-ready once the laptop renders the final narration.

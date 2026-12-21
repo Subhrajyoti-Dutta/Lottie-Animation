@@ -588,10 +588,10 @@ s1 = sent('S31', 1)
 DISH = dict(t='x013_dish', ident='dish', morphKey=key('circle', 'lemon', 560))
 scene('S31', [
     mem('1928'),
-    ch('reggie', 400, 950, 360, [[0, 'happy'], [at('saw something odd'), 'thinking'], [at('clear ring'), 'amazed']], hat=False, wear=FLEMING(), at=at('Alexander Fleming', -0.5)),
+    ch('reggie', 400, 950, 360, [[0, 'happy'], [at('saw something odd'), 'thinking'], [at('clear ring'), 'amazed']], hat=False, wear=FLEMING()),
     name_tag('Alexander Fleming', 400, 1010, at=at('Alexander Fleming', 0.3)),
-    dict(t='flip', x=1150, y=330, s=280, head='1928', color='red', pages=[[0, '3 Sept']], until=c(s1)),
-    tx('Back From Holiday', 1150, 140, 66, 'paper', at=at('holiday'), until=c(s1)),
+    dict(t='flip', x=1150, y=330, s=280, head='1928', color='red', pages=[[0, '3 Sept']], until=at('old dishes', -0.2)),
+    tx('Back From Holiday', 1150, 140, 66, 'paper', at=at('holiday'), until=at('old dishes', -0.2)),
     *[{**DISH, 'ident': f'dish{i}', 'x': 1000 + i * 260, 'y': 760, 'r': 110, 'colonies': 1, 'at': at('old dishes', -0.2 + 0.15 * i), 'until': at('in one of them', 0.6)} for i in range(3)],
     {**DISH, 'x': [[at('in one of them'), 1260], [at('in one of them', 0.9), 1200]], 'y': [[at('in one of them'), 760], [at('in one of them', 0.9), 560]],
      'r': [[at('in one of them'), 110], [at('in one of them', 0.9), 300]], 'colonies': 1,
@@ -607,7 +607,7 @@ s1, s2 = sent('S32', 1), sent('S32', 2)
 scene('S32', [
     mem([[0, '1928'], [at('1939', -0.2), '1939']]),
     ch('reggie', 300, 950, 330, [[0, 'happy'], [c(s1), 'sad']], hat=False, wear=FLEMING()),
-    {**DISH, 'x': 700, 'y': 420, 'r': 170, 'colonies': 1, 'mould': 1, 'ring': 1},
+    {**DISH, 'x': [[0, 1200], [c(1.4), 700]], 'y': [[0, 560], [c(1.4), 420]], 'r': [[0, 300], [c(1.4), 170]], 'colonies': 1, 'mould': 1, 'ring': 1},
     tx('Penicillin', 1100, 140, 80, 'lemon', at=at('penicillin')),
     {**VIAL, 'x': 1100, 'y': 500, 's': 260, 'fill': [[0, 0.04], [at('purified', 0.2), 0.04], [at('purified', 1.6), 0.3]], 'at': at('penicillin', 0.3)},
     tx('Not Enough to Treat Anyone', 1100, 760, 54, 'red', at=at('nobody could make'), until=c(s2 - 0.2)),
@@ -644,7 +644,7 @@ scene('S34', [
     dict(t='flip', x=1050, y=320, s=260, head='1941', color='red', pages=[[0, 'Feb'], [at('twelfth', -0.2), '12 Feb'], [at('Within a day', 0), '13 Feb']]),
     {**VIAL, 'x': 1350, 'y': 380, 's': 200, 'fill': [[0, 0.3], [at('first dose'), 0.3], [at('first dose', 1.2), 0.22]], 'at': at('first dose', -0.4)},
     tx('First Dose of Penicillin', 1200, 140, 66, 'lemon', at=at('first dose')),
-    tx('Fever Down', 1700, 760, 54, 'aqua', at=at('fever dropped')),
+    tx('Fever Down', 1760, 690, 54, 'aqua', at=at('fever dropped')),
     cap('Albert Alexander (police officer), Wikipedia', at=c(1.0)),
 ])
 
@@ -661,7 +661,7 @@ scene('S35', [
     dict(t='arrow', x=1500, y=300, dx=-90, dy=-60, color='aqua', w=8, at=at('use it again', -0.2), until=c(s1)),
     dict(t='arrow', x=1200, y=470, dx=90, dy=60, color='aqua', w=8, at=at('use it again'), until=c(s1)),
     tx('Recycled From His Urine', 1350, 600, 50, 'aqua', at=at('urine'), until=c(s1)),
-    dict(t='flip', x=1700, y=330, s=240, head='Doses', color='cobalt',
+    dict(t='flip', x=1620, y=380, s=240, head='Doses', color='cobalt',
          pages=[[0, 'Day 1']] + [[round(c(s1 + 0.4 * k), 4), f'Day {k + 1}'] for k in range(1, 5)] + [[at('gone'), 'Gone']]),
     tx('After Five Days: Gone', 1200, 140, 66, 'red', at=at('five days')),
     tx('15 March 1941', 560, 1010, 40, 'paper', at=at('fifteenth', 0.2)),
@@ -711,16 +711,19 @@ c, at = cw('S39')
 s1, s2 = sent('S39', 1), sent('S39', 2)
 scene('S39', [
     mem('1945', at=0),
-    thing('mic', 640, 780, 170, until=c(s2 + 4.0)),
+    thing('mic', 600, 780, 170, until=c(s2 - 0.3)),
+    dict(t='circle', x=1150, y=470, r=[[at('Nobel', -0.2), 0], [at('Nobel', 0.6), 110]], fill='lemon', at=at('Nobel', -0.2), until=c(s1),
+         morphKey=key('circle', 'lemon', 220), sfx=[[at('Nobel'), 'reveal', 2]]),
+    dict(t='circle', x=1150, y=470, r=[[at('Nobel', 0.2), 0], [at('Nobel', 0.9), 78]], fill='none', stroke='paper', w=6, at=at('Nobel', 0.2), until=c(s1)),
     ch('reggie', 420, 950, 360, [[0, 'proud'], [c(s1), 'thinking'], [at('resistant'), 'worried']], hat=False, wear=FLEMING(),
        pose=[[0, None], [c(s2), 'point'], [c(s2 + 3.0), None]]),
     tx('Nobel Prize, December 1945', 1150, 140, 70, 'lemon', until=c(s2 - 0.3)),
     dict(t='x013_pill', x=1150, y=430, s=80, at=c(s1 + 0.2), until=c(s2 - 0.3), motion='float', morphKey=key('pill', 'flamingo', 160, 72)),
     tx('Sold to Anyone in the Shops', 1150, 600, 60, 'paper', at=at('shops'), until=c(s2 - 0.3)),
-    dict(t='rect', x=1150, y=520, w=1300, h=460, rx=40, fill='grid', stroke='lemon', sw=5, at=c(s2 - 0.1)),
-    tx('"The ignorant man may easily\nunderdose himself, and by exposing\nhis microbes to non-lethal quantities\nof the drug, make them resistant."', 1150, 520, 52, 'paper',
+    dict(t='rect', x=1220, y=520, w=1160, h=460, rx=40, fill='grid', stroke='lemon', sw=5, at=c(s2 - 0.1)),
+    tx('"The ignorant man may easily\nunderdose himself, and by exposing\nhis microbes to non-lethal quantities\nof the drug, make them resistant."', 1220, 520, 52, 'paper',
        at=at('the ignorant man', -0.2), font='body', w=1200),
-    tx('Alexander Fleming, Nobel Lecture', 1150, 820, 38, 'lemon', at=at('the ignorant man', 1.0), font='body'),
+    tx('Alexander Fleming, Nobel Lecture', 1220, 820, 38, 'lemon', at=at('the ignorant man', 1.0), font='body'),
     cap('Fleming, Nobel Lecture, 11 Dec 1945 (NobelPrize.org)', at=c(s2)),
 ])
 
@@ -883,7 +886,7 @@ scene('S48', [
 c, at = cw('S49')
 scene('S49', [
     ch('stella', **GUIDE, expr=[[0, 'sad'], [at('preview'), 'worried']]),
-    tx('Rare', 900, 400, 110, 'paper', until=at('But')),
+    tx('Rare', 900, 400, 110, 'paper', until=at('preview', -0.2)),
     dict(t='rect', x=1150, y=520, w=900, h=520, rx=30, fill='deep', stroke='paper', sw=6, at=at('preview', -0.3), morphKey=key('square', 'deep', 900, 520)),
     tx('A Preview', 1150, 520, 110, 'lemon', at=at('preview')),
 ])
@@ -898,7 +901,7 @@ scene('S50', [
     bar(620, 580, [[at('HIV', -0.1), 0], [at('860,000', 0.6), 0.677]], 'HIV and AIDS', val=[[at('860,000', 0.2), '860,000']], color='grape', w=1060),
     bar(620, 780, [[at('malaria', -0.1), 0], [at('640,000', 0.6), 0.504]], 'Malaria', val=[[at('640,000', 0.2), '640,000']], color='cobalt', w=1060),
     tx('Deaths Directly Caused, Same Year', 1150, 920, 46, 'paper', at=at('directly caused')),
-    badge(1700, 300, at=at('estimated')),
+    badge(1650, 140, at=at('estimated')),
     cap('GRAM, The Lancet 2022 (estimate)', at=c(s1)),
 ])
 
@@ -907,8 +910,11 @@ c, at = cw('S51')
 s1, s2 = sent('S51', 1), sent('S51', 2)
 scene('S51', [
     ch('stella', **GUIDE, expr=[[0, 'thinking'], [at('almost 2 million'), 'worried'], [at('39 million'), 'sad']]),
-    tx('If Nothing Changes', 1150, 140, 76, 'lemon'),
-    dict(t='line', x=700, y=760, dx=900, dy=0, color='paper', w=5, at=at('If nothing', -0.2), secs=0.8),
+    tx('A Newer Study Looked Ahead', 1150, 140, 76, 'paper', until=c(s1 - 0.1)),
+    tx('If Nothing Changes', 1150, 140, 76, 'lemon', at=c(s1)),
+    dict(t='paper', x=1150, y=520, w=380, h=480, title='Forecast to 2050', lines=5, tilt=3, at=c(0.2), until=at('1.14', -0.5),
+         morphKey=key('tall', 'paper', 380, 480)),
+    dict(t='line', x=700, y=760, dx=900, dy=0, color='paper', w=5, at=at('1.14', -0.6), secs=0.8),
     dict(t='x013_col', x=900, y=760, w=200, h=[[at('1.14', -0.2), 0], [at('1.14', 0.8), 200]], color='tangerine', at=at('1.14', -0.2), morphKey=key('tall', 'tangerine', 200, 200)),
     tx('2021: 1.14 Million', 900, 840, 46, 'paper', at=at('1.14')),
     dict(t='x013_col', x=1400, y=760, w=200, h=[[at('almost 2 million', -0.2), 0], [at('almost 2 million', 0.9), 340]], color='red', at=at('almost 2 million', -0.2), morphKey=key('tall', 'red', 200, 340)),
@@ -1011,7 +1017,7 @@ scene('S60', [
     germ(1300, 440, 100, 'tangerine', capped=[[at('resisted', -0.3), 0], [at('resisted', 0.8), 1]], at=at('Acinetobacter', -0.4), ident='acin'),
     tx('Acinetobacter Baumannii', 1300, 140, 66, 'lemon', at=at('Acinetobacter')),
     *[pill(1000 + i * 150, 680, 44, color=COLS[i], dead=[[at('almost every drug', 0.1 * i), 0], [at('almost every drug', 0.1 * i + 0.5), 1]], at=at('resisted', -0.2), until=at('coma', -0.3)) for i in range(5)],
-    dict(t='x013_bed', x=600, y=780, s=1.2, ident='bed', at=c(s2 + 0.3), morphKey=key('pill', 'cobalt', 620, 190)),
+    dict(t='x013_bed', x=760, y=780, s=1.2, ident='bed', at=c(s2 + 0.3), morphKey=key('pill', 'cobalt', 620, 190)),
     tx('In a Coma for Most of Two Months', 1300, 700, 56, 'red', at=c(s2 + 0.2)),
     cap('UC San Diego Health; Strathdee and Patterson, The Perfect Predator', at=c(s1)),
 ])
@@ -1020,17 +1026,17 @@ scene('S60', [
 c, at = cw('S61')
 s = [sent('S61', k) for k in range(5)]
 scene('S61', [
-    dict(t='x013_bed', x=600, y=780, s=1.2, ident='bed', morphKey=key('pill', 'cobalt', 620, 190)),
+    dict(t='x013_bed', x=760, y=780, s=1.2, ident='bed', morphKey=key('pill', 'cobalt', 620, 190)),
     ch('kiki', 300, 950, 330, [[0, 'worried'], [at('pushed'), 'proud'], [c(s[4]), 'excited']], hat=False, wear=STEFF(), at=at('Steffanie', -0.4)),
     name_tag('Steffanie Strathdee, His Wife', 300, 1010, at=at('Steffanie', 0.3)),
     tx('An Experimental Idea: Phages', 1250, 140, 66, 'lemon', at=at('phages')),
     germ(1350, 560, 110, 'tangerine', capped=1, dead=[[c(s[3]), 0], [c(s[3] + 2.5), 1]], ident='acin'),
     dict(t='x013_phage', x=[[at('Phages are', -0.3), 1800], [c(s[3]), 1500]], y=[[at('Phages are', -0.3), 250], [c(s[3]), 380]], s=150,
          land=[[c(s[3]), 0], [c(s[3] + 0.8), 1]], inject=[[c(s[3] + 0.8), 0], [c(s[3] + 2.0), 1]], rot=-30, at=at('Phages are', -0.3)),
-    tx('Viruses That Infect Only Bacteria', 1250, 880, 54, 'aqua', at=at('only bacteria'), until=c(s[3])),
-    chips(['US Navy Lab', 'Universities', 'A Company'], 1250, 880, on_at([at('Navy'), at('Navy', 0.6), at('hunted')]), gap=400, color='paper', size=42, at=c(s[3])),
-    thing('pipe', 1700, 760, 220, at=at('sewage', -0.3)),
-    tx('Some From Sewage', 1700, 930, 50, 'aqua', at=at('sewage')),
+    tx('Viruses That Infect Only Bacteria', 1100, 260, 54, 'aqua', at=at('only bacteria'), until=c(s[3])),
+    chips(['US Navy Lab', 'Universities', 'A Company'], 1640, 560, on_at([at('Navy'), at('Navy', 0.6), at('hunted')]), vertical=True, gap=95, color='paper', size=42, at=c(s[3]), until=at('sewage', -0.4)),
+    thing('pipe', 1500, 700, 220, at=at('sewage', -0.3)),
+    tx('Some From Sewage', 1500, 880, 50, 'aqua', at=at('sewage')),
     cap('UC San Diego Health; Schooley et al. 2017', at=c(s[1])),
 ])
 
@@ -1038,14 +1044,14 @@ scene('S61', [
 c, at = cw('S62')
 s1, s2 = sent('S62', 1), sent('S62', 2)
 scene('S62', [
-    dict(t='x013_bed', x=600, y=780, s=1.2, ident='bed', morphKey=key('pill', 'cobalt', 620, 190)),
+    dict(t='x013_bed', x=760, y=780, s=1.2, ident='bed', morphKey=key('pill', 'cobalt', 620, 190)),
     ch('kiki', 300, 950, 330, [[0, 'worried'], [at('woke up'), 'love']], hat=False, wear=STEFF()),
-    ch('reggie', 700, 950, 360, [[0, 'neutral'], [at('woke up', 0.3), 'happy'], [c(s1), 'excited']], hat=False, wear=TOM(), at=at('woke up', -0.4), entrance='peek',
+    ch('reggie', 1180, 950, 360, [[0, 'neutral'], [at('woke up', 0.3), 'happy'], [c(s1), 'excited']], hat=False, wear=TOM(), at=at('woke up', -0.4), entrance='peek',
        sfx=[[at('woke up'), 'rise', 3]]),
-    dict(t='flip', x=1350, y=380, s=280, head='With Phages', color='aqua', pages=[[0, 'Day 1'], [at('three days', -0.6), 'Day 2'], [at('three days'), 'Day 3']]),
+    dict(t='flip', x=1500, y=400, s=280, head='With Phages', color='aqua', pages=[[0, 'Day 1'], [at('three days', -0.6), 'Day 2'], [at('three days'), 'Day 3']]),
     tx('He Woke Up', 1350, 140, 80, 'aqua', at=at('woke up'), until=at('more than one way', -0.2)),
-    dict(t='sign', x=1650, y=860, s='Home: August 2016', color='aqua', w=420, h=110, at=at('went home', -0.4)),
-    badge(1350, 640, at=at('experimental'), s='experimental'),
+    dict(t='sign', x=1700, y=860, s='Home: August 2016', color='aqua', w=380, h=110, at=at('went home', -0.4)),
+    badge(1180, 420, at=at('experimental'), s='experimental'),
     tx('More Than One Way to Kill a Bacterium', 1150, 140, 60, 'lemon', at=at('more than one way')),
 ])
 
@@ -1139,7 +1145,7 @@ for i, (label, word) in enumerate(items):
     els += [dict(t='rect', x=1150, y=y, w=1080, h=110, rx=55, fill='grid', stroke='aqua', sw=4, at=at(word, -0.3)),
             dict(t='circle', x=680, y=y, r=34, fill='aqua', at=at(word, -0.1)),
             tx(label, 1190, y, 48, 'paper', at=at(word))]
-els += [thing('soap', 1760, 770, 150, at=at('wash your hands', -0.2)),
+els += [thing('soap', 1800, 770, 140, at=at('wash your hands', -0.2)),
         tx('It Works', 1150, 890, 60, 'aqua', at=at('It works')),
         cap('WHO fact sheet, Antimicrobial Resistance', at=c(0.5))]
 scene('S68', els)
@@ -1175,4 +1181,29 @@ scene('S70', [
     tx('Keep Asking the Big Questions', 960, 490, 60, 'aqua', at=at('keep asking')),
 ], bg='grid')
 
+
+def _span(a, u):
+    return (a, u if u is not None else 1.0)
+
+
+def caps_clear_of_name_tags():
+    """The source caption sits bottom left at y 1000, where the name tags of cast on the left also sit.
+    Slide each caption right until it clears every name tag on screen at the same time."""
+    for sc in SK.S:
+        tags = [e for e in sc['els'] if e.get('t') == 'text' and e.get('bg') == 'lemon']
+        for cp in [e for e in sc['els'] if e.get('t') == 'cap']:
+            ca, cu = _span(cp.get('at', 0), cp.get('until'))
+            live = [e for e in tags if e.get('at', 0) < cu and (e.get('until') or 1.0) > ca]
+            spans = [(e['x'] - len(e['s']) * 10 - 30, e['x'] + len(e['s']) * 10 + 30) for e in live]
+            wid = len(cp['s']) * 13
+            for x in [60] + list(range(100, 1900, 40)):
+                if x + wid > 1860: break
+                if all(x + wid < a or x > b for a, b in spans):
+                    cp['x'] = x
+                    break
+            else:
+                print('caption could not clear name tags in', sc['id'])
+
+
+caps_clear_of_name_tags()
 finish()
