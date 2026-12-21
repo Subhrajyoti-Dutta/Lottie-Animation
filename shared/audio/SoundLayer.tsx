@@ -226,7 +226,10 @@ const speechCurve = (timing: Timing, fps: number) => {
 export const SoundLayer: React.FC<{
   scenes: SceneData[]; slots: SceneSlot[]; timing: Timing; fps: number; total: number;
   music: Record<number, MusicName>; cardCues?: Cue[];
-}> = ({ scenes, slots, timing, fps, total, music, cardCues = [] }) => {
+  /** real frames per frame of `fps` (2 when 30 fps cue data plays in a 60 fps render) */
+  k?: number;
+}> = ({ scenes, slots, timing, fps, total, music, cardCues = [], k = 1 }) => {
+  const R = (x: number) => Math.round(x * k);
   const byId = Object.fromEntries(scenes.map((s) => [s.id, s]));
   const cues = mix([...slots.flatMap((sl) => (byId[sl.id] ? sceneCues(byId[sl.id], sl, fps) : [])), ...cardCues], fps);
   const talk = speechCurve(timing, fps);
@@ -242,11 +245,12 @@ export const SoundLayer: React.FC<{
         const name = music[c];
         if (!name) return null;
         return (
-          <Sequence key={'m' + c} from={from} durationInFrames={to - from} name={'music ' + name}>
-            <Audio loop src={staticFile(`music/${name}.wav`)} volume={(f) => {
+          <Sequence key={'m' + c} from={R(from)} durationInFrames={R(to) - R(from)} name={'music ' + name}>
+            <Audio loop src={staticFile(`music/${name}.wav`)} volume={(fr) => {
+              const f = fr / k;
               const edge = interpolate(f, [0, fadeF, to - from - fadeF, to - from], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-              const k = talk(from + f);
-              return edge * (MUSIC_IN_GAPS + (MUSIC_UNDER_VOICE - MUSIC_IN_GAPS) * k);
+              const v = talk(from + f);
+              return edge * (MUSIC_IN_GAPS + (MUSIC_UNDER_VOICE - MUSIC_IN_GAPS) * v);
             }} />
           </Sequence>
         );
@@ -255,8 +259,9 @@ export const SoundLayer: React.FC<{
         const g = c.gain;
         const len = c.len ?? Math.round(4.5 * fps);
         return (
-          <Sequence key={'s' + i} from={c.frame} durationInFrames={len} name={c.sfx}>
-            <Audio src={staticFile(`sfx/${c.sfx}.wav`)} loop={c.sfx === 'rumble_loop'} volume={(f) => {
+          <Sequence key={'s' + i} from={R(c.frame)} durationInFrames={R(len)} name={c.sfx}>
+            <Audio src={staticFile(`sfx/${c.sfx}.wav`)} loop={c.sfx === 'rumble_loop'} volume={(fr) => {
+              const f = fr / k;
               const duck = 1 - 0.35 * talk(c.frame + f);
               const edge = c.sfx === 'rumble_loop' ? interpolate(f, [0, 20, len - 20, len], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1;
               return g * duck * edge;

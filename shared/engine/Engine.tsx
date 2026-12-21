@@ -2,7 +2,8 @@
 // Times inside a scene are fractions (0..1) of the scene's length, so a
 // scene keeps working when the narration is re-recorded with another voice.
 import React from 'react';
-import { interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
+import { interpolate, spring, Easing } from 'remotion';
+import { BASE_FPS, useBaseFrame } from './time';
 import { C, col } from '../brand/palette';
 import { Character } from '../characters/Character';
 import { blendArms, blendExpr, blendExprState, blendMotion, blinkAt, ease as easeK, lookAround, mixArms, motion as rigMotion } from '../motions/rig';
@@ -130,10 +131,11 @@ export const sceneLens = (data: SceneData, p: number) => (data.lens ? kf(data.le
  * ownBg / ownCamera: false when the video draws one continuous background and camera itself.
  */
 export const Scene: React.FC<{ data: SceneData; durationInFrames: number; len?: number; t0?: number; startAt?: number; carryIn?: boolean[]; carryOut?: boolean[]; morph?: (Morph | undefined)[]; ownBg?: boolean; ownCamera?: boolean; enterDelay?: number[]; exitDelay?: number[]; anchorIn?: number; anchorOut?: number }> = ({ data, durationInFrames: total, len, t0 = 0, startAt = 0, carryIn, carryOut, morph, ownBg = true, ownCamera = true, enterDelay, exitDelay, anchorIn = -1, anchorOut = -1 }) => {
-  const frame = useCurrentFrame() - startAt;
+  // all frame numbers here are base (30 fps) frames, see time.ts
+  const frame = useBaseFrame() - startAt;
   const durationInFrames = Math.max(1, (len ?? total) - startAt);
   const overlap = (len ?? total) < total;
-  const { fps } = useVideoConfig();
+  const fps = BASE_FPS;
   const p = Math.max(0, Math.min(1, frame / Math.max(1, durationInFrames - 1)));
   const t = t0 + (frame + startAt) / fps;
   const lens = sceneLens(data, p);

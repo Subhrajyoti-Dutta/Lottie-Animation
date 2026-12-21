@@ -1,7 +1,8 @@
 // Video 001: scenes.json (visuals) + narration/timing.json (from tools/narrate).
 // Subtitles are NOT burned in; upload narrate's subtitles.srt separately.
 import React from 'react';
-import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Sequence, interpolate, staticFile } from 'remotion';
+import { BASE_FPS, useBaseFrame, useK, toReal } from '../../shared/engine/time';
 import { Scene, SceneData, continuity, camera, sceneLens, OVERLAP_FRAMES as XF } from '../../shared/engine/Engine';
 import { Background } from '../../shared/engine/primitives';
 import { MorphBridge, planTransition, EXIT_STAGGER, ENTER_STAGGER, T_LEN, T_MORPH_END } from '../../shared/engine/transitions';
@@ -10,7 +11,10 @@ import { SoundLayer, MusicName, Cue } from '../../shared/audio/SoundLayer';
 import scenes from './scenes.json';
 import timing from './narration/timing.json';
 
-export const FPS = 30;
+/** Base clock: every frame number in this file is a 30 fps frame (see shared/engine/time.ts). */
+export const FPS = BASE_FPS;
+/** Frame rates a composition may run at (30 = drafts, 60 = finals). */
+export const FINAL_FPS = 60;
 
 type Para = { scene: string; start: number; end: number; chapter: number };
 type Chap = { title: string; start: number; end: number };
@@ -34,7 +38,7 @@ export const layout = () => {
 /** Frames the chapter card covers before the scene starts. */
 const cardLen = (speechAt: number) => Math.max(45, speechAt) + 4;
 
-export const totalFrames = () => Math.round(T.duration * FPS);
+export const totalFrames = (fps: number = FPS) => Math.round(T.duration * fps);
 
 /** Music bed per chapter (index from 0): mood follows the story. */
 const MUSIC: Record<number, MusicName> = {
@@ -57,7 +61,7 @@ const startAtOf = (l: ReturnType<typeof layout>[number]) => (l.firstOfChapter &&
  * look fades in over the old one.
  */
 const BackgroundTrack: React.FC<{ L: ReturnType<typeof layout> }> = ({ L }) => {
-  const frame = useCurrentFrame();
+  const frame = useBaseFrame();
   const t = frame / FPS;
   let i = L.findIndex((l) => frame >= l.from && frame < l.from + l.len);
   if (i < 0) i = L.length - 1;
@@ -80,12 +84,14 @@ const BackgroundTrack: React.FC<{ L: ReturnType<typeof layout> }> = ({ L }) => {
 
 /** Everything under one slow camera that runs on the video's clock (no jumps at cuts). */
 const CameraRig: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const frame = useCurrentFrame();
+  const frame = useBaseFrame();
   return <AbsoluteFill style={{ transform: camera(frame / FPS), transformOrigin: '50% 45%' }}>{children}</AbsoluteFill>;
 };
 
 export const BlackHole001: React.FC = () => {
   const L = layout();
+  const K = useK();
+  const R = (x: number) => toReal(x, K);
   return (
     <AbsoluteFill style={{ backgroundColor: '#0F1630', overflow: 'hidden' }}>
      <CameraRig>
@@ -114,13 +120,13 @@ export const BlackHole001: React.FC = () => {
         const seqLen = l.len + (nextInChapter ? T_LEN : 0);
         return (
           <React.Fragment key={l.id}>
-            <Sequence from={l.from} durationInFrames={seqLen} name={l.id}>
+            <Sequence from={R(l.from)} durationInFrames={R(l.from + seqLen) - R(l.from)} name={l.id}>
               <Scene data={cur} durationInFrames={seqLen} len={l.len} t0={l.from / FPS} startAt={startAtOf(l)}
                 carryIn={c.carryIn} carryOut={c.carryOut} morph={c.morph} ownBg={false} ownCamera={false}
                 enterDelay={enterDelay} exitDelay={exitDelay} anchorIn={pin.anchorIn} anchorOut={pout?.anchorOut ?? -1} />
             </Sequence>
             {pin.from && pin.to && (
-              <Sequence from={l.from} durationInFrames={T_LEN} name={'morph ' + l.id}>
+              <Sequence from={R(l.from)} durationInFrames={R(l.from + T_LEN) - R(l.from)} name={'morph ' + l.id}>
                 <MorphBridge from={pin.from} to={pin.to} />
               </Sequence>
             )}
@@ -132,13 +138,13 @@ export const BlackHole001: React.FC = () => {
         const first = L.find((l) => l.chapter === i)!;
         const end = i + 1 < T.chapters.length ? L.find((l) => l.chapter === i + 1)!.from : totalFrames();
         return (
-          <Sequence key={'c' + i} from={first.from} durationInFrames={end - first.from} name={'chapter ' + (i + 1)}>
+          <Sequence key={'c' + i} from={R(first.from)} durationInFrames={R(end) - R(first.from)} name={'chapter ' + (i + 1)}>
             <ChapterCard title={c.title} cardFrames={i === 0 ? 0 : Math.max(45, first.speechAt)} />
           </Sequence>
         );
       })}
       <SoundLayer scenes={scenes as SceneData[]} slots={L.map((l) => ({ ...l, startAt: l.firstOfChapter && l.chapter > 0 ? cardLen(l.speechAt) : 0 }))}
-        timing={T as any} fps={FPS} total={totalFrames()} music={MUSIC} cardCues={cardCues(L)} />
+        timing={T as any} fps={FPS} total={totalFrames()} music={MUSIC} cardCues={cardCues(L)} k={K} />
       <Audio src={staticFile('001/narration.wav')} />
     </AbsoluteFill>
   );
@@ -155,8 +161,11 @@ export const chapterRanges = () => {
 };
 
 /** One chapter of the video, starting at frame 0. */
-export const BlackHole001Chapter: React.FC<{ from: number }> = ({ from }) => (
-  <Sequence from={-from}>
-    <BlackHole001 />
-  </Sequence>
-);
+export const BlackHole001Chapter: React.FC<{ from: number }> = ({ from }) => {
+  const K = useK();
+  return (
+    <Sequence from={-toReal(from, K)}>
+      <BlackHole001 />
+    </Sequence>
+  );
+};

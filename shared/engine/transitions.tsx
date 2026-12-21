@@ -12,7 +12,8 @@
 // The transition sits in the pause before the next paragraph, so big changes happen while
 // the narrator is silent.
 import React from 'react';
-import { Easing, interpolate, useCurrentFrame } from 'remotion';
+import { Easing, interpolate } from 'remotion';
+import { useBaseFrame } from './time';
 import { C, col } from '../brand/palette';
 import type { El, SceneData } from './Engine';
 
@@ -227,7 +228,7 @@ const mixHex = (a: string, b: string, m: number) => {
 
 /** The flat key shape that carries the eye from one scene into the next. */
 export const MorphBridge: React.FC<{ from: Key; to: Key }> = ({ from, to }) => {
-  const f = useCurrentFrame();
+  const f = useBaseFrame();
   const m = interpolate(f, [T_MORPH_START, T_MORPH_END], [0, 1], { ...clamp, easing: easeIO });
   const op = Math.min(
     interpolate(f, [0, T_ANCHOR_OUT], [0, 1], { ...clamp, easing: easeIO }),

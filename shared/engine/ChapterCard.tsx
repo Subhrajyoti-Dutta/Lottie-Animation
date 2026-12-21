@@ -1,7 +1,8 @@
 // Chapter title card that morphs into a small corner label for the rest of
 // the chapter (a morph, not a crossfade).
 import React from 'react';
-import { interpolate, useCurrentFrame, Easing } from 'remotion';
+import { interpolate, Easing } from 'remotion';
+import { useBaseFrame } from './time';
 import { C } from '../brand/palette';
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
@@ -13,7 +14,7 @@ const split = (t: string) => {
 };
 
 export const ChapterCard: React.FC<{ title: string; cardFrames: number }> = ({ title, cardFrames }) => {
-  const f = useCurrentFrame();
+  const f = useBaseFrame();
   const [num, name] = split(title);
   // 0 = full card, 1 = corner label
   const m = cardFrames === 0 ? 1 : interpolate(f, [cardFrames - 26, cardFrames + 18], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
