@@ -102,15 +102,49 @@ def load_config(path: Path | None) -> dict:
     return _merge(DEFAULTS, user)
 
 
-def load_pronunciations(path: Path | None) -> tuple[dict[str, str], dict[str, str]]:
-    """Return (case_sensitive, case_insensitive) maps."""
-    if path is None:
-        return {}, {}
-    with open(path, "rb") as f:
-        data = tomllib.load(f)
-    words = {str(k): str(v) for k, v in data.get("words", {}).items()}
-    icase = {str(k): str(v) for k, v in data.get("words_ignore_case", {}).items()}
-    return words, icase
+def pronunciation_files(script_path: Path | None, explicit: Path | None) -> list[Path]:
+    """The shared dictionary (tools/narrate/pronunciation.toml, used by every video)
+    plus the one for this script (explicit, or next to the script). Later files win."""
+    files: list[Path] = []
+    shared = PACKAGE_ROOT / "pronunciation.toml"
+    if shared.is_file():
+        files.append(shared)
+    own = find_file("pronunciation.toml", script_path, explicit)
+    if own is not None and own.resolve() not in [f.resolve() for f in files]:
+        files.append(own)
+    return files
+
+
+def load_reviewed(paths: list[Path]) -> set[str]:
+    """Words checked by ear and fine as they are (top-level `reviewed = [...]`)."""
+    out: set[str] = set()
+    for path in paths:
+        with open(path, "rb") as f:
+            out.update(str(w) for w in tomllib.load(f).get("reviewed", []))
+    return out
+
+
+def load_pronunciations(paths: Path | list[Path] | None
+                        ) -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
+    """Return (words, words_ignore_case, words_exact), merged over all files.
+
+    [words] and [words_ignore_case] match whole words, any capitals.
+    [words_exact] only matches the same capitals.
+    """
+    if paths is None:
+        return {}, {}, {}
+    if isinstance(paths, Path):
+        paths = [paths]
+    words: dict[str, str] = {}
+    icase: dict[str, str] = {}
+    exact: dict[str, str] = {}
+    for path in paths:
+        with open(path, "rb") as f:
+            data = tomllib.load(f)
+        words.update({str(k): str(v) for k, v in data.get("words", {}).items()})
+        icase.update({str(k): str(v) for k, v in data.get("words_ignore_case", {}).items()})
+        exact.update({str(k): str(v) for k, v in data.get("words_exact", {}).items()})
+    return words, icase, exact
 
 
 def enhance_paths() -> tuple[Path | None, Path | None]:

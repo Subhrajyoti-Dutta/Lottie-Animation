@@ -14,6 +14,8 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
+# --scan (word list) and --whisper / --check (speech-to-text check)
+check = ["wordfreq>=3", "faster-whisper>=1"]
 
 [project.scripts]
 narrate = "narrate.cli:main"

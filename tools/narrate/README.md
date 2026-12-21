@@ -105,21 +105,51 @@ insert silence at the quietest point between the two sentences.
 
 ## Pronunciation
 
-`pronunciation.toml` maps hard names to respellings the English voice reads
-correctly. Only the TTS text changes: subtitles and `timing.json` keep the
-real spelling. Matching is whole-word and case-sensitive (use
-`[words_ignore_case]` otherwise); possessives work.
+Edge TTS's free endpoint ignores custom SSML (`<phoneme>`, `<sub>`, lexicons),
+so narrate fixes the **text**, not the voice. `pronunciation.toml` maps a real
+word to a respelling in plain English sounds. Only the text sent to the voice
+changes: the script, subtitles and `timing.json` keep the real spelling.
+
+Two dictionaries are loaded and merged: the shared one in
+`tools/narrate/pronunciation.toml` (fixes carry over to every video) and the
+video's own `pronunciation.toml` next to its script (its entries win).
+Matching is whole-word, any capitals, longest phrases first; possessives work.
 
 ```toml
-[words]
-"Gödel" = "GER-dul"
-"Riemann" = "REE-mahn"
+reviewed = ["Stella", "Kiki"]   # checked by ear, fine as written: --scan skips them
+
+[words]                          # any capitals
+"spaghettification" = "spa-getti-fih-KAY-shun"
+"Schwarzschild" = "SHVARTS-shilt"
+
+[words_exact]                    # only these exact capitals
+"Bo" = "Boh"
 ```
 
-Run `--dry-run` to see every substitution, then listen to a draft and adjust.
-narrate looks for `voice.toml` and `pronunciation.toml` next to the script
-first, then in the current folder, then in `tools/narrate/`, so a video can
-have its own list.
+Hyphens split syllables and capitals mark the stress. If Brian spells a
+capital syllable out as letters or ignores it, try spaces instead of hyphens,
+or real words ("spa getty fication"). Names: the pronunciation in the person's
+own language.
+
+Workflow (needs `pip install -e '.[check]'` for the word list and Whisper):
+
+```bash
+narrate SCRIPT --scan                       # list names, coined and rare words, digits
+narrate SCRIPT --test-words --whisper       # one clip per flagged word + what Whisper heard
+narrate SCRIPT --test-words Gödel           # again after changing a respelling
+narrate SCRIPT --whisper                    # generate, then flag spots that differ from the script
+narrate --check path/to/draft/v3            # the Whisper check on an earlier run
+```
+
+`--scan` writes `<script>.narration/pronunciation-scan.md`. Test clips go to
+`<script>.narration/word-tests/vN/`. The Whisper check writes
+`whisper-check.md` into the run folder (numbers written as digits are not
+counted as errors). Clips are cached by their spoken text, so after a fix only
+the paragraphs that use that word are generated again. If a word still breaks,
+rephrase the sentence so the hard word is said once and then shortened
+("spaghettification, or stretching").
+
+`--dry-run` shows every substitution without making audio.
 
 ## Resemble Enhance (release only)
 

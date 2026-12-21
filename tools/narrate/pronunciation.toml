@@ -1,25 +1,51 @@
-# Hard names -> phonetic respellings for the TTS voice.
+# Shared pronunciation dictionary for every video (Edge TTS, en-US-BrianNeural).
 #
-# The respelling is what the voice reads. Subtitles and the timing JSON still
-# show the real spelling. Matching is whole-word and case-sensitive by
-# default, and possessives work ("Gödel's" -> "GER-dul's").
+# Each video can add its own videos/<video>/narration/pronunciation.toml; both
+# files are loaded and the video's entries win.
 #
-# Write respellings the way an English speaker would read them aloud
-# (Brian is an en-US voice). Hyphens and capitals help with stress.
-# Listen to a draft and adjust.
+# How it works: before text goes to the voice, each word here is swapped for
+# its respelling (whole word, any capitals, longest phrases first). The script,
+# subtitles and timing keep the REAL spelling. Only the voice hears this.
+#
+# How to write a respelling: plain English sounds, hyphens between syllables,
+# CAPITALS on the stressed syllable. If Brian ignores the capitals or spells a
+# capital syllable out as letters, try spaces instead of hyphens, or split it
+# into real words ("spa getty fication"). People's names: the pronunciation in
+# their own language.
+#
+# Workflow for a new script:
+#   narrate SCRIPT --scan                     list words the voice may get wrong
+#   narrate SCRIPT --test-words [--whisper]   one test clip per word, to listen to
+#   fix a respelling here, then --test-words WORD again until it sounds right
+#   narrate SCRIPT --whisper                  after generating, flag spots that differ
+# Only paragraphs whose spoken text changed are generated again (the rest come
+# from the cache).
+#
+# [words]        any capitals
+# [words_exact]  only these exact capitals (wins over [words])
+# reviewed       checked by ear and fine as written, so --scan skips them
+
+reviewed = []
 
 [words]
+# Physics terms
+"spaghettification" = "spa-getti-fih-KAY-shun"
+"Sagittarius" = "sadge-ih-TAIR-ee-us"
+"M87" = "M eighty-seven"
+"Gaia" = "GUY-uh"
+# People (their own language)
+"Schwarzschild" = "SHVARTS-shilt"
+"Gödel" = "GER-dull"
+"Godel" = "GER-dull"
 "Riemann" = "REE-mahn"
-"Gödel" = "GER-dul"
-"Godel" = "GER-dul"
 "Hilbert" = "HIL-bert"
 "Euler" = "OY-ler"
 "Poincaré" = "pwan-kah-RAY"
-"Schwarzschild" = "SHVARTS-shild"
 "Chandrasekhar" = "chun-druh-SAY-kar"
 "Penrose" = "PEN-rohz"
+"Hawking" = "HAW-king"
+# Other videos
 "Apophis" = "uh-POF-iss"
 "Toxoplasma" = "tox-oh-PLAZ-muh"
 
-# Optional: case-insensitive entries go here.
-[words_ignore_case]
+[words_exact]

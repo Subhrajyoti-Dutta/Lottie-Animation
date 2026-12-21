@@ -40,6 +40,19 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--rate", help="override the rate, e.g. -12%%")
     p.add_argument("--dry-run", action="store_true",
                    help="show paragraphs, sentences and respellings; make no audio")
+    p.add_argument("--scan", action="store_true",
+                   help="list words the voice may mispronounce (rare words, names, digits); "
+                        "make no audio")
+    p.add_argument("--test-words", nargs="*", metavar="WORD",
+                   help="make one short test clip per word (default: every flagged or "
+                        "respelled word in the script) to listen to")
+    p.add_argument("--whisper", action="store_true",
+                   help="after generating, transcribe with Whisper and list spots that "
+                        "differ from the script")
+    p.add_argument("--check", type=Path, metavar="RUN_DIR",
+                   help="run only the Whisper check on an earlier output folder")
+    p.add_argument("--whisper-model", default="small.en",
+                   help="Whisper model for --whisper/--check (default: small.en)")
     p.add_argument("--check-enhance", action="store_true",
                    help="check the Resemble Enhance venv and model, then exit")
     p.add_argument("--list-voices", action="store_true", help="list English Edge voices")
@@ -78,6 +91,9 @@ def main(argv: list[str] | None = None) -> int:
         from .tts.edge import list_voices
         print("\n".join(asyncio.run(list_voices())))
         return 0
+    if args.check is not None:
+        from .words import run_whisper_check
+        return run_whisper_check(args.check, args.whisper_model, log=log)[0]
     if args.script is None:
         build_parser().error("SCRIPT_FILE is required")
     if not args.script.is_file():
@@ -87,8 +103,9 @@ def main(argv: list[str] | None = None) -> int:
 
     cfg_path = C.find_file("voice.toml", args.script, args.config)
     cfg = C.load_config(cfg_path)
-    pron_path = C.find_file("pronunciation.toml", args.script, args.pronunciation)
-    pronounce = Pronouncer(*C.load_pronunciations(pron_path))
+    pron_paths = C.pronunciation_files(args.script, args.pronunciation)
+    pronounce = Pronouncer(*C.load_pronunciations(pron_paths))
+    pron_path = " + ".join(str(p) for p in pron_paths) or None
     if args.backend:
         cfg["tts"]["backend"] = args.backend
     if args.voice:
@@ -128,6 +145,42 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     out_root = args.out or args.script.resolve().parent / f"{args.script.stem}.narration"
+
+    if args.scan or args.test_words is not None:
+        from . import words as W
+        wl = W.WordList()
+        review, covered = W.scan(chapters, pronounce, wl, C.load_reviewed(pron_paths))
+        if args.scan:
+            text = W.scan_report(review, covered, pronounce, wl)
+            out_root.mkdir(parents=True, exist_ok=True)
+            (out_root / "pronunciation-scan.md").write_text(text, encoding="utf-8")
+            log(text)
+            log(f"Saved -> {(out_root / 'pronunciation-scan.md').resolve().as_uri()}")
+            if args.test_words is None:
+                return 0
+        targets = args.test_words or [f.word for f in review + covered]
+        backend = tts.get_backend(cfg["tts"]["backend"], cfg["tts"])
+        from .generate import ClipCache
+        tdir = next_version_dir(out_root / "word-tests")
+        log(f"Making {len(targets)} test clips ({cfg['tts']['voice']}, rate {cfg['tts']['rate']})...")
+        res = asyncio.run(W.make_word_tests(targets, chapters, pronounce,
+                                            ClipCache(out_root / ".cache" / "tts", backend), tdir,
+                                            int(cfg["tts"].get("retries", 3)), log=log))
+        (tdir / "word-tests.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
+        if args.whisper:
+            run, engine = W.load_whisper(args.whisper_model)
+            if run is None:
+                log("Whisper is not installed (pip install faster-whisper); skipping the check.")
+            else:
+                for r in res:
+                    r["whisper_heard"] = " ".join(w for _, _, w in run(tdir / r["file"])).strip()
+                    log(f"  {r['word']:<24} heard: {r['whisper_heard']}")
+                (tdir / "word-tests.json").write_text(json.dumps(res, indent=2, ensure_ascii=False),
+                                                      encoding="utf-8")
+        log(f"Test clips -> {tdir.resolve().as_uri()}")
+        log("Listen to each one. Fix a respelling in pronunciation.toml and run --test-words WORD again.")
+        return 0
+
     out = next_version_dir(out_root / mode)
     cache = out_root / ".cache"
     t0 = time.time()
@@ -199,6 +252,9 @@ def main(argv: list[str] | None = None) -> int:
             f"{c['clipped_samples']} clipped samples")
         for w in c["warnings"]:
             log(f"  WARNING ({name}): {w}")
+    if args.whisper:
+        from .words import run_whisper_check
+        run_whisper_check(out, args.whisper_model, log=log)
     return 0
 
 
