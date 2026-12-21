@@ -4,11 +4,14 @@
 reviewed = ["Tess", "Kiki", "Ollie", "Stella", "Reggie", "Bo", "Colossal", "Romulus", "Lamm", "Nikita", "hemoglobin", "marsupial", "ibex"]
 
 [words]
+# Numbers and caps
+"2030s" = "twenty-thirties"
+"late-2028" = "late twenty twenty-eight"
+"TIME magazine" = "Time magazine"
 # Places
 "Wrangel" = "rang-gull"
 "Giza" = "gee-zuh"
 "Pyrenean" = "pir-uh-nee-un"
-"Siberian" = "sigh-beer-ee-un"
 # Science words
 "Pleistocene" = "ply-stuh-seen"
 "pluripotent" = "ploor-ih-poe-tent"

@@ -1,1 +1,5 @@
-[]
+[
+ {"scene": "S51", "p": 0.66, "title": "Not a Mammoth?", "sub": "How many edits make one?", "color": "lemon", "titleY": 170},
+ {"scene": "S42", "p": 0.85, "title": "Woolly Mice Are Real", "sub": "Next: the mammoth?", "color": "lemon", "titleY": 170},
+ {"scene": "S05", "p": 0.9, "title": "Back by the 2030s?", "color": "lemon", "titleY": 170}
+]
