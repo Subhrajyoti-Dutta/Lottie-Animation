@@ -1,6 +1,6 @@
 # 009 Fall survival - status
 
-Phase: animation QA in the cloud (laptop offline). Next: copy files to the laptop, queue the final job.
+Phase: FINAL-READY (cloud QA done, pushed to main). Next: release narration + final render on the laptop (orchestrator queues it).
 Updated: 2026-12-21
 
 | Piece | State |
@@ -14,7 +14,7 @@ Updated: 2026-12-21
 | make_scenes.py | all 69 scenes, word-timed cues, keyframes de-tied |
 | index.ts / thumbs.json | music per chapter / 3 thumbnail frames |
 | UPLOAD.md / CREDITS.md | title pick, description, chapters (draft times), tags, checklist / credits |
-| QA | rounds 1-4 done (qa-log.md), round 5 (all chapters) running |
+| QA | 4 full rounds + 1 check in the cloud (qa-log.md); last full round 1 flag, fixed and re-checked (0 flags) |
 | final render | waiting for the laptop |
 
 Decisions made without the user (see review-notes.md): Natasha Richardson named and played by Kiki; outro points to 010; title as in the topic list.
