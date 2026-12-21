@@ -7,6 +7,6 @@ import thumbs from './thumbs.json';
 import './props';
 
 /** Music bed per chapter, index from 0: 'wonder' | 'tension' | 'mystery' | 'outro' (last chapter defaults to outro). */
-const music: Record<number, MusicName> = {};
+const music: Record<number, MusicName> = { 0: 'mystery', 1: 'wonder', 2: 'wonder', 3: 'wonder', 4: 'mystery', 5: 'mystery', 6: 'tension', 7: 'wonder', 8: 'tension', 9: 'wonder', 10: 'outro' };
 
 export const video = makeVideo({ id: '015', scenes: scenes as any, timing: timing as any, music, thumbs: thumbs as any });

@@ -1,1 +1,5 @@
-[]
+[
+  {"scene": "S66", "p": 0.97, "title": "We Sent Aliens This", "sub": "in 1974", "color": "lemon", "titleY": 860},
+  {"scene": "S02", "p": 0.85, "title": "Our Message to Aliens", "sub": "what it really said", "color": "lemon", "titleY": 900},
+  {"scene": "S40", "p": 0.75, "title": "Did Aliens Reply?", "color": "tangerine", "titleY": 880}
+]
