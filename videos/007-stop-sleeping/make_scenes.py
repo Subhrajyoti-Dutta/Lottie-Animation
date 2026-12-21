@@ -153,7 +153,7 @@ scene('S05', [
     dict(t='warn', x=1440, y=560, s=110, at=W('scariest part')),
     dict(t='flip', x=430, y=640, s=240, head='1963', pages=[[0, 'Day 11']], color='flamingo', at=W('eleven days', -0.6), until=W('It might be you')),
     dict(t='x007_crowd', x=960, y=880, n=9, gap=130, dim=[[W('six hours'), 0], [W('six hours', 1.6), 9]], at=W('It might be you')),
-    dict(t='sign', x=1600, y=GROUND, s='6 Hours\na Night', color='grape', w=260, h=130, pole=150, size=36, at=W('six hours')),
+    dict(t='sign', x=1720, y=GROUND, s='6 Hours\na Night', color='grape', w=260, h=130, pole=150, size=36, at=W('six hours')),
 ], bg='space')
 
 # =====================================================================================

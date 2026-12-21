@@ -85,6 +85,19 @@ Sheet review fixes:
   heading-only or empty stage). S70 crowd no longer runs off both edges.
 - Captions for the rat study now say 2002 (the paper in sources.md).
 
-## Round 4 (chapters 3-11)
+## Round 4 (chapters 3-11, 37 sheets, 1 flag)
 
-(in progress)
+- ch09 frame 2924 (S69): Monday bar colour still changed fast (23.4, down
+  from 40.9). Fixed: the blend now takes 0.9 s.
+- S64: corner Ollie overlapped the fourth sign: signs and groups moved left.
+
+## Round 5 (full pass, all 11 chapters, on main 6708463 engine)
+
+44 contact sheets, 64 scene-change strips, **0 flags**. Every sheet checked.
+One fix after it: S05 "6 Hours a Night" sign moved right, off the last crowd
+figure. Accepted as is (no pop, only pacing):
+- S04, S06: about 1 to 3 s with only a heading while the cast walks in.
+- S24: the study card and corner Ollie hold for about 8 s before the 100-car
+  grid appears on "seven hundred".
+- S66: the empty chart frame shows for about 5 s before the first line draws
+  on "Their sleepiness".

@@ -1,6 +1,6 @@
 # 007 Stop sleeping: status
 
-- Phase: C (animation QA in the cloud). D (final render) waits for the laptop.
+- Phase: final-ready (QA round 5: 0 flags). D (1080p60 final) is queued by the orchestrator when the laptop is back.
 - Script: narration/script.md v2, 75 scenes, 11 chapters, 2,545 words.
   Cloud draft narration: 19.5 min (Edge TTS Brian, no Enhance).
 - Animation: make_scenes.py + props.tsx (about 60 x007_* props), all 75 scenes
