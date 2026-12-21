@@ -32,6 +32,8 @@ reviewed = ["Hawking", "Physicists", "Interstellar", "Milky", "Suns", "Sagittari
 # Split into real words: Brian said "spagetify-kyshun" for the hyphen version.
 "spaghettification" = "spaghetti fication"
 "M87" = "M eighty-seven"
+# Said as one run it came out as "super-ass-of"; the hyphen keeps "massive" whole.
+"supermassive" = "super-massive"
 "Gaia" = "GUY-uh"
 # People (their own language). English names Brian already says well are left out.
 # German "sht". No capitals: Brian spelled "EYEN" out as letters.
