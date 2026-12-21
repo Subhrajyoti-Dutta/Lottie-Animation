@@ -715,17 +715,18 @@ scene('S39', [
 c = cue('S40')
 scene('S40', [
     tx('Something Has Changed', 960, 110, 76, 'lemon', at=c(0.2), until=c(15.4)),
-    dict(t='line', x=960, y=230, dx=0, dy=640, color='paper', w=4, secs=0.8, opacity=0.4, at=c(2.6), until=c(15.2)),
+    dict(t='line', x=960, y=230, dx=0, dy=640, color='paper', w=4, secs=0.8, opacity=0.4, at=c(-1.2), until=c(15.2)),
+    dict(t='burst', x=960, y=450, r=130, color='lemon', k=[[c(1.9), 0], [c(2.8), 1]], at=c(1.8), until=c(3.4), sfx=[[c(1.9), 'reveal', 3]]),
     tx('Outside', 200, 230, 56, 'aqua', at=c(3.5)),
     dict(t='compass', x=480, y=450, n=8, L=170, bend=0, at=c(8.3)),
-    dict(t='circle', x=480, y=450, r=24, fill='flamingo', at=c(3.7)),
+    dict(t='circle', x=480, y=450, r=24, fill='flamingo', at=c(-0.6)),
     dict(t='circle', x=480, y=790, r=42, fill='deep', stroke='paper', w=5, at=c(5.4)),
     tx('The Centre: A Place', 480, 880, 44, 'paper', at=c(6.2)),
     dict(t='flyer', kind='rocket', x=480, y=790, s=80, color='aqua', fadeEnd=True, at=c(8.9), enter='fade',
          pts=[(60, -20), (150, -60), (250, -90), (350, -110)], f=[[c(9.0), 0], [c(10.3), 1]], sfx=[[c(9.0), 'glide_up', 3]]),
     tx('Inside', 1720, 230, 56, 'red', at=c(10.5)),
     dict(t='compass', x=1440, y=450, n=8, L=170, to=90, bend=[[c(28.2), 0], [c(31.8), 1]], at=c(11.0), sfx=[[c(28.4), 'glide_down', 4]]),
-    dict(t='circle', x=1440, y=450, r=24, fill='flamingo', at=c(10.7)),
+    dict(t='circle', x=1440, y=450, r=24, fill='flamingo', at=c(-0.2)),
     dict(t='circle', x=1440, y=790, r=42, fill='deep', stroke='paper', w=5, at=c(11.0), until=c(26.2)),
     tx('Not a Place Any More', 1440, 880, 44, 'paper', at=c(11.4), until=c(13.2)),
     tx('A Moment in Your Future', 1440, 880, 44, 'lemon', at=c(13.6), until=c(24.4)),
@@ -964,7 +965,8 @@ scene('S53', [
 c = cue('S54')
 scene('S54', [
     tx('Putting It Back Together', 960, 110, 74, 'lemon', at=c(0.2), until=c(21.2)),
-    bh(960, 500, 120, lens=False, at=c(2.9), until=c(7.3)),
+    bh(960, 500, 120, lens=False, at=c(0.9), until=c(7.3)),
+    ch('stella', [[c(1.2), 220], [c(4.0), 500]], 480, 200, 'happy', helmet=True, hat=False, motion='float', at=c(1.2), until=c(7.3), id='s0'),
     tx('She Chose the Giant One', 960, 760, 52, 'paper', at=c(3.2), until=c(7.3)),
     tx('And Reached the Edge in One Piece', 960, 840, 46, 'aqua', at=c(5.1), until=c(7.3)),
     dict(t='line', x=960, y=300, dx=0, dy=590, color='paper', w=4, secs=0.9, opacity=0.5, at=c(7.4)),
