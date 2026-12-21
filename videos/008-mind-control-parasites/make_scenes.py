@@ -930,7 +930,7 @@ scene('S57', [
     P('fence', 1100, FY2, w=1300, k=[[w('dabbed'), 0], [w('around the'), 4]],
       smells=[dict(k='leopard', x=-480), dict(k='lion', x=-160), dict(k='tiger', x=160), dict(k='human', x=480)], at=w('dabbed', dt=-0.5)),
     # healthy chimps back away from the leopard smell (left end of the fence), the infected one walks towards it
-    ic('chimp', [[0, 1420], [w('Healthy chimps'), 1420], [after(w('Healthy chimps'), 1.4, 'S57'), 1760]], 950, 170, at=w('Healthy chimps', dt=-0.5), label='Healthy', lsize=38),
+    ic('chimp', [[0, 1500], [w('Healthy chimps'), 1500], [after(w('Healthy chimps'), 1.4, 'S57'), 1765]], 680, 200, at=w('Healthy chimps', dt=-0.5), label='Healthy', lsize=38),
     ollie([[0, 1250], [w('Infected chimps'), 1250], [after(w('Infected chimps'), 1.6, 'S57'), 760]], 1000, 'chimp', 300,
           [[0, 'neutral'], [w('lost that aversion'), 'love']], at=w('Infected chimps', dt=-0.6)),
     tx('Leopard Smell: Drawn In', 840, 300, 52, 'lemon', at=w('lost that aversion')),

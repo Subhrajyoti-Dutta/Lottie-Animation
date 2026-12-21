@@ -59,3 +59,8 @@ contact sheets (1 frame per second), the pop/snap detector, and scene-change str
 - S04->S05: the carried card circle had an opaque fill that covered the leaving cricket for one frame;
   the circle now has no fill, so the card's contents fade out inside it. Chapter 1: 0 flags.
 - Final state: 0 open flags except the accepted S64 counter.
+
+## Rounds 8-9 (newest shared engine on main, after rebase)
+- Rebuilt scenes.json with the newer scenekit (fixes "Level Two: A Schedule" and "CDC" capitals).
+- Round 8, all 13 chapters: only the accepted S64 counter flag. Sheets: S57 healthy chimp sat half off the
+  bottom edge (moved up beside the fence end, label inside the frame). Round 9 (chapter 10): 0 flags.

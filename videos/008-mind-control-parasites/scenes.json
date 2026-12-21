@@ -3663,7 +3663,7 @@
    },
    {
     "t": "text",
-    "s": "Level Two: a Schedule",
+    "s": "Level Two: A Schedule",
     "x": 640,
     "y": 150,
     "size": 88,
@@ -3749,7 +3749,7 @@
   "els": [
    {
     "t": "text",
-    "s": "Level Two: a Schedule",
+    "s": "Level Two: A Schedule",
     "x": 640,
     "y": 150,
     "size": 88,
@@ -11803,19 +11803,19 @@
     "x": [
      [
       0,
-      1420
+      1500
      ],
      [
       0.5368,
-      1420
+      1500
      ],
      [
       0.6052,
-      1760
+      1765
      ]
     ],
-    "y": 950,
-    "s": 170,
+    "y": 680,
+    "s": 200,
     "at": 0.5124,
     "label": "Healthy",
     "lsize": 38
@@ -13062,7 +13062,7 @@
    },
    {
     "t": "text",
-    "s": "Infected in the US (cdc Estimate)",
+    "s": "Infected in the US (CDC Estimate)",
     "x": 960,
     "y": 380,
     "size": 52,
