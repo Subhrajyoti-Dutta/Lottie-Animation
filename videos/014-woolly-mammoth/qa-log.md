@@ -40,3 +40,7 @@ Every contact sheet was viewed. Fixes:
 
 - 15 sheets, 21 strips, 0 flags. Stills checked for S63 and S66 after the last two tweaks.
 - Accepted (not changed): short 1 s gaps where a heading morphs into the next one; S65 opens with Kiki alone for about 3 s while the narrator introduces the tools.
+
+## Round 6 (chapters 4 and 7 on main 274897b: shared ids now pair only same-type elements)
+
+- 11 sheets, 18 strips, 0 flags. S30 -> S31 (DNA grid to dot field) and S59 -> S60 -> S61 (cross-section, snow field, cross-section) now exit and enter with the normal stagger; no one-frame swaps. scenes.json regenerated (shared title case now keeps "A" after a colon).
