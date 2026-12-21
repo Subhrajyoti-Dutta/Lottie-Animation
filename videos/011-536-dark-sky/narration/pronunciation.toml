@@ -3,7 +3,7 @@
 # Only the voice hears these; script and subtitles keep the real spelling.
 # Rules: plain lowercase sounds with hyphens, never capital syllables.
 # Names in their own language (Latin/Greek names in the usual English form).
-reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Constantinople", "Justinian", "Tambora", "McCormick", "Goths"]
+reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Constantinople", "Justinian", "Tambora", "McCormick", "Goths", "mildness", "underprepared", "Bluish", "Slavic-speaking", "Norse", "Scandinavia", "Celsius", "Volcanoes", "Empires", "Greenland", "Sulfur", "Antarctica", "Arabian", "Alps", "Alpine", "Hemisphere", "Salvador", "Unusually", "Iceland", "Arabia"]
 
 [words]
 # Greek historian, English form: pro-KOH-pee-us
