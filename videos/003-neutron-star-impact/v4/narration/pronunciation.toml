@@ -1,0 +1,18 @@
+# Video 003 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
+# is loaded too; entries here win. Subtitles keep the real spelling.
+# Lowercase sounds with hyphens only: Brian spells capital syllables as letters.
+reviewed = ["Stella", "Ollie", "Kiki", "Tess", "Bo", "Reggie", "Neptune", "Jupiter", "Cambridge", "Jocelyn"]
+
+[words]
+"RX J1856.5-3754" = "R X J eighteen fifty-six"
+"SGR 1806-20" = "S G R eighteen oh six, twenty"
+"LGM" = "L G M"
+"NICER" = "nicer"
+"Gliese" = "glee-zuh"
+"Roche" = "rosh"
+"magnetar" = "mag-neh-tar"
+"magnetars" = "mag-neh-tars"
+"joules" = "jools"
+"tonnes" = "tons"
+"pulsars" = "pul-sars"
+"pulsar" = "pul-sar"
