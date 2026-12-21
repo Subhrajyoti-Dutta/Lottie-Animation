@@ -25,17 +25,18 @@
 # [words_exact]  only these exact capitals (wins over [words])
 # reviewed       checked by ear and fine as written, so --scan skips them
 
-reviewed = []
+reviewed = ["Hawking", "Physicists", "Interstellar", "Milky", "Suns", "Sagittarius"]
 
 [words]
 # Physics terms
-"spaghettification" = "spa-getti-fih-KAY-shun"
-"Sagittarius" = "sadge-ih-TAIR-ee-us"
+# Split into real words: Brian said "spagetify-kyshun" for the hyphen version.
+"spaghettification" = "spaghetti fication"
 "M87" = "M eighty-seven"
 "Gaia" = "GUY-uh"
 # People (their own language). English names Brian already says well are left out.
-"Einstein" = "EYEN-shtine"
-"Schwarzschild" = "SHVARTS-shilt"
+# German "sht". No capitals: Brian spelled "EYEN" out as letters.
+"Einstein" = "Eyen-shtine"
+"Schwarzschild" = "Shvarts-shilt"
 "Gödel" = "GER-dull"
 "Godel" = "GER-dull"
 "Riemann" = "REE-mahn"

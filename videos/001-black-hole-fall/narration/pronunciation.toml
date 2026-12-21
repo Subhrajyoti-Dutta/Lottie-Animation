@@ -1,7 +1,7 @@
 # Video 001 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
 # is loaded too; entries here win. Subtitles keep the real spelling.
-reviewed = []
+reviewed = ["Kiki", "Tess", "Ollie", "Pancake", "Stella"]
 
 [words]
 "BH1" = "B H one"
-"Schnittman" = "SHNIT-mun"
+"Schnittman" = "Shnit-mun"
