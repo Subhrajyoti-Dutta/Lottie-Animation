@@ -144,11 +144,14 @@ export const Scene: React.FC<{ data: SceneData; durationInFrames: number; len?: 
   const t = t0 + (frame + startAt) / fps;
   const lens = sceneLens(data, p);
   // While the next scene starts (the tail), leaving pieces keep their depth against whatever carries over:
-  // pieces that sat under the topmost carried piece draw in the 'below' copy (under the next scene),
+  // pieces that sat mostly under carried pieces draw in the 'below' copy (under the next scene),
   // the rest in the 'above' copy (over it). Without a layer everything draws here (001, single renders).
   const tail = overlap && frame >= durationInFrames;
-  const topCarried = carryOut ? carryOut.lastIndexOf(true) : -1;
-  const isBelow = (i: number) => !carryOut?.[i] && i < topCarried;
+  // a leaving piece goes below when more carried pieces sat above it than below it (011 QA: a title between
+  // a carried veil and a carried character must stay above the veil)
+  const nCarried = carryOut ? carryOut.filter(Boolean).length : 0;
+  const carriedBelow = (i: number) => (carryOut ? carryOut.slice(0, i).filter(Boolean).length : 0);
+  const isBelow = (i: number) => !carryOut?.[i] && nCarried - carriedBelow(i) > carriedBelow(i);
   if (layer === 'below' && !tail) return null;
   const shown = (i: number) => (!tail || !layer ? true : layer === 'below' ? isBelow(i) : !isBelow(i));
   return (
