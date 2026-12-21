@@ -131,7 +131,7 @@ export const sceneLens = (data: SceneData, p: number) => (data.lens ? kf(data.le
  * t0: the video clock (seconds) at the Sequence start, so motion and stars never jump.
  * ownBg / ownCamera: false when the video draws one continuous background and camera itself.
  */
-export const Scene: React.FC<{ data: SceneData; durationInFrames: number; len?: number; t0?: number; startAt?: number; carryIn?: boolean[]; carryOut?: boolean[]; morph?: (Morph | undefined)[]; ownBg?: boolean; ownCamera?: boolean; enterDelay?: number[]; exitDelay?: number[]; anchorIn?: number; anchorOut?: number }> = ({ data, durationInFrames: total, len, t0 = 0, startAt = 0, carryIn, carryOut, morph, ownBg = true, ownCamera = true, enterDelay, exitDelay, anchorIn = -1, anchorOut = -1 }) => {
+export const Scene: React.FC<{ data: SceneData; durationInFrames: number; len?: number; t0?: number; startAt?: number; carryIn?: boolean[]; carryOut?: boolean[]; morph?: (Morph | undefined)[]; ownBg?: boolean; ownCamera?: boolean; enterDelay?: number[]; exitDelay?: number[]; anchorIn?: number; anchorOut?: number; layer?: 'above' | 'below' }> = ({ data, durationInFrames: total, len, t0 = 0, startAt = 0, carryIn, carryOut, morph, ownBg = true, ownCamera = true, enterDelay, exitDelay, anchorIn = -1, anchorOut = -1, layer }) => {
   // all frame numbers here are base (30 fps) frames, see time.ts
   const frame = useBaseFrame() - startAt;
   const durationInFrames = Math.max(1, (len ?? total) - startAt);
@@ -140,11 +140,19 @@ export const Scene: React.FC<{ data: SceneData; durationInFrames: number; len?: 
   const p = Math.max(0, Math.min(1, frame / Math.max(1, durationInFrames - 1)));
   const t = t0 + (frame + startAt) / fps;
   const lens = sceneLens(data, p);
+  // While the next scene starts (the tail), leaving pieces keep their depth against whatever carries over:
+  // pieces that sat under the topmost carried piece draw in the 'below' copy (under the next scene),
+  // the rest in the 'above' copy (over it). Without a layer everything draws here (001, single renders).
+  const tail = overlap && frame >= durationInFrames;
+  const topCarried = carryOut ? carryOut.lastIndexOf(true) : -1;
+  const isBelow = (i: number) => !carryOut?.[i] && i < topCarried;
+  if (layer === 'below' && !tail) return null;
+  const shown = (i: number) => (!tail || !layer ? true : layer === 'below' ? isBelow(i) : !isBelow(i));
   return (
     <div style={{ position: 'absolute', width: W, height: H, overflow: 'hidden' }}>
      <div style={{ position: 'absolute', width: W, height: H, transform: ownCamera ? camera(t) : undefined, transformOrigin: '50% 45%' }}>
       {ownBg && <Background t={t} stars={data.bg === 'space'} lens={lens} lensX={data.lensAt?.[0]} lensY={data.lensAt?.[1]} />}
-      {frame >= 0 && data.els.map((el, i) => (
+      {frame >= 0 && data.els.map((el, i) => !shown(i) ? null : (
         <Element key={i} el={el} p={p} t={t} frame={frame} fps={fps} dur={durationInFrames} idx={i} carryIn={!!carryIn?.[i]} carryOut={!!carryOut?.[i]} morph={morph?.[i]} overlap={overlap} enterDelay={enterDelay?.[i] ?? 0} exitDelay={exitDelay?.[i] ?? 0} anchor={i === anchorIn ? 'in' : i === anchorOut ? 'out' : undefined} />
       ))}
      </div>

@@ -147,13 +147,21 @@ const Full: React.FC = () => {
           <React.Fragment key={l.id}>
             {/* the older scene sits ABOVE the newer one: during the overlap it only holds its fading, leaving
                 pieces, which must not be covered at once by a carried panel or veil in the new scene (011 QA) */}
-            <Sequence from={R(l.from)} durationInFrames={R(l.from + seqLen) - R(l.from)} name={l.id} style={{ zIndex: 1 + L.length - i }}>
+            <Sequence from={R(l.from)} durationInFrames={R(l.from + seqLen) - R(l.from)} name={l.id} style={{ zIndex: 2 * (L.length - i) + 2 }}>
               <Scene data={cur} durationInFrames={seqLen} len={l.len} t0={l.from / FPS} startAt={startAtOf(l)}
                 carryIn={c.carryIn} carryOut={c.carryOut} morph={c.morph} ownBg={false} ownCamera={false}
-                enterDelay={enterDelay} exitDelay={exitDelay} anchorIn={pin.anchorIn} anchorOut={pout?.anchorOut ?? -1} />
+                enterDelay={enterDelay} exitDelay={exitDelay} anchorIn={pin.anchorIn} anchorOut={pout?.anchorOut ?? -1} layer="above" />
             </Sequence>
+            {nextInChapter && (
+              // leaving pieces that sat under a carried piece go under the next scene (011 QA)
+              <Sequence from={R(l.from)} durationInFrames={R(l.from + seqLen) - R(l.from)} name={l.id + ' (under next)'} style={{ zIndex: 2 * (L.length - i) - 1 }}>
+                <Scene data={cur} durationInFrames={seqLen} len={l.len} t0={l.from / FPS} startAt={startAtOf(l)}
+                  carryIn={c.carryIn} carryOut={c.carryOut} morph={c.morph} ownBg={false} ownCamera={false}
+                  enterDelay={enterDelay} exitDelay={exitDelay} anchorIn={pin.anchorIn} anchorOut={pout?.anchorOut ?? -1} layer="below" />
+              </Sequence>
+            )}
             {pin.from && pin.to && (
-              <Sequence from={R(l.from)} durationInFrames={R(l.from + T_LEN) - R(l.from)} name={'morph ' + l.id} style={{ zIndex: 2 + L.length }}>
+              <Sequence from={R(l.from)} durationInFrames={R(l.from + T_LEN) - R(l.from)} name={'morph ' + l.id} style={{ zIndex: 2 * L.length + 4 }}>
                 <MorphBridge from={pin.from} to={pin.to} />
               </Sequence>
             )}
