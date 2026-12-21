@@ -488,11 +488,11 @@ L31 = [[w(1, 9), 0.6], [w(1, 10, 2.5), 0.45]]
 SY = lambda lv: surf(560, 300, lv)
 scene('S31', [
     lake(1500, 560, 2600, 300, lvl=L31, ident='shore'),
-    ic('pier', 300, 668, 100, c=[[w(1, 9), 0], [w(1, 10, 2.5), 1]], at=0),
-    ic('boat', [[0, 2150], [c(2.4), 1250]], [[0, SY(0.6) - 10], [w(1, 9), SY(0.6) - 10], [w(1, 10, 2.5), SY(0.45) - 10]], 120, at=0),
-    ch('bo', [[0, 2150], [c(2.4), 1240]], [[0, SY(0.6) - 18], [w(1, 9), SY(0.6) - 18], [w(1, 10, 2.5), SY(0.45) - 18]], 200,
+    ic('pier', 300, 668, 100, c=[[w(1, 9), 0], [w(1, 10, 2.5), 1]], at=0, until=0.94),
+    ic('boat', [[0, 2150], [c(2.4), 1250], [0.9, 1250], [1.0, 2150]], [[0, SY(0.6) - 10], [w(1, 9), SY(0.6) - 10], [w(1, 10, 2.5), SY(0.45) - 10]], 120, at=0),
+    ch('bo', [[0, 2150], [c(2.4), 1240], [0.9, 1240], [1.0, 2150]], [[0, SY(0.6) - 18], [w(1, 9), SY(0.6) - 18], [w(1, 10, 2.5), SY(0.45) - 18]], 200,
        [[0, 'happy'], [w(1, 10), 'neutral'], [w(3, 4), 'worried']], entrance='none', at=0, motion='idle'),
-    name_tag('Jake Ben Zaken, Boat Tour Guide', 1240, 380, w(0, 0)),
+    name_tag('Jake Ben Zaken, Boat Tour Guide', 1240, 380, w(0, 0), until=0.9),
     tx('About 7.5 m of New Shore a Year', 960, 130, 60, 'lemon', at=w(1, 9)),
     badge(960, 210, w(2, 4), "one man's view"),
     tx('Gentle Slope: 1 m Down, Many Metres Out', 960, 295, 44, 'paper', at=w(3, 3)),
@@ -823,6 +823,7 @@ scene('S52', [
     tx('The Middle Was a Beach', 960, 230, 48, 'paper', at=w(1, 4), until=w(2, 0)),
     ic('cloud', 1600, 300, [[w(2, 6), 170], [w(2, 10, 1.4), 70]], c=[[w(2, 6), 1], [w(2, 10, 1.4), 0.2]], at=w(2, 1)),
     tx('Rain: About a Fifth of Today', 960, 230, 48, 'aqua', at=w(2, 8)),
+    ch('tess', [[w(1, 3), 640], [w(1, 3, 2.4), 820]], 975, 150, [[0, 'happy'], [w(1, 5), 'amazed']], at=w(1, 3), entrance='none', enter='fade'),
     cap('Inside Science (AIP, 2017)', w(0, 14)),
 ])
 

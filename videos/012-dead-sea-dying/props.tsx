@@ -664,13 +664,21 @@ registerElement('x012_balance', (el, p, t, lt) => {
 registerElement('x012_card', (el, p, t, lt) => {
   const s = kf(el.s, p, 1);
   const v = step<string>(el.v, p, '');
+  // the value changes with a short roll (old value rises away, new one rises in) instead of a snap
+  const keys: [number, string][] = Array.isArray(el.v) ? el.v : [];
+  let prev = '', a = 1;
+  for (let i = 1; i < keys.length; i++) {
+    const k0 = keys[i][0];
+    if (p >= k0 && p < k0 + 0.035) { prev = keys[i - 1][1]; a = Math.min(1, (p - k0) / 0.035); a = a * a * (3 - 2 * a); }
+  }
   const w = (el.w ?? 380) * s, h = (el.h ?? 240) * s;
   return S(
     <g transform={`rotate(${el.tilt ?? -3})`}>
       <rect x={-w / 2 + 10} y={-h / 2 + 12} width={w} height={h} rx={16 * s} fill={C.deep} opacity={0.35} />
       <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={16 * s} fill={C.paper} />
       <text x={0} y={-h / 2 + 52 * s} textAnchor="middle" fontFamily="Inter" fontWeight={600} fontSize={32 * s} fill={C.ink}>{el.title ?? ''}</text>
-      <text x={0} y={h * 0.22} textAnchor="middle" fontFamily="Fredoka" fontWeight={600} fontSize={(el.size ?? 84) * s} fill={col(el.color ?? 'ink')}>{v}</text>
+      {prev !== '' && a < 1 && <text x={0} y={h * 0.22 - 30 * s * a} opacity={1 - a} textAnchor="middle" fontFamily="Fredoka" fontWeight={600} fontSize={(el.size ?? 84) * s} fill={col(el.color ?? 'ink')}>{prev}</text>}
+      <text x={0} y={h * 0.22 + (prev !== '' ? 30 * s * (1 - a) : 0)} opacity={prev !== '' ? a : 1} textAnchor="middle" fontFamily="Fredoka" fontWeight={600} fontSize={(el.size ?? 84) * s} fill={col(el.color ?? 'ink')}>{v}</text>
     </g>,
   );
 });

@@ -61,3 +61,18 @@ Found and fixed:
   move faster than 30 px in 0.35 s, and any carried element whose settings
   change at the cut. Both clean except S10 Ollie popping up "like a cork"
   (meant to be quick).
+
+## Round 3-4 (2026-12-21, main engine a6c971c, worktree on origin/main)
+- Full run on the shared main engine: all 11 chapters, 45 contact sheets,
+  60 transition strips, 1 flag: S16 headline card value snapped from one
+  number to the next. The card now rolls the old value up and out while the
+  new one rises in.
+- Looked at every sheet by eye as well. Fixed: S31 the pier stayed floating
+  after the boat left (boat and Bo now sail off, pier fades out earlier);
+  S47 divers sat too high (lowered); S52, S58, S59 had empty stretches (Tess
+  walks the dry bed in S52, Kiki is placed in S58/S59).
+- Rerun of chapters 2, 4, 7: 14 sheets, 21 strips, 0 flags.
+- qa_checks.py clean: no fast moves, no text overlaps; the only carried
+  settings that change are cast heights, which the engine glides.
+- Verdict: final-ready. The laptop final reruns make_scenes.py on the release
+  timing, so all word cues follow the final narration.
