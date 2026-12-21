@@ -1,1 +1,5 @@
-[]
+[
+ {"scene": "S01", "p": 0.9, "title": "Will It Eat Us?", "color": "lemon", "titleY": 820},
+ {"scene": "S33", "p": 0.6, "title": "Tide vs Wind", "sub": "Earth's Last Fight", "color": "lemon", "titleY": 200},
+ {"scene": "S40", "p": 0.55, "title": "The Old Ending", "sub": "Now in Doubt", "color": "flamingo", "titleY": 820}
+]

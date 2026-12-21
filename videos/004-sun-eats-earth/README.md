@@ -56,3 +56,9 @@ finished video should land at about 18.5 to 19 minutes. Inside the 15 to
   choice). Reason: the June 2026 KU Leuven study makes "The Sun Will Eat
   Earth" misleading as a flat claim.
 - **Sun and Earth:** faceless props (same rule as video 001).
+- **Real scientists** (Schröder, Smith, Ozaki, Reinhard, De, Lau,
+  Esseldeurs, Decin) are played by the cast with lemon name tags; no
+  portraits used.
+- **Thumbnails:** three texts picked by Claude ("Will It Eat Us?",
+  "Tide vs Wind", "The Old Ending"); see thumbs.json and UPLOAD.md.
+- **Music moods per chapter** picked by Claude (index.ts).

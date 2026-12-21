@@ -2,7 +2,7 @@
 # is loaded too; entries here win. Subtitles keep the real spelling.
 # Lowercase hyphen respellings only (capital syllables get spelled as letters).
 # People's names in their own language. To be checked with --test-words --whisper.
-reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Andromeda", "Titan", "Neptune", "Mercury", "Venus", "Hubble", "Webb", "kelvin"]
+reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Andromeda", "Titan", "Neptune", "Mercury", "Venus", "Hubble", "Webb", "kelvin", "Astronomers", "Saturn", "Ding", "Jupiter", "Jupiter-like", "Telescope", "Mats", "Lau"]
 
 [words]
 # Japanese: oh-ZAH-kee, even stress.
@@ -30,4 +30,3 @@ reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Andromeda", "Tit
 "Baekdu" = "beck-doo"
 "Halla" = "hahl-lah"
 "anaerobic" = "an-uh-roe-bick"
-"Homo sapiens" = "hoe-moe say-pee-enz"
