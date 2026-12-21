@@ -11,6 +11,7 @@ import { EXPRESSIONS } from '../characters/character.mjs';
 import { Background, BlackHole, Icon, W, H } from './primitives';
 import { clamp, ease, kf, step } from './kf';
 import { drawProp } from './props';
+import { drawProp2, lin } from './props2';
 import { EXIT_FRAMES_EACH, T_ANCHOR_IN, T_ANCHOR_OUT } from './transitions';
 
 export type El = Record<string, any> & { t: string };
@@ -162,7 +163,7 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
     const k = SIZE_KEY[el.t];
     el = { ...el, x: L(morph.x, kf(el.x, p, W / 2)), y: L(morph.y, kf(el.y, p, H / 2)), opacity: L(morph.o, kf(el.opacity, p, 1)) };
     if (k && morph.size !== undefined && el0[k] !== undefined) el[k] = L(morph.size, kf(el0[k], p, morph.size));
-    if (el.t === 'bh' && morph.lens !== undefined) el.lens = L(morph.lens, el0.lens === false ? 0 : 1);
+    if (el.t === 'bh' && morph.lens !== undefined) el.lens = L(morph.lens, Array.isArray(el0.lens) ? kf(el0.lens, p, 1) : el0.lens === false ? 0 : 1);
   }
   // pieces that start with the scene wait their turn (staggered), the key shape waits for the morph
   const delay = anchor === 'in' ? T_ANCHOR_IN : at <= 0.01 && !carryIn ? enterDelay : 0;
@@ -176,6 +177,7 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
   let dy = 0;
   // Smooth entrances only (no overshoot "pops"): rise-and-fade, fade, or a soft settle for stamps.
   const k = carryIn ? 1 : interpolate(localFrame, [0, ENTER_FRAMES], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  // a heading that carries over stays written (it does not type itself again)
   const wordByWord = el.t === 'text' && !el.bg && enter !== 'stamp' && !carryIn;
   if (wordByWord) { /* each word rises on its own (see words()) */ }
   else if (enter === 'rise' || enter === 'pop') { op = k; dy = (1 - k) * 22; }
@@ -244,7 +246,7 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
     position: 'absolute', left: x, top: y, width: 0, height: 0, opacity: op,
     transform: `rotate(${rot}deg) scale(${sx * sc}, ${sy * sc})`, transformOrigin: '0 0', filter: filter || undefined,
   };
-  return <div style={style}>{el.t === 'char' ? drawChar(el, p, t, dur / fps, idx, morph, Math.max(0, frame) / fps) : draw(el, p, t, lt, dur / fps)}</div>;
+  return <div style={style}>{el.t === 'char' ? drawChar(el, p, t, dur / fps, idx, morph, Math.max(0, frame) / fps) : draw(el, p, t, carryIn && el.t === 'text' ? lt + 60 : lt, dur / fps)}</div>;
 };
 
 /** Keyframed value with the previous value and the seconds since it changed (for smooth blends). */
@@ -374,7 +376,7 @@ const svgLayer = (children: React.ReactNode) => (
 function draw(el: El, p: number, t: number, lt: number, sceneSec = 10): React.ReactNode {
   switch (el.t) {
     case 'bh':
-      return <BlackHole r={kf(el.r, p, 100)} t={t} lens={el.lens ?? true} spin={el.spin ?? 1} />;
+      return <BlackHole r={kf(el.r, p, 100)} t={t} lens={Array.isArray(el.lens) ? kf(el.lens, p, 1) : el.lens ?? true} spin={el.spin ?? 1} />;
     case 'ship': {
       const s = el.s ?? 1;
       return (
@@ -420,8 +422,8 @@ function draw(el: El, p: number, t: number, lt: number, sceneSec = 10): React.Re
       return svgLayer(<line x1={0} y1={0} x2={(el.dx ?? 0) * easeK(lt / (el.secs ?? 0.6))} y2={(el.dy ?? 0) * easeK(lt / (el.secs ?? 0.6))} stroke={col(el.color ?? 'paper')}
         strokeWidth={el.w ?? 4} strokeDasharray={el.dashed ? '16 12' : undefined} strokeLinecap="round" />);
     case 'arrow': {
-      const dx = el.dx ?? 100;
-      const dy = el.dy ?? 0;
+      const dx = kf(el.dx, p, 100);
+      const dy = kf(el.dy, p, 0);
       const len = Math.hypot(dx, dy);
       const a = (Math.atan2(dy, dx) * 180) / Math.PI;
       const g = Math.min(1, lt / 0.5);
@@ -441,10 +443,21 @@ function draw(el: El, p: number, t: number, lt: number, sceneSec = 10): React.Re
         <circle key={i} cx={(i - (n - 1) / 2) * gap} cy={0} r={r} fill={col(el.color ?? 'lemon')} />
       ))}</>);
     }
-    case 'orbits':
-      return svgLayer(<>{[0.39, 0.72, 1, 1.52, 5.2, 9.5, 19.2, 30].map((au, i) => (
-        <circle key={i} r={Math.sqrt(au) * (el.k ?? 30)} fill="none" stroke={C.paper} strokeWidth={2} opacity={0.6} />
-      ))}<circle r={6} fill={C.lemon} /></>);
+    case 'orbits': {
+      // the planets' orbits: rings draw on from the inside out, each with its planet going round
+      const cols = [C.paper, C.tangerine, C.cobalt, C.red, C.tangerine, C.lemon, C.aqua, C.cobalt];
+      return svgLayer(<>{[0.39, 0.72, 1, 1.52, 5.2, 9.5, 19.2, 30].map((au, i) => {
+        const R = Math.sqrt(au) * (el.k ?? 30);
+        const g = easeK((lt - i * 0.14) / 0.7);
+        const a = t * (1.6 / Math.sqrt(au)) + i * 1.7;
+        return g > 0 && (
+          <g key={i} opacity={g}>
+            <circle r={R * g} fill="none" stroke={C.paper} strokeWidth={2} opacity={0.55} />
+            <circle cx={Math.cos(a) * R * g} cy={Math.sin(a) * R * g} r={i > 3 ? 8 : 5} fill={cols[i]} />
+          </g>
+        );
+      })}<circle r={7} fill={C.lemon} /></>);
+    }
     case 'spiral': {
       const turns = el.turns ?? 2;
       const R = el.r ?? 300;
@@ -455,23 +468,34 @@ function draw(el: El, p: number, t: number, lt: number, sceneSec = 10): React.Re
         const rr = R * (1 - f * 0.8);
         pts.push(`${(Math.cos(a) * rr).toFixed(1)},${(Math.sin(a) * rr * 0.6).toFixed(1)}`);
       }
-      const f = Math.min(1, p);
+      const f = Math.min(1, el.f !== undefined ? kf(el.f, p, 0) : p);
       const a = f * turns * Math.PI * 2;
       const rr = R * (1 - f * 0.8);
       return svgLayer(<>
-        <polyline points={pts.join(' ')} fill="none" stroke={C.paper} strokeWidth={3} strokeDasharray="10 10" opacity={0.6} />
+        <polyline points={pts.slice(0, Math.max(2, Math.ceil(pts.length * easeK(lt / 1.6)))).join(' ')} fill="none" stroke={C.paper} strokeWidth={3} strokeDasharray="10 10" opacity={0.6} />
+        <circle cx={Math.cos(a) * rr} cy={Math.sin(a) * rr * 0.6} r={22 + Math.sin(t * 6) * 3} fill={C.flamingo} opacity={0.25} />
         <circle cx={Math.cos(a) * rr} cy={Math.sin(a) * rr * 0.6} r={14} fill={C.flamingo} />
       </>);
     }
     case 'city':
       return svgLayer(<>{Array.from({ length: 14 }, (_, i) => {
         const w = (el.w ?? 500) / 14;
-        const h = 40 + Math.abs(Math.sin(i * 2.3)) * 110;
-        return <rect key={i} x={-(el.w ?? 500) / 2 + i * w} y={-h} width={w - 4} height={h} fill={C.grid} />;
+        const h = (40 + Math.abs(Math.sin(i * 2.3)) * 110) * easeK((lt - i * 0.05) / 0.5) * (el.hk ?? 1);
+        return <g key={i}><rect x={-(el.w ?? 500) / 2 + i * w} y={-h} width={w - 4} height={h} fill={col(el.fill ?? 'grid')} stroke={C.paper} strokeWidth={2} strokeOpacity={0.35} />
+          {h > 30 && <rect x={-(el.w ?? 500) / 2 + i * w + w * 0.3} y={-h + 12} width={w * 0.3} height={8} fill={C.lemon} opacity={0.5 + 0.4 * Math.sin(t * 2 + i)} />}</g>;
       })}</>);
     case 'clock': {
       const r = el.r ?? 110;
-      const a = t * 360 * (el.speed ?? 1) * 0.25;
+      // speed: constant (quarter turn per second at 1); rate: keyframed speed, added up evenly so the hand
+      // slows down smoothly; tick: a second hand that steps once a second
+      let a = t * 360 * (el.speed ?? 1) * 0.25;
+      if (el.rate !== undefined) {
+        const N = 48;
+        let acc = 0;
+        for (let i = 0; i < N; i++) acc += lin(el.rate, (p * (i + 0.5)) / N, 1);
+        a = (acc / N) * p * sceneSec * 90;
+      }
+      if (el.tick) { const u = lt; a = (Math.floor(u) + easeK((u % 1) / 0.18)) * 6 * (el.tick === true ? 1 : el.tick); }
       return <>
         {svgLayer(<>
           <circle r={r} fill={C.paper} stroke={col(el.color ?? 'grape')} strokeWidth={14} />
@@ -562,6 +586,6 @@ function draw(el: El, p: number, t: number, lt: number, sceneSec = 10): React.Re
         return <circle key={i} cx={Math.sin(i * 1.7 + lt) * 40} cy={yy} r={26 + i * 2} fill="#8A8FA8" opacity={0.5 * (1 + yy / 300)} />;
       })}</>);
     default:
-      return drawProp(el, p, t, lt, sceneSec) ?? null;
+      return drawProp(el, p, t, lt, sceneSec) ?? drawProp2(el, p, t, lt, sceneSec) ?? null;
   }
 }

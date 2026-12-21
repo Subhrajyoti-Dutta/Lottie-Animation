@@ -4,29 +4,30 @@
 // places, fades and moves it. Most props take a keyframed progress value (k, f, depth...)
 // so the scene data decides exactly when the action lands on the narrator's words.
 import React from 'react';
+import { Img, staticFile } from 'remotion';
 import { C, col } from '../brand/palette';
 import type { El } from './Engine';
 import { kf, step } from './kf';
 
-const S = (children: React.ReactNode) => (
+export const S = (children: React.ReactNode) => (
   <svg style={{ position: 'absolute', overflow: 'visible', left: 0, top: 0 }} width={1} height={1}>{children}</svg>
 );
-const c01 = (x: number) => Math.max(0, Math.min(1, x));
-const ez = (x: number) => { const v = c01(x); return v * v * (3 - 2 * v); };
-const rnd = (i: number, k = 1) => {
+export const c01 = (x: number) => Math.max(0, Math.min(1, x));
+export const ez = (x: number) => { const v = c01(x); return v * v * (3 - 2 * v); };
+export const rnd = (i: number, k = 1) => {
   const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
   return v - Math.floor(v);
 };
-const mix = (a: string, b: string, m: number) => {
+export const mix = (a: string, b: string, m: number) => {
   const h = (s: string) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
   const [x, y] = [h(a), h(b)];
   return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * c01(m)).toString(16).padStart(2, '0')).join('');
 };
 const LIMB = '#2A3566'; // dark noodle arm that still reads on the navy world
-const label = (s: string, y: number, size = 40, color: string = C.paper, o = 1) => (
+export const label = (s: string, y: number, size = 40, color: string = C.paper, o = 1) => (
   <text x={0} y={y} textAnchor="middle" fontFamily="Fredoka" fontWeight={600} fontSize={size} fill={color} opacity={o}>{s}</text>
 );
-const star = (r: number) => Array.from({ length: 10 }, (_, i) => {
+export const star = (r: number) => Array.from({ length: 10 }, (_, i) => {
   const a = (i / 10) * Math.PI * 2 - Math.PI / 2;
   const rr = i % 2 ? r * 0.45 : r;
   return `${(Math.cos(a) * rr).toFixed(1)},${(Math.sin(a) * rr).toFixed(1)}`;
@@ -61,7 +62,7 @@ const smoothPath = (pts: [number, number][], n = 80): [number, number][] => {
 
 // ---------------------------------------------------------------- components (need ids)
 
-const Globe: React.FC<{ r: number; t: number; dark: number }> = ({ r, t, dark }) => {
+export const Globe: React.FC<{ r: number; t: number; dark: number }> = ({ r, t, dark }) => {
   const id = React.useId().replace(/:/g, '');
   const shift = (t * 0.04) % 1;
   const land = [
@@ -91,35 +92,64 @@ const Globe: React.FC<{ r: number; t: number; dark: number }> = ({ r, t, dark })
   );
 };
 
-const Photo: React.FC<{ s: number; k: number; kind: string; t: number; lt: number }> = ({ s, k, kind, t }) => {
+/**
+ * A framed photo that develops from a blur. With `img` (a file under public/) it shows a real
+ * picture, cropped to the frame; without it, a drawn ring of light. `credit` is printed under the frame.
+ * s = frame width; ar = width / height of the frame (1 = square, 16/9 = a screen).
+ */
+const Photo: React.FC<{ s: number; k: number; kind: string; t: number; lt: number; img?: string; zoom?: number; ar?: number; credit?: string; stand?: boolean }> = ({ s, k, kind, t, img, zoom = 1, ar = 1, credit, stand }) => {
   const id = React.useId().replace(/:/g, '');
-  const blur = (1 - ez(k)) * s * 0.09 + s * 0.012;
+  const blur = (1 - ez(k)) * s * 0.09 + (img ? 0 : s * 0.012);
   const R = s * 0.2;
   const w = s * 0.1;
-  const scan = k > 0.02 && k < 0.98 ? -s * 0.42 + k * s * 0.84 : null;
-  return S(
-    <g>
-      <defs>
-        <filter id={id} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={blur} /></filter>
-        <clipPath id={id + 'c'}><rect x={-s * 0.44} y={-s * 0.44} width={s * 0.88} height={s * 0.88} rx={10} /></clipPath>
-      </defs>
-      <rect x={-s / 2} y={-s / 2} width={s} height={s} rx={22} fill={C.paper} />
-      <rect x={-s * 0.44} y={-s * 0.44} width={s * 0.88} height={s * 0.88} rx={10} fill="#05060D" />
-      <g clipPath={`url(#${id}c)`}>
-        <g filter={`url(#${id})`} opacity={0.25 + 0.75 * ez(k * 1.4)}>
-          <circle r={R} fill="none" stroke={C.tangerine} strokeWidth={w} />
-          {kind === 'sgra'
-            ? [200, 320, 80].map((a, i) => (
-              <circle key={i} cx={Math.cos((a * Math.PI) / 180) * R} cy={Math.sin((a * Math.PI) / 180) * R} r={w * 0.62} fill={C.lemon} />
-            ))
-            : <path d={`M${-R * 0.94},${R * 0.34} A${R},${R} 0 0 0 ${R * 0.94},${R * 0.34}`} fill="none" stroke={C.lemon} strokeWidth={w * 0.9} strokeLinecap="round" />}
-          <circle r={R - w * 0.75} fill="#05060D" />
-        </g>
-        {scan !== null && <rect x={-s * 0.44} y={scan} width={s * 0.88} height={5} fill={C.aqua} opacity={0.7} />}
-      </g>
-      {/* a little shine so a finished photo still feels alive */}
-      <rect x={-s * 0.44} y={-s * 0.44} width={s * 0.88} height={s * 0.88} rx={10} fill={C.paper} opacity={k >= 0.98 ? 0.03 + 0.03 * Math.sin(t * 1.5) : 0} />
-    </g>,
+  const H = s / ar;
+  const pad = s * 0.06;
+  const iw = s - pad * 2;
+  const ih = H - pad * 2;
+  const scan = k > 0.02 && k < 0.98 ? -ih / 2 + k * ih : null;
+  return (
+    <>
+      {S(
+        <g>
+          <defs>
+            <filter id={id} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={blur} /></filter>
+            <clipPath id={id + 'c'}><rect x={-iw / 2} y={-ih / 2} width={iw} height={ih} rx={10} /></clipPath>
+          </defs>
+          {stand && <><rect x={-s * 0.05} y={H / 2 - 4} width={s * 0.1} height={s * 0.09} fill={C.paper} opacity={0.85} /><rect x={-s * 0.17} y={H / 2 + s * 0.08} width={s * 0.34} height={s * 0.03} rx={s * 0.015} fill={C.paper} /></>}
+          <rect x={-s / 2} y={-H / 2} width={s} height={H} rx={22} fill={C.paper} />
+          <rect x={-iw / 2} y={-ih / 2} width={iw} height={ih} rx={10} fill="#05060D" />
+          {!img && (
+            <g clipPath={`url(#${id}c)`}>
+              <g filter={`url(#${id})`} opacity={0.25 + 0.75 * ez(k * 1.4)}>
+                <circle r={R} fill="none" stroke={C.tangerine} strokeWidth={w} />
+                {kind === 'sgra'
+                  ? [200, 320, 80].map((a, i) => (
+                    <circle key={i} cx={Math.cos((a * Math.PI) / 180) * R} cy={Math.sin((a * Math.PI) / 180) * R} r={w * 0.62} fill={C.lemon} />
+                  ))
+                  : <path d={`M${-R * 0.94},${R * 0.34} A${R},${R} 0 0 0 ${R * 0.94},${R * 0.34}`} fill="none" stroke={C.lemon} strokeWidth={w * 0.9} strokeLinecap="round" />}
+                <circle r={R - w * 0.75} fill="#05060D" />
+              </g>
+            </g>
+          )}
+        </g>,
+      )}
+      {img && (
+        <div style={{ position: 'absolute', left: -iw / 2, top: -ih / 2, width: iw, height: ih, borderRadius: 10, overflow: 'hidden', background: '#05060D' }}>
+          <Img src={staticFile(img)} style={{
+            position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', objectFit: 'cover',
+            transform: `scale(${zoom * (1.06 - 0.06 * ez(k))})`, filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined, opacity: 0.2 + 0.8 * ez(k * 1.4),
+          }} />
+        </div>
+      )}
+      {S(
+        <g>
+          {scan !== null && <rect x={-iw / 2} y={scan} width={iw} height={5} fill={C.aqua} opacity={0.7} />}
+          {/* a little shine so a finished photo still feels alive */}
+          <rect x={-iw / 2} y={-ih / 2} width={iw} height={ih} rx={10} fill={C.paper} opacity={k >= 0.98 ? 0.03 + 0.03 * Math.sin(t * 1.5) : 0} />
+          {credit && <text x={0} y={H / 2 + 34} textAnchor="middle" fontFamily="Inter" fontWeight={500} fontSize={Math.min(30, Math.max(24, s * 0.06))} fill={C.paper} opacity={0.85 * ez(k * 3)}>{credit}</text>}
+        </g>,
+      )}
+    </>
   );
 };
 
@@ -526,7 +556,7 @@ export function drawProp(el: El, p: number, t: number, lt: number, sceneSec: num
 
     /** A framed photo that develops from a blur: the ring of light around a black hole. k 0..1. */
     case 'photo':
-      return <Photo s={el.s ?? 400} k={c01(K(el.k, 1))} kind={el.kind ?? 'm87'} t={t} lt={lt} />;
+      return <Photo s={el.s ?? 400} k={c01(K(el.k, 1))} kind={el.kind ?? 'm87'} t={t} lt={lt} img={el.img} zoom={el.zoom} ar={el.ar} credit={el.credit} stand={el.stand} />;
 
     /** A flash of light travelling along a straight line. f 0..1. */
     case 'pulse': {

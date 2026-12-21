@@ -19,3 +19,5 @@ local-files/
 __pycache__/
 *.egg-info/
 .pytest_cache/
+# Real pictures are downloaded by tools/images/fetch_images.py, never stored in Git
+public/img/

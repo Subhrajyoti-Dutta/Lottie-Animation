@@ -92,8 +92,21 @@ const rawKey = (el: El, p: 0 | 1): Key | null => {
     }
     case 'photo': {
       const s = el.s ?? 400;
-      return { shape: 'square', colour: C.paper, cx: x, cy: y, w: s, h: s };
+      return { shape: 'square', colour: el.img ? C.grid : C.paper, cx: x, cy: y, w: s, h: s / (el.ar ?? 1) };
     }
+    case 'galaxy': case 'tide': case 'bigstar': case 'clock': case 'heartbeat': {
+      const r = at(el.r, p, el.t === 'heartbeat' ? (el.s ?? 200) * 0.45 : 150);
+      const colour = el.t === 'galaxy' ? C.grape : el.t === 'tide' ? C.cobalt : el.t === 'bigstar' ? C.lemon : el.t === 'heartbeat' ? C.flamingo : C.paper;
+      return { shape: 'circle', colour, cx: x, cy: y, w: r * 2 * (el.t === 'galaxy' ? 0.8 : 1), h: r * 2 * (el.t === 'galaxy' ? 0.5 : 1) };
+    }
+    case 'digital': case 'bubble':
+      return { shape: 'pill', colour: C.grid, cx: x, cy: y, w: el.w ?? 380, h: el.h ?? (el.t === 'bubble' ? 360 : 110) };
+    case 'rack': case 'flip': {
+      const s = el.s ?? 260;
+      return { shape: 'square', colour: el.t === 'flip' ? C.paper : C.grid, cx: x, cy: y, w: s, h: s * 0.8 };
+    }
+    case 'rect':
+      return el.fill === 'none' ? null : { shape: 'square', colour: col(el.fill ?? 'grid'), cx: x, cy: y, w: el.w ?? 100, h: el.h ?? 100 };
     case 'paper':
       return { shape: 'tall', colour: C.paper, cx: x, cy: y, w: el.w ?? 420, h: el.h ?? 520 };
     case 'ship': {
