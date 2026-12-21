@@ -145,13 +145,15 @@ const Full: React.FC = () => {
         const seqLen = l.len + (nextInChapter ? T_LEN : 0);
         return (
           <React.Fragment key={l.id}>
-            <Sequence from={R(l.from)} durationInFrames={R(l.from + seqLen) - R(l.from)} name={l.id}>
+            {/* the older scene sits ABOVE the newer one: during the overlap it only holds its fading, leaving
+                pieces, which must not be covered at once by a carried panel or veil in the new scene (011 QA) */}
+            <Sequence from={R(l.from)} durationInFrames={R(l.from + seqLen) - R(l.from)} name={l.id} style={{ zIndex: 1 + L.length - i }}>
               <Scene data={cur} durationInFrames={seqLen} len={l.len} t0={l.from / FPS} startAt={startAtOf(l)}
                 carryIn={c.carryIn} carryOut={c.carryOut} morph={c.morph} ownBg={false} ownCamera={false}
                 enterDelay={enterDelay} exitDelay={exitDelay} anchorIn={pin.anchorIn} anchorOut={pout?.anchorOut ?? -1} />
             </Sequence>
             {pin.from && pin.to && (
-              <Sequence from={R(l.from)} durationInFrames={R(l.from + T_LEN) - R(l.from)} name={'morph ' + l.id}>
+              <Sequence from={R(l.from)} durationInFrames={R(l.from + T_LEN) - R(l.from)} name={'morph ' + l.id} style={{ zIndex: 2 + L.length }}>
                 <MorphBridge from={pin.from} to={pin.to} />
               </Sequence>
             )}
