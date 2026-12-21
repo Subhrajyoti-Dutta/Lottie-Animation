@@ -107,7 +107,7 @@ def wrong(x, kind, name, a_in, a_x):
         dict(t='strike', x=x, y=440, s=210, at=a_x, until=c(9.9), sfx=[[a_x, 'tick', 3]]),
     ]
 scene('S06', [
-    ch('reggie', 260, 940, 340, [[0, 'happy'], [c(2.2), 'neutral'], [c(10.4), 'happy'], [c(13.0), 'amazed']], pose=[[0, None], [c(1.8), 'point'], [c(10.0), None]]),
+    ch('reggie', 260, 940, 340, [[0, 'happy'], [c(2.2), 'neutral'], [c(10.4), 'happy'], [c(13.0), 'amazed']], pose=[[0, None], [c(1.8), 'point'], [c(10.0), None]], nokey=True),
     tx('A Black Hole Is Not...', 960, 120, 76, 'paper', until=c(9.9)),
     *wrong(760, 'hole', 'A Hole', c(1.6), c(3.6)),
     *wrong(1140, 'tunnel', 'A Tunnel', c(4.5), c(5.9)),
@@ -174,8 +174,9 @@ scene('S09', [
          label=[[0, '12,742 km'], [c(3.6), ''], [c(9.4), '1.8 cm']], num=[[c(3.6), LN(12742e3)], [c(9.4), LN(0.018)]], sig=3, size=50),
     dict(t='hands', x=860, y=540, gap=[[c(2.6), 2400], [c(3.5), 480]] + [[c(a), 2 * r + 20] for a, r in SQ9] + [[c(9.8), 60], [c(10.6), 2400]],
          strain=[[c(3.6), 0], [c(4.4), 1], [c(9.4), 1], [c(9.8), 0]], opacity=[[c(9.8), 1], [c(10.2), 0]], at=c(2.6), until=c(10.7), enter='fade'),
-    dict(t='ring', x=860, y=540, r=54, n=14, secs=1.0, color='lemon', pulse=[[c(12.9), 0], [c(13.6), 1], [c(15.0), 0.4]], at=c(12.9)),
+    dict(t='ring', x=860, y=540, r=54, n=14, secs=1.0, color='lemon', pulse=[[c(12.9), 0], [c(13.6), 1], [c(15.0), 0.4]], at=c(10.4)),
     ch('kiki', [[0, 1600], [c(9.8), 1600], [c(11.0), 1220]], 930, 280, [[0, 'happy'], [c(3.2), 'worried'], [c(9.4), 'amazed'], [c(13.0), 'happy']]),
+    tx('Less Than 2 cm Across', 860, 660, 52, 'lemon', at=c(10.35)),
     cap('Swinburne University', c(8.0)),
 ])
 
@@ -252,7 +253,7 @@ scene('S14', [
     tx('Milky Way Centre, 2022', 1040, 870, 48, 'paper', at=c(15.2)),
     ch('bo', [[0, 1260], [c(9.4), 1260], [c(10.6), 1580]], 900, 280, [[0, 'neutral'], [c(6.4), 'amazed'], [c(11.4), 'happy'], [c(16.4), 'excited']]),
     cap('NASA JPL; NSF / EHT', c(1.0)),
-], bg='space')
+], bg='space', morph=True)
 
 # S15: the nearest one. Ten Suns line up, a flash of light crosses 1,600 light-years, Bo relaxes, then Stella arrives.
 c = cue('S15')
@@ -267,7 +268,7 @@ scene('S15', [
     ch('bo', 1300, 900, 280, [[0, 'worried'], [c(10.5), 'happy'], [c(16.9), 'shocked']]),
     ch('stella', [[c(15.0), -180], [c(16.6), 640]], 900, 260, [[0, 'happy'], [c(16.6), 'excited']], helmet=True, hat=False, pose=[[0, None], [c(16.6), 'armsUp']], at=c(15.0)),
     cap('Gemini Observatory / NOIRLab', c(1.0)),
-], bg='space')
+], bg='space', morph=True)
 
 # ---------------- Act 3: Choose your black hole ----------------
 board = [dict(t='rect', x=1250, y=430, w=700, h=420, fill='grid', stroke='paper'),

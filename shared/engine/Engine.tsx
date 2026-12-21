@@ -19,6 +19,8 @@ export type SceneData = {
   bg?: 'grid' | 'space';
   lens?: [number, number];
   lensAt?: [number, number];
+  /** ask for a shape morph between non-carried pieces even when something carries over */
+  morph?: boolean;
   els: El[];
 };
 

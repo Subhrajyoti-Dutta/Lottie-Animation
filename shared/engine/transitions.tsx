@@ -86,6 +86,10 @@ const rawKey = (el: El, p: 0 | 1): Key | null => {
       const dark = at(el.dark, p, 0) > 0.5;
       return { shape: 'circle', colour: dark ? C.deep : el.t === 'sun' ? C.lemon : C.cobalt, cx: x, cy: y, w: r * 2, h: r * 2 };
     }
+    case 'stuff': {
+      const R = Math.max(30, at(el.R, p, 260));
+      return { shape: 'circle', colour: C.deep, cx: x, cy: y, w: R * 2, h: R * 2 };
+    }
     case 'photo': {
       const s = el.s ?? 400;
       return { shape: 'square', colour: C.paper, cx: x, cy: y, w: s, h: s };
@@ -128,7 +132,9 @@ export type Plan = {
  */
 export const planTransition = (prev: SceneData | undefined, cur: SceneData, carriedIn: boolean[], carriedOut: boolean[]): Plan => {
   const none: Plan = { anchorOut: -1, anchorIn: -1 };
-  if (!prev || carriedIn.some(Boolean)) return none;
+  if (!prev) return none;
+  // a carry-over is the match cut; a scene can still ask for a shape morph between the pieces that don't carry (morph: true)
+  if (carriedIn.some(Boolean) && !cur.morph) return none;
   const pick = (els: El[], ok: (e: El, i: number) => boolean, p: 0 | 1) => {
     let best = -1;
     let bw = 0;
@@ -142,8 +148,8 @@ export const planTransition = (prev: SceneData | undefined, cur: SceneData, carr
     });
     return { best, key };
   };
-  const o = pick(prev.els, (e, i) => (e.until ?? 1) >= 1 && !carriedOut[i] && !(at(e.opacity, 1, 1) < 0.2), 1);
-  const n = pick(cur.els, (e) => (e.at ?? 0) <= 0.05, 0);
+  const o = pick(prev.els, (e, i) => (e.until ?? 1) >= 1 && !carriedOut[i] && !e.nokey && !(at(e.opacity, 1, 1) < 0.2), 1);
+  const n = pick(cur.els, (e, i) => (e.at ?? 0) <= 0.05 && !carriedIn[i] && !e.nokey, 0);
   if (o.best < 0 || n.best < 0) return none;
   return { anchorOut: o.best, anchorIn: n.best, from: o.key, to: n.key };
 };
