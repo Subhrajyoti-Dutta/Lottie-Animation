@@ -168,7 +168,9 @@ GESTURE = {  # expression -> (motion, seconds)
     'shocked': ('shake', 1.0), 'worried': ('shake', 0.8), 'scared': ('shake', 1.0),
     'confused': ('shrug', 1.6), 'thinking': ('think', 2.5), 'sad': ('still', 0.1),
     'love': ('bounce', 1.2), 'proud': ('nod', 1.0), 'neutral': ('nod', 0.8),
+    'tired': ('still', 0.1), 'asleep': ('still', 0.1),
 }
+SLEEPY = ('tired', 'asleep')  # no lively sentence-start gestures while sleepy
 QUIET = ['nod', 'bounce', 'lean', 'excite', 'hop', 'nod', 'think', 'bounce']
 
 
@@ -216,8 +218,15 @@ def direct(scene, win):
         ev.sort(key=lambda e: e[0])
         busy = [(p, p + frac(s or 1)) for p, _, s in ev]
         k = n
+        ex_keys = keys(el.get('expr', 'neutral'))
+        def expr_at(q):
+            cur = 'neutral'
+            for a, e in ex_keys:
+                if a <= q: cur = e
+            return cur
         for p in sent_p:
             if p < at + 0.02: continue
+            if expr_at(p) in SLEEPY: continue
             if any(b0 - frac(0.2) < p < b1 + frac(0.2) for b0, b1 in busy): continue
             m = 'swim' if rest == 'float' else QUIET[k % len(QUIET)]; k += 1
             if m == rest: continue

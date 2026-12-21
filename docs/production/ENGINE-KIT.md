@@ -49,6 +49,7 @@ path when the entrance should come from somewhere specific (behind a prop).
 
 Expressions: neutral happy excited amazed shocked worried scared confused
 thinking sad love proud. Poses: point wave waveL chin armsUp (and None).
+Sleepy faces (added 2026-12-21): `tired` (half-closed lids, droop) and `asleep` (eyes shut). Gradual sleepiness without changing faces: `lid` on a cast member, a number or keyframes from 0 (the face's own lids) to 1 (fully shut), e.g. `ch('ollie', 960, 900, 340, 'neutral', lid=[[0, 0], [1, 0.6]])`. The motion director adds no lively sentence-start gestures while a character is tired or asleep.
 Motions (rest or keyframed): idle float bounce shake rock jump slow spin drift
 walk hop talk think nod lean tumble still cheer celebrate shrug swim excite wave.
 

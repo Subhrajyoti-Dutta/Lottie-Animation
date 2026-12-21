@@ -316,7 +316,10 @@ export function charRig(el: El, p: number, t: number, sceneSec: number, entry?: 
 
 function drawChar(el: El, p: number, t: number, sceneSec: number, idx: number, entry?: Morph, inScene = 99) {
   const { r, E, seed } = charRig(el, p, t, sceneSec, entry, inScene);
-  const Ef = E;
+  // el.lid (number or keyframes, 0..1): closes both upper lids that fraction of the way
+  // (0 = the face's own lids, 1 = fully shut), so tiredness can creep up slowly without changing faces
+  const extraLid = el.lid === undefined ? 0 : Math.max(0, Math.min(1, kf(el.lid, p, 0)));
+  const Ef = extraLid ? { ...E, lid: E.lid.map((v: number) => v + (2.4 - v) * extraLid) as [number, number] } : E;
   const gaze: [number, number] = el.look ? el.look : [E.gaze[0] + lookAround(t, seed)[0], 0];
   const hh = kf(el.h, p, 300);
   // Costume props worn by the cast (wear=[{t:'x008_antennae', at:'head', scale:1, dx:0, dy:0, wrot:0, flip:false, behind:false}];

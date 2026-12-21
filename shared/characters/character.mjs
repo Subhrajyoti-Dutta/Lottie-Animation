@@ -279,6 +279,9 @@ export const EXPRESSIONS = {
   thinking: { lid: [0.28, 0.18], ang: 0, gaze: [5, -6], brow: [[0, 8], [8, -10]], mouth: 'flat', pose: 'chin' },
   confused: { lid: [0.06, 0.3], ang: 0, gaze: [-3, -3], brow: [[9, -16], [-1, 14]], mouth: 'slant', pose: 'shrug' },
   amazed: { lid: [0, 0], ang: 0, eye: 1.1, pupil: 1.3, sparkle: true, brow: [[12, -8], [12, -8]], mouth: 'o', pose: 'shrugUp' },
+  // sleepy faces (added for 007). Cast lids use lidScale 0.45, so 2.4 = fully closed and 1.05 = about half.
+  tired: { lid: [1.05, 1.05], low: 0.1, ang: -6, gaze: [0, 3], brow: [[0, -10], [0, -10]], mouth: 'smallSmile', pose: 'droop' },
+  asleep: { lid: [2.4, 2.4], ang: 0, gaze: [0, 0], brow: [[0, 0], [0, 0]], mouth: 'smallSmile', pose: 'relaxed' },
   excited: { lid: [0, 0], low: 0.12, ang: 0, eye: 1.08, pupil: 1.15, sparkle: true, brow: [[9, -6], [9, -6]], mouth: 'open', pose: 'armsUp' },
 };
 
