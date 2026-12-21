@@ -53,5 +53,15 @@ sheet and every flagged strip was looked at.
   Puppis star shrinks into our Sun instead of a full-stage fade; S58 Ollie
   walks from the timeline onto Earth instead of vanishing and popping up.
 
-## Round 6 (all chapters, .qa/004/r6 and r7)
-- Pending render.
+## Round 6 (all chapters, .qa/004/r7 to r10, on main a6c971c engine)
+- 0 flags in all 12 chapters. Every sheet looked at again for the scenes
+  changed in rounds 4-5: all fixes landed.
+- One more fix: S40 opened with 6 s of a still giant; added "In a Flash?"
+  on the narrator's question before "Not a Flash" (ch07 re-rendered, clean).
+- Accepted (not fixed): chapter-start doors open within ~1.2 s of the chapter
+  card (matches the "Ding"); S35 rocket appears only ~1 s before the scene
+  ends (lands on "packing"); some name tags and bottom captions sit under
+  the QA sheet label bar but render fully (checked on stills).
+- Status: QA clean on the DRAFT narration. The final job re-runs
+  make_scenes.py on the release timing, so a last sheet check on the final
+  render is still worth doing.

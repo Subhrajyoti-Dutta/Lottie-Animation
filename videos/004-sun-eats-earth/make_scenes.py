@@ -673,6 +673,7 @@ scene('S40', [
     sun(520, 500, [[0, 1060], [c(w('thin gas') + 1.5), 1100]], 3, opacity=[[0, 1], [c(w('thin gas')), 1], [c(w('thin gas') + 1.5), 0.55]], ident='giant7'),
     dict(t='x004_fog', x=960, y=540, r=900, k=[[c(w('thin gas')), 0], [c(w('thin gas') + 1.5), 1]], at=c(w('thin gas') - 0.2), enter='fade'),
     dict(t='burst', x=1500, y=700, r=200, color='paper', at=c(w('in a flash'))),
+    tx('In a Flash?', 900, 140, 56, 'paper', at=c(w('imagine')), until=c(w('thin gas') - 1.2)),
     tx('Not a Flash', 900, 140, 56, 'paper', at=c(w('thin gas') - 0.4), until=c(PL - 0.2)),
     tx('Thin Gas, Slow Drag', 900, 140, 56, 'paper', at=c(PL)),
     earth([[0, 1500], [c(PL), 1500], [c(w('until it breaks')), 1040], [c(w('part of the Sun')), 960]], [[0, 700], [c(PL), 700], [c(w('spiralling')), 520], [c(w('until it breaks')), 600]],
