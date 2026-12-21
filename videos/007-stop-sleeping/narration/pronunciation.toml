@@ -1,7 +1,8 @@
 # Video 007 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
 # is loaded too; entries here win. Subtitles keep the real spelling.
 # Lowercase hyphen respellings only (capital syllables get spelled out).
-reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo"]
+reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "microsleep", "sleepier", "Celsius", "Guinness", "Caffeine", "Institutes", "Gardner", "Sores", "Alzheimer", "1980s", "1990s", "Ninety-three", "Eighty-six", "Seventy-nine", "Seventy-two"]
+# Likely fine but worth one listen on the laptop: Leptin, Beta-amyloid (not marked reviewed so --scan keeps listing them).
 
 [words]
 "ghrelin" = "grel-in"

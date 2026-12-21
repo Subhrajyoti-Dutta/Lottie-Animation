@@ -1,1 +1,5 @@
-[]
+[
+ {"scene": "S44", "p": 0.45, "title": "3 Days Awake", "sub": "The Walls Start Breathing", "color": "lemon", "titleY": 820},
+ {"scene": "S18", "p": 0.92, "title": "Your Brain Naps Without You", "color": "aqua", "titleY": 860},
+ {"scene": "S15", "p": 0.9, "title": "19 Hours Awake = Drunk?", "color": "flamingo", "titleY": 860}
+]
