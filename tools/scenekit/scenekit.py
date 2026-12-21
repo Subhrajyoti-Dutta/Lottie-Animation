@@ -40,7 +40,9 @@ LN = math.log
 # ---------------------------------------------------------------- text helpers
 SMALL = {'a', 'an', 'and', 'the', 'of', 'to', 'in', 'on', 'or', 'not', 'for', 'at', 'by', 'is', 'vs', 'as', 'but', 'from', 'into'}
 KEEP = {'TB': 'TB', 'NASA': 'NASA', 'ESA': 'ESA', 'DNA': 'DNA', 'USGS': 'USGS', 'WHO': 'WHO', 'SETI': 'SETI', 'AD': 'AD', 'BC': 'BC',
-        'UK': 'UK', 'US': 'US', 'USA': 'USA', 'CO2': 'CO2', 'REM': 'REM', 'HSAM': 'HSAM', 'MRSA': 'MRSA', 'GPS': 'GPS', 'TV': 'TV'}
+        'UK': 'UK', 'US': 'US', 'USA': 'USA', 'CO2': 'CO2', 'REM': 'REM', 'HSAM': 'HSAM', 'MRSA': 'MRSA', 'GPS': 'GPS', 'TV': 'TV',
+        'DART': 'DART', 'NEO': 'NEO', 'JPL': 'JPL', 'MIT': 'MIT', 'UN': 'UN', 'EU': 'EU', 'CDC': 'CDC', 'NIH': 'NIH',
+        'LIGO': 'LIGO', 'GW': 'GW', 'UV': 'UV', 'ICU': 'ICU', 'AMR': 'AMR', 'NPS': 'NPS', 'VEI': 'VEI', 'ESO': 'ESO'}
 
 
 def title_case(s, keep=None):

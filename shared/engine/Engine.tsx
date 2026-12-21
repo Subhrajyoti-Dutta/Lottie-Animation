@@ -249,7 +249,7 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
     position: 'absolute', left: x, top: y, width: 0, height: 0, opacity: op,
     transform: `rotate(${rot}deg) scale(${sx * sc}, ${sy * sc})`, transformOrigin: '0 0', filter: filter || undefined,
   };
-  return <div style={style}>{el.t === 'char' ? drawChar(el, p, t, dur / fps, idx, morph, Math.max(0, frame) / fps) : draw(el, p, t, carryIn && el.t === 'text' ? lt + 60 : lt, dur / fps)}</div>;
+  return <div style={style}>{el.t === 'char' ? drawChar(el, p, t, dur / fps, idx, morph, Math.max(0, frame) / fps) : draw(el, p, t, carryIn ? lt + 60 : lt, dur / fps)}</div>;
 };
 
 /** Keyframed value with the previous value and the seconds since it changed (for smooth blends). */
