@@ -144,3 +144,7 @@ Compositions: `VNNN` (1080p30), `VNNN-chKK` (480p30 chapter), `VNNN-60`,
 `VNNN-60-chKK` (finals), `VNNN-thumbK`. Single stills for a quick look:
 `npx remotion still src/index.ts VNNN-ch02 /tmp/x.png --frame=120 --browser-executable=$BX`.
 Copy `public/sfx` and `public/music` are made by `python3 tools/sound/make_sounds.py` (qa.sh does it).
+
+## Morph key for your own props
+A video prop (x0NN_*) has no key shape by default, so a scene whose main object is your prop gets no shape morph. Give it one:
+`morphKey={"shape": "circle", "colour": "aqua", "w": 240}` (shapes: circle, square, pill, tall, star, kite, triangle; optional h, dx, dy). It works on any element.

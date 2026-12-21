@@ -63,6 +63,14 @@ export const keyOf = (el: El, p: 0 | 1): Key | null => {
 const rawKey = (el: El, p: 0 | 1): Key | null => {
   const x = at(el.x, p, 960);
   const y = at(el.y, p, 540);
+  // Any element (video props x0NN_* above all) can name its own key shape for morphs:
+  // morphKey: { shape: 'circle'|'square'|'pill'|'tall'|cast shape, colour: palette name, w, h, dx, dy }
+  // ('key' with an object value works too, as 013 first proposed).
+  const mk = el.morphKey ?? (el.key && typeof el.key === 'object' ? el.key : undefined);
+  if (mk) {
+    const w = mk.w ?? 200;
+    return { shape: mk.shape ?? 'circle', colour: col(mk.colour ?? 'paper'), cx: x + (mk.dx ?? 0), cy: y + (mk.dy ?? 0), w, h: mk.h ?? w };
+  }
   switch (el.t) {
     case 'char': {
       const h = at(el.h, p, 300);
