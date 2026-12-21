@@ -25,7 +25,7 @@ So here is today's question. What if we woke up tomorrow, and antibiotics simply
 Let's be honest from the start. This will not happen overnight. Antibiotics are not going to switch off on a Tuesday morning.
 
 [scene S07]
-But this thought experiment is useful, because a slow, real version of it is already happening. By the end, you'll see why they are failing, and what people are doing about it. Including one man who was saved, in part, by viruses found in sewage. Really.
+But this thought experiment is useful, because a slow, real version of it is already happening. Stay to the end, because one man was saved, in part, by viruses found in sewage. Really.
 
 [scene S08]
 First, the rules. Antibiotics fight bacteria. They never worked against viruses, like the flu or a cold, so nothing changes there. Vaccines still work. Soap still works. Clean water still works. Remember that. It matters at the end.
@@ -42,10 +42,10 @@ Day one, six in the morning. The first place to feel it is the hospital. A surge
 Before the first cut, the patient gets a dose of antibiotics. Doctors call this prophylaxis. It simply means prevention: kill the bacteria before they get a chance to start an infection. Today, that dose does nothing.
 
 [scene S12]
-The operation itself goes perfectly. The danger is what comes after. Every cut in the skin is an open door, and bacteria live everywhere: on our skin, in our noses, in our guts.
+The operation goes perfectly. The danger comes after. Every cut in the skin is an open door, and bacteria live everywhere: on our skin, in our noses, in our guts.
 
 [scene S13]
-How big is this risk? In 2015, researchers tried to measure it for the United States. They asked: what if the preventive antibiotics used in surgery and cancer care lost just thirty percent of their power? Their answer was about 120,000 extra infections, and about 6,300 extra deaths, every year. (estimate) [S3]
+In 2015, researchers asked: what if the preventive antibiotics used in surgery and cancer care in the United States lost just thirty percent of their power? Their answer: about 120,000 extra infections, and 6,300 extra deaths, every year. (estimate) [S3]
 
 [scene S14]
 That was thirty percent. In our world, it is one hundred.
@@ -54,13 +54,13 @@ That was thirty percent. In our world, it is one hundred.
 So hospitals do the logical thing. They cancel. Hip replacements: on hold. Knee surgery: on hold. Anything that can wait, waits.
 
 [scene S16]
-Then there is cancer. Chemotherapy kills cells that grow fast. Cancer cells grow fast, but so do the cells of your immune system. So during chemo, a patient's defences can drop very low. Antibiotics are the safety net. The same study found that about one in four infections after chemo for blood cancers was already resistant to the standard antibiotics. [S3]
+Then there is cancer. Chemotherapy kills cells that grow fast. Cancer cells grow fast, but so do the cells of your immune system. So during chemo, the body's defences drop very low, and antibiotics are the safety net. Even today, about one in four infections after chemo for blood cancers already resists the standard drugs. [S3]
 
 [scene S17]
 Without that net, every round of chemo becomes a gamble.
 
 [scene S18]
-Organ transplants have the same problem. To stop the body rejecting a new kidney, patients take drugs that weaken their immune system on purpose. Caesarean sections, the operation used to deliver many babies, also rely on preventive antibiotics. [S3]
+Organ transplants have the same problem. So do caesarean sections, the operation used to deliver many babies. [S3]
 
 [scene S19]
 Notice the pattern. The operation is not the problem. The infection afterwards is. Without antibiotics, a lot of modern medicine is like a trapeze act with the safety net taken away. The tricks still work. Until one goes wrong.
@@ -74,7 +74,7 @@ Outside the hospital, things feel normal. For a few days.
 A child gets a sore throat. Some sore throats are caused by bacteria called strep. When strep throat is not treated properly, it can lead to rheumatic fever, and that can damage the valves of the heart. [S4]
 
 [scene S22]
-Someone gets a urinary tract infection. Infections in the urinary tract, the lungs, the skin and the gut are the ones that most often lead to sepsis, when the body's reaction to an infection starts to damage its own organs. [S5] In the United States alone, about 1.7 million adults get sepsis every year, even with antibiotics. [S5]
+Someone gets a urinary tract infection. Infections in the urinary tract, the lungs, the skin and the gut are the ones that most often lead to sepsis, when the body's reaction to an infection starts to damage its own organs. [S5]
 
 [scene S23]
 A scraped knee. A cat scratch. A blister from new shoes. Suddenly, every small wound is a small bet. We are back with Calvin on the tennis court.
@@ -83,7 +83,7 @@ A scraped knee. A cat scratch. A blister from new shoes. Suddenly, every small w
 And then there are the old killers. Tuberculosis killed about 1.25 million people in 2023, in a world with working drugs. [S6] About 400,000 people that year developed a form of TB that resists the most important TB drugs. [S6] Tomorrow, every case would be worse than that.
 
 [scene S25]
-Even farms change. Animals get antibiotics too. In 2020, cattle, sheep, chickens and pigs around the world were given an estimated 99,500 tonnes of antimicrobial drugs. (estimate) [S7]
+Even farms change. In 2020, farm animals around the world were given an estimated 99,500 tonnes of antimicrobial drugs. (estimate) [S7]
 
 ## 5. We Have Been Here Before
 
@@ -97,7 +97,7 @@ In the year 1900, the three biggest killers in the United States were pneumonia,
 To be fair, antibiotics are not the only reason that changed. Clean water, better food and vaccines did a huge amount too. [S8] But some infections only really became beatable once these drugs arrived.
 
 [scene S29]
-Take childbirth. In the early 1900s, a fever after giving birth, called puerperal fever, killed huge numbers of new mothers. There was no real treatment. Then, in the mid-1930s, doctors at a London hospital began using the first antibacterial drugs, and deaths from this fever fell sharply. By the 1950s, it had become rare in richer countries. [S9]
+Take childbirth. A fever after giving birth, called puerperal fever, killed huge numbers of new mothers, and there was no real treatment. Then, in the mid-1930s, a London hospital began using the first antibacterial drugs, and deaths fell sharply. By the 1950s, it was rare in richer countries. [S9]
 
 [scene S30]
 The drug most people know arrived around the same time. By accident.
@@ -106,7 +106,7 @@ The drug most people know arrived around the same time. By accident.
 On the third of September, 1928, a Scottish scientist called Alexander Fleming came back from holiday to his London lab. He started sorting through old dishes of bacteria, and in one of them he saw something odd: a patch of mould, and around it, a clear ring where the bacteria had died. [S10]
 
 [scene S32]
-That mould made penicillin. But for more than ten years, almost nobody could make enough of it to treat anyone. It was a team in Oxford, led by Howard Florey and Ernst Chain, that finally purified it, from 1939. [S10]
+That mould made penicillin. But for over ten years, nobody could make enough of it to treat anyone. Then, from 1939, a team in Oxford led by Howard Florey and Ernst Chain finally purified it. [S10]
 
 [scene S33]
 Their first patient was a policeman called Albert Alexander. You may have heard he was scratched by a rose thorn. That is the popular story. Historians think his wounds more likely came from a bombing raid. [S11]
@@ -121,7 +121,7 @@ But there was so little penicillin that the team collected his urine to extract 
 He did not die because penicillin failed. He died because there was not enough of it.
 
 [scene S37]
-Three years later, the story had flipped. Factories in the United States had learned to grow the mould in huge tanks, partly thanks to a strain found on a mouldy melon in a market in Peoria, Illinois. [S12] Before the D-Day landings in 1944, about 2.3 million doses were ready for the Allied troops. [S12]
+Three years later, the story had flipped. American factories were growing the mould in huge tanks, partly thanks to a strain found on a mouldy melon in Peoria, Illinois. [S12] Before D-Day in 1944, about 2.3 million doses were ready. [S12]
 
 ## 6. How Bacteria Fight Back
 
@@ -147,10 +147,10 @@ Here is the strangest part. Resistance is not new. In 2011, scientists studied D
 And bacteria learn fast. In 1959, a new drug called methicillin was introduced. Within about a year, staph bacteria that resisted it were found. That is MRSA. [S18] Genetic studies later showed the gene behind it had appeared as early as the mid-1940s, years before methicillin even existed. [S18]
 
 [scene S45]
-Colistin is an old antibiotic that doctors keep as a last resort. In 2015, scientists in China found a gene that protects bacteria against it. It sat on a plasmid, so it could spread. They found it in about one in five farm animals they tested, in about fifteen percent of raw meat samples, and in about one percent of hospital patients with infections. [S19]
+Colistin is an old antibiotic that doctors keep as a last resort. In 2015, scientists in China found a gene that protects bacteria against it. It sat on a plasmid, so it could spread. They found it in one in five farm animals they tested, in raw meat, and even in hospital patients. [S19]
 
 [scene S46]
-Every time we use an antibiotic, we give the survivors a chance. Using them when they are not needed, or the wrong way, gives them more chances. The World Health Organization says this misuse and overuse is driving the spread of resistant bacteria. [S20]
+Every time we use an antibiotic, we give the survivors a chance. Using them when they are not needed, or the wrong way, gives them more chances. The World Health Organization calls this misuse and overuse a main driver of resistance. [S20]
 
 ## 7. It Is Already Happening
 
@@ -158,22 +158,19 @@ Every time we use an antibiotic, we give the survivors a chance. Using them when
 So let's go back to our question. What if antibiotics stopped working tomorrow? For one woman in Nevada, they already had.
 
 [scene S48]
-In August 2016, a woman in her seventies was admitted to a hospital in Reno. She had recently spent a long time in India, and had been treated in hospitals there. She had an infection caused by bacteria called Klebsiella pneumoniae. Tests showed it was resistant to 26 different antibiotics. That included colistin, the last-resort drug we just met. [S21] Reports at the time described it as resistant to every antibiotic available in the United States. [S22] She died in early September. [S21]
+In August 2016, a woman in her seventies was admitted to a hospital in Reno. She had recently been treated in hospitals in India. She had an infection caused by bacteria called Klebsiella pneumoniae. Tests showed it was resistant to 26 different antibiotics. That included colistin, the last-resort drug we just met. [S21] Reports at the time described it as resistant to every antibiotic available in the United States. [S22] She died in early September. [S21]
 
 [scene S49]
 Her case was rare. But it was a preview.
 
 [scene S50]
-Researchers have tried to count the cost. In 2019, infections resistant to antibiotics directly caused an estimated 1.27 million deaths. That is more than HIV and AIDS, at about 860,000, or malaria, at about 640,000, in the same year. (estimate) [S23] And resistant bacteria played some part in nearly 5 million deaths. [S23]
+Researchers have tried to count the cost. In 2019, infections resistant to antibiotics directly caused an estimated 1.27 million deaths. That is more than HIV and AIDS, at about 860,000, or malaria, at about 640,000, in the same year. (estimate) [S23]
 
 [scene S51]
 A newer study looked ahead. If nothing changes, deaths directly caused by resistant infections could rise from about 1.14 million in 2021 to almost 2 million a year by 2050. That adds up to about 39 million deaths between 2025 and 2050. (estimate) [S24]
 
-[scene S52]
-There is good news hidden in those numbers. Deaths among young children fell by half between 1990 and 2021. But deaths among people over seventy rose by more than eighty percent. [S24] As the world gets older, more of us will be the patients who need these drugs.
-
 [scene S53]
-And in 2025, the World Health Organization reported that about one in six lab-confirmed bacterial infections in 2023 was resistant to antibiotics. In South-East Asia and the Eastern Mediterranean, it was one in three. [S33]
+And in 2025, the World Health Organization reported that about one in six lab-confirmed bacterial infections in 2023 was resistant to antibiotics. [S33]
 
 [scene S54]
 So here is the real answer. Antibiotics are not going to stop working tomorrow. They are stopping one at a time. One bug, one drug, one hospital at a time. It is the slow-motion version of our thought experiment, and we are already living in it.
@@ -183,14 +180,11 @@ So here is the real answer. Antibiotics are not going to stop working tomorrow. 
 [scene S55]
 So why don't we just make new antibiotics? From the 1940s to the 1980s, scientists found new families of antibiotics again and again. Then the discoveries dried up. One major review found no new class successfully discovered since 1987. [S25]
 
-[scene S56]
-New drugs do still arrive. The World Health Organization counted 13 new antibiotics approved between mid-2017 and 2024. But only 2 of them belonged to a truly new chemical family. [S26]
-
 [scene S57]
 The bigger problem is money. When a company makes a great new antibiotic, doctors should use it as little as possible, and save it for the worst cases, so bacteria don't learn to resist it. That is good medicine. But it is terrible business.
 
 [scene S58]
-In June 2018, a company called Achaogen got approval in the United States for a new antibiotic called plazomicin. [S27] Less than a year later, in April 2019, the company filed for bankruptcy. It was not making enough money to survive. [S27]
+In June 2018, a company called Achaogen got approval in the United States for a new antibiotic called plazomicin. [S27] Less than a year later, in April 2019, the company filed for bankruptcy. [S27]
 
 ## 9. The Fightback
 
@@ -207,10 +201,10 @@ His wife, Steffanie Strathdee, is an expert in infectious disease. She pushed fo
 Within three days of getting the phages, he woke up. In August 2016, he went home. [S28] Phage therapy is still experimental. But it shows there is more than one way to kill a bacterium.
 
 [scene S63]
-Artificial intelligence is helping too. In 2020, researchers at MIT trained a computer model to spot molecules that might kill bacteria. It searched more than 100 million molecules in about three days. One of its finds, named halicin after the computer HAL in the film 2001, killed many resistant bacteria in lab tests. [S29] It is not an approved medicine yet.
+Artificial intelligence is helping too. In 2020, researchers at MIT trained a computer model to spot molecules that might kill bacteria. It searched more than 100 million molecules in about three days. One of its finds, named halicin after the computer HAL in the film 2001, killed many resistant bacteria in lab tests. [S29] It is not approved yet.
 
 [scene S64]
-And genuinely new drugs are coming. In 2024, scientists described zosurabalpin, a new class of antibiotic that attacks drug-resistant Acinetobacter in a completely new way. No new class against this bacterium had reached patients in over fifty years. [S30] It is still in trials. And in 2025, the United States approved gepotidacin, the first new class of antibiotic tablet for bladder infections in nearly 30 years. [S34] By December, it and a second drug, zoliflodacin, became the first new gonorrhea treatments in nearly 40 years. [S35]
+And genuinely new drugs are coming. In 2024, scientists described zosurabalpin, a new class of antibiotic that attacks drug-resistant Acinetobacter in a completely new way. It is still in trials. [S30] And in 2025, the United States approved gepotidacin, the first new class of antibiotic tablet for bladder infections in nearly 30 years. [S34]
 
 [scene S65]
 People are also fixing the money problem. In England, the health service pays companies a fixed yearly fee for certain new antibiotics, no matter how much is used. Some call it the Netflix model. A subscription, not a pay-per-pill. [S31]
@@ -221,7 +215,7 @@ And in September 2024, world leaders at the United Nations agreed on a target: t
 ## 10. What You Can Do
 
 [scene S67]
-Remember the rules from the start? Vaccines, soap and clean water still work. That is the key. Every infection we prevent is an infection that does not need an antibiotic, and every antibiotic we don't need is one less chance for bacteria to learn.
+Remember the rules? Vaccines, soap and clean water still work. Every infection we prevent is an infection that does not need an antibiotic, and every antibiotic we don't need is one less chance for bacteria to learn.
 
 [scene S68]
 So, the simple version. If you are prescribed antibiotics, take them exactly as your doctor says. Don't ask for them for a cold or the flu. They will not help. Don't save leftovers, and don't share them. Keep up with your vaccines. And wash your hands. It sounds boring. It works. [S20]

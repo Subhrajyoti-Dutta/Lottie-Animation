@@ -1,8 +1,11 @@
-# Screenplay v4: What if antibiotics stopped working tomorrow?
+# Screenplay v5: What if antibiotics stopped working tomorrow?
 
-Matches `narration/script.md` (70 scenes, S01 to S70, 11 chapters). Rewritten
-on 2026-12-21 to follow `docs/production/LESSONS-FROM-001.md`. Older drafts
-(v1 to v3, 72 scenes with different ids) are replaced by this file.
+The scene-by-scene direction of record is now `make_scenes.py` (68 scenes, S01 to S70 without
+S52 and S56, 11 chapters): every scene there has a one-line summary comment and its actions are
+cued to the narrator's words. This file keeps the v4 plan for reference. Changes since v4:
+S52 and S56 were cut, S22, S45, S53 and S64 were trimmed (no sepsis count, no mcr-1 percentages
+except 1 in 5 farm animals, no regional WHO figures, no zoliflodacin), to bring the narration
+under 20 minutes (draft v3: 19:21).
 
 ## Standing rules for this video
 

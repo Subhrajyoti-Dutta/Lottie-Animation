@@ -1,7 +1,7 @@
 # Video 013 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
 # is loaded too; entries here win. Subtitles keep the real spelling.
 # Lowercase hyphen respellings only (Brian spells capital syllables as letters).
-reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Coolidge", "Reno", "Nevada", "Peoria", "Illinois", "Netflix", "Steffanie", "Patterson", "Oxford"]
+reviewed = ["1900s", "1940s", "1950s", "1980s", "mid-1930s", "mid-1940s", "mid-2017", "Kiki", "Tess", "Ollie", "Stella", "Coolidge", "Reno", "Nevada", "Peoria", "Illinois", "Netflix", "Steffanie", "Patterson", "Oxford"]
 
 [words]
 # Bacteria (Latin names, standard English medical pronunciation)

@@ -21,6 +21,20 @@ What changed from draft 3 (`script.md`, kept for reference):
   cast with name tags, germs and other props faceless, motivated entrances,
   morph or carry-over transitions, sad beats shown by absence.
 
+## Round 5 (2026-12-21): trims after the cloud draft narration
+
+- The first cloud draft ran 21+ minutes, so the script was trimmed to 68 scenes
+  and 2,349 spoken words. Draft v3 narration is 19.4 min (1,161 s): inside the
+  15 to 20 minute target.
+- Cut whole scenes S52 (regional 1 in 3 figure) and S56 (zoliflodacin), and
+  shortened lines across chapters 5 to 9. Scene ids keep their old numbers so
+  the screenplay and sources still line up; make_scenes.py is now the
+  direction of record.
+- Sources S26 (regional WHO figure) and S35 (zoliflodacin) are no longer used
+  on screen; they stay in sources.md for reference.
+- Decade words ("1920s", "1930s", "1950s", "mid-1940s") were added to the
+  reviewed list in pronunciation.toml; listen to them in the final.
+
 ## Words for the user to listen to (after narrate-draft)
 
 Latin and drug names, respelled in `narration/pronunciation.toml`:
@@ -37,3 +51,10 @@ The user asked threads to decide editorial choices themselves and list them.
   to the video; the more dramatic options were kept as alternatives).
 - No narrator "I"; the channel stays faceless.
 - The 2025 antibiotic approvals were added as a hopeful beat in chapter 9.
+- Zoliflodacin and the regional WHO figure were cut to keep the video under
+  20 minutes (they were the least essential facts).
+- Fleming's Nobel quote is shown word for word on screen while the narrator
+  reads it; the "rose thorn" story is shown and struck out because historians
+  think a bombing raid is more likely.
+- Music per chapter: mystery, wonder, tension, tension, mystery, tension,
+  mystery, tension, wonder, wonder, outro.
