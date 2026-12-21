@@ -6,6 +6,11 @@ the word, motivated cast entrances, shape-morph transitions, living
 backgrounds, no faces on props. Exact timing comes from `narration/timing.json`
 and `cue()` in `make_scenes.py`.
 
+> Built version (2026-12-21): `make_scenes.py` is the source of truth for what is
+> on screen. Where it differs from this screenplay, the build wins. Main changes:
+> all visuals are drawn (no photos), S08 to S10 and S58 were re-laid out after QA,
+> exits are walks off stage, and Stella's headband is a drawn costume.
+
 ## Casting
 
 | Role | Played by | Look | Entrance style |

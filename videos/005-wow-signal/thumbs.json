@@ -1,1 +1,5 @@
-[]
+[
+ {"scene": "S02", "p": 0.95, "title": "72 Seconds From Space", "sub": "Never Heard Again", "titleY": 160},
+ {"scene": "S47", "p": 0.75, "title": "Aliens or a Dead Star?", "color": "lemon", "titleY": 860},
+ {"scene": "S48", "p": 0.97, "title": "The Wow! Signal", "sub": "Finally Explained?", "titleY": 860}
+]

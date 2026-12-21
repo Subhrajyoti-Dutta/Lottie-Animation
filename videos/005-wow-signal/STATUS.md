@@ -1,8 +1,9 @@
 # 005 Wow! signal: status
 
-- Phase: A done (script draft 4, narration script, voice, pronunciation, screenplay draft 4). Waiting for step B (narrate-draft on the laptop queue).
-- Version: script draft 4, 2026-12-21. 60 scenes, 11 chapters, 2,556 spoken words (about 18 min at 001 pacing).
+- Phase: FINAL-READY. Scenes built and QA'd in the cloud (4 rounds, laptop was offline). Next: on the laptop, make the release narration from narration/script.md, then re-run `python3 videos/005-wow-signal/make_scenes.py` (cue times come from narration/timing.json), then `final` (1080p60, then 8K60).
+- Version: script draft 4 + narration v3 (draft, Edge TTS Brian -15%, no enhance), 1177 s = 19:37, -16 LUFS, 0 clipped.
+- Built: make_scenes.py -> scenes.json (60 scenes, 11 chapters), props.tsx (005 props + headband costume), index.ts music map, thumbs.json (3), CREDITS.md, UPLOAD.md.
+- QA: see qa-log.md.
 - Open issues:
-  - Pronunciations to check by ear: Ehman, Cocconi, Giuseppe, Méndez, Caballero, Arecibo, Chi Sagittarii, SETI, Cendes.
-  - Real images: only VLA, Green Bank and Arecibo photos are candidates (licences to verify); Big Ear and the printout will be drawn.
-  - Engine kit not ready yet (step C waits).
+  - Pronunciations still to check by ear on the final narration: Ehman, Cocconi, Méndez, Caballero, Arecibo, Cendes.
+  - All visuals are drawn (no real photos); real people are played by the cast with name tags.
