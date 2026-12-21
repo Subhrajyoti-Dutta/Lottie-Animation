@@ -930,7 +930,7 @@ els = []
 for i, (k, w_, lab) in enumerate(RISK):
     x = 1080 + (i % 2) * 460; y = 330 + (i // 2) * 330
     els += [ico(k, x, y, 90, at=a(w_, -0.2)), tx(lab, x, y + 110, 40, 'paper', at=a(w_))]
-scene('S63', els + [
+scene('S63', [dict(t='x009_bed', x=1340, y=FLOOR, w=600, opacity=[[0, 1], [0.1, 0]], at=0, nokey=True)] + els + [
     tx('Reason 3: Falling Gets More Likely', 960, 110, 62, 'lemon', at=0),
     ch('ollie', 440, FLOOR, 320, [[0, 'sad'], [a('Weaker'), 'worried'], [a('More falls'), 'scared']], hat=False, wear=GRANDPA(), rot=[[0, -80], [0.12, 0]], motion='idle'),
     tx('More Falls', 1310, 960, 50, 'flamingo', at=a('More falls')),

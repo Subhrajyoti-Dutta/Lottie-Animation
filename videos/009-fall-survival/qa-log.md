@@ -64,3 +64,12 @@ bar tracks arrive with "One big study"); "Emergency" stamp landing on the last w
 10 s with an empty left half (S60: the older head slides left and its bleed grows on "forty times").
 Note: the contact sheets crop the bottom eighth of each frame under the time label; text at y 900 to 960 that looks
 cut off in a sheet is fully inside the frame (checked on a full frame at 0:59).
+
+## Round 3 (.qa/009/r6, chapters 1-7) and round 4 (.qa/009/r7, all chapters, newest shared engine a6c971c+)
+
+- r6: 1 flag, 6:29.0 S28 to S29: the middle treetop popped back up at the cut (S28 ends with it pressed down, S29 began
+  with it up). Fixed: S29 keeps it pressed down.
+- r7: 1 flag, 16:10.0 S62 to S63: with the new scene layering (older scene drawn above the newer one during the
+  hand-over) the hospital bed covered Grandpa as he got up. Fixed: the bed carries into S63, drawn behind him, and fades.
+- Contact sheets r7: every fix from round 2 checked and in place (officials, titles clear of the corner label, pines,
+  S30 pointing, S46 timing, S52 sign, S54 dots, S55 bars, S59 stamp, S60 head). No new issues found.
