@@ -103,9 +103,9 @@ human question is answered honestly.
 - Myths named and corrected on screen: "hairworms make crickets thirsty", "the fungus controls the ant's brain", "Toxoplasma makes people reckless".
 - Estimates labelled: one in four people (twice), 10 to 30 times more likely to be eaten.
 - Shared outro added, teasing video 009 (fall survival).
-- Cut for pacing: the killifish worm's name (Euhaplorchis), some repeated transitions.
+- Cut for pacing: killifish worm's name (Euhaplorchis, hard to say, adds nothing), some repeated transitions.
 - No new claims. Every fact still has a tag in `sources.md`.
 
 ### Words to listen to after the narration draft
 
-Ophiocordyceps, Toxoplasma gondii, Fleur Ponton, Libersat, Berdoy, Kimo, Dunedin, Maasai Mara, Gabon, phenotype.
+Ophiocordyceps, Toxoplasma gondii, Fleur Ponton, Libersat, Berdoy, Kimo, Dunedin, Maasai Mara, Gabon, phenotype, Wipfelkrankheit (on screen only, not spoken).

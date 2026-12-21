@@ -1,7 +1,7 @@
 # Video 008 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
 # is loaded too; entries here win. Subtitles keep the real spelling.
 # Lowercase hyphen respellings only (capital syllables get spelled out).
-reviewed = ["Ollie", "Kiki", "Tess", "Stella", "Reggie", "Lafferty", "Morris", "Hughes", "Hoover", "Dawkins", "Oxford", "Yellowstone", "Kenya", "hairworm", "killifish"]
+reviewed = ["flatworm", "wriggles", "Kelli", "Crickets", "Frederic", "Biologists", "Biologist", "CDC", "Thirsty", "Ollie", "Kiki", "Tess", "Stella", "Reggie", "Lafferty", "Morris", "Hughes", "Hoover", "Dawkins", "Oxford", "Yellowstone", "Kenya", "hairworm", "killifish"]
 
 [words]
 # Fungus genus (Greek: ophis + cordyceps)
