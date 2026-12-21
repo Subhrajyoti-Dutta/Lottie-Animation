@@ -84,4 +84,12 @@ Schmandt, Mastin, Toba, Tambora, Pinatubo, Des Moines, caldera, pyroclastic, "Sa
 - Characters act silently; only the narrator speaks.
 - Source captions appear on screen for every sourced number, and in the description.
 - Real scientists are played by cast with name tags (001 rule).
-- S56 uses the public-domain NPS Biscuit Basin photo if the orchestrator adds it; otherwise a drawn version.
+- S56 uses the public-domain NPS Biscuit Basin photo (added; cropped to the debris, no people).
+- Thumbnail for launch: "YOUR CITY?" on the ash bull's-eye (thumbs.json entry 1); entries 2 and 3 are spares.
+- Music beds per chapter (index.ts): mystery for the hook and the deep-science chapters, tension for the
+  eruption and ash chapters, wonder for the myths and the "what's coming" chapters, outro last.
+- No death toll for a super eruption is given anywhere (no reliable source); the S52 summary uses
+  "catastrophic / years / hard years" instead.
+- The S30 uplift is shown with a GPS station riding the ground, not a cast member, because GPS is how
+  the uplift is measured.
+- Chapter times in UPLOAD.md come from the draft narration and must be replaced with the final report's.

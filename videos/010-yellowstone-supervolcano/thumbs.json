@@ -1,1 +1,5 @@
-[]
+[
+  {"scene": "S40", "p": 0.92, "title": "YOUR CITY?", "sub": "If Yellowstone erupted", "color": "lemon", "titleY": 160},
+  {"scene": "S02", "p": 0.9, "title": "IS IT WAKING UP?", "color": "lemon", "titleY": 160},
+  {"scene": "S38", "p": 0.85, "title": "HOW BAD, REALLY?", "color": "flamingo", "titleY": 160}
+]
