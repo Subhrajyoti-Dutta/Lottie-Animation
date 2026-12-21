@@ -107,6 +107,8 @@ export const sceneCues = (scene: SceneData, slot: SceneSlot, fps: number): Cue[]
     for (const prop of ['r', 'h', 's'] as const) {
       for (const [a, d] of segments(el[prop])) if (Math.abs(d) > 150 && a >= at - 0.001) add(a, d > 0 ? 'glide_up' : 'glide_down', 1);
     }
+    // hand-placed sounds for acted-out moments: sfx = [[fraction, family, priority], ...]
+    for (const [a, fam, prio] of (el.sfx ?? []) as [number, Family, number?][]) if (fam in FAMILY) add(a, fam, prio ?? 4);
     switch (el.t) {
       case 'text':
         if (el.enter === 'stamp') add(at, 'impact', 5);

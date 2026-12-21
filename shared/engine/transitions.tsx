@@ -81,6 +81,17 @@ const rawKey = (el: El, p: 0 | 1): Key | null => {
       const s = at(el.s, p, 120);
       return { shape: 'circle', colour: col(el.color ?? 'paper'), cx: x, cy: y, w: s, h: s };
     }
+    case 'sun': case 'globe': {
+      const r = at(el.r, p, 200);
+      const dark = at(el.dark, p, 0) > 0.5;
+      return { shape: 'circle', colour: dark ? C.deep : el.t === 'sun' ? C.lemon : C.cobalt, cx: x, cy: y, w: r * 2, h: r * 2 };
+    }
+    case 'photo': {
+      const s = el.s ?? 400;
+      return { shape: 'square', colour: C.paper, cx: x, cy: y, w: s, h: s };
+    }
+    case 'paper':
+      return { shape: 'tall', colour: C.paper, cx: x, cy: y, w: el.w ?? 420, h: el.h ?? 520 };
     case 'ship': {
       const s = el.s ?? 1;
       return { shape: 'pill', colour: C.grape, cx: x, cy: y, w: 300 * s, h: 110 * s };

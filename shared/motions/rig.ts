@@ -52,6 +52,10 @@ export const blendArms = (a: string, b: string, k: number): [Arm, Arm] =>
     return { c: lv(A.c, B.c, k), h: lv(A.h, B.h, k), front: k < 0.5 ? A.front : B.front };
   }) as [Arm, Arm];
 
+/** Blend two arm states (already-built arm pairs), e.g. a named pose into a face's default pose. */
+export const mixArms = (A: [Arm, Arm], B: [Arm, Arm], k: number): [Arm, Arm] =>
+  A.map((x, i) => ({ c: lv(x.c, B[i].c, k), h: lv(x.h, B[i].h, k), front: k < 0.5 ? x.front : B[i].front })) as [Arm, Arm];
+
 /** Blend two expressions' numeric features (lids, brows, gaze, eye size). Mouth switches halfway. */
 export const blendExpr = (a: string, b: string, k: number) => {
   const A = (EXPRESSIONS as any)[a] ?? (EXPRESSIONS as any).neutral;

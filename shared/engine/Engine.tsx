@@ -5,10 +5,12 @@ import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
 import { C, col } from '../brand/palette';
 import { Character } from '../characters/Character';
-import { blendArms, blendExpr, blendExprState, blendMotion, blinkAt, ease as easeK, lookAround, motion as rigMotion } from '../motions/rig';
+import { blendArms, blendExpr, blendExprState, blendMotion, blinkAt, ease as easeK, lookAround, mixArms, motion as rigMotion } from '../motions/rig';
 // @ts-ignore
 import { EXPRESSIONS } from '../characters/character.mjs';
 import { Background, BlackHole, Icon, W, H } from './primitives';
+import { clamp, ease, kf, step } from './kf';
+import { drawProp } from './props';
 import { EXIT_FRAMES_EACH, T_ANCHOR_IN, T_ANCHOR_OUT } from './transitions';
 
 export type El = Record<string, any> & { t: string };
@@ -20,26 +22,6 @@ export type SceneData = {
   els: El[];
 };
 
-const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
-const ease = Easing.inOut(Easing.cubic);
-
-/** Value of a keyframed property: number, or list of [fraction, value]. */
-const kf = (v: any, p: number, fallback = 0): number => {
-  if (v === undefined) return fallback;
-  if (typeof v === 'number') return v;
-  const xs = v.map((k: number[]) => k[0]);
-  const ys = v.map((k: number[]) => k[1]);
-  if (xs.length === 1) return ys[0];
-  return interpolate(p, xs, ys, { ...clamp, easing: ease });
-};
-/** Discrete keyframes: [[fraction, value], ...] -> value active at p. */
-const step = <T,>(v: any, p: number, fallback: T): T => {
-  if (v === undefined) return fallback;
-  if (!Array.isArray(v)) return v;
-  let cur = fallback;
-  for (const [at, val] of v) if (p >= at) cur = val;
-  return cur;
-};
 
 /** startAt: frames to wait (e.g. while a chapter card plays) before the scene's elements start. */
 /** Identity of an element across scenes: the same thing in the same starting place. */
@@ -53,10 +35,11 @@ const lastSig = (el: El) => {
 };
 
 /** What an element is, regardless of where it stands: the same cast member, black hole, ship or icon. */
-const ident = (el: El) =>
-  el.t === 'char' ? 'char|' + el.who : el.t === 'bh' ? 'bh' : el.t === 'ship' ? 'ship|' + (el.who ?? '') : el.t === 'icon' ? 'icon|' + el.k : '';
+const ident = (el: El): string =>
+  el.ident ? String(el.ident) : el.t === 'char' ? 'char|' + el.who : el.t === 'bh' ? 'bh' : el.t === 'ship' ? 'ship|' + (el.who ?? '') : el.t === 'icon' ? 'icon|' + el.k
+    : el.t === 'sun' || el.t === 'globe' ? el.t : el.t === 'photo' ? 'photo|' + (el.kind ?? '') : el.t === 'paper' ? 'paper|' + (el.title ?? '') : '';
 /** The property that sets an element's size, so it can grow or shrink while it moves. */
-const SIZE_KEY: Record<string, string> = { char: 'h', bh: 'r', ship: 's', icon: 's' };
+const SIZE_KEY: Record<string, string> = { char: 'h', bh: 'r', ship: 's', icon: 's', sun: 'r', globe: 'r', photo: 's' };
 /** How an element looked at the end of the previous scene, so the next scene can carry on from it. */
 export type Morph = { x: number; y: number; size?: number; o: number; src?: El; srcSec?: number; lens?: number };
 export type SceneTiming = { t0: number; sec: number };
@@ -288,14 +271,16 @@ export function charRig(el: El, p: number, t: number, sceneSec: number, entry?: 
   const ex = stepWithPrev(el.expr, p, sceneSec, 'neutral');
   const E = blendExpr(ex.prev, ex.cur, easeK(ex.since / EXPR_BLEND));
   const po = stepWithPrev(el.pose, p, sceneSec, '');
+  // the arms a face asks for by default, eased whenever the face changes
+  const fromFace = blendArms(defPose(ex.prev), defPose(ex.cur), easeK(ex.since / POSE_BLEND));
   let base;
   if (po.since === 99 && !po.cur) {
-    // no pose keys: the arms follow the face's default pose, eased whenever the face changes
-    base = blendArms(defPose(ex.prev), defPose(ex.cur), easeK(ex.since / POSE_BLEND));
+    base = fromFace; // no pose keys
   } else {
-    const poseCur = po.cur || defPose(ex.cur);
-    const posePrev = po.since === 99 ? poseCur : po.prev || defPose(ex.prev);
-    base = blendArms(posePrev, poseCur, easeK(po.since / POSE_BLEND));
+    // a pose key of "none" hands the arms back to the face (still eased, never a snap)
+    const named = (n: string) => (n ? blendArms(n, n, 1) : fromFace);
+    const cur = named(po.cur);
+    base = po.since === 99 ? cur : mixArms(named(po.prev), cur, easeK(po.since / POSE_BLEND));
   }
   // motions chain: each new motion eases in from whatever the body was doing at that moment,
   // even if the previous change hasn't finished blending yet (no snaps on quick changes)
@@ -430,7 +415,7 @@ function draw(el: El, p: number, t: number, lt: number, sceneSec = 10): React.Re
       return svgLayer(<rect x={-(el.w ?? 100) / 2} y={-(el.h ?? 100) / 2} width={el.w ?? 100} height={el.h ?? 100} rx={el.rx ?? 12}
         fill={col(el.fill ?? 'grid')} stroke={el.stroke ? col(el.stroke) : 'none'} strokeWidth={el.sw ?? 4} opacity={el.o ?? 1} />);
     case 'line':
-      return svgLayer(<line x1={0} y1={0} x2={(el.dx ?? 0) * Math.min(1, lt / 0.6)} y2={(el.dy ?? 0) * Math.min(1, lt / 0.6)} stroke={col(el.color ?? 'paper')}
+      return svgLayer(<line x1={0} y1={0} x2={(el.dx ?? 0) * easeK(lt / (el.secs ?? 0.6))} y2={(el.dy ?? 0) * easeK(lt / (el.secs ?? 0.6))} stroke={col(el.color ?? 'paper')}
         strokeWidth={el.w ?? 4} strokeDasharray={el.dashed ? '16 12' : undefined} strokeLinecap="round" />);
     case 'arrow': {
       const dx = el.dx ?? 100;
@@ -496,23 +481,44 @@ function draw(el: El, p: number, t: number, lt: number, sceneSec = 10): React.Re
       </>;
     }
     case 'timeline': {
+      // A line of years. It draws itself on (unless `drawn`), marks ease in at their moment,
+      // and `sweep` (keyframed year) sends a glowing dot travelling through time.
       const x0 = -760;
       const x1 = 760;
       const yr = (y: number) => x0 + ((y - 1900) / (2030 - 1900)) * (x1 - x0);
+      const g = el.drawn ? 1 : easeK(lt / 1.1);
+      const shown = (m: any) => easeK(((p - (m.at ?? 0)) * sceneSec) / 0.5);
+      const lab = (m: any) => (m.quiet ? 0 : shown(m) * (m.off === undefined ? 1 : 1 - easeK(((p - m.off) * sceneSec) / 0.5)));
+      const sw = Array.isArray(el.sweep) ? el.sweep as number[][] : null;
+      const swOn = sw ? easeK(((p - sw[0][0]) * sceneSec) / 0.4) * (1 - easeK(((p - sw[sw.length - 1][0]) * sceneSec - 0.5) / 0.5)) : 0;
+      const swYear = sw ? kf(sw, p) : 0;
       return <>
         {svgLayer(<>
-          <line x1={x0} y1={0} x2={x1} y2={0} stroke={C.paper} strokeWidth={6} strokeLinecap="round" />
-          {(el.marks ?? []).map((m: any, i: number) => (
-            <g key={i} opacity={p >= (m.at ?? 0) ? 1 : 0.0}>
-              <circle cx={yr(m.year)} cy={0} r={m.year === el.hi ? 18 : 12} fill={m.year === el.hi ? C.lemon : C.aqua} />
-            </g>
-          ))}
+          <line x1={x0} y1={0} x2={x0 + (x1 - x0) * g} y2={0} stroke={C.paper} strokeWidth={6} strokeLinecap="round" />
+          {Array.from({ length: 14 }, (_, i) => {
+            const x = yr(1900 + i * 10);
+            return <line key={'t' + i} x1={x} y1={-9} x2={x} y2={9} stroke={C.paper} strokeWidth={3} strokeLinecap="round" opacity={x <= x0 + (x1 - x0) * g ? 0.45 : 0} />;
+          })}
+          {(el.marks ?? []).map((m: any, i: number) => {
+            const k = shown(m);
+            const hot = lab(m);
+            return k > 0 && <circle key={i} cx={yr(m.year)} cy={0} r={(11 + 7 * hot) * k} fill={hot > 0.5 ? C.lemon : C.aqua} />;
+          })}
+          {swOn > 0 && <g opacity={swOn}>
+            <circle cx={yr(swYear)} cy={0} r={26 + Math.sin(t * 6) * 4} fill={C.lemon} opacity={0.25} />
+            <circle cx={yr(swYear)} cy={0} r={12} fill={C.lemon} />
+          </g>}
         </>)}
-        {(el.marks ?? []).map((m: any, i: number) => p >= (m.at ?? 0) && (
-          <div key={i} style={{ position: 'absolute', left: yr(m.year), top: i % 2 ? 60 : -60 }}>
-            {text(`${m.year}${m.label ? '\n' + m.label : ''}`, { size: 34, color: m.year === el.hi ? 'lemon' : 'paper', w: 360 })}
+        {(el.marks ?? []).map((m: any, i: number) => lab(m) > 0 && (
+          <div key={i} style={{ position: 'absolute', left: yr(m.year), top: -66, opacity: lab(m) }}>
+            {text(`${m.year}${m.label ? '\n' + m.label : ''}`, { size: 34, color: 'lemon', w: 420 })}
           </div>
         ))}
+        {swOn > 0 && (
+          <div style={{ position: 'absolute', left: yr(swYear), top: 52, opacity: swOn }}>
+            {text(String(Math.round(swYear)), { size: 34, color: 'paper', w: 200 })}
+          </div>
+        )}
       </>;
     }
     case 'ripple':
@@ -554,6 +560,6 @@ function draw(el: El, p: number, t: number, lt: number, sceneSec = 10): React.Re
         return <circle key={i} cx={Math.sin(i * 1.7 + lt) * 40} cy={yy} r={26 + i * 2} fill="#8A8FA8" opacity={0.5 * (1 + yy / 300)} />;
       })}</>);
     default:
-      return null;
+      return drawProp(el, p, t, lt, sceneSec) ?? null;
   }
 }
