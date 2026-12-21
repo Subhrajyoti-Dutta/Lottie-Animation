@@ -61,6 +61,24 @@ log "Join"
 ffmpeg -y -loglevel error -f concat -safe 0 -i "$OUT/parts/list.txt" -c:v copy -c:a aac -b:a 320k -ar 48000 -movflags +faststart "$F.part.mp4" \
   && mv "$F.part.mp4" "$F" || die "join failed"
 
+# YouTube chapter list from the real chapter part lengths (cards included), for UPLOAD.md
+python3 - "$OUT" "$VDIR/narration/timing.json" <<'PY' || log "chapters.txt failed"
+import json, re, subprocess, sys
+out, timing = sys.argv[1], sys.argv[2]
+parts = [l.split("'")[1] for l in open(out + '/parts/list.txt') if l.startswith('file')]
+titles = [re.sub(r'^\d+\.\s*', '', c['title']) for c in json.load(open(timing))['chapters']]
+t, lines = 0.0, []
+for i, p in enumerate(parts):
+    s = int(t)
+    lines.append(f"{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d} {titles[i] if i < len(titles) else 'Chapter ' + str(i + 1)}" if s >= 3600
+                 else f"{s // 60}:{s % 60:02d} {titles[i] if i < len(titles) else 'Chapter ' + str(i + 1)}")
+    t += float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p],
+                              capture_output=True, text=True).stdout or 0)
+open(out + '/chapters.txt', 'w').write('\n'.join(lines) + '\n')
+print('\n'.join(lines))
+PY
+result chapters="$OUT/chapters.txt"
+
 # 4. checks
 DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$F")"
 EXP="$(python3 -c "import json;print(json.load(open('$VDIR/narration/timing.json'))['duration'])")"
