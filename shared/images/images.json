@@ -9,7 +9,7 @@
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "terms": "https://www.eso.org/public/outreach/copyright/",
-    "crop": {"cx": 0.5, "cy": 0.5, "size": 0.78, "ar": 1.0},
+    "crop": {"cx": 0.5, "cy": 0.5, "size": 0.69, "ar": 1.0},
     "out_width": 1600,
     "changes": "Cropped to a square around the ring and resized.",
     "checked": "2026-12-21"
@@ -24,7 +24,7 @@
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "terms": "https://www.eso.org/public/outreach/copyright/",
-    "crop": {"cx": 0.5, "cy": 0.5, "size": 0.92, "ar": 1.0},
+    "crop": {"cx": 0.5, "cy": 0.5, "size": 1.0, "ar": 1.0},
     "out_width": 1600,
     "changes": "Cropped to a square around the ring and resized.",
     "checked": "2026-12-21"
@@ -44,9 +44,9 @@
     "licence": "NASA media (generally not copyrighted; credit NASA; no endorsement implied)",
     "licence_url": "https://gpm.nasa.gov/image-use-policy",
     "terms": "https://gpm.nasa.gov/image-use-policy",
-    "crop": {"cx": 0.5, "cy": 0.5, "size": 1.0, "ar": 1.7778},
+    "crop": {"cx": 0.5, "cy": 0.26, "size": 0.52, "ar": 1.7778},
     "out_width": 1920,
-    "changes": "Resized.",
+    "changes": "Cropped to the top part (horizon arc and sky) and resized.",
     "checked": "2026-12-21"
   }
 ]
