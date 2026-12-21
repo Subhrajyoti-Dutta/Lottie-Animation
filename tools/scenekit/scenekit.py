@@ -49,13 +49,16 @@ def title_case(s, keep=None):
     """Standing rule: Title Case headings. Turns ALL-CAPS words into Title Case (acronyms in KEEP stay)."""
     keep = {**KEEP, **(keep or {})}
     out = []
-    for i, w in enumerate(s.split(' ')):
+    words = s.split(' ')
+    for i, w in enumerate(words):
         core = w.strip('.,?!:;"\'()')
+        # a word right after a full stop, question mark, exclamation or colon starts a new sentence
+        start = i == 0 or words[i - 1].rstrip('"\')').endswith(('.', '?', '!', ':'))
         if w in keep or core in keep: out.append(w if w in keep else w); continue
-        if w == 'A' and i: out.append('a'); continue
+        if w == 'A' and not start: out.append('a'); continue
         if len(core) > 1 and core.isupper() and core.isalpha():
             lw = w.lower()
-            w = lw if (i and core.lower() in SMALL) else lw[:1].upper() + lw[1:]
+            w = lw if (not start and core.lower() in SMALL) else lw[:1].upper() + lw[1:]
         elif len(core) > 1 and core.endswith("'S") and core[:-2].isupper():
             w = w[:1] + w[1:].lower()
         out.append(w)
