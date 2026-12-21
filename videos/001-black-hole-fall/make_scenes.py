@@ -3,7 +3,7 @@
 Run: python3 videos/001-black-hole-fall/make_scenes.py
 The scene list follows screenplay.md (S01..S58).
 """
-import json, os
+import json, math, os
 
 def ch(who, x, y, h=320, expr='neutral', **k): return dict(t='char', who=who, x=x, y=y, h=h, expr=expr, **k)
 SMALL = {'a', 'an', 'and', 'the', 'of', 'to', 'in', 'on', 'or', 'not', 'for', 'at', 'by', 'is'}
@@ -31,6 +31,34 @@ def icon(k, x, y, s=120, **kw): return dict(t='icon', k=k, x=x, y=y, s=s, **kw)
 def counter(fr, to, x=960, y=200, suffix='', prefix='', dec=0, size=110, at=0, secs=2, color='lemon'):
     return dict(t='counter', **{'from': fr}, to=to, x=x, y=y, suffix=suffix, prefix=prefix, dec=dec, size=size, at=at, secs=secs, color=color)
 def stamp(s, x=960, y=420, at=0.3, color='red', size=120): return dict(t='text', s=title_case(s), x=x, y=y, size=size, color=color, enter='stamp', at=at, rot=-8)
+
+FPS = 30
+TIMING = json.load(open(os.path.join(os.path.dirname(__file__), 'narration', 'timing.json')))
+GESTURE = {  # expression -> (motion, seconds)
+    'excited': ('celebrate', 1.8), 'happy': ('bounce', 1.2), 'amazed': ('jump', 0.9),
+    'shocked': ('shake', 1.0), 'worried': ('shake', 0.8), 'scared': ('shake', 1.0),
+    'confused': ('shrug', 1.6), 'thinking': ('think', 2.5), 'sad': ('still', 0.1),
+    'love': ('bounce', 1.2), 'proud': ('nod', 1.0), 'neutral': ('nod', 0.8),
+}
+QUIET = ['nod', 'bounce', 'lean', 'excite', 'hop', 'nod', 'think', 'bounce']
+
+def scene_windows():
+    P = TIMING['paragraphs']; out = {}
+    for i, p in enumerate(P):
+        frm = 0 if i == 0 else round(P[i - 1]['end'] * FPS)
+        to = round((TIMING['duration'] if i == len(P) - 1 else p['end']) * FPS)
+        first = i == 0 or P[i - 1]['chapter'] != p['chapter']
+        speech = round(p['start'] * FPS) - frm
+        start_at = max(45, speech) + 4 if first and p['chapter'] > 0 else 0
+        out[p['scene']] = dict(frm=frm, len=to - frm, start_at=start_at, speech=speech, sents=[s['start'] for s in p['sentences']])
+    return out
+
+WIN = scene_windows()
+LN = math.log
+def cue(sid):
+    """c(sec): the fraction of scene `sid` at which the narration is `sec` seconds in (negative = in the pause before it)."""
+    w = WIN[sid]; n = max(1, w['len'] - w['start_at'])
+    return lambda sec: round(min(1.0, max(0.0, (w['speech'] + sec * FPS - w['start_at']) / n)), 4)
 
 S = []
 def scene(id, els, bg='grid', **k): S.append(dict(id=id, bg=bg, els=els, **k))
@@ -65,76 +93,180 @@ scene('S05', [
 ])
 
 # ---------------- Act 2: What a black hole is ----------------
+# Every idea is acted out, and each action is timed to the narrator: c(sec) is the moment
+# `sec` seconds after the scene's narration starts (so "the squeeze" lands on "squeezing").
+
+# S06: three wrong ideas, each crossed out as it is named; then the real idea: stuff squeezed small.
+c = cue('S06')
+def wrong(x, kind, name, a_in, a_x):
+    dim = [[a_x, 1], [min(1, a_x + 0.04), 0.4]]
+    return [
+        dict(t='rect', x=x, y=440, w=320, h=300, rx=28, fill='grid', stroke='paper', at=a_in, until=c(9.9), opacity=dim),
+        dict(t='mini', k=kind, x=x, y=440, s=230, at=a_in, until=c(9.9), opacity=dim),
+        tx(name, x, 650, 44, 'paper', at=a_in, until=c(9.9)),
+        dict(t='strike', x=x, y=440, s=210, at=a_x, until=c(9.9), sfx=[[a_x, 'tick', 3]]),
+    ]
 scene('S06', [
-    ch('reggie', 400, 820, 420, [[0, 'neutral'], [0.3, 'confused'], [0.8, 'happy']], pose='point'),
-    icon('hole', 900, 450, 220, at=0.15), icon('cross', 900, 450, 200, at=0.22),
-    icon('tunnel', 1250, 450, 220, at=0.32), icon('cross', 1250, 450, 200, at=0.4),
-    icon('vacuum', 1600, 450, 220, at=0.5), icon('cross', 1600, 450, 200, at=0.58),
-    tx('NOT A HOLE', 1250, 200, 80, 'lemon', at=0.65),
+    ch('reggie', 260, 940, 340, [[0, 'happy'], [c(2.2), 'neutral'], [c(10.4), 'happy'], [c(13.0), 'amazed']], pose=[[0, None], [c(1.8), 'point'], [c(10.0), None]]),
+    tx('A Black Hole Is Not...', 960, 120, 76, 'paper', until=c(9.9)),
+    *wrong(760, 'hole', 'A Hole', c(1.6), c(3.6)),
+    *wrong(1140, 'tunnel', 'A Tunnel', c(4.5), c(5.9)),
+    *wrong(1520, 'vacuum', 'A Vacuum Cleaner', c(6.3), c(8.5)),
+    dict(t='stuff', x=1100, y=480, R0=250, n=34, R=[[c(12.4), 250], [c(13.3), 150], [c(13.6), 150], [c(14.9), 30]], at=c(10.2)),
+    dict(t='hands', x=1100, y=480, gap=[[c(11.4), 2300], [c(12.3), 545], [c(12.4), 545], [c(13.3), 345], [c(13.6), 345], [c(14.9), 66]],
+         strain=[[c(12.4), 0], [c(13.0), 1]], at=c(11.4), enter='fade'),
+    tx('Lots of Stuff, Tiny Space', 960, 120, 76, 'lemon', at=c(13.5)),
 ])
+
+# S07: Ollie plays the Sun; two hands squeeze the Sun from 1.4 million km to 6 km (a small town).
+c = cue('S07')
+SQ7 = [(9.9, 250), (11.0, 170), (11.2, 170), (12.2, 95), (12.4, 95), (13.6, 30)]  # the squeeze, in three pushes
 scene('S07', [
-    dict(t='circle', x=960, y=560, r=[[0, 330], [0.55, 330], [0.75, 30]], fill='lemon', o=0.9, until=0.78),
-    ch('ollie', 960, 820, [[0, 520], [0.55, 520], [0.75, 60]], [[0, 'happy'], [0.6, 'shocked']], motion='idle'),
-    tx('THE SUN: 1.4 million km', 960, 130, 64, 'lemon', until=0.6),
-    tx('SQUEEZED TO 6 km', 960, 130, 72, 'lemon', at=0.75),
-    dict(t='circle', x=960, y=800, r=26, fill='deep', stroke='paper', w=3, at=0.78),
-    cap('NASA; Swinburne University', 0.2),
+    dict(t='sun', x=960, y=[[0, 560], [c(15.0), 560], [c(15.9), 520]],
+         r=[[c(1.0), 0], [c(2.2), 250]] + [[c(a), r] for a, r in SQ7] + [[c(15.0), 30], [c(15.9), 90]],
+         dark=[[c(11.6), 0], [c(13.4), 1]], at=c(1.0), enter='fade'),
+    ch('ollie', [[0, 960], [c(13.5), 960], [c(13.6), 1600]],
+       [[0, 791]] + [[c(a), round(560 + 0.55 * 420 * r / 250)] for a, r in SQ7[:-1]] + [[c(13.4), 593], [c(13.5), 593], [c(13.6), 900]],
+       [[0, 420]] + [[c(a), round(420 * r / 250)] for a, r in SQ7[:-1]] + [[c(13.4), 60], [c(13.5), 60], [c(13.6), 300]],
+       [[0, 'happy'], [c(9.2), 'worried'], [c(10.0), 'shocked'], [c(15.2), 'amazed']],
+       opacity=[[c(12.4), 1], [c(13.3), 0], [c(15.3), 0], [c(15.9), 1]],
+       motion=[[0, 'idle'], [c(0.0), 'wave'], [c(2.2), 'idle'], [c(4.2), 'nod'], [c(5.2), 'idle'], [c(10.0), 'shake'], [c(13.4), 'idle'], [c(15.9), 'bounce'], [c(16.9), 'idle']]),
+    dict(t='ruler', x=960, y=[[0, 198]] + [[c(a), round(560 - r * 1.27 - 44)] for a, r in SQ7] + [[c(15.0), 478], [c(15.9), 370]],
+         w=[[0, 500]] + [[c(a), 2 * r] for a, r in SQ7] + [[c(15.0), 60], [c(15.9), 180]],
+         label=[[0, '1,400,000 km'], [c(9.9), ''], [c(13.6), '6 km']], num=[[c(9.9), LN(1.4e9)], [c(13.6), LN(6000)]], size=50, at=c(4.6)),
+    dict(t='hands', x=960, y=560, gap=[[c(8.9), 2400], [c(9.8), 520]] + [[c(a), 2 * r + 20] for a, r in SQ7] + [[c(14.2), 80], [c(15.0), 2400]],
+         strain=[[c(9.9), 0], [c(10.6), 1], [c(13.6), 1], [c(14.2), 0]], at=c(8.9), until=c(15.1), enter='fade'),
+    dict(t='town', x=960, y=800, w=180, at=c(15.2)),
+    tx('A Small Town', 960, 860, 40, 'paper', at=c(15.6)),
+    cap('NASA; Swinburne University', c(4.6)),
 ])
+
+# S08: same mass, but space sinks into a deep well; a rocket, a radio wave and light all try to climb out and fall back.
+c = cue('S08')
 scene('S08', [
-    bh(960, 520, 70, lens=False),
-    icon('rocket', [[0, 1200], [0.4, 1450], [0.7, 1000]], [[0, 520], [0.4, 300], [0.7, 520]], 120, at=0.1, until=0.7),
-    icon('radio', [[0, 700], [0.5, 450], [0.8, 900]], [[0, 520], [0.5, 300], [0.8, 520]], 120, at=0.25, until=0.8),
-    icon('light', [[0, 960], [0.6, 960], [0.95, 960]], [[0, 380], [0.6, 150], [0.95, 470]], 140, at=0.5, until=0.95),
-    tx('NOTHING GETS OUT', 960, 860, 64, 'paper', at=0.7),
+    dict(t='well', x=960, y=545, R=540, D=230, depth=[[c(2.6), 0], [c(5.6), 1]], at=c(1.7), enter='fade'),
+    dict(t='sun', x=960, y=[[0, 520], [c(2.6), 520], [c(5.6), 768]], r=[[0, 90], [c(2.6), 90], [c(5.6), 52]], dark=1),
+    dict(t='flyer', kind='rocket', face='out', x=960, y=545, s=90, color='paper', fadeEnd=True, at=c(6.9), enter='fade',
+         pts=[(30, 215), (140, 150), (270, 40), (350, -70), (330, 20), (200, 125), (70, 200), (10, 225)],
+         f=[[c(7.0), 0], [c(7.9), 0.46], [c(8.2), 0.5], [c(9.0), 1]], sfx=[[c(7.0), 'glide_up', 3]]),
+    dict(t='flyer', kind='wave', face='out', x=960, y=545, s=90, color='aqua', fadeEnd=True, at=c(8.5), enter='fade',
+         pts=[(-30, 215), (-150, 150), (-290, 30), (-380, -80), (-350, 10), (-210, 125), (-70, 200), (-10, 225)],
+         f=[[c(8.6), 0], [c(9.6), 0.46], [c(9.9), 0.5], [c(10.6), 1]], sfx=[[c(8.6), 'reveal', 3]]),
+    dict(t='flyer', kind='photon', x=960, y=545, color='lemon', fadeEnd=True, at=c(10.6), enter='fade',
+         pts=[(0, 205), (-34, 60), (-26, -190), (26, -190), (34, 60), (0, 205)],
+         f=[[c(10.7), 0], [c(11.7), 0.46], [c(12.1), 0.54], [c(13.1), 1]], sfx=[[c(10.7), 'reveal', 3]]),
+    dict(t='scale', x=960, y=215, at=c(-1.0), until=c(1.9)),
+    tx('Same Mass', 1300, 290, 52, 'lemon', at=c(0.0), until=c(1.9)),
+    tx('Nothing Gets Out', 960, 120, 80, 'lemon', at=c(5.0)),
+    tx('Rockets', 520, 950, 50, 'paper', at=c(7.2)), dict(t='strike', x=395, y=950, s=56, at=c(8.8)),
+    tx('Radio Signals', 960, 950, 50, 'paper', at=c(8.7)), dict(t='strike', x=765, y=950, s=56, at=c(10.4)),
+    tx('Light', 1400, 950, 50, 'paper', at=c(10.7)), dict(t='strike', x=1300, y=950, s=56, at=c(12.9)),
+    ch('ollie', 1600, 900, 300, [[0, 'amazed'], [c(0.2), 'happy'], [c(4.6), 'worried'], [c(8.9), 'sad'], [c(12.2), 'shocked']]),
 ])
+
+# S09: the whole Earth squeezed, push by push, down to a marble.
+c = cue('S09')
+SQ9 = [(3.6, 230), (4.6, 170), (4.8, 170), (5.8, 120), (6.0, 120), (7.0, 75), (7.2, 75), (8.0, 45), (8.2, 45), (9.4, 20)]
 scene('S09', [
-    icon('earth', 960, 450, [[0, 420], [0.45, 420], [0.7, 22]]),
-    tx('EARTH: 12,742 km', 960, 140, 64, 'aqua', until=0.6),
-    tx('A MARBLE: under 2 cm', 960, 140, 72, 'lemon', at=0.65),
-    ch('kiki', 1600, 820, 300, [[0, 'neutral'], [0.6, 'amazed']], motion='idle'),
-    cap('Swinburne University', 0.6),
+    dict(t='globe', x=860, y=540, r=[[0, 230]] + [[c(a), r] for a, r in SQ9], dark=[[c(7.4), 0], [c(9.2), 1]], ident='bh'),
+    tx('Earth as a Black Hole?', 960, 120, 76, 'paper'),
+    dict(t='ruler', x=860, y=[[0, 264]] + [[c(a), 540 - r - 46 - (24 if r < 50 else 0)] for a, r in SQ9], w=[[0, 460]] + [[c(a), 2 * r] for a, r in SQ9],
+         label=[[0, '12,742 km'], [c(3.6), ''], [c(9.4), '1.8 cm']], num=[[c(3.6), LN(12742e3)], [c(9.4), LN(0.018)]], sig=3, size=50),
+    dict(t='hands', x=860, y=540, gap=[[c(2.6), 2400], [c(3.5), 480]] + [[c(a), 2 * r + 20] for a, r in SQ9] + [[c(9.8), 60], [c(10.6), 2400]],
+         strain=[[c(3.6), 0], [c(4.4), 1], [c(9.4), 1], [c(9.8), 0]], opacity=[[c(9.8), 1], [c(10.2), 0]], at=c(2.6), until=c(10.7), enter='fade'),
+    dict(t='ring', x=860, y=540, r=54, n=14, secs=1.0, color='lemon', pulse=[[c(12.9), 0], [c(13.6), 1], [c(15.0), 0.4]], at=c(12.9)),
+    ch('kiki', [[0, 1600], [c(9.8), 1600], [c(11.0), 1220]], 930, 280, [[0, 'happy'], [c(3.2), 'worried'], [c(9.4), 'amazed'], [c(13.0), 'happy']]),
+    cap('Swinburne University', c(8.0)),
 ])
+
+# S10: the edge gets its name. A wall builds and crumbles (not a wall), a rock drifts across it,
+# a rocket outside gets away, a rocket inside is bent back to the centre.
+c = cue('S10')
 scene('S10', [
-    bh(960, 480, 140),
-    dict(t='circle', x=960, y=480, r=260, stroke='paper', dashed=True, w=5, at=0.1),
-    tx('EVENT HORIZON', 960, 140, 70, 'paper', at=0.15),
-    ch('reggie', [[0, 1800], [0.4, 1650]], 860, 360, [[0, 'neutral'], [0.5, 'thinking'], [0.7, 'happy']], pose=[[0, None], [0.45, 'point']]),
-    dict(t='arrow', x=1240, y=560, dx=240, dy=0, color='aqua', at=0.6), tx('can escape', 1360, 500, 40, 'aqua', at=0.6),
-    tx("can't escape", 960, 480, 40, 'red', at=0.75),
+    bh(860, 540, [[0, 22], [c(-1.2), 22], [c(1.2), 170]], lens=False),
+    dict(t='ring', x=860, y=540, r=188, n=44, secs=1.8, at=c(1.4), pulse=[[c(11.6), 0], [c(12.4), 1], [c(13.4), 0.25], [c(19.9), 0.25], [c(20.5), 1]]),
+    tx('The Event Horizon', 960, 120, 80, 'lemon', at=c(2.9)),
+    dict(t='wall', x=860, y=540, r=226, a0=-34, a1=34, cols=9, secs=1.0, fall=[[c(7.6), 0], [c(9.0), 1]], at=c(5.4), until=c(9.2), enter='fade', sfx=[[c(7.7), 'impact', 5]]),
+    dict(t='flyer', kind='rock', x=860, y=540, s=110, color='paper', fadeEnd=True, at=c(8.9), enter='fade',
+         pts=[(-800, -300), (-560, -215), (-360, -125), (-200, -55), (-90, -18), (0, 0)], f=[[c(9.0), 0], [c(11.8), 1]]),
+    dict(t='flyer', kind='rocket', x=860, y=540, s=90, color='aqua', rest=True, fadeEnd=True, at=c(13.7), until=c(17.5),
+         pts=[(215, -125), (300, -165), (440, -225), (600, -290), (760, -350)], f=[[c(14.6), 0], [c(17.2), 1]], sfx=[[c(14.6), 'glide_up', 3]]),
+    tx('Outside: You Can Escape', 520, 950, 46, 'aqua', at=c(13.9)),
+    dict(t='flyer', kind='rocket', x=860, y=540, s=88, color='red', rest=True, fadeEnd=True, at=c(17.5),
+         pts=[(-70, 60), (-120, 0), (-130, -80), (-80, -70), (-40, -30), (0, 0)], f=[[c(18.2), 0], [c(20.5), 1]]),
+    tx("Inside: You Can't", 1140, 950, 46, 'red', at=c(18.0)),
+    ch('reggie', 1640, 900, 340, [[0, 'happy'], [c(4.6), 'neutral'], [c(13.9), 'happy'], [c(18.0), 'worried'], [c(19.9), 'sad']], pose=[[0, None], [c(4.6), 'point'], [c(9.0), None]]),
 ], bg='space')
+
+# S11: a dot travels back 100 years on the timeline; Reggie (as Schwarzschild) writes the maths out from Einstein's theory.
+c = cue('S11')
 scene('S11', [
-    dict(t='timeline', x=960, y=260, marks=[dict(year=1916, label='the maths')], hi=1916),
-    icon('notebook', 1300, 650, 200, at=0.3),
-    ch('reggie', 800, 860, 360, 'thinking', pose='chin', at=0.2),
-    name_tag('Karl Schwarzschild (1916)', 800, 900, at=0.25),
-    cap('EBSCO Research Starters', 0.3),
+    dict(t='timeline', x=960, y=210, marks=[dict(year=2026, label='Today', at=c(-0.2), off=c(3.2)), dict(year=1916, label='The Maths', at=c(3.3))],
+         sweep=[[c(0.6), 2026], [c(3.1), 1916]]),
+    dict(t='paper', x=860, y=650, w=440, h=500, title='Schwarzschild, 1916', formula='r = 2GM / c²', lines=4, doodle=True,
+         k=[[c(7.4), 0], [c(11.6), 0.72], [c(12.4), 0.72], [c(15.0), 1]], at=c(4.8)),
+    dict(t='paper', x=330, y=560, w=300, h=190, title='Einstein, 1915', lines=2, tilt=4, k=[[c(8.8), 0], [c(10.2), 1]], at=c(8.6)),
+    tx("Einstein's New Theory", 330, 720, 36, 'paper', at=c(9.0)),
+    dict(t='arrow', x=500, y=590, dx=120, dy=16, color='lemon', w=8, at=c(9.8)),
+    ch('reggie', 1540, 900, 380, [[0, 'neutral'], [c(3.6), 'thinking'], [c(11.6), 'happy'], [c(15.2), 'sad']]),
+    dict(name_tag('Karl Schwarzschild', 1540, 950, at=c(5.6)), until=c(15.2)),
+    name_tag('Karl Schwarzschild, 1873 to 1916', 1540, 950, at=c(15.3)),
+    cap('EBSCO Research Starters', c(4.0)),
 ])
+
+# S12: decades pass on the timeline. On paper (left) or made by nature (right)? The ghost black hole turns real.
+c = cue('S12')
 scene('S12', [
-    dict(t='timeline', x=960, y=300, marks=[dict(year=1916)]),
-    tx('?', 960, 600, 260, 'lemon', enter='pop'),
-    tx('Real, or just maths?', 960, 860, 56, 'paper', at=0.3),
+    dict(t='timeline', x=960, y=210, drawn=True, marks=[dict(year=1916, label='The Maths', at=-1, off=c(0.6)), dict(year=2026, at=-1, quiet=True)],
+         sweep=[[c(0.4), 1916], [c(6.9), 2010], [c(7.7), 2010], [c(8.7), 2026]]),
+    dict(t='paper', x=540, y=640, w=440, h=500, title='Schwarzschild, 1916', formula='r = 2GM / c²', lines=4, doodle=True, k=1),
+    tx('Just Maths on Paper?', 540, 955, 46, 'paper', at=c(4.6), until=c(9.0)),
+    bh(1340, 600, 130, lens=False, opacity=[[0, 0.25], [c(9.0), 0.25], [c(10.0), 1]], at=c(1.4)),
+    tx('?', 1340, 600, 220, 'lemon', at=c(2.2), until=c(9.1)),
+    tx('Made by Nature?', 1340, 880, 46, 'paper', at=c(2.6), until=c(9.0)),
+    tx('Nature Makes Them', 1340, 880, 60, 'lemon', at=c(9.2)),
 ])
+
+# S13: a detector on Earth shivers and draws the "chirp"; then the cause: two black holes spiral in, merge, and the ripple reaches Earth.
+c = cue('S13')
 scene('S13', [
-    dict(t='timeline', x=960, y=230, marks=[dict(year=1916), dict(year=2015, label='first "shiver"')], hi=2015),
-    dict(t='ripple', x=960, y=600, at=0.45),
-    dict(t='merge', x=960, y=600, secs=4),
-    tx('29 Suns', 700, 520, 44, 'lemon', until=0.5), tx('36 Suns', 1220, 520, 44, 'lemon', until=0.5),
-    cap('LIGO, 2016'),
-])
-scene('S14', [
-    dict(t='timeline', x=960, y=230, marks=[dict(year=2019, label='M87*'), dict(year=2022, label='Sgr A*', at=0.55)], hi=2022),
-    bh(620, 560, 120, lens=False), tx('M87 (2019)', 620, 820, 48, 'paper'),
-    bh(1300, 560, 120, lens=False, at=0.55), tx('Milky Way centre (2022)', 1300, 820, 48, 'paper', at=0.55),
-    cap('NASA JPL; NSF / EHT', 0.1),
+    dict(t='timeline', x=960, y=210, drawn=True, marks=[dict(year=1916, at=-1, quiet=True), dict(year=2026, at=-1, quiet=True), dict(year=2015, label='A Shiver in Space', at=c(0.0))]),
+    dict(t='globe', x=400, y=700, r=120),
+    dict(t='detector', x=366, y=572, a=110, shake=[[c(2.6), 0], [c(3.3), 0.6], [c(4.8), 0], [c(13.9), 0], [c(14.3), 1], [c(15.2), 0.5]]),
+    dict(t='chirp', x=400, y=915, w=380, h=80, k=[[c(2.6), 0], [c(5.0), 1]], at=c(2.4)),
+    ch('tess', 780, 900, 270, [[0, 'neutral'], [c(3.2), 'amazed'], [c(5.7), 'thinking'], [c(12.3), 'shocked'], [c(14.3), 'excited']]),
+    dict(t='inspiral', x=1380, y=610, d=190, reach=1500, k=[[c(5.6), 0], [c(9.0), 0.35], [c(12.2), 1]], wave=[[c(12.2), 0], [c(15.2), 1]], at=c(5.4), sfx=[[c(12.2), 'big', 5]]),
+    tx('29 Suns', 1190, 370, 44, 'lemon', at=c(7.6), until=c(12.0)), tx('36 Suns', 1570, 370, 44, 'lemon', at=c(8.4), until=c(12.0)),
+    tx('1.3 Billion Years Ago', 1380, 880, 52, 'lemon', at=c(12.8)),
+    cap('LIGO, 2016', c(1.0)),
 ], bg='space')
+
+# S14: two photos develop from a blur, each on its year.
+c = cue('S14')
+scene('S14', [
+    dict(t='timeline', x=960, y=210, drawn=True, marks=[dict(year=1916, at=-1, quiet=True), dict(year=2026, at=-1, quiet=True), dict(year=2015, label='A Shiver in Space', at=-1, off=c(-1.7)),
+         dict(year=2019, label='First Picture', at=c(0.0), off=c(10.0)), dict(year=2022, label='Our Own Galaxy', at=c(10.2))]),
+    dict(t='photo', x=[[0, 760], [c(9.4), 760], [c(10.6), 480]], y=610, s=400, kind='m87', k=[[c(2.4), 0], [c(7.4), 1]], sfx=[[c(7.2), 'reveal', 4]]),
+    tx('M87*, 2019', [[0, 760], [c(9.4), 760], [c(10.6), 480]], 870, 48, 'paper', at=c(7.8)),
+    dict(t='photo', x=1040, y=610, s=400, kind='sgra', k=[[c(12.2), 0], [c(16.6), 1]], at=c(10.8), sfx=[[c(16.4), 'reveal', 4]]),
+    tx('Milky Way Centre, 2022', 1040, 870, 48, 'paper', at=c(15.2)),
+    ch('bo', [[0, 1260], [c(9.4), 1260], [c(10.6), 1580]], 900, 280, [[0, 'neutral'], [c(6.4), 'amazed'], [c(11.4), 'happy'], [c(16.4), 'excited']]),
+    cap('NASA JPL; NSF / EHT', c(1.0)),
+], bg='space')
+
+# S15: the nearest one. Ten Suns line up, a flash of light crosses 1,600 light-years, Bo relaxes, then Stella arrives.
+c = cue('S15')
 scene('S15', [
-    icon('earth', 300, 450, 120), tx('Earth', 300, 560, 40),
-    dict(t='line', x=380, y=450, dx=1150, dy=0, dashed=True, color='paper'),
-    bh(1620, 450, 50), tx('Gaia BH1', 1620, 560, 40),
-    tx('1,600 light-years', 960, 380, 60, 'lemon', at=0.15),
-    ch('bo', 700, 880, 260, [[0, 'neutral'], [0.4, 'happy']], at=0.3),
-    ch('stella', 1250, 880, 260, [[0, 'happy'], [0.75, 'excited']], helmet=True, hat=False, pose=[[0, None], [0.75, 'armsUp']], at=0.7),
-    cap('Gemini Observatory / NOIRLab', 0.15),
+    dict(t='globe', x=300, y=430, r=80), tx('Earth', 300, 560, 40),
+    bh(1620, 430, 64, lens=False), tx('Gaia BH1', 1620, 556, 44, 'lemon', at=c(2.3)),
+    dict(t='row', x=1620, y=290, n=10, r=14, gap=34, rate=5, color='lemon', at=c(4.6)), tx('10 Suns', 1620, 236, 40, 'lemon', at=c(5.8)),
+    dict(t='line', x=400, y=430, dx=1060, dy=0, dashed=True, color='paper', w=4, secs=2.6, at=c(7.0)),
+    dict(t='pulse', x=400, y=430, dx=1060, f=[[c(7.0), 0], [c(9.7), 1]], at=c(7.0), enter='fade'),
+    counter(0, 1600, 960, 340, suffix=' light-years', size=64, at=c(7.0), secs=2.7),
+    tx('Safely Far Away', 960, 560, 56, 'aqua', at=c(11.9), until=c(15.0)),
+    ch('bo', 1300, 900, 280, [[0, 'worried'], [c(10.5), 'happy'], [c(16.9), 'shocked']]),
+    ch('stella', [[c(15.0), -180], [c(16.6), 640]], 900, 260, [[0, 'happy'], [c(16.6), 'excited']], helmet=True, hat=False, pose=[[0, None], [c(16.6), 'armsUp']], at=c(15.0)),
+    cap('Gemini Observatory / NOIRLab', c(1.0)),
 ], bg='space')
 
 # ---------------- Act 3: Choose your black hole ----------------
@@ -433,27 +565,6 @@ scene('S58', [
 #  - quiet stretches: a small nod or lean on sentence starts, so nobody stands frozen
 # Explicit motion keyframe lists in a scene win; plain 'idle'/'bounce'/... strings are
 # treated as the character's resting motion between gestures.
-TIMING = json.load(open(os.path.join(os.path.dirname(__file__), 'narration', 'timing.json')))
-FPS = 30
-GESTURE = {  # expression -> (motion, seconds)
-    'excited': ('celebrate', 1.8), 'happy': ('bounce', 1.2), 'amazed': ('jump', 0.9),
-    'shocked': ('shake', 1.0), 'worried': ('shake', 0.8), 'scared': ('shake', 1.0),
-    'confused': ('shrug', 1.6), 'thinking': ('think', 2.5), 'sad': ('still', 0.1),
-    'love': ('bounce', 1.2), 'proud': ('nod', 1.0), 'neutral': ('nod', 0.8),
-}
-QUIET = ['nod', 'bounce', 'lean', 'excite', 'hop', 'nod', 'think', 'bounce']
-
-def scene_windows():
-    P = TIMING['paragraphs']; out = {}
-    for i, p in enumerate(P):
-        frm = 0 if i == 0 else round(P[i - 1]['end'] * FPS)
-        to = round((TIMING['duration'] if i == len(P) - 1 else p['end']) * FPS)
-        first = i == 0 or P[i - 1]['chapter'] != p['chapter']
-        speech = round(p['start'] * FPS) - frm
-        start_at = max(45, speech) + 4 if first and p['chapter'] > 0 else 0
-        out[p['scene']] = dict(frm=frm, len=to - frm, start_at=start_at, sents=[s['start'] for s in p['sentences']])
-    return out
-
 def keys(v):
     if isinstance(v, list): return [(a, b) for a, b in v]
     return [(0, v)]
@@ -516,8 +627,7 @@ def direct(scene, win):
             clean.append([a, m])
         el['motion'] = clean
 
-W = scene_windows()
-for s in S: direct(s, W[s['id']])
+for s in S: direct(s, WIN[s['id']])
 
 ids = [s['id'] for s in S]
 assert ids == [f'S{i:02d}' for i in range(1, 59)], ids
