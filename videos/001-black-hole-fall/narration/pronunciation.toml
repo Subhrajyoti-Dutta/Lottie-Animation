@@ -1,11 +1,7 @@
-# Video 001 respellings (subtitles keep the real spelling).
+# Video 001 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
+# is loaded too; entries here win. Subtitles keep the real spelling.
+reviewed = []
+
 [words]
-"Schwarzschild" = "SHVARTS-shild"
-"Hawking" = "HAW-king"
-"M87" = "M eighty-seven"
-"M87*" = "M eighty-seven star"
 "BH1" = "B H one"
-"Sagittarius" = "sadge-ih-TAIR-ee-us"
-"Gaia" = "GUY-uh"
 "Schnittman" = "SHNIT-mun"
-"spaghettification" = "spuh-GET-ih-fih-KAY-shun"
