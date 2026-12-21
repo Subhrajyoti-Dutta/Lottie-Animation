@@ -74,6 +74,9 @@ export const continuity = (prev: SceneData | undefined, cur: SceneData, next: Sc
         const same = lastSig(ea) === sig(eb);
         const id = ident(eb);
         if (!same && (!id || ident(ea) !== id)) return;
+        // a shared ident pairs only things of the same type (a snow field must not swap into a cross-section
+        // in one frame); set swapType: true on the later element to allow it on purpose
+        if (!same && ea.t !== eb.t && !eb.swapType) return;
         const e = endState(ea);
         const [x, y] = startXY(eb);
         const d = same ? -1 : Math.hypot(e.x - x, e.y - y);
