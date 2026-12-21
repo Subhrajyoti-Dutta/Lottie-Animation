@@ -59,3 +59,32 @@ Checked every number against its source or recalculated it (`sources.md`).
    on the black hole video.
 3. **Earth as a character?** Option: Ollie (the blue circle) could play Earth.
    I chose not to, so the cast is never shown being destroyed.
+
+## Round 4 (2026-12-21): lessons from video 001
+
+| Lesson | Change |
+|---|---|
+| One idea at a time, picture first | Split 44 long scenes into 70 short ones; each scene's key action lands on a named word (see screenplay v4) |
+| Real people played by cast with name tags | Added Jocelyn Bell's 1967 pulsar discovery, played by Kiki with a name tag (source S22) |
+| Myths named | "Earth hits it like an asteroid" is now called out as a myth in S52 |
+| Estimates labelled | Every [C#] number has "(estimate)" in the script and an estimate badge on screen |
+| Title Case chapters, shared outro | 11 chapters with Title Case titles; outro points to the next video (004, the Sun eats Earth) |
+| Length at 001 pacing | 2,572 words took 18.2 min in 001. Trimmed 003 to about 2,430 words, about 17.5 min |
+| Pronunciation | Added `narration/pronunciation.toml` (RX J1856.5-3754, SGR 1806-20, Gliese, Roche, magnetar, LGM, joules, NICER) |
+| Cast safety | Cast moves into a "studio" panel from S48, never shown hurt |
+| Entrances | Every entrance in the screenplay is a walk-in, peek or float with a reason |
+
+## Decisions made without the user (2026-12-21, user away)
+
+Disclaimer: the user asked for every editorial choice to be made without
+waiting for them. These were my calls, and each one can be changed later.
+
+1. **Title:** "What If a Neutron Star Hit Earth?" (best for search; the video
+   answers it honestly). Alternatives stay in README.md.
+2. **Props:** flat props with no faces (Earth, Sun, Moon, neutron star,
+   telescope, car and so on) are allowed. Only the six cast members have faces.
+3. **Earth is a prop, not Ollie:** no cast member plays Earth, so no
+   character is ever shown being torn apart.
+4. **Real person:** Jocelyn Bell (1967 pulsar discovery) is played by Kiki
+   with a name tag, following the 001 rule.
+5. **Outro:** points to video 004 (the Sun eats Earth) as the next video.

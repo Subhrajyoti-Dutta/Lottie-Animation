@@ -14,6 +14,7 @@ The picture files are not stored in Git (media rule). Download them on the lapto
 | eht-m87.jpg | First image of a black hole, M87* (2019) | https://www.eso.org/public/images/eso1907a/ | EHT Collaboration | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), per ESO usage terms https://www.eso.org/public/outreach/copyright/ | Yes, with credit | Cropped to a square, resized | 2026-12-21 |
 | eht-sgra.jpg | First image of Sagittarius A*, Milky Way centre (2022) | https://www.eso.org/public/images/eso2208-eht-mwa/ | EHT Collaboration | CC BY 4.0, per ESO usage terms (same link) | Yes, with credit | Cropped to a square, resized | 2026-12-21 |
 | nasa-plunge.jpg | Frame from NASA's 2024 black hole plunge visualisation | https://svs.gsfc.nasa.gov/14576 | NASA's Goddard Space Flight Center/J. Schnittman and B. Powell | NASA media: generally not copyrighted; NASA asks to be acknowledged as the source (https://gpm.nasa.gov/image-use-policy) | Yes, as long as no NASA endorsement is implied and no NASA logo is used | Resized | 2026-12-21 |
+| nps-biscuit-basin-2024.jpg | Debris on the Biscuit Basin boardwalk after the 23 July 2024 hydrothermal explosion (Yellowstone) | https://www.usgs.gov/media/images/yellowstone-national-park-staff-after-biscuit-basin-hydrothermal-explosion-july-2024 | National Park Service | Public domain (USGS page lists it as Public Domain; NPS photo) | Yes | Cropped to the debris only, without the park staff; resized | 2026-12-21 |
 
 ## Rules for these pictures
 

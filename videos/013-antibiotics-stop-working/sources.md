@@ -1,7 +1,7 @@
 # Sources: What if antibiotics stopped working tomorrow?
 
 Every factual claim in `script.md` carries a tag like [S4] that points
-here. Checked on 2026-12-20. Estimates and forecasts are labelled in the
+here. Checked on 2026-12-20; S33 to S35 added and fast-changing facts re-checked on 2026-12-21. Tags match `narration/script.md`. Estimates and forecasts are labelled in the
 script and below.
 
 | Tag | Claim in the script | Source |
@@ -38,6 +38,9 @@ script and below.
 | S30 | Zosurabalpin, a new class against carbapenem-resistant *A. baumannii*; "no new antibiotic chemical class with activity against A. baumannii has reached patients in over 50 years" | Zampaloni et al., *Nature* 2024, [A novel antibiotic class targeting the lipopolysaccharide transporter](https://pubmed.ncbi.nlm.nih.gov/38172634/) |
 | S31 | England pays a fixed annual fee for certain new antimicrobials regardless of volume (cefiderocol, ceftazidime-avibactam first) | NICE, [NICE reaches important milestone in the UK's efforts to tackle AMR](https://www.nice.org.uk/news/articles/nice-reaches-important-milestone-in-the-uk-s-efforts-to-tackle-antimicrobial-resistance); [NICE model overview](https://www.nice.org.uk/about/what-we-do/life-sciences/nice-advice-service/models-for-the-evaluation-and-purchase-of-antimicrobials) |
 | S32 | UN political declaration (Sept 2024): cut the 4.95 million AMR-associated deaths by 10% by 2030 | WHO, [World leaders commit to decisive action on antimicrobial resistance](https://www.who.int/news/item/26-09-2024-world-leaders-commit-to-decisive-action-on-antimicrobial-resistance) |
+| S33 | In 2023, 1 in 6 lab-confirmed bacterial infections resisted treatment; 1 in 3 in the South-East Asian and Eastern Mediterranean regions | WHO, [WHO warns of widespread resistance to common antibiotics worldwide](https://www.who.int/news/item/13-10-2025-who-warns-of-widespread-resistance-to-common-antibiotics-worldwide) (Oct 2025) |
+| S34 | Gepotidacin (Blujepa, GSK) approved by the FDA in March 2025 for uncomplicated UTIs: "the first new class of oral antibiotics for this condition in nearly 30 years" | AJMC, [FDA approves first new class of oral antibiotics for uncomplicated UTIs in nearly 30 years](https://ajmc.com/view/fda-approves-first-new-class-of-oral-antibiotics-for-uncomplicated-utis-in-nearly-30-years) |
+| S35 | Gepotidacin (11 Dec 2025) and zoliflodacin (Nuzolvence, 12 Dec 2025) approved for gonorrhea: "for the first time in nearly 40 years" | Healio, [FDA approves first new gonorrhea treatment in decades](https://www.healio.com/news/infectious-disease/20251212/fda-approves-first-new-gonorrhea-treatment-in-decades) |
 
 ## Not claimed on purpose
 
@@ -55,5 +58,10 @@ script and below.
   after five days and death on 15 March are confirmed by the Oxford page.
   The bomb-raid explanation rests on Wikipedia and ASBMB Today, so the
   script says "historians think" rather than stating it as fact.
+- S20 is now used only for "misuse and overuse" and the prevention advice;
+  the 1-in-6 figure moved to S33 (the WHO report itself).
+- S26 ("only 2 new classes") covers mid-2017 to the June 2024 report. The
+  2025 approvals (S34, S35) are newer, so the script presents them
+  separately.
 - S13: the NobelPrize.org lecture PDF could not be opened from here; the
   wording is taken from a peer-reviewed editorial that quotes it.

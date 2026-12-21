@@ -1,0 +1,9 @@
+# Video 009 overrides (everything else comes from tools/narrate/voice.toml).
+# Same calm pacing as video 001, so every video feels the same.
+[tts]
+rate = "-15%"
+
+[pauses]
+sentence = 0.75
+paragraph = 2.2
+chapter = 4.5

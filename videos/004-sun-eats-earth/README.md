@@ -1,15 +1,14 @@
-# 004 - The Sun Will Eat Earth
+# 004 - Will the Sun Eat Earth?
 
-Status: script and screenplay draft v3, self-reviewed three times. Waiting
-for your notes from the black hole video review before polishing.
-Shorts ideas and YouTube description are paused at your request.
+Status: v4 (lessons from 001 applied, facts re-checked 2026-12-21). Older: draft v3, self-reviewed three times. 
 
 | File | What it is |
 |---|---|
-| `script.md` | Narration, ~2,830 words, about 18.5 minutes |
-| `screenplay.md` | 42 scenes, cast, props, components, visual notes |
-| `sources.md` | 20 numbered sources covering every claim |
-| `review.md` | What changed in each self-review pass |
+| `narration/script.md` | Narration v4, ~2,480 spoken words, 59 scenes (about 16.5 min) |
+| `screenplay.md` | v4, 59 scenes with cast, props, cue words |
+| `sources.md` | 26 numbered sources |
+| `review.md` | Review log and words to listen to |
+| `script.md` | Old draft v3 (kept, not used) |
 
 ## Topic check
 
@@ -27,14 +26,14 @@ Shorts ideas and YouTube description are paused at your request.
   The script says which numbers are models or rough, and on-screen tags
   ("MODEL", "ESTIMATE") back that up.
 
-## Title options
+## Title options (v4)
 
-1. The Sun Will Eat Earth. Here Is the Exact Timeline (your working title;
-   fair because the video gives every step with its number and range)
+The June 2026 study means "The Sun Will Eat Earth" is no longer honest as a
+flat claim. New options:
+1. **Will the Sun Eat Earth? The Timeline Just Changed** (my pick)
 2. The Sun Won't Kill Us the Way You Think
-3. What Happens to Earth Before the Sun Swallows It
-
-My pick: 2 for curiosity, or 1 if search traffic matters more.
+3. Earth's Last 7 Billion Years, Floor by Floor
+4. Scientists Just Changed Earth's Ending
 
 ## Thumbnail concepts (max 3 words)
 
@@ -50,3 +49,10 @@ Narration ~2,830 words. At 150 to 165 words per minute that is 17.2 to
 18.9 minutes; with the elevator transitions and the two silent beats, the
 finished video should land at about 18.5 to 19 minutes. Inside the 15 to
 20 minute target.
+
+## Decisions made without you (you were away, 2026-12-21)
+
+- **Title:** "Will the Sun Eat Earth? The Timeline Just Changed" (Claude's
+  choice). Reason: the June 2026 KU Leuven study makes "The Sun Will Eat
+  Earth" misleading as a flat claim.
+- **Sun and Earth:** faceless props (same rule as video 001).

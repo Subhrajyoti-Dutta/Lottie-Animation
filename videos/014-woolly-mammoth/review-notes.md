@@ -44,3 +44,37 @@ Three self-review passes before sending to the user.
 ## Open questions for the user
 1. Are costume props on the cast OK for animals?
 2. Keep the scorecard (S60) as a one-off, or make it a recurring segment?
+
+## Draft 4 (2026-12-21): lessons from video 001
+- Rewrote the narration into `narration/script.md`, one paragraph per scene,
+  77 scenes, Title Case chapters, about 2,440 spoken words (about 17.5 to 18.5
+  min at the 001 pacing). The old `script.md` is kept as draft 3 for reference.
+- New fact (re-check found it): 18 Dec 2026 New York Times investigation into
+  the dire wolves (five dog-DNA edits reported for two pups, a sister that
+  died). Added as scenes S48 to S50 with Colossal's denial, labelled disputed.
+  The scorecard now says the wolf edit count is disputed.
+- One idea per scene, picture first, every idea acted out (see screenplay).
+- Real people are now played by cast with name tags: Bo = Ben Lamm, Reggie =
+  George Church / scientists, Stella = critics, Reggie + Ollie = the Zimovs.
+- Myth labelled (cloning from frozen DNA, S17). Estimates carry "(estimate)":
+  early 2030s, 150+ edits, 40,000 to 50,000 elephants, 80% permafrost model.
+- New shared outro (S77) pointing to video 015.
+- Removed the "costume" line from the takeaway duplication; the outro now
+  has Tess take the costume off (S76), echoing 001's "Stella is fine".
+
+## Words for the user to listen to (after narrate-draft)
+Wrangel, Pyrenean, Pleistocene, pluripotent, CRISPR, Yuka, Zimov, Sergey,
+Khaleesi, Remus, Giza, Baylor.
+
+## Decisions made by Claude while the user was away (2026-12-21)
+The user asked Claude to make editorial choices without waiting. Disclaimer:
+these were Claude's choices, not the user's, and can be changed on review.
+1. Animals are played by cast members in costume props (Tess = mammoth,
+   Kiki = elephant, small extras with mouse or wolf ears). Herds and maps use
+   faceless silhouette props. Reason: keeps the "only our cast has faces" rule
+   and gives the mammoth emotions.
+2. The fact / estimate / unknown / speculation scorecard (S74) stays a
+   one-off for this video, not a recurring segment.
+3. The December 2026 dire wolf investigation is included, labelled
+   "disputed", with Colossal's denial given equal space.
+4. Recommended title: "Scientists Are Bringing Back the Woolly Mammoth. Sort Of."

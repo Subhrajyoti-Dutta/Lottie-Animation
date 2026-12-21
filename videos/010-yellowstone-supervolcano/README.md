@@ -1,7 +1,7 @@
 # Video 010: The supervolcano under Yellowstone
 
 **Question:** How bad would a Yellowstone super eruption really be?
-**Status:** script and screenplay drafted and self-reviewed (3 passes). Waiting for the user's style notes from video 001 (black hole) before voiceover or animation.
+**Status:** version 4 (2026-12-21). Voiced script in `narration/script.md`, rebuilt with the lessons from video 001. See `STATUS.md`.
 
 | File | What it is |
 |---|---|
@@ -38,4 +38,4 @@ Inside the 15 to 20 minute target at any normal narration pace. There is room fo
 ## Thumbnail concepts
 
 1. **Bull's-eye map.** Flat US map on navy with a Paper ash bull's-eye centred on Wyoming. Bo (Grape square) in front, **shocked**, holding his phone. Fredoka text: "YOUR CITY?" Small Tangerine glow at the centre.
-2. **Sleeping giant.** Cutaway of the ground: Ollie (Cobalt circle) standing on a boardwalk at the top, **worried**, looking down at a huge Tangerine blob with closed eyes, sleeping, under the rock. Fredoka text: "IS IT WAKING UP?"
+2. **Sleeping giant.** Cutaway of the ground: Ollie (Cobalt circle) standing on a boardwalk at the top, **worried**, looking down at a huge glowing Tangerine magma blob under the rock (no face: props never get faces). Fredoka text: "IS IT WAKING UP?"

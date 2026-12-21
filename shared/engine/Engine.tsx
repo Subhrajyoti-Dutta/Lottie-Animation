@@ -13,6 +13,7 @@ import { Background, BlackHole, Icon, W, H } from './primitives';
 import { clamp, ease, kf, step } from './kf';
 import { drawProp } from './props';
 import { drawProp2, lin } from './props2';
+import { drawRegistered } from './registry';
 import { EXIT_FRAMES_EACH, T_ANCHOR_IN, T_ANCHOR_OUT } from './transitions';
 
 export type El = Record<string, any> & { t: string };
@@ -318,14 +319,35 @@ function drawChar(el: El, p: number, t: number, sceneSec: number, idx: number, e
   const Ef = E;
   const gaze: [number, number] = el.look ? el.look : [E.gaze[0] + lookAround(t, seed)[0], 0];
   const hh = kf(el.h, p, 300);
+  // Costume props worn by the cast (wear=[{t:'x008_antennae', at:'head', scale:1, dx:0, dy:0, wrot:0, flip:false, behind:false}];
+  // k works as the type too, and t:'icon' + k:'rock' draws a shared icon):
+  // drawn inside the character's own body transform, so they bob, lean and squash with it.
+  // Units are the character's view box (260 x 338, feet at y 318); anchors: head, face, body, back, feet.
+  const wearLayer = (behind: boolean) => (el.wear ?? []).filter((w: any) => !!w.behind === behind).map((w: any, i: number) => {
+    const A: Record<string, [number, number]> = { head: [130, 70], face: [130, 120], body: [130, 190], back: [130, 190], feet: [130, 318] };
+    const [ax, ay] = A[w.at ?? 'body'] ?? A.body;
+    const sc = hh / 338;
+    return (
+      <div key={(behind ? 'b' : 'f') + i} style={{ position: 'absolute', left: -130 * sc, top: -318 * sc, width: 260 * sc, height: 338 * sc, pointerEvents: 'none' }}>
+        <div style={{ position: 'absolute', width: 260, height: 338, transformOrigin: '0 0',
+          transform: `scale(${sc}) translate(${r.dx ?? 0}px, ${r.dy ?? 0}px) translate(130px, 318px) rotate(${r.rot ?? 0}deg) scale(${r.sx ?? 1}, ${r.sy ?? 1}) translate(-130px, -318px)` }}>
+          <div style={{ position: 'absolute', left: ax + (w.dx ?? 0), top: ay + (w.dy ?? 0), transform: `scale(${(w.scale ?? 1) * (w.flip ? -1 : 1)}, ${w.scale ?? 1}) rotate(${w.wrot ?? 0}deg)` }}>
+            {draw({ ...w, t: w.t ?? w.k }, p, t, t, sceneSec)}
+          </div>
+        </div>
+      </div>
+    );
+  });
   return (
     <>
+      {wearLayer(true)}
       <Character who={el.who} height={hh} hat={el.hat ?? true} E={Ef} arms={r.arms} feet={r.feet ?? [[0, 0], [0, 0]]}
         gaze={gaze} blink={el.blink === false ? 0 : blinkAt(t, seed)} mouth={r.mouth}
         dx={r.dx} dy={r.dy} rot={r.rot} sx={r.sx} sy={r.sy} />
       {el.helmet && svgLayer(
         <circle cx={0} cy={-hh * 0.6 + (r.dy ?? 0) * (hh / 338)} r={hh * 0.5} fill={C.paper} fillOpacity={0.12} stroke={C.paper} strokeWidth={4} strokeOpacity={0.8} />,
       )}
+      {wearLayer(false)}
     </>
   );
 }
@@ -588,6 +610,6 @@ function draw(el: El, p: number, t: number, lt: number, sceneSec = 10): React.Re
         return <circle key={i} cx={Math.sin(i * 1.7 + lt) * 40} cy={yy} r={26 + i * 2} fill="#8A8FA8" opacity={0.5 * (1 + yy / 300)} />;
       })}</>);
     default:
-      return drawProp(el, p, t, lt, sceneSec) ?? drawProp2(el, p, t, lt, sceneSec) ?? null;
+      return drawProp(el, p, t, lt, sceneSec) ?? drawProp2(el, p, t, lt, sceneSec) ?? drawRegistered(el, p, t, lt, sceneSec) ?? null;
   }
 }

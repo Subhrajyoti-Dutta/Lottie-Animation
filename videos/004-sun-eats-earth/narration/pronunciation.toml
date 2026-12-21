@@ -1,0 +1,33 @@
+# Video 004 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
+# is loaded too; entries here win. Subtitles keep the real spelling.
+# Lowercase hyphen respellings only (capital syllables get spelled as letters).
+# People's names in their own language. To be checked with --test-words --whisper.
+reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Andromeda", "Titan", "Neptune", "Mercury", "Venus", "Hubble", "Webb", "kelvin"]
+
+[words]
+# Japanese: oh-ZAH-kee, even stress.
+"Ozaki" = "oh-zah-kee"
+"Kazumi" = "kah-zoo-mee"
+# American name, said the English way.
+"Reinhard" = "rine-hard"
+# German: Klaus-Peter Schroeder.
+"Klaus-Peter" = "klowss pay-ter"
+"Schröder" = "shrur-der"
+"Connon" = "con-un"
+# Bengali name.
+"Kishalay" = "kee-shah-lay"
+# Flemish (Belgian Dutch).
+"Esseldeurs" = "ess-ul-durs"
+"Leuven" = "lur-vun"
+"KU" = "K U"
+"Leen" = "layn"
+"Decin" = "deh-sin"
+# Latin star name.
+"Puppis" = "pup-iss"
+"L2 Puppis" = "L two pup-iss"
+"ALMA" = "al-muh"
+# Korean names (Baekdu and Halla are mountains).
+"Baekdu" = "beck-doo"
+"Halla" = "hahl-lah"
+"anaerobic" = "an-uh-roe-bick"
+"Homo sapiens" = "hoe-moe say-pee-enz"

@@ -1,6 +1,6 @@
 # 006 - Sources
 
-Each tag matches a [S#] in `script.md`. Primary research first, then the
+Each tag matches a [S#] in `narration/script.md` (draft 4). S2 and S21 are no longer used in draft 4 (cut for length) but are kept for reference. Primary research first, then the
 official or institutional summary used to check numbers. Every link was
 opened while researching on 2026-12-20.
 

@@ -21,3 +21,9 @@ __pycache__/
 .pytest_cache/
 # Real pictures are downloaded by tools/images/fetch_images.py, never stored in Git
 public/img/
+.queue/
+
+# selected video for the Remotion bundle (tools/video/select.sh)
+src/active.generated.ts
+# cloud QA renders
+.qa/

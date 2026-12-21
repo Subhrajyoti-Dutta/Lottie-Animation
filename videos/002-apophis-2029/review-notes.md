@@ -55,3 +55,17 @@ Three self-review passes on the script and screenplay before handing to the user
 1. Is the rock grey (Paper mixed 55% toward Deep) okay as a derived colour?
 2. Title preference (my pick: "This Asteroid Will Fly Inside Our Satellites in 2029").
 3. Folder number 002 follows the topic order; renumber if the release order differs.
+
+## Decisions made by Claude while the user was away (21 Dec 2026)
+
+The user asked for every editorial choice to be made without waiting, with a
+note saying so. These were chosen by Claude, not the user, and are easy to change:
+
+1. **Title:** "This Asteroid Will Fly Inside Our Satellites in 2029" (concrete,
+   true and visual; the other options stay in README.md).
+2. **Asteroid colour:** warm grey made from existing palette colours (Paper
+   mixed 55% toward Deep). No new palette entry.
+3. **Folder number:** 002, following the topic list and video 001's outro.
+4. **Thumbnail:** concept A, "Inside Our Satellites" (rock drawn inside the
+   satellite ring, Stella pointing).
+5. **Narration:** draft 4 replaces draft 3 (old files kept as *-draft3.md).

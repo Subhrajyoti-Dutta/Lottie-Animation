@@ -1,0 +1,31 @@
+# Video 012 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
+# is loaded too; entries here win. Subtitles keep the real spelling.
+# Lowercase hyphen respellings only (capital syllables get spelled out).
+# Names follow their own language (mostly Hebrew and Arabic).
+reviewed = ["Stella", "Kiki", "Tess", "Ollie", "Bo", "Reggie", "Galilee", "Jordan", "potash", "Bromberg", "Lensky", "Goldstein"]
+
+[words]
+# Places
+"Ein Gedi" = "ayn geh-dee"
+"Yarmouk" = "yar-mook"
+"Lisan" = "lee-sahn"
+"Aqaba" = "ah-kah-bah"
+"Weizmann" = "vites-mahn"
+# People
+"Zaken" = "zah-ken"
+"Ittai" = "ee-tie"
+"Gavrieli" = "gahv-ree-eh-lee"
+"Gidon" = "ghee-dohn"
+"Nadav" = "nah-dahv"
+"Yael" = "yah-el"
+"Kiro" = "kee-roh"
+"Danny Ionescu" = "danny yo-ness-koo"
+"Ionescu" = "yo-ness-koo"
+"Zvi" = "tsvee"
+"Ben-Avraham" = "ben ahv-rah-hahm"
+"Emi Ito" = "eh-mee ee-toh"
+"Peleg" = "peh-leg"
+"Gottdiener" = "got-dee-ner"
+"Eran" = "eh-rahn"
+"Halfi" = "hahl-fee"
+# Units: make sure "m³" is never read as letters (script spells them out anyway)

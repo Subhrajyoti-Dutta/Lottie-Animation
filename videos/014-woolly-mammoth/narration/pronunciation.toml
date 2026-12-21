@@ -1,0 +1,23 @@
+# Video 014 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
+# is loaded too; entries here win. Subtitles keep the real spelling.
+# Rules: plain lowercase sounds, hyphens between syllables, never capitals.
+reviewed = ["Tess", "Kiki", "Ollie", "Stella", "Reggie", "Bo", "Colossal", "Romulus", "Lamm", "Nikita", "hemoglobin", "marsupial", "ibex"]
+
+[words]
+# Places
+"Wrangel" = "rang-gull"
+"Giza" = "gee-zuh"
+"Pyrenean" = "pir-uh-nee-un"
+"Siberian" = "sigh-beer-ee-un"
+# Science words
+"Pleistocene" = "ply-stuh-seen"
+"pluripotent" = "ploor-ih-poe-tent"
+"CRISPR" = "crisper"
+# People and animals (names in their own language)
+"Yuka" = "yoo-kah"
+"Zimov" = "zee-moff"
+"Zimovs" = "zee-moffs"
+"Sergey" = "sir-gay"
+"Khaleesi" = "kah-lee-see"
+"Remus" = "ree-mus"
+"Baylor" = "bay-ler"

@@ -1,0 +1,30 @@
+# Video 015 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
+# is loaded too; entries here win. Subtitles keep the real spelling.
+# Rules: plain lowercase sounds, hyphens between syllables, never capital
+# syllables (Brian spells capitals out as letters). Names in their own language.
+reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Drake", "Hercules", "Polaris", "Doritos", "Chaffin", "Lawton"]
+
+[words]
+# Spanish place name: ah-reh-SEE-bo.
+"Arecibo" = "ah-reh-see-bo"
+# French name: mess-yay.
+"Messier" = "mess-yay"
+"M13" = "M thirteen"
+# German name: GLEE-zeh.
+"Gliese" = "glee-zeh"
+"581d" = "five eight one D"
+"Sagan" = "say-gun"
+"SETI" = "set-ee"
+"ExoMars" = "exo mars"
+"USSR" = "U S S R"
+# Russian: "meer" (peace / world).
+"Mir" = "meer"
+"Lenin" = "lyeh-nin"
+# Spanish/Catalan festival name.
+"Sónar" = "so-nar"
+"Sonar" = "so-nar"
+"Chilbolton" = "chil-bowl-tun"
+"Ryle" = "rile"
+"Keli" = "kelly"
+
+[words_exact]

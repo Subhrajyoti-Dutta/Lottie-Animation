@@ -1,0 +1,30 @@
+# Video 002 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
+# is loaded too; entries here win. Subtitles keep the real spelling.
+# Rule from 001: plain lowercase sounds with hyphens, never capital syllables.
+reviewed = ["Ollie", "Kiki", "Tess", "Stella", "Reggie", "Bo", "Tucson", "Goldstone", "Binzel"]
+
+[words]
+# Greek form of the Egyptian name; the shared entry uses capitals, so override it.
+"Apophis" = "uh-poff-iss"
+"Apep" = "ah-pep"
+# People, in their own language
+"Tholen" = "toe-len"
+"Fabrizio" = "fah-breet-see-oh"
+"Bernardi" = "bair-nar-dee"
+"Descour" = "day-skoor"
+"Wiegert" = "wee-gurt"
+# Places and things
+"Torino" = "toe-ree-no"
+"Yarkovsky" = "yar-koff-skee"
+"Chelyabinsk" = "chel-yah-binsk"
+"Subaru" = "soo-bah-roo"
+"Ramses" = "ram-seez"
+"OSIRIS-REx" = "oh-sigh-riss rex"
+"OSIRIS-APEX" = "oh-sigh-riss ay-pex"
+"Bennu" = "ben-oo"
+"Dimorphos" = "dye-mor-fuss"
+"DART" = "dart"
+"CubeSats" = "cube sats"
+"YR4" = "Y R four"
+"geostationary" = "jee-oh-stationary"
+"Spacewatch" = "space watch"

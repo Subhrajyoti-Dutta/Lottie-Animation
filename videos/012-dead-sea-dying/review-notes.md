@@ -64,3 +64,30 @@ Checked every sentence against `sources.md`. Changes made:
 
 - Narration pace: 160 wpm gives about 18 minutes. If the ElevenLabs voice runs faster than 170 wpm, the video drops just under 17 minutes, still inside the target.
 - Thumbnail text in metres. A US-heavy audience might prefer "3 FT / YEAR".
+
+---
+
+# v2 (2026-12-21): rewrite with the lessons from video 001
+
+Script now lives in `narration/script.md` (71 scenes, 2,458 spoken words, about 17.5 to 18 minutes at the 001 pacing: 001 was 2,572 words in 18.2 minutes). The root `script.md` is kept as draft 3 for reference.
+
+What changed and why:
+- One idea per scene, each with an action that lands on a word (screenplay v2 lists the cue word for every action).
+- Real people are now played by cast with name tags: Jake Ben Zaken, Yael Kiro, Nadav Lensky, Gidon Bromberg, Ittai Gavrieli, Steven Goldstein, Zvi Ben-Avraham, Emi Ito, Danny Ionescu, Eran Halfi, Peleg Gottdiener. Names and roles checked against the sources (table in sources.md).
+- Props never have faces: water drops, microbes and salt are faceless now (draft 3 gave drops eyes).
+- Title Case chapters, new chapter names (It Snows Salt, It Almost Died Before, Down, but Not Gone).
+- Myth labelled ("gone by 2050"), model results labelled (estimate), one person's observation labelled.
+- Fact update: Jordan broke ground on the Aqaba-Amman desalination plant on 18 Nov 2026, deliveries expected by end of 2030 (S24). The old "not signed as of Feb 2026" line is gone.
+- Added a recap at the start of chapter 8 and a line chart that shows the fall speeding up (1930, 1970, 1997, 2008, today; all sourced).
+- Shared outro: next video 013 (antibiotics) + subscribe.
+
+Words for the user to listen to (after the narration draft): Ein Gedi, Yarmouk, Lisan, Aqaba, Weizmann, Ben Zaken, Gavrieli, Ionescu, Zvi Ben-Avraham, Gottdiener, Halfi, Kiro.
+
+## Decisions made without the user (2026-12-21, the user asked us to decide while they are away)
+
+Disclaimer: these choices were made by Claude, not by the user. Each can be changed later.
+- Title: "Why the Dead Sea Is Dying (And Why It Won't Disappear)". It promises the twist the video delivers.
+- Units: metres everywhere, including the thumbnail ("-1 M / YEAR"), to match the narration.
+- Names are said in their own language (Hebrew, Arabic, Romanian), for example Weizmann as "vites-mahn".
+- Next-video teaser in the outro points to 013 (antibiotics), following the topic order.
+- Git: this thread does not commit or push itself. The laptop queue commits on main, and the orchestrator handles pushing.

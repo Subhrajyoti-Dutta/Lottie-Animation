@@ -1,0 +1,12 @@
+# Video 007 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
+# is loaded too; entries here win. Subtitles keep the real spelling.
+# Lowercase hyphen respellings only (capital syllables get spelled out).
+reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo"]
+
+[words]
+"ghrelin" = "grel-in"
+"amygdala" = "uh-mig-duh-luh"
+"adenosine" = "uh-den-oh-seen"
+"Dement" = "duh-ment"
+"Marciano" = "mar-see-ah-no"
+"McAllister" = "mack-al-iss-ter"

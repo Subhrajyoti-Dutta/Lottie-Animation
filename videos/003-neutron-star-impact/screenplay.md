@@ -1,412 +1,266 @@
-# 003: Screenplay (scene by scene)
+# 003: Screenplay v4 (scene by scene)
 
-Version 3 (after three review passes, see `review-notes.md`). This is the
-visual plan for `script.md`. It becomes `scenes.json` once the Phase 5
-pipeline exists. Timings follow the narration at about 155 words per minute
-and will be re-timed from the real voice-over with whisperX.
+Matches `narration/script.md` (scene ids S01 to S70). Written to the rules in
+`docs/production/LESSONS-FROM-001.md`: every idea acted out and landing on its
+word (`cue` word in quotes), motivated entrances, shape-morph transitions,
+props without faces, "estimate" badge on every [C#] number.
 
-## Ground rules for this video
+## Standing rules for this video
 
-- **Cast only:** Stella, Bo, Reggie, Ollie, Kiki, Tess, plus crowds of mixed
-  shapes in palette colours. No humans, no real faces.
-- **Props** (flat, in palette, same top-right light and inner shade as the
-  cast): Earth, Moon, Sun, planets, the neutron star, telescope, clipboard,
-  car, sugar cube, blender, credit card, gold ring. Props never get faces, so
-  the cast stays the only "living" thing on screen.
-- **The neutron star prop:** a small Ink-coloured disc (darker than the navy
-  background) with a thin Paper rim on the lit top-right edge, so it reads as
-  "dark but solid". Optional thin Cobalt magnetic field loops and two pale
-  beam cones when it is shown as a young pulsar. No glow, no blur.
-- **Recurring devices unique to this video:**
-  1. **Countdown chip** (top-left, Fredoka): "T minus 5 days", counting to
-     "ZERO HOUR". Appears from scene 20 onwards.
-  2. **Tide meter** (bottom-right): a vertical bar labelled "Moon = 1x" that
-     climbs 1x, 5x, 640x, 38,000x. Log scale, labelled as such.
-  3. **"Our estimate" tag:** a small Lemon pill reading "OUR ESTIMATE" next to
-     any number tagged `[C#]` in the script. "SOURCE" pills are not needed on
-     screen; sources live in the description.
-- **Light:** top-right everywhere (style guide). Background: navy grid,
-  particles, 2 parallax layers. Space scenes keep the grid very faint.
-- **Tone of the cast:** curious and funny, never gory. When Earth breaks apart,
-  the cast watches from a safe "studio" view, so no character is ever shown
-  being hurt.
+- **Cast roles:** Stella = astronomer (telescope). Bo = calculator
+  (clipboard, every estimate badge is "his"). Reggie = scale reference and
+  driver. Ollie = Earth resident (beach, binoculars). Tess = worrier.
+  Kiki = Jocelyn Bell in chapter 2 (name tag "Jocelyn Bell, 1967"), and the
+  gold lover in chapter 10.
+- **Props (faceless):** neutron star (Ink disc, thin Paper rim top-right,
+  optional Cobalt field loops and two pale beam cones), Earth, Moon, Sun,
+  planets with dotted orbits, telescope, binoculars, clipboard, car, sugar
+  cube, mountain, blender, credit card, pen, chart recorder, beach, ruler,
+  pebble, magnet, energy bar chart, ring, gold and platinum tiles.
+- **Video devices:** countdown chip (top-left, from S31: "T minus 1 year" to
+  "ZERO HOUR"); tide meter (bottom-right, from S38, log scale, "Moon = 1x");
+  "estimate" badge (shared) on every [C#] number.
+- **Safety of the cast:** from S48 the cast watches from a "studio" panel; no
+  character is ever shown being hurt.
+- **Entrances:** walk in from the side they belong to, peek from behind a
+  prop, ride in on a prop, or float in during space scenes. Never pop.
+- **Transitions:** one carry-over shape per scene change (named below as
+  "carry"). Cast is `nokey` from chapter 2 on.
 
-## Cast roles in this video
+## 1. Hook
 
-| Character | Role here | Why |
-|---|---|---|
-| Stella (pink star) | The astronomer. Owns the telescope, spots the clues | A star studying a dead star is a nice visual joke |
-| Bo (purple square) | The calculator. Clipboard, does every "Our estimate" number | Gives the calculation tags a face |
-| Reggie (teal rectangle) | The scale reference and the driver in the car scene | Tall body works as a ruler |
-| Ollie (blue circle) | Earth resident: beach, tides, ground shaking | Round and blue, reads as "us" |
-| Tess (orange triangle) | The worrier. Reacts to each countdown step | Carries the tension |
-| Kiki (yellow kite) | The gold lover. Pays off the twist with a gold ring | Lemon colour = gold |
+- **S01** Earth on its dotted orbit around the Sun, stars twinkling. On "stop
+  belonging", the orbit line thins and a dark point appears top-right. Ollie
+  walks in from the left on Earth's surface, waving at the Sun, **happy**; on
+  "Nobody will feel a thing" he shrugs, unaware. Carry: Earth.
+- **S02** Camera pans right to the dark point: the neutron star (only its
+  thin rim visible). Labels build word by word: "25 km wide" on "twenty-five",
+  a mini Sun on a scale tipping towards the star on "heavier than the Sun",
+  speed counter to "400 km/s" on "four hundred". Carry: neutron star.
+- **S03** Heading "Neutron Star" writes on. Earth glides in from the left
+  towards it, stops short; a dashed line between them with a red cross on
+  "never crash". Tess peeks from behind Earth, **worried**.
+- **S04** Timeline preview builds left to right: "First clue" (telescope),
+  "Final day" (clock), "Last half hour" (stretched Earth silhouette), then a
+  gold ring with "?" on "wearing". Kiki walks in from the right, looks at her
+  ring, **amazed**. Chapter card follows.
 
----
+## 2. A Star That Died
 
-## Scenes
+- **S05** The neutron star (carried from the hook) morphs back in time into
+  a big Tangerine star on "big star dies" (reverse morph sells "what is left").
+- **S06** Two arrow sets on the big star: Paper "heat" arrows pushing out on
+  "pushes outwards", Grape "gravity" arrows pulling in on "gravity". A fuel
+  bar beside it. Reggie (heat team) and Ollie (gravity team) walk in from
+  opposite sides with a rope round the star: tug of war, both **excited**.
+- **S07** Fuel bar drains on "runs out"; heat arrows shrink on "push stops";
+  Reggie's side slips, he sits down **sad** on "gravity wins"; Ollie
+  **celebrates**.
+- **S08** Core shrinks to a point on "less than a second" (badge "< 1 s");
+  outer layers burst out as flat Tangerine and Lemon shards on "blasted
+  away". Cast exits by walking off before the burst. Carry: the core point.
+- **S09** Zoom into the point: Cobalt electron dots and Flamingo proton dots
+  squeeze together into Paper neutron dots on "pressed together". The word
+  "NEUTRONS" assembles from them on "the name".
+- **S10** A chart recorder slides in on a desk; paper scrolls. Kiki walks in
+  from the left wearing the name tag "Jocelyn Bell, 1967", leans over the
+  chart, **thinking**; a tiny squiggle appears on "squiggle". Carry: chart.
+- **S11** The squiggle repeats in a steady rhythm on "every one and a third
+  seconds" (a "1.33 s" ruler between pulses). Kiki writes "LGM?" on the chart
+  on "little green men", **confused**, then laughs.
+- **S12** The chart line morphs into a spinning neutron star with two beam
+  cones; one beam sweeps past a small Earth on "lighthouse". Label
+  "PULSAR" on "pulsars". Kiki **amazed**, exits walking right.
 
-Format: **ID | time | component** then narration cue, characters, visuals.
+## 3. Heavier Than the Sun
 
-### Part 1: Hook (0:00 to 0:56)
+- **S13** The pulsar slows its spin and becomes the plain neutron star.
+  Label "1.4 × Sun's mass" on "1.4", diameter line "26 km" on "26". A small
+  ISS silhouette with "NICER" drifts across the top.
+- **S14** The star lies across a flat motorway. Reggie drives in from the
+  left in a car, **happy**, waves; timer "≈ 15 min" with estimate badge on
+  "fifteen minutes". On "weighs more than the whole Sun", the giant Sun rises
+  behind; "1.3 million Earths" tiles fill a corner of it on "1.3 million".
+- **S15** Sugar cube on a table. Bo walks in from the right, tries to lift it
+  on "If you could lift it", strains (**angry**), gives up with a **shrug**
+  on "You couldn't". On "a mountain", a mountain appears on a balance
+  opposite the cube; the balance stays level.
+- **S16** Counter "1 g" to "100,000,000,000 g" on "one hundred billion".
+  A rocket icon tries to leave, falls back; label "escape: ½ speed of light"
+  on "half the speed of light".
+- **S17** Ollie stands by a 1 m ruler, drops a pebble on "Drop a pebble";
+  it vanishes downward with a speed line; counter "1,400 km/s" on "1,400".
+  Ollie **shocked**. Badge "≈ 4,000 × speed of sound" on "four thousand".
+- **S18** Stella walks in, spins with arms pulled in on "ice skater"
+  (squash and stretch, then a dizzy wobble). The neutron star spins beside a
+  kitchen blender; counter "716 per second" on "716". Stella **excited**.
+- **S19** Earth with one small magnetic loop vs the neutron star with huge
+  Cobalt loops on "billions to trillions". Loops grow again, label
+  "MAGNETAR" on "magnetar".
+- **S20** Dotted line "halfway to the Moon". Tess and Kiki walk in; a credit
+  card and a pen fly out of Tess's pocket towards the magnetar on "pull the
+  pens", Kiki's bow tugs sideways. Both **shocked**.
 
-**S01 | 0:00 to 0:10 | HookText + background**
-- Cue: "Right now, drifting through our galaxy... Maybe hundreds of millions."
-- Visual: slow pan across the navy starfield. Dark Ink discs drift past, each
-  only visible as a hole where stars should be. A Counter in the corner ticks
-  "10,000,000 ... 100,000,000+".
-- No characters yet. No music for the first 2 seconds, then a low
-  pulse.
+## 4. Could One Come for Us?
 
-**S02 | 0:10 to 0:22 | ScaleCompare**
-- Cue: "Each one is only about the size of a city. Each one weighs more than
-  the Sun."
-- Visual: a tiny neutron star next to a flat city skyline silhouette (same
-  width). Then a balance scale: neutron star on one pan, the huge Sun on the
-  other. The neutron star side sinks.
-- Characters: Bo pops up beside the scale, **shocked**, motion **shake**.
+- **S21** A lopsided supernova shell; the neutron star shoots out of the
+  thin side on "kick", trailing a speed line.
+- **S22** The view widens into a field of 233 small arrows (pulsars), each
+  drifting its own way. Bo walks in with a clipboard, ticks them, **thinking**;
+  label "≈ 400 km/s average" on "400". Inset: a dot crossing Earth, "≈ 32 s"
+  with estimate badge on "thirty seconds".
+- **S23** A few arrows glow in X-ray Cobalt and radio Paper on "glow"; the
+  rest dim to near invisible on "cool down and fade".
+- **S24** Flat galaxy spiral. A few thousand bright dots ("found: a few
+  thousand") on "a few thousand", then a dense ghost grid of dark dots
+  ("estimated: tens to hundreds of millions") on "tens of millions". Stella
+  floats in at the edge with her telescope, sweeping it, **worried**.
+- **S25** Zoom to our neighbourhood; marker on the nearest known neutron
+  star, label "RX J1856.5-3754" and "a few hundred light-years" on its name.
+- **S26** A flat Gaia satellite silhouette drifts in from the top. Star dots
+  with motion trails fill the frame ("7 million+ tracked"). A ring "3
+  light-years" around the Sun; one star crosses it on "once every 50,000
+  years" (timeline tick "50,000 years").
+- **S27** Timeline into the future; marker "1.3 million years: Gliese 710" on
+  "1.3 million". Its path passes outside a ring labelled "< 17,000 × Earth to
+  Sun" on "17,000"; Earth's orbit is a speck in the middle.
+- **S28** Bo points at the speck, **happy** (relief). Label "our judgement"
+  in the estimate badge style on "our judgement".
+- **S29** Heading "UNLIKELY ≠ IMPOSSIBLE" writes on. Tess, **worried**, peeks
+  from behind the heading; Stella rubs her hands, **excited**.
 
-**S03 | 0:22 to 0:35 | HookText**
-- Cue: "What if one of them was coming straight for us? ... hundreds of
-  kilometres every second."
-- Visual: on-screen text "WHAT IF ONE CAME FOR US?" then the neutron star
-  streaks diagonally across frame top-right to bottom-left.
-- Characters: Stella at her telescope, **thinking**, then **shocked** when the
-  star passes. Tess behind her, **worried**.
+## 5. The Countdown
 
-**S04 | 0:35 to 0:46 | HookText**
-- Cue: "Earth would never crash into it in one piece. It would be torn apart
-  before it got the chance."
-- Visual: freeze frame. Text "EARTH NEVER MAKES IT." Earth prop wobbles.
-- Characters: all six in a row, **confused**, heads tilt in sequence (cheap
-  domino gag).
+- **S30** Scenario card builds line by line on each spoken number: "1.4 ×
+  Sun", "25 km", "400 km/s", "aimed at Earth". Bo walks in, presents it like
+  a teacher (**point**). Legend: "SOURCE" pill and "estimate" badge on
+  "estimate".
+- **S31** Countdown chip slides in top-left; it flips to "ZERO HOUR" briefly
+  on "zero hour", then back to "T minus 1 year".
+- **S32** Top-down Solar System; the neutron star is a dark point far beyond
+  Neptune, badge "≈ 100 × Earth–Sun distance". Chip: "T minus 1 year".
+- **S33** Starfield: stars near an invisible point brighten and shift on
+  "brighten and shift". Icy dots leave their dotted orbits on "drift off".
+  Stella at her telescope, **thinking** then **shocked** on "heading our way";
+  hands a printout to Bo, whose lids drop, **worried**.
+- **S34** Map: the point crosses Neptune's ring on "crosses the orbit of
+  Neptune" (chip "T minus 4 months"); outer rings bend on "start to bend";
+  the Sun slides a little towards the visitor on "Even the Sun gets tugged".
+- **S35** Ollie on a night hill with binoculars (walks in from the left).
+  Circle-mask view shows normal stars on "nothing at all", **confused**,
+  shrug. Chip "T minus 3 weeks".
+- **S36** Earth between the Sun (left) and neutron star (right), two pull
+  arrows. The neutron star's arrow grows past the Sun's on "harder than the
+  Sun"; estimate badge. Chip "T minus 5 days".
+- **S37** Earth's dotted orbit around the Sun peels away and re-forms as a
+  path curving towards the neutron star on "belong to the neutron star". Tess
+  and Reggie each hold a rope to Earth; Reggie (Sun side) is pulled off his
+  feet, Tess **shocked**.
 
-**S05 | 0:46 to 0:56 | Timeline (preview)**
-- Cue: "Let's follow it... wearing a piece of one of these monsters right now."
-- Visual: a fast preview of the video's timeline: "First clue", "Final day",
-  "Last half hour", then a gold ring icon with a "?".
-- Characters: Kiki looks down at her own gold ring, **amazed**.
+## 6. The Tides Arrive
 
-### Part 2: What is a neutron star? (0:56 to 4:07)
+- **S38** Ollie walks onto a beach from the right with a bucket, **happy**.
+  Tide meter slides in bottom-right at "1x" on "as the Moon does". Chip
+  "T minus 3.5 days".
+- **S39** Cutaway: Earth stretches slightly into an egg, with water bulges on
+  both sides; a long arrow on the near side, a short one on the far side on
+  "pulls harder" and "more weakly". The beach tide goes in and out twice on
+  "two high tides a day".
+- **S40** Two distance bars; halve the bar on "Halve the distance", counter
+  "1× → 8×" on "eight times". Bo writes "½ → 8×", **thinking**. A small
+  counter "-400 km every second" ticks on the bar.
+- **S41** Beach: each tide reaches higher on "higher again". Ollie moves his
+  towel back, then back again, **worried**. Meter "5x". Chip "T minus 2 days".
+- **S42** Earth and Moon. The Moon's dotted orbit stretches on "can't hold
+  on", estimate badge, chip "T minus 1 to 2 days".
+- **S43** The orbit snaps; three faint dotted arrows show "flung off",
+  "swallowed", "crashing into Earth", each lighting on its word. Tess waves
+  goodbye, **sad**.
 
-**S06 | 0:56 to 1:30 | ScaleCompare (star life)**
-- Cue: "A neutron star is what is left when a big star dies... gravity wins."
-- Visual: a big Tangerine star with arrows: heat pushing out (Paper arrows),
-  gravity pulling in (Grape arrows). A "fuel" bar drains to empty. Outward
-  arrows fade; inward arrows grow.
-- Characters: Reggie and Ollie as tiny "tug of war" teams on each side of the
-  star (Reggie = heat, Ollie = gravity). Reggie's team loses, **sad**.
+## 7. The Last Day
 
-**S07 | 1:30 to 2:00 | Custom (collapse)**
-- Cue: "The core collapses... That is where the name comes from."
-- Visual: the core shrinks to a dot in under a second (on-screen "< 1 second"),
-  outer layers burst outwards as flat Tangerine and Lemon shards. Then a
-  zoom into the dot: small Cobalt "electron" and Flamingo "proton" dots squash
-  into Paper "neutron" dots.
-- Characters: none (keeps the explosion clean).
-
-**S08 | 2:00 to 2:30 | ScaleCompare**
-- Cue: "In 2019, NASA's NICER instrument... about 26 kilometres across...
-  fifteen minutes."
-- Visual: neutron star drawn 26 km wide next to a motorway. A small car
-  crosses it. Speedometer "100 km/h", timer "≈ 15 min" with OUR ESTIMATE tag.
-  Then the Sun appears behind it, enormous, with "1.3 million Earths fit
-  inside" text.
-- Characters: Reggie drives the car, **happy**, waves.
-
-**S09 | 2:30 to 2:55 | Comparison**
-- Cue: "a piece the size of a sugar cube would weigh about one billion tonnes."
-- Visual: sugar cube on the left, a flat mountain on the right, an "=" sign.
-  Then the cube drops and smashes through the floor.
-- Characters: Bo tries to lift the cube, strains, **angry**, gives up with a
-  **shrug**.
-
-**S10 | 2:55 to 3:25 | Counter**
-- Cue: "one hundred billion times harder... half the speed of light... 1,400
-  kilometres per second."
-- Visual: Counter "1 g → 100,000,000,000 g". Then a ball dropped from a 1 m
-  ruler, Counter "1,400 km/s" and "≈ 4,000× the speed of sound" (OUR
-  ESTIMATE).
-- Characters: Ollie drops the ball, **shocked** as it vanishes instantly.
-
-**S11 | 3:25 to 3:45 | Custom (spin)**
-- Cue: "They also spin... faster than a kitchen blender."
-- Visual: an ice-skater pose silhouette is replaced by Stella spinning with
-  arms pulled in. Then the neutron star with beam cones spinning, a Counter
-  "716 turns per second", next to a kitchen blender prop.
-- Characters: Stella **excited**, motion **jump** then spin (squash and
-  stretch). Dizzy wobble after.
-
-**S12 | 3:45 to 4:07 | Comparison**
-- Cue: "And they are magnetic... pull the pens right out of it."
-- Visual: Earth with a tiny magnetic loop vs neutron star with huge Cobalt
-  loops. Then a dotted line "halfway to the Moon". A credit card and a pen fly
-  out of a pocket towards the far-off magnetar.
-- Characters: Tess's hat and Kiki's bow get tugged sideways by the field,
-  both **shocked**.
-
-### Part 3: Could one come for us? (4:07 to 6:32)
-
-**S13 | 4:07 to 4:40 | Custom (kick)**
-- Cue: "It gives the new star a kick, like a ball shot out of a cannon...
-  400 kilometres per second."
-- Visual: a lopsided supernova shell; the neutron star shoots out of it. Then
-  a field of 233 small arrows (one per pulsar) pointing in random directions.
-  Counter "≈ 400 km/s average".
-- Characters: Bo with his clipboard ticks off arrows, **thinking**.
-- Beat at about 4:25: the arrows all start moving, so the field "swarms".
-  Keeps a 33-second scene moving.
-
-**S14 | 4:40 to 4:55 | ScaleCompare**
-- Cue: "cross the whole width of Earth in about thirty seconds."
-- Visual: Earth prop with a dot crossing it, timer "≈ 32 s" (OUR ESTIMATE).
-- Characters: Ollie standing on Earth, watches it pass, **confused**.
-
-**S15 | 4:55 to 5:30 | Custom (invisible)**
-- Cue: "most of them are invisible... we have no idea where."
-- Visual: the galaxy as a flat spiral. A few thousand bright dots appear
-  ("found: a few thousand"). Then a ghostly grid of many more dark dots fades
-  in ("estimated: tens to hundreds of millions").
-- Characters: Stella sweeps her telescope left and right, **worried**.
-
-**S16 | 5:30 to 5:45 | MapZoom (sky)**
-- Cue: "The closest one we know of... a few hundred light-years away."
-- Visual: zoom from the galaxy to our neighbourhood. Marker on the nearest
-  known neutron star with a label "a few hundred light-years".
-- Characters: none.
-
-**S17 | 5:45 to 6:20 | Timeline**
-- Cue: "Stars pass near the Sun all the time... Gliese 710."
-- Visual: a long Timeline into the future with a star passing every ~50,000
-  years. A marker at "1.3 million years: Gliese 710" passing far outside a
-  ring labelled "< 17,000 × Earth to Sun distance". Earth's orbit is a speck
-  in the middle.
-- Characters: Bo points at the marker, **happy** (relief), motion **point**.
-
-**S18 | 6:20 to 6:32 | HookText**
-- Cue: "But 'unlikely' is not 'impossible'. So let's imagine it anyway."
-- Visual: text "UNLIKELY ≠ IMPOSSIBLE". Lights dim.
-- Characters: Tess swallows, **worried**. Stella rubs her hands, **excited**.
-
-### Part 4: The approach (6:32 to 10:12)
-
-**S19 | 6:32 to 7:05 | Custom (scenario card)**
-- Cue: "Here are the rules for our scenario... zero hour, the moment Earth
-  starts to break apart."
-- Visual: a clean scenario card, 4 lines: "1.4 × Sun's mass", "≈ 25 km
-  wide", "400 km/s", "aimed at Earth". A legend explains the two pills:
-  "SOURCE" (research) and "OUR ESTIMATE" (calculation).
-- Characters: Bo presents the card like a teacher, **neutral**, motion
-  **point**.
-
-**S20 | 7:05 to 7:45 | Custom (lensing clue)**
-- Cue: "One year out... it was heading our way."
-- Visual: countdown chip appears: "T minus 1 year". A starfield where stars
-  near an invisible point briefly brighten and shift. Small icy dots at the
-  Solar System's edge drift off their dotted orbits.
-- Characters: Stella at the telescope, **thinking** then **shocked**. She
-  hands a printout to Bo, who does maths and turns pale (eyelids drop,
-  **worried**).
-
-**S21 | 7:45 to 8:05 | Custom (Solar System map)**
-- Cue: "Four months out... gets tugged too."
-- Visual: top-down Solar System, orbits as dotted rings. The neutron star
-  crosses Neptune's ring; Neptune's ring bends slightly. The Sun drifts a
-  little towards the visitor. Chip: "T minus 4 months".
-- Characters: none (map view).
-
-**S22 | 8:05 to 8:20 | Custom (empty sky)**
-- Cue: "Three weeks out... an empty point in the sky."
-- Visual: Ollie with binoculars on a hill at night. The view through the
-  binoculars (circle mask) shows normal stars. Chip: "T minus 3 weeks".
-- Characters: Ollie **confused**, shrugs.
-
-**S23 | 8:20 to 8:45 | Comparison (tug of war)**
-- Cue: "Five days out... We now belong to the neutron star."
-- Visual: Earth between the Sun (left) and the neutron star (right), two
-  arrows. The neutron star's arrow grows past the Sun's. Text "pulls harder
-  than the Sun" with OUR ESTIMATE. Chip: "T minus 5 days".
-- Characters: Tess and Reggie each pull a rope tied to Earth; Reggie (Sun
-  side) is dragged off his feet. Tess **shocked**.
-
-**S24 | 8:45 to 9:15 | Custom (tides explainer)**
-- Cue: "Three and a half days out... twice a day."
-- Visual: Earth stretched slightly into an egg, with water bulges on both
-  sides. Arrows: long arrow on the near side, short on the far side. Tide
-  meter appears at "1x". Chip: "T minus 3.5 days".
-- Characters: Ollie at a beach with a bucket, water going in and out,
-  **happy**.
-
-**S25 | 9:15 to 9:35 | Counter**
-- Cue: "Halve the distance, and the tidal pull gets eight times stronger."
-- Visual: two Earth-to-star distance bars; halve the bar, a Counter jumps
-  "1× → 8×". Repeat once quickly: "8× → 64×".
-- Characters: Bo writes "½ → 8×" on his clipboard, **thinking**.
-
-**S26 | 9:35 to 9:50 | Custom (beach)**
-- Cue: "Two days out... growing with every cycle."
-- Visual: same beach. Each tide reaches higher up the sand. Tide meter "5x".
-  Chip: "T minus 2 days".
-- Characters: Ollie moves his beach towel back, then back again, **worried**.
-
-**S27 | 9:50 to 10:12 | Custom (Moon lost)**
-- Cue: "Somewhere around one to two days out. We lose the Moon... at that moment."
-- Visual: Earth and Moon. The Moon's dotted orbit stretches, snaps, and the
-  Moon drifts away. Three faint dotted arrows show the three possible fates
-  (flung away, swallowed, crash). Chip: "T minus 1 to 2 days". OUR ESTIMATE tag.
-- Characters: Tess waves goodbye to the Moon, **sad**.
-
-### Part 5: The last day (10:12 to 13:57)
-
-**S28 | 10:12 to 10:40 | Counter**
-- Cue: "Eight hours out... more than six hundred times the Moon's."
-- Visual: tide meter shoots to "640x" (log scale label visible). Chip:
-  "T minus 8 hours".
-- Characters: Bo looks at the meter, drops his clipboard, **shocked**.
-
-**S29 | 10:40 to 11:15 | Custom (ground)**
-- Cue: "Even the solid ground under your feet... serious trouble."
-- Visual: a cross-section of ground with a "rock" layer gently rising and
-  falling (exaggerated for clarity, labelled "not to scale"). Then it flexes
-  more; flat cracks appear; a cartoon volcano puffs a flat cloud.
-- Characters: Ollie and Tess **shake** on the wobbling ground, both
-  **worried**. Kept light, no injuries.
-
-**S30 | 11:15 to 11:35 | Custom (telescope view)**
-- Cue: "And yet, you still can't see it... as their light bends around it."
-- Visual: telescope view (circle mask): stars near the centre smear into
-  small arcs around an empty point.
-- Characters: Stella at the eyepiece, **amazed**.
-
-**S31 | 11:35 to 11:55 | Custom (egg Earth)**
-- Cue: "Just over an hour out... into an egg shape."
-- Visual: Earth stretches into an egg towards the neutron star. Tide meter
-  "38,000x". Chip: "T minus 1 hour".
-- Characters: none on Earth. Cut to the cast in a "studio" box in the corner
-  (a picture-in-picture), all **worried**. This is where the cast moves to a
-  safe viewpoint for the rest of the destruction.
-
-**S32 | 11:55 to 12:40 | Custom (Roche limit)**
-- Cue: "Zero hour... how stiff or how fluid a planet behaves under extreme
-  stress."
-- Visual: a dashed danger ring around the neutron star labelled "Roche
-  limit". The ring is drawn as a band (600,000 to 1.2 million km) to show the
-  range honestly. Earth approaches the band. Chip changes to "ZERO HOUR" in
-  Flamingo.
-- Beat at about 12:20: a small inset shows why it is a range, a hard rubber
-  ball (stays whole longer) next to a water drop (stretches sooner). Keeps a
-  45-second scene moving.
-- Characters: Bo in the studio box points at the ring, **thinking**.
-
-**S33 | 12:40 to 13:15 | Custom (breakup)**
-- Cue: "So Earth crosses into the danger zone. And Earth comes apart... take
-  it apart first."
-- Visual: Earth stretches like chewing gum into a long stream, layer by
-  layer: Cobalt (oceans), Tangerine (crust), Flamingo (mantle), Lemon (core).
-  Flat shapes only, no particles explosion. Stream curls onto the neutron
-  star.
-- Characters: studio box, all six **shocked**, Tess covers her eyes.
-
-**S34 | 13:15 to 13:40 | Counter + BarChart**
-- Cue: "Now the remains of our planet fall onto the surface... at least one
-  hundred million billion times more."
-- Visual: a speed Counter "> 0.5 × speed of light". Then an energy BarChart on
-  a log scale: "Dinosaur asteroid: 10²³ to 10²⁴ J" (tiny bar) vs "Earth onto
-  neutron star: ≈ 10⁴¹ J" (bar runs off screen; the camera pans up to find
-  its top). OUR ESTIMATE tag.
-- Characters: Bo with a calculator that overflows to "ERROR", **confused**.
-
-**S35 | 13:40 to 13:57 | Comparison + flash**
-- Cue: "as much energy as our Sun puts out... for about seven million years...
-  a spot that had been dark a moment before."
-- Visual: the Sun with a "7,000,000 years" Counter. Then a wide shot of space;
-  a single sharp Paper flash from the dark point (flat shape, a few frames,
-  no blur). Distant alien-planet silhouettes catch the light.
-- Characters: none.
-
-### Part 6: And then? (13:57 to 14:35)
-
-**S36 | 13:57 to 14:35 | ScaleCompare**
-- Cue: "It barely notices... slightly heavier than before."
-- Visual: the neutron star with a "+0.0002%" label. Then Earth squeezes down
-  to a small ball next to three football pitches end to end, "≈ 300 m" with
-  OUR ESTIMATE. The neutron star drifts on into the dark.
-- Characters: Reggie stands next to the 300 m ball for scale (he is tiny),
+- **S44** Tide meter shoots to "640x" on "six hundred" (log scale label).
+  Chip "T minus 8 hours". Bo drops his clipboard, **shocked**.
+- **S45** Ground cross-section; the rock layer rises and falls a hair on
+  "rises and falls", label "not to scale". Then it flexes much more on
+  "Multiply that by six hundred".
+- **S46** Flat cracks run across the ground on "earthquakes"; a cartoon
+  volcano puffs a flat cloud on "volcanic eruptions". Ollie and Tess
+  **shake**, both **worried** (light, no injuries).
+- **S47** Stella's telescope view (circle mask): stars around an empty
+  centre smear into small arcs on "smearing into little arcs". Stella
   **amazed**.
+- **S48** Earth stretches into an egg towards the neutron star on "stretches
+  into an egg". Meter "38,000x". Chip "T minus 1 hour". The cast walks into
+  a "studio" panel in the corner, all **worried**: this is where they watch
+  from from now on.
 
-### Part 7: It doesn't even need to hit (14:35 to 16:00)
+## 8. Zero Hour
 
-**S37 | 14:35 to 15:10 | Custom (near miss)**
-- Cue: "A neutron star wouldn't need perfect aim... but probably not the new
-  orbit."
-- Visual: Solar System map again. The neutron star passes outside Earth's
-  orbit; Earth's dotted orbit bends into three possible new paths (closer,
-  further, out of the system).
-- Characters: Ollie standing on Earth, rides the curve like a rollercoaster,
-  **worried**.
+- **S49** A dashed danger ring grows around the neutron star; label "Roche
+  limit" writes on on "Roche limit".
+- **S50** The ring widens into a band labelled "600,000 to 1.2 million km"
+  with estimate badge. Inset: a hard rubber ball next to a water drop on
+  "stiff, or how runny". Bo in the studio points, **thinking**.
+- **S51** Earth crosses into the band on "crosses the line". Chip flips to
+  "ZERO HOUR" in Flamingo.
+- **S52** A crossed-out asteroid-crash icon with a "MYTH" stamp on "That's
+  the myth". Earth stretches like gum on "chewing gum"; near side leads, far
+  side lags, a long stream forms on "glowing stream". Studio cast
+  **shocked**, Tess covers her eyes.
+- **S53** Stream layers peel off one by one, each on its word: Cobalt
+  oceans, Tangerine crust, Flamingo rock, Lemon core. Badge "15 to 30 min".
+- **S54** The stream curls onto the neutron star; a speed counter "> ½ speed
+  of light" on "half the speed of light".
+- **S55** Bo's calculator in the studio overflows to "ERROR" on "forty-one",
+  **confused**. A big "10⁴¹ J" types out, then a "1" with 41 zeros scrolls.
+- **S56** Log bar chart: "Dinosaur asteroid 10²³ to 10²⁴ J" (tiny bar) on
+  "dinosaurs"; "Earth onto neutron star" bar grows past the top of the frame
+  on "a hundred million billion", camera pans up to find its top.
+- **S57** The Sun with a "7,000,000 years" counter on "seven million years".
+  Then a wide shot: one sharp flat flash from the dark point on "sudden
+  flash"; far planet silhouettes catch it.
+- **S58** "+0.0002%" label on the neutron star on "two millionths". Earth
+  squeezes to a small ball beside three football pitches on "300 metres";
+  Reggie stands next to it for scale, **amazed**.
 
-**S38 | 15:10 to 15:45 | MapZoom (galaxy) + Counter**
-- Cue: "On December 27th, 2004, a magnetar called SGR 1806-20... disturbed
-  Earth's upper atmosphere."
-- Visual: galaxy map, marker halfway across it, a flat wave ring travels to
-  Earth over 3 seconds. Counter "150,000 years of sunshine". A full Moon icon
-  next to a brighter flash icon.
-- Characters: Stella's telescope rattles, **shocked**.
+## 9. It Doesn't Even Need to Hit
 
-**S39 | 15:45 to 16:00 | Custom (ozone)**
-- Cue: "within ten light-years... no known magnetar anywhere near that close."
-- Visual: Earth with a thin Aqua Mint shell (ozone). A 10 light-year ring
-  around the Sun; it is empty. Green tick.
-- Characters: Tess, relieved, **happy**.
+- **S59** Solar System map. The neutron star path swings past Earth's orbit
+  instead of hitting, on "perfect aim".
+- **S60** Earth's dotted orbit bends into three possible new paths on
+  "Closer", "further away", "out of the Solar System". A thermometer goes red
+  on "too hot" and blue on "too cold". Ollie rides the curve on Earth like a
+  rollercoaster, **worried**.
+- **S61** Flat galaxy map; marker "SGR 1806-20" halfway across on "halfway
+  across our galaxy"; date "27 Dec 2004" writes on.
+- **S62** A flat wave ring travels from the marker to Earth. Counter "150,000
+  years of sunshine" on "150,000"; full Moon icon next to a brighter flash on
+  "outshone". A thin layer above Earth ripples on "upper atmosphere". Stella's
+  telescope rattles, **shocked**.
+- **S63** Earth with a thin Aqua Mint ozone shell on "ozone layer". A 10
+  light-year ring around the Sun stays empty; green tick on "no known
+  magnetar". Tess, relieved, **happy**.
 
-### Part 8: The twist (16:00 to 17:20)
+## 10. The Gold Connection
 
-**S40 | 16:00 to 16:30 | Custom (gravitational waves)**
-- Cue: "On the 17th of August, 2017... crashing together."
-- Visual: two neutron stars spiral in; flat ripple rings spread across the
-  grid (the background grid itself bends slightly: a nice use of the channel
-  grid). Text "130 million light-years".
-- Characters: none.
+- **S64** Kiki walks in from the right, holding up her ring, on "made of
+  gold", **excited**.
+- **S65** Two neutron stars spiral in; the background grid itself ripples on
+  "shiver in space" (the channel grid bends slightly). Label "130 million
+  light-years".
+- **S66** A debris cloud; Lemon "Au" and Paper "Pt" tiles pop out of it one
+  by one (no scale-pop: they drift out of the cloud) on "gold and
+  platinum". Counter "hundreds of Earth masses".
+- **S67** Zoom into Kiki's ring; a small "still debated" tag on "still
+  debating". Bo next to her holds a "MAYBE" sign, **neutral**. Kiki
+  **amazed**.
+- **S68** Pull back to a peaceful Earth on its orbit, the cast standing on it.
+  The ring glints on "helped to build it".
 
-**S41 | 16:30 to 16:55 | Custom (kilonova)**
-- Cue: "Telescopes around the world turned to look... hundreds of Earth masses
-  of gold and platinum."
-- Visual: a debris cloud; Lemon "Au" and Paper "Pt" tiles pop out. A
-  Counter "hundreds of Earth masses".
-- Characters: Kiki **excited**, motion **jump**.
+## 11. Outro
 
-**S42 | 16:55 to 17:20 | Custom (ring)**
-- Cue: "Scientists now think... may have helped build it."
-- Visual: zoom into Kiki's gold ring; a small "?" label "still debated"
-  (honest caveat on screen). Then pull back to Earth sitting peacefully.
-- Characters: Kiki looks at her ring, **amazed**; Bo next to her holds up a
-  sign "MAYBE", **neutral**.
-
-### Part 9: Outro (17:20 to 18:00)
-
-**S43 | 17:20 to 17:45 | Timeline (recap)**
-- Cue: "So, what would happen... long before any crash."
-- Visual: the countdown chip rewinds through its steps in two seconds: orbit,
-  Moon, oceans, planet.
-- Characters: all six in a line, **neutral** to **happy**.
-
-**S44 | 17:45 to 18:00 | EndScreen**
-- Cue: "what other cosmic object should we send towards Earth next?..."
-- Visual: standard end screen. Characters hold up question marks.
-- Characters: Stella **waves**, others **celebrate**.
-
----
-
-## Production notes
-
-- **New props to build** (none are reusable characters, but they could live
-  in `shared/` if other videos need them): neutron star, Earth, Moon, Sun,
-  telescope, clipboard, car, sugar cube, blender, ring.
-- **Most expensive scenes:** S33 (Earth breakup stream) and S40 (bending
-  grid). Both are 2D shape morphs, light enough for a laptop, but they should
-  be prototyped first.
-- **Reuse across the 15 videos:** the countdown chip and the "Our estimate"
-  pill are good candidates for `shared/scenes/` because several What If videos
-  will need them. The scene sequence itself is unique to this video.
-- **Total scenes:** 44, average about 25 seconds each. That keeps the visual
-  pace up for an 18-minute video.
+- **S69** The countdown chip rewinds through its steps (orbit, Moon, oceans,
+  planet), each on its word. Green tick on "no neutron star heading our way".
+- **S70** Shared end screen. The Sun with a small "next: the Sun eats Earth"
+  card on "Next time". Stella **waves**, others **celebrate**.

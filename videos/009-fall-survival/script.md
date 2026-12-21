@@ -1,5 +1,7 @@
 # 009 - Why you could survive the worst fall, but die from a tiny one
 
+> Superseded on 2026-12-21 by `narration/script.md` (v4). Kept for history.
+
 Status: draft v3 (after three self-review passes, see `review-notes.md`).
 Playlist: **Weird Whys** (secondary fit: Big Questions).
 Target length: 15 to 20 minutes. Narration: about 2,900 words. At 160 words per minute (a typical

@@ -1,213 +1,185 @@
-# Screenplay: What happens to your body if you stop sleeping?
+# Screenplay: What happens to your body if you stop sleeping? (v2, 2026-12-21)
 
-Scene by scene description of what is on screen. This becomes `scenes.json`
-once the Phase 2 to 5 components exist. Times are estimates at about 155
-words per minute and will be replaced by whisperX timings.
+Rewritten for the lessons from video 001 (docs/production/LESSONS-FROM-001.md).
+Scene ids match `narration/script.md` (S01 to S75). Each scene is one idea,
+acted out, with the action landing on the word in **bold**. `make_scenes.py`
+follows this table.
 
-## Visual rules for this video
+## Standing choices for this video
 
-- **World:** the locked navy grid background. Nothing in this video changes
-  the channel style.
-- **Cast only:** Stella, Bo, Reggie, Ollie, Kiki, Tess, plus crowds of mixed
-  shapes. No realistic humans, no photos of people.
-- **Ollie is "the volunteer"** for the whole video. He is the viewer's
-  stand-in, so the audience bonds with one face.
-- **Reggie plays Randy Gardner** in the 1963 flashbacks, always with a small
-  "1963" tag in the corner so viewers never confuse him with Ollie.
-- **The Awake Clock** is this video's signature device: a rounded badge,
-  top right, showing `HOURS AWAKE: 00` in Fredoka with fixed-width digits
-  (Counter component). It ticks up between chapters and stays on screen
-  during Ollie scenes. Hidden during flashbacks and studies.
-- **Tiredness as a dial, not new art.** Ollie gets more tired using props
-  that already exist on the character: eyelid coverage (0% to 60%), droop
-  angle of the lids, slower blink, sagging arm pose. One small new variation
-  is needed: soft dark half-moons under the eyes (Deep at 25%) from hour 24
-  onwards. Flagged below.
-- **Studies get a "Lab card":** a Paper-coloured card that slides in with
-  the year, the subject (e.g. "39 people") and the finding as one big number.
-  Same layout every time so viewers learn it, but each number is animated
-  differently (counter, bar, split) so it never feels templated.
-- **Animals** (rats, flies, mice) are shown as tiny simple icons built from
-  the palette's shapes, never as cast members, so the cast never "dies" on
-  screen. Flagged as new assets.
+- **Ollie is the volunteer** for the whole story. Tiredness is shown with
+  what the character already has: eyelid coverage (0 to 60%), slower blinks,
+  heavier idle sway, droopier arm pose, plus soft under-eye shadows
+  (`x007_eyebags`, a Deep 25% crescent prop placed under the eyes) from
+  hour 24.
+- **The Awake Clock** (`counter`, top right, "Hours Awake") stays on screen in
+  every Ollie scene. It glides (carry-over) between scenes; it never pops.
+- **Real people are played by the cast with lemon name tags:** Randy Gardner
+  (Reggie, "1963" tag), Bruce McAllister (Bo), Joe Marciano (Tess), William
+  Dement (Stella, clipboard), John Ross (Kiki, medical cross badge). The cast
+  is generic per the character sheet, so the gender of the actor does not
+  need to match.
+- **Animals are props, not cast** (no faces): `x007_rat`, `x007_fly`,
+  `x007_mouse`. They never "die" on screen; they fade to a dimmed outline.
+- **Studies get a lab card** (rounded Paper card with year, who and one big
+  number), each animated differently (counter, bar, split, icon grid).
+- **Estimate badge** on: the Awake Clock times (S07) and the 28 m per second
+  calculation (S23). **Myth stamps** on: "coffee gives you energy" (S09),
+  "the second wind means you recovered" (S26), "one all-nighter gives you
+  Alzheimer's" (S36).
+- **Entrances:** every cast member walks in from the side they come from,
+  peeks out from behind a prop, or rides in on one. No fades in mid-stage,
+  no scale pops. Exits are walks off or carry-overs.
+- **Transitions:** shape morphs or carry-overs (the hourglass, the clock, the
+  brain outline and the car are the main carry-over shapes). From chapter 2,
+  cast are `nokey`.
+- **Music:** chapter beds; calm for 1 to 3, tense pulse for 4 to 6, warm
+  "story" bed for 7, low and serious for 8, hopeful for 9 to 11.
 
-## New assets this video needs (to approve)
+## New props for `props.tsx` (prefix x007_)
 
-| Asset | Why | Effort |
-|---|---|---|
-| Under-eye half-moons on characters | Shows tiredness without new expressions | Small, one SVG path per eye |
-| Hourglass with falling sand | Explains adenosine "sleep pressure" | Small, reusable in other videos |
-| Simple rat, fruit fly and mouse icons | Animal studies | Small, flat icons in palette colours |
-| Brain outline with highlightable regions (amygdala, prefrontal, thalamus, hippocampus) | Used 4 times | Medium, reusable in the brain forgetting video too |
-| Car icon and road | Drowsy driving | Small |
+| Prop | Use |
+|---|---|
+| `x007_hourglass` | Sleep pressure. Sand level is a 0..1 prop; can flip. |
+| `x007_brain` | Side-view brain outline with regions that light up: amygdala, front (prefrontal), thalamus, hippocampus; optional neuron dots and slow-wave overlay. |
+| `x007_rat`, `x007_fly`, `x007_mouse` | Animal study icons, flat, palette colours, no faces. |
+| `x007_disc` | Rat disc over a shallow water tray, rotates. |
+| `x007_eyebags` | Under-eye shadow crescents for tired cast. |
+| `x007_food` | Crisps bag, cake slice, salad bowl icons. |
+| `x007_hat_ghost` | Dashed outline of a beanie (hallucination). |
 
----
-
-## 0. Cold open (0:00 to 0:57)
-
-| # | Narration (starts) | On screen | Cast and props | Component |
-|---|---|---|---|---|
-| 0.1 | "On the twenty-eighth of December, 1963..." | Black frame, a calendar page flips to **28 DEC 1963**. Grid fades in. | Reggie walks in from the left, "1963" tag, striped bobble hat, happy, bounce. | HookText, Character |
-| 0.2 | "Eleven days later, he was given a simple test." | Day counter spins from 1 to 11. Reggie's lids drop to 55%, under-eye half-moons, slight sway. | Reggie: worried, droopy lids, motion: slow sway. | Counter, Character |
-| 0.3 | "Start at one hundred, and count backwards in sevens..." | Big numbers pop above Reggie one at a time, in Fredoka: 100, 93, 86, 79, 72, 65. Each pop is slower than the last. | Reggie: thinking. | HookText |
-| 0.4 | "And then he stopped..." | "65" hangs. A blinking cursor after it. Reggie's face goes blank (neutral, pupils drift off-centre). Hard silence for 0.5 s. | Reggie: confused, gaze drift. | HookText |
-| 0.5 | "But when scientists kept rats awake, the rats did not." | Quick cut: a tiny rat icon on a small disc over water; the screen dims to Deep. | Rat icon. | ImageScene (vector) |
-| 0.6 | "And there is a real disease..." | A brain outline; the thalamus glows Tangerine, then fades out. | None. | Brain asset |
-| 0.7 | "So what actually happens to your body if you stop sleeping?" | **Title card**: WHAT HAPPENS IF YOU STOP SLEEPING? The "O" in STOP is an eye that blinks shut. | Ollie peeks in from the bottom of the frame, wide awake. | HookText |
-| 0.8 | "It might be you, on six hours a night." | The camera pulls back from Ollie to a crowd of mixed shapes, all with half-closed lids, a "6 h" badge above the crowd. | Crowd generator, lids 35%. | Crowd |
-
-## 1. The volunteer (0:57 to 2:25)
-
-| # | Narration (starts) | On screen | Cast and props | Component |
-|---|---|---|---|---|
-| 1.1 | "Meet Ollie." | Spotlight on Ollie, centre stage. Name tag "OLLIE, VOLUNTEER". | Ollie: excited, wave. | Character |
-| 1.2 | "Ollie is fictional. Please do not be Ollie." | A small Paper caption: "Thought experiment. Do not try this." Ollie gives a thumbs up; a Lemon "nope" stamp lands next to it. | Ollie: happy. | HookText (caption) |
-| 1.3 | "We'll follow Ollie on the Awake Clock..." | The Awake Clock badge flies in to the top right, reading 00. | Ollie looks up at it. | Counter |
-| 1.4 | "First, two forces are fighting over Ollie's brain." | Split screen. Left label PRESSURE, right label BODY CLOCK. | Ollie in the middle, looking left, then right. | Comparison |
-| 1.5 | "...adenosine. It builds up..." | Hourglass appears next to Ollie's head; sand trickles into the bottom half. Label "adenosine" in Inter. | Ollie: neutral. | Hourglass asset |
-| 1.6 | "Sleep is how your brain tips the hourglass over..." | Ollie lies down (closed lids), the hourglass flips, sand resets. Then Ollie pops back up for the experiment. | Ollie: happy then neutral. | Character |
-| 1.7 | "this is how coffee works." | Bo walks in with a mug. Small Cobalt "plugs" on a brain outline get capped by little coffee-bean shapes. The sand keeps falling behind a curtain. | Bo: happy, holding mug. Ollie: thinking. | Brain asset, simple shapes |
-| 1.8 | "The second force is your body clock." | A sun and moon wheel slowly rotates behind Ollie; a wavy line (alertness) rises at sunrise. | Ollie: neutral. | LineChart |
-| 1.9 | "Pressure only goes up. The clock goes up and down." | Two lines on one chart: pressure, a steady ramp; clock, a wave. | None, chart full screen. | LineChart |
-| 1.10 | "Let's start the clock." | Awake Clock starts ticking. Ollie cracks knuckles (glove wiggle). | Ollie: excited. | Counter |
-
-## 2. Hour 17 to 19: drunk without a drink (2:25 to 3:42)
-
-| # | Narration (starts) | On screen | Cast and props | Component |
-|---|---|---|---|---|
-| 2.1 | "Ollie wakes up at seven..." | Fast time-lapse: sun crosses, Ollie does day things (walks, eats, waves at Kiki). Clock races 00 to 19. | Ollie, Kiki cameo. | Counter, Character |
-| 2.2 | "Ollie is not fine." | Freeze frame. Clock flashes 19. Lids at 20%. | Ollie: neutral, smiling. | Character |
-| 2.3 | "In 2000, researchers in Australia tested thirty-nine people..." | Lab card: **2000 · Australia · 39 people**. Crowd of 39 small mixed shapes in rows. | Crowd. | Lab card, Crowd |
-| 2.4 | "One time, they kept them awake... Another time, they gave them alcohol." | Two lanes. Left: a crowd under a moon. Right: a crowd with simple drink glasses. A scoreboard between them. | Crowd. | Comparison |
-| 2.5 | "...as bad as, or worse than... 0.05 percent." | Big Counter: 0.00% climbs to **0.05%**. A gauge needle lands on "17 to 19 h awake". | None. | Counter |
-| 2.6 | "...up to fifty percent slower." | Reaction race: two Ollies press a button when a light turns on; the tired one is half as fast. | Two Ollies: one rested (happy), one tired (lids 30%). | Comparison, Character |
-| 2.7 | "...in some ways you were driving like you'd been drinking." | Ollie at a simple car wheel, slightly swaying, lane lines wobbling. Caption: "No drink needed." | Ollie: worried. | Car asset |
-
-## 3. Hour 24: your brain starts sleeping without you (3:42 to 5:56)
-
-| # | Narration (starts) | On screen | Cast and props | Component |
-|---|---|---|---|---|
-| 3.1 | "Seven a.m. Day two." | Clock hits 24 with a small bounce. Under-eye half-moons appear. | Ollie: lids 30%. | Counter |
-| 3.2 | "Parts of Ollie's brain begin to fall asleep..." | Zoom into Ollie's head: a grid of tiny lights (neurons). A few switch off for a blink, then back on. | Neuron grid (dots). | Simple dot grid |
-| 3.3 | "In 2011, scientists recorded single brain cells in rats..." | Lab card: **2011 · Rats**. A rat icon reaching for a sugar pellet. Neuron dots flicker off, and the paw misses. | Rat icon. | Lab card |
-| 3.4 | "Then in 2017, a team in Los Angeles..." | Lab card: **2017 · 12 patients**. A brain outline with slow, wide waves rolling across it. | None. | Lab card, Brain asset |
-| 3.5 | "...the very act of seeing a pedestrian slows down." | Road scene: Tess steps onto a crossing. The car's "vision cone" fills in slowly, like a loading bar. | Tess: shocked. Ollie in the car: lids 40%. | Car asset |
-| 3.6 | "...microsleep. A few seconds where your brain is simply gone..." | Screen cuts to pure black for exactly 2 seconds with only the ticking clock sound. Then back. | None. | Transition |
-| 3.7 | "...a hundred kilometres an hour. That's almost thirty metres every second." | Top-down road, a car moves along a ruler; "28 m" marked per second, 3 seconds = a whole block. | None. | ScaleCompare |
-| 3.8 | "In 2018, a US road safety foundation..." | Lab card: **2018 · 700+ crashes**. Grid of 100 car icons: 1 to 2 light up (old estimate), then 9.5 light up (dashcam estimate). | None. | PieOrStack (icon grid) |
-| 3.9 | "But then, around mid-morning... Ollie feels better." | Sun rises behind Ollie. Lids lift from 40% to 15%. Ollie stretches. | Ollie: happy. | Character |
-| 3.10 | "This is the famous second wind." | Chart from 1.9 returns: the clock wave peaks, masking the ramp. A dashed line shows the pressure still climbing. | None. | LineChart |
-
-## 4. Hour 24 to 36: the emotional brain loses its brakes (5:56 to 9:00)
-
-| # | Narration (starts) | On screen | Cast and props | Component |
-|---|---|---|---|---|
-| 4.1 | "Ollie has been awake for about thirty hours..." | Clock: 30. A loading spinner above Ollie's laptop; Ollie stomps. | Ollie: angry, stomp. | Character |
-| 4.2 | "...the amygdala. Think of it as your emotional alarm." | Brain outline. The amygdala lights up Flamingo as a small alarm bell. The prefrontal area is a calm Cobalt glow labelled "manager". | None. | Brain asset |
-| 4.3 | "In 2007, researchers kept a group of young adults awake..." | Lab card: **2007 · 35 hours awake**. Two brains side by side: rested and tired. | None. | Lab card, Comparison |
-| 4.4 | "...more than sixty percent more strongly." | Bar chart: rested 100, tired 160+. The tired alarm bell rings and shakes. | None. | BarChart |
-| 4.5 | "...the person in charge of turning it down stopped picking up the phone." | Tess as the "manager" at a desk; a phone rings and rings; Tess is asleep on the desk. (Reggie is kept for Randy only.) | Tess: lids 100%, sleepy. | Character |
-| 4.6 | "Meanwhile, Ollie is hungry." | Ollie's stomach area glows; food icons orbit (crisps, cake, a sad salad that floats away). | Ollie: excited, staring at food. | Character, simple icons |
-| 4.7 | "Leptin says I'm full. Ghrelin says feed me." | Two tiny signs on sticks: "I'M FULL" held by Kiki, "FEED ME" held by Bo. | Kiki: neutral. Bo: excited. | Character |
-| 4.8 | "...dropped by eighteen percent... rose by twenty-eight percent." | Kiki shrinks by 18%; Bo grows by 28%. Numbers count on screen. | Kiki: sad. Bo: excited. | Counter, ScaleCompare |
-| 4.9 | "...your hormones voted for it." | A ballot box; Bo drops in a "CRISPS" vote. | Bo: happy. | Simple icons |
-| 4.10 | "In 2018, scientists at the US National Institutes of Health..." | Lab card: **2018 · 20 people · 1 sleepless night**. Brain outline, hippocampus area tinted with a few small Grape dots (amyloid). | None. | Lab card, Brain asset |
-| 4.11 | "...about five percent..." | Counter: +5%. Dots increase slightly, not dramatically. | None. | Counter |
-| 4.12 | "So, does one all-nighter give you Alzheimer's? No." | Big "NO" in Fredoka. Small caption: "Small study. Cause unclear." | Stella shakes her head, holding a clipboard. | HookText, Character |
-| 4.13 | "In 2013, a famous study in mice..." | Lab card: **2013 · Mice**. Brain cells as circles; during "sleep", gaps widen and blue water flows through, carrying dots away. | Mouse icon. | Lab card |
-| 4.14 | "But in 2024, another team... the opposite." | Same animation runs in reverse: flow slows by 30%. A "VS" splits the two. | None. | Comparison |
-| 4.15 | "...they're ahead of the science." | Stella and Tess argue gently on either side of the "VS", each holding a paper; a question mark floats between. | Stella: thinking. Tess: confused. | Character |
-| 4.16 | "And remember: so far, Ollie has only missed one night." | Back to Ollie. The Awake Clock zooms to centre, reading 35, then a small "NIGHTS MISSED: 1" tag drops under it. Ollie gulps. | Ollie: worried, lids 40%. | Counter, Character |
-
-## 5. Day 2 to 3: the walls start breathing (9:00 to 10:25)
-
-| # | Narration (starts) | On screen | Cast and props | Component |
-|---|---|---|---|---|
-| 5.1 | "Night two. Ollie has been awake for forty hours." | Clock: 40. Room is darker (background dims 20%). Ollie's lids 50%, sway. | Ollie: worried. | Counter |
-| 5.2 | "In 2018, a team reviewed twenty-one studies..." | Lab card: **2018 · 21 studies · 760 people**. Timeline bar appears: 24 h, 48 h, 72 h, 90 h. | None. | Timeline |
-| 5.3 | "...shapes move slightly. Colours seem off." | The grid lines gently ripple. A particle drifts the wrong way. | Ollie: confused, look around. | Background (ripple variant) |
-| 5.4 | "...watching themselves from the outside." | A faint, semi-transparent second Ollie floats behind Ollie. | Ollie + ghost Ollie at 30% opacity. | Character |
-| 5.5 | "Between about two and four days..." | Timeline marker moves to 48 to 90 h. Small shapes appear at the edges and vanish when Ollie turns to look. | Ollie: shocked. | Timeline, Character |
-| 5.6 | "...delusions, beliefs that are clearly not true..." | Timeline marker past 72 h. Ollie points at an empty corner, certain. | Ollie: angry, point. | Character |
-| 5.7 | "Ollie might feel a hat on Ollie's head that isn't there." | A dashed outline of a beanie flickers on Ollie's head. Ollie pats his head. | Ollie: confused. | Character (hat prop, dashed) |
-| 5.8 | "Might be sure the walls are slowly breathing." | The background grid slowly scales in and out like breathing. (Very slow, low amplitude, to stay calm.) | Ollie: worried, shake. | Background (breathing variant) |
-| 5.9 | "Which brings us back to our seventeen-year-old." | Ollie's frame slides out; Reggie with the "1963" tag slides in. | Reggie. | Transition |
-
-## 6. Days 4 to 11: Randy's story (10:25 to 12:18)
-
-| # | Narration (starts) | On screen | Cast and props | Component |
-|---|---|---|---|---|
-| 6.1 | "His name was Randy Gardner." | Name card: RANDY GARDNER, 17, SAN DIEGO, 1963. Map pin drops on San Diego. | Reggie: happy. | MapZoom |
-| 6.2 | "...a project for the local science fair. Two friends took turns watching him..." | A science-fair board reading "HOW LONG CAN YOU STAY AWAKE?". Bo and Tess stand either side with a stopwatch and a notepad. | Bo: excited. Tess: thinking. | Character |
-| 6.3 | "Local reporters... drove down to San Diego to watch." | MapZoom: a dotted line drives from Stanford to San Diego. Stella arrives with a clipboard (playing the scientist). | Stella: excited. | MapZoom, Character |
-| 6.4 | "A Navy medical officer, John Ross..." | Kiki enters with a small medical cross badge. | Kiki: neutral. | Character |
-| 6.5 | "By day three, Randy felt sick..." | Day badge: DAY 3. Reggie looks queasy: hand on belly, sad face. | Reggie: sad. | Character |
-| 6.6 | "...mood swings... paranoia, and hallucinations." | Day badges flip 4, 5, 6, 7. Each day Reggie's expression changes: angry, worried, confused, shocked. | Reggie. | Timeline |
-| 6.7 | "Physically, he seemed fine... basketball and pinball." | Reggie and Stella shoot hoops; a pinball machine flashes. Reggie misses most shots but keeps going. | Reggie: tired but happy. Stella: happy. | Character |
-| 6.8 | "On day eleven came the counting test." | Callback to 0.3 and 0.4: 100, 93, 86, 79, 72, 65, stop. Same framing as the cold open. | Reggie: confused. | HookText |
-| 6.9 | "...after two hundred and sixty-four hours..." | Counter: 264 HOURS. Reggie falls asleep standing up and tips gently onto a cloud-shaped pillow. | Reggie: lids 100%. | Counter, Character |
-| 6.10 | "He slept for fourteen hours and forty-six minutes." | A clock spins 14:46. Z letters float up. | Reggie asleep. | Counter |
-| 6.11 | "...Guinness World Records stopped accepting attempts..." | A trophy icon with a big Paper "X" over it. Caption: "late 1990s". | None. | Simple icons |
-| 6.12 | "...developed insomnia... karmic payback." | Older Reggie (same character, grey woolly hat) lying awake, eyes open, night window. Caption: "Cause unknown." | Reggie: worried. | Character |
-
-## 7. Can you actually die from no sleep? (12:18 to 14:59)
-
-| # | Narration (starts) | On screen | Cast and props | Component |
-|---|---|---|---|---|
-| 7.1 | "We can't test this on humans..." | Ollie's Awake Clock appears, then gets covered by a "NOT ALLOWED" label. Ollie looks relieved. | Ollie: happy. | Counter |
-| 7.2 | "...researchers in Chicago kept rats completely awake..." | Lab card: **1980s · Chicago · Rats**. Diagram: small disc above water; disc rotates when the rat nods off. | Rat icon. | Lab card |
-| 7.3 | "They ate more food... still lost weight." | Two bars: food in (up), body weight (down). | None. | BarChart |
-| 7.4 | "...burning energy at about twice the normal rate." | A flame icon doubles in size. Counter: x2. | None. | Counter |
-| 7.5 | "...extremely hot spots, in one test over fifty degrees Celsius..." | Thermometer climbs to 50 °C. | Rat icon moves toward the heat. | Simple icons |
-| 7.6 | "...within about two to three weeks, they died..." | Calendar: day 14 to 21 shaded. The rat icon fades out quietly. No gore. | None. | Timeline |
-| 7.7 | "The scientists never found a clear cause of death." | A big question mark. Stella with a magnifying glass searches, finds nothing. | Stella: confused. | Character |
-| 7.8 | "...a team at Harvard tried to solve the mystery, this time in fruit flies." | Lab card: **2020 · Harvard · Fruit flies**. A line chart: survival of tired flies drops from day 10 to 20; normal flies continue to day 40. | Fly icons. | Lab card, LineChart |
-| 7.9 | "It was in the gut." | Zoom into a fly's gut (simple shape). Small Tangerine sparks (ROS) build up. | None. | Simple shapes |
-| 7.10 | "...fed certain antioxidants, they lived almost normal lifespans." | The tired-fly line on the chart rises back toward normal. | None. | LineChart |
-| 7.11 | "Before anyone runs to buy supplements..." | Bo running toward a shop with a basket; Tess holds up a STOP sign. Caption: "Flies and mice only." | Bo: excited. Tess: angry (playful). | Character |
-| 7.12 | "...fatal familial insomnia." | Brain outline; thalamus glows Tangerine. Label: "thalamus". Gentle, serious music shift. | None. | Brain asset |
-| 7.13 | "First, it becomes hard to fall asleep. Then harder..." | A row of moons, each smaller than the last, until the last one is empty. | None. | Simple shapes |
-| 7.14 | "...we cannot say that lack of sleep alone is what kills." | Caption: "The disease damages many parts of the brain." | None. | HookText (caption) |
-| 7.15 | "...how long could a healthy human survive with zero sleep? We don't know." | Ollie's Awake Clock showing "??". Ollie shrugs. | Ollie: confused, shrug. | Counter, Character |
-
-## 8. The twist: the slow version (14:59 to 17:06)
-
-| # | Narration (starts) | On screen | Cast and props | Component |
-|---|---|---|---|---|
-| 8.1 | "Most of us are never going to stay awake for eleven days." | Reggie's 264 h counter shrinks and slides away. | None. | Transition |
-| 8.2 | "In 2003, scientists in Pennsylvania took forty-eight healthy adults..." | Lab card: **2003 · 48 people · 14 days**. Four groups of shapes under signs 8 h, 6 h, 4 h, 0 h (3 nights). | Crowd. | Lab card, Crowd |
-| 8.3 | "...as bad as people who had gone up to two full nights..." | The 6 h group walks over and stands next to the "0 h" group. A line chart shows their scores ending at the same level. | Crowd: lids 35%. | LineChart |
-| 8.4 | "The six-hour group did not feel that bad." | Two lines: "how tired they felt" goes flat; "how they performed" keeps sinking. The gap between them is shaded and labelled "the trap". | None. | LineChart |
-| 8.5 | "You get used to feeling tired. Your brain does not get used to being tired." | Ollie with a big smile but lids at 40% and under-eye half-moons, giving a thumbs up. Very slow push in. | Ollie: happy, tired. | Character |
-| 8.6 | "...forty percent longer... blood sugar..." | Lab card: **1999 · 6 nights of 4 h**. A sugar cube icon takes 40% longer to fade. | None. | Lab card, Counter |
-| 8.7 | "...over four times more likely to catch a cold..." | Lab card: **2015 · 164 people**. Two rows: sleeping 7 h+, 1 sneezes; under 6 h, about 4 sneeze. | Crowd: some with sad, sneeze pose. | Lab card, Comparison |
-| 8.8 | "...on the Monday after the clocks spring forward..." | A clock hand jumps forward 1 hour. Bar chart of weekdays with Monday +25% and the rest of the week slightly lower. Caption: "Same total for the week." | None. | BarChart |
-| 8.9 | "...adults need at least seven hours of sleep..." | A US map with states shaded from 30% to 46% (state data from the CDC page in S23). Caption: "Adults sleeping less than 7 h, 2022". | None. | MapZoom |
-
-## 9. The takeaway and outro (17:06 to about 18:45)
-
-| # | Narration (starts) | On screen | Cast and props | Component |
-|---|---|---|---|---|
-| 9.1 | "So here is what happens to your body if you stop sleeping." | Fast recap montage: Awake Clock flicks 19, 24, 35, 72, 264, each with its icon (drink glass, flickering neurons, alarm bell, breathing grid, rat). | Ollie in each. | Timeline |
-| 9.2 | "But there is good news too." | Sunrise. The background brightens slightly. | Reggie wakes up, stretches. | Character |
-| 9.3 | "Sleep isn't wasted time... maintenance your body cannot skip." | The hourglass from 1.5 flips and resets. | None. | Hourglass asset |
-| 9.4 | "So, Ollie. You can go to bed now." | Ollie falls asleep on the spot, smiling; the Awake Clock resets to 00 and turns off. | Ollie: lids 100%, happy. | Character |
-| 9.5 | Outro | End screen with space for two videos and subscribe. Cast stands in a row; Ollie is asleep at the end of the row. | Full cast. | EndScreen |
+Shared props hoped for from the catalogue: car, road, map of the US, phone,
+desk, trophy, basketball hoop, calendar page, thermometer. Anything missing
+will be drawn in `props.tsx`.
 
 ---
 
-## Thumbnail concepts (for later)
+## 1. Hook (S01 to S05)
 
-1. **"DAY 11"**: Ollie, extreme close-up, lids at 60%, under-eye half-moons,
-   pupils pointing in slightly different directions; a big Awake Clock
-   reading 264 h. Text: **DAY 11**.
-2. **"NO SLEEP"**: split image. Left: rested Ollie, happy. Right: same
-   Ollie, tired, with the breathing grid behind him. Text: **NO SLEEP**.
+| Scene | Action (word it lands on) | Cast | Props / notes |
+|---|---|---|---|
+| S01 | A calendar page on stage reads 28 Dec 1963 when the words begin. Reggie walks in from the left on "**seventeen-year-old**", name tag "Randy Gardner, 1963" slides up on "**San Diego**". He stretches, wide awake. | Reggie happy, walk then idle | Calendar, map pin "San Diego". |
+| S02 | Calendar pages flip 1 to 11 (morph from S01's page). Reggie's lids drop, sway grows. Numbers rise above him one by one, each on its spoken word, each slower: 100, 93, 86, 79, 72, 65. | Reggie thinking, tired | Number text, word by word. |
+| S03 | On "**stopped**" the 65 hangs with a blinking cursor; Reggie's gaze drifts off, slow confused shrug on "**forgotten**". Music drops out for half a second. | Reggie confused | Cursor. |
+| S04 | The "65" morphs into a small disc over water; `x007_rat` on it, dims on "**did not**". The disc morphs into the brain outline; the thalamus glows Tangerine on "**disease**". | none | x007_disc, x007_rat, x007_brain. |
+| S05 | Brain outline shrinks into the "O" of the title "What Happens If You Stop Sleeping?" (word by word). On "**six hours a night**" the camera pulls back from the title to a crowd of mixed shapes with half-lowered lids under a "6 h" sign. | Crowd, lids 35% | Title text, crowd. |
 
-## Title options (for later)
+## 2. Meet the Volunteer (S06 to S11)
 
-1. What Happens to Your Body If You Stop Sleeping?
-2. What 11 Days Without Sleep Does to You
-3. Your Body With Zero Sleep: Hour by Hour
+| Scene | Action | Cast | Props / notes |
+|---|---|---|---|
+| S06 | Chapter card. Ollie runs in from the right on "**Meet Ollie**", skids to centre, waves. On "**cartoon**" a small caption "Thought experiment. Don't try this." slides in under him; Ollie gives a thumbs up and Tess leans in from the left edge shaking her head on "**do not be Ollie**". | Ollie excited, Tess (peek) | Caption. |
+| S07 | The Awake Clock rolls in from the top right edge on "**Awake Clock**" reading 00; estimate badge beside it on "**rough**". Ollie looks up at it. | Ollie neutral | Counter + estimate badge. |
+| S08 | Split stage: left "Pressure", right "Body Clock". The hourglass rises from the floor on the left beside Ollie's head on "**pressure**"; sand trickles on "**piles up**"; Ollie lies down and the hourglass flips on "**resets**", then Ollie hops up. | Ollie neutral, lie down, hop | x007_hourglass. |
+| S09 | Bo walks in from the left carrying a mug. Small plug shapes on a mini brain get capped by bean shapes on "**blocks**"; a curtain slides over the hourglass but the sand keeps falling behind it on "**still piling up**". Myth stamp "Coffee = Energy?" crossed out on "**It doesn't**". | Bo happy, Ollie thinking | Mug, mini brain, curtain, myth stamp. |
+| S10 | The right half wakes: a sun and moon wheel turns slowly behind Ollie; on "**morning**" the sun rises and Ollie's lids lift. | Ollie happy | Sun/moon wheel. |
+| S11 | Both forces become two lines on one chart (hourglass morphs into the rising line, the wheel into the wave). On "**start the clock**" the Awake Clock ticks for the first time; Ollie cracks his gloved knuckles. | Ollie excited | LineChart, counter. |
 
-All three match what the video delivers.
+## 3. Drunk Without a Drink (S12 to S17)
+
+| Scene | Action | Cast | Props / notes |
+|---|---|---|---|
+| S12 | Time-lapse: the sun crosses the sky, Ollie waves at Kiki who walks past, eats, reads; the clock races 00 to 19 in step with "**Midnight. One. Two.**" Ollie shrugs "fine". | Ollie, Kiki (walks through) | Sky, clock. |
+| S13 | Freeze. Clock flashes 19. A slow push in on Ollie's smile; lids at 20%. | Ollie neutral | Camera push. |
+| S14 | Lab card "2000 · Australia · 39 people". Two lanes: moon lane (crowd yawning) on "**awake**", glass lane on "**alcohol**", scoreboard between on "**compared**". | Crowd | Lab card, icons. |
+| S15 | A gauge sweeps 0.00% to **0.05%** on "**0.05 percent**", label "17 to 19 h awake". A plain caption "EC recommended max for drivers". | none | Counter/gauge. |
+| S16 | Reaction race: two Ollies at buzzers; the light turns on; tired Ollie presses later on "**fifty percent slower**". Gauge creeps to 0.1% on "**0.1 percent**". | Two Ollies (rested / tired) | Buzzers. |
+| S17 | Ollie at a car wheel (car rolls in from the left with Ollie in it), lane lines wobble gently on "**driving like you'd been drinking**". Caption "No drink needed". | Ollie worried | Car, road. |
+
+## 4. Your Brain Naps Without You (S18 to S26)
+
+| Scene | Action | Cast | Props / notes |
+|---|---|---|---|
+| S18 | Clock hits 24 with a soft bounce on "**twenty-four hours**". Eye shadows fade in. Camera pushes into Ollie's head; the head shape morphs into the brain outline with a grid of neuron dots. A few dots blink off on "**fall asleep**". | Ollie tired | x007_brain dots, x007_eyebags. |
+| S19 | The brain shrinks to a corner; `x007_rat` walks in from the right toward a pellet. Lab card "2011 · Rats". On "**switching off**" a cluster of dots goes dark. | none | Rat, pellet, dots. |
+| S20 | The rat reaches; dots switch off; the paw misses on "**miss**". Repeats faster. | none | Rat. |
+| S21 | Lab card "2017 · 12 patients". Slow waves roll across the brain on "**slowly**". Then a road: Tess steps onto a crossing from the right; the car's vision cone fills like a slow loading bar on "**seeing a pedestrian**". | Tess shocked, Ollie in car lids 40% | Car, crossing, vision cone. |
+| S22 | On "**gone**" the frame dims to Deep for 2 seconds (smooth 0.4 s ease in and out, never a hard black), only the clock ticking. | none | Dim overlay. |
+| S23 | Top-down road with a ruler; a car glides 28 m per second, three seconds cover a block; estimate badge "our calculation". | none | Ruler, car. |
+| S24 | Lab card "2018 · 700+ crashes". Grid of 100 car icons: 9.5 glow Tangerine on "**nine and a half**", then 1 to 2 get a Paper outline on "**one to two percent**". | none | Icon grid. |
+| S25 | Sun rises behind Ollie on "**mid-morning**"; lids lift from 40% to 15%; Ollie stretches on "**feels better**". The chart from S11 slides in from the right. | Ollie happy | Chart. |
+| S26 | On the chart, the clock wave peaks and hides the rising pressure line; a dashed line shows pressure still climbing on "**still piling up**". Myth stamp "Second wind = recovered?" crossed out on "**You haven't**". | Ollie happy then worried | Chart, myth stamp. |
+
+## 5. The Alarm Without Brakes (S27 to S39)
+
+| Scene | Action | Cast | Props / notes |
+|---|---|---|---|
+| S27 | Clock 30. A loading spinner over Ollie's laptop; Ollie stomps on "**personal attack**". | Ollie angry | Laptop, spinner. |
+| S28 | Ollie's head morphs into the brain outline; the amygdala lights Flamingo as a little bell on "**alarm**"; the front lights calm Cobalt on "**calm manager**". | none | x007_brain. |
+| S29 | Lab card "2007 · 35 hours awake". Two brains side by side; the tired one's bell grows; bar chart 100 vs 160+ on "**sixty percent**"; the link line between bell and front fades on "**weakened**". | none | Bars. |
+| S30 | Tess at a desk as "the manager" (walks in from the right, sits); a phone rings; Tess's head drops onto the desk on "**stopped picking up**". | Tess sleepy | Desk, phone. |
+| S31 | Back to Ollie; food icons orbit his stomach; the salad drifts away on "**not for salad**". | Ollie excited | x007_food. |
+| S32 | Kiki walks in from the left holding a sign "I'm Full", Bo from the right with "Feed Me", each raising it on their hormone's name. | Kiki neutral, Bo excited | Signs. |
+| S33 | Kiki shrinks 18%, Bo grows 28%, counters on each word; on "**voted for it**" Bo drops a "Crisps" ballot into a box. | Kiki sad, Bo happy | Counters, ballot box. |
+| S34 | Lab card "2018 · 20 people · 1 sleepless night". Brain outline returns (carry-over from S28). | none | Lab card. |
+| S35 | Hippocampus tints; a few Grape dots appear, counter +5% on "**five percent**". Restrained, not dramatic. | none | Dots, counter. |
+| S36 | Stella walks in from the left with a clipboard; myth stamp "One all-nighter = Alzheimer's?" crossed out on "**myth**"; caption "Small study. Cause unclear." | Stella thinking, head shake | Myth stamp. |
+| S37 | Lab card "2013 · Mice". Brain cells as circles; gaps widen and blue water flows through, carrying dots away on "**flushed out**". | none | Mouse icon. |
+| S38 | A "VS" splits the stage; the same animation on the right runs slower on "**opposite**". Stella and Tess on either side hold papers, a question mark floats between on "**still being fought over**". | Stella, Tess confused | VS. |
+| S39 | The VS morphs into the Awake Clock, which grows to centre (35) with a tag "Nights missed: 1" on "**one night**". Ollie gulps. | Ollie worried | Clock carry-over. |
+
+## 6. The Walls Start Breathing (S40 to S44)
+
+| Scene | Action | Cast | Props / notes |
+|---|---|---|---|
+| S40 | Clock 40. Background dims 20%; Ollie's lids 50%, heavy sway; the sun/moon wheel shows the moon at the bottom on "**lowest point**". | Ollie worried | Wheel. |
+| S41 | Lab card "2018 · 21 studies · 760 people". A timeline bar unrolls: 24 h, 48 h, 72 h, 90 h. | none | Timeline. |
+| S42 | Marker at 24 to 48 h. The grid lines ripple very gently on "**seem to move**"; a faint second Ollie (30% opacity) drifts behind him on "**from the outside**". | Ollie confused, look around | Background ripple. |
+| S43 | Marker slides to 48 to 90 h. Small shapes appear at the edge and slide away when Ollie turns on "**hallucinations**"; three icons (eye, ear, hand) light on "**sight, sound, and touch**". | Ollie shocked | Icons. |
+| S44 | A dashed beanie flickers on Ollie's head on "**hat**"; he pats it. A voice-bubble "Ollie?" in an empty corner on "**call his name**". The grid slowly breathes on "**breathing**" (slow, small). Marker past 72 h. | Ollie worried | x007_hat_ghost. |
+
+## 7. The Boy Who Stayed Awake (S45 to S53)
+
+| Scene | Action | Cast | Props / notes |
+|---|---|---|---|
+| S45 | Ollie walks off right; Reggie walks in from the left (1963 tag). Name tag "Randy Gardner" on "**Randy Gardner**". A map pin drops on San Diego; a science fair board slides up on "**science fair**". | Reggie happy | Map, board. |
+| S46 | Bo walks in from the left with a stopwatch, Tess from the right with a notepad, name tags on their names. Newspaper pages flutter in on "**reporters**". | Bo, Tess | Stopwatch, notepad, papers. |
+| S47 | Map: a dotted line drives from Stanford to San Diego on "**drove down**"; Stella arrives in the little car (rides in), name tag "William Dement". Kiki walks in with a cross badge, tag "John Ross". | Stella excited, Kiki neutral | Map, car. |
+| S48 | Day badges flip 3, 4, 5, 6, 7; Reggie's face changes on each named symptom (sad, angry, confused, scared). | Reggie | Day badge. |
+| S49 | Reggie and Stella shoot hoops on "**basketball**"; Reggie misses but keeps going; a pinball machine flashes on "**pinball**". | Reggie tired-happy, Stella happy | Hoop, pinball. |
+| S50 | Callback to S02: numbers rise and stop at 65, same framing. | Reggie confused | Numbers. |
+| S51 | Counter "264 hours" on "**two hundred and sixty-four**". Reggie tips gently onto a cloud pillow on "**sleep**"; clock 14:46 spins; z's drift up. | Reggie sleeping | Pillow, counter. |
+| S52 | A trophy on a stand; on "**stopped accepting**" a "Closed" sign swings onto it. Caption "late 1990s". | none | Trophy, sign. |
+| S53 | Older Reggie (grey woolly hat, same character) awake in bed by a night window on "**insomnia**"; caption "Cause unknown". On "**kept going?**" the window's moon morphs into a question mark. | Reggie worried | Bed, window. |
+
+## 8. Can No Sleep Kill You? (S54 to S62)
+
+| Scene | Action | Cast | Props / notes |
+|---|---|---|---|
+| S54 | The question mark morphs into the disc; the water tray slides in under it; `x007_rat` walks onto it. Lab card "1980s · Chicago · Rats". The disc turns on "**turned**" and the rat walks. | none | x007_disc, rat. |
+| S55 | Two bars: food up, weight down on "**lost weight**"; a flame doubles on "**twice**"; a thermometer climbs to 50 °C and the rat walks toward it on "**very hot spots**". | none | Bars, flame, thermometer. |
+| S56 | Calendar shading days 14 to 21; the rat dims to an outline (no gore). Stella walks in with a magnifying glass, searches, finds a question mark on "**never found**". | Stella confused | Calendar, magnifier. |
+| S57 | Lab card "2020 · Harvard · Fruit flies". Survival lines: tired flies drop from day 10 to 20, normal flies run to 40, drawn on "**ten days**" and "**twenty**". | none | LineChart, x007_fly. |
+| S58 | Zoom into a fly outline; small Tangerine sparks build in the gut on "**gut**"; on "**antioxidants**" the tired line rises back toward normal. A mouse icon appears with the same sparks on "**Mice**". | none | Fly, mouse. |
+| S59 | Bo jogs in from the left with a shopping basket; Tess steps in from the right and holds up a stop sign on "**Before anyone buys**". Caption "Flies and mice only". | Bo excited, Tess firm | Stop sign. |
+| S60 | Brain outline; thalamus glows Tangerine on "**thalamus**". A row of moons, each smaller, the last empty, appears on "**harder**" and "**can't sleep at all**". Music goes low. | none | Brain, moons. |
+| S61 | Caption "No treatment" on "**no treatment**", then "Damages many parts of the brain" on "**many ways**". | none | Captions. |
+| S62 | The Awake Clock returns showing "??" on "**we don't know**"; Ollie walks in and shrugs. | Ollie confused, shrug | Clock. |
+
+## 9. The Slow Version (S63 to S70)
+
+| Scene | Action | Cast | Props / notes |
+|---|---|---|---|
+| S63 | Reggie's 264 counter shrinks and slides away; Ollie turns to camera on "**promised you**". | Ollie neutral | Counter exit. |
+| S64 | Lab card "2003 · 48 people · 14 days". Four groups of small shapes walk in under signs 8 h, 6 h, 4 h, "3 nights awake", each sign on its word. | Crowd | Signs. |
+| S65 | The 6 h group walks over to stand beside the "3 nights" group on "**as bad as**"; their score lines end level. | Crowd lids 35% | LineChart. |
+| S66 | Two lines: "how tired they felt" goes flat on "**barely changed**"; "how they scored" keeps sinking; the gap shades in as "The trap" on "**didn't notice**". | none | LineChart. |
+| S67 | Ollie, big smile, lids 40%, eye shadows, thumbs up; very slow push in. | Ollie happy, tired | Camera. |
+| S68 | Lab card "1999 · 6 nights of 4 h": a sugar cube takes 40% longer to fade on "**forty percent**". Then "2015 · 164 people": two rows, one sneeze vs about four sneezes on "**four times**". | Crowd, sneeze | Cards. |
+| S69 | A clock hand jumps forward one hour on "**spring forward**"; weekday bars with Monday +25%, the rest slightly lower; caption "Same total for the week" on "**didn't change**". | none | BarChart. |
+| S70 | Ten small shapes in a row; three of them get half-closed lids on "**three in ten**". | Crowd | Icon row. |
+
+## 10. Sleep Is Maintenance (S71 to S73)
+
+| Scene | Action | Cast | Props / notes |
+|---|---|---|---|
+| S71 | Recap: the Awake Clock flicks 19, 24, 35, 72, 264 with its icon (glass, dots, bell, breathing grid, rat outline), each on its phrase. | Ollie in each | Clock. |
+| S72 | Sunrise; the background brightens a touch; Reggie wakes and stretches on "**bounced back**". | Reggie happy | Sky. |
+| S73 | The hourglass returns and flips on "**maintenance**". On "**go to bed now**" Ollie yawns, lies down and falls asleep smiling; the clock resets to 00 and slides away. | Ollie sleepy | Hourglass, clock. |
+
+## 11. Outro (S74 to S75)
+
+| Scene | Action | Cast | Props / notes |
+|---|---|---|---|
+| S74 | Sleeping Ollie; a phone screen shows 2:00 AM; the phone screen dims on "**go to sleep**". | Ollie asleep | Phone. |
+| S75 | Shared outro: end screen with two video slots and subscribe; the cast walks in from both sides and lines up, Ollie still asleep at the end of the row. A teaser card for 008 (a faceless parasite prop) on "**next time**". | Full cast | EndScreen. |

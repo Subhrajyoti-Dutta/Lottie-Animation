@@ -94,3 +94,18 @@ human question is answered honestly.
 
 - Ollie as the recurring victim: happy with that, or rotate victims across the cast?
 - The comment question at the end is three choices. Keep it, or end on the "not the one in charge" line?
+
+## v4 (2026-12-21): rewrite with the lessons from video 001
+
+- New narration file `narration/script.md` in the 001 format: 76 scenes, 13 chapters with Title Case titles, about 2,370 spoken words (about 17 to 17.5 minutes at 001 pacing: 2,573 words took 18.2 minutes).
+- One idea per scene; each scene starts with a picture (Ollie in costume, a map, a prop) before the explanation.
+- Real researchers are now played by Reggie or Tess with name tags (Lafferty, Morris, Ponton, Hughes, Gal, Libersat, Hoover, Berdoy, Dawkins).
+- Myths named and corrected on screen: "hairworms make crickets thirsty", "the fungus controls the ant's brain", "Toxoplasma makes people reckless".
+- Estimates labelled: one in four people (twice), 10 to 30 times more likely to be eaten.
+- Shared outro added, teasing video 009 (fall survival).
+- Cut for pacing: the killifish worm's name (Euhaplorchis), some repeated transitions.
+- No new claims. Every fact still has a tag in `sources.md`.
+
+### Words to listen to after the narration draft
+
+Ophiocordyceps, Toxoplasma gondii, Fleur Ponton, Libersat, Berdoy, Kimo, Dunedin, Maasai Mara, Gabon, phenotype.

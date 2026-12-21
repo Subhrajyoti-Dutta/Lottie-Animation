@@ -1,6 +1,6 @@
 # 012 - Sources
 
-Every tag in `script.md` points to a numbered source below. Checked on 2026-12-20.
+Every tag in `narration/script.md` (v2) and `script.md` (draft 3) points to a numbered source below. Checked on 2026-12-20; S24 and the people's names re-checked on 2026-12-21.
 Where sources disagree, the script says so (industry share, future level).
 
 | # | Source | Type | Used for |
@@ -27,6 +27,7 @@ Where sources disagree, the script says so (industry share, future level).
 | S20 | [The National, Jordan-Israel water (27 Feb 2026)](https://www.thenationalnews.com/news/mena/2026/02/27/jordan-israel-water/) | Reputable media | Annual 50 million m³ deal expired without renewal; Aqaba desalination plant (about 300 million m³/yr) not yet signed |
 | S22 | [NASA Aquarius salinity overview](https://salinity.oceansciences.org/overview.htm) | Official (NASA) | Ocean water is about 3.5% salt |
 | S23 | [Empire State Building, facts and figures](https://esbnyc.com/about/facts-figures) | Official | 443 m to the top of the antenna |
+| S24 | [Smart Water Magazine, "Jordan breaks ground on US$6.7bn Aqaba-Amman desalination and conveyance project"](https://smartwatermagazine.com/news/newsroom/jordan-breaks-ground-on-us6-7bn-aqaba-amman-desalination-and-conveyance-project); [JICA loan agreement press release (27 Nov 2026)](https://www.jica.go.jp/english/information/press/2026/20261126_12.html) | Trade media + official (JICA) | Ground broken 18 Nov 2026 in Aqaba; about 300 million m³ of drinking water a year; deliveries expected by the end of 2030; drinking water for Amman and Aqaba |
 
 (S21 was merged into S2 and S6 during review; the number is left unused so tags stay stable.)
 
@@ -42,5 +43,21 @@ Where sources disagree, the script says so (industry share, future level).
 ## Items to re-check just before recording
 
 - Current lake level (S1 gives 2025; it will be about 1 m lower each year).
-- Status of Jordan's Aqaba desalination deal (S20 is from February 2026).
+- Aqaba plant: ground broken 18 Nov 2026 (S24); check for delays before upload.
 - Any new Israel-Jordan water agreement after February 2026.
+
+## People named in the v2 script (all from the sources above)
+
+| Name | Role as given by the source | Source |
+|---|---|---|
+| Jake Ben Zaken | Dead Sea boat tour captain; moved tours after Mineral Beach closed | S2 |
+| Yael Kiro | Geochemist, Weizmann Institute of Science | S2 |
+| Nadav Lensky | Geological Survey of Israel, Dead Sea Observatory | S2, S7 |
+| Peleg Gottdiener | EcoPeace Middle East | S2 |
+| Gidon Bromberg | Israeli director of EcoPeace | S4 |
+| Ittai Gavrieli | Geological institute of Israel (as AFP wrote it) | S4 |
+| Eran Halfi | Hydrologist, Dead Sea-Arava Science Center | S4 |
+| Steven Goldstein | Lamont-Doherty Earth Observatory, lead researcher on the drill core | S8 |
+| Zvi Ben-Avraham | Tel Aviv University, chief scientist of the drilling project | S8 |
+| Emi Ito | University of Minnesota | S8 |
+| Danny Ionescu | Max Planck Institute for Marine Microbiology | S18 |

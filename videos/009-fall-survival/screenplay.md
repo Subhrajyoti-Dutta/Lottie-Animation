@@ -1,184 +1,156 @@
-# Screenplay - 009 Why you could survive the worst fall, but die from a tiny one
+# Screenplay v4 - 009 Why You Could Survive the Worst Fall, but Die From a Tiny One
 
-Status: draft v3 (after three self-review passes, see `review-notes.md`).
-Pairs with `script.md` (scene ids `SC##` match). Durations are estimated
-from word count at 160 words per minute and will be replaced by whisperX
-timings once narration is recorded. Total: about 18 minutes.
+Status: v4 (2026-12-21), rewritten to the rules in
+`docs/production/LESSONS-FROM-001.md`. Scene ids match
+`narration/script.md` (S01 to S69). Source tags (R#) are in `sources.md`.
+Every beat lands on the narrator's word; `make_scenes.py` will time them
+with `cue()` once `narration/timing.json` exists.
 
-This is the human-readable plan. When the Phase 5 pipeline exists, it
-becomes `scenes.json` (one entry per row below).
+## Cast
 
-## Cast for this video
+| Cast | Role(s) | Name tag | Props |
+|---|---|---|---|
+| Tess | Host and explainer (from chapter 2) | none | pointer, small round glasses |
+| Ollie | Ollie, the one who trips; later Grandpa Ollie | "Grandpa Ollie" (ch 6) | ch 6: glasses, grey beanie, cane |
+| Stella | Vesna Vulović, flight attendant | "Vesna Vulović" | small navy flight cap, keeps her bow |
+| Bo | Nicholas Alkemade, rear gunner; skydiver; paratrooper | "Nicholas Alkemade" | leather flying helmet + goggles; round helmet for paratrooper |
+| Reggie | Alan Magee; John Paul Stapp; the "falling tree" | "Alan Magee", "John Paul Stapp" | soft cap; white sled helmet |
+| Kiki | Juliane Koepcke; car passenger; Natasha Richardson | "Juliane Koepcke", "Natasha Richardson" | round glasses (lost in S29); knit ski hat |
 
-All characters are the locked cast. Costume props are small, flat
-additions; nobody gets teeth, outlines or realistic features. Real people
-are played by cast members and always get a name card.
+Rules for this video:
+- Real people are played by cast with a lemon name tag (001 rule).
+- Props never get faces (eggs, plane, mouse, rat, horse included: the
+  animals in S16 are silhouettes, no faces).
+- No impact frame on any person. Falls end on a cutaway, a dust puff on
+  the prop, or a soft thud in the pause. Injuries are icons (bandage,
+  sling, X-ray bone with a thin crack). Medical diagrams are flat shapes.
+- Estimates carry the shared `estimate` badge; S67 carries an "our
+  opinion" badge. Statistics get a one-line `Source:` caption.
+- Motifs that recur: the speed gauge (needle stops at 200), the spring
+  ("something gave way"), the hard floor line ("short stop").
 
-| Character | Role here | Props / variation |
-|---|---|---|
-| Tess (orange triangle) | Host and explainer | Small round glasses, pointer, no hat |
-| Ollie (blue circle) | "You", the everyman who trips | Default look |
-| Grandpa Ollie | Older version of Ollie for Part 4 and 5 | Glasses, grey woolly beanie, small cane |
-| Stella (pink star) | Vesna Vulović | Small navy flight-attendant cap instead of beanie, keeps yellow bow |
-| Bo (purple square) | Nicholas Alkemade; also skydiver and paratrooper | Leather flying helmet and goggles (paratrooper: round helmet). No insignia |
-| Reggie (teal rectangle) | Alan Magee; John Paul Stapp; the "falling plank" | Soft cap (Magee), white helmet (Stapp), no hat (plank). No insignia |
-| Kiki (yellow kite) | Juliane Koepcke; car passenger; helper in Part 5 | Round glasses (lost in SC32), later a lab coat |
-| Crowds | Statistics, interrogators, forest workers | Mixed small shapes in palette colours; grey generic shapes for officials |
+## Real images (only if the licence checks out; else drawn)
 
-Natasha Richardson (SC62) is **not** played by a cast member. She is
-shown as a small plain icon with a name card, out of respect, and the
-fall is not animated.
-
-## Visual rules for this video
-
-- No blood, no gore, no impact frames on people. Cut away or use a sound
-  effect at the moment of impact. Injuries are icons: bandages, a sling,
-  X-ray style bones with a thin crack line.
-- Medical diagrams are flat and diagrammatic (lens shape, crescent), in
-  Tangerine/Flamingo tones, never realistic anatomy.
-- Every estimate shows a small "Estimate" tag; SC73 shows "Our opinion".
-- Every statistic shows a one-line source label (e.g. "WHO 2023") in Inter.
-- No real logos (Guinness, RAF, USAAF, airline). Use plain ribbons and
-  generic aircraft shapes.
-- Night scenes (SC22 to SC26) use a deeper navy and stars; still flat.
-- Recurring motifs: the speed gauge (capped at 200), the spring icon
-  ("something gave way"), the hard floor line ("short stop"). They tie
-  the chapters together and pay off in SC68 and SC74.
-
-## Components needed
-
-Existing plan (section 6 of the brief): HookText, Counter, BarChart,
-LineChart, PieOrStack, ScaleCompare, MapZoom, Timeline, Comparison,
-Transitions, EndScreen.
-
-New, to be built as reusable shared components (not inside this folder):
-- **SkyFall**: the background in vertical-pan mode, clouds or stars
-  passing upward on the parallax layers, character tumbling in place.
-  Cheap: it is the existing background moving on Y.
-- **SpeedGauge**: a dial with needle and label. Reusable for any speed,
-  pressure or level.
-- **PhysicsDemo**: simple objects dropped onto surfaces with a
-  stopping-distance bar and a force bar.
-- **MedicalDiagram**: flat cross-section shapes (head, bone) with a
-  growing highlight.
-- **Fact-check card**: stamp plus two compared claims; useful in many
-  videos.
-- Set pieces (assets, not components): living room, mine shaft, station
-  roof, rocket sled, rainforest map.
+None needed. Everything is drawn. (Possible later: a public-domain map
+of the Amazon basin for S30; not requested.)
 
 ## Scenes
 
+### 1. Hook
 
-### Cold open (0:00 to 1:13)
+| Scene | Picture (acted, in word order) | Entrance / transition |
+|---|---|---|
+| S01 | Clouds stream upward. On "falls", Stella (flight cap) tumbles down through them, arms out, amazed. Altitude counter "10,160 m" ticks down; on "Everest" a small Everest silhouette rises at the side, well below her altitude line. | Stella falls in from the top edge. Clouds are already there when the words start. |
+| S02 | On "lives" the clouds slow, Stella floats down onto a snowy slope (soft landing in a cut-away pause), sits up, blinks, shocked then relieved. | Clouds morph into the snow slope. |
+| S03 | Name tag "Vesna Vulović" slides under her. Map of Europe draws in, pin on Czechoslovakia, "January 1972". On "explosion" a small plane icon splits in two with a puff. On "Guinness" a plain record ribbon unrolls: "Highest Fall Survived Without a Parachute". | Slope shrinks into the map pin. |
+| S04 | Living room. Ollie sits on the sofa, stands on "gets up", walks, toe hooks the rug corner on "catches", tips forward on "goes down" and the scene freezes him mid-tilt. A height ruler beside him: "about 1.7 m". | Ollie is already on the sofa. The map pin morphs into the lamp. |
+| S05 | Counter rolls to 842,000 "fall deaths a year". A dot grid of tiny shapes fills the floor. On "plane" a sliver of dots lights next to a tiny plane: "almost none". On "older people" most dots get grey hats; on "flat ground" they tilt like Ollie. Caption: Source: WHO 2023. | Ollie's frozen pose shrinks to become one dot in the grid. |
+| S06 | Split screen: Stella in the sky (left) and Ollie tripping (right). A big "?" between them; on "physics" it turns into the word "Physics". | The grid parts down the middle to make the split. |
 
-| Scene | Time | Narration starts | Component | Characters | Visual notes |
-|---|---|---|---|---|---|
-| SC01 | 0:00 (6s) | "A woman falls more than ten kilometres out of..." | SkyFall (new) | Stella as Vesna (flight cap, yellow bow), expression amazed | Open on clouds rushing UP past camera (parallax layers in vertical mode). Stella tumbles slowly into frame, arms out. Big HookText slams in: "10,160 m". Small "No parachute" tag under it. Altitude Counter in corner ticks down fast. |
-| SC02 | 0:06 (1s) | "And she lives...." | HookText | Stella, shocked then relieved | Hard cut to silence and a white flash. Stella sits up on a snowy slope (simple white hill shape, 3 dark pine triangles), blinks twice. Text: "She lived." Hold 1 s of quiet before the next line. |
-| SC03 | 0:07 (15s) | "Her name was Vesna Vulović, a flight attendant whose..." | MapZoom + name card | Stella (small, corner) | Map of central Europe, zoom to a pin at Srbská Kamenice, label "Czechoslovakia, 26 Jan 1972". Simple plane icon splits in two with a puff (no fire, no debris). Name card: "Vesna Vulović, flight attendant". Guinness-style record ribbon (plain, no Guinness logo): "Highest fall survived without a parachute". |
-| SC04 | 0:22 (11s) | "Now picture something else. Someone stands up from the..." | Living room set (new asset) | Ollie as "You" (no hat), neutral to shocked | Warm cosy room: sofa, lamp, rug with a curled corner (all flat shapes). Ollie stands up, toe catches the rug corner, freeze-frame mid-trip at a 30 degree tilt. A height ruler slides in beside him: "about 1.7 m". No impact shown. |
-| SC05 | 0:33 (18s) | "Every year, falls kill around eight hundred and forty..." | Counter + PieOrStack | Crowd of mixed small shapes (random palette colours) | Counter rolls 0 to 842,000 with label "fall deaths per year, worldwide" [WHO]. Below, a dot grid of tiny shape people; a small slice of dots light up with a tiny plane icon ("from planes: almost none"), then the large majority glow and tilt like Ollie ("mostly older people, mostly on flat ground"). Source line bottom-left in Inter: "WHO 2023". |
-| SC06 | 0:51 (18s) | "So how can a human survive a fall from..." | Comparison | Stella (left, sky), Ollie (right, rug) | Split screen: left Stella falling past clouds, right Ollie frozen mid-trip. Labels "10 km: survived" vs "1.7 m: deadly?". A big "?" between them, then the word "PHYSICS" stamps over the question mark. |
-| SC07 | 1:09 (2s) | "This is Behind the Questions...." | Title card / logo sting | All six cast members peek in | Channel title "Behind the Questions" in Fredoka. Episode title appears beneath: "Why you could survive the worst fall, but die from a tiny one". 2 s music sting. |
+### 2. Falling Has a Speed Limit
 
-### Part 1. Falling has a speed limit (1:13 to 3:54)
+| Scene | Picture | Entrance / transition |
+|---|---|---|
+| S07 | Chapter card. Tess walks in from the left with her pointer, points at a cliff ledge; Ollie, on the ledge, gulps, steps off on "please". | Tess walks in from the left; the cliff slides in from the right. |
+| S08 | Ollie falls (clouds stream up). Speed gauge in the corner. Three steps on the three "after": 35 km/h + racing bike icon, 70 + car on a country road, 106 + car on motorway. | Carry-over: Ollie keeps falling. |
+| S09 | Line chart: speed vs time, straight line shooting off the top. "No air: over 1,500 km/h". Sound-wave icon "faster than sound". Estimate badge. | Gauge glides up to become the chart's start point. |
+| S10 | The line bends on "doesn't". Wavy air lines appear around Ollie on "air". | Chart line morphs into the air lines. |
+| S11 | Car side view, Bo driving, Kiki's gloved hand out of the window pushed back on "pushes it back". Two arrows: speed x2, push x4. | Car drives in from the left. |
+| S12 | Back to Ollie: down arrow "gravity", up arrow "air" grows on "harder" until equal on "matches"; arrows flash; gauge needle stops on "stops speeding up". | Car drives off right; Ollie floats back in from the top. |
+| S13 | Gauge locked at 200. Heading "Terminal Velocity: About 200 km/h". Ollie spreads arms (belly-to-earth), calmer. | Needle settles. |
+| S14 | Speed-time curve rising and flattening. Markers on the words: "5.6 s: 75%", "12 s, 450 m: almost full speed" (estimate badge). Two Ollies at 1 km and 10 km columns, same gauge reading; the 10 km Ollie gets a thought bubble with a clock on "think". | Curve draws left to right. |
+| S15 | Ground rises under Ollie; cut to the soft thud in the pause before. Heading: "How High?" gets crossed out on "isn't", replaced by "The Last Split Second". | Columns sink into the ground line. |
+| S16 | Mine shaft cut-away. Silhouettes (no faces) drop on each word: mouse (walks off), rat, a Reggie-size shape that gets a bandage icon, horse (comic "splash" word). Quote tag "J. B. S. Haldane, 1926". | Ground line folds down into the shaft. |
+| S17 | Big cube vs cube ten times smaller. On "weight" a counter "1,000x less"; on "surface" "100x less". Small cube drifts down like a leaf; big one drops. Ollie looks at the big cube and points at himself on "big, heavy". | Shaft walls slide apart. |
+| S18 | Four survivors walk in one by one from the right and line up, name tags on: Bo, Reggie, Kiki, Stella. On "lands" the camera pushes down to their shoes on a ground line. | Motivated walk-ins. |
 
-| Scene | Time | Narration starts | Component | Characters | Visual notes |
-|---|---|---|---|---|---|
-| SC08 | 1:11 (2s) | "Let's start with the scary part...." | Chapter card | Tess (host, small round glasses, pointer) | Chapter card "1. Falling has a speed limit". Tess walks on, taps the card with her pointer. |
-| SC09 | 1:13 (18s) | "If you step off a high ledge, gravity speeds..." | SkyFall + SpeedGauge (new) | Ollie falling, worried | Ollie steps off a ledge (flat cliff edge). Speedometer dial in the corner jumps in steps: 35, 70, 106 km/h, each with a small icon: racing bike, car on a country road, car on a motorway. One step per second of narration. |
-| SC10 | 1:31 (8s) | "If that kept going, a fall from ten kilometres..." | LineChart | Tess | Simple chart: speed vs time, a straight line shooting up off the top of the chart. Label "no air: over 1,500 km/h" and a small sound-wave icon "faster than sound". Tag: Estimate. |
-| SC11 | 1:40 (7s) | "But it does not keep going. Because you are..." | SkyFall | Ollie | The straight line bends; camera returns to Ollie falling. Soft wavy air lines appear around him. |
-| SC12 | 1:47 (11s) | "Stick your hand out of a car window on..." | Car window gag | Bo (driver, no hat), Kiki (passenger, hand out of window) | Side view of a simple car on a road. Kiki's gloved hand out of the window gets pushed back by air lines. A label "2x speed = 4x push" with two arrows, the second four times longer. |
-| SC13 | 1:58 (9s) | "So as you fall faster, the air pushes harder,..." | Force arrows over SkyFall | Ollie, worried to calm | Two arrows on Ollie: down arrow "gravity" (fixed), up arrow "air" growing until equal. When equal, they flash and the speedometer needle stops. |
-| SC14 | 2:07 (11s) | "That top speed is called terminal velocity. For a..." | SpeedGauge + HookText | Ollie, belly-to-earth pose, arms and legs spread | Needle locks at 200 km/h. HookText: "Terminal velocity: about 200 km/h (120 mph)". Ollie's expression goes from scared to slightly relaxed. |
-| SC15 | 2:19 (17s) | "And you get there surprisingly fast. In a simple..." | LineChart | Tess | Speed-time curve that rises then flattens. Markers: "5.6 s: 75%" and "12 s, about 450 m: 97%". Tag on the second marker: Estimate. |
-| SC16 | 2:35 (14s) | "So after the first few hundred metres, extra height..." | ScaleCompare | Two Ollies at different heights | Two tall columns: 1 km and 10 km, each with a falling Ollie. Both speed gauges read the same 200. The 10 km Ollie has a little thought bubble with a clock in it ("more time to think"). |
-| SC17 | 2:49 (9s) | "Of course, hitting the ground at two hundred kilometres..." | SkyFall | Ollie, worried | Ground rushes up. Cut away to black before contact with a soft thud sound effect. Text: "Still almost always fatal." |
-| SC18 | 2:58 (7s) | "But it changes the question. Not "how high did..." | HookText | Tess | Text swaps: "How high?" gets crossed out, replaced with "What happened in the last split second?" Tess points at it. |
-| SC19 | 3:05 (21s) | "And size matters here too. In 1926, the British..." | Mine shaft gag | Generic mouse, rat, horse drawn in house style (shape bodies, same eyes, no outlines); a shape person for "man" is Reggie | Vertical mine shaft cut-away. Animals drop one by one (camera stays at top). Result shown only as small text icons at the bottom: mouse "walks away" (mouse waves), rat "x", Reggie "broken" (bandage icon), horse "splash" (comic splash word, no gore). Quote card: "J. B. S. Haldane, 1926". |
-| SC20 | 3:26 (19s) | "The reason is size. Make an animal ten times..." | ScaleCompare | Big cube vs small cube with eyes | A big cube and a cube 10x smaller. Counters: weight "1,000x less", surface "100x less". Small cube floats down like a leaf; big one drops fast. |
-| SC21 | 3:45 (14s) | "We are big, heavy animals. So surviving a high..." | Lineup transition | Bo, Reggie, Kiki, Stella in costume | Four survivors step into a lineup, each with a name card and year. Camera zooms on their shoes and a ground line, hinting "watch the landing". Wipe transition. |
+### 3. The People Who Fell From the Sky
 
-### Part 2. The people who fell from the sky (3:54 to 8:24)
+| Scene | Picture | Entrance / transition |
+|---|---|---|
+| S19 | Chapter card. Night sky (deeper navy, twinkling stars). Bomber silhouette with an orange glow; Bo in the round rear turret window (name tag "Nicholas Alkemade"). On "parachute" a parachute pack icon inside the plane, behind a glow. | Bo rides in inside the turret as the plane flies in from the left. |
+| S20 | Two signs: "Burn" and "Jump". Bo looks at both (worried), then rolls out on "He jumps". "18,000 ft (5.5 km)". | Signs swing down from above. |
+| S21 | Bo falls past stars (gauge locks at 200). Pine triangles below. On "branches" branches bend and snap one after another; he sinks into snow on "snow". | Carry-over fall. |
+| S22 | Bo sits up in the snow, two boot icons pop off and slide away on "boots". Checklist: "twisted knee", "bruises", "broken bones: none" ticks. | Snow puffs settle. |
+| S23 | Two faceless grey square officials rock side to side ("no") on "didn't believe". Magnifier sweeps: harness in the snow, burnt pack with ripcord. A paper certificate slides in with signatures on "certificate"; Bo smiles. | Officials walk in from the right. |
+| S24 | Map of France, pin on Saint-Nazaire, "January 1943". Reggie in a soft cap (name tag "Alan Magee"); a bomber icon, a puff on "hit"; Reggie falls; "22,000 ft". | Bo walks off left; map unrolls. |
+| S25 | Station with a glass roof. On "crashed" Reggie goes through; panels crack and drop as shards; gauge drops in steps on "slowed". Cut away before the floor. | Map pin grows into the station. |
+| S26 | Reggie with a sling and bandage icons, then a small timeline: 1943, 1945 free, lived to 84. | Shards fade one by one. |
+| S27 | Map of Peru; rainforest fills it. Plane icon, lightning on "lightning", plane splits. Kiki (round glasses) gets her name tag "Juliane Koepcke, 17" on "Kiki is playing Juliane". | Kiki walks in from the left onto the map edge before the plane scene. |
+| S28 | Kiki falls in a row of three seats that spins slowly like a maple seed (a maple seed icon spins beside it on "maple seed"). Canopy of round tree tops rises; she sinks into it on "caught her". | Carry-over. |
+| S29 | Forest floor. Kiki sits up with bandage icons; her glasses slide off on "glasses" and disappear into leaves. Camera pulls back: she is tiny in an endless canopy on "alone". | Canopy parts. |
+| S30 | Top-down map: a thin creek, a stream, a river drawn on the three words; a dotted path follows; day counter 1 to 11. On "forest workers" a hut and two faceless shapes wave. Rule card: "Lost? Follow Water Downstream." | The canopy flattens into the map. |
+| S31 | Quiet. Kiki holds a small framed heart. Then she turns and has a lab coat; a bat flaps past on "bats". | River map folds away; soft pad swell. |
+| S32 | Back in the snow: Stella (name tag "Vesna Vulović") inside a tube-shaped plane piece with a trolley pressing her. The piece slides down a snowy, wooded slope at an angle on "at an angle". | Kiki walks off right as the slope slides in. |
+| S33 | X-ray bone icons (skull, legs, spine, pelvis) each get a thin crack on its word. Then a wheelchair icon, then Stella standing and taking steps on "walked again". | Bones arrange around her. |
+| S34 | Tess walks in with a magnifier, "Fact Check" stamp. Two bars: "Official: 10,160 m" and "2009 claim: about 800 m". Notes appear on their words: "Czech aviation authority: conspiracy theory", "Evidence: circumstantial", "Vesna: no memory". Ribbon: "Record still listed". | Tess walks in from the left. |
+| S35 | The speed curve from S14 returns; a dotted line at 800 m sits past the 450 m "full speed" marker. Heading: "Either Way: Full Speed". | Bars morph into the curve. |
+| S36 | Four panels replay the landings in loops: trees and snow, glass roof, canopy, slope. On "gave way" a spring icon appears in each and they merge into one big spring on "secret". | Curve splits into four panels. |
 
-| Scene | Time | Narration starts | Component | Characters | Visual notes |
-|---|---|---|---|---|---|
-| SC22 | 3:59 (13s) | "March 1944. Night. A British bomber is on fire..." | Chapter card + night sky | Bo as Nicholas Alkemade (leather flying helmet, goggles), worried | Chapter card "2. The people who fell from the sky". Night sky, dark navy deeper than usual, a simple bomber silhouette with an orange glow on one side (flat shape, no flames detail). Bo inside a round turret window. Name card "Nicholas Alkemade, rear gunner, March 1944". |
-| SC23 | 4:12 (8s) | "He has a choice: burn, or jump. He jumps...." | Choice card | Bo, shocked then determined | Two signs pop up: "Burn" and "Jump". Bo picks "Jump" and rolls out. Altitude label "about 18,000 ft (5.5 km)". |
-| SC24 | 4:20 (12s) | "He falls for a long time. Long enough to..." | SkyFall (night) + forest landing | Bo | Bo falls past stars; speed gauge locks at 200. Below: pine triangles. He hits branches (each branch bends and snaps with a small line effect) and sinks into a white snow drift. Label "45 cm of snow". |
-| SC25 | 4:32 (10s) | "He wakes up in the snow. His injuries from..." | Injury card | Bo, dazed then happy | Bo sits up in the snow, socks showing (boots gone, two boot icons fly off-screen). Injury checklist: "twisted knee", "bruises", "broken bones: none" with a tick. |
-| SC26 | 4:42 (27s) | "When he was captured, the German interrogators did not..." | Interrogation room | Bo; two interrogators as generic grey square crowd-shapes (no uniforms or insignia) | Bare room, a lamp. Interrogators shake heads ("liar?"). Cut to a magnifying-glass montage: harness in the snow, burnt parachute pack with ripcord in the wreck. Final: a paper certificate with three signature squiggles slides in; Bo smiles. |
-| SC27 | 5:09 (16s) | "Fourteen months earlier, in January 1943, an American gunner..." | MapZoom | Reggie as Alan Magee (soft cap, no insignia) | Map of France, pin at Saint-Nazaire, "3 Jan 1943". Bomber icon hit (puff). Reggie falls. Altitude "about 22,000 ft (6.7 km)". |
-| SC28 | 5:25 (10s) | "He did not land in a forest. He crashed..." | Station roof landing | Reggie, shocked | Side view of a railway station with a glass roof (light blue panels). Reggie crashes through: panels crack and fall away as simple shards, he slows visibly (speed gauge drops in steps). Cut before floor contact. |
-| SC29 | 5:34 (10s) | "He was very badly hurt, with broken bones, a..." | Injury card + Timeline | Reggie with bandages and arm sling | Reggie with bandage icons and sling. Mini timeline: 1943 fall, 1945 freed, 2003 died aged 84. No graphic detail. |
-| SC30 | 5:45 (12s) | "Our third survivor was seventeen years old. On Christmas..." | MapZoom | Kiki as Juliane Koepcke (round glasses, bow), happy; small generic shape for her mother next to her | Map of Peru, zoom to the rainforest. Plane icon with a lightning bolt, splits apart. Name card "Juliane Koepcke, 17, 24 Dec 1971". |
-| SC31 | 5:57 (15s) | "Juliane fell about three thousand metres, still strapped into..." | SkyFall (day) + seat row | Kiki strapped in a row of three seats | Kiki falls in a row of seats that spins slowly like a maple seed (a maple seed icon appears beside it for comparison). Altitude "about 3,000 m". Canopy of round green tree tops rushes up; she sinks into it. |
-| SC32 | 6:12 (19s) | "She woke up on the forest floor with a..." | Forest floor | Kiki, dazed then worried | Kiki on the forest floor with bandage icons on arm and collarbone. Her glasses and one sandal icon fly away (poof). Camera pulls back to show huge, endless green canopy; she is tiny. |
-| SC33 | 6:31 (24s) | "Her parents were biologists who worked in the jungle,..." | Map path | Kiki walking (walk-hop motion) | Top-down map: a thin blue creek, then a stream, then a river; a dotted path follows it. Day counter 1 to 11 ticks along. At the end, a simple hut and two generic forest workers (Paper-coloured crowd shapes) wave. Rule card: "Lost? Follow water downstream." |
-| SC34 | 6:55 (6s) | "Her mother did not survive the crash. Juliane later..." | Quiet beat + Timeline | Kiki, sad then gentle smile | Soft music. Kiki holds a small framed heart icon for her mother. Then she reappears older (same character, a lab coat prop), a bat icon flies past. Text: "Later: a biologist studying bats". |
-| SC35 | 7:01 (17s) | "And then there is Vesna. Remember her? The record..." | Fuselage section landing | Stella as Vesna | Back to Stella. A plane section (tube shape) with a catering trolley inside pinning her. The section falls and hits a snowy, wooded slope at an angle, sliding and slowing. Label: "What investigators believed". |
-| SC36 | 7:18 (12s) | "She had a fractured skull, two broken legs, three..." | Injury card | Stella in bandages, then walking | X-ray style bone icons (skull, legs, spine, pelvis) each get a small crack line. Then Stella in a wheelchair icon, then standing and taking steps. |
-| SC37 | 7:29 (29s) | "But here is something most videos leave out. In..." | Fact-check card (new style) | Tess with magnifying glass | "Fact check" stamp. Two altitude bars: "Official: 10,160 m" and "2009 claim: about 800 m". Notes appear: "Czech aviation authority: conspiracy theory", "Journalists: evidence only circumstantial", "Vesna: no memory of the fall". Guinness-style ribbon: "Record still stands". |
-| SC38 | 7:58 (15s) | "And here is the fun part. Even if the..." | LineChart | Tess | Reuse the speed curve from SC15. A dotted line at 800 m sits well past the "full speed" marker at 450 m. Text: "Either way: full speed". |
-| SC39 | 8:14 (14s) | "Put the four stories side by side. A pine..." | Four-up grid | Bo, Reggie, Kiki, Stella | Four panels side by side replaying each landing in 1 s loops: snow and trees, glass roof, canopy, snowy slope. Each panel gets the same small icon: a spring. |
-| SC40 | 8:28 (2s) | "That is the secret...." | HookText | - | Text: "Something gave way first." The four springs merge into one big spring icon. |
+### 4. It's Not the Fall, It's the Stop
 
-### Part 3. It's not the fall. It's the stop. (8:24 to 11:01)
+| Scene | Picture | Entrance / transition |
+|---|---|---|
+| S37 | Chapter card. Tess holds up a sign with the joke; on "sudden stop" a hard floor line slams up under a falling dot (cut before contact). | Spring morphs into the chapter card. |
+| S38 | Bo and Ollie skydive belly-to-earth, holding hands, relaxed, thumbs up on "feel fine". On "zero" the gauge needle drops from 200 to 0 in a blink and the red floor line slides in. | They float in from the top. |
+| S39 | Heading "Not Speed. Distance." A ruler labelled "stopping distance" grows. | Floor line becomes the ruler. |
+| S40 | Two eggs (no faces) fall side by side. Left hits stone on "stone floor": a small crack line, tiny stop bar. Right sinks into a pillow on "pillow": long stop bar; it stays whole. | Ruler splits into two stop bars. |
+| S41 | Bar pair: distance halves, force bar doubles, in two steps on "halve" and "double". | Egg bars morph into the chart. |
+| S42 | Bo stands by a bar chart (estimate badge): "3 m of branches and snow: ~50 g", "1 m: ~150 g", "a few cm of frozen ground: thousands" (bar grows off the top). Note "g = times the force of gravity". | Bo walks in from the left. |
+| S43 | Desert track. Reggie (white helmet, name tag "John Paul Stapp") on a rocket sled; speed counter to 1,017 km/h; water-brake splash on "stopped"; "40+ g, 1.4 s". Reggie dizzy, then thumbs up on "walked away". A seat belt icon clicks shut on "seat belts". | Sled rides in from the left with Reggie on it. |
+| S44 | Icons in turn: trees, snow, glass, spinning seats, slope, each turning into a spring. A ball hits a slope and slides; gauge falls smoothly on "bleeds away". | Sled drives off; icons drop in from above one by one. |
+| S45 | Bo in a round helmet lands slowly and rolls; points 1 to 5 light up on their words: feet, calf, thigh, hip, back. | Bo floats down under a canopy from the top. |
+| S46 | Heading "What If the Stop Is Very Short?" The spring squashes flat into a hard line on "very, very short". | Bo rolls off right. |
 
-| Scene | Time | Narration starts | Component | Characters | Visual notes |
-|---|---|---|---|---|---|
-| SC41 | 8:29 (10s) | "There is an old joke: it's not the fall..." | Chapter card | Tess | Chapter card "3. It's not the fall. It's the stop." Tess holds a sign with the joke. |
-| SC42 | 8:40 (13s) | "Falling itself does not hurt. Skydivers fall at close..." | Skydivers | Ollie and Bo in belly-to-earth pose, relaxed, holding hands | Two characters calmly fall in a formation, giving a thumbs up. Speed gauge reads 200. Then a big red "STOP" line (the ground) slides in below them. |
-| SC43 | 8:53 (8s) | "And the key word is not speed. It is..." | HookText | Tess | Text: "Not speed. DISTANCE." A ruler icon with "stopping distance". |
-| SC44 | 9:00 (19s) | "Picture two eggs falling at the same speed. One..." | PhysicsDemo (new) | Two eggs with house-style eyes | Two eggs fall side by side. Left hits stone (stops in 1 frame, crack line, egg is shocked, no yolk). Right sinks into a pillow over several frames, smiles. A small distance bar shows how far each travelled while stopping. |
-| SC45 | 9:19 (5s) | "The rule is simple: halve the stopping distance, and..." | PhysicsDemo | - | Bar chart: stopping distance halves, force bar doubles. Two clean steps. |
-| SC46 | 9:24 (31s) | "Let's put numbers on it. These are rough estimates,..." | BarChart | Bo (small) beside chart | Bars labelled "3 m of trees and snow: about 50 g", "1 m: about 150 g", "a few cm of frozen ground: thousands" (bar runs off the top of the frame). Tag: Estimate. Small "g = times the force of gravity" note. |
-| SC47 | 9:55 (27s) | "Can a human survive fifty times the force of..." | Rocket sled | Reggie as John Paul Stapp (white helmet, no insignia), excited then shocked | Desert track, a simple rocket sled with Reggie strapped in. Speedometer to 1,017 km/h, then a water-brake splash and a stop. Text "40+ g, 1.4 s". Reggie with tiny bandage and swirly eyes, then thumbs up. End beat: a seat belt icon clicks shut, "helped lead to seat belts". |
-| SC48 | 10:22 (14s) | "Trees, snow, glass, a spinning seat row, a slope...." | Montage | - | Quick icons: trees, snow, glass, spinning seats, slope, each turning into the same spring icon. Then a slope demo: a ball hits a slope and slides, speed gauge falling gradually. |
-| SC49 | 10:37 (21s) | "Soldiers who parachute are trained to use the same..." | PLF demo | Bo as a paratrooper (round helmet, no insignia) | Slow-motion side view: Bo lands and rolls; five body points light up in order with numbers 1 to 5: balls of feet, calf, thigh, hip, back. |
-| SC50 | 10:57 (10s) | "Now flip it around. If a long, soft stop..." | Transition | Ollie | Camera flips upside down and lands back in the living room. Text: "What if the stop is very short?" |
+### 5. The Tiny Fall
 
-### Part 4. The tiny fall (11:01 to 16:19)
+| Scene | Picture | Entrance / transition |
+|---|---|---|
+| S47 | Chapter card, then the living room from S04. Ollie trips on the rug again (slow motion), freeze before the floor. | Hard line morphs into the rug edge. |
+| S48 | Reggie (no hat) walks in next to a stone resting on a thin stand at head height. Both released on "dropped": the stone lands first; Reggie starts slowly and topples like a tree on "topples". At the floor line, speed labels: head 7 m/s vs stone 5.6 m/s. Cut away before contact. | Reggie walks in from the right. |
+| S49 | Gauge: "about 25 km/h" (estimate badge), a ghost gauge at 200 beside it on "nowhere near". | Labels glide into the gauge. |
+| S50 | Flat diagram: a circle (head) meets the floor line, a 1 cm stop bar; force bar shoots up to "a few hundred g" on "few hundred", "3 thousandths of a second" (estimate badge). | Gauges slide away one by one. |
+| S51 | Comparison: Bo in snow (left) "whole body: ~50 g", floor diagram (right) "head on a hard floor: a few hundred g, very briefly". The right bar is taller. | The diagram slides right; Bo walks in from the left. |
+| S52 | Tess with a "To Be Fair" sign; two notes appear on their words. Heading on "how suddenly": "It's How Suddenly You Stop". | Tess walks in from the right. |
+| S53 | Counter to 842,000 again. Bar chart: road injuries 1st, falls 2nd on "second". Dot grid: 7 in 10 dots get grey hats on "sixty or older". Source: WHO 2023. | Heading folds into the counter. |
+| S54 | Map of the USA: "41,400 deaths, aged 65+, 2023" (Source: CDC). Rising line chart on "keeps rising". Then Australia: a row of 5 icons, 3 light up on "three in five", each tilting like Ollie on "trip, slip, stumble". | Dot grid morphs into the map. |
+| S55 | Two groups: under 70 vs 70+ (Grandpa-style icons). Bars 1.5% vs 4.5%; "about 3x" on "three times". Source: Cheng et al., J Trauma 2010. | Map morphs into the bar frame. |
 
-| Scene | Time | Narration starts | Component | Characters | Visual notes |
-|---|---|---|---|---|---|
-| SC51 | 11:07 (4s) | "Let's go back to the living room. Someone trips..." | Chapter card + living room | Ollie as "You" | Chapter card "4. The tiny fall". Back to the SC04 living room, Ollie mid-trip, freeze. |
-| SC52 | 11:11 (20s) | "It feels like a small fall. The head starts..." | Falling tree demo | Reggie (no hat) as a stiff plank; a small stone icon | Reggie stands next to a stone held at head height. Both are released: the stone drops straight and lands first; Reggie starts slowly, then tips over like a tree. Speed labels at the floor line show his head arriving faster than the stone did ("7 m/s vs 5.6 m/s"). |
-| SC53 | 11:32 (18s) | "In a simple model, where the body tips over..." | SpeedGauge | Reggie | Gauge shows "about 25 km/h" for the head. Tag: Estimate. Small ghost of the 200 km/h gauge beside it for scale. |
-| SC54 | 11:50 (20s) | "A hard floor does not bend. The scalp and..." | PhysicsDemo | - | Close-up cross-section diagram: head circle meets floor line, a tiny 1 cm stopping distance bar. Force bar shoots up to "a few hundred g" for "3 thousandths of a second". Tag: Estimate. Clean and diagrammatic, no injury shown. |
-| SC55 | 12:10 (14s) | "Alkemade's whole body, stopping in trees and snow, felt..." | Comparison | Bo in snow (left), Reggie on floor line (right) | Left: "Whole body in trees and snow: about 50 g". Right: "Head on a hard floor: a few hundred g, very briefly". The right bar is taller. |
-| SC56 | 12:24 (17s) | "To be fair, the two are not the same...." | Caveat card | Tess | Tess with a small "to be fair" sign. Two notes: "shorter hit is different", "a head is not a whole body". Then the takeaway line: "It is how suddenly you stop." |
-| SC57 | 12:41 (18s) | "And here is what the numbers say. Worldwide, falls..." | Counter + BarChart | Crowd of mixed shapes | Counter 842,000 again [WHO]. Bar chart of injury deaths: road injuries (1st), falls (2nd). Then a dot grid where 71% of dots get grey woolly hats ("aged 60+"). |
-| SC58 | 12:59 (27s) | "In the United States in 2023, about forty one..." | MapZoom + BarChart | - | Map of the USA: "41,400 deaths, aged 65+, 2023" [CDC]. A rising line chart of the death rate. Then Australia map: a 5x1 row of icons, 3 of 5 lit, "fell on flat ground" [AIHW]. |
-| SC59 | 13:26 (12s) | "One large study looked at more than fifty seven..." | Comparison | Grandpa Ollie (glasses, grey beanie, cane) vs Ollie | Two groups of icons: under 70 vs 70 and over. Mortality bars 1.5% vs 4.5%, label "about 3x". |
-| SC60 | 13:38 (4s) | "Why are tiny falls so dangerous for older people?..." | List card | Tess | Three numbered cards: "1 Head", "2 Bones", "3 Falling more". |
-| SC61 | 13:42 (26s) | "Reason one: the head. A hard knock can tear..." | Medical diagram (new) | Grandpa Ollie | Simple cross-section: skull outline, a red-orange lens shape slowly grows between skull and brain (flat, diagrammatic, not gory). Next to it Grandpa Ollie chats and waves ("I'm fine!"), then a clock spins and he slumps sideways (no impact shown). Text: "Talk and die". |
-| SC62 | 14:08 (22s) | "In 2009, the actress Natasha Richardson fell on a..." | Respectful case card | No cast character. A small Paper-coloured icon person on a white ski slope | Calm music. Simple slope with a "beginners" sign. Name card: "Natasha Richardson, 2009". Small clock icons: "fell, joked, walked to hotel", "about 2 hours: ambulance", "2 days later: died". Age "45" shown. No animation of the fall itself. |
-| SC63 | 14:30 (11s) | "With fast surgery, most people with this kind of..." | Emergency card | Tess | Three warning icons: headache, sleepiness, confusion. Text: "After a head knock = emergency". Hospital icon with a tick: "fast surgery: most recover well". |
-| SC64 | 14:41 (32s) | "Another kind of bleed, a subdural haematoma, can build..." | Medical diagram | Grandpa Ollie; pill bottle icon | Beat 1: a slow-growing thin crescent (subdural) with a calendar flipping weeks. Beat 2: two head diagrams, young vs older; the older brain is slightly smaller, leaving a visible gap. Beat 3: blood-thinner pill bottle; bar "about 40x" [study]. Beat 4: text "Falls: no. 1 cause of brain injury in older adults" [CDC]. |
-| SC65 | 15:13 (14s) | "Reason two: bones. With age, bones can lose density..." | Bone diagram | Grandpa Ollie | Two bone cross-sections: dense honeycomb vs sparse honeycomb (osteoporosis). Grandpa Ollie's stick-figure-style hip icon gets a crack line from a standing-height fall arrow. No pain shown, just the diagram. |
-| SC66 | 15:27 (26s) | "And a hip fracture is much more dangerous than..." | Stat card + icons | Grandpa Ollie in a hospital bed (simple bed shape) | "About 1 in 5 die within a year" with a 5-icon row, 1 dimmed [review of 36 countries]. Small icons orbit the bed: heart, other illnesses, surgery, calendar. Gentle tone. |
-| SC67 | 15:53 (18s) | "Reason three: falling itself gets more likely. Weaker muscles,..." | Risk icons | Grandpa Ollie | Four icons light up around him: weak leg muscle, wobbly balance line, blurry eye chart, pill with a dizzy swirl [CDC]. A counter of "falls per year" ticks up. |
-| SC68 | 16:11 (14s) | "So, the survivors fell from kilometres, but their stop..." | Comparison (callback) | Stella falling (left), Grandpa Ollie (right) | Callback to SC06 split screen. Left: "long stop" with the spring icon. Right: "short stop + fragile body" with a hard floor line. The "?" from SC06 flips to a tick: "Paradox solved". |
+### 6. Why Tiny Falls Are So Dangerous
 
-### Part 5. The danger we don't see (16:19 to 17:17)
+| Scene | Picture | Entrance / transition |
+|---|---|---|
+| S56 | Chapter card. Ollie walks in, puts on glasses and a grey beanie, picks up a cane on "Grandpa Ollie"; tag "Grandpa Ollie". Three numbered cards: Head, Bones, Falling More. | Ollie walks in from the left; costume props drop in one at a time. |
+| S57 | Card 1 grows into a flat head diagram. Grandpa Ollie waves "I'm fine" on "seems fine", talks, walks. A lens-shaped highlight grows between skull line and brain on "collecting". A clock spins on "hours later"; he sits down heavily, worried (no collapse impact shown). Heading "Talk and Die". | Card 1 morphs into the diagram. |
+| S58 | Snowy beginners' slope with a "Beginners" sign. Kiki in a knit ski hat (name tag "Natasha Richardson, 2009"). On "fell" she sits down in the snow gently, laughs on "joked", walks off toward a small hotel on "walked back". Then three clock icons: "about 2 hours: ambulance", "2 days later". Age "45". Calm music, no sound effects. | Diagram slides away; slope draws in from the right. |
+| S59 | Hospital icon with a tick on "recover well". Three warning icons on their words: bad headache, sleepiness, confusion. Stamp: "Emergency". | Slope folds into the hospital icon. |
+| S60 | Head diagram again: a thin crescent grows slowly while a calendar flips weeks. Two heads: young vs older brain (smaller, gap visible) on "extra space". Pill bottle on "blood thinners"; bar "about 40x" on "forty times" (Source: Uno et al. 2017). Heading: "Falls: No. 1 Cause of Brain Injury in Older Adults" (Source: CDC). | Icons step aside one by one. |
+| S61 | Card 2 becomes two bone cross-sections: dense honeycomb vs sparse honeycomb on "lose their strength". A standing-height arrow hits a hip icon; a thin crack on "break". | Card 2 morphs into the bone. |
+| S62 | "1 in 5" row of five icons, one dims on "die within a year" (Source: Downey et al. 2019). Grandpa Ollie in a simple bed; small icons orbit: heart, other illnesses, surgery, calendar on their words. | Bone morphs into the bed. |
+| S63 | Card 3. Risk icons light up around Grandpa Ollie on their words: weak leg, wobbly balance line, blurry eye chart, dizzy pill. A "falls" counter ticks up. | Grandpa Ollie gets out of bed and stands. |
+| S64 | Split screen callback to S06: Stella with the spring (left, "long stop"), Grandpa Ollie with the hard floor line (right, "short stop + fragile body"). The "?" flips to a tick on "solved". | Callback morph. |
 
-| Scene | Time | Narration starts | Component | Characters | Visual notes |
-|---|---|---|---|---|---|
-| SC69 | 16:25 (3s) | "Which means we are scared of the wrong falls...." | Chapter card | Tess | Chapter card "5. The danger we don't see". |
-| SC70 | 16:28 (17s) | "A fall from a plane is a news story...." | Newspaper gag | Crowd of mixed shapes | A big newspaper icon with headline shapes and a plane picture; crowd gathers around it. A tiny bathroom icon in the corner with nobody looking. Then a scale tips the other way: floors heavier than heights. |
-| SC71 | 16:45 (11s) | "The good news: unlike a plane breaking apart, many..." | Checklist intro | Tess, Grandpa Ollie | Tess hands Grandpa Ollie a clipboard titled "Boring but it helps" [CDC]. |
-| SC72 | 16:56 (18s) | "Strength and balance exercise, like Tai Chi. A doctor..." | Home makeover | Grandpa Ollie, Kiki helping | Fast before/after of the living room and a bathroom: rug removed, grab bars appear, rails on both sides of the stairs, lights brighten. Side icons: Tai Chi pose (Grandpa Ollie does a slow pose), pill bottle with a doctor's tick, eye chart, bone scan icon. |
-| SC73 | 17:15 (10s) | "None of this makes a dramatic video. But a..." | Opinion card | Grandpa Ollie with a grab bar, proud | Grab bar gets a small medal. On-screen label: "Our opinion". |
+### 7. The Danger We Don't See
 
-### Outro (17:17 to 18:05)
+| Scene | Picture | Entrance / transition |
+|---|---|---|
+| S65 | Chapter card. A big newspaper with a plane on the front; a crowd of faceless dots gathers on "news". A tiny bathroom in the corner, nobody looking. On "the ordinary ones" a scale tips: "floors" outweighs "heights". | Crowd walks in from both sides. |
+| S66 | Home makeover, each change on its word: Grandpa Ollie does a slow tai chi pose; a doctor's tick on a pill bottle; an eye chart; a bone scan icon; rug rolls away; grab bars appear; rails on both sides of the stairs; lights brighten. Kiki helps carry the rug off. Source: CDC. | Kiki walks in from the right to help. |
+| S67 | A grab bar gets a small medal. Badge "our opinion". Grandpa Ollie proud. | Medal swings down from above. |
 
-| Scene | Time | Narration starts | Component | Characters | Visual notes |
-|---|---|---|---|---|---|
-| SC74 | 17:25 (15s) | "So, can you survive the worst fall? Very rarely,..." | Recap | Stella | Stella falling, speed gauge capped at 200, then landing into a spring icon. Text: "Long stop = survival (rarely)". |
-| SC75 | 17:39 (15s) | "And can a tiny fall kill you? Yes. And..." | Recap | Grandpa Ollie | Grandpa Ollie and a hard floor line. Text: "Short stop + fragile body". |
-| SC76 | 17:55 (5s) | "So maybe call your grandparents this week. Ask about..." | Phone call | Ollie calling Grandpa Ollie | Ollie on a phone (simple rectangle), Grandpa Ollie answers, then points at a rug and they both laugh. Warm ending. |
-| SC77 | 18:00 (13s) | "And if you want a fall where the stop..." | EndScreen | All six cast members | Teaser of the black hole video: a dark circle with an endless stretched fall line. Then EndScreen with space for two video slots and subscribe button. Cast waves. |
+### 8. Outro
 
-Total estimated runtime: 18:13 plus about 15 s of music beats (SC02, SC07, SC34, SC62).
+| Scene | Picture | Entrance / transition |
+|---|---|---|
+| S68 | Recap: Stella falling, gauge stuck at 200, lands into the spring. Then Grandpa Ollie and the hard floor line. Then Ollie on the phone; Grandpa Ollie answers, points at the rug, both laugh. | Carry-over of Stella; phone call ends on a pause. |
+| S69 | Shared outro: next video teaser (Yellowstone: a steaming ground icon), subscribe, "Keep asking the big questions". Cast walk in and wave. | Shared outro. |
+
+## Changes from screenplay v3 (2026-12-20)
+
+- Rewritten to the 001 lessons: every idea acted out on the word,
+  motivated entrances, transitions by morph or carry-over, Title Case.
+- Real people are now played by cast with name tags (Natasha Richardson
+  by Kiki, replacing the plain icon).
+- 77 scenes cut to 69; narration cut from 2,916 to about 2,520 words to
+  fit 15 to 20 minutes at 001 pacing (about 18 minutes).
+- Shared outro now points to the Yellowstone video (010).

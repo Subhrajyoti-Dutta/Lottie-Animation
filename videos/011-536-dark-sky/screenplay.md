@@ -1,255 +1,173 @@
 # Screenplay: The Year the Sun Went Dim (536 AD)
 
-Video 011, Behind the Questions. Version 3 (after three review passes, see `review-notes.md`).
-Goes with `script.md`. Times match the script's section timestamps (17:39 total).
+Video 011, Behind the Questions. **Version 4 (2026-12-21)**: rebuilt on the lessons from video 001
+(`docs/production/LESSONS-FROM-001.md`). Scene ids match `narration/script.md` (S01 to S77).
+Version 3 (shot list by timestamp) is replaced; its ideas are kept inside the scenes below.
 
-## Ground rules for this video
+## Rules for this video (from 001, plus this topic)
 
-- **Cast only:** Stella, Bo, Reggie, Ollie, Kiki, Tess (`docs/character-sheet.md`). No new characters. Real historical people are *played* by the cast in simple costume props and are always labelled with the real name, so nobody thinks the cartoon is a portrait.
-- **No faces on objects.** The Sun, volcanoes, trees and germs are plain props. This keeps the cast rule and keeps it readable.
-- **Style guide applies:** navy world, light from the top-right, no outlines, no blur, no 3D, no moving gradients.
-- **The "dim Sun" look:** a flat overlay of Deep (`#070B1C`) at 35% on the whole scene plus the Sun disc drawn in Paper with a pale Cobalt tint. No blur, no glow. When the story is in the dim years, keep this overlay on; drop it for modern-day and lab scenes.
-- **Source tags on screen:** small Inter 400 text, bottom-left, Paper at 70%, for example "Procopius, Wars IV.14". Shown for 3 seconds whenever a tagged claim is spoken.
-- **Hedge tags:** when the script marks (estimate), (debated), (hypothesis), (speculation) or (interpretation), show a small rounded tag in Lemon with Ink text next to the claim, using the same word.
-- **No gore.** The plague section uses maps, icons and worried faces only. No bodies, no skulls.
-- **Kid-safe scares:** spooky, not frightening. Expressions top out at shocked and worried.
-
-## Recurring cast roles
-
-| Character | Role in this video | Look variation |
-|---|---|---|
-| Ollie (blue circle) | Host and detective. Leads the case, points at the Evidence Board | Default, plus a magnifying glass prop. Optional: cap hat |
-| Tess (orange triangle) | "Hold on!" fact-checker. Appears at every myth check with a stamp | Default pointy hat, rubber stamp prop reading CHECKED |
-| Stella (pink star) | Ice-core scientist | Beanie, white lab coat prop, ice drill |
-| Kiki (yellow kite) | Tree-ring scientist | Bow, clipboard, tree-ring slice prop |
-| Reggie (teal rectangle) | Plays Procopius (and later the Tambora-era narrator) | Simple tunic prop and a scroll; name label "Procopius" |
-| Bo (purple square) | Plays Cassiodorus, then a farmer in 536 | Toga-style drape for Cassiodorus; straw hat for the farmer |
+- **Acted out, picture first.** Every idea is an action by a cast member or a prop, landing on the word in quotes in the "Cue" column (the `cue()` word in make_scenes.py).
+- **Real people are played by the cast with a name tag**: Reggie = Procopius, Bo = Cassiodorus, Stella = Michael Sigl (S42 only, tag "Michael Sigl, ice scientist"), Ollie = Michael McCormick (S05 only, tag "Michael McCormick, historian"). Michael the Syrian is shown as a book, not a person.
+- **Recurring roles**: Ollie = detective host (magnifying glass), Tess = "Hold on!" fact-checker with a CHECKED stamp, Stella = ice scientist (lab coat, beanie), Kiki = tree-ring scientist (clipboard) and the farmer's daughter, Bo = Cassiodorus and the farmer (straw hat), Reggie = Procopius (tunic, scroll).
+- **Props never get faces**: Sun, volcanoes, trees, ice, germs, coins, comet.
+- **The dim-Sun look**: a flat Deep (`#070B1C`) overlay at 35% plus a pale, Cobalt-tinted Sun. It eases in over 2 s, never pops. On in the "536 years" scenes (ch 1 to 4, 8, 10 Scandinavia), off in labs, ice, modern scenes. It lifts slowly in S67 (the 640s) and fully in S77.
+- **Living world**: navy grid drifts, dust particles float, the Sun disc breathes (scale 1.00 to 1.02 over 6 s), text arrives word by word.
+- **Badges**: "estimate", "myth", "not proven", "debated", "idea" badges in Lemon with Ink text appear on the word.
+- **No gore**: plague shown with map dots, a thermometer and worried faces only.
+- **Transitions**: one shape morphs into the next, or a carried element glides on while the rest leave one by one. From chapter 2, cast are never the morph anchor.
+- **Entrances are motivated**: walk in from the side they come from, peek from behind a prop, or ride in on a prop. Never fade in mid-stage, never scale-pop.
 
 ## Recurring devices
 
-1. **The Evidence Board.** A cork-board style panel (flat shapes, Paper pins, Flamingo string). Every clue gets a card: WITNESSES, TREES, ICE, GLASS, SUSPECTS. It builds through the video and is the recap in the outro.
-2. **The Myth Check.** Tess slides in, shouts "Hold on!" (written, not voiced, if we keep one narrator), and slams a stamp: CHECKED with a short line under it, for example "Dimmed, not dark."
-3. **The Timeline Ribbon.** A thin horizontal ribbon along the bottom from 530 to 670, with a moving marker. Used in sections 5, 7, 8, 10.
+1. **Evidence Board** (own prop `x011_board`): cork-style flat panel, Paper pins, Flamingo string. Cards: WITNESSES (S18), TREES (S34), ICE (S43), WEAPON: VOLCANO (S45), SUSPECTS (S52), PLAGUE (S61), and the recap (S74). It is the anchor shape that many chapters morph from and into.
+2. **Hold on!**: Tess walks in, raises a hand, a speech bubble "Hold on!" (text only, the narrator stays the only voice), then stamps CHECKED / NOT A MATCH / DISMISSED / NOT PROVEN.
+3. **Timeline ribbon** (`x011_timeline`): thin ribbon along the bottom, 430 to 1820 with zoomable spans; a marker glides on it.
+4. **Map** (`x011_map`): flat simplified Europe, Mediterranean and Asia; pins drop with a small settle (ease, no bounce cusp).
 
-## New assets needed (props, not characters)
+## Props needed (own `props.tsx`, prefix `x011_`, unless the shared catalogue has them)
 
-Sun disc (normal and dim), scroll, magnifying glass, rubber stamp, lab coat, ice drill, ice core cylinder with visible layers, tree-ring slice, simple oak tree, wheat (green and golden), grain jar, volcano (3 sizes, no face), world map (simplified, flat), globe, snowflake, rat and flea icons (simple, not scary), coin (gold and silver), Evidence Board, Timeline Ribbon, straw hat, toga drape, tunic.
-
----
-
-## Section 0. Cold open (0:00 to 1:18)
-
-| # | Time | Voice-over cue | Visual | Cast and expression | On-screen text |
-|---|---|---|---|---|---|
-| 0.1 | 0:00 | "Imagine waking up..." | Ollie opens a simple door and steps into a navy field. Sun rises top-right. It is pale and bluish (dim Sun look fades in over 2 s) | Ollie: neutral, then confused | none |
-| 0.2 | 0:08 | "You can look straight at it..." | Ollie shades his eyes, then lowers his hand and stares straight at the Sun. Side-by-side inset: Moon and dim Sun look almost the same | Ollie: confused | none |
-| 0.3 | 0:14 | "your shadow is so faint..." | Camera drops to the ground. Ollie's ground shadow fades from 75% to 15% | Ollie: worried | none |
-| 0.4 | 0:20 | "It is not gone tomorrow..." | Quick cuts: a calendar page flips (day), then months flip faster. Sun stays dim | Ollie: worried, then shocked | "Day 2... Month 2... Month 6..." |
-| 0.5 | 0:29 | "In the year 536..." | Title card snap: big "536" in Fredoka 600, Paper, with a dim Sun behind the zero | none | "AD 536" |
-| 0.6 | 0:35 | "writers in Italy and the Eastern Roman Empire..." | Flat world map. Pins drop on Italy and Constantinople; little scroll icons pop up | none | Source tag: Procopius; Cassiodorus |
-| 0.7 | 0:42 | "eighteen months... Snow... China" | Pin on China; a snowflake falls on a tiny wheat field | none | Hedge tag on "18 months": "later chronicle" |
-| 0.8 | 0:48 | "failure of bread" | Pin on Ireland. The three words type out in Fredoka over an empty bread basket | none | "FAILURE OF BREAD" |
-| 0.9 | 0:54 | "Michael McCormick..." | Quote card in Inter, Paper on navy, quote marks in Flamingo | none | Full quote + "Michael McCormick, Harvard historian" |
-| 0.10 | 1:02 | "nobody could explain it... part of the case is still open" | Evidence Board slides in, empty, with a big Flamingo question mark | Ollie with magnifying glass: thinking | "CASE: 536" |
-| 0.11 | 1:12 | "This is Behind the Questions." | Channel logo sting (to be built in Phase 4) | All six pop in, waving | Channel logo |
-
-## Section 1. What the witnesses saw (1:18 to 3:32)
-
-| # | Time | Voice-over cue | Visual | Cast and expression | On-screen text |
-|---|---|---|---|---|---|
-| 1.1 | 1:18 | "people who were actually there" | Evidence Board: Ollie pins a card WITNESSES | Ollie: happy, determined | "WITNESSES" |
-| 1.2 | 1:24 | "a man called Procopius..." | Reggie in tunic walks with a line of small marching flags (the army, shown as flags, not soldiers). Map inset shows the Eastern Roman Empire shaded Grape | Reggie: neutral | Name label "Procopius (played by Reggie)"; "Eastern Roman Empire" |
-| 1.3 | 1:42 | "tenth year of Emperor Justinian's reign, 536" | A counter ticks 527 to 536 with fixed-width digits | none | "Justinian's 10th year = 536" |
-| 1.4 | 1:50 | Procopius quote | Reggie unrolls a scroll; the quote appears line by line in Inter. Dim Sun behind him | Reggie: worried | Quote + source tag "Wars IV.14.5" |
-| 1.5 | 2:05 | "horror movie trailer..." | Screen flashes to a mock movie-trailer card (letterbox bars, Fredoka text) | Reggie: shocked | "free neither from war nor pestilence..." |
-| 1.6 | 2:14 | "historians exaggerate. Fair." | Tess pops in from the side, raising an eyebrow | Tess: thinking | none |
-| 1.7 | 2:20 | "Cassiodorus..." | Bo in a toga drape at a desk, writing a letter. Map inset: Italy | Bo: worried | Name label "Cassiodorus (played by Bo)" |
-| 1.8 | 2:30 | "weak, bluish Sun... no shadows" | Bo looks out of a window: dim Sun; his shadow at noon is barely there | Bo: confused | Source tag "Variae XII.25" |
-| 1.9 | 2:36 | "a winter without storms..." | Three panels: winter (snowflake, no storm cloud), spring (bud that does not open), summer (Sun with a thermometer stuck low) | none | The quote, one phrase per panel |
-| 1.10 | 2:45 | "Frost hit at harvest... stored food" | Golden wheat gets a frost coat; Bo opens a grain jar and hands out bowls | Bo: sad | none |
-| 1.11 | 2:52 | "Two witnesses, two places" | Split screen: Reggie and Bo look up at the same dim Sun | both: worried | none |
-| 1.12 | 2:57 | "In China... yellow dust" | Map zooms to China; frost and hail icons; yellow dots drift down | none | Source tag "Chinese official histories" |
-| 1.13 | 3:07 | "In Ireland..." | Map zooms to Ireland; a book opens, the line "failure of bread" glows; a second book shows "536 to 539" | none | Source tag "Annals of Ulster, Annals of Inisfallen" |
-| 1.14 | 3:15 | "Michael the Syrian..." | A later-looking book (thicker, with a 1100s label) shows a dim Sun with a small clock showing a few hours | none | "Michael the Syrian, 1100s" |
-| 1.15 | 3:23 | "Italy, Constantinople, Ireland and China" | Map pulls out; the four pins connect with Flamingo string, matching the Evidence Board style | Ollie: amazed | "That is a pattern." |
-
-## Section 2. Hold on: did the sky really go dark? (3:32 to 4:35)
-
-| # | Time | Voice-over cue | Visual | Cast and expression | On-screen text |
-|---|---|---|---|---|---|
-| 2.1 | 3:32 | "the internet loves to say..." | A phone-style card scrolls fake generic headlines (no real outlet names or logos): "SKY WENT BLACK FOR 18 MONTHS!" | Ollie: confused | Generic headline text |
-| 2.2 | 3:40 | "not quite what the witnesses said" | MYTH CHECK: Tess slides in, "Hold on!" speech bubble | Tess: angry (playful) | "Hold on!" |
-| 2.3 | 3:45 | "The Sun did not switch off..." | Two side-by-side skies: left labelled "Pitch black (myth)" is fully dark; right labelled "Dimmed (what they saw)" shows the dim Sun look. Left gets a cross | Tess: thinking | "Dimmed, not dark" |
-| 2.4 | 3:57 | "wildfire smoke..." | Simple flat smoke bands (no blur) slide across a Sun, which goes pale | Ollie: worried | none |
-| 2.5 | 4:04 | "this whole year... centuries later" | Timeline: a 1-year bar labelled Procopius (eyewitness) and a 1.5-year bar labelled "later chronicle" | none | "1 year (eyewitness)"; "18 months (written centuries later)" |
-| 2.6 | 4:18 | "about a year and a year and a half" | The two bars merge into a shaded range | Tess stamps: CHECKED | Stamp line: "About 1 to 1.5 years" |
-| 2.7 | 4:26 | "plants run on sunlight. And people run on plants." | Simple chain: Sun icon → wheat → bread → Ollie eating | Ollie: worried | none |
-
-## Section 3. The cold (4:35 to 5:58)
-
-| # | Time | Voice-over cue | Visual | Cast and expression | On-screen text |
-|---|---|---|---|---|---|
-| 3.1 | 4:35 | "the ground gets colder" | Big thermometer prop; the red line drops | none | none |
-| 3.2 | 4:41 | "1.5 to 2.5 degrees" | Fredoka numbers count down; a range bracket on the thermometer | none | "Europe, summer 536: −1.5 to −2.5 °C" + hedge tag "estimate" |
-| 3.3 | 4:50 | "warm jacket and a light one" | Ollie swaps a light jacket for a puffy one, shrugging | Ollie: confused | none |
-| 3.4 | 4:57 | "average across the whole summer" | A row of 90 small day-squares, every one turned a shade cooler | none | "Every day of summer, a bit colder" |
-| 3.5 | 5:05 | "grain stays green, fruit stays hard" | Wheat stalks grow but stay green; apples stay small and green | none | none |
-| 3.6 | 5:14 | "Computer models... more than two degrees" | Flat Northern Hemisphere globe turns Cobalt-tinted | Stella with tablet prop: thinking | "Northern Hemisphere, worst point: more than −2 °C" + "estimate" |
-| 3.7 | 5:22 | "coldest decade in about 2,300 years" | Long bar chart of decades; one bar drops far below the rest and is highlighted | Stella: shocked | "Coldest decade in about 2,300 years" |
-| 3.8 | 5:30 | "Now picture a farming family" | Bo (straw hat) and Kiki outside a simple hut, dim Sun. No supermarket: a crossed-out shop icon | Bo, Kiki: neutral to worried | none |
-| 3.9 | 5:42 | "you open your stored grain" | Grain jar level drops; next shot the jar is nearly empty | Bo: sad, Kiki: worried | none |
-| 3.10 | 5:48 | "next year is not better" | Calendar flips 536 → 537; Sun still dim | Kiki: sad | none |
-| 3.11 | 5:52 | "what could dim the Sun..." | Ollie at the Evidence Board, chin on hand | Ollie: thinking | "What dimmed the Sun?" |
-
-## Section 4. The case goes cold (5:58 to 6:59)
-
-| # | Time | Voice-over cue | Visual | Cast and expression | On-screen text |
-|---|---|---|---|---|---|
-| 4.1 | 5:58 | "easy to brush off..." | An old book closes with a puff of flat dust shapes; a "CASE CLOSED?" stamp hovers, then fades | Ollie: sad | "Case closed?" |
-| 4.2 | 6:08 | "an unlikely witness: trees" | An oak tree grows up through the frame | Kiki with clipboard: excited | "New witness: TREES" |
-| 4.3 | 6:14 | "Every year, a tree grows a new ring" | Tree-ring slice; rings draw outward one per beat, wide ring = sunny icon, thin ring = snowflake icon | Kiki: happy, pointing | "Wide = good year, Thin = bad year" |
-| 4.4 | 6:30 | "the trees were screaming" | Zoom on the ring labelled 536: almost a hairline. A smaller dip at 542 | Kiki: shocked | "Irish oaks: 536, 542" + source tag |
-| 4.5 | 6:40 | "Alps and Central Asia" | Map: ring icons pop on the Alps and the Altai | none | Source tag "Büntgen et al. 2016" |
-| 4.6 | 6:46 | "trees do not exaggerate" | Evidence Board: Kiki pins a card TREES next to WITNESSES, joined by string | Kiki, Ollie: happy | "TREES" |
-| 4.7 | 6:53 | "who did it?" | Evidence Board: a silhouette card with a question mark | Ollie: thinking | "WHO DID IT?" |
-
-## Section 5. The ice remembers (6:59 to 9:10)
-
-| # | Time | Voice-over cue | Visual | Cast and expression | On-screen text |
-|---|---|---|---|---|---|
-| 5.1 | 6:59 | "we need a time machine... made of ice" | Drop the dim overlay. Snowy plateau; Stella in lab coat and beanie stands by an ice drill | Stella: excited | "Greenland, Antarctica" |
-| 5.2 | 7:07 | "snow falls and never melts" | Cross-section: snow layers stack year by year and squash into ice bands | Stella: happy | Small year labels on layers |
-| 5.3 | 7:18 | "Drill down..." | Stella pulls up a long ice core; it slides across the screen like a ruler | Stella: excited | "Frozen timeline" |
-| 5.4 | 7:28 | "dust, pollution... sulfur" | Tiny icons inside the core layers; one layer glows Lemon labelled S | Stella: amazed | "SULFUR" |
-| 5.5 | 7:36 | "a big volcano erupts..." | Volcano prop (no face) erupts; a column rises past cloud level to a labelled "upper atmosphere" band | none | "Upper atmosphere" |
-| 5.6 | 7:46 | "haze of tiny droplets... bounces sunlight" | Sunbeam arrows hit a dotted haze layer; most arrows bounce back up; few get through. The ground below turns cooler blue | Ollie (on the ground): worried | "Haze reflects sunlight" |
-| 5.7 | 7:58 | "droplets fall out... fingerprint" | Dots drift down onto an ice sheet; a new layer forms with a Lemon band | none | "Chemical fingerprint" |
-| 5.8 | 8:06 | "around 529... near miss" | Timeline Ribbon: sulfur marker sits at 529, the "536" witness marker sits apart. A small gap arrow | Ollie: confused | "529 vs 536" |
-| 5.9 | 8:16 | "2015... Michael Sigl" | Stella holds up a paper prop with the label | Stella: thinking | "Sigl et al., Nature 2015" |
-| 5.10 | 8:22 | "cosmic radiation... 774" | A starburst icon hits Earth; a mark appears in a tree ring and an ice layer at the same time; a dotted line links them | Kiki and Stella high-five | "774: cosmic ray mark in trees AND ice" |
-| 5.11 | 8:35 | "the ice clock had drifted" | The ice-core ruler slides sideways until its 774 mark lines up with the tree's; the sulfur marker slides from 529 to 536 and clicks onto the witness marker | Ollie: amazed | "529 → 536" |
-| 5.12 | 8:45 | "The fingerprint matched the crime scene." | Evidence Board: Stella pins ICE | all three scientists: excited | "ICE" |
-| 5.13 | 8:50 | "second big eruption... 540... 15 of the 16" | Timeline marker at 540. Then a grid of 16 snowflake squares; 15 light up with a little volcano icon | Stella: amazed | "15 of 16 coldest summers (500 BC to AD 1000) came after eruptions" |
-| 5.14 | 9:00 | "Swiss Alps... volcanic glass, tephra" | Map pin on the Swiss Alps; zoom into an ice layer; tiny sharp glass shards sparkle (flat Paper shapes) | Stella: excited | "Tephra = volcanic glass" |
-| 5.15 | 9:06 | "We know the weapon... which volcano?" | Evidence Board: card "WEAPON: VOLCANO"; the WHO card still shows "?" | Ollie: thinking | "Which volcano?" |
-
-## Section 6. Whodunit (9:10 to 11:10)
-
-| # | Time | Voice-over cue | Visual | Cast and expression | On-screen text |
-|---|---|---|---|---|---|
-| 6.1 | 9:10 | "the suspect keeps changing" | Police-lineup wall with height lines; three empty spots | Ollie with magnifying glass: excited | "THE SUSPECTS" |
-| 6.2 | 9:16 | "Suspect number one: Iceland" | A volcano prop slides into spot 1 with a tag "ICELAND". Map inset: Iceland near Europe | Ollie: happy | "Suspect 1: Iceland (2018)" |
-| 6.3 | 9:30 | "headlines you may have seen" | Generic headline card (no real logos): "ICELAND VOLCANO BLAMED" | none | none |
-| 6.4 | 9:35 | "evidence moved again... 2023" | Tess slides in: "Hold on!" Stella shows two glass shards side by side under a magnifier; they do not match | Tess: thinking; Stella: shocked | "2023: glass does not match Iceland" |
-| 6.5 | 9:47 | "at least three chemical families" | Glass shards sort themselves into three coloured piles (Cobalt, Aqua Mint, Tangerine) | Stella: amazed | "At least 3 eruptions?" |
-| 6.6 | 9:57 | "Alaska and eastern California" | Map: two soft pins in Alaska and eastern California, with dashed outlines (not solid) | none | Hedge tag "possible matches, not confirmed" |
-| 6.7 | 10:05 | Iceland tag | The ICELAND volcano gets a stamp "NOT A MATCH" and slides out | Tess stamps | "NOT A MATCH" |
-| 6.8 | 10:09 | "Suspect number two: Ilopango" | Volcano in spot 2, tag "ILOPANGO, El Salvador, for 540" | Ollie: thinking | "Suspect 2: Ilopango" |
-| 6.9 | 10:19 | "around the year 431" | Timeline Ribbon zooms out: Ilopango's marker lands at 431, far left of 540 | Tess: happy | "431 CE: about a century too early" |
-| 6.10 | 10:25 | "Case dismissed." | Gavel-style stamp: DISMISSED | Tess stamps | "DISMISSED" |
-| 6.11 | 10:28 | "Suspect number three: something from space" | A simple comet streaks into spot 3 | Ollie: amazed | "Suspect 3: comet?" |
-| 6.12 | 10:36 | "the volcanic evidence is much stronger" | Balance scale: a small comet weight vs a heavy stack of ICE + GLASS + TREES cards. Scale tips to volcanoes | Stella: thinking | "Most evidence: volcanoes" |
-| 6.13 | 10:46 | "where the case stands" | Evidence Board recap: "536: Northern Hemisphere, outside the tropics, maybe several eruptions" and "540: probably tropical" | Ollie: thinking | Those two lines |
-| 6.14 | 10:58 | "Still unknown." | The WHO card flips to "UNSOLVED" in Fredoka | Ollie: amazed | "UNSOLVED" |
-| 6.15 | 11:04 | "Science is still working on it." | Stella and Kiki go back to work at microscopes | all: happy | none |
-
-## Section 7. The second punch (11:10 to 11:59)
-
-| # | Time | Voice-over cue | Visual | Cast and expression | On-screen text |
-|---|---|---|---|---|---|
-| 7.1 | 11:10 | "a footnote" | A tiny footnote line at the bottom of a page, labelled 536 | none | none |
-| 7.2 | 11:15 | "second eruption... 540... 547" | Timeline Ribbon with three volcano icons at 536, 540, 547; a temperature line drops at each before it can rise | Ollie: shocked | "536, 540, 547?" (547 with "possibly") |
-| 7.3 | 11:27 | "close to fifteen years" | The line stays low across a 15-year bracket | none | "Cold summers for nearly 15 years" |
-| 7.4 | 11:33 | "oceans and sea ice... quiet Sun... 660" | Three small icons join the volcano: wave, ice floe, sleepy Sun disc (no face, just paler). Bracket stretches to 660 | Kiki: thinking | "Late Antique Little Ice Age, 536 to about 660" + "debated" |
-| 7.5 | 11:47 | "imagine being a kid in 536" | Kiki and Bo as kids (scaled down) in woolly hats under the dim Sun, growing a little taller across three quick shots, Sun still dim | Kiki, Bo: sad | none |
-| 7.6 | 11:55 | "things got worse" | Music drops; screen darkens one step | Ollie: worried | none |
-
-## Section 8. Then came the plague (11:59 to 13:45)
-
-| # | Time | Voice-over cue | Visual | Cast and expression | On-screen text |
-|---|---|---|---|---|---|
-| 8.1 | 11:59 | "Pelusium... 541" | Map: a red dot at Pelusium in Egypt | none | "Pelusium, Egypt, about 541" |
-| 8.2 | 12:06 | "reached Constantinople" | Red dots spread along sea routes (simple ship icons) to Constantinople | none | "Constantinople, spring 542" |
-| 8.3 | 12:12 | "Procopius was there again" | Reggie (Procopius) returns with a scroll | Reggie: worried | Label "Procopius" |
-| 8.4 | 12:16 | "fever, swellings... places to bury" | Kept gentle: a thermometer icon, a simple medical chart with swelling locations marked as dots on an outline, a "FULL" sign on a gate | Reggie: sad | Source tag "Wars II.22-23" |
-| 8.5 | 12:26 | "ten thousand people or more" | Counter climbs to 10,000 with a hedge tag | Tess: thinking | "His estimate; probably exaggerated" |
-| 8.6 | 12:33 | "thanks to DNA" | Stella in lab coat at a sequencer; a DNA helix in Paper and Flamingo | Stella: excited | "Yersinia pestis" |
-| 8.7 | 12:43 | "Britain to Spain to Germany" | Map pins: Britain, France, Germany, Spain | none | Source tag "Keller et al. 2019" |
-| 8.8 | 12:50 | "same kind of germ... Black Death" | A germ icon with a label, and a little arrow to "Black Death, 1300s" | none | "Same species, later Black Death" |
-| 8.9 | 12:57 | "541 to around 750" | Timeline: waves of red bumps from 541 to 750 | Ollie: shocked | "First plague pandemic, 541 to about 750" |
-| 8.10 | 13:05 | "did the cold cause the plague?" | Two cards with a dotted arrow between them: COLD ⇢ PLAGUE, with a question mark on the arrow | Tess: thinking | "Hold on!" |
-| 8.11 | 13:12 | "failed harvests and hunger..." | Empty grain jar beside the dotted arrow | Bo: sad | Hedge tag "hypothesis" |
-| 8.12 | 13:20 | "nobody has proven" | The arrow stays dotted; Tess stamps "NOT PROVEN" | Tess stamps | "NOT PROVEN" |
-| 8.13 | 13:23 | "a third to half... 2019 study" | Two pie charts: "Older estimates: 1/3 to 1/2" and "2019 study: much less damage found". Small icons: pollen, coin, grave marker (simple), scroll | Kiki with clipboard: thinking | Hedge tag "debated" |
-| 8.14 | 13:38 | "cold summers, failed harvests and a brand-new pandemic" | Three cards slam onto the Evidence Board in a row | Ollie: worried | Three card titles |
-
-## Section 9. Ripples across the world (13:45 to 15:04)
-
-| # | Time | Voice-over cue | Visual | Cast and expression | On-screen text |
-|---|---|---|---|---|---|
-| 9.1 | 13:45 | "shake whole societies" | A simple map with empire areas as flat colour blobs, gently shaking | none | none |
-| 9.2 | 13:50 | "one extra pressure, among many..." | A list builds, each item with a small icon on the map: Eastern Roman Empire, Sasanian Empire, Asian steppe, Arabian Peninsula, Slavic-speaking peoples, China | Kiki: thinking | Hedge tag "possible link, not proven" |
-| 9.3 | 14:12 | "not to blame everything on the weather" | Tess slides in: "Hold on!" A weather icon has a sticky note: "Not the only cause" | Tess: thinking | Source tag "Toohey et al. 2016" |
-| 9.4 | 14:23 | "Empires rise and fall for lots of reasons" | A cluster of cause icons around one empire: money, war, politics, disease, weather | Ollie: neutral | none |
-| 9.5 | 14:28 | "Scandinavia" | Dim overlay back on. Snowy northern landscape, a small empty farmhouse with no smoke from the chimney | Ollie: worried | "Scandinavia" |
-| 9.6 | 14:36 | "abandoned settlements and people on the move" | Footprints in snow lead away from the farm | none | Source tag "Gräslund and Price 2012" |
-| 9.7 | 14:43 | "Fimbulwinter" | Storybook frame: three snow-covered panels in a row labelled Winter, Winter, Winter, no summer panel between | Reggie as storyteller with a book: thinking | "Fimbulwinter" + hedge tag "speculation" |
-| 9.8 | 14:57 | "turning into legend" | The storybook closes; the dim Sun reflects on the cover | Ollie: amazed | none |
-
-## Section 10. A clue from the 640s (15:04 to 15:46)
-
-| # | Time | Voice-over cue | Visual | Cast and expression | On-screen text |
-|---|---|---|---|---|---|
-| 10.1 | 15:04 | "start to turn around" | Dim overlay fades out slowly across this section (the "dawn" moment) | none | none |
-| 10.2 | 15:09 | "pollution... lead... 640" | Back to the Alpine ice core. A lead line graph climbs sharply at 640 | Stella: amazed | "Lead pollution rises, about 640" |
-| 10.3 | 15:18 | "Lead is released when silver ore is smelted" | Simple furnace icon; ore goes in, silver bar and a small grey puff (lead) come out | none | none |
-| 10.4 | 15:24 | "gold to silver... 660" | A gold coin flips and becomes a silver coin | Bo: happy | "Gold → silver coins, about 640 to 660" |
-| 10.5 | 15:32 | "busy enough to need new money" | Coins multiply into a little market scene: Kiki and Bo trading | Kiki, Bo: happy | Hedge tag "interpretation" |
-| 10.6 | 15:42 | "Even ancient pollution tells a story" | Ollie pins a coin onto the Evidence Board | Ollie: happy | none |
-
-## Section 11. Could it happen again? (15:46 to 16:53)
-
-| # | Time | Voice-over cue | Visual | Cast and expression | On-screen text |
-|---|---|---|---|---|---|
-| 11.1 | 15:46 | "could this happen today?" | Modern skyline silhouette, satellite icon drifting | Ollie: worried | "Could it happen again?" |
-| 11.2 | 15:52 | "1815... Tambora" | Map pin on Indonesia; volcano erupts | none | "Mount Tambora, 1815" |
-| 11.3 | 15:58 | "more than seventy thousand" | Counter; muted, respectful | Reggie: sad | "70,000+ died nearby" + source tag "USGS" |
-| 11.4 | 16:04 | "1816... year without a summer" | Calendar page "1816"; frost on a New England-style barn | none | "1816: the year without a summer" |
-| 11.5 | 16:12 | "in Ireland alone..." | Map pin on Ireland | none | "40,000+ deaths from famine and disease" |
-| 11.6 | 16:19 | "one in six chance" | A six-sided die (dots, no face) rolls; one side lights up | Tess: shocked | "About 1 in 6 chance this century" + "estimate" |
-| 11.7 | 16:28 | "the good news" | Split: 536 side (scroll, grain jar) vs today side (satellite, ship, weather chart) | Ollie: happy | "536 vs today" |
-| 11.8 | 16:38 | "woefully underprepared" | Quote card | Stella: worried | Quote + "Cassidy and Mani, Nature 2022" |
-| 11.9 | 16:46 | "a warning label from the past" | A warning label sticker slaps onto the "536" title card | Ollie: thinking | "WARNING LABEL" |
-
-## Section 12. Outro (16:53 to 17:39)
-
-| # | Time | Voice-over cue | Visual | Cast and expression | On-screen text |
-|---|---|---|---|---|---|
-| 12.1 | 16:53 | "recap the case" | Full Evidence Board, camera pans card by card: WITNESSES, TREES, ICE, GLASS, SECOND ERUPTION, PLAGUE | Ollie with magnifying glass: happy | Card titles |
-| 12.2 | 17:10 | "the culprit? Possibly several volcanoes" | Camera stops on the WHO card: "UNSOLVED", with three faint volcano outlines | Ollie: thinking | "Case still open" |
-| 12.3 | 17:16 | "what would you do first?" | All six stand in a row under a dim Sun, each holding a different idea prop (grain jar, warm hat, map, scroll, candle, notebook) | all: thinking, then excited | "What would YOU do?" |
-| 12.4 | 17:26 | "Tell us in the comments" | Comment-bubble icon bounces | all: happy | none |
-| 12.5 | 17:31 | "Keep asking." | The dim Sun brightens to full Lemon; everyone waves. End card | all: excited | Channel logo, "Keep asking." |
+`x011_sun` (normal/dim), `x011_scroll`, `x011_magnifier`, `x011_stamp`, `x011_board`, `x011_card`, `x011_map`, `x011_timeline`, `x011_icecore` (layered cylinder with a glowing band), `x011_drill`, `x011_treering` (rings draw outward), `x011_oak`, `x011_wheat` (green/gold), `x011_grainjar` (level animates), `x011_volcano` (3 sizes, plume), `x011_haze` (dot layer), `x011_sunbeam` (arrows that bounce), `x011_glass` (shards, 3 colours), `x011_comet`, `x011_scale` (balance), `x011_germ`, `x011_thermo`, `x011_coin` (gold flips to silver), `x011_furnace`, `x011_book`, `x011_die`, `x011_calendar`, `x011_lineup` (height-line wall), `x011_satellite`. Costumes: tunic, toga drape, straw hat, lab coat (reuse shared if present).
 
 ---
 
-## Pacing check
+## 1. Hook (S01 to S06)
 
-| Section | Length | Shots | Average shot |
-|---|---|---|---|
-| 0 Cold open | 1:18 | 11 | 7 s |
-| 1 Witnesses | 2:14 | 15 | 9 s |
-| 2 Myth check | 1:03 | 7 | 9 s |
-| 3 The cold | 1:23 | 11 | 8 s |
-| 4 Trees | 1:01 | 7 | 9 s |
-| 5 Ice | 2:11 | 15 | 9 s |
-| 6 Whodunit | 2:00 | 15 | 8 s |
-| 7 Second punch | 0:49 | 6 | 8 s |
-| 8 Plague | 1:46 | 14 | 8 s |
-| 9 Ripples | 1:19 | 8 | 10 s |
-| 10 640s | 0:42 | 6 | 7 s |
-| 11 Today | 1:07 | 9 | 7 s |
-| 12 Outro | 0:46 | 5 | 9 s |
-| **Total** | **17:39** | **129** | **8 s** |
+| Scene | Cue | Acted picture | Cast and entrance | Leaves into next |
+|---|---|---|---|---|
+| S01 | "steps outside" | A simple door frame stands at left; Ollie opens it and steps out into a navy field, stretching | Ollie walks out through the door (motivated) | Door slides off left; Ollie stays |
+| S02 | "wrong", "Moon", "shadow" | Sun rises top-right, dim look eases in on "wrong". Ollie shades his eyes, lowers his hand and stares. A Moon outline glides next to the Sun and matches it on "Moon". His ground shadow fades from 75% to 15% on "shadow" | Ollie: neutral to confused | Moon outline glides away |
+| S03 | "tomorrow", "next month", "about a year" | A calendar beside Ollie flips one page on "tomorrow", then months riffle on "next month", landing on a 12-page stack on "about a year". Ollie sits down on the grass | Ollie: confused to worried | Calendar morphs into a big "536" |
+| S04 | "536", "Italy", "China", "failure of bread" | "536" in Fredoka shrinks to a corner label; the map unrolls under it. Pins drop on Italy and Constantinople (scroll icons), China (snowflake falls on a tiny field on "snow"), Ireland. On "failure of bread" an empty basket tips over and the words write in | none on stage (Ollie peeks in from the map's right edge on "Ireland") | Map pins fold into one pin, which grows into a quote frame |
+| S05 | "worst year" | Quote card writes in word by word. Ollie, now with a small name tag "Michael McCormick, historian" and a book under his arm, nods on "worst year" | Ollie walks to the quote from the right | Name tag peels off Ollie; quote frame morphs into the Evidence Board |
+| S06 | "detectives", "letters", "trees", "ice" | Evidence Board, empty with a big "?". Ollie pulls a magnifying glass from behind his back on "detectives". Three blank cards pin themselves on "letters", "trees", "ice" with tiny icons | Ollie: thinking to excited | Board stays (carried); cards fade one by one |
 
-No shot is held longer than about 15 seconds without a new movement, so the picture always changes. The video has a myth check or a "Hold on!" roughly every 3 to 4 minutes (2:14, 3:40, 9:35, 13:05, 14:12) to reset attention.
+## 2. The Witnesses (S07 to S18)
+
+| Scene | Cue | Acted picture | Cast and entrance | Leaves into next |
+|---|---|---|---|---|
+| S07 | "witnesses" | Ollie pins a card WITNESSES on the board | Ollie (carried) | Board slides left and shrinks to a corner |
+| S08 | "Procopius", "Constantinople" | A road of little marching flags (the army as flags, not soldiers) crosses the stage; Reggie walks with them in a tunic, scroll under arm. Name tag "Procopius (6th century historian)" swings on. Map inset: Eastern Roman Empire tints Grape, a pin on Constantinople | Reggie walks in from the left with the flags | Flags march off right |
+| S09 | "tenth year", "536" | A counter ticks 527 to 536 in fixed-width digits above Reggie's head on "tenth year", lands on "536" | Reggie: neutral, looks up at it | Counter shrinks into a corner label |
+| S10 | "without brightness", "eclipse" | Reggie unrolls the scroll; the quote writes in. The Sun behind him dims further on "without brightness"; a soft eclipse disc slides partly across on "eclipse" and away | Reggie: worried | Scroll rolls back up |
+| S11 | "movie trailer", "death" | Letterbox bars slide in; the quote appears in trailer type. Reggie's eyes go wide | Reggie: shocked | Bars slide out; Reggie walks off left |
+| S12 | "exaggerate", "Cassiodorus" | Tess peeks in from the right edge with one eyebrow up on "exaggerate". Then Bo walks in from the right in a toga drape to a writing desk; tag "Cassiodorus (Roman official in Italy)". Map inset: Italy | Tess peeks and slips back out; Bo walks in | Desk stays |
+| S13 | "bluish", "no shadows", "summer without heat" | Bo looks out a window: dim bluish Sun. His shadow is a thin wisp on "no shadows". Three small panels slide up one by one on each phrase: winter with no storm cloud, spring bud that won't open, summer Sun with a thermometer stuck low | Bo: confused | Panels slide down one by one |
+| S14 | "Frost", "stored food", "same strange Sun" | Golden wheat in a window box gets a frost coat on "Frost". Bo opens a grain jar and pours bowls on "stored food". Split: Reggie walks back in on the left, both look up at the same Sun on "same strange Sun" | Reggie walks in from the left | Both walk off their sides |
+| S15 | "China", "yellow dust" | Map glides back and pans east; frost and hail icons settle on China; yellow dots drift down on "yellow dust" | none | Map pans west |
+| S16 | "Ireland", "539" | Map settles on Ireland; an old book opens; "failure of bread" glows; a second book stacks on it showing "536 to 539" | none | Books stack and close |
+| S17 | "eighteen months", "fruit" | A thicker book labelled "Michael the Syrian, 1100s" opens: a dim Sun and a small clock showing a few hours; a hard green apple on "fruit" | none | Books glide to the four map pins |
+| S18 | "pattern" | Map zooms out; Flamingo string joins the four pins. The string pattern lifts off the map and lands on the Evidence Board as the WITNESSES card | Ollie walks in from the right, amazed | Board carried |
+
+## 3. Dimmed, Not Dark (S19 to S23)
+
+| Scene | Cue | Acted picture | Cast and entrance | Leaves into next |
+|---|---|---|---|---|
+| S19 | "completely dark", "Tess" | A phone frame shows a generic headline (no real outlet): "SKY WENT BLACK FOR 18 MONTHS!" with a Myth badge. Tess walks in from the right, hand up, bubble "Hold on!" on "Tess" | Tess walks in | Phone slides away |
+| S20 | "switch off", "dimmed", "veil" | Two skies side by side: left fully black labelled "Pitch black", right the dim Sun labelled "Dimmed". Tess crosses out the left on "switch off"; a thin veil slides over a bright Sun on "veil" | Tess: thinking | Left sky folds away |
+| S21 | "wildfire smoke", "doesn't blow away" | Flat smoke bands drift across the Sun; a little wind icon puffs but the bands stay | Tess: worried | Smoke bands thin into a bar |
+| S22 | "this whole year", "centuries later", "a year and a half" | The bar becomes two bars: "1 year (eyewitness)" and "18 months (written centuries later)". They merge into a shaded range on "a year and a half"; Tess stamps CHECKED: "About 1 to 1.5 years" | Tess stamps | Range bar morphs into a Sun icon |
+| S23 | "sunlight", "plants", "people" | Chain builds left to right on each word: Sun → wheat → bread → Ollie eating (Ollie walks in from the right with a bread roll) | Ollie walks in; Tess walks off left | Wheat carried |
+
+## 4. A Summer Without Heat (S24 to S30)
+
+| Scene | Cue | Acted picture | Cast and entrance | Leaves into next |
+|---|---|---|---|---|
+| S24 | "colder" | The wheat stands in a field; a big thermometer grows up out of the ground beside it; its line drops on "colder" | Ollie (carried) shivers | Thermometer carried |
+| S25 | "one and a half to two and a half", "jacket" | A bracket on the thermometer with "-1.5 to -2.5 °C, Europe, summer 536" and an Estimate badge. Ollie swaps a light jacket for a puffy one on "jacket", then shrugs | Ollie: confused | Jacket falls off; thermometer shrinks |
+| S26 | "whole summer", "green", "hard", "fails" | A row of 90 small day squares cools one by one; wheat grows but stays green on "green"; apples stay small on "hard"; the field greys on "fails" | Ollie: worried | Field shrinks into a hemisphere |
+| S27 | "more than two degrees", "two thousand three hundred" | A flat Northern Hemisphere disc tints Cobalt; Stella, with a tablet, walks in from the right; Estimate badge. Then a bar chart of decades: one bar drops far below the rest on "two thousand three hundred" | Stella walks in | Stella walks off; chart folds away |
+| S28 | "farmer", "daughter", "supermarket", "grow" | A small hut and field. Bo walks out of the hut in a straw hat on "farmer"; Kiki follows on "daughter". A shop icon appears and gets crossed out on "supermarket"; Bo pats the soil on "grow" | Bo and Kiki walk out of the hut | Hut stays |
+| S29 | "stored grain", "not better" | Bo opens the grain jar; its level drops. A calendar flips 536 to 537 on "not better"; the Sun stays dim; Kiki leans on Bo | Bo: sad, Kiki: worried | Grain jar morphs into a "?" |
+| S30 | "What could dim the Sun" | The "?" lifts up to the Sun; Ollie walks in with the magnifying glass and squints at it | Ollie walks in from the left | "?" glides to the Evidence Board corner |
+
+## 5. The Trees Remember (S31 to S34)
+
+| Scene | Cue | Acted picture | Cast and entrance | Leaves into next |
+|---|---|---|---|---|
+| S31 | "spooky omen", "went cold", "Trees" | An old book closes with a flat dust puff; a "Case closed?" stamp hovers on "went cold". On "Trees" an oak grows up through the frame | Ollie: sad, then amazed | Oak carried |
+| S32 | "tree ring scientist", "wide", "thin" | Kiki walks out from behind the oak with a clipboard; the trunk turns into a ring slice; a wide ring draws with a sun icon on "wide", a thin ring with a snowflake on "thin" | Kiki peeks from behind the oak | Slice carried |
+| S33 | "year by year", "screaming", "542" | Rings draw outward fast with year ticks; the 536 ring is a hairline, zoom in on "screaming"; a smaller dip at 542 | Kiki: shocked | Slice glides to a map |
+| S34 | "Alps", "Central Asia", "don't exaggerate", "who did it" | Ring icons pop softly onto the Alps and Central Asia. Kiki pins a TREES card next to WITNESSES. On "who did it" a silhouette card with a "?" pins itself | Kiki, Ollie happy; Ollie walks in from the right | Silhouette card grows into a snowy plateau |
+
+## 6. The Ice Remembers (S35 to S45)
+
+| Scene | Cue | Acted picture | Cast and entrance | Leaves into next |
+|---|---|---|---|---|
+| S35 | "time machine", "ice", "Stella" | Dim look lifts. A snowy plateau; an ice drill rises up; Stella walks in from the right in a lab coat and beanie on "Stella" and pats the drill | Stella walks in | Drill carried |
+| S36 | "never melts", "squashed", "Drill down" | Cut-away of the ground: snow layers stack year by year and press into thin ice bands on "squashed"; the drill spins down and pulls up a long core on "Drill down" | Stella: excited | Core glides horizontal like a ruler |
+| S37 | "Dust", "Pollution", "Sulfur" | Tiny icons appear inside the core on each word; one band glows Lemon with "S" on "Sulfur" | Stella: amazed | Band lifts out and becomes a plume |
+| S38 | "erupts", "far above the weather", "droplets" | A volcano rises from the horizon, erupts; the plume climbs past a cloud line to a labelled band "upper atmosphere"; the plume breaks into dots on "droplets" | Ollie walks in at bottom right, watching | Dots spread into a haze layer |
+| S39 | "bounces", "pale", "cools" | Sunbeam arrows hit the haze; most bounce back up on "bounces"; the Sun dims on "pale"; the ground tint cools to blue on "cools"; Ollie shivers | Ollie: worried | Haze dots fall |
+| S40 | "fall out", "fingerprint" | Dots drift down onto an ice sheet; a new layer forms with a Lemon band on "fingerprint" | none | Layer becomes the timeline ribbon |
+| S41 | "529", "near miss" | Timeline ribbon: a sulfur marker at 529 and a witness marker at 536 with a gap arrow between | Ollie: confused | Ribbon carried |
+| S42 | "Michael Sigl", "774", "same time" | Stella walks back in wearing a tag "Michael Sigl, ice scientist (team leader)". A starburst crosses the sky on "774" and leaves a mark on a tree-ring slice and an ice core at once (dotted line between) on "same time" | Stella walks in; Kiki peeks from the right with the slice | Kiki and Stella high-five |
+| S43 | "drifted", "536", "crime scene" | The core slides sideways until its 774 mark meets the tree's; the sulfur marker slides 529 → 536 and clicks onto the witness marker. Stella pins ICE on the board on "crime scene" | Stella, Kiki: excited | Ribbon carried |
+| S44 | "540", "fifteen of the sixteen" | A second sulfur marker drops at 540. Then a grid of 16 snowflake squares; 15 light up with a tiny volcano on "fifteen" | Stella: amazed | Grid folds into the board |
+| S45 | "Swiss Alps", "glass", "Volcanoes", "which volcano" | Map pin on the Swiss Alps; zoom into ice; tiny glass shards glint (flat Paper shapes). Board card "WEAPON: VOLCANO" on "Volcanoes". Ollie taps the "?" on "which volcano" | Ollie walks in from the left | Board morphs into a police-lineup wall |
+
+## 7. The Suspects (S46 to S52)
+
+| Scene | Cue | Acted picture | Cast and entrance | Leaves into next |
+|---|---|---|---|---|
+| S46 | "suspect keeps changing" | Lineup wall with height lines and three empty spots; Ollie paces in front with the magnifier | Ollie (carried) | Spot 1 lights |
+| S47 | "Iceland", "close to Europe", "headlines" | A volcano slides into spot 1 on a little cart, tag "ICELAND (2018)". Map inset: Iceland next to Europe. A generic headline card "ICELAND VOLCANO BLAMED" | none new | Map inset closes |
+| S48 | "moved again", "did not match" | Tess walks in from the right, "Hold on!". Stella walks in from the left with two glass shards under a magnifier; the shards turn to show they do not line up on "did not match". Tess stamps NOT A MATCH on Iceland, which rolls out | Tess and Stella walk in | Shards carried |
+| S49 | "three", "Alaska", "eastern California", "not confirmed" | Shards sort into three coloured piles on "three"; map: dashed (not solid) pins in Alaska and eastern California; "Not confirmed" badge | Stella: amazed | Piles glide to spot 2 |
+| S50 | "Ilopango", "431", "dismissed" | Volcano rolls into spot 2, tag "ILOPANGO, El Salvador (for 540?)". The timeline ribbon zooms out under it; its marker slides to 431 far left of 540 on "431". Tess stamps DISMISSED | Tess stamps | Volcano rolls out |
+| S51 | "comet", "fun idea", "much stronger" | A small comet streaks into spot 3. A balance scale: the comet on one pan, stacked cards ICE + GLASS + TREES on the other; the scale tips slowly to the cards on "much stronger" | Ollie: thinking | Scale folds into the board |
+| S52 | "in the north", "tropics", "Still unknown", "still working" | The board recaps: "536: north, outside the tropics, maybe several eruptions", "540: probably tropical". The silhouette card flips to "UNSOLVED" on "Still unknown". Stella and Kiki go back to microscopes on "still working" | Stella and Kiki walk off to the microscopes at the edges | Board carried |
+
+## 8. The Second Punch (S53 to S55)
+
+| Scene | Cue | Acted picture | Cast and entrance | Leaves into next |
+|---|---|---|---|---|
+| S53 | "footnote", "540", "547", "bounce back" | The board shrinks to a tiny footnote line labelled 536 on "footnote". The timeline returns: volcano icons at 536, 540, 547 (the last with a "possibly" badge); a temperature line drops at each one before it can recover | Ollie: shocked | Line carried |
+| S54 | "fifteen years", "660", "Late Antique Little Ice Age", "agrees" | The line stays low across a 15-year bracket; three small icons join (wave, ice floe, a paler Sun); the bracket stretches to 660 with a "debated" badge on "agrees" | Kiki walks in from the right, thinking | Bracket shrinks |
+| S55 | "kid", "worse" | Kiki and Bo as small kids in woolly hats under the dim Sun, growing a little taller over three slow dissolves of the background only; on "worse" the music drops and the scene darkens one step | Bo walks in beside Kiki | Kids walk off; the Sun glides into a map |
+
+## 9. Then Came the Plague (S56 to S61)
+
+| Scene | Cue | Acted picture | Cast and entrance | Leaves into next |
+|---|---|---|---|---|
+| S56 | "Pelusium", "Constantinople" | Map: a red dot at Pelusium on "Pelusium"; small ship icons carry dots along sea routes to Constantinople on "Constantinople" | none | Constantinople pin grows into a city outline |
+| S57 | "Procopius", "fever", "buried", "ten thousand", "exaggerated" | Reggie (tag "Procopius") walks in with his scroll. A thermometer icon on "fever"; a "FULL" sign on a cemetery gate on "buried" (no bodies); a counter climbs to 10,000 on "ten thousand"; "His estimate" badge on "exaggerated" | Reggie walks in from the left | Counter morphs into a DNA helix |
+| S58 | "DNA", "Yersinia pestis", "Britain to Spain to Germany" | Stella at a sequencer, the helix spins slowly; the germ (faceless) appears labelled *Yersinia pestis*; pins on Britain, Spain, Germany on each name | Stella walks in from the right | Germ carried |
+| S59 | "Black Death", "two hundred years", "750" | An arrow from the germ to a label "Black Death, 1300s"; the timeline shows wave bumps from 541 to 750 | Ollie: shocked (walks in) | Timeline carried |
+| S60 | "slow down", "hunger", "proven" | Tess walks in: "Hold on!". Two cards COLD ⇢ PLAGUE with a dotted arrow; an empty grain jar beside it on "hunger"; Tess stamps NOT PROVEN on "proven" | Tess walks in | Cards carried |
+| S61 | "a third to half", "2019 study", "arguing" | Two bars: "Older books: 1/3 to 1/2" and "2019 study: much less damage found" with small icons (pollen, coin, simple grave marker, scroll); "debated" badge on "arguing". Board pins PLAGUE | Kiki with clipboard walks in | Board carried |
+
+## 10. Ripples Across the World (S62 to S67)
+
+| Scene | Cue | Acted picture | Cast and entrance | Leaves into next |
+|---|---|---|---|---|
+| S62 | "shake", "one extra pressure" | Map with empires as flat colour blobs that tremble gently on "shake"; one small weight icon presses down on "one extra pressure" | none | Map carried |
+| S63 | each list item, "not proven" | Each item lights its place on the map as it is said: Eastern Roman Empire, Sasanian Empire, Asian steppe, Arabian Peninsula, Slavic-speaking lands, China. "Possible link" badge on "not proven" | Kiki points | Map carried |
+| S64 | "blame", "lots of reasons" | Tess walks in: a weather icon gets a sticky note "not the only cause"; a cluster of cause icons (money, war, politics, disease, weather) circles one empire on "lots of reasons" | Tess walks in | Map pans north |
+| S65 | "Scandinavia", "abandoned", "on the move" | Dim look back on. A snowy northern farm with no chimney smoke; footprints walk away from it on "on the move" | Ollie walks in from the left, worried | Footprints carried |
+| S66 | "Fimbulwinter", "three winters", "only an idea" | Reggie as a storyteller opens a storybook: three snowy panels labelled Winter, Winter, Winter, no summer panel between; "idea" badge on "only an idea" | Reggie walks in with the book | Book closes into a coin |
+| S67 | "640", "silver", "gold to silver", "busier" | Dim look begins to lift. The Alpine ice core returns; a lead line climbs at 640. A small furnace: ore in, silver bar and grey puff out on "silver". A gold coin flips to silver on "gold to silver". Coins multiply into a tiny market where Bo and Kiki trade on "busier" | Stella walks in to the core; Bo and Kiki walk in to the market | Coin carried |
+
+## 11. Could It Happen Again? (S68 to S73)
+
+| Scene | Cue | Acted picture | Cast and entrance | Leaves into next |
+|---|---|---|---|---|
+| S68 | "today" | The coin morphs into a modern globe with a satellite drifting around it | Ollie walks in, worried | Globe turns to Indonesia |
+| S69 | "Tambora", "seventy thousand" | A volcano erupts on an island; a counter "70,000+" on "seventy thousand" (muted, respectful) | Ollie: sad | Plume becomes a calendar |
+| S70 | "1816", "frosts", "Ireland" | Calendar "1816: the year without a summer"; frost creeps over a barn on "frosts"; a map pin on Ireland "40,000+" on "Ireland" | none | Calendar becomes a die |
+| S71 | "one in six" | A six-sided die (dots, no face) tumbles slowly and settles with one side lit; "estimate" badge | Tess walks in, shocked | Die carried |
+| S72 | "good news", "measure", "move food", "woefully underprepared" | Split: left 536 (scroll, grain jar), right today (satellite, thermometer chart, cargo ship) building item by item; then a quote card "woefully underprepared" with the source line | Stella walks in to the right side | Split closes |
+| S73 | "warning label" | A warning sticker slaps gently (ease, no bounce) onto a "536" card | Ollie: thinking | Card glides to the board |
+
+## 12. The Case So Far (S74 to S75)
+
+| Scene | Cue | Acted picture | Cast and entrance | Leaves into next |
+|---|---|---|---|---|
+| S74 | "Witnesses", "Trees", "ice", "second eruption", "plague" | The full Evidence Board; a slow pan lights each card on its word | Ollie walks along the board with the magnifier | Pan ends on the UNSOLVED card |
+| S75 | "several volcanoes", "still open" | The UNSOLVED card with three faint volcano outlines; Ollie turns to camera on "still open" | Ollie: thinking | Board recedes |
+
+## 13. Outro (S76 to S77)
+
+| Scene | Cue | Acted picture | Cast and entrance | Leaves into next |
+|---|---|---|---|---|
+| S76 | "what would you do first", "comments" | All six walk in one by one from both sides and stand in a row under the dim Sun, each holding an idea prop (grain jar, woolly hat, map, scroll, candle, notebook); a comment bubble bobs on "comments" | Cast walk in, staggered | Props lowered |
+| S77 | "salty", "Subscribe", "keep asking" | The dim Sun brightens to full Lemon (dim look lifts completely); a small preview: a wave of the Dead Sea with Ollie floating on his back on "salty". Subscribe prompt on "Subscribe"; everyone waves on "keep asking" (shared outro) | Ollie floats in on the water | End card |

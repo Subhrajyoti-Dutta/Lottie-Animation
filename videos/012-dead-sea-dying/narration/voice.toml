@@ -1,0 +1,9 @@
+# Video 012 overrides (everything else comes from tools/narrate/voice.toml).
+# Same calm pacing as video 001 (shared default for every video).
+[tts]
+rate = "-15%"
+
+[pauses]
+sentence = 0.75   # let each sentence land
+paragraph = 2.2   # each scene holds for a breath before the next
+chapter = 4.5     # room for the chapter title card

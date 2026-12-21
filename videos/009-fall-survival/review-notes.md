@@ -79,3 +79,49 @@ Checked every claim in the first draft against the source pages.
    documented "talk and die" case, and it is told factually.
 2. The outro points to the black hole video. Keep that link, or point to
    whichever video is published before this one?
+
+## v4 (2026-12-21) - rewrite to the lessons from video 001
+
+What changed and why:
+- **Format:** narration now lives in `narration/script.md` (one paragraph
+  per scene, `[scene Sxx]`, `## N. Title` chapters in Title Case). The
+  older `script.md` (draft 3) and `screenplay-v3.md` are kept for history.
+- **Length:** at 001 pacing (Edge TTS Brian, rate -15%, pauses 0.75 /
+  2.2 / 4.5) 001 ran 0.42 s per word. Draft 3 (2,916 words, 77 scenes)
+  would run about 21 minutes. Cut to about 2,520 words and 69 scenes,
+  about 18 minutes.
+- **Acted out:** the narration now names who plays whom ("Bo is playing
+  him"), and every idea has an action in the screenplay on its word.
+- **Real people:** played by cast with name tags (001 rule). Natasha
+  Richardson is now played by Kiki, gently: she sits down in the snow,
+  laughs and walks off; nothing about the injury is shown on her.
+- **Estimates:** marked "(estimate)" in the script, so the badge appears.
+- **Shared outro:** now points to the Yellowstone video (010).
+- **Haldane:** dropped the initials "J B S" (they would read badly in
+  subtitles and as speech).
+- **Facts re-checked 2026-12-21:** WHO 842,000 (2023) and CDC 41,400
+  (2023) unchanged. No other fast-changing facts in this video.
+- **Source ids** renamed R1-R27 so they never clash with scene ids S01-S69.
+
+Self-review of v4 (3 passes): facts against sources.md (no new claims
+added; every number already sourced), length and pacing, then
+picture-first check of each screenplay row (each scene has an action on
+a word, a motivated entrance, and a morph or carry-over transition).
+
+## Editorial decisions made without the user (2026-12-21)
+
+The user asked threads to decide on their own while they are away and to
+list each choice. Disclaimer: these were Claude's choices; change any of
+them on return.
+
+1. **Natasha Richardson is named and played by Kiki** (name tag, 2009).
+   Why: it is the best documented "talk and die" case, the facts are
+   from the medical examiner via ABC News and Scientific American, and
+   the 001 rule says real people are played by cast. It is told
+   respectfully: no fall impact, no injury shown on her, calm music, no
+   sound effects. Alternative if the user prefers: anonymise to "a
+   45-year-old on a beginners' ski slope".
+2. **Outro points to video 010 (Yellowstone)**, the next video in the
+   backlog order.
+3. **Title pick:** "Why You Could Survive the Worst Fall, but Die From a
+   Tiny One" (matches the approved topic list; honest to the content).

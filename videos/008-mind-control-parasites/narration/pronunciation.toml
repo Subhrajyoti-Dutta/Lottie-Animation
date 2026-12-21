@@ -1,0 +1,25 @@
+# Video 008 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
+# is loaded too; entries here win. Subtitles keep the real spelling.
+# Lowercase hyphen respellings only (capital syllables get spelled out).
+reviewed = ["Ollie", "Kiki", "Tess", "Stella", "Reggie", "Lafferty", "Morris", "Hughes", "Hoover", "Dawkins", "Oxford", "Yellowstone", "Kenya", "hairworm", "killifish"]
+
+[words]
+# Fungus genus (Greek: ophis + cordyceps)
+"Ophiocordyceps" = "oh-fee-oh-kor-dih-seps"
+# Overrides the shared entry, which uses capital syllables.
+"Toxoplasma" = "tox-oh-plaz-muh"
+"gondii" = "gon-dee-eye"
+# People, in their own language
+"Fleur Ponton" = "flur pon-tohn"
+"Ponton" = "pon-tohn"
+"Libersat" = "lee-bair-saht"
+"Berdoy" = "bur-doy"
+"Kimo" = "kee-mo"
+# Places
+"Dunedin" = "duh-nee-din"
+"Maasai Mara" = "mah-sigh mah-rah"
+"Gabon" = "gah-bohn"
+# Terms
+"phenotype" = "fee-no-type"
+"moulting" = "molting"
+"3D" = "three D"

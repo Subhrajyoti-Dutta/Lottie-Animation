@@ -1,6 +1,6 @@
 # 003: Sources and calculations
 
-Every factual claim in `script.md` carries a tag. `[S#]` is a published
+Every factual claim in `narration/script.md` (and the older draft `script.md`) carries a tag. `[S#]` is a published
 source. `[C#]` is our own calculation, shown in full below so anyone can check
 it. All links were checked on 2026-12-20.
 
@@ -29,6 +29,7 @@ it. All links were checked on 2026-12-20.
 | S19 | Gaia DR2 searched 7.2 million stars; Gliese 710 will very likely pass closer than about 17,000 AU; about 20 encounters within 1 parsec per million years | Bailer-Jones et al. (2018), "New stellar encounters discovered in the second Gaia data release", A&A 616, A37: https://arxiv.org/abs/1805.07581 |
 | S20 | The core collapses in less than a second; electrons combine with protons to make neutrons | NASA Chandra X-ray Center, "Stellar Evolution: Supernova": https://chandra.harvard.edu/edu/formal/stellar_ev/story/index11.html |
 | S21 | Sun's luminosity is 3.828 × 10^26 W | NASA NSSDC, "Sun Fact Sheet": https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html |
+| S22 | Jocelyn Bell, a 24-year-old Cambridge PhD student, found the first pulsar in 1967; pulses about 1.33 s apart; labelled LGM ("little green men") as a joke | University of Cambridge, "Journeys of discovery: pulsars": https://www.cam.ac.uk/stories/journeysofdiscovery-pulsars |
 
 ## Our calculations
 

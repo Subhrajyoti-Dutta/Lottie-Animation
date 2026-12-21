@@ -1,0 +1,37 @@
+# Video 013 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
+# is loaded too; entries here win. Subtitles keep the real spelling.
+# Lowercase hyphen respellings only (Brian spells capital syllables as letters).
+reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Coolidge", "Reno", "Nevada", "Peoria", "Illinois", "Netflix", "Steffanie", "Patterson", "Oxford"]
+
+[words]
+# Bacteria (Latin names, standard English medical pronunciation)
+"Staphylococcus aureus" = "staff-ill-oh-cock-us or-ee-us"
+"Klebsiella pneumoniae" = "kleb-see-el-uh new-moh-nee-eye"
+"Klebsiella" = "kleb-see-el-uh"
+"Acinetobacter baumannii" = "uh-sin-ee-toe-back-ter baw-man-ee-eye"
+"Acinetobacter" = "uh-sin-ee-toe-back-ter"
+"E. coli" = "ee coal-eye"
+"MRSA" = "mer-suh"
+# Drugs
+"prophylaxis" = "pro-fuh-lak-sis"
+"methicillin" = "meth-uh-sill-in"
+"colistin" = "koh-liss-tin"
+"plazomicin" = "plaz-oh-my-sin"
+"halicin" = "hal-uh-sin"
+"zosurabalpin" = "zo-sur-uh-bal-pin"
+"gepotidacin" = "jeh-poe-tih-day-sin"
+"zoliflodacin" = "zo-lih-flo-day-sin"
+# Medicine words (British spellings Brian may misread)
+"puerperal" = "pyoo-er-per-ul"
+"caesarean" = "suh-zair-ee-un"
+"diarrhoea" = "dye-uh-ree-uh"
+"diphtheria" = "dif-theer-ee-uh"
+"rheumatic" = "roo-mat-ik"
+# People and companies (their own language)
+"Achaogen" = "uh-kay-oh-jen"
+"Strathdee" = "strath-dee"
+"Ernst" = "airnst"
+"Florey" = "flor-ee"
+# The film "2001" and its computer HAL
+"the film 2001" = "the film two thousand and one"
+"HAL" = "hal"

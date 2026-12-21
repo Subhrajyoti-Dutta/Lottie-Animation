@@ -1,433 +1,408 @@
-# 006 - Screenplay
+# 006 screenplay: Why your brain deletes most of your life
 
-Scene-by-scene visual plan for `script.md`. Draft 3 (after review, see
-`review-notes.md`). This becomes `scenes.json` once the pipeline exists
-(Phase 5).
+Draft 4, rewritten 2026-12-21 with `docs/production/LESSONS-FROM-001.md`.
+Goes with `narration/script.md` (scene ids match, S01 to S70). Times come
+from the narration timing, not from this file.
 
-## Ground rules for this video
+## Rules for this video
 
-- **World:** the locked navy world (grid, particles, parallax), light from the
-  top-right. No photos, no real people, no real brain images.
-- **Cast roles** (any character can play any role; these are only for this
-  video so viewers can follow along):
+- **One idea at a time, acted out.** Every scene below names the action and
+  the word it lands on (in quotes). No icon just sits there.
+- **Real people are played by cast with a name tag** (small Paper pill under
+  the character, Inter 500, "as Hermann Ebbinghaus"):
+  - Reggie: Hermann Ebbinghaus (ch 2, no hat, small notebook), Henry
+    Molaison (ch 6, no hat, cardigan-coloured scarf prop).
+  - Bo: Gert Storms (ch 2, cap), "S" (ch 6, default striped beanie).
+  - Kiki: "AJ" (ch 6).
+  - Tess and Stella: Elizabeth Loftus and John Palmer (ch 7), then Blake
+    Richards and Paul Frankland (ch 9).
+  - Ollie: himself, our everyday stand-in for the viewer, all video long.
+- **Props never get faces:** memory cards, brain, fly, mice, cars, dog,
+  doorway, diary, scanner are flat props. The dog and mice are simple
+  silhouettes with dot eyes only (no mouths, no expressions).
+- **Motif: memory cards.** Every memory is a small Paper card with a tiny
+  icon. Forgetting = the card's icon fades, then the card crumbles into
+  particles that drift up and join the background particles (never a pop).
+  The **TUESDAY card** opens the video and pays off in S66.
+- **The brain prop:** one flat Grape brain (inner shade, top-right light)
+  with an Aqua Mint seahorse-shaped glow for the hippocampus.
+- **Myths and estimates:** "MYTH" stamp (Flamingo) slides in and settles on
+  S12; "estimate" badge on S04 and S39.
+- **Entrances (motivated, never popped):** walk in from the side the
+  character comes from, peek from behind a prop, or ride in on a prop.
+  Exits walk off or carry over. Listed per scene where a character enters.
+- **Transitions:** one shape morphs into the next scene's key shape, or a
+  carry-over glides; everything else leaves one by one. The anchor for each
+  scene change is listed as "→ next".
+- **Sensitive:** Henry's surgery is shown only as two hippocampus glows
+  dimming; no hospital, no tools.
 
-| Role | Character | Why |
-|---|---|---|
-| "You", our guide through the video | **Ollie** (blue circle) | Neutral, friendly, no hat, reads as "anyone" |
-| Ebbinghaus | **Bo** (purple square) wearing the cap | Cap marks a different role from his chapter 5 part |
-| Gert Storms (diary) | **Reggie** (teal rectangle), default bobble hat | Tall and serious "scientist" silhouette |
-| Babies in the scanner, baby Ollie | **Mini cast** (all six at 50% size, no hats) | Variations of the locked cast |
-| "S", the man who couldn't forget | **Bo**, default striped beanie | Square, boxed-in feeling fits his crowded mind |
-| "AJ", the woman who remembers every day | **Kiki** (yellow kite) | Bright, energetic, girl styling |
-| Henry Molaison | **Reggie** again, hatless | Clearly a different role: no hat, calmer pose |
-| Researchers (Loftus, Radvansky, Richards and Frankland) | **Tess** and **Stella** | Two girls in "researcher" mode |
+## New props (video-only, `props.tsx`, prefix `x006_`)
 
-- **Recurring motif: memory cards.** Every memory is a small Paper-coloured
-  rounded card with a tiny icon (cake, dog, car, door). Forgetting = the card
-  fades to the grid colour and dissolves into particles. One special card,
-  **"TUESDAY"**, appears in the cold open and returns in the reveal.
-- **The brain:** one simple flat brain icon (Grape, our inner-shade style) with
-  a small Aqua Mint "seahorse" glow for the hippocampus. Reused everywhere.
-- **New assets this video needs** (all simple flat SVG, no licences needed):
-  memory card, flat brain with hippocampus, fly, mouse, scanner ring, diary,
-  doorway, car icons, broken-glass shards, star-in-mirror. Mouse and fly are
-  props in our style, not characters with faces like the cast.
-- **On-screen numbers** always show the source tag small in the corner
-  (Inter 400, Paper at 50%), for example "Murre & Dros, 2015".
-- Durations are estimates from the narration length; whisperX timing replaces
-  them later.
-
-Component names come from brief section 6: HookText, Counter, BarChart,
-LineChart, PieOrStack, ScaleCompare, MapZoom, Timeline, Comparison,
-ImageScene, Subtitles, Transitions, EndScreen.
+`x006_card` (memory card with icon slot and crumble state), `x006_brain`
+(flat brain with hippocampus glow level), `x006_curve` (forgetting curve
+that draws with points), `x006_diary`, `x006_scanner` (ring scanner),
+`x006_mouse`, `x006_fly`, `x006_synapse` (two cell blobs with bridges
+whose thickness animates), `x006_sliders` (mixer board), `x006_doorway`,
+`x006_car`, `x006_mirrorstar`, `x006_dog`, `x006_filmstrip`. Shared props
+from the catalogue are used first where they exist (Counter, BarChart,
+LineChart, Timeline, Comparison, HookText, name tag, EndScreen).
 
 ---
 
-## Chapter 0 - Cold open (0:00 to 1:18)
-
-**S01 - "Quick question" (0:00, 6 s)**
-HookText: "WHAT DID YOU DO ON A TUESDAY, 3 YEARS AGO?" builds word by word.
-Ollie pops up from the bottom right, **thinking**, finger on chin.
-
-**S02 - The pause (0:06, 4 s)**
-Silence. A calendar page labelled TUESDAY floats beside Ollie. Ollie squints at
-it, **confused**. Only the background drifts. (The stillness is the joke.)
-
-**S03 - "That day really happened" (0:10, 10 s)**
-The calendar page turns into the TUESDAY memory card. Four tiny vignettes
-flash inside it: alarm clock, bowl, two shapes chatting, Ollie laughing. Then
-the card fades to grid colour and dissolves into particles. Ollie **shocked**,
-gasp mouth.
-
-**S04 - "29,000 days" (0:20, 14 s)**
-Camera pulls back. Counter: 0 → 29,000 days, as a dot grid fills the screen
-(one dot = one day). Then most dots dim. Only a scattered handful stay bright.
-Label: "Illustration, not data". Ollie stands small at the bottom, **worried**.
-
-**S05 - Teasers (0:34, 16 s)**
-Three quick cards, 4 s each, Transitions "swipe":
-1. Bo surrounded by a storm of floating words, **shocked** (the man who
-   couldn't forget).
-2. Kiki next to a giant flipping calendar, **excited**.
-3. A small fly prop with a glowing "delete" key above it.
-Then a baby-sized Ollie (50% scale) blinking inside a soft bubble.
-
-**S06 - "Your brain is doing this on purpose" (0:50, 28 s)**
-The flat brain icon fills the centre. A big round **DELETE** button rises from
-it. Ollie walks up and presses it; a few memory cards puff away. Ollie turns
-to camera, **happy**, and shrugs: "it's fine". Title card: **WHY YOUR BRAIN
-DELETES YOUR LIFE** (Fredoka 600), then a Transition to chapter 1.
-
-## Chapter 1 - The great vanishing (1:18 to 3:44)
-
-**S07 - Ebbinghaus (1:18, 16 s)**
-Timeline marker: "1880s". Bo in his "scholar" look (cap instead of beanie,
-small Paper notebook prop) sits at a desk. Syllable tiles "DAX", "BOK",
-"YAT" drop onto the desk like letter tiles. Bo **thinking**.
-
-**S08 - Learning and relearning (1:34, 14 s)**
-Bo reads the tiles; a small repetition Counter ticks up (1, 2, 3 ... 25).
-Clock icon spins forward. Tiles fade. Bo relearns: Counter ticks to 20.
-Small caption: "Savings = effort saved when relearning (example numbers)".
-
-**S09 - The forgetting curve (1:48, 22 s)**
-LineChart draws Ebbinghaus's savings: 58% (20 min), 44% (1 h), 34% (1 day),
-21% (31 days). Each point pops with its value. Bo slides down the curve
-like a playground slide, **shocked** at the cliff, **happy** on the flat
-part.
-
-**S10 - The myth (2:10, 14 s)**
-Comparison: left card "YOU FORGET 50% IN 1 HOUR" with a red stamp "NOT QUITE".
-Right card "EFFORT SAVED WHEN RELEARNING". Ollie looks from one to the other,
-**confused**, then nods.
-
-**S11 - The 2015 repeat (2:24, 12 s)**
-MapZoom to Amsterdam (dot marker). A second, Aqua Mint curve draws over the
-first with the same cliff-then-flat shape (it ends lower at 31 days). Caption: "Murre & Dros, 2015. 70 hours
-of nonsense." Ollie **amazed**.
-
-**S12 - Real life (2:36, 6 s)**
-Ollie yawns at the syllable tiles and flicks them off screen.
-
-**S13 - The 24-year diary (2:42, 20 s)**
-Reggie as "Gert Storms" (default bobble hat). A thick diary thumps onto the
-desk; a Counter on its cover runs 0 → 24 YEARS, then "opened in 2021". He
-opens it.
-2,500 small memory cards fly out and arrange into a grid.
-
-**S14 - 64% (3:02, 16 s)**
-PieOrStack: 64% of the cards glow, 36% fade and dissolve. Caption: "Remembered
-about 64%." A small calendar icon with "Exact date: about 2%". Reggie
-**sad**, scratching his head.
-
-**S15 - Rehearsal (3:18, 26 s)**
-Highlight a few surviving cards that have tiny speech bubbles and photo icons
-attached. Caption: "Best predictor: thinking or talking about it again."
-Ollie pins one card to a cork board labelled **"COMES BACK LATER"** and winks.
-
-## Chapter 2 - The first missing chapter (3:44 to 6:29)
-
-**S16 - Rewind (3:44, 8 s)**
-Ollie walks left; the camera pans and Ollie shrinks with each step: kid size,
-toddler size, baby size (50%). Parallax layers slide.
-
-**S17 - Earliest memory (3:52, 18 s)**
-Timeline from age 0 to 10. A shaded "blank" zone from 0 to 3.5, with fog
-particles. A bright dot marks "typical first memory: 3 to 3.5". Baby Ollie
-wanders in the fog, **confused**.
-
-**S18 - The survey (4:10, 16 s)**
-Dot grid of 6,641 tiny shapes in random palette colours (crowd generator).
-39% of them light up (Counter 0 → 38.6%). A second Counter: "893 said age 1 or
-younger".
-
-**S19 - Built memories (4:26, 20 s)**
-A memory card assembles itself from pieces flying in: a photo icon, a speech
-bubble ("Mum told me..."), a small puzzle piece. It snaps together and glows
-like a real memory. Label: "Probably fictional". Stella, as the narrator's
-helper, holds up a magnifying glass and finds the seams, **thinking**.
-
-**S20 - The question (4:46, 8 s)**
-Split screen: left "Never stored?" (empty box), right "Stored, then lost?"
-(locked box). Ollie between them, **shrug**.
-
-**S21 - The Yale scanner (4:54, 22 s)**
-Timeline marker "2025". Mini cast (six baby versions) line up. One by one, a
-baby rolls into a simple ring scanner. On a screen beside it: a face icon, a
-chair icon, a beach scene icon. Caption: "26 babies, 4 months to 2 years,
-awake."
-
-**S22 - Looking longer (5:16, 22 s)**
-Comparison: the old picture and a new picture side by side. The baby's eyes
-(our pupils) drift to the old one and stay. In the brain icon the hippocampus
-glows brighter. Caption: "More hippocampus activity → looked longer later.
-Strongest after age 1." Then the "locked box" from S20 reappears and glows:
-"Still in there?" (with "researchers suspect").
-
-**S23 - Toronto mice (5:38, 14 s)**
-Timeline marker "2014". Two mouse props, one small, one big. Above each, a
-memory card. The baby mouse's card fades in "about 1 day"; the adult's lasts
-"weeks".
-
-**S24 - New neurons (5:52, 18 s)**
-Inside the brain icon: tiny sprouting branches (new neurons). Slow them down →
-card stays. Adult mouse on a running wheel → branches sprout fast → card
-fades. Then the "new roads" metaphor: a small city map where new roads draw in
-quickly and an old map pin gets lost.
-
-**S25 - Warning (6:10, 19 s)**
-Big caption "IN MICE AND OTHER RODENTS, NOT HUMANS". Tess stands beside it in
-researcher mode and wags a finger, **neutral**.
-
-## Chapter 3 - Your brain has a delete button (6:29 to 8:57)
-
-**S26 - Footprints in sand (6:29, 12 s)**
-Ollie walks across a soft sand-coloured strip (Lemon, desaturated). Footprints
-fill in slowly behind him. Caption: "Old idea: memories just wear away".
-
-**S27 - Active forgetting (6:41, 12 s)**
-The footprints are wiped by a small brush that sweeps in from off screen on its
-own. Caption: "New idea: the brain removes memories on purpose".
-
-**S28 - The fly experiment (6:53, 18 s)**
-A cute fly prop (no face like the cast, just simple dot eyes). A smell cloud
-(Grape swirl) + a small lightning bolt. The fly learns to avoid the cloud. Then
-a clock spins and the fly drifts back toward the cloud: it forgot.
-
-**S29 - Dopamine neurons (7:11, 20 s)**
-Zoom into a simple fly brain diagram: a few Lemon dots (dopamine neurons)
-dripping onto an Aqua Mint "memory centre". A hand-drawn "BLOCK" bar slides
-in. BarChart: memory score "normal" vs "blocked", the second bar twice as tall.
-Caption: "Davis lab, fruit flies".
-
-**S30 - Rac1 in mice (7:31, 16 s)**
-Mouse prop with a memory card. Timeline bar: normal card fades before 3 days.
-With "Rac1 blocked", the card stays to day 5. Caption: "Zhong lab, 2016, mice".
-
-**S31 - Default state (7:47, 14 s)**
-HookText: "FORGETTING MAY BE THE DEFAULT". Ollie **shocked** as a conveyor belt
-of memory cards rolls past; most drop into a bin; only a few get a gold
-"KEEP" stamp.
-
-**S32 - Tonight (8:01, 6 s)**
-Night falls: background dims a little, a moon rises on the right. Ollie in a
-woolly hat yawns.
-
-**S33 - Synapses shrink (8:07, 24 s)**
-Close-up of two brain cells (simple round blobs) linked by many small bridges
-(synapses). Day: bridges thicken. Night: all bridges shrink. Counter "−18%".
-Caption: "Wisconsin, 2017. 6,920 synapses in mice, 4 years of work".
-
-**S34 - Noise and signal (8:31, 26 s)**
-A sound-mixer graphic: many sliders all pushed up (noisy). During sleep every
-slider slides down by the same amount; the tall ones still stand out. Ollie
-asleep on a cloud (closed lids, small "z" particles). Then a small "1924"
-Timeline tag: two bar pairs, "forgotten after sleep" shorter than "forgotten
-after being awake". Ending caption: "DELETE THE NOISE. SAVE THE SIGNAL."
-
-## Chapter 4 - Is your brain just full? (8:57 to 10:23)
-
-**S35 - The full hard drive (8:57, 8 s)**
-The brain icon with a little red "STORAGE FULL" warning bar. Ollie taps it,
-**worried**. A big X wipes the warning away.
-
-**S36 - Salk synapses (9:05, 18 s)**
-26 small bars of different heights line up like a staircase. Caption: "About
-26 synapse sizes ≈ 4.7 bits each. Rat brain tissue, 2015."
-
-**S37 - A petabyte (9:23, 18 s)**
-ScaleCompare: one phone (128 GB) → a stack of phones that grows until it
-towers off screen. Counter: "1,000,000 GB". Small caption: "Estimate, not a
-measurement".
-
-**S38 - 3,000 pictures (9:41, 26 s)**
-Ollie sits in front of a screen as object icons flash by quickly (cup, shoe,
-key, lamp...). Counter 0 → 3,000. Test: two cups (full vs half-full); Ollie
-points to the right one. Counter "87%". Ollie **excited**, jumps.
-
-**S39 - Not about space (10:07, 16 s)**
-The TUESDAY card floats by again, still faded. Ollie looks at it, then at
-camera, **thinking**. Transition to chapter 5.
-
-## Chapter 5 - The people who can't forget (10:23 to 12:54)
-
-**S40 - Meet "S" (10:23, 16 s)**
-Timeline "1920s". Bo stands on a small stage. Stella (as Luria, notebook prop)
-reads a long list; each word becomes a tile that flies into Bo's head. Bo
-repeats it; tiles fly back out perfectly. A calendar flips "15 YEARS LATER";
-it still works.
-
-**S41 - The catch (10:39, 18 s)**
-Every word now explodes into colour splashes and small images around Bo.
-They pile up until Bo is half buried, **worried**, then **shake** motion.
-A simple sentence written at the bottom keeps getting covered.
-
-**S42 - Meet "AJ" (10:57, 18 s)**
-Timeline "2000". Kiki at a laptop sends an email (paper plane). A UC Irvine
-marker on a small MapZoom of California. Kiki's thought bubble plays a fast
-reel of memory cards that never stops.
-
-**S43 - Give her a date (11:15, 14 s)**
-A random date flips up. Instantly three cards pop out: "Tuesday", a small
-newspaper icon, a "what I did" icon. Caption: "HSAM: highly superior
-autobiographical memory". Kiki **excited**.
-
-**S44 - The twist (11:29, 20 s)**
-Kiki now faces a lab word-list test. Comparison bars: HSAM group vs everyone
-else, about the same height. Caption: "11 people tested, mostly no better on
-lab memory tests". Then a false-memory card sneaks into Kiki's deck and she
-accepts it, **happy**. Caption: "Still fooled by false-memory tricks".
-
-**S45 - Henry (11:49, 18 s)**
-Timeline "1953". Reggie, no hat, calm. The brain icon: both hippocampus glows
-switch off (shown gently, no surgery imagery). Caption: "Henry Molaison".
-
-**S46 - Permanent present (12:07, 14 s)**
-Reggie sits on a bench while the background seasons change fast behind him
-(Timeline 1953 → 2008). Memory cards approach him and bounce off. Expression
-**neutral**, calm, not tragic.
-
-**S47 - The mirror star (12:21, 20 s)**
-Reggie traces a star seen in a mirror. Day 1: wobbly line. Day 2, 3: smoother.
-Each new day, a small "?" appears above him: "Have I done this before?"
-LineChart of errors going down.
-
-**S48 - Three systems (12:41, 13 s)**
-Three labelled boxes inside the brain icon: EVENTS, FACTS, SKILLS. Each lights
-up with an icon (cake, globe, bicycle).
-
-## Chapter 6 - The memories you keep are lying to you (12:54 to 15:24)
-
-**S49 - Not safe (12:54, 10 s)**
-Ollie hugs a stack of memory cards. One card quietly changes its picture while
-he isn't looking. Ollie **worried**.
-
-**S50 - Car crash films (13:04, 18 s)**
-Timeline "1974". Tess and Stella as researchers play a little film on a
-screen: two simple car icons bump. Crowd of shape students watches.
-
-**S51 - One word (13:22, 20 s)**
-Two groups. Speech bubble "HIT" over the left group, "SMASHED" over the right
-(the word shakes). BarChart: 34 mph (55 km/h) vs 41 mph (66 km/h).
-
-**S52 - Broken glass (13:42, 20 s)**
-"A week later". Question bubble "Broken glass?". The film plays again: no
-glass. Then in the smashed group's memory card, glass shards appear. BarChart:
-32% vs 14%. Caption: "There was no broken glass".
-
-**S53 - Lost in the mall (14:02, 16 s)**
-A small shopping-mall outline. A baby-sized Ollie alone, **sad**. A family of
-shapes tells the story in speech bubbles; the memory card "builds itself" like
-S19. Caption: "About 1 in 4 of 24 people, 1995".
-
-**S54 - The debate (14:18, 20 s)**
-Balance scale: "Headlines" on one side, "2025 reanalysis" on the other. Tess
-points: "Full false memories: harder than claimed". Then a small detail card
-("blue shirt" → "red shirt") flips easily. Caption: "Details bend easily".
-
-**S55 - September 12, 2001 (14:38, 22 s)**
-Calm, respectful: a plain calendar page "12 SEPT 2001", no imagery of the
-attacks. Crowd of shape students writing on small notes. A Timeline: day 1,
-week 1, week 6, week 32.
-
-**S56 - Confidence vs accuracy (15:00, 14 s)**
-LineChart with two lines: "consistency" drifting down, "confidence" staying
-flat and high. Ollie looks at it, **confused**.
-
-**S57 - Reconsolidation (15:14, 10 s)**
-Ollie pulls a memory card out of a drawer; it goes wobbly (soft, like clay);
-he puts it back and it hardens with a slightly different picture. Caption:
-"Reconsolidation (shown in rats)".
-
-## Chapter 7 - Why you forgot why you walked in here (15:24 to 16:10)
-
-**S58 - The kitchen (15:24, 10 s)**
-Ollie walks through a doorway into a kitchen outline, stops, **confused**.
-A "?" pops above him.
-
-**S59 - The experiment (15:34, 18 s)**
-Comparison: left, a shape walks across one room holding a box; right, the same
-distance through a doorway. The right-hand shape's memory card fades a bit
-more. Caption: "Radvansky, 2011".
-
-**S60 - Event boundary (15:52, 18 s)**
-The doorway works like a page turn: a book page flips as Ollie passes and the
-old page files into a drawer. Then Ollie walks back through; nothing returns.
-Ollie **sad**, shrugs. A spoon lies forgotten on the counter.
-
-## Chapter 8 - The reveal: forgetting is the feature (16:10 to 18:01)
-
-**S61 - Put it together (16:10, 14 s)**
-Quick recap montage, 3 s each: petabyte tower (S37), DELETE button (S06),
-sleeping Ollie with shrinking synapses (S33), wobbly card (S57).
-
-**S62 - Why build it like that? (16:24, 14 s)**
-Stella and Tess (as Richards and Frankland) at a board. HookText: "MEMORY IS
-FOR THE FUTURE". An arrow from a memory card points to a road sign ahead.
-
-**S63 - The dog problem (16:38, 30 s)**
-Ollie with a "perfect memory" helmet (a small antenna prop): dozens of dog
-cards with tiny differences swirl around him. A new dog icon trots in. Ollie
-freezes, **confused**, overloaded. Then the helmet comes off: the cards merge
-into one simple "dog pattern" card (wagging tail, relaxed). Ollie **happy**,
-waves at the dog.
-
-**S64 - Overfitting (17:08, 24 s)**
-LineChart-style dots with two lines: one wiggly line that passes through every
-dot (labelled "overfits"), one smooth line (labelled "generalises"). A new dot
-appears: the smooth line is closer. Caption: "Like AI: forget a little to
-learn better".
-
-**S65 - Parking (17:32, 10 s)**
-A car icon in a parking grid. Today's spot glows; old spots fade. Ollie walks
-straight to the right car.
-
-**S66 - The quotes (17:42, 12 s)**
-Two quote cards (Fredoka): "Forgetting is not necessarily a failure of memory"
-(Richards & Frankland, 2017) and "Without forgetting, we would have no memory
-at all" (Oliver Hardt).
-
-**S67 - The TUESDAY payoff (17:54, 7 s)**
-The faded TUESDAY card from the cold open drifts in. Ollie gently lets it go;
-it dissolves into particles that rise and become the background's stars.
-Ollie smiles (**happy**, soft).
-
-## Chapter 9 - How to keep what matters (18:01 to 18:43)
-
-**S68 - Three tips (18:01, 42 s)**
-Three cards, one at a time, each with Ollie acting it out:
-1. "Bring it back": Ollie tells a story to Bo and Kiki; the memory card glows
-   brighter (callback to the cork board in S15).
-2. "Sleep": Ollie asleep, the sliders from S34 settle.
-3. "Write it down": Ollie writes in a small diary (callback to S13).
-
-## Chapter 10 - Outro (18:43 to about 19:23)
-
-**S69 - Camera vs editor (18:43, 20 s)**
-A camera icon morphs into a film strip. Most frames are snipped and fall to the
-floor as faded cards; a short reel remains, glowing, with Ollie's face on it.
-
-**S70 - Goodnight (19:03, 10 s)**
-Night scene. Ollie falls asleep; one small card from "today" quietly fades.
-
-**S71 - EndScreen (19:13, 20 s)**
-EndScreen with all six cast members. HookText: "WHAT'S YOUR EARLIEST MEMORY?"
-Space for two YouTube end-screen elements. Ollie points at the subscribe area.
-
----
-
-## Production notes
-
-- **Scene count:** 71 scenes, average about 16 s. Each scene is one
-  component plus 1 to 3 characters, so nothing needs hand animation.
-- **Reuse inside the video:** memory card, brain icon, Counter, Timeline and
-  Comparison appear many times. That keeps rendering light and builds a visual
-  language for this episode.
-- **Not reused from other videos:** the memory-card motif, the DELETE button and
-  the TUESDAY callback are unique to this episode, so the sequence won't look
-  templated next to other videos.
-- **Sensitive moments:** S45 (surgery) and S55 (9/11) are shown with neutral
-  icons only. No hospital or attack imagery.
-- **Highest effort scenes:** S04 (29,000 dot grid), S18 (6,641-shape crowd),
-  S63 (dog cards). Use the crowd generator with simple dots if render time
-  becomes a problem.
+## 1. Hook
+
+**S01** "What did you do on a Tuesday...". The first heading words are
+already on screen as the voice starts: HookText "A Tuesday, 3 years ago?"
+builds word by word. A calendar page labelled TUESDAY drifts down from the
+top and settles centre-right. → next: calendar page.
+
+**S02** "Ollie is trying". Ollie walks in from the left, stops under the
+calendar, looks up. On "really trying": thinking pose, squints, leans in.
+On "Nothing": shrug, confused face. The calendar page gently wobbles.
+
+**S03** "Don't worry, Ollie". The calendar page folds into the TUESDAY
+memory card (morph). Inside it, four tiny vignettes play in turn on
+"woke up", "ate", "talked", "laughed" (alarm clock, bowl, two dots chatting,
+laughing face icon). On "gone" the icons fade and the card crumbles upward
+into particles. Ollie: shocked, small step back. → next: particles.
+
+**S04** "twenty-nine thousand days". The particles spread into a dot grid
+(one dot = one day) as a Counter runs to 29,000 with an "estimate" badge
+(arithmetic: 80 years). On "tiny fraction", most dots dim and only a
+scattered few stay bright. Ollie at the bottom left looks across them,
+worried.
+
+**S05** "a man who couldn't forget...". Three bright dots fly up into three
+teaser bubbles, one per phrase: Bo buried in floating word tiles (on "man
+who couldn't forget"), Kiki beside a flipping calendar ("remembers almost
+every day"), a fly prop under a glowing key ("fruit fly"). Bo and Kiki peek
+in from behind the bubble edge rather than appearing.
+
+**S06** "on purpose". The bubbles shrink into the brain prop, centre. On
+"delete button" a round button rises out of the top of the brain. On
+"presses it every single day", Ollie walks up and presses it: three cards
+puff off into particles. On "a lot worse", Ollie turns to camera, happy,
+small wave. Chapter title card 2 builds from the button (morph).
+
+## 2. The Great Vanishing
+
+**S07** "In the 1880s". Timeline tag "1880s" slides in top-left. A desk
+glides in from the right; Reggie walks in from the right behind it and sits
+(name tag "as Hermann Ebbinghaus"). On "Himself", Reggie points at his own
+chest.
+
+**S08** "nonsense syllables". Letter tiles "DAX", "BOK", "YAT" drop onto
+the desk one by one on each spoken syllable, with a soft bounce. On
+"recite it perfectly", Reggie reads them; small tick marks appear.
+
+**S09** "Then he waited". A clock on the wall spins forward; the tiles fade
+to half. On "learned the same list again", Reggie re-reads; a two-bar
+comparison "first time / second time" grows, the second bar shorter; the
+gap is labelled "effort saved".
+
+**S10** "Here's what he found". The bars morph into the first point of the
+curve. Each number lands as a point on its word: 58% ("twenty minutes"),
+44% ("one hour"), 34% ("a day"), 21% ("a month"). Source caption
+"Ebbinghaus 1885; Murre & Dros 2015".
+
+**S11** "forgetting curve". The points join into the curve, drawn left to
+right. Reggie stands, steps onto the top of the curve and slides down it
+like a playground slide on "drops like a cliff", then strolls the flat part
+on "flattens out".
+
+**S12** "Now, a myth". A card "You forget half of everything in an hour"
+slides in; on "That's not what he measured" a Flamingo "MYTH" stamp lands
+with a soft squash. On "effort saved", the card flips to "Effort saved when
+relearning". On "the shape is real", the curve gives a small glow.
+Reggie exits right, waving. → next: the curve flattens into the diary's
+top edge.
+
+**S13** "But what about real life?". Ollie flicks the last tile away on
+"real life". Bo walks in from the left carrying a thick diary under his arm
+(cap, name tag "as Gert Storms"). On "twenty-four years", the diary's pages
+riffle and a Counter on its cover runs 0 → 24 years. On "2021" Bo opens it;
+on "two thousand five hundred events" a stream of small cards flies out and
+tiles the screen in a grid.
+
+**S14** "sixty-four percent". 64% of the cards light up; the rest dim (no
+crumble yet). PieOrStack ring on the side fills to 64%.
+
+**S15** "more than one in three". The dim cards crumble upward one row at a
+time. On "exact date", a small calendar flips with a big "2%". Bo scratches
+his head (confused).
+
+**S16** "best predictor". Some surviving cards sprout tiny speech bubbles
+and photo icons and glow brighter. Bo pins one to a cork board labelled
+"COMES BACK LATER" on "Keep that in mind", and winks. → next: cork board
+becomes chapter card.
+
+## 3. The Missing First Chapter
+
+**S17** "all the way back". Ollie walks left across the stage and shrinks
+smoothly with each step: kid, toddler, baby size (50%), parallax layers
+sliding. A Timeline 0 to 10 years draws along the ground; a fog band covers
+0 to 3.5 years; a bright marker lands at "3 to 3.5" on "three and a half".
+Baby Ollie toddles into the fog, confused.
+
+**S18** "six thousand six hundred people". A crowd of tiny mixed shapes
+(crowd generator, dots at this size) fills from both sides. On "thirty-nine
+percent", 39% of them light up. 
+
+**S19** "probably fictional". One card assembles itself from flying pieces
+on their words: a photo ("photos"), a speech bubble ("family stories"), a
+puzzle piece ("fragments"). It snaps together and glows like a real memory.
+Stella walks in from the right with a magnifying glass, finds the seams on
+"stitched together", raises an eyebrow (thinking).
+
+**S20** "the big question". The card splits into two boxes: "Never stored?"
+(empty) and "Stored, then lost?" (locked). Baby Ollie looks from one to the
+other, shrugs.
+
+**S21** "Yale". The locked box morphs into the ring scanner. Timeline tag
+"2025". Six baby cast members (50% size, no hats) walk in from the left in
+a line; one lies on the scanner bed and glides in on "brain scanner". A
+screen beside it shows a face icon, a chair icon, a beach icon on "faces,
+objects and places".
+
+**S22** "Later, they showed each picture again". Two pictures side by side.
+The baby's pupils drift to the old one on "look longer" and stay. On
+"hippocampus", a brain inset appears and the seahorse glow brightens.
+Caption "strongest after age 1" on "older than one".
+
+**S23** "So babies do make memories". The locked box returns from the
+right, glowing softly: "Still in there?". On "getting them back out", a
+small key wiggles in the lock but doesn't open. Babies walk off right.
+
+**S24** "baby mice ... adult mice". Timeline tag "2014". Two mouse props
+scurry in from the right: small and big, each with a card above. The baby
+mouse's card crumbles on "forget much faster"; the adult's stays. On
+"brand new brain cells", tiny branches sprout inside a brain inset.
+
+**S25** "slowed that growth". Branch growth slows; the baby mouse's card
+stays. On "run on a wheel", the adult mouse hops onto a wheel and runs; the
+branches sprout fast; on "forgot faster" its card crumbles.
+
+**S26** "new roads". The branches morph into a small city map; new roads
+draw in quickly on "building new roads"; an old map pin slides off course
+on "old maps stop working".
+
+**S27** "One warning". A Paper sign "In mice and other rodents, not in
+people" rises from the bottom on "warning". Tess walks in from the right and
+taps it twice on "not a proven fact". → next: sign morphs into sand strip.
+
+## 4. The Delete Button
+
+**S28** "footprints in sand". A sand strip (desaturated Lemon) across the
+stage. Ollie (normal size again) walks across from the left; footprints
+appear behind him, then slowly soften on "wear away".
+
+**S29** "Part of it is active". A small brush sweeps in by itself from the
+right on "active" and wipes the footprints. Caption: "Old idea: wear and
+tear. New idea: active removal."
+
+**S30** "fruit flies". The brush morphs into the fly prop. A Grape smell
+cloud drifts in on "smell", a tiny lightning bolt on "shock". The fly
+loops away from the cloud on "avoid". A clock spins; on "it forgets" the fly
+drifts back into the cloud.
+
+**S31** "Ron Davis". The fly zooms into a simple fly-brain diagram: Lemon
+dopamine dots drip onto an Aqua Mint "memory centre" on "keep releasing".
+On "blocked", a Paper bar slides across the drip. BarChart: "normal" vs
+"blocked", second bar grows to twice the height on "doubled". Caption
+"Davis lab, fruit flies".
+
+**S32** "default state". HookText "Forgetting may be the default".
+A conveyor belt of cards rolls in from the left; most drop off the end into
+a bin on "deletes by default"; a few get a gold "KEEP" stamp on "earns its
+place". Ollie watches, amazed.
+
+**S33** "Tonight". The background dims a little; a moon rises on the right.
+Ollie yawns and pulls a woolly hat down.
+
+**S34** "synapses". Camera pushes into two cell blobs joined by many small
+bridges (synapses). On "where memories live", the bridges
+thicken. On "after a few hours of sleep", the night tint deepens and every
+bridge thins; Counter "−18%" on "eighteen percent". Caption "Wisconsin,
+2017, mice".
+
+**S35** "turns everything down". The bridges morph into a mixer board of
+sliders. Day: sliders rise one by one on "lots of connections get
+stronger". On "noisy", they jitter slightly. On "turns everything down",
+all slide down by the same amount; the tall ones still stand out.
+
+**S36** "It also protects". Ollie asleep on a cloud (lids closed, slow
+breathing). Timeline tag "1924": two bars "forgotten after sleep" vs "after
+the same hours awake", sleep bar shorter. HookText "Delete the noise. Save
+the signal." builds on those words. → next: the cloud becomes the brain.
+
+## 5. Is Your Brain Full?
+
+**S37** "runs out of space". The brain prop with a red "Storage full" bar.
+Ollie walks in from the left, taps it, worried. On "almost certainly
+wrong", a big Paper X wipes the bar away.
+
+**S38** "twenty-six different sizes". A staircase of 26 bars rises one by
+one, left to right. Caption "rat brain tissue, Salk Institute, 2015".
+
+**S39** "a petabyte". The staircase morphs into a phone; on "million
+gigabytes" phones stack upward in a tower that reaches the top margin (stays
+inside the frame). "estimate" badge settles beside it on "rough estimate".
+
+**S40** "three thousand pictures". Ollie sits in front of a screen as
+object icons flick past (Counter → 3,000, caption "3 seconds each"). On "tested them", two cups
+appear: full and half full. Ollie points at the right one on "picked the
+right one"; Counter "87%". Ollie jumps, excited.
+
+**S41** "space is not why". The faded TUESDAY card drifts by from the right.
+Ollie watches it, thinking. On "let's meet some people", he turns and walks
+off right, following it. → next: card becomes word tiles.
+
+## 6. The People Who Can't Forget
+
+**S42** "Alexander Luria". Timeline tag "1920s". Stella walks in from the
+left with a notebook (name tag "as Alexander Luria"). Bo walks in from the
+right (name tag "as S"). Stella reads; each word becomes a tile that flies
+into Bo's head. On "repeat it perfectly", the tiles fly back out in order.
+A calendar flips "15 years later" on "fifteen years later"; it works again.
+
+**S43** "But there was a catch". Each new word bursts into colour splashes
+and small images around Bo. They pile up on "crowded together" until he's
+half buried, worried, then shaking. A simple sentence at the bottom keeps
+getting covered on "hard to follow".
+
+**S44** "the year 2000". Timeline tag "2000". Stella and Bo walk off. Kiki
+walks in from the left to a laptop (name tag "as AJ"). On "emailed", a
+paper plane flies off right to a small map of California with a UC Irvine
+marker. On "non-stop", a reel of memory cards streams endlessly in her
+thought bubble.
+
+**S45** "Give her a date". A date flips up. On "day of the week", "what she
+did", "in the news", three cards pop out in turn (calendar, footprints,
+newspaper icons) with soft bounces. Caption "HSAM: highly superior
+autobiographical memory".
+
+**S46** "Here's the twist". Kiki faces a word-list test board. Comparison
+bars "HSAM (11 people)" and "everyone else" grow to about the same height
+on "no better". On "their own lives, and dates", her thought bubble glows
+again.
+
+**S47** "false memory tricks". A sneaky card slides into Kiki's deck from
+below; she accepts it happily on "fell for them too". On "rebuilt, not
+replayed", the card visibly assembles from pieces (callback to S19).
+
+**S48** "Henry Molaison". Timeline tag "1953". Kiki walks off right. Reggie
+walks in calmly from the left (no hat, name tag "as Henry Molaison"). The
+brain prop beside him; on "removed the hippocampus on both sides", the two
+seahorse glows dim gently.
+
+**S49** "permanent present". Reggie sits on a bench. Behind him, the
+background seasons cycle slowly (Timeline 1953 → 2008). Cards drift toward
+him and gently turn back on "could no longer form new long-term memories".
+Neutral, calm face.
+
+**S50** "trace a star". A mirror and a star appear in front of him.
+Day 1: a wobbly line draws. Day 2, 3: smoother lines on "got better". A
+small LineChart of errors drops. On "no memory of ever doing it before",
+a "?" floats over his head each day.
+
+**S51** "different systems". The brain prop opens into three labelled
+drawers: Events, Facts, Skills, each lighting on its word (cake, globe,
+bicycle icons). Reggie stands, gives a small nod, walks off right.
+
+## 7. Memories That Lie
+
+**S52** "aren't safe either". Ollie hugs a stack of cards. While he looks
+away, one card quietly changes its picture. Ollie looks back, worried.
+
+**S53** "Loftus and John Palmer". Timeline tag "1974". Tess and Stella walk
+in from the right (name tags "as Elizabeth Loftus", "as John Palmer") and
+roll a small screen into place. A crowd of shape students watches. On
+"films of car accidents", two flat car props bump gently on the screen.
+Tess holds up a question card on "how fast".
+
+**S54** "changed one word". The students split into two groups. A speech
+bubble "hit" over the left group, "smashed" over the right (the word
+shakes). BarChart: 34 mph (55 km/h) vs 41 mph (66 km/h), each bar on its
+number.
+
+**S55** "broken glass". "A week later" tag. A bubble "Broken glass?" The
+film replays: no glass. On "said yes", glass shards appear inside the
+"smashed" group's memory card only. BarChart 32% vs 14%. Caption "There was
+no broken glass".
+
+**S56** "plant a whole event". A shopping-mall outline. A baby-sized Ollie
+alone in it, sad, built as a card from pieces (S19 style) on "families
+described it". On "2025 reanalysis", a balance scale tips from "Headlines"
+to "Harder than claimed". On "small details bend easily", a card's shirt
+colour flips blue to red.
+
+**S57** "reconsolidation". Ollie pulls a card out of a drawer; it goes
+soft and wobbly like clay on "changeable again"; he puts it back and it
+hardens with a slightly different picture on "store it once more". Caption
+"shown in rats". → next: drawer becomes doorway.
+
+## 8. The Doorway Effect
+
+**S58** "walk into the kitchen". A doorway prop. Ollie walks through from
+the left into a simple kitchen outline, stops on "stop", confused, "?"
+floating up.
+
+**S59** "Radvansky". Timeline tag "2011". Bo walks in from the right (name
+tag "as Gabriel Radvansky") with a clipboard. Comparison: left, a small
+shape carries a box across one room; right, the same distance through a
+doorway. On "forgot more", the right-hand shape's card dims more.
+
+**S60** "event boundary". As Ollie passes the doorway again, a book page
+flips and the old page slides into a drawer on "files it away". On "the
+spoon", a spoon lies forgotten on the counter; Ollie looks at it and
+laughs. → next: the page becomes the recap strip.
+
+## 9. Forgetting Is the Feature
+
+**S61** "put it all together". A strip of four small panels slides across,
+one per phrase: phone tower ("plenty of space"), delete button ("active
+delete"), moon ("clean-up every night"), clay card ("edited").
+
+**S62** "Richards and Paul Frankland". Tess and Stella walk in from the
+right (name tags "as Blake Richards", "as Paul Frankland") to a board.
+HookText "Memory is for the future" builds. An arrow from a card points to
+a road sign ahead on "decisions in the future".
+
+**S63** "every dog you've ever met". Ollie with dozens of dog cards
+swirling around him on "every detail". A dog prop trots in from the right
+on "a new dog walks in". Ollie freezes, overloaded, on "stuck". The cards
+merge into one simple "dog pattern" card on "keeps the pattern"; Ollie
+relaxes and waves at the dog on "Probably fine".
+
+**S64** "overfitting". Dots on a chart. A wiggly line threads through every
+dot ("learns its examples by heart"), a smooth line through the middle.
+A new dot appears on "anything new": the smooth line is closer. Labels
+"overfits" and "generalises".
+
+**S65** "In their words". Two quote cards build word by word: "Forgetting
+is not necessarily a failure of memory" (Richards & Frankland, 2017),
+"Without forgetting, we would have no memory at all" (Oliver Hardt).
+
+**S66** "that Tuesday". The faded TUESDAY card drifts in. Ollie walks to it
+and gently lets it go on "let it go"; it dissolves into particles that rise
+and become the background stars. Ollie smiles, soft happy.
+
+## 10. Keep What Matters
+
+**S67** "bring memories back". Card "1. Bring it back". Ollie tells a story
+to Bo and Kiki, who walk in from either side; the memory card above him
+glows brighter on "talked about". Photo and exam icons on their words.
+
+**S68** "Two: sleep". Card "2. Sleep": Ollie asleep, the sliders settle.
+Card "3. Write it down": Ollie writes in a small diary on "write it down".
+
+## 11. Outro
+
+**S69** "not a camera". A camera prop morphs into a film strip. On
+"cutting room floor", most frames are snipped and drift down as fading
+cards; a short glowing reel remains, with Ollie on it.
+
+**S70** "next time". Shared outro: next-video card ("What happens if you
+stop sleeping?"), subscribe prompt, all six cast walk in from both sides
+and wave. Comment prompt "What's your earliest memory?"

@@ -1,6 +1,6 @@
 # Sources: Could we bring back the woolly mammoth?
 
-Checked 20 December 2026. Every `[S#]` tag in `script.md` points here.
+Checked 20 December 2026, re-checked 21 December 2026. Every `[S#]` tag in `narration/script.md` points here.
 Primary research and official sources are preferred. Where a secondary
 source is used, it says so. Items marked **re-check** change fast.
 
@@ -27,16 +27,17 @@ source is used, it says so. Items marked **re-check** change fast.
 | S19 | 40,000 to 50,000 Asian elephants; IUCN Endangered; about 100,000 in the early 1900s | [Our World in Data: Elephant populations](https://ourworldindata.org/elephant-populations) | Data publisher (cites IUCN) |
 | S20 | Criticisms: most embryos would not survive; elephants are social so a few animals is not ideal; little habitat left; money better spent on living elephants | [Wikipedia: Revival of the woolly mammoth](https://en.wikipedia.org/wiki/Revival_of_the_woolly_mammoth) (secondary) | Secondary |
 | S21 | Elephants have the longest gestation of any mammal | [Guinness World Records: Longest gestation period (mammal)](https://guinnessworldrecords.com/world-records/70491-longest-gestation-period-mammal) | Reference |
+| S22 | December 2026 New York Times investigation (patent filings, former executive James Kehler): documents describe five edits from dog DNA for Romulus and Remus; Khaleesi born with skin sores; an unannounced sister died 10 days after birth. Colossal says this is wrong, its wolves carry 9 to 28 edits from a 20-locus panel, and it has not misled anyone. Colossal has raised over $600 million | [TechCrunch, 18 Dec 2026](https://techcrunch.com/2026/12/18/what-colossal-didnt-say-about-its-dire-wolves) · [Inc., 18 Dec 2026](https://www.inc.com/chloe-aiello/a-10-billion-biotech-startup-claimed-to-revive-dire-wolves-a-new-investigation-casts-doubt/91458176) (both report the NYT investigation; the NYT original is paywalled) | Reputable media. Disputed by Colossal: script presents both sides |
 
 ## Claims that are reasoning, not sourced facts
 
 These lines are our own logic. They are phrased in the script so they do
 not sound like reported facts:
 
-- "A 2028 birth means an embryo inside an elephant by early 2027 at the latest" (simple maths from the 22-month pregnancy).
-- "We'd need thousands of them... decades at the very least" (scale reasoning from S18; no source gives a number for mammoths).
+- "A late-2028 birth means an embryo inside a mother by early 2027 at the latest" (simple maths from the 22-month pregnancy).
+- "Building herds big enough to matter would take decades at the very least" (scale reasoning from S18; no source gives a number for mammoths).
 - "A handful of lab-made calves would face the same problem, only worse" (inference from S7 and S20).
-- "It might happen within about ten years" (based on the company's own estimate, S3; labelled as an estimate).
+- "Early 2030s" is the company's own estimate (S3, S16); shown with an ESTIMATE badge.
 
 ## To improve before publishing
 
@@ -46,3 +47,5 @@ not sound like reported facts:
    confirm the exact quotes.
 3. Check for any Colossal news after 20 December 2026 (new embryos, a
    pregnancy announcement, or a new date would change sections 6 and 9).
+
+4. The dire wolf story (S22) is live: check for Colossal's formal response or corrections before upload.

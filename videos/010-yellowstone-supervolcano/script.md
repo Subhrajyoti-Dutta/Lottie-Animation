@@ -1,3 +1,5 @@
+> **Superseded (2026-12-21):** the voiced script is now `narration/script.md` (version 4). This file is the draft 3 long-form script, kept for reference.
+
 # Script: The supervolcano under Yellowstone
 
 Video 010 · Behind the Questions · Draft 3 (after three review passes)

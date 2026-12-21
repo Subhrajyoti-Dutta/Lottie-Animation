@@ -1,354 +1,306 @@
-# 004 - The Sun Will Eat Earth: screenplay
+# 004 - Will the Sun Eat Earth? Screenplay (v4)
 
-Status: draft v3 (after three self-review passes, see `review-notes.md`).
-Scene ids (SC01 to SC42) match the cues in `script.md`. Durations are
-estimates at 155 words per minute; whisperX timings will replace them.
-This file becomes `scenes.json` in Phase 5.
+Scene ids S01 to S59 match `narration/script.md`. Every idea is acted out by
+the cast or a prop and lands on the narrator's word (exact cue words are in
+quotes). Rules from LESSONS-FROM-001.md apply throughout: motivated
+entrances, characters always moving, shape-morph transitions, no faces on
+props, estimate badges, Title Case headings, 60 px frame margin.
 
-## Big idea: the Time Elevator
+## Device: the Time Elevator
 
-The whole video is one ride in an elevator through the future. Every floor
-is a point in time. This gives the video its own structure (not reused by
-any other video), a repeating "Ding" beat that resets attention every one
-to four minutes, and a very cheap set to animate.
+One ride through the future. Each chapter is a floor.
+- **Elevator frame** (own prop `x004_elevator`): two Grape doors with an
+  inner shade, a floor panel above with a `counter` reading "Years From
+  Now", a Lemon call button. Tess is the operator (small cap).
+- **Ding** (start of chapters 2 to 7 and 10): panel light glows, doors
+  slide apart over 0.8 s with ease-in-out. The world behind is the scene.
+  Sound: soft bell (one family, used only on Dings; at least 1.2 s from any
+  other effect).
+- **Going up** (end of chapters): doors slide shut over 0.8 s, counter
+  rolls, 2 px vertical drift. The doors are the carry-over element, so no
+  whole-scene crossfade.
+- Inside a chapter, scenes change by shape morph (lessons 15 to 18).
 
-**The elevator set (built once, reused in every floor scene)**
-- Two sliding doors in Grape with an inner shade, closing from the sides.
-- Above the doors, a floor panel: a `Counter` in Fredoka reading
-  "YEARS FROM NOW: 0" and rolling up to each floor's number.
-- Inside: a handrail and a single round call button in Lemon.
-- "Ding": the panel light flashes Paper, doors slide open in 12 frames,
-  and the scene behind them is the "window".
-- Going up: doors close, the panel counter rolls, a gentle vertical
-  shake (2 px) for 1 second. No 3D, no blur.
+## Cast (all nokey from chapter 2)
 
-## Cast and props
-
-| Who | Role in this video | Default expression |
+| Cast | Role | Name tags they wear (real people) |
 |---|---|---|
-| Ollie (blue circle) | The rider. Our stand-in viewer, curious, rides every floor | neutral, amazed |
-| Bo (purple square) | The worrier. Reacts to bad news, asks "wait, really?" in bubbles | worried, shocked |
-| Reggie (teal rectangle) | The scientist. Clipboard, points at charts, flags estimates | thinking |
-| Kiki (yellow kite) | The optimist. Plans an escape to Titan | excited |
-| Tess (orange triangle) | Elevator operator with a tiny cap. Presses the button | happy |
-| Stella (pink star) | "I'm a star too!" Feels a bit too connected to the Sun | worried, sad, amazed |
+| Ollie | The rider, our viewer | |
+| Tess | Elevator operator | Kazumi Ozaki (S15), Kishalay De (S42) |
+| Reggie | Explainer, clipboard | Chris Reinhard (S15), Robert Connon Smith (S37) |
+| Bo | The worrier | Klaus-Peter Schröder (S37), Ryan Lau (S44) |
+| Kiki | The optimist, plans a move to Titan | Mats Esseldeurs (S46) |
+| Stella | Feels a bit too connected to the Sun ("I'm a star too") | Leen Decin (S49) |
 
-Props (drawn in the channel style: flat, inner shade bottom-left, light from
-top-right, no outlines):
-- **The Sun:** a big flat circle prop with NO face (channel rule: only
-  the cast have faces). Its colour shows its age: Lemon (today), Lemon
-  mixed toward Paper (hottest), then Tangerine and finally Flamingo-red as
-  a red giant. Size and colour do the acting; the cast react to it.
-- **Earth:** a faceless globe, Cobalt with Aqua Mint continents and Paper
-  cloud blobs. States: blue, browning, dry tan, glowing orange.
-- **Moon:** small Paper circle with Grid-colour craters.
-- **Uncertainty tag:** a small Paper label "ESTIMATE" or "MODEL" in Inter
-  600, shown whenever the narration flags a rough number.
-- **Source chip:** bottom-left, Inter 400, e.g. "ESA Gaia, 2022". Shown
-  for every numbered claim (matches `sources.md`).
+Name tags: Lemon pill under the character, Inter 600, shown only while that
+person is being talked about, then the cast member goes back to their role.
 
-People are never drawn as humans. Crowds are mixed cast shapes.
+## Props
 
-## Scenes
+Shared first (from the catalogue once ready): sun, planet, counter, badge,
+cap (source line), text, line, icons. Own props in `props.tsx` if missing:
+`x004_elevator`, `x004_thermostat` (dial), `x004_plant` (leaf shapes that
+droop), `x004_rope` (tug of war), `x004_bulge` (tidal bulge on the Sun),
+`x004_ring` (planetary nebula rings).
+- **Sun**: faceless; colour by age: Lemon (today), paler Lemon (hottest),
+  Tangerine, then Flamingo-red (giant). Breathes slowly (1% scale).
+- **Earth**: faceless globe, states blue, tan, cracked-glowing, dark-frozen.
+- Real images (only with verified licence, via orchestrator):
+  ALMA image of L2 Puppis (ESO, CC BY 4.0) for S49, optional. Otherwise
+  drawn.
 
-Format: **id - duration - component** / characters / visual notes.
+---
 
-### 1. Hook
+## 1. Hook (S01 to S04)
 
-**SC01 - 0:23 - HookText + ImageScene**
-- The Sun (red giant, Flamingo-red, huge, half off-screen right), Earth tiny.
-- Text slams in: "7.5 BILLION YEARS". The Sun's edge slowly bulges toward
-  Earth. Bo, small in the corner, covers his eyes.
-- On "nothing left alive", Earth is already tan and dry: freeze-frame,
-  then text "THE REAL DEADLINE IS CLOSER" with a record-scratch pop.
+**S01** Space. The red giant Sun rises from the right edge (enters, does not
+pop), huge, half in frame. Tiny blue Earth on the left. Text word by word:
+"7.5 Billion Years". On "swallow", the Sun's edge bulges toward Earth.
+Bo floats in from the left edge in a little helmet, sees it, shocked.
 
-**SC02 - 0:43 - Elevator set**
-- Ollie steps into the elevator (walk-hop). Tess in a little cap at the
-  panel, waves (wave). Panel reads "YEARS FROM NOW: 0".
-- On "a real star eating a real planet": a tiny preview window flashes the
-  SC32 visual for 1 second (open loop).
-- On "some numbers are rough": Reggie leans in from the side with the
-  "ESTIMATE" tag, nods (bounce).
+**S02** A stamp lands on the text: "2026: Not So Sure" (stamp, on "Nobody
+is sure"). The Sun's bulge pauses and pulls back a little. Bo tilts his
+head, confused.
 
-**SC03 - 0:06 - Channel sting**
-- Standard "Behind the Questions" sting (shared component).
+**S03** The Earth morphs into the same Earth turning tan and dry (carry-
+over shape). Text: "The Real Deadline Is Closer" on "much, much closer".
+Bo's face falls (worried).
 
-### 2. Ground floor: today
+**S04** Earth morphs into the elevator call button. The elevator frame
+builds around it. Ollie walks in from the left (walk-hop), Tess is already
+at the panel and waves on "Ollie". Counter shows 0. Reggie leans in from
+the right edge holding an "Estimate" badge on "rough", nods.
 
-**SC04 - 0:15 - Elevator doors open, ImageScene**
-- Ding. Doors open onto a calm blue Earth below and the Sun (Lemon) in
-  the sky. Counter: "0 - TODAY".
-- Text: "4.57 BILLION YEARS OLD". Source chip: ESA Gaia.
-- On "It is neither": Ollie, who was leaning on the handrail
-  relaxed, slowly straightens up (look around). Comic beat.
+## 2. The Ground Floor (S05 to S10)
 
-**SC05 - 0:34 - Counter + ScaleCompare**
-- Cut-away diagram of the Sun: core in Paper, layers in Lemon/Tangerine.
-- Counter 1: "600,000,000 TONNES OF HYDROGEN / SECOND".
-- Counter 2: "4,000,000 TONNES TURN INTO ENERGY / SECOND".
-- On "every second you've been watching": a running counter in the
-  corner starts at 0 and climbs 4 million per second, kept on screen
-  until SC08 as a running gag.
+**S05** Ding. Doors open onto a calm blue Earth under a Lemon Sun. Counter
+"0: Today". Text "4.57 Billion Years Old" (cap: ESA Gaia). On "It won't",
+Ollie, who was leaning relaxed on the rail, slowly straightens up.
 
-**SC06 - 0:24 - LineChart**
-- Line chart "SUN'S BRIGHTNESS", y-axis relative to today = 100%.
-- Line rises gently: +10% per billion years. Label "ABOUT +10% PER BILLION
-  YEARS". Campfire icon fades in, then gets crossed out on "the opposite".
-- Reggie points at the line (point).
+**S06** Myth card: a campfire icon fades down, "Myth: The Sun Is a Fire
+Burning Out" then a strike on "not a fire at all". The campfire morphs into
+a cut-away Sun core. Hydrogen dots squeeze into helium dots, pair by pair,
+on "crushes". Counter "600,000,000 Tonnes Every Second".
 
-**SC07 - 0:39 - LineChart (rewind) + characters**
-- Chart scrolls left into the past: "4 BILLION YEARS AGO: ~75%".
-- Young Earth appears as an icy white ball with a few blue patches.
-- Bo, shivering in a woolly hat (shake), says in a bubble: "brrr?".
-- Text: "FAINT YOUNG SUN PARADOX". Reggie shrugs (shrug) on "still arguing".
+**S07** From each squeeze, a small Paper sparkle flies out (light). Counter
+"4,000,000 Tonnes Become Light / Second". Stella walks in from the right,
+lets the sparkles land on her face (happy).
 
-**SC08 - 0:01 - Elevator set**
-- Doors close. Tess presses the button. "Going up." Counter rolls.
+**S08** Line chart grows from the core: "Sun's Brightness". Line rises
+gently, label "+10% Per Billion Years". Reggie points at it (point on
+"brighter").
 
-### 3. Floor one: one billion years
+**S09** The line rewinds left. "4 Billion Years Ago: ~75%". Young Earth
+icy white with blue patches. Bo shivers (shake) in a woolly hat. Text
+"Faint Young Sun Paradox"; Reggie shrugs on "still debating".
 
-**SC09 - 0:22 - Elevator doors open**
-- Ding. Counter lands on "1,000,000,000". The Sun is slightly bigger and brighter
-  (Lemon mixed 15% toward Paper).
-- Earth looks normal. Ollie looks around, then shrugs: "fine?".
-- On "Rocks.": hard cut to a single grey rock with a dramatic zoom. Comic
-  beat.
+**S10** Chart shrinks into the panel's counter. Doors close on "Going up".
+Tess presses the button.
 
-**SC10 - 0:41 - Diagram (thermostat loop)**
-- Simple loop diagram with 3 arrows: "CO2 IN AIR" -> "RAIN" -> "LOCKED IN
-  ROCK". A thermostat dial icon in the middle.
-- On "planet warms up": a thermometer rises, the loop arrows spin faster,
-  the thermometer drops back. Two cycles.
-- On "every thermostat has a limit": the dial hits its end stop with a
-  clunk; CO2 icon count in the air shrinks to 2 tiny dots.
+## 3. The Real Deadline (S11 to S20)
 
-**SC11 - 0:36 - Comparison (two studies)**
-- A plant made of simple leaf shapes droops as CO2 dots vanish.
-- Comparison layout: left "OLDER MODELS: ~1 BILLION YEARS", right "2024
-  STUDY: UP TO ~1.6 TO 1.9 BILLION". A range bar between them labelled
-  "SCIENTISTS DISAGREE". Tag: "MODEL".
-- Reggie between the two panels, holding up the clipboard (thinking).
+**S11** Ding. Counter rolls to "1,000,000,000". Sun a touch bigger and
+paler. Ollie looks out, shrugs ("Fine?"). On "Rocks." the camera pushes
+slowly onto one grey rock (no zoom pop).
 
-**SC12 - 0:51 - BarChart / dot run + LineChart**
-- 400,000 tiny dots (drawn as a static dense grid that fills in quickly,
-  not individual animations) with label "400,000 MODEL RUNS".
-- Line chart "OXYGEN IN THE AIR": flat, flat, flat, then a cliff drop at
-  "~1 BILLION YEARS (+/- 140 MILLION)". Tag: "MODEL".
-- After the drop: a sky icon turns hazy orange-brown, the ozone layer
-  (thin Paper arc) fades out. Text: "A WORLD OF ANAEROBIC LIFE".
-- Bo, wearing a tiny snorkel prop, looks worried, then gives up (sad).
+**S12** The rock opens into a loop diagram: rain drops carry CO2 dots from
+air down into the rock, on "locks it inside rocks". A thermostat dial
+(`x004_thermostat`) sits in the middle; on "warms up" a thermometer rises,
+the loop speeds up, thermometer falls.
 
-**SC13 - 0:34 - Diagram (feedback loop) + Earth**
-- Earth ocean surface with wavy Paper steam lines rising.
-- Feedback loop: "WARMER" -> "MORE VAPOUR" -> "TRAPS HEAT" -> back to
-  "WARMER". Loop spins faster each cycle (3 cycles).
-- Then: a water molecule icon floats up, splits into pieces at the top of
-  the frame. Earth's blue shrinks slightly with each split.
+**S13** The dial turns to its end stop with a soft clunk on "limit". CO2
+dots in the air dwindle to two. A plant (`x004_plant`) droops on "plants".
 
-**SC14 - 0:27 - HookText**
-- Elevator interior. Ollie and Bo face camera.
-- Text in stages: "THE SUN WON'T EAT US FOR BILLIONS OF YEARS" ->
-  "BUT LIFE ENDS MUCH SOONER" -> "~1 TO 2 BILLION YEARS".
-- On "turn up the heat a little": the Sun through the window pulses
-  one shade brighter. Bo shocked.
+**S14** Two panels slide in from the sides: "Older Models: ~1 Billion
+Years" and "2024 Study: ~1.6 to 1.9 Billion". A range bar between them,
+"Estimate" badge. Reggie stands between them (thinking).
 
-**SC15 - 0:22 - ScaleCompare**
-- Timeline bar. A tiny sliver at the left labelled "HOMO SAPIENS: ~300,000
-  YEARS". The full bar "1,000,000,000 YEARS" extends off-screen, camera
-  pans along it (parallax background).
-- Text: "MORE THAN 3,000 TIMES LONGER".
-- Crowd of mixed cast shapes on the sliver, waving. Doors close.
+**S15** Tess and Reggie walk in, name tags "Kazumi Ozaki, Japan" and
+"Chris Reinhard, USA". A dot grid fills fast behind them (dense static
+grid revealed by a sweep): "400,000 Model Runs".
 
-### 4. Floor two: three and a half billion years
+**S16** The dot grid morphs into a line chart "Oxygen in the Air": flat,
+flat, then a cliff on "crashes" (badge "Estimate"). The sky turns hazy
+orange, the thin ozone arc fades. Text "A World of Anaerobic Life". Bo,
+in a snorkel, looks worried, then sad.
 
-**SC16 - 0:18 - Elevator doors open**
-- Ding. Counter: "3,500,000,000". Earth is dry tan with cracked-ground
-  pattern, no clouds. Tag: "ESTIMATE".
-- Ollie's eyes go wide (amazed). Bo hides behind the handrail (shake).
+**S17** Ocean surface with steam lines rising on "evaporate". Feedback
+loop "Warmer -> More Vapour -> Traps Heat" spins, faster each loop.
 
-**SC17 - 0:22 - LineChart (Sun temperature)**
-- The Sun is at its whitest-yellow. Kiki puts on sunglasses (fun prop).
-- Line chart "SUN'S SURFACE TEMPERATURE" rising to a peak at "SUN AGE ~8
-  BILLION YEARS" then dipping. Source chip: ESA Gaia, 2022.
+**S18** A water molecule floats up and splits at the top of frame on
+"breaks". Earth's blue shrinks a little with each split.
 
-**SC18 - 0:39 - MapZoom-style diagram (Earth and Moon)**
-- Earth on the left, Moon on the right. A tiny laser line bounces between
-  them (one Paper line, 4 frames each way). Label "3.8 CM PER YEAR".
-- Distance bar stretches. Label "+ ~130,000 KM (ROUGH)". Tag: "ESTIMATE".
-- Reggie taps the "ROUGH" label twice (point).
+**S19** Elevator interior. Ollie and Bo face the viewer. Text in stages:
+"Earth Stops Being a Home" then "~1 to 2 Billion Years" (badge). On "turn
+up the heat a little", the Sun outside pulses one shade brighter.
 
-**SC19 - 0:42 - Comparison + ImageScene**
-- Two galaxy spirals (simple flat swirls in Grape and Cobalt, no photos
-  needed). Old text "COLLISION CERTAIN?" gets crossed out.
-- New text: "~50% WITHIN 10 BILLION YEARS" and "~2% HEAD-ON IN 4 TO 5
-  BILLION". A coin flips (2D squash) and lands.
-- Kiki catches the coin, celebrates (celebrate). Then on "Our Sun is a
-  different story", the Sun behind her swells a little. Kiki freezes. Doors close.
+**S20** A timeline bar: tiny sliver "Our Species: ~300,000 Years", the full
+bar "1 Billion Years" runs off right; slow pan along it. Crowd of mixed
+cast on the sliver, waving. Doors close on "Going up".
 
-### 5. Floor three: five to six and a half billion years
+## 4. The Quiet Floors (S21 to S25)
 
-**SC20 - 0:15 - Elevator doors open**
-- Ding. Counter rolls with a range: "5,000,000,000 TO 6,500,000,000".
-- The Sun's colour starts to shift toward Tangerine and it flickers
-  slightly, like a tired light bulb.
+**S21** Ding. Counter "3,500,000,000". Earth dry tan, cracked. Badge
+"Estimate". Ollie amazed; Bo ducks behind the rail.
 
-**SC21 - 0:33 - Diagram (core and shell)**
-- Cut-away of the Sun: core fills with grey "ash" dots (helium), a bright
-  Paper ring (hydrogen shell) moves outward.
-- On "They puff up": the outer layers inflate with squash and stretch.
-- Stella watches, hand on chest (worried): bubble "is that... normal?".
+**S22** The Sun at its palest, brightest. Line chart "Surface
+Temperature" peaks at "Sun Age ~8 Billion Years" (cap: ESA Gaia). Kiki
+puts on sunglasses.
 
-**SC22 - 0:31 - Comparison + Counter**
-- Left "TODAY: ~6,000 K" (Lemon), right "RED GIANT: ~2,600 K"
-  (Flamingo-red). The Sun swells while turning red.
-- Counter: "x 2,700 BRIGHTER". Tag: "MODEL".
+**S23** Earth and Moon. A Paper laser line bounces between them on
+"lasers". Distance bar stretches: "+3.8 cm / Year", then "100,000+ km"
+(badge). The Moon shrinks a little on "smaller".
 
-**SC23 - 0:29 - ImageScene (view from Earth)**
-- Ground-level view on a cracked, glowing Earth. The red Sun fills half
-  the sky, like a wall. Heat shimmer done as a slow wavy line overlay
-  (cheap, no blur).
-- Text: "HOT ENOUGH TO MELT ROCK". Tag: "ROUGH CALCULATION".
-- Inside the elevator, everyone takes one step back. Doors close.
+**S24** Two flat galaxy swirls (Grape and Cobalt). "Myth: Collision
+Certain" struck through on "closer to a coin flip". A coin flips (2D
+squash) and lands: "~50% in 10 Billion Years", "~2% Head-On in 4 to 5
+Billion". Kiki catches the coin (celebrate).
 
-### 6. Floor four: the great escape attempt
+**S25** The Sun behind Kiki swells slightly on "different story"; Kiki
+freezes. Doors close.
 
-**SC24 - 0:21 - Diagram (mass loss)**
-- Ding. Counter rolls on (no number change needed, label "RED GIANT").
-- The Sun puffs out rings of particles (Paper dots at 20% opacity drifting
-  outward). A mass gauge on the side drops from "100%" to "~67%".
+## 5. The Sun Runs Out (S26 to S30)
 
-**SC25 - 0:22 - Diagram (orbits)**
-- Top-down solar system: the Sun in the centre, orbit rings in Grid colour.
-- As the gauge drops, Earth's ring grows to "UP TO 1.5x". Earth gets a
-  tiny pair of running legs (comic) as it drifts outward.
-- Bo cheers (jump). Bubble: "we're escaping!".
+**S26** Ding. Counter "5 to 6.5 Billion" (badge). The Sun shifts to
+Tangerine and flickers like a tired bulb.
 
-**SC26 - 0:27 - MapZoom (outer solar system)**
-- Camera pans out past Jupiter and Saturn to Neptune ("30x EARTH'S
-  DISTANCE"). A green band (habitable zone) races outward to "50 TO 70x".
-- Small icy bodies in the band lose their frost (Paper sparkle fades).
+**S27** Cut-away Sun: grey ash dots fill the core ("like ash"), a bright
+ring moves outward ("thin shell"). The core shrinks and glows on
+"squeezes", outer layers inflate on "They swell". Stella, hand on chest:
+"Is That Normal?" bubble.
 
-**SC27 - 0:31 - ImageScene (Titan)**
-- Titan: an orange hazy ball. Kiki arrives in a tiny rocket, plants a flag
-  (celebrate), puts on swim goggles. Text: "WATER + AMMONIA COULD MELT".
-- Tag: "SPECULATION". Reggie, small in the corner, shakes his head with a
-  smile. On "the escape plan has a problem": Kiki pauses, looks back.
+**S28** Comparison: "Today ~6,000 K" Lemon vs "Giant ~2,600 K" red. The
+Sun grows and reddens. Counter "x2,700 Light" (badge).
 
-### 7. Floor five: seven and a half billion years
+**S29** Myth card: a cartoon explosion burst grows, "Myth: The Sun Will
+Explode", struck through on "will not explode". Scale: heavy star icon
+vs our Sun, "1/10 of the Mass Needed" (cap: NASA). The burst deflates
+into a slowly swelling red Sun.
 
-**SC28 - 0:30 - Diagram (tides)**
-- Ding. Counter: "7,590,000,000". Tag: "MODEL".
-- The Sun is huge and red with a bulge on one side that points at Earth. A
-  dashed arrow pulls Earth backward. Earth's running legs slow, then it
-  starts sliding inward along a spiral path.
-- Bo's celebration freezes mid-jump (shocked).
+**S30** View from Earth's surface: the red Sun fills half the sky. Slow
+wavy heat lines (no blur). Text "Hot Enough to Melt Rock" (badge
+"Rough Calculation"). In the elevator, everyone takes one step back.
+Doors close on "big one".
 
-**SC29 - 0:09 - Timeline**
-- Mini timeline across the bottom: "MERCURY: -3.8 MILLION YEARS",
-  "VENUS: -1 MILLION YEARS", "EARTH".
-- Mercury (small grey) and Venus (pale yellow) slide into the Sun's edge
-  one after the other with a soft "plop" and a little flare.
+## 6. Tug of War (S31 to S36)
 
-**SC30 - 0:23 - ScaleCompare**
-- The Sun's edge reaches Earth's original orbit ring. Text: "~250x WIDER THAN
-  TODAY". A tiny today-Sun icon next to the giant one for scale.
-- Earth touches the glowing edge.
+**S31** Ding. Top-down orbit view: red Sun in the middle, Earth on its
+ring. A rope (`x004_rope`) appears: Ollie and Kiki on the "Wind" end
+(outside), Bo and Reggie on the "Tide" end (Sun side). Particle rings puff
+outward from the Sun on "strong wind". Gauge "Sun's Mass: 100% -> ~67%".
 
-**SC31 - 0:29 - ImageScene (inside the red giant)**
-- Earth drifts into a thick red fog of dots (particles, 30% opacity), slows
-  down (drag lines behind it), glows orange, then white, then breaks into
-  a few flat pieces that fade into the red.
-- Elevator interior: all six characters silent, hats off (sad). Stella
-  holds her bow. Hold 2 seconds of silence before the next line.
+**S32** Earth's ring grows on "drift outward"; the Wind team gains a step.
 
-### 8. We've watched it happen
+**S33** A bulge (`x004_bulge`) rises on the Sun facing Earth on "raises a
+bulge"; the Tide team pulls; Earth slides back along a spiral on "drags
+it inward".
 
-**SC32 - 0:34 - ImageScene + Counter**
-- A star field. Text: "2023: CAUGHT IN THE ACT". A small Sun-like star and
-  a Jupiter-like ball. The ball falls in, the star flashes, a counter
-  "x100 BRIGHTER IN ~10 DAYS", then a dusty glow lingers.
-- Label: "~12,000 LIGHT-YEARS AWAY". Source chip: MIT / Caltech, Nature.
-- Optional: a licensed NASA/JPL illustration via ImageScene (check
-  licence; NASA media is generally free to use with credit).
+**S34** The rope swings back and forth, evenly matched. Text "Wind vs
+Tide".
 
-**SC33 - 0:11 - HookText**
-- Quote card: "A similar fate will befall the Earth." Ollie looks straight
-  at camera, gulps.
+**S35** Pan outward past Neptune ("30x Earth's Distance"); a green warm
+band races out. Titan (orange hazy ball): Kiki rides in on a small rocket,
+plants a flag, puts on goggles. Badge "Speculation".
 
-### 9. Or does it?
+**S36** The rope pauses mid-pull. "Who Wins?" Doors close.
 
-**SC34 - 0:24 - Diagram (survival line)**
-- Orbit diagram with a dashed line "SAFE BEYOND ~1.15x" and Earth sitting
-  at "1x". A small gap highlighted. Tag: "MODEL".
-- Reggie measures the gap with a little ruler prop (thinking).
+## 7. The Old Answer (S37 to S41)
 
-**SC35 - 0:31 - ImageScene (Halla)**
-- A red giant star that shrinks back down, with a Jupiter-like planet still
-  orbiting. Text: "HALLA: THE PLANET THAT SHOULDN'T EXIST".
-- Two thought bubbles: "TWO STARS MERGED?" and "A BRAND NEW PLANET?".
-  Big "?" at the end. Bo and Kiki each hold one bubble.
+**S37** Ding. Counter "7,590,000,000". Bo and Reggie in name tags
+"Klaus-Peter Schröder" and "Robert Connon Smith, 2008". The Tide team
+yanks: the rope wins for Tide on "the tide wins".
 
-**SC36 - 0:20 - ImageScene (white dwarf + planet)**
-- A tiny white dot (white dwarf) with a large banded planet orbiting at a
-  distance. Label "3x EARTH-SUN DISTANCE".
-- Split screen: our Jupiter labelled "PROBABLY SURVIVES" (green tick),
-  Earth labelled "MOST LIKELY NOT" (Flamingo cross).
+**S38** Mini timeline: "Mercury: -3.8 Million Years", "Venus: -1 Million
+Years". Mercury, then Venus slide into the Sun's edge with a soft flare.
 
-### 10. Top floor: after the meal
+**S39** The Sun's edge reaches Earth's ring. "~250x Wider Than Today",
+with a small today-Sun icon for scale. Earth touches the edge.
 
-**SC37 - 0:29 - Diagram (helium flash)**
-- Ding. Counter: "TOP FLOOR".
-- The Sun's core flashes Paper ("HELIUM FLASH"), then the Sun shrinks to a
-  medium orange ball, then swells again a bit less.
-- Tess, at the panel, does a small "phew" shrug.
+**S40** Earth glides into a red fog of dots, slows (drag lines), glows
+orange then white, breaks into flat pieces that fade into the red. The
+whole cast in the elevator, hats off. 2 s of stillness (they still
+breathe and blink).
 
-**SC38 - 0:32 - ImageScene (planetary nebula)**
-- The Sun's outer layers drift away as soft concentric rings in Aqua Mint,
-  Grape and Flamingo at low opacity, a glowing ring around a bright dot.
-- Label: "GLOWS FOR ~10,000 YEARS". Second label (smaller): "OR A FAINTER
-  SHELL? MODELS DISAGREE".
-- Stella looks up at it, amazed, then smiles softly. Bubble: "pretty".
+**S41** A textbook drops open on a lectern: "The Textbook Ending". A
+dashed line "Safe Beyond ~1.15x" with Earth at "1x" just inside it.
 
-**SC39 - 0:16 - ScaleCompare**
-- The white dwarf next to an Earth outline of the same size. Text: "HALF
-  THE SUN'S MASS. EARTH-SIZED." Slowly dims over the scene.
+## 8. Caught in the Act (S42 to S45)
 
-### 11. The whole ride
+**S42** Star field. Tess (name tag "Kishalay De, 2023") points. A star
+flashes on "100 times brighter"; counter "x100 in ~10 Days". Label
+"~12,000 Light-Years".
 
-**SC40 - 0:35 - Timeline**
-- Doors open onto a full horizontal timeline. Ollie walks along it
-  (walk-hop) as each milestone pops in with its year and an icon:
-  today, oxygen crash and plants (range bar 1 to 2 billion), hottest Sun
-  (~3.5 billion), red giant (5 to 6.5 billion), Mercury, Venus, Earth
-  (~7.59 billion), white dwarf. Uncertain items carry the range bars.
+**S43** A Jupiter-sized ball dives into the star; dusty glow lingers. A
+thought bubble shows the star swelling up (the first idea).
 
-**SC41 - 0:21 - Elevator set**
-- Back to ground floor. Counter rolls all the way down to "0".
-- The whole cast stands on a blue Earth under a friendly Lemon Sun.
-- Text: "~1,000,000,000 YEARS OF LIVABLE EARTH LEFT". On "Let's not waste it",
-  everyone celebrates (celebrate).
+**S44** Bo (name tag "Ryan Lau, 2025") floats in on a little JWST-shaped
+icon (gold hexagon cluster, drawn flat). The thought bubble pops on
+"Surprise". Star shown small and dim: "Not a Red Giant". The planet's
+path redraws as a slow inward spiral on "orbit had probably shrunk".
 
-### 12. Outro
+**S45** The spiral morphs into the tug-of-war rope from chapter 6. "How
+Strong Are the Tides?"
 
-**SC42 - 0:19 - EndScreen**
-- Elevator panel with floor buttons labelled with the floors from the
-  video; text "WHICH FLOOR WOULD YOU VISIT?". Space for YouTube end
-  elements on the right. Tess waves.
+## 9. The New Answer (S46 to S53)
 
-## New shared pieces this video needs
+**S46** Kiki walks in with a name tag "Mats Esseldeurs, KU Leuven, 2026"
+and a clipboard. Tide team's side of the rope gets thinner on "more
+detailed model".
 
-All are generic enough to live in `shared/`, not in the video folder:
-- `ElevatorSet` (doors, panel with `Counter`, ding flash). Reusable as a
-  "time travel" device in other videos, but use sparingly so videos do not
-  look templated.
-- `Sun` prop with age states, `Planet` prop (Earth, Mercury, Venus, Titan,
-  gas giant), `OrbitDiagram`, `LoopDiagram` (feedback loops),
-  `UncertaintyTag`, `SourceChip`.
-- Small hand props: clipboard, ruler, sunglasses, snorkel, goggles, flag,
-  rocket, operator cap.
+**S47** The Tide team's pull weakens visibly (Bo slips a step) on
+"weaker". "Tides: Weaker Than Thought".
 
-## Footage and assets
+**S48** Focus moves to the Wind end: "Now: How Much Mass Will the Sun
+Lose?" A telescope icon turns to a distant star.
 
-- No stock footage needed. Everything is drawn.
-- If a real image is wanted (SC32, SC35), use NASA/JPL or ESA images and
-  check each file's licence. Credit them in the description.
+**S49** Stella with name tag "Leen Decin" beside a big red giant "L2
+Puppis, ~200 Light-Years" (real ALMA image if licensed, else drawn).
+"~10 Billion Years Old". On "twin", a younger Lemon Sun appears beside a
+small copy of our Sun: they match.
+
+**S50** Gauge on L2 Puppis: "Already Lost ~1/3 of Its Mass". A small dot
+orbits it at "~2x Earth-Sun Distance" with a "Likely Planet" label. Text
+"A Preview of Our Sun".
+
+**S51** Back to the rope: on "the wind wins", the Wind team pulls Earth to
+a wider orbit; Ollie and Kiki celebrate. Then a split replay: "Less Mass
+Loss" -> Tide wins. Text "Survival: Likely, Not Certain" (badge "Model").
+
+**S52** Orbit view: Mercury and Venus gone, Earth and Mars on wider
+rings. Earth turns scorched dark. Text "Still Lifeless".
+
+**S53** Halla: a red giant that shrinks back, a Jupiter-like planet still
+orbiting. "Halla: The Planet That Shouldn't Exist". Bubble "Two Stars
+Merged?" with a "?" .
+
+## 10. After the Meal (S54 to S56)
+
+**S54** Ding. Counter "Top Floor". The Sun's core flashes on "helium
+flash", then the Sun shrinks to a medium orange ball. Tess does a small
+"phew".
+
+**S55** One last swell, then outer layers drift away as soft rings
+(`x004_ring`, Aqua Mint, Grape, Flamingo at low opacity). "Glows ~10,000
+Years". Smaller: "Models Disagree on How Bright". Stella looks up,
+amazed, then smiles.
+
+**S56** A white dwarf beside an Earth outline of the same size: "Half the
+Sun's Mass, Earth-Sized". A Jupiter-like planet keeps orbiting far out
+("Like This 2021 Discovery"). On "dark, frozen Earth", a faint dark Earth
+drifts on a wide orbit.
+
+## 11. The Whole Ride (S57 to S58)
+
+**S57** Doors open onto one long timeline. Ollie walks along it as each
+milestone pops in gently on its word: Today, oxygen and plants (range bar
+1 to 2 billion), hottest Sun (~3.5), red giant (5 to 6.5), "Swallowed? Or
+Escapes?" at ~7.6 with two small branch arrows, white dwarf.
+
+**S58** Counter rolls back to 0. The whole cast on a blue Earth under a
+friendly Lemon Sun. Text "~1 Billion Years of Livable Planet" (badge). On
+"Let's not waste it", everyone celebrates.
+
+## 12. Outro (S59)
+
+**S59** Shared outro: next video card "The Wow! Signal" with a printout
+icon circled "Wow!". Subscribe prompt. Tess waves from the elevator.

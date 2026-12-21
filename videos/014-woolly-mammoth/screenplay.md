@@ -1,337 +1,166 @@
 # Screenplay: Could we bring back the woolly mammoth?
 
-Video 014 · Draft 3 (after three review passes) · Matches `script.md` draft 3.
-
-This is the scene-by-scene plan for the animation. It is written so it can
-be turned into `scenes.json` in Phase 5 without new decisions. Component
-names come from the brief (section 6). Times assume 155 words per minute
-and will be re-timed from the real narration with whisperX.
+Video 014 · Draft 4 (2026-12-21) · Scene ids match `narration/script.md`.
+Rewritten with the lessons from video 001 (`docs/production/LESSONS-FROM-001.md`):
+every idea is acted out, the action lands on its word, no empty stage, cast
+entrances are motivated, shape-morph transitions, cast are `nokey` from
+chapter 2 on, real people are played by cast members with name tags.
 
 ## Casting
 
-Characters are generic, so these roles are for this video only.
-
-| Role | Character | Default look in this video |
+| Role | Character | Look |
 |---|---|---|
-| The curious one (stands in for the viewer, asks the questions) | **Ollie** (blue circle) | No hat |
-| The scientist | **Reggie** (teal rectangle) | Striped bobble hat swapped for safety goggles pushed up on his head |
-| The sceptic | **Stella** (pink star) | Beanie and yellow bow |
-| The investor / hype | **Bo** (purple square) | Tilted beanie, holds a tiny briefcase prop |
-| The elephant mother | **Kiki** (yellow kite) | "Elephant costume" (see below) |
-| The mammoth (and later the mammoth-like calf) | **Tess** (orange triangle) | "Mammoth costume" (see below) |
-
-**Animals are always cast members in simple costume props.** This keeps to
-the rule that only the locked cast and its variations appear. New props
-needed (all flat, no outline, same light from top-right):
-
-| Prop | Description | Used in |
-|---|---|---|
-| Mammoth costume | Shaggy chocolate-brown fur poncho over the body (zig-zag edge), two curved cream tusks on a headband, a short fur trunk over the mouth area that does not hide the smile, tiny round fur ears | Tess, crowds |
-| Elephant costume | Large grey ear flaps on a headband, short grey trunk, no fur | Kiki, crowds |
-| Mouse ears + golden wig | Two round ears, long wavy golden hair falling over the body | Tiny versions of any cast member (scale 0.35) |
-| Wolf ears + white tail | Pointed white ears and a bushy white tail | Three small cast members (the "dire wolf" pups) |
-| Ibex horns | Two curved brown horns on a headband | Tess (section 3 only, a different "animal") |
-| Lab coat | White coat over the body, open at the front | Reggie |
-
-Other shared visuals: DNA is drawn as a flat ladder (two Paper rails, rungs
-in palette colours). Gene edits are rungs flipping colour with a small pop.
-
-## Shot list
-
-Legend: **C** = component, **Cast** = characters with expression and
-motion, **Text** = on-screen text (Fredoka for headings, Inter for labels).
-
-### Section 1: Hook (0:00 to 0:59)
-
-**S01 · 0:00 to 0:07 · "Right now, in a lab in Texas..."**
-- C: HookText over background.
-- Cast: three tiny mouse-costume cast members (Ollie, Bo, Stella at scale 0.35) bounce into frame, golden hair swishing. Expression: happy. Motion: bounce, stagger 6 frames.
-- Text: "LAB-MADE WOOLLY MICE" then "REAL. 2025."
-- Notes: first frame must already show the mice (no empty opening).
-
-**S02 · 0:07 to 0:15 · "They were not born that way by accident..."**
-- C: DNA ladder grows across the screen; three rungs flip colour with pops.
-- Cast: Reggie (lab coat) holds a giant pair of scissors labelled CRISPR, snips. Expression: thinking then excited.
-
-**S03 · 0:15 to 0:22 · "...wolves it calls dire wolves..."**
-- C: Comparison card, left "Dire wolf: gone 10,000+ years", right "2025: three pups".
-- Cast: three wolf-costume cast members trot in on the right. Expression: neutral. Motion: walk-hop.
-
-**S04 · 0:22 to 0:32 · "And its biggest goal is this..." to "ten billion dollars"**
-- C: Silhouette reveal. Tess walks in, fully in mammoth costume, huge in frame. Then Counter: $0 to $10,200,000,000.
-- Cast: Tess (mammoth): happy, motion: bounce on landing. Bo pops up beside the counter with briefcase: excited, jump.
-
-**S05 · 0:32 to 0:42 · "And in 2026, it pushed back its deadline..."**
-- C: Calendar page "2028" gets crossed out, slides to "2030s?"
-- Cast: Ollie: confused, shrug.
-
-**S06 · 0:45 to 0:59 · "So, could we really bring back the woolly mammoth?..."**
-- C: HookText title card: "COULD WE BRING BACK THE MAMMOTH?"
-- Cast: Ollie looks up at Tess (mammoth). Expression: amazed. Hold on the line "stranger than yes, and more interesting than no".
-
-### Section 2: Meet the mammoth (0:59 to 3:03)
-
-**S07 · "Let's start with the animal itself..."**
-- C: ScaleCompare. Kiki (elephant costume), Tess (mammoth costume) side by side with a height ruler. Labels: "3 to 3.5 m", "4 to 6 tonnes".
-- Cast: Tess: happy, waves. Kiki: neutral.
-
-**S08 · "It had a thick, shaggy coat..." to "loses heat"**
-- C: Callout labels pop onto Tess: "Chocolate-brown fur", "Tiny ears", "Short tail". Small heat arrows leave Kiki's big ears.
-- Cast: Kiki: worried, shiver (shake motion, light).
-
-**S09 · "And its blood was special too..."**
-- C: Two thermometer icons. Red oxygen dots flow through a tube labelled "Mammoth" and slow down in the "Elephant" tube as snowflakes fall.
-- Cast: Reggie (lab coat) points. Expression: excited.
-
-**S10 · "For hundreds of thousands of years..."**
-- C: MapZoom of the Northern Hemisphere. A soft Paper "steppe" area covers Europe, Asia and North America, then shrinks as green forest spreads.
-- Cast: a crowd of 8 mammoth-costume cast members (mixed colours) walks across, thinning out.
-- Text: "Gone from the mainland: about 10,500 years ago".
-
-**S11 · "Who killed them? Scientists still argue..."**
-- C: Comparison card: "Climate change" (big) vs "Human hunting" (smaller, with "?").
-- Cast: Stella and Reggie on either side. Stella: thinking. Reggie: shrug.
-
-**S12 · "A small group survived... Wrangel Island..."**
-- C: MapZoom into the Arctic Ocean north of Siberia, pin on Wrangel Island.
-- Cast: three small mammoth-costume characters on the island. Expression: neutral.
-
-**S13 · "The last ones died about four thousand years ago..." to "we only just missed it"**
-- C: Timeline. Two tracks: "Wrangel mammoths" ending at about 2000 BC, and "Great Pyramid of Giza built" at about 2560 BC. The overlap glows.
-- Cast: Ollie: shocked (open mouth), jumps back.
-- Text: "Mammoths were still alive when the Great Pyramid was built."
-- Notes: this is a Shorts-ready moment. Keep it self-contained.
-
-**S14 · "If we have frozen mammoths... why can't we just... make one?"**
-- Cast: Ollie turns to camera. Expression: thinking, tapping chin. Quick push-in.
-
-### Section 3: Why we can't just clone one (3:03 to 5:45)
-
-**S15 · "You have probably seen this idea in films..."**
-- C: Generic "movie screen" frame (no film logos or real titles). Inside: a DNA ladder drops into an egg icon, egg cracks, a big question mark comes out.
-- Cast: Ollie and Bo watch from seats, eating popcorn. Bo: excited.
-
-**S16 · "Mammoths look like the perfect case..."**
-- C: Cross-section of frozen ground (layers of navy-blue permafrost); a frozen mammoth-costume character lies inside, eyes closed (sleeping lids, not dead-looking).
-- Notes: keep it gentle. No realistic remains.
-
-**S17 · "In 2019, a team in Japan..." to "mouse eggs"**
-- C: Three-step diagram: "Yuka, 28,000 years old" → "nucleus" → "mouse egg".
-- Cast: Reggie in lab coat with pipette. Expression: thinking.
-
-**S18 · "And something did happen..." to "Not once."**
-- C: Egg icon; small sparks inside, a spindle shape appears, then nothing. A cell-division counter stays at "0".
-- Cast: Reggie: excited, then sad on "Not once".
-
-**S19 · "Here is the problem..." to "You have confetti."**
-- C: A book icon tears into strips, then into confetti that falls across the screen.
-- Cast: Ollie catches confetti in his gloves. Expression: confused.
-
-**S20 · "In 2021... million years old..."**
-- C: Counter 0 to 1,000,000+ years. A molar icon with "1.2 million years" label.
-- Text: "Oldest DNA ever read (at the time)".
-
-**S21 · "And in 2024... a kind of glass... twenty-eight pairs"**
-- C: Skin patch icon turns to a glossy glass tile; zoom in to 28 pairs of chromosome shapes laid out in a grid.
-- Cast: Reggie: amazed.
-- Text: "52,000-year-old skin. 28 chromosome pairs."
-
-**S22 · "So we can read the mammoth's instruction book..."**
-- C: Open book with mammoth icon on cover; an arrow to an egg icon with a red "X".
-- Cast: Ollie nods: neutral.
-
-**S23 · "In the year 2000, the last Pyrenean ibex..." to "went extinct twice"**
-- C: MapZoom to the Pyrenees (Spain). Timeline: "2000: last one dies", "2003: clone born", "minutes later: gone".
-- Cast: Tess with ibex horns (no mammoth costume). Expression: sad. A small baby version of Tess appears on "A baby ibex was born", then fades softly.
-- Notes: handle softly; fade, no fall or collapse animation. Music dips.
-
-**S24 · "So if cloning a mammoth is impossible..."**
-- Cast: Ollie and Stella look at each other. Stella: thinking. Ollie: shrug.
-
-### Section 4: The trick: rewrite an elephant (5:45 to 8:14)
-
-**S25 · "The plan is not to rebuild a mammoth from scratch..."**
-- Cast: Kiki (elephant costume) walks in. Reggie holds up a big pencil with an eraser.
-
-**S26 · "Their DNA is about ninety-nine point six percent the same..."**
-- C: PieOrStack: a 1,000-square grid, 996 squares Aqua Mint, 4 squares Flamingo. Then zoom into one Flamingo square: it contains thousands of tiny dots.
-- Text: "99.6% the same" then "0.4% = still millions of differences".
-
-**S27 · "This is the plan of a company called Colossal Biosciences..."**
-- C: Simple text card: "Colossal Biosciences · founded 2021 · Texas". No company logo (not licensed). Two cast stand-ins for the founders are NOT used; name text only.
-- Notes: never show real people's photos.
-
-**S28 · "Their recipe has five steps..."**
-- C: Five-step horizontal track (custom Timeline variant): Compare → Cells → Edit → Embryo → Pregnancy. Each step lights up as narrated (S28a to S28e).
-- Cast: Reggie in lab coat, dressed as a cooking-show host with a whisk for this scene only. Expression: happy. Motion: walk-hop between the steps.
-- S28a "compare": two DNA ladders side by side, mismatched rungs glow.
-- S28b "cells": a glowing cell icon splits into many coloured shapes. Text: "2024: first elephant iPS cells".
-- S28c "edit": CRISPR scissors snip rungs; rungs flip colour.
-- S28d "embryo": small ball of cells.
-- S28e "pregnancy": Counter 0 to 22 months; Text "Longest pregnancy of any mammal".
-
-**S29 · "Who carries that baby?..."**
-- C: Comparison: left "Elephant mother" (Kiki in costume), right "Artificial womb" (a glass tank outline with a "not built yet" stamp).
-- Cast: Kiki: worried.
-
-**S30 · "So what comes out at the end? Not a mammoth..." to "The company calls it a mammoth."**
-- C: Tess appears in the mammoth costume, but a label tag on her says "ELEPHANT (edited)". Then a second tag flips on top: "Mammoth?" with a question mark.
-- Cast: Tess: confused, looks at her own tag.
-
-**S31 · "And that difference in words will matter a lot..."**
-- Cast: Stella steps in with arms crossed. Expression: angry (low intensity).
-
-### Section 5: Woolly mice and "dire wolves" (8:14 to 10:50)
-
-**S32 · "In March 2025... woolly mice..."**
-- C: A small lab bench. Ten DNA rungs labelled with tiny trait icons (hair length, curl, colour, fat).
-- Cast: a group of tiny mouse-costume cast members (5 visible, "34" counter beside them). Expression: happy. Motion: bounce.
-
-**S33 · "But here's the catch..." to "just a fluffy coat?"**
-- C: Thermometer with "Cold test: not done yet" stamp.
-- Cast: one mouse character shivers (shake), the hair stays fluffy. Stella holds a clipboard. Expression: thinking.
-
-**S34 · "Even Ben Lamm admitted later..."**
-- C: Quote card (Inter, italic): "don't get us any closer to a mammoth". Attribution: "Ben Lamm, Colossal CEO, 2026".
-
-**S35 · "In April 2025... Romulus, Remus... Khaleesi..."**
-- C: Spotlight on three wolf-costume pups (small Bo, Ollie, Kiki without elephant props). Name tags appear.
-- Notes: no Game of Thrones imagery or references beyond the name itself.
-
-**S36 · "Scientists took a living gray wolf's cells and made twenty edits in fourteen genes..." to "bigger size"**
-- C: DNA ladder; Counter "20 edits"; 15 rungs marked "from dire wolf DNA", 5 marked "gray wolf versions".
-- Cast: Reggie points with a stick.
-
-**S37 · "And many scientists said: wait..." to "Colossal's dire wolves"**
-- C: Comparison card, Stella's side vs Reggie's side, with the quotes as speech bubbles: "It's a dog with 20 edits" / "proxy dire wolves".
-- Cast: Stella: angry (low intensity), pointing. Reggie: worried, then shrug.
-
-**S38 · "If you change twenty letters, is it a new animal?..."**
-- C: A slider bar "Elephant ←→ Mammoth" with markers at 20, 100, 1,000 edits. The handle moves but there is no line to cross.
-- Cast: Tess (mammoth costume) slowly gains fur as the slider moves. Ollie: thinking.
-- Notes: key philosophical beat of the video. Slow music, slow move.
-
-### Section 6: The deadline that moved (10:50 to 12:18)
-
-**S39 · "For years, Colossal had a target date... 2028" to "early 2027 at the latest"**
-- C: Timeline running backwards from 2028: a 22-month bar ends at 2028, its start lands at "early 2027".
-- Cast: Ollie holds a calculator. Expression: thinking.
-
-**S40 · "But in August 2026..."**
-- C: Calendar page flips from "2028" to "early 2030s". Small Text "TIME magazine, Aug 2026".
-- Cast: Bo: worried, loosening his collar.
-
-**S41 · "The list of edits keeps getting longer..."**
-- C: BarChart, three bars: "first estimate: ~60", "later: 65 to 85", "latest: 150+".
-- Cast: Reggie holds a scroll that unrolls off the bottom of the screen. Expression: shocked.
-
-**S42 · "Each new edit is another chance..."**
-- C: Six trait icons (ears, tail, fat, metabolism, skin glands, blood flow) like juggling balls.
-- Cast: Reggie juggling them. Motion: custom juggle loop (or reuse bounce on the icons).
-
-**S43 · "Meanwhile, the money keeps growing..."**
-- C: Counter: $10.2 billion (Jan 2025) then "$20 billion+?" with label "sought, July 2026".
-- Cast: Bo: excited, celebrate.
-
-### Section 7: Why bring it back? (12:18 to 14:31)
-
-**S44 · "The first one is about the climate..."**
-- C: Cross-section of Arctic ground: snow, then permafrost layer with dark specks (old plant material). Warm arrows: specks release small grey puffs labelled "greenhouse gases".
-
-**S45 · "Pleistocene Park... trample the snow flat..."**
-- C: Same cross-section. A thick snow "blanket" (fluffy) vs packed thin snow; ground colour shifts colder under the packed snow.
-- Cast: a herd of cast members in simple horse/bison/reindeer headbands (ears only) stomps across. Motion: walk-hop.
-- Text: "Packed snow = worse blanket = colder ground".
-
-**S46 · "In 2020, a study modelled..." to "theoretical"**
-- C: Gauge 0 to 100%, needle at 80%. Then "small print" scroll pops out with three lines: "Computer model", "Horses, bison, reindeer (no mammoths)", "~20x today's animal numbers".
-- Cast: Stella reads the scroll with a magnifying glass. Expression: thinking.
-
-**S47 · "Even if we made a mammoth in the 2030s..."**
-- C: One mammoth-costume Tess on a huge empty map, then a counter wishing for "thousands".
-- Cast: Tess: sad, alone.
-
-**S48 · "The second reason is better: the tools themselves..." to "red wolf"**
-- C: Shield icon over a young elephant (small Kiki in elephant costume) with "Vaccine trial, 2024". Then small cards: "Northern white rhino", "Red wolf".
-- Cast: Reggie: happy.
-
-**S49 · "So the mammoth might be the flashy headline..."**
-- Cast: Bo holds a big spotlight on Tess, while in the shadow Reggie quietly works at a bench. Expression: Bo happy, Reggie neutral.
-
-### Section 8: Why we maybe shouldn't (14:31 to 16:18)
-
-**S50 · "Problem one: the mothers..."**
-- C: Dot grid: 100 dots = 100,000 elephants (early 1900s, about 100,000); 55 to 60 fade, leaving "40,000 to 50,000". Label "Endangered".
-- Cast: Kiki (elephant costume): worried.
-- Notes: dot grid follows the brief's rule for populations.
-
-**S51 · "Is it fair to use an endangered animal for that?..."**
-- Cast: Kiki holds a "22 months" calendar, looks tired. Stella beside her, arm on shoulder. Expression: sad.
-
-**S52 · "Problem two: loneliness..."**
-- C: Wide shot; a herd of elephant-costume cast members on the left walks away; on the right, baby Tess (mammoth costume, scale 0.5) stands alone in a lab room.
-- Cast: baby Tess: sad, looks around.
-
-**S53 · "Problem three: numbers... Wrangel..."**
-- C: Line chart: population starts below 10, rises to about 300, flat line, then drops to zero. Small red "mutation" marks accumulate along the line.
-
-**S54 · "A handful of lab-made calves..."**
-- C: Five identical baby Tess copies side by side, then a mixed, varied herd for contrast with "Healthy population: many different animals".
-
-**S55 · "Problem four: where would they live?..."**
-- C: Reuse the S10 map: the steppe is almost gone.
-
-**S56 · "And problem five: money..." to "a distraction"**
-- C: Scale (balance): one side "Mammoth project", other side "Protecting living animals now". Tips slowly.
-- Cast: Stella: thinking. Quote bubble "It's just a distraction" with attribution text.
-
-### Section 9: The reveal (16:18 to 18:09)
-
-**S57 · "So let's answer the question properly..."**
-- Cast: Ollie walks to centre stage. Background parallax pauses for emphasis. Expression: neutral.
-
-**S58 · "Could we bring back the woolly mammoth?... No..."**
-- C: Big "NO" in Fredoka. Under it, three short reasons appear: "DNA too broken", "Clone lasted minutes", "Door closed".
-- Cast: Ollie: sad, shakes head.
-
-**S59 · "But could we make an elephant that looks like a mammoth?... Maybe..."**
-- C: "MAYBE" replaces "NO". Tess walks in, mammoth costume, healthy and happy.
-- Text: "Early 2030s (company estimate)".
-
-**S60 · "Let's put everything on one scorecard..."**
-- C: Scorecard table that builds line by line, with coloured tags: FACT (Aqua Mint), ESTIMATE (Lemon), UNKNOWN (Grape), SPECULATION (Flamingo).
-- Notes: this table matches the channel's "facts vs estimates" rule; consider making it a recurring segment in other videos only if the user likes it.
-
-**S61 · "So the real answer is this..." to "with biology"**
-- C: Tess's costume tag reads "New animal, inspired by the mammoth".
-- Cast: Ollie and Tess side by side. Ollie: amazed. Tess: happy, waves.
-
-### Section 10: Takeaway and outro (18:09 to 18:53)
-
-**S62 · "The next time you see a headline..."**
-- C: Fake newspaper headline card "EXTINCT ANIMAL IS BACK!" (generic, no real paper names). A magnifying glass reveals "...mostly a modern animal".
-- Cast: Stella holds the magnifying glass. Expression: happy.
-
-**S63 · "Because the woolly mice were real..." to "the mammoth we lost"**
-- C: Quick recap row: mouse characters, wolf pups, then Tess as the calf with a soft question mark. Then the S10 mammoth crowd faintly appears behind and fades.
-- Notes: emotional close. Slow music.
-
-**S64 · "So here's my question for you..." to "See you in the next one"**
-- C: EndScreen with comment prompt "Which extinct animal would you bring back?"
-- Cast: all six cast members (costumes off) wave. Motion: wave.
-
-## Pacing check
-
-- 64 scenes over about 18.5 minutes (see script for exact timings): average about 17 seconds per scene.
-  The longest single hold is S38 (about 25 seconds); everything else
-  changes picture at least every 10 seconds through sub-steps.
-- Every section has at least one character reaction and one data visual.
-- Three natural Shorts moments: S13 (pyramids), S23 (ibex), S36 to S38
-  (dire wolves debate).
-
-## Rules followed
-
-- Only the locked cast appears. Animals are costume props on cast members.
-- No real people, photos, logos or film imagery. Names appear as text only.
-- Light from top-right, no outlines, no blur on every new prop.
-- Estimates are labelled on screen as estimates (S40, S43, S59, S60).
+| The mammoth, later the mammoth-like calf | **Tess** | Mammoth costume: shaggy chocolate-brown fur poncho (zig-zag hem), cream curved tusks on a headband, short fur trunk over the nose area (smile stays visible), tiny round fur ears |
+| Asian elephant | **Kiki** | Elephant costume: big grey ear flaps on a headband, short grey trunk, no fur |
+| Ben Lamm (Colossal CEO) | **Bo** | Name tag "Ben Lamm · Colossal CEO", small briefcase |
+| George Church; scientists in general | **Reggie** | Lab coat, goggles on forehead; name tag only when a named person speaks |
+| Beth Shapiro (Colossal chief science officer) | **Stella** | Lab coat over her beanie, name tag "Beth Shapiro · Colossal" (S47 only if needed) |
+| Critics (Tom Gilbert, the IUCN experts) | **Stella** | Clipboard; name tag "Tom Gilbert · geneticist" in S47 |
+| The Zimovs (Sergey and Nikita) | **Reggie** and **Ollie** | Fur hats, name tags "Sergey Zimov", "Nikita Zimov" |
+| The viewer's stand-in, asks the questions | **Ollie** | No hat |
+
+Name tags: Paper pill under the character, Inter 600, 40 px clear of other text.
+
+## Props (all faceless, flat, light from top-right)
+
+Shared props first (check the STATUS.md catalogue). Video-only props go in
+`props.tsx` as `x014_*`:
+
+| Prop | Use |
+|---|---|
+| `x014_mammothCostume`, `x014_elephantEars` | Costume layers drawn over Tess and Kiki (body shape and face stay untouched) |
+| `x014_mouseEars`, `x014_wolfEars` | Small ear headbands (and a golden wig / white tail) for tiny cast extras |
+| `x014_dna` | Flat DNA ladder: two Paper rails, palette rungs; rungs flip colour with a soft pop-free scale (0.8 s ease) |
+| `x014_scissors` | CRISPR scissors |
+| `x014_egg`, `x014_cell` | Egg and cell icons, with nucleus and spindle states |
+| `x014_book` | Book that tears into strips, then confetti |
+| `x014_chromoglass` | Glossy glass tile with 28 chromosome pairs |
+| `x014_permafrost` | Ground cross-section: snow layer (fluffy or packed), frozen soil with dark specks, grey gas puffs |
+| `x014_womb` | Outline of a glass tank with a "not built yet" stamp |
+| `x014_slider` | "Elephant ↔ Mammoth" slider with tick marks at 20, 100, 1,000 edits |
+| `x014_scorecard` | Table that builds line by line with tags FACT, ESTIMATE, UNKNOWN, SPECULATION |
+| Map, Timeline, Counter, BarChart, Gauge, DotGrid | Shared scene components |
+
+Real public images: none needed. If the orchestrator's image library has a
+licensed photo of a frozen mammoth calf (for example Lyuba) or the Wrangel
+Island coast, S18 and S14 could use it with a credit; otherwise draw it.
+
+## Scene list
+
+Format: **id** · picture (what is on stage when the words start) · action on
+the word · cast (expression, motion, entrance).
+
+### 1. Hook
+
+- **S01** · Lab bench with a soft lamp already lit · on "golden, woolly hair" three tiny cast extras with mouse ears and golden wigs climb up from behind a beaker and shake their hair · extras happy, bounce.
+- **S02** · The mice stay; DNA ladder grows from the bench · on "on purpose" Reggie (lab coat) leans in from the right edge and snips with the scissors; three rungs flip colour · Reggie thinking → excited.
+- **S03** · Bench morphs into a moonlit hill · on "dire wolf" three wolf-eared extras trot in from the left; on "Not everyone agrees" Stella peeks out from behind the hill with a raised brow · Stella confused.
+- **S04** · Hill morphs into a wide snowy plain · on "thick fur, tiny ears" Tess walks in from the right in the mammoth costume; on "ten billion dollars" a Counter rises behind her to $10,200,000,000 and Bo (Ben Lamm tag) pops up from behind the counter's edge, nodding · Bo excited.
+- **S05** · Counter morphs into a calendar page "2028" · on "pushed back" the page slides away and "2030s?" eases in · Ollie walks in from the left, shrugs.
+- **S06** · Title card "Could We Bring Back the Mammoth?" built word by word above Ollie and Tess · Ollie looks up at Tess, amazed. Music swell in the pause after.
+
+### 2. Meet the Mammoth
+
+- **S07** · Chapter card already up; Tess stands centre · on "about the size of a modern elephant" a height ruler slides up beside her: "3 to 3.5 m", then "4 to 6 tonnes" · Tess happy, small weight shift.
+- **S08** · Kiki walks in from the left in the elephant costume and stands next to Tess · on "closest living relative" a soft family-tree line links them · Kiki neutral, waves.
+- **S09** · Close two-shot · on "Kiki's are big" Kiki flaps her ears; on "Tess's are tiny" Tess wiggles hers; on "loses heat" small wavy heat lines leave Kiki's ears, none from Tess · Kiki worried, small shiver.
+- **S10** · Tess turns to camera · on "chocolate brown" the fur poncho darkens from a light brown sample to chocolate (0.8 s) · Tess proud.
+- **S11** · Two clear tubes with red oxygen dots, labelled Mammoth and Elephant; snowflakes fall · on "in the cold" the Elephant tube's dots slow down while the Mammoth tube keeps flowing · Reggie points, excited.
+- **S12** · Map of the Northern Hemisphere with a pale "cold grassland" area · on "Ice Age ended" green forest spreads inward and the pale area shrinks; faceless mammoth silhouettes walk across and thin out · label "Gone from the mainland: ~10,500 years ago".
+- **S13** · Balance scale: "Climate" and "Hunting?" · on "main cause" the scale tips toward Climate · Stella and Reggie either side, Stella thinking, Reggie shrug.
+- **S14** · Map pushes in slowly to the Arctic Ocean; pin on Wrangel Island · on "survived" three small faceless mammoth silhouettes stay on the island · label "~4,000 years ago: the last ones".
+- **S15** · Timeline with two tracks: "Wrangel mammoths" ending ~2000 BC and "Great Pyramid built ~2560 BC"; the overlap glows on "still woolly mammoths alive" · Ollie jumps back, shocked (open mouth).
+- **S16** · Ollie walks to centre, tapping his chin · on "why can't we just make one?" a question mark draws above him · Ollie thinking.
+
+### 3. Why We Can't Just Clone One
+
+- **S17** · Generic cinema screen (no film imagery); DNA drops into an egg · on "That's the myth" a "MYTH" badge stamps softly onto the screen · Ollie and Bo watch from seats, Bo excited then confused.
+- **S18** · Ground cross-section, a faceless frozen mammoth calf silhouette in blue ice · on "skin, hair and even muscle" three labels arrive one by one.
+- **S19** · Three-step diagram "Yuka · 28,000 years" → nucleus → mouse egg · Reggie (lab coat, tag "Kindai University team") carries the nucleus along the path with a pipette · thinking.
+- **S20** · Egg close-up · on "signs of life" small sparks; on "structures" a spindle shape grows · Reggie excited.
+- **S21** · Counter "cell divisions: 0" · on "Not once" the spindle fades · Reggie sad, takes off goggles.
+- **S22** · A book on a stand · on "torn into smaller and smaller pieces" it tears into strips, then on "confetti" into confetti that drifts down · Ollie catches confetti, confused.
+- **S23** · Confetti gathers into a molar icon · on "a million years old" Counter rises to 1,000,000+ years · label "Oldest DNA ever read (2021)".
+- **S24** · Molar morphs into a skin patch · on "a kind of glass" it turns glossy; on "twenty-eight pairs" the chromosome grid draws in pair by pair · Reggie amazed.
+- **S25** · Open book with a mammoth on its cover; arrow to an egg · on "not the same" a soft red cross on the arrow · Ollie nods.
+- **S26** · Map pushes in to the Pyrenees; Tess walks in from the left wearing small ibex horns (no mammoth costume) · on "falling branch" she lowers her head, sad; a tiny vial labelled "skin cells" is set down by Reggie.
+- **S27** · Timeline "2000 · 2003" · on "A baby ibex was born" a small baby version of Tess appears beside the vial with a gentle grow (no pop); on "died" it fades slowly · music dips; no fall or collapse.
+- **S28** · Label "Extinct twice" · on "what are these scientists actually doing?" Ollie and Stella look at each other · Ollie shrug.
+
+### 4. The Trick: Rewrite an Elephant
+
+- **S29** · Kiki in the elephant costume stands on a small stage · on "change it" Reggie raises a giant pencil with an eraser · Kiki curious.
+- **S30** · DotGrid of 1,000 squares beside Kiki and Tess · on "ninety-nine point six percent" 996 squares turn Aqua Mint, 4 stay Flamingo.
+- **S31** · Push into one Flamingo square: it holds thousands of tiny dots · on "the few that matter" four dots light up with icons (hair, fat, ear, snowflake).
+- **S32** · Text card "Colossal Biosciences · 2021 · Texas" · on "Ben Lamm" Bo walks in from the right with the name tag; on "George Church" Reggie walks in from the left with tag "George Church · Harvard".
+- **S33** · Five-step track: Compare · Cells · Edit · Embryo · Pregnancy · Reggie in a chef's hat with a whisk (cooking-show joke) · on "compare" two DNA ladders slide side by side and mismatched rungs glow; "AI" chip icon blinks.
+- **S34** · Step 2 lights · on "grow into anything" a glowing cell splits into heart, skin and hair shapes · label "2024: first elephant iPS cells".
+- **S35** · Step 3 lights · on "tiny scissors" the scissors snip rungs, rungs flip colour one by one.
+- **S36** · Step 4 lights · a small ball of cells grows on "embryo".
+- **S37** · Step 5 lights · on "twenty-two months" Counter 0 → 22 months; label "Longest pregnancy of any mammal" · Kiki holds her back, tired.
+- **S38** · Split: Kiki on the left, the womb tank outline on the right · on "doesn't exist yet" the "not built yet" stamp eases on · Kiki worried.
+- **S39** · Tess walks in from the right in the mammoth costume with a tag "Elephant (edited)" · Tess confused, looks at her tag.
+- **S40** · A second tag "Mammoth?" flips over the first on "calls it a mammoth" · Stella walks in from the left with crossed arms on "started arguing".
+
+### 5. Woolly Mice and "Dire Wolves"
+
+- **S41** · Lab bench; ten rungs with tiny trait icons · on "edited them" Reggie snips · label "March 2025".
+- **S42** · Tiny mouse-eared extras climb out of a nest box; Counter "34 pups" · extras happy, bounce.
+- **S43** · Thermometer with "Cold test: not yet" stamp · on "just a fluffy coat?" one mouse shivers while its hair stays fluffy · Stella with clipboard, thinking.
+- **S44** · Quote card, word by word: "don't get us any closer to a mammoth" · Bo (Ben Lamm tag) shrugs beside it.
+- **S45** · Spotlight on a moonlit hill · on "Romulus, Remus" two wolf-eared extras step into the light, then "Khaleesi"; name tags appear · label "April 2025".
+- **S46** · DNA ladder · on "twenty edits" Counter 20; 15 rungs marked "dire wolf DNA", 5 marked "gray wolf versions" (as Colossal described it) · Reggie points with a stick.
+- **S47** · Two speech bubbles: Stella (tag "Tom Gilbert · geneticist"): "It's a dog with 20 edits"; then a card "IUCN canid experts: not dire wolves" · Stella angry (low intensity).
+- **S48** · Newspaper-style card "Investigation · Dec 2026" (generic, no masthead) · on "just five edits" the counter beside the pups eases from 20 to 5 with a "reported" badge.
+- **S49** · Khaleesi extra sits a little apart, a small bandage on her side; on "never announced" an empty soft outline beside her fades · music dips; no graphic detail.
+- **S50** · Two cards side by side: "The report: 5 edits, dog DNA" vs "Colossal: 9 to 28 edits" · Bo shakes his head, Stella taps her clipboard · label "Disputed".
+- **S51** · The slider "Elephant ↔ Mammoth"; Tess stands on the slider · on "twenty", "a hundred", "a thousand" the handle moves and Tess gains fur in steps; on "no line in nature" the tick marks fade · Ollie thinking. Slow camera push. Key beat.
+
+### 6. The Deadline That Moved
+
+- **S52** · Calendar page "late 2028" with a small calf icon · Bo (Ben Lamm) presents it, happy.
+- **S53** · Timeline counting back 22 months from 2028 to "early 2027" · Ollie with a calculator, thinking.
+- **S54** · On "early 2030s" the calendar slides to "early 2030s" with an ESTIMATE badge; quote bubble from Bo: "Not 2036, but not 2030 either" · Bo worried, loosening collar.
+- **S55** · BarChart: "first: ~60", "then: 65 to 85", "latest: 150+" (ESTIMATE badge) · Reggie unrolls a scroll that runs to the bottom edge and stops 60 px above it · Reggie shocked.
+- **S56** · Six trait icons orbit Reggie like juggling balls (ears, tail, fat, metabolism, skin glands, blood flow) · Reggie juggling, worried.
+- **S57** · Counter $10.2 billion (Jan 2025) → "$20 billion+?" with "reported, July 2026" · Bo celebrates.
+- **S58** · Ollie walks in from the left, looks at the counter, then at Tess · on "hairy elephant" Tess shakes her fur · Ollie confused.
+
+### 7. Why Bring It Back?
+
+- **S59** · Permafrost cross-section already drawn · on "thaws" warm arrows come down; on "greenhouse gases" grey puffs rise from the specks.
+- **S60** · Snowy grassland with a wooden park gate · Reggie and Ollie walk in from the right in fur hats with tags "Sergey Zimov", "Nikita Zimov" · both happy.
+- **S61** · Cross-section returns · on "blanket" a fluffy snow layer; on "trample the snow flat" faceless horse, bison and reindeer silhouettes walk across and the snow packs down; the soil colour turns colder.
+- **S62** · Gauge 0 to 100% · needle eases to 80% on "eighty percent"; ESTIMATE badge.
+- **S63** · A "small print" scroll unrolls with three lines: "Computer model", "Horses, bison, reindeer", "~20x today's animals" · Stella reads with a magnifying glass.
+- **S64** · Tess alone on a wide plain; on "decades" faceless mammoth silhouettes appear slowly far behind her, one by one · Tess sad, then hopeful.
+- **S65** · Small Kiki (young elephant) with a soft shield over her · on "first dose" label "Vaccine trial, 2024" · Reggie happy.
+- **S66** · Cards "Northern white rhino" and "Red wolf" ease in · on "flashy headline" Bo shines a spotlight on Tess while Reggie works at a bench in the shadow.
+
+### 8. The Case Against
+
+- **S67** · DotGrid: 100 dots = 100,000 Asian elephants (early 1900s); on "forty to fifty thousand" about 55 dots fade · label "Endangered"; ESTIMATE badge · Kiki worried.
+- **S68** · Kiki holds a "22 months" calendar; on "not survive" small embryo icons fade one by one · Stella puts an arm on Kiki's shoulder, sad.
+- **S69** · On the left a herd of elephant-costume extras walks off stage; on the right baby Tess (scale 0.5) in a small lab room · baby Tess sad, looks around.
+- **S70** · Line chart: below 10 → ~300 → flat → 0, small red marks gather along it · on "same risk" five identical baby Tess copies appear in a row.
+- **S71** · Map: the grassland is almost gone; then a balance scale "Mammoth project" vs "Living animals now" tips slowly · Stella bubble "a distraction".
+
+### 9. So, Could We?
+
+- **S72** · Ollie walks to centre; on "No" a big "NO" builds letter by letter; three reasons slide in under it · Ollie shakes his head.
+- **S73** · On "Maybe" the "NO" morphs into "MAYBE"; Tess walks in, healthy and happy; "early 2030s" with ESTIMATE badge.
+- **S74** · Scorecard builds line by line on each spoken label (FACT Aqua Mint, ESTIMATE Lemon, UNKNOWN Grape, SPECULATION Flamingo) · Ollie ticks each line.
+- **S75** · Tess's tag reads "New animal, inspired by the mammoth"; on "headline" a generic headline card "Extinct animal is back!" and Stella's magnifying glass reveals "...mostly a modern animal".
+
+### 10. Outro
+
+- **S76** · Tess lifts off the tusk headband and fur poncho, grins; Kiki takes off her ears · both happy, wave.
+- **S77** · Shared outro: next-video card (radio message to aliens) and subscribe button · all six cast wave.
+
+## Checks this screenplay must pass (from 001)
+
+- No stage is empty when the words start; chapter cards carry the first prop.
+- Every entrance is a walk-in from a side, a peek from behind a prop, or a climb out of a box. No fade-in mid-stage, no scale pop.
+- Big props keep a 60 px margin; text keeps 40 px clear of cast and props.
+- Myths (S17) and disputed claims (S48 to S50) carry badges; estimates carry ESTIMATE badges.
+- Sad beats (S27, S49, S69) are gentle: fades, no falls.

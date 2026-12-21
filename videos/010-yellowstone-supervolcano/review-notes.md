@@ -46,3 +46,42 @@ Three passes on the script, two on the screenplay, before the user sees it.
 ## Open questions for the user (after video 001 review)
 - Should characters speak lines aloud (voiced dialogue) or stay silent while the narrator talks? The screenplay assumes silent acting plus narrator.
 - Do you want on-screen source captions on every number, or only in the description?
+
+---
+
+# Version 4 (2026-12-21): lessons from video 001
+
+The voiced script is now `narration/script.md` (63 scenes, 12 chapters,
+about 2,420 spoken words, about 17.5 to 18.5 minutes at the 001 pacing:
+rate -15%, pauses 0.75 / 2.2 / 4.5 s). `script.md` is kept as draft 3.
+
+## Pass 1: lessons applied
+- One paragraph per scene, `[scene Sxx]` labels, Title Case chapters, shared outro (teases video 011, the year 536).
+- Hook rebuilt as a picture first: Kiki on the boardwalk, then the camera sinks to the magma.
+- Real people are now played by cast with name tags: Brandon Schmandt (Reggie), Larry Mastin (Ollie), Zachary McGraw (Tess), Brian Wilcox (Bo).
+- Myths get MYTH then FACT stamps; our own calculations and model results carry "(estimate)" and the on-screen badge (Connecticut 70 m, about 1,900x, about 9,000 km, Toba 8 degrees, 1.5 degrees, "about 3x").
+- Every scene in the screenplay is acted out, with a motivated entrance for every cast member (walks in from a side, peeks from behind a cube, rides in a car or beside the truck).
+- Trimmed about 400 words (from 2,830) so the slower 001 pacing stays under 20 minutes.
+
+## Pass 2: fresh facts (web-checked 2026-12-21)
+- Visits updated to 2025: 4,762,988 (NPS, March 2026). Was 4.74 million (2024).
+- Added: Biscuit Basin exploded again on June 13 and September 27, 2026 (USGS). Alert level NORMAL / GREEN (USGS monthly update, October 2026).
+- Fixed a source error: the 2025 Nature magma-cap paper is Duan, Song, Schmandt et al., not "Bennington et al.". The script no longer says Schmandt "led" the team; it calls him "one of the scientists", which the Rice release supports.
+- No other claims added without a source.
+
+## Pass 3: voice and visuals
+- "St. Helens" respelled "Saint Helens" for the voice only (could be read "street").
+- Respellings (lowercase, hyphens) for Schmandt, Mastin, Zachary, Toba, Tambora, Pinatubo, Des Moines, caldera, pyroclastic, hydrothermal. To be confirmed with `--test-words --whisper`.
+- Removed the "sleeping animal with closed eyes" thumbnail idea: props never get faces. The magma is a breathing blob only.
+- The 1959 deaths scene has no characters and no sound effect.
+- One real image planned: NPS photo of the Biscuit Basin boardwalk after the 2024 explosion (USGS media page, "Public Domain"). Needs the orchestrator to download it into shared/images.
+
+## Words for the user to listen to (after narrate-draft)
+Schmandt, Mastin, Toba, Tambora, Pinatubo, Des Moines, caldera, pyroclastic, "Saint Helens".
+
+## Decisions made without the user (2026-12-21, user away; they asked us to decide)
+- Title: "What If Yellowstone Erupted Tomorrow? (The Honest Answer)".
+- Characters act silently; only the narrator speaks.
+- Source captions appear on screen for every sourced number, and in the description.
+- Real scientists are played by cast with name tags (001 rule).
+- S56 uses the public-domain NPS Biscuit Basin photo if the orchestrator adds it; otherwise a drawn version.

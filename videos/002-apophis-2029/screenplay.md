@@ -1,278 +1,155 @@
-# Screenplay - 002 Apophis
+# Screenplay - 002 Apophis (draft 4, after the video 001 lessons)
 
-Scene by scene plan for `script.md`, draft 3 (after three review passes, see
-`review-notes.md`). Times assume narration at 155 words per minute. Later this
-becomes `scenes.json`; components are the ones planned in the brief (section 6).
+Matches `narration/script.md` scene for scene (S01 to S62). Timing comes from
+`narration/timing.json`; every action below lands on the word in quotes, using
+`cue()` in `make_scenes.py`.
 
-## Cast roles in this video
+## What changed from draft 3 (lessons from 001)
 
-Characters are generic actors (character sheet rule). Roles here:
+- One idea per scene (37 scenes became 62), each ACTED OUT, picture first.
+- Real people are now played by cast members wearing a lemon name tag.
+- Myths are named on screen with a "Myth" stamp, then corrected.
+- Estimates carry an "estimate" badge. Part 9 keeps a "thought experiment" tag.
+- Transitions are shape morphs or a carried element; nothing hard-cuts.
+- Cast entrances are motivated (walk in from the side they come from, ride a
+  prop, peek from behind a prop, float in space). No fade-ins mid-stage.
 
-| Character | Role in this video | Why |
+## Cast in this video
+
+| Cast | Plays | Name tag |
 |---|---|---|
-| **Ollie** (blue circle) | Our guide and stand-in for the viewer: curious, calm | Round and neutral, easy to follow for 19 minutes |
-| **Reggie** (teal tall rectangle) | The orbit calculator: clipboard, telescope, graphs | Tall shape reads as "serious tool" next to charts |
-| **Kiki** (yellow kite, girl) | The worrier: reacts to the odds | Bright yellow pops on the danger visuals |
-| **Bo** (purple square) | The sceptic who asks the blunt questions | Square, stubborn silhouette |
-| **Stella** (pink star, girl) | The sky-watcher: excited about the flyby | A star looking at the stars |
-| **Tess** (orange triangle, girl) | The mission engineer for Ramses and OSIRIS-APEX | Pointed hat reads like a rocket nose |
+| Ollie (blue circle) | Our guide; rides the distance elevator | none |
+| Reggie (teal rectangle) | David Tholen (discoverer, later measures the sunlight push) | "David Tholen" |
+| Bo (purple square) | Roy Tucker (S13), Jeff Larsen (S24 to S25), the sceptic elsewhere | per scene |
+| Tess (orange triangle) | Fabrizio Bernardi (S13), Paul Wiegert (S56), mission engineer (S53 to S55) | per scene |
+| Stella (pink star) | Anne Descour (S24 to S25), the sky-watcher (S45 to S49, S61) | per scene |
+| Kiki (yellow kite) | The worrier who reacts to the odds; Richard Binzel with a map (S49) | per scene |
 
-Real people (Tholen, Binzel, Wiegert, Larsen, Descour) are never drawn. They
-appear only as name cards (Inter 500, Paper on Navy) beside an object icon,
-following the brief rule "never draw realistic humans" and avoiding putting
-words in a real person's mouth.
+Props never get faces: the rock (`x002_rock`), Earth, Moon, satellites,
+telescopes, radar dishes, spacecraft.
 
-## New assets this video needs (all flat 2D, built once, reusable)
+## Props this video needs
 
-| Asset | Look | Reuse later |
-|---|---|---|
-| `Apophis` rock prop | Lumpy, elongated rock. Body = Paper mixed 55% toward Deep (warm grey), inner shade bottom-left, 6 to 8 crater dots, no face | Any asteroid video |
-| `Earth` | Cobalt circle, Aqua Mint simple continents, thin Paper atmosphere ring, inner shade bottom-left | Many videos |
-| `Moon` | Paper circle mixed 20% toward Deep, crater dots | Many videos |
-| Satellite icons | Small box + 2 panel rectangles, Lemon panels | Space videos |
-| Radar dish, telescope, spacecraft icons | Simple flat shapes, no real logos | Space videos |
-| `UncertaintyTube` | Soft translucent Flamingo band (static opacity, no blur) | Any probability topic |
+Shared first (catalogue in docs/production/STATUS.md). Own props go in
+`props.tsx` with the `x002_` prefix:
 
-New colour note: the rock grey is **derived** from existing palette values
-(Paper + Deep), so no new palette entry. Flag for approval.
+| Prop | Look |
+|---|---|
+| `x002_rock` | Lumpy, elongated rock, warm grey (Paper mixed 55% toward Deep), inner shade bottom-left, crater dots, optional tumble and wobble |
+| `x002_tube` | Translucent Flamingo uncertainty tube with soft ends; width animatable; optional "faint copies" of the rock inside |
+| `x002_keyhole` | Small glowing window (Lemon ring) on a plane near Earth |
+| `x002_scale` | Torino 0 to 10 bar with zone colours (Paper, Aqua Mint, Lemon, Tangerine, Flamingo) and a moving pointer |
+| `x002_elevator` | Vertical distance ladder with a platform Ollie rides; labelled rungs |
+| `x002_dish` | Radar dish that sends pulse rings and receives echoes |
+| `x002_plates` | Stack of old photo plates that flip; magnifier |
+| `x002_golf` | Flat putting green with one sloping patch, ball, hole |
+| `x002_craft` | Two generic spacecraft (boxy Ramses-like with 2 cubes; OSIRIS-APEX-like with sample arm). No logos |
 
-No NASA, ESA, JAXA or UN logos anywhere (trademarks). Names are written as text.
+## Scenes
 
----
+### 1. Hook
 
-## Part 1 - Hook
+- **S01** Space, Earth lower centre (slow parallax stars). The rock glides in from the right edge on "mountain of rock". On "Not past the Moon" the camera pans left to a small Moon, then back on "Past us" as the rock keeps coming.
+- **S02** A thin ring of satellite dots fades up around Earth (stagger, word by word) on "ring". The rock passes inside it (gap clearly visible; small "not to scale" caption). Morph: Earth shrinks into the hill horizon. Stella and Ollie walk in from the left onto the hill on "your own eyes", look up; a tiny Paper dot slides across the stars.
+- **S03** The moving dot morphs into a calendar page "December 2004". Kiki walks in from the right, reads it. Counter climbs 0.3% to 1.6% to 2.7%, flips to "1 in 37" on "thirty seven"; Kiki goes worried then shocked (shake).
+- **S04** The "1 in 37" text morphs into a flat Ink serpent outline (simple curves) that coils around a small Sun; on "Apophis" it straightens into the rock silhouette with the title "Apophis".
+- **S05** Three question cards drop in one by one on each question (up-arrow, eye, Earth icons). Ollie walks in from the left under them, thinking, then nods on "Let's find out". Cards leave one by one; chapter card.
 
-**S01 - "A mountain will fly past Earth" (0:00, 26 s)**
-- Component: `HookText` over custom space shot.
-- Visual: black-navy space, Earth bottom-centre. A thin Paper ring around Earth labelled "satellites". The Apophis rock slides in from the right, passes *inside* the ring (drawn with a clear gap, "not to scale" note bottom-right in Inter 400, 40% opacity).
-- On "Not past the Moon. Past us.": camera pulls back, Moon appears far left with a dotted line, then snaps back to Earth.
-- On "with your own eyes": cut to night horizon silhouette; **Stella** (amazed, gaze up) and **Ollie** (happy, point) stand on a hill; a tiny Paper dot moves slowly across the stars.
-- Text: "FRIDAY 13 APRIL 2029" (Fredoka 600, Lemon), then "INSIDE OUR SATELLITES".
+### 2. Meet the Rock
 
-**S02 - "This rock once scared the experts" (0:26, 49 s)**
-- Component: `Counter` + `HookText`.
-- Visual: same rock, now in red-tinted calendar frame "DEC 2004". A Counter climbs 0.3% to 1.6% to **2.7%** and flips to "1 in 37". **Kiki** (shocked, shake) beside it.
-- On "named after Apep": the rock's outline briefly morphs into a simple Ink serpent silhouette made of flat curves (stylised, not Egyptian art copy), then back to rock.
-- On the three questions: three Paper question cards pop up one by one, each with a tiny icon (up arrow, eye, Earth).
-- Ends on title card "APOPHIS" with the rock rotating slowly.
+- **S06** The rock tumbles in and stands on end beside a generic lattice tower (no Eiffel logo, labelled "about the Eiffel Tower's height"). Reggie walks in from the right, tiny at its base, looks up (amazed). Labels "~340 m average" then "450 m+ long side" on the words.
+- **S07** The rock rotates into a cut-away slice: grey stone with Lemon flecks on "nickel and iron". Morph: the slice shrinks into a dot in the asteroid belt on a mini solar-system map; on "again and again" the dot's orbit loops past Earth's orbit.
+- **S08** Back to the big rock: it tumbles end over end (31 h clock) while wobbling (264 h clock). Bo walks in, throws an oval ball on "rugby ball"; it wobbles away off stage forever.
+- **S09** Two orbits around the Sun (Earth's, the rock's); both run; a tick mark appears on a timeline strip every 7 to 8 years; the 2029 tick glows Tangerine on "neither".
+- **S10** The timeline strip rotates up into the vertical elevator (`x002_elevator`). Ollie hops onto the platform from the left on "Ollie". Platform rises: ISS icon passes on "400 kilometres"; satellite rung on "35,800".
+- **S11** Camera tilts up to the Moon rung on "384,000"; then down to a new rung appearing BELOW the satellite rung, the rock sliding onto it on "32,000". Ollie looks down at it, worried. Text "12x closer than the Moon".
+- **S12** Stamp "Every few thousand years" on "few thousand"; Ollie rides down and steps off; chapter card.
 
-## Part 2 - Meet the rock
+### 3. The Dot That Got Away
 
-**S03 - Size and makeup (1:15, 45 s)**
-- Component: `ScaleCompare`.
-- Visual: the rock stood on end next to an Eiffel-Tower-like lattice silhouette (generic lattice tower shape, labelled "about the Eiffel Tower's height") and **Reggie** tiny at the base for scale (magnified inset showing him waving).
-- Labels: "~340 m average", "450 m+ long side".
-- On "guess from its brightness": a dim dot with a "?" shows "~400 m (2004 guess)".
-- On "stony, nickel and iron": rock cracks open diagrammatically (cut-away slice) with grey stone and small Lemon metal flecks.
-- On "asteroid belt": mini solar system map, rock drifting from belt toward Earth's orbit (dotted path).
+- **S13** Night desert, a dome on a hill, label "Kitt Peak, Arizona, 19 June 2004". Bo (tag "Roy Tucker"), Reggie (tag "David Tholen") and Tess (tag "Fabrizio Bernardi") walk in one by one from the left as each name is said and stand at a telescope.
+- **S14** Inset: star field, a dot hops across "night 1", "night 2" on the words; on "lose it" the dot fades into the glare; Bo shrugs.
+- **S15** Map glides from Arizona to Australia; marker "Siding Spring, Dec 2004"; the dot reappears; a fan of possible orbit lines spreads out on "orbit". Reggie looks at a sheet, confused on "strange".
 
-**S04 - Tumbling (2:00, 31 s)**
-- Component: custom loop (rotation + wobble).
-- Visual: rock tumbling end over end with a slow wobble; two small clocks: "31 h" and "264 h".
-- On "rugby ball": **Bo** (confused) throws an oval ball that wobbles off-screen; quick gag, 2 s.
-- On "every seven or eight years": `Timeline` strip with Earth-pass ticks every 7 to 8 years; 2029 tick glows Tangerine.
+### 4. Why the Odds Went Up
 
-**S05 - Distance ladder (2:31, 41 s)**
-- Component: `ScaleCompare` (vertical, log-style ladder clearly labelled).
-- Visual: Earth at bottom. Rungs appear one at a time: ISS icon "400 km", satellite ring "35,800 km", Apophis "~32,000 km" (slots in *below* the satellite rung), Moon "384,000 km" far up (camera tilts up).
-- **Ollie** rides an elevator platform up the ladder, looking down, worried at the Apophis rung.
-- Text: "12x closer than the Moon". Then "Every few thousand years" stamp.
-- Note: show the ladder as "not to scale" or use a broken axis; never imply the satellites are at the same height as the rock.
+- **S16** The fan of lines blends into the blurry tube (`x002_tube`) with faint rock copies inside. Ollie walks in from the left and points along it.
+- **S17** A small hurricane cone draws itself beside the tube on "hurricane"; text "somewhere in here".
+- **S18** Earth slides into the tube; a fill meter shows "share of the tube = chance".
+- **S19** Left panel: the tube narrows and drifts away from Earth; meter falls to 0%. Bo nods.
+- **S20** Right panel: the tube narrows AROUND Earth; meter rises. Text "Odds up = uncertainty down" on "uncertainty got smaller". Kiki walks in from the right, alarmed.
+- **S21** The meter morphs into the Torino scale (`x002_scale`); pointer climbs to 4 on "level 4". Stamp "Never reached before" on "Nothing had ever". Kiki worried.
+- **S22** Date ticker 24 Dec 1.6% to 27 Dec 2.7% on the words.
+- **S23** Dot grid: 36 Aqua Mint dots and one pulsing Flamingo dot on "97 percent"; a plane icon glides over the grid on "plane"; Kiki shakes her head.
 
-## Part 3 - The discovery
+### 5. The Photo That Changed Everything
 
-**S06 - Kitt Peak, June 2004 (3:12, 21 s)**
-- Component: `ImageScene`-style flat illustration (our own drawing).
-- Visual: desert night, simple observatory dome on a hill, label "Kitt Peak, Arizona, 19 June 2004". Inset: star field with a dot jumping across two frames ("Night 1", "Night 2"), then a "LOST" stamp.
-- **Reggie** at a telescope, shrugs on "lose it".
+- **S24** Archive room. Bo (tag "Jeff Larsen") and Stella (tag "Anne Descour") walk in from the right carrying a stack of photo plates (`x002_plates`).
+- **S25** They flip plates; one labelled "15 March 2004"; the magnifier zooms on a faint dot on "found it"; both go amazed.
+- **S26** A timeline bar of observations stretches back three months on "three months"; the tube shrinks and Earth slides outside it on "Earth fell outside".
+- **S27** Stamps: "2029 Hit: Ruled Out", "Moon: Ruled Out", one after the other. Kiki walks back in and celebrates with Bo and Stella.
 
-**S07 - Found again (3:32, 17 s)**
-- Component: `MapZoom` (world map) from Arizona to Australia.
-- Visual: marker "Siding Spring, Australia, Dec 2004". Dot reappears, then a fan of possible orbit lines spreads from it.
+### 6. The Keyhole Problem
 
-## Part 4 - Why the odds went up
+- **S28** The rock's path near Earth bends (marked "exaggerated") on "bends its path"; the future orbit ellipse shifts.
+- **S29** A tiny glowing keyhole (`x002_keyhole`) appears near Earth; one path through it loops back to Earth with a tag "years later".
+- **S30** Golf green (`x002_golf`). Bo walks in with a putter, putts; ball misses on "misses", rolls over the sloping patch, curls back toward the hole (does not drop in).
+- **S31** Keyhole label "2036" and "less than 1 km"; next to it a cluster of tiny houses "a village"; the rock "~340 m" and "7 km/s".
+- **S32** Timeline: radar dish icon "Goldstone, Jan 2013"; counter "7 in a billion"; the 2036 card fades.
+- **S33** A "2068" card stays lit, "1 in 150,000"; Ollie walks in and pushes it; it springs back (gentle). Ollie confused.
 
-**S08 - The uncertainty tube (3:49, 38 s)**
-- Component: custom `UncertaintyTube`.
-- Visual: wide translucent Flamingo tube sweeping through space. Rock blurred along it (several faint copies). Small hurricane-cone icon flashes on the analogy line.
-- Earth placed inside the tube; a pie-style fill shows "share of tube = chance".
-- **Ollie** (thinking) points at the tube.
+### 7. Sunlight Pushes Asteroids
 
-**S09 - Shrinking tube, rising odds (4:27, 27 s)**
-- Component: `UncertaintyTube` + small `Counter`.
-- Visual: two side-by-side panels (`Comparison`): left, tube shrinks and slides off Earth, counter goes to 0%. Right, tube shrinks *around* Earth, counter rises.
-- Text: "Odds up = uncertainty down" (not "asteroid closer").
-- **Bo** (confused) then (happy, "aha" pose) on the final line.
+- **S34** Text "Sunlight pushes asteroids" word by word; the Sun at upper right (light from the top-right, as the style guide says).
+- **S35** The rock spins: the lit side warms (Tangerine tint), turns away, and dashed Flamingo heat waves leave it; a small push arrow points the other way on "push". Text "Yarkovsky effect" on its name.
+- **S36** Reggie (tag "David Tholen") walks to a telescope labelled "Subaru, Hawaii"; a counter reads "170 m per year" on "170 metres".
+- **S37** A line chart: drift adds up year by year toward the dashed "keyhole width < 1 km" line. A notice board slides in: "2068: still in play" (Oct 2020). Kiki worried.
 
-**S10 - Torino level 4 (4:55, 37 s)**
-- Component: `BarChart` styled as a 0 to 10 scale (white, green, yellow, orange, red zones drawn with palette colours: Paper, Aqua Mint, Lemon, Tangerine, Flamingo).
-- Visual: a pointer climbs to 4. Stamp "FIRST EVER LEVEL 4". Date ticker: 24 Dec 1.6% then 27 Dec 2.7%.
-- **Kiki** (worried) under the scale, **Reggie** (thinking) with clipboard updating numbers.
+### 8. The All Clear
 
-**S11 - 97% miss, but... (5:32, 21 s)**
-- Component: `PieOrStack` dot grid of 37 dots, one dot Flamingo.
-- Visual: 36 Aqua Mint dots, 1 Flamingo dot pulsing. Then a simple plane icon over the grid with "1 in 37?" and **Kiki** shaking her head.
+- **S38** Wide space shot: Earth, Moon, and the far rock; label "17 million km = 44x the Moon".
+- **S39** Two dishes (`x002_dish`) rise from the lower edge on "Goldstone" and "Green Bank"; pulse rings travel to the rock and echoes come back.
+- **S40** A fuzzy band "hundreds of km" shrinks to a thin line "a few km" on "a handful". Text "No impact for 100+ years". A list "Risk list" with "Apophis" gets a strike on "came off". Kiki, Bo and Ollie walk in and celebrate.
 
-## Part 5 - The old photo
+### 9. What If It Had Hit?
 
-**S12 - Spacewatch precovery (5:53, 47 s)**
-- Component: custom "archive" scene.
-- Visual: a stack of old photo plates labelled "15 March 2004". **Reggie** flips through them, stops; magnifier zooms on a faint dot. Name card: "Jeff Larsen and Anne Descour, Spacewatch" (text only).
-- `Timeline`: data span grows from Jun to Dec, then extends back to Mar ("+3 months").
-- Tube shrinks one last time and Earth slides out. Stamps: "2029 EARTH IMPACT: RULED OUT", "MOON: RULED OUT".
-- **Kiki** (sad to happy transition) exhales; on "The collision was gone", all three cheer briefly (`celebrate`).
+- **S41** Corner tag "Thought experiment: this will not happen" (stays for S41 to S44). Counter 0 to "1,200 megatons" with an "estimate" badge. Ollie stands by a "what if?" sign.
+- **S42** Bars on a log scale: "Largest bomb test, 1961: 50 Mt", "Apophis: ~1,200 Mt" (neutral bars, no mushroom cloud).
+- **S43** Flat skyline of shapes; a streak crosses the sky on "exploded"; windows crack (icons only) on "shockwave"; counters "7,200 buildings", "~1,500 needed medical help". A crowd of small mixed shapes looks up. Then a third bar "Chelyabinsk: ~0.5 Mt" joins the chart, tiny next to Apophis.
+- **S44** "Myth: it would end the world" stamp, then crossed out on "No". Rock (340 m) next to a much bigger circle "dinosaur asteroid ~10 km". Globe with one shaded region "regional damage (140 m+)". Reggie taps the "140 m" line.
 
-## Part 6 - The keyhole problem
+### 10. The Night of the Flyby
 
-**S13 - Gravity bends paths (6:40, 17 s)**
-- Component: custom orbit diagram.
-- Visual: rock path near Earth bends visibly (exaggerated, labelled "exaggerated"). Future orbit ellipse shifts.
+- **S45** Calendar "Friday 13 April 2029, ~21:46 UT". Night sky with a Big Dipper pattern; the Apophis dot matches their brightness. Stella walks in from the left, excited (jump).
+- **S46** The dot drifts slowly, then speeds up; a Moon-width ruler and a one-minute timer show it crossing more than one Moon width on "every minute". Stella and Ollie follow it with their heads.
+- **S47** Flat world map: three zones light up in order on the words; North America dims with "no clear view". Small caption "approximate".
+- **S48** "Myth: it will hit our satellites" stamp. Side view: equatorial belt ring; the rock's path crosses inside the ring's radius at a steep angle and misses the belt. Green check. Bo relieved.
+- **S49** Kiki (tag "Richard Binzel, MIT") walks in holding the map; counters "up to 2 billion" and "up to 90%" with a "prediction" badge; a cloud drifts over a tiny city on "Clouds and city lights".
 
-**S14 - Keyholes (6:58, 51 s)**
-- Component: custom; golf mini-scene.
-- Visual: a small glowing "keyhole" window near Earth in the 2029 plane; one path through it loops back to Earth "2036".
-- Golf analogy: **Bo** putts on a flat green with one sloped patch; ball misses hole, rolls over patch, curls back toward the hole (no ball actually dropping in, to keep it an analogy).
-- Size compare: keyhole "< 1 km" next to a cluster of tiny houses ("small village"), rock "~340 m" for scale, speed label "~7 km/s".
+### 11. What Earth Does to Apophis
 
-**S15 - 2036 fades, 2068 stays (7:49, 24 s)**
-- Component: `Timeline` 2006 to 2020.
-- Visual: 2036 card fades: "Aug 2006: level 0", "Jan 2013 radar: 7 in a billion" (radar dish icon). 2068 card stays lit, "1 in 150,000", flickering stubbornly.
-- **Ollie** (confused) taps the 2068 card; it refuses to fall.
+- **S50** Big rock. Two arrows: a long one on the near side, a short one on the far side ("stronger pull", "weaker pull"); the rock stretches slightly (mild squash and stretch). Mini ocean-tide inset on "ocean tides".
+- **S51** Pebbles slide and dust puffs on "landslides"; spin axis wobbles on "spins"; lighter patches appear on "Fresh rock". Stamp "Won't break apart". Kiki concerned for the rock.
+- **S52** Orbit diagram: "0.9 years" orbit morphs into a slightly larger "1.2 years" orbit on "Afterwards". Reggie in a small lab coat holds a beaker with a pebble, shrugs on "No lab".
 
-## Part 7 - Sunlight pushes asteroids
+### 12. Two Spacecraft, One Appointment
 
-**S16 - Yarkovsky effect (8:13, 32 s)**
-- Component: custom physics diagram.
-- Visual: Sun on the right (light from top-right matches style guide). Rock rotates; the lit side warms (Tangerine tint), turns away, and emits wavy infrared lines (Flamingo, dashed). A small arrow shows the push opposite to the emitted heat.
-- Text: "YARKOVSKY EFFECT" with a phonetic subtitle "yar-KOV-skee".
-- **Stella** (amazed) holds up a flashlight toward a tiny rock as a toy demo.
+- **S53** Tess (mission engineer) walks to a console. Timeline "Spring 2028 launch" to "Apophis, April 2029"; the boxy craft with two tiny cubes flies to the rock and rides beside it. On "tight", a calendar ticks; Tess worried.
+- **S54** Second craft labelled "OSIRIS-REx"; a capsule drops to Earth "Bennu sample, 2023"; the label morphs to "OSIRIS-APEX"; it swings past Earth on "swung past".
+- **S55** It hovers above the rock surface with a "~5 m" gap; thrusters puff and blow dust and pebbles away on "blowing away"; caption "18 months". Banner "2029: International Year of Asteroid Awareness" (text only, no emblem).
 
-**S17 - 170 m per year (8:45, 38 s)**
-- Component: `Counter` + `LineChart`.
-- Visual: name card "Dave Tholen and team, University of Hawai'i (Subaru telescope)". Counter: "170 m per year". Line chart: drift growing year by year toward the keyhole width line "< 1 km".
-- Newspaper-style card (our own design, no real masthead): "2068 STILL IN PLAY" dated Oct 2020.
-- **Bo** (worried) reads it.
+### 13. Could Anything Still Go Wrong?
 
-## Part 8 - All clear
+- **S56** Bo asks (confused). Tess (tag "Paul Wiegert") walks in with two cards: "push toward a keyhole: < 1 in a million", "change the 2029 path: < 1 in a billion". A pebble asteroid drifts toward the big rock and misses.
+- **S57** Telescope icon "one check in 2027"; Bo relaxes (happy).
 
-**S18 - Radar, March 2021 (9:23, 32 s)**
-- Component: custom; `MapZoom` of the USA for two dish markers.
-- Visual: markers "Goldstone, California" and "Green Bank, West Virginia". Dishes send Paper pulse rings to the rock (far away, "17 million km = 44x the Moon") and echoes return.
-- Error-bar graphic: fuzzy band "hundreds of km" snaps down to a thin line "a few km".
+### 14. The Real Lesson
 
-**S19 - Risk list removal (9:54, 17 s)**
-- Component: `HookText`.
-- Visual: a list titled "RISK LIST" with Apophis name; a line strikes through it; date "26 March 2021". Text: "No impact for 100+ years".
-- **Kiki**, **Bo**, **Ollie** `celebrate`.
+- **S58** Line chart: 2024 YR4 odds rise to 3.1% (18 Feb 2025), then fall near 0; a ghost of the Apophis 2004 curve overlays with the same shape. Size compare: YR4 (~60 m) small beside Apophis.
+- **S59** A small craft hits a moonlet orbiting a bigger asteroid on "crashed"; the orbit timer changes "11 h 55 min" to "11 h 23 min" on "32 minutes". Tess celebrates.
+- **S60** Earlier props line up and glide past (old photo, radar dish, the tube shrinking to a thin line). Text "Fear came from not knowing" word by word. All six cast walk in from both sides and gather.
 
-## Part 9 - What if it had hit?
+### 15. Outro
 
-**S20 - Thought experiment label (10:12, 21 s)**
-- Component: `HookText` with persistent corner tag "THOUGHT EXPERIMENT: THIS WILL NOT HAPPEN" (Lemon on Ink) for the whole Part 9.
-- Visual: `Counter` 0 to "~1,200 megatons (estimate)".
-- **Ollie** (neutral) beside a "what if?" sign.
-
-**S21 - Energy comparisons (10:32, 34 s)**
-- Component: `BarChart` (log scale, labelled) or stacked icons.
-- Visual: bars: "Chelyabinsk 2013: ~0.5 Mt", "Largest bomb test 1961: 50 Mt", "Apophis estimate: ~1,200 Mt". Bomb represented only as a neutral labelled bar (no mushroom cloud imagery, keeps it non-graphic and ad-friendly).
-- Chelyabinsk beat: flat city skyline (shapes), a streak in the sky, window icons cracking; counters "7,200 buildings", "~1,500 needed medical help". Crowd of mixed small shape characters (crowd generator) looking up, a few ducking. No injuries shown.
-
-**S22 - Regional, not global (11:06, 28 s)**
-- Component: `ScaleCompare`.
-- Visual: rock (340 m) next to a much bigger circle "dinosaur asteroid ~10 km" (30x). Then a globe with a small shaded region labelled "regional damage (140 m+)", not the whole planet.
-- **Reggie** (serious) taps the "140 m" line.
-
-## Part 10 - The night of the flyby
-
-**S23 - Date and brightness (11:34, 21 s)**
-- Component: `HookText` + star chart.
-- Visual: "FRIDAY 13 APRIL 2029, ~21:46 UT". A simple Big Dipper pattern of 7 Paper stars; Apophis dot matches their brightness.
-- **Stella** (excited, jump).
-
-**S24 - How it moves (11:55, 22 s)**
-- Component: custom sky animation.
-- Visual: night sky; Apophis dot drifts slowly, then speeds up near closest point; a Moon-width ruler shows it crossing more than one Moon width per "1 minute" timer.
-- **Stella** and **Ollie** turn their heads to follow it (`look around`).
-
-**S25 - Where to watch (12:17, 20 s)**
-- Component: `MapZoom` (world map, flat).
-- Visual: three highlight zones appear in order: "Start: Australia, Asia", "Middle: E Africa, S Europe, Asia, Middle East", "Closest: E South America, N Africa, parts of Europe". North America dimmed with "no clear view".
-- Note: zones are approximate; add on-screen "approximate, based on published maps" in small text.
-
-**S26 - Satellites are safe (12:36, 12 s)**
-- Component: custom orbit diagram, side view.
-- Visual: equatorial satellite belt as a flat ring; rock path crosses inside the ring's radius at a steep angle, clearly missing the belt. Green check.
-- **Bo** (relieved).
-
-**S27 - Billions of viewers (12:49, 24 s)**
-- Component: `Counter` + crowd.
-- Visual: name card "Richard Binzel, MIT". Counter "up to 2 billion" near closest approach, then "up to 90% of people at some point" with a dot-grid of 10 dots, 9 lit. Small caption "prediction, weather permitting".
-- Crowd of mixed-shape characters on rooftops pointing up.
-
-## Part 11 - What Earth does to Apophis
-
-**S28 - Tidal shake (13:12, 41 s)**
-- Component: custom.
-- Visual: arrows on the rock: long arrow on near side, short on far side ("stronger pull / weaker pull"), rock stretches slightly (squash and stretch, mild). Mini ocean-tide inset on Earth for the comparison.
-- On "quakes and landslides": small pebbles slide on the rock surface, dust puffs (flat circles). Patches of fresher, slightly lighter rock appear.
-- Stamp: "Will not break apart".
-- **Kiki** (shocked, empathetic) "poor rock" expression.
-
-**S29 - New orbit (13:54, 33 s)**
-- Component: custom orbit map.
-- Visual: two orbits around the Sun with Earth's orbit for reference: "before: 0.9 yr" (orbit a bit smaller than Earth's), "after: 1.2 yr" (a bit larger). Group labels "Aten" then "Apollo".
-- On "never run that experiment in a lab": **Reggie** in a tiny lab coat (prop) looks at a small rock in a beaker, shrugs; cut back to the big flyby.
-
-## Part 12 - Two spacecraft
-
-**S30 - Ramses (14:27, 33 s)**
-- Component: `Timeline` + spacecraft icon.
-- Visual: timeline "Spring 2028 launch (H3 rocket)" to "Feb 2029 arrive" to "13 Apr 2029 flyby". A boxy spacecraft icon with two tiny CubeSat cubes flies alongside the rock.
-- **Tess** (excited) at a console; on "schedule is tight" she shows (worried) with a calendar ticking.
-
-**S31 - OSIRIS-APEX (14:59, 39 s)**
-- Component: custom.
-- Visual: a second spacecraft icon (different shape) with a label "OSIRIS-REx" that peels off to "OSIRIS-APEX". Quick flashback: capsule icon dropping to Earth "Bennu sample, 2023". Then a slingshot path past Earth "Sept 2025, ~3,400 km".
-- Arrival: spacecraft hovers above rock surface, "~5 m" gap label, thrusters puff and blow away dust and pebbles. Caption "18 months of study".
-- **Tess** (happy, point).
-
-**S32 - UN year (15:38, 6 s)**
-- Component: `HookText`.
-- Visual: banner "2029: International Year of Asteroid Awareness and Planetary Defence" (text only, no UN emblem).
-
-## Part 13 - Could anything go wrong?
-
-**S33 - Small asteroid nudge (15:44, 36 s)**
-- Component: `Comparison` + dot grids.
-- Visual: a pebble-sized asteroid heading for Apophis. Name card "Paul Wiegert et al., 2024". Two odds cards: "push toward a keyhole: < 1 in 1,000,000", "change the 2029 miss: < 1 in 1,000,000,000". Then a telescope icon labelled "one check in 2027".
-- **Bo** (sceptical) asks; **Reggie** (calm) answers with the cards.
-
-## Part 14 - The real lesson
-
-**S34 - 2024 YR4 (16:20, 26 s)**
-- Component: `LineChart`.
-- Visual: probability line for 2024 YR4 rising to 3.1% (18 Feb 2025) and dropping to near 0 (24 Feb 2025). Ghost overlay of the Apophis 2004 curve with the same rise-and-fall shape.
-- Size compare: YR4 (~60 m) small next to Apophis (~340 m).
-
-**S35 - DART and NEO Surveyor (16:47, 32 s)**
-- Component: custom.
-- Visual: small spacecraft hits a small moonlet orbiting a bigger asteroid; orbit timer changes "11 h 55 min" to "11 h 23 min" ("-32 min"). Then a space telescope icon scanning; dot field lights up with labels "140 m+".
-- **Tess** (celebrate).
-
-**S36 - Takeaway (17:19, 20 s)**
-- Component: `HookText`.
-- Visual: montage of earlier props in a row: old photo, radar dish, uncertainty tube shrinking to a thin line. Text: "Fear came from not knowing."
-- All six characters gather; calm, happy.
-
-## Part 15 - Outro
-
-**S37 - Go outside and look (17:39, 33 s, plus end screen)**
-- Component: night scene + `EndScreen`.
-- Visual: the hill from S01 again, now with all six cast members on it, looking up as a small moving star crosses. Text: "13 April 2029. Look up."
-- Comment prompt card: "Where would you watch it?" Then `EndScreen` with slots for two videos and subscribe.
-
----
-
-## Planned pauses (counted in the timing)
-
-About 45 seconds in total: 3 s after S01's last line, 2 s after each Part title card (14 x 2 s), 3 s on the "RULED OUT" stamps (S12), 3 s on the takeaway text (S36), and 8 s for the end screen.
+- **S61** The hill from S02 again at night; the six cast members on it, looking up as a small moving star crosses. Text "13 April 2029. Look up."
+- **S62** Shared outro: next video card (dead star the size of a city, video 003), subscribe; the cast waves.

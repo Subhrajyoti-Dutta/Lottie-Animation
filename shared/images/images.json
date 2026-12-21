@@ -1,52 +1,87 @@
 [
-  {
-    "id": "m87",
-    "file": "eht-m87.jpg",
-    "title": "First image of a black hole (M87*), 2019",
-    "url": "https://cdn.eso.org/images/large/eso1907a.jpg",
-    "page": "https://www.eso.org/public/images/eso1907a/",
-    "credit": "EHT Collaboration",
-    "licence": "CC BY 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-    "terms": "https://www.eso.org/public/outreach/copyright/",
-    "crop": {"cx": 0.5, "cy": 0.5, "size": 0.69, "ar": 1.0},
-    "out_width": 1600,
-    "changes": "Cropped to a square around the ring and resized.",
-    "checked": "2026-12-21"
+ {
+  "id": "m87",
+  "file": "eht-m87.jpg",
+  "title": "First image of a black hole (M87*), 2019",
+  "url": "https://cdn.eso.org/images/large/eso1907a.jpg",
+  "page": "https://www.eso.org/public/images/eso1907a/",
+  "credit": "EHT Collaboration",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "terms": "https://www.eso.org/public/outreach/copyright/",
+  "crop": {
+   "cx": 0.5,
+   "cy": 0.5,
+   "size": 0.69,
+   "ar": 1.0
   },
-  {
-    "id": "sgra",
-    "file": "eht-sgra.jpg",
-    "title": "First image of Sagittarius A*, the black hole at the centre of the Milky Way, 2022",
-    "url": "https://cdn.eso.org/images/large/eso2208-eht-mwa.jpg",
-    "page": "https://www.eso.org/public/images/eso2208-eht-mwa/",
-    "credit": "EHT Collaboration",
-    "licence": "CC BY 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-    "terms": "https://www.eso.org/public/outreach/copyright/",
-    "crop": {"cx": 0.5, "cy": 0.5, "size": 1.0, "ar": 1.0},
-    "out_width": 1600,
-    "changes": "Cropped to a square around the ring and resized.",
-    "checked": "2026-12-21"
+  "out_width": 1600,
+  "changes": "Cropped to a square around the ring and resized.",
+  "checked": "2026-12-21"
+ },
+ {
+  "id": "sgra",
+  "file": "eht-sgra.jpg",
+  "title": "First image of Sagittarius A*, the black hole at the centre of the Milky Way, 2022",
+  "url": "https://cdn.eso.org/images/large/eso2208-eht-mwa.jpg",
+  "page": "https://www.eso.org/public/images/eso2208-eht-mwa/",
+  "credit": "EHT Collaboration",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "terms": "https://www.eso.org/public/outreach/copyright/",
+  "crop": {
+   "cx": 0.5,
+   "cy": 0.5,
+   "size": 1.0,
+   "ar": 1.0
   },
-  {
-    "id": "nasa-plunge",
-    "file": "nasa-plunge.jpg",
-    "title": "Frame from NASA's 2024 visualisation of a plunge into a black hole",
-    "url": "https://svs.gsfc.nasa.gov/vis/a010000/a014500/a014576/Plunge_Zoom_Still_03607.jpg",
-    "alt_urls": [
-      "https://svs.gsfc.nasa.gov/vis/a010000/a014500/a014576/14576_PageThumbnail.jpg",
-      "https://svs.gsfc.nasa.gov/vis/a010000/a014500/a014576/14576_BHPlunge_360_Still.jpg"
-    ],
-    "page": "https://svs.gsfc.nasa.gov/14576",
-    "credit": "NASA's Goddard Space Flight Center/J. Schnittman and B. Powell",
-    "screen_credit": "NASA's Goddard Space Flight Center",
-    "licence": "NASA media (generally not copyrighted; credit NASA; no endorsement implied)",
-    "licence_url": "https://gpm.nasa.gov/image-use-policy",
-    "terms": "https://gpm.nasa.gov/image-use-policy",
-    "crop": {"cx": 0.5, "cy": 0.26, "size": 0.52, "ar": 1.7778},
-    "out_width": 1920,
-    "changes": "Cropped to the top part (horizon arc and sky) and resized.",
-    "checked": "2026-12-21"
-  }
+  "out_width": 1600,
+  "changes": "Cropped to a square around the ring and resized.",
+  "checked": "2026-12-21"
+ },
+ {
+  "id": "nasa-plunge",
+  "file": "nasa-plunge.jpg",
+  "title": "Frame from NASA's 2024 visualisation of a plunge into a black hole",
+  "url": "https://svs.gsfc.nasa.gov/vis/a010000/a014500/a014576/Plunge_Zoom_Still_03607.jpg",
+  "alt_urls": [
+   "https://svs.gsfc.nasa.gov/vis/a010000/a014500/a014576/14576_PageThumbnail.jpg",
+   "https://svs.gsfc.nasa.gov/vis/a010000/a014500/a014576/14576_BHPlunge_360_Still.jpg"
+  ],
+  "page": "https://svs.gsfc.nasa.gov/14576",
+  "credit": "NASA's Goddard Space Flight Center/J. Schnittman and B. Powell",
+  "screen_credit": "NASA's Goddard Space Flight Center",
+  "licence": "NASA media (generally not copyrighted; credit NASA; no endorsement implied)",
+  "licence_url": "https://gpm.nasa.gov/image-use-policy",
+  "terms": "https://gpm.nasa.gov/image-use-policy",
+  "crop": {
+   "cx": 0.5,
+   "cy": 0.26,
+   "size": 0.52,
+   "ar": 1.7778
+  },
+  "out_width": 1920,
+  "changes": "Cropped to the top part (horizon arc and sky) and resized.",
+  "checked": "2026-12-21"
+ },
+ {
+  "id": "biscuit_basin",
+  "file": "nps-biscuit-basin-2024.jpg",
+  "title": "Rocks thrown across the Biscuit Basin boardwalk after the hydrothermal explosion, Yellowstone, 23 July 2024",
+  "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/NPS%20Photo%20of%20Biscuit%20Basin%20Aftermath.jpg",
+  "page": "https://www.usgs.gov/media/images/yellowstone-national-park-staff-after-biscuit-basin-hydrothermal-explosion-july-2024",
+  "credit": "National Park Service",
+  "licence": "Public domain (US government work)",
+  "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "terms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "crop": {
+   "cx": 0.3,
+   "cy": 0.54,
+   "size": 0.25,
+   "ar": 1.7778
+  },
+  "out_width": 1280,
+  "changes": "Cropped to the debris on the boardwalk only (the park staff in the original photo are left out, because real people are never shown), resized.",
+  "checked": "2026-12-21"
+ }
 ]
