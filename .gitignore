@@ -3,12 +3,28 @@ out/
 .tmp/
 logs/
 # Media stays on the laptop, never in Git
+# images, video, audio and fonts
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+*.tif
+*.tiff
+*.psd
 *.mp4
+*.webm
+*.mkv
+*.avi
 *.mov
 *.wav
 *.mp3
 *.flac
 *.m4a
+*.ogg
+*.aac
+*.opus
 public/**/*.wav
 public/**/*.mp3
 # narrate outputs
