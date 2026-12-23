@@ -30,7 +30,7 @@ JOBS = ROOT / 'tools' / 'queue' / 'jobs'
 LIGHT = {'selftest', 'narrate-draft', 'pron-test', 'thumbs', 'fetch-images', 'commit', 'setup-enhance', 'stills'}
 HEAVY = {'final', 'render8k', 'narrate-release', 'speedtest8k'}
 TIMEOUT_H = {'selftest': 0.3, 'narrate-draft': 1.5, 'pron-test': 0.5, 'thumbs': 0.5, 'fetch-images': 0.5, 'commit': 0.2,
-             'setup-enhance': 1.5, 'stills': 0.5, 'final': 8, 'narrate-release': 6, 'render8k': 20, 'speedtest8k': 1}
+             'setup-enhance': 1.5, 'stills': 0.5, 'final': 12, 'narrate-release': 6, 'render8k': 20, 'speedtest8k': 1}
 CORES = os.environ.get('QUEUE_CORES', '0-11')
 MIN_FREE_GB_HEAVY = 5.0
 VIDEO_RE = re.compile(r'^\d{3}$')

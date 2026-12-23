@@ -28,3 +28,10 @@ next_version() { local base="$1" prefix="$2" k=1; while [ -e "$base/$prefix-v$k"
 # composition ids of the active video matching a regex
 comps() { npx remotion compositions src/index.ts --quiet 2>/dev/null | tail -1 | tr ' ' '\n' | grep -E "$1" || true; }
 select_video() { bash tools/video/select.sh "$1" || die "select.sh $1 failed"; }
+# Wait (never fail) while the disk is nearly full, so a full disk pauses the queue instead of breaking a render.
+# Free space to wait for: MIN_FREE_GB (default 6). Logs once per 30 min while waiting.
+free_gb() { df -BG --output=avail "$REPO" | tail -1 | tr -dc 0-9; }
+wait_disk() { local need="${1:-${MIN_FREE_GB:-6}}" n=0
+  while [ "$(free_gb)" -lt "$need" ]; do
+    [ $((n % 6)) = 0 ] && log "WAITING: only $(free_gb) GB free, need $need GB. Free some space and this job continues by itself."
+    n=$((n+1)); sleep 300; done; }

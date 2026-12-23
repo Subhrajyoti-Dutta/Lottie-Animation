@@ -50,6 +50,7 @@ log "${#CH[@]} chapters"
 for c in "${CH[@]}"; do
   p="$OUT/parts/${c##*-}.mkv"
   if [ ! -f "$p.done" ]; then
+    wait_disk
     log "Render $c"; t0=$(date +%s)
     npx remotion render src/index.ts "$c" "$p" --codec=h264-mkv --audio-codec=pcm-16 --jpeg-quality=95 --crf=18 \
       --concurrency="$CONC" --log=error || die "render $c failed"
@@ -58,6 +59,7 @@ for c in "${CH[@]}"; do
   echo "file '$(readlink -f "$p")'" >> "$OUT/parts/list.txt"
 done
 F="$OUT/$SLUG-1080p60.mp4"
+wait_disk "$(( $(du -sBG "$OUT/parts" | tr -dc 0-9) + 2 ))"
 log "Join"
 ffmpeg -y -loglevel error -f concat -safe 0 -i "$OUT/parts/list.txt" -c:v copy -c:a aac -b:a 320k -ar 48000 -movflags +faststart "$F.part.mp4" \
   && mv "$F.part.mp4" "$F" || die "join failed"
