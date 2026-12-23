@@ -34,6 +34,7 @@ TIMEOUT_H = {'selftest': 0.3, 'narrate-draft': 1.5, 'pron-test': 0.5, 'thumbs': 
 CORES = os.environ.get('QUEUE_CORES', '0-11')
 MIN_FREE_GB_HEAVY = 5.0
 VIDEO_RE = re.compile(r'^\d{3}$')
+NO_VIDEO = {'selftest', 'fetch-images', 'commit', 'setup-enhance'}  # jobs that need no video number
 
 _state = {'job': None, 'started': None}
 _stop = False
@@ -96,7 +97,7 @@ def pick():
         job, vid = d.get('job'), str(d.get('video', ''))
         if job not in LIGHT | HEAVY or not (JOBS / f'{job}.sh').exists():
             finish(p, d, 'rejected', reason=f'unknown job {job!r}'); continue
-        if job != 'selftest' and not VIDEO_RE.match(vid):
+        if job not in NO_VIDEO and not VIDEO_RE.match(vid):
             finish(p, d, 'rejected', reason=f'bad video {vid!r}'); continue
         cands.append((p, d))
     # a newer request for the same job+video replaces an older waiting one

@@ -42,7 +42,8 @@ select_video "$VID"
 log "Type check"; npx tsc --noEmit -p . || die "type check failed"
 
 # 3. render chapters (h264 in MKV with PCM audio, so the join is gapless), then join and encode AAC once
-mapfile -t CH < <(comps "^V$VID-60-ch[0-9]+$" | sort -V)
+if [ "$VID" = 001 ]; then mapfile -t CH < <(comps "^BlackHole001-60-ch[0-9]+$" | sort -V)  # 001 keeps its approved ids
+else mapfile -t CH < <(comps "^V$VID-60-ch[0-9]+$" | sort -V); fi
 [ "${#CH[@]}" -gt 0 ] || die "no V$VID-60-chNN compositions"
 log "${#CH[@]} chapters"
 : > "$OUT/parts/list.txt"
