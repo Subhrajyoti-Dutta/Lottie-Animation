@@ -3,6 +3,9 @@ set -uo pipefail
 REPO="${REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}"
 cd "$REPO"
 [ -f .queue/env.sh ] && . .queue/env.sh          # PATH, node, narrate venv, enhance paths (written by install.sh)
+# Temp files on disk, not in /tmp: on the laptop /tmp is a 7.7 GB RAM tmpfs with a per-user quota, and a long
+# render's temp files overflow it ("Disk quota exceeded" at the audio merge, seen in 001's 1080p60 render).
+export TMPDIR="$REPO/.tmp/queue-tmp"; mkdir -p "$TMPDIR"
 VID="${1:-}"
 NARRATE="${NARRATE_BIN:-$HOME/.venvs/narrate/bin/narrate}"
 CONC="${RENDER_CONCURRENCY:-8}"
