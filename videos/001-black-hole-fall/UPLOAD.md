@@ -1,8 +1,8 @@
 # Upload kit: video 001, "What Happens If You Fall Into a Black Hole?"
 
-Written 2026-12-24 for the approved final (1080p60, enhanced narration, 18:08).
-Final files: `~/Videos/001 Black Hole Fall/final/` (black-hole-fall-1080p60-v1.mp4,
-black-hole-fall-v1.srt). Everything to paste or upload is also copied into
+Written 2026-12-24 for the 4K60 lossless final (normal narration, 18:35).
+Final files: `~/Videos/001 Black Hole Fall/final/` (black-hole-fall-2160p60-v3.mp4,
+black-hole-fall-v3.srt). Everything to paste or upload is also copied into
 `final/youtube-upload/`.
 
 Choices marked (my choice) were made while the user was away; change them freely.
@@ -38,12 +38,12 @@ saved at 3840x2160 (YouTube's recommended size, checked 2026-12-24):
     0:51 What a Black Hole Really Is
     3:57 Choose Your Black Hole
     6:53 The Approach
-    8:40 Bo's Story
+    8:39 Bo's Story
     10:49 Stella's Story
     13:50 Where Physics Breaks
     14:52 The Unsolved Mystery
-    16:56 Both Stories Are True
-    17:58 Keep Asking
+    16:57 Both Stories Are True
+    17:59 Keep Asking
 
     Sources
     - Swinburne University, COSMOS: Schwarzschild Radius: https://astronomy.swinburne.edu.au/cosmos/S/Schwarzschild+Radius
@@ -86,7 +86,7 @@ science explained, behind the questions
 
 ## Captions
 
-Upload `black-hole-fall-v1.srt` as English. Subtitles are not burned into the video.
+Upload `black-hole-fall-v3.srt` as English. Subtitles are not burned into the video.
 
 ## YouTube settings checklist
 
@@ -100,7 +100,7 @@ Upload `black-hole-fall-v1.srt` as English. Subtitles are not burned into the vi
       wording at upload time.
 - [ ] Category: Science & Technology; language English
 - [ ] Licence: Standard YouTube licence
-- [ ] End screen (the last 20 s, from about 18:14): the video leaves three empty frames for it.
+- [ ] End screen (the last 20 s, from about 18:15): the video leaves three empty frames for it.
       Add "Subscribe" on the circle at the left, and two "Video" elements on the two frames at the
       right (for example "Most recent upload" and "Best for viewer"). Turn on the grid and snap
       each element onto its frame. The video names no next video on purpose (posting order is open).
