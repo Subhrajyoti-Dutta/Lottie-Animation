@@ -3,11 +3,17 @@ set -uo pipefail
 REPO="${REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}"
 cd "$REPO"
 [ -f .queue/env.sh ] && . .queue/env.sh          # PATH, node, narrate venv, enhance paths (written by install.sh)
+# The laptop boots both Ubuntu and Fedora with different home folders, and env.sh may come from the other system:
+# use this system's own node and narrate whenever the paths in env.sh do not exist here.
+command -v node >/dev/null 2>&1 || export PATH="$HOME/.local/node/bin:$PATH"
+[ -x "${NARRATE_BIN:-}" ] || NARRATE_BIN="$HOME/.venvs/narrate/bin/narrate"
+[ -d "${NARRATE_ENHANCE_VENV:-}" ] || export NARRATE_ENHANCE_VENV="$HOME/.venvs/resemble-enhance"
+[ -d "${NARRATE_ENHANCE_MODEL:-}" ] || export NARRATE_ENHANCE_MODEL="$HOME/.cache/narrate/resemble-enhance/enhancer_stage2"
 # Temp files on disk, not in /tmp: on the laptop /tmp is a 7.7 GB RAM tmpfs with a per-user quota, and a long
 # render's temp files overflow it ("Disk quota exceeded" at the audio merge, seen in 001's 1080p60 render).
 export TMPDIR="$REPO/.tmp/queue-tmp"; mkdir -p "$TMPDIR"
 VID="${1:-}"
-NARRATE="${NARRATE_BIN:-$HOME/.venvs/narrate/bin/narrate}"
+NARRATE="$NARRATE_BIN"
 CONC="${RENDER_CONCURRENCY:-8}"
 log() { printf '\n[%s] %s\n' "$(date +%H:%M:%S)" "$*"; }
 die() { log "ERROR: $*"; exit 1; }
