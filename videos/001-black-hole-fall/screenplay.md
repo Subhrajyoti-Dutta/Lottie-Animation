@@ -131,9 +131,9 @@ each with its credit. Timeline markers 2019 and 2022. Credit caption:
 EHT page before use and add it to LICENSES.md. Fallback if unclear: our
 own flat drawing of a glowing ring.
 
-**S15 · 3:25-3:30 · "The closest black hole we know... Gaia BH1..."**
-Simple map: Earth dot on the left, Gaia BH1 dot far right, a dotted line
-"1,600 light-years". Bo waves "phew". Stella appears in her helmet with a
+**S15 · 3:25-3:30 · "The closest black hole we know... Gaia BH21..."**
+Simple map: Earth dot on the left, Gaia BH21 dot far right, a dotted line
+"650 light-years". Bo waves "phew". Stella appears in her helmet with a
 thumbs up: "on purpose".
 
 ### Act 3: Choose your black hole (3:30 to 6:30)

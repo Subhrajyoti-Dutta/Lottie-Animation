@@ -82,8 +82,8 @@ glowing ring around a dark centre, in a galaxy called M87 [S4]. And in
 2022, they did it again, this time for the giant black hole at the centre
 of our own galaxy, the Milky Way [S5].
 
-The closest black hole we know of is called Gaia BH1. It is about ten
-times the mass of the Sun, and about 1,600 light-years away [S6]. So
+The closest black hole we know of is called Gaia BH21. It is about ten
+times the mass of the Sun, and about 650 light-years away [S6]. So
 don't worry. Nobody is falling into one by accident.
 
 But today, Stella is going to do it on purpose.
@@ -97,7 +97,7 @@ Because not all black holes are the same size.
 
 Small ones, called stellar black holes, form when a giant star dies.
 They are a few to a few dozen times the mass of the Sun [S7], and their
-event horizon is only tens of kilometres across. Gaia BH1's would be about
+event horizon is only tens of kilometres across. Gaia BH21's would be about
 60 kilometres across, roughly the size of a big city (estimate).
 
 Giant ones, called supermassive black holes, sit at the centres of

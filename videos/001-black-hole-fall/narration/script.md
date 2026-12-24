@@ -49,7 +49,7 @@ In 2015, detectors on Earth felt a tiny shiver in space itself. It came from two
 In 2019, astronomers released the first ever image of a black hole: a glowing ring around a dark centre, in a galaxy called M87. And in 2022, they did it again, this time for the giant black hole at the centre of our own galaxy, the Milky Way.
 
 [scene S15]
-The closest black hole we know of is called Gaia BH1. It is about ten times the mass of the Sun, and about 1,600 light-years away. So don't worry. Nobody is falling into one by accident. But today, Stella is going to do it on purpose.
+The closest black hole we know of is called Gaia BH21. It is about ten times the mass of the Sun, and about 650 light-years away. So don't worry. Nobody is falling into one by accident. But today, Stella is going to do it on purpose.
 
 ## 3. Choose Your Black Hole
 
@@ -57,7 +57,7 @@ The closest black hole we know of is called Gaia BH1. It is about ten times the 
 Before Stella jumps, she has to make a choice. And it is a choice that decides whether she even reaches the edge in one piece. Because not all black holes are the same size.
 
 [scene S17]
-Small ones, called stellar black holes, form when a giant star dies. They are a few to a few dozen times the mass of the Sun, and their event horizon is only tens of kilometres across. Gaia BH1's would be about 60 kilometres across, roughly the size of a big city.
+Small ones, called stellar black holes, form when a giant star dies. They are a few to a few dozen times the mass of the Sun, and their event horizon is only tens of kilometres across. Gaia BH21's would be about 60 kilometres across, roughly the size of a big city.
 
 [scene S18]
 Giant ones, called supermassive black holes, sit at the centres of galaxies. The one in our galaxy, called Sagittarius A star, has about four million times the mass of the Sun. Its event horizon is about 25 million kilometres across. You could fit about 18 Suns side by side across it.

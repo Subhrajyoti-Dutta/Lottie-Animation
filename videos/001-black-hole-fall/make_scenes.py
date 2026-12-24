@@ -266,19 +266,19 @@ scene('S14', [
     cap('NASA JPL; NSF; EHT Collaboration', c(1.0)),
 ], bg='space', morph=True)
 
-# S15: the nearest one. Ten Suns line up, a flash of light crosses 1,600 light-years, Bo relaxes, then Stella arrives.
+# S15: the nearest one (Gaia BH21, ESA Gaia DR4, Dec 2026). Ten Suns line up, a flash of light crosses 650 light-years, Bo relaxes, then Stella arrives.
 c = cue('S15')
 scene('S15', [
     dict(t='globe', x=300, y=430, r=80), tx('Earth', 300, 560, 40),
-    bh(1620, 430, 64, lens=False), tx('Gaia BH1', 1620, 556, 44, 'lemon', at=c(2.3)),
+    bh(1620, 430, 64, lens=False), tx('Gaia BH21', 1620, 556, 44, 'lemon', at=c(2.3)),
     dict(t='row', x=1620, y=290, n=10, r=14, gap=34, rate=5, color='lemon', at=c(4.6)), tx('10 Suns', 1620, 236, 40, 'lemon', at=c(5.8)),
     dict(t='line', x=400, y=430, dx=1060, dy=0, dashed=True, color='paper', w=4, secs=2.6, at=c(7.0)),
     dict(t='pulse', x=400, y=430, dx=1060, f=[[c(7.0), 0], [c(9.7), 1]], at=c(7.0), enter='fade'),
-    counter(0, 1600, 960, 340, suffix=' light-years', size=64, at=c(7.0), secs=2.7),
+    counter(0, 650, 960, 340, suffix=' light-years', size=64, at=c(7.0), secs=2.7),
     tx('Safely Far Away', 960, 560, 56, 'aqua', at=c(11.9), until=c(15.0)),
     ch('bo', 1300, 900, 280, [[0, 'worried'], [c(10.5), 'happy'], [c(16.9), 'shocked']]),
     ch('stella', [[c(15.0), -180], [c(16.6), 640]], 900, 260, [[0, 'happy'], [c(16.6), 'excited']], helmet=True, hat=False, pose=[[0, None], [c(16.6), 'armsUp']], at=c(15.0)),
-    cap('Gemini Observatory / NOIRLab', c(1.0)),
+    cap('ESA Gaia', c(1.0)),
 ], bg='space', morph=True)
 
 # ---------------- Act 3: Choose your black hole ----------------
@@ -312,9 +312,9 @@ scene('S17', [
     tx('A Few to a Few Dozen Suns', 640, 760, 44, 'lemon', at=c(6.1)),
     dict(t='ring', x=640, y=470, r=84, n=20, secs=1.0, color='paper', at=c(9.0)),
     dict(t='ruler', x=640, y=350, w=168, label='Tens of km', size=44, at=c(10.2)),
-    # Gaia BH1's horizon next to a big city, same width
+    # Gaia BH21's horizon next to a big city, same width
     dict(t='circle', x=1380, y=500, r=[[c(12.7), 30], [c(14.4), 200]], fill='deep', stroke='paper', w=5, at=c(12.7)),
-    tx('Gaia BH1', 1380, 500, 50, 'lemon', at=c(13.1)),
+    tx('Gaia BH21', 1380, 500, 50, 'lemon', at=c(13.1)),
     dict(t='ruler', x=1380, y=262, w=400, label='About 60 km', size=46, at=c(14.4)),
     badge(1650, 228, at=c(15.0)),
     dict(t='city', x=1380, y=920, w=400, at=c(16.6), sfx=[[c(16.6), 'reveal', 3]]),

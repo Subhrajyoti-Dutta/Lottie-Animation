@@ -17,7 +17,9 @@ export const FINAL_FPS = 60;
 type Para = { scene: string; start: number; end: number; chapter: number };
 type Chap = { title: string; start: number; end: number };
 export type Timing = { duration: number; paragraphs: Para[]; chapters: Chap[] };
-export type Thumb = { scene: string; p?: number; title: string; sub?: string; color?: string; titleY?: number };
+export type Thumb = { scene: string; p?: number; title: string; sub?: string; color?: string; titleY?: number;
+  /** poster mode: draw these elements (scene element format) instead of a video frame */
+  els?: Record<string, any>[]; bg?: 'space' | 'grid' };
 export type VideoConfig = {
   /** three digits, e.g. '002' */
   id: string;
