@@ -640,7 +640,7 @@ scene('S34', [
     dict(t='clock', x=330, y=360, r=100, rate=[[0, 1], [c(4.5), 1], [c(14.0), 0.3], [c(27.7), 0.03], [1, 0.02]], color='flamingo', label="Stella's Second", at=c(4.6)),
     tx('Longer and Longer', 330, 610, 40, 'paper', at=c(12.9)),
     tx('Stretched and Redder', 1372, 553, 38, 'red', rot=30, at=c(19.8), until=c(29.0)),   # along the wave, just above it
-    dict(t='chips', x=1640, y=240, items=['Slower', 'Redder', 'Dimmer', 'Frozen'], vertical=True, gap=104, colors=['paper', 'red', 'paper', 'aqua'], size=40,
+    dict(t='chips', x=1590, y=240, items=['Slower', 'Redder', 'Dimmer', 'Frozen'], vertical=True, gap=104, colors=['paper', 'red', 'paper', 'aqua'], size=40,
          on=[[c(6.5), 0], [c(6.9), 1], [c(20.7), 1], [c(21.1), 2], [c(22.5), 2], [c(22.9), 3], [c(29.1), 3], [c(29.5), 4]], at=c(6.5)),
     ch('bo', 1700, 1000, 300, [[0, 'neutral'], [c(5.5), 'worried'], [c(22.3), 'sad']]),
 ], bg='space')
@@ -668,9 +668,9 @@ scene('S36', [
     dict(t='strike', x=960, y=86, s=90, at=c(5.6), until=c(6.6)),
     tx('Myth', 960, 86, 80, 'red', at=c(6.8), enter='stamp'),
     tx('Her Light Fades Fast', 1600, 250, 40, 'paper', at=c(9.6), w=520),
-    dict(t='bar', x=1360, y=460, w=420, f=[[c(14.9), 0], [c(16.9), 1]], color='lemon', label='Giant', val=[[c(16.3), 'A Few Minutes']], lsize=32, at=c(11.6)),
-    dict(t='bar', x=1360, y=610, w=420, f=[[c(20.0), 0], [c(20.2), 1]], color='flamingo', label='Small', val=[[c(20.2), 'A Split Second']], lsize=32, at=c(17.9), sfx=[[c(20.0), 'zap', 4]]),
-    badge(1720, 345, at=c(15.0)),
+    dict(t='bar', x=1320, y=460, w=420, f=[[c(14.9), 0], [c(16.9), 1]], color='lemon', label='Giant', val=[[c(16.3), 'A Few Minutes']], lsize=32, at=c(11.6)),
+    dict(t='bar', x=1320, y=610, w=420, f=[[c(20.0), 0], [c(20.2), 1]], color='flamingo', label='Small', val=[[c(20.2), 'A Split Second']], lsize=32, at=c(17.9), sfx=[[c(20.0), 'zap', 4]]),
+    badge(1670, 345, at=c(15.0)),
     ch('bo', 1700, 1000, 300, [[0, 'sad'], [c(10.0), 'shocked'], [c(13.0), 'sad']]),
     cap('Physics FAQ (UC Riverside)', c(11.4)),
 ], bg='space')
@@ -915,9 +915,9 @@ scene('S49', [
     dict(t='hawking', x=960, y=520, r=160, at=c(14.2)),
     tx('Leaking Energy', 1330, 330, 50, 'paper', at=c(15.6), until=c(20.2)),
     tx('Hawking Radiation', 960, 110, 76, 'lemon', at=c(20.7)),
-    dict(t='bar', x=1250, y=720, w=460, f=[[c(26.6), 0], [c(27.4), 0.1]], color='aqua', label='Age of the Universe', lsize=34, at=c(24.4)),
-    dict(t='bar', x=1250, y=850, w=460, f=[[c(24.9), 0], [c(27.9), 1]], color='lemon', label='Time to Evaporate', more=True, lsize=34, at=c(23.2), sfx=[[c(24.9), 'rise', 3]]),
-    tx('Far, Far Longer', 1480, 940, 44, 'lemon', at=c(25.8)),
+    dict(t='bar', x=1190, y=720, w=460, f=[[c(26.6), 0], [c(27.4), 0.1]], color='aqua', label='Age of the Universe', lsize=34, at=c(24.4)),
+    dict(t='bar', x=1190, y=850, w=460, f=[[c(24.9), 0], [c(27.9), 1]], color='lemon', label='Time to Evaporate', more=True, lsize=34, at=c(23.2), sfx=[[c(24.9), 'rise', 3]]),
+    tx('Far, Far Longer', 1420, 940, 44, 'lemon', at=c(25.8)),
     tx('Never Observed', 820, 900, 54, 'paper', at=c(29.5)),
     dict(t='warn', x=560, y=330, s=100, at=c(31.6)),
     tx('A Big Problem', 560, 440, 56, 'red', at=c(32.1)),
@@ -1013,7 +1013,7 @@ scene('S54', [
     tx('What Stella Felt', 1440, 240, 60, 'flamingo', at=c(13.5)),
     ch('stella', 1440, 620, 250, [[0, 'happy'], [c(18.0), 'neutral']], helmet=True, hat=False, motion='float', at=c(13.6), id='s2'),
     dict(t='line', x=1040, y=[[c(14.3), 720], [c(15.8), 330]], dx=800, dy=0, dashed=True, color='red', w=5, secs=0.5, at=c(14.3), until=c(16.4)),
-    dict(t='chips', x=1440, y=780, items=['Crossed', 'Seconds', 'Or Hours'], gap=255, colors=['red', 'lemon', 'lemon'], size=38, on=[[c(14.4), 0], [c(14.8), 1], [c(16.7), 1], [c(17.1), 2], [c(17.7), 2], [c(18.1), 3]], at=c(14.4)),
+    dict(t='chips', x=1400, y=780, items=['Crossed', 'Seconds', 'Or Hours'], gap=255, colors=['red', 'lemon', 'lemon'], size=38, on=[[c(14.4), 0], [c(14.8), 1], [c(16.7), 1], [c(17.1), 2], [c(17.7), 2], [c(18.1), 3]], at=c(14.4)),
     tx('Felt Nothing at the Edge', 1440, 900, 44, 'paper', at=c(15.3)),
     tx('Both Stories Are True', 960, 110, 84, 'lemon', at=c(21.7), enter='stamp'),
     tx('Not a Trick', 960, 196, 44, 'paper', at=c(23.9)),
@@ -1186,8 +1186,8 @@ def text_w(e):
     else:
         s = str(e['s'])
         size = e.get('size', 26 if e['t'] == 'cap' else 72)
-        k = 0.58 if e.get('font') == 'body' or e['t'] == 'cap' else 0.56
-        pad = 36 if e.get('bg') else 0
+        k = 0.62 if e.get('font') == 'body' or e['t'] == 'cap' else 0.56
+        pad = 60 if e.get('bg') else 0
     w = max(len(l) for l in s.split('\n')) * size * k + pad
     return min(w, e.get('w', 1600))
 for sc in S:
