@@ -348,7 +348,8 @@ def kick(sec=0.35):
     return osc(50 + 90 * np.exp(-tt * 30), n=len(tt)) * env_ad(len(tt), 0.001, 3)
 
 
-def bed(prog, bpm, bars_per_chord=2, arp=True, arp_oct=5, pulse=False, beat=False, bright=1400, arp_pattern=(0, 1, 2, 3, 2, 1, 3, 2)):
+def bed_dry(prog, bpm, bars_per_chord=2, arp=True, arp_oct=5, pulse=False, beat=False, bright=1400, arp_pattern=(0, 1, 2, 3, 2, 1, 3, 2), arp_gain=0.10, pulse_gain=0.16):
+    """One section of a music bed, dry (no reverb). Returns (L, R, n): n samples of music plus a 2.5 s release tail."""
     beat_s = 60 / bpm
     bar = 4 * beat_s
     seg = bar * bars_per_chord
@@ -377,26 +378,57 @@ def bed(prog, bpm, bars_per_chord=2, arp=True, arp_oct=5, pulse=False, beat=Fals
                 f = notes[arp_pattern[s % len(arp_pattern)] % len(notes)]
                 pl = pluck(f, beat_s * 2)
                 pan = 0.5 + 0.35 * np.sin(s * 0.9)
-                add(L, pl, t0 + s * beat_s / 2, 0.10 * (1 - pan) * 2)
-                add(R, pl, t0 + s * beat_s / 2, 0.10 * pan * 2)
+                add(L, pl, t0 + s * beat_s / 2, arp_gain * (1 - pan) * 2)
+                add(R, pl, t0 + s * beat_s / 2, arp_gain * pan * 2)
         if pulse:
             for b in range(int(seg / beat_s)):
                 pp = osc(hz(root, 2), n=int(0.25 * SR), shape='soft_saw') * env_ad(int(0.25 * SR), 0.005, 3)
                 pp = fft_lowpass(pp, 500)
-                add(L, pp, t0 + b * beat_s, 0.16); add(R, pp, t0 + b * beat_s, 0.16)
+                add(L, pp, t0 + b * beat_s, pulse_gain); add(R, pp, t0 + b * beat_s, pulse_gain)
         if beat:
             for b in range(int(seg / beat_s)):
                 add(L, kick(), t0 + b * beat_s, 0.35); add(R, kick(), t0 + b * beat_s, 0.35)
                 hat = svf(noise(0.05), 8000, mode='hp') * env_ad(int(0.05 * SR), 0.0005, 6)
                 add(L, hat, t0 + b * beat_s + beat_s / 2, 0.05); add(R, hat, t0 + b * beat_s + beat_s / 2, 0.06)
+    return L, R, n
 
-    # wrap the release tail into the start so the bed loops seamlessly
-    L[:tail] += L[n:n + tail]; R[:tail] += R[n:n + tail]
-    L, R = L[:n], R[:n]
-    L = reverb(L, 2.4, 0.3)[:n]
-    R = reverb(R, 2.6, 0.3)[:n]
+
+def seamless(sections):
+    """Joins dry sections end to end (each release tail rings into the next section, the last one into the
+    first), then adds reverb as if the loop had already been playing, so the end flows straight back into
+    the start with no seam at all (creator's rule, 24 Dec 2026: no abrupt end or restart)."""
+    total = sum(n for _, _, n in sections)
+    L = np.zeros(total)
+    R = np.zeros(total)
+    at = 0
+    for l, r, n in sections:
+        for buf, x in ((L, l), (R, r)):
+            idx = (at + np.arange(len(x))) % total
+            np.add.at(buf, idx, x)
+        at += n
+    # reverb over two copies of the loop; keep the second copy, which already holds the first copy's tail
+    L = reverb(np.concatenate([L, L]), 2.4, 0.3)[total:2 * total]
+    R = reverb(np.concatenate([R, R]), 2.6, 0.3)[total:2 * total]
     x = np.stack([L, R])
     return x / (np.abs(x).max() + 1e-9) * 10 ** (-3 / 20)
+
+
+def bed(prog, bpm, **kw):
+    """A music bed that loops seamlessly."""
+    return seamless([bed_dry(prog, bpm, **kw)])
+
+
+def journey():
+    """One long, slowly changing bed (about 2 min 48 s) that loops seamlessly, for a whole video in one piece:
+    soft pads with a sparse arpeggio, then a fuller one, a deeper passage, a questioning passage and a brighter one."""
+    return seamless([
+        bed_dry([('F', 'lyd'), ('C', 'add9'), ('A', 'min7'), ('G', 'sus2')], 80, arp_gain=0.045, arp_pattern=(0, 2, 3, 2), bright=1200),
+        bed_dry([('D', 'min7'), ('A#', 'maj7'), ('F', 'add9'), ('C', 'sus2'), ('F', 'lyd'), ('C', 'add9'), ('A', 'min7'), ('G', 'sus2')], 80, arp_gain=0.08),
+        bed_dry([('D', 'min9'), ('A#', 'maj7'), ('G', 'min9'), ('A', 'sus4')], 80, arp_oct=4, pulse=True, pulse_gain=0.09, bright=1000,
+                arp_pattern=(0, 2, 1, 3, 0, 2, 1, 2), arp_gain=0.08),
+        bed_dry([('A', 'min9'), ('F', 'maj7'), ('C', 'add9'), ('G', 'sus4')], 80, arp_pattern=(3, 1, 2, 0, 2, 1), arp_gain=0.07, bright=1100),
+        bed_dry([('D', 'min7'), ('A#', 'maj7'), ('F', 'add9'), ('C', 'sus2'), ('A#', 'lyd'), ('F', 'add9'), ('G', 'sus2'), ('C', 'sus2')], 80, bright=1500, arp_gain=0.09),
+    ])
 
 
 MUSIC = {
@@ -410,6 +442,8 @@ MUSIC = {
                            arp_pattern=(3, 1, 2, 0, 2, 1)),
     # bright ending: both true, outro
     'outro': lambda: bed([('G', 'add9'), ('D', 'sus2'), ('E', 'min7'), ('C', 'maj7')], 100, beat=True, bright=1800, bars_per_chord=2),
+    # one long seamless bed for a whole video (001 uses it for every chapter)
+    'journey': journey,
 }
 
 

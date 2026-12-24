@@ -82,7 +82,7 @@ glowing ring around a dark centre, in a galaxy called M87 [S4]. And in
 2022, they did it again, this time for the giant black hole at the centre
 of our own galaxy, the Milky Way [S5].
 
-The closest black hole we know of is called Gaia BH21. It is about ten
+One of the closest black holes we know of is called Gaia BH21. It is about ten
 times the mass of the Sun, and about 650 light-years away [S6]. So
 don't worry. Nobody is falling into one by accident.
 
@@ -364,11 +364,13 @@ for sure that our physics is unfinished.
 And the only way to find out for sure would be to jump in. With no way
 to ever send the answer back.
 
-## 10. Outro (18:40 to 19:00)
+## 10. Keep Asking (18:40 to 19:00)
 
 Don't worry about Stella. She is a cartoon. She is fine.
 
-If you enjoyed this, next time we look at an asteroid that will pass
-closer to Earth than some of our satellites, in 2029.
+If you enjoyed this, there are more big questions waiting for you in the
+other videos on this channel.
 
-Subscribe so you don't miss it. And keep asking the big questions.
+Subscribe so you don't miss the next one. And keep asking the big questions.
+
+(Superseded as the voice script by narration/script.md, which is what the narrator reads.)

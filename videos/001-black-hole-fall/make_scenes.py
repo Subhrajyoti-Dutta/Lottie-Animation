@@ -24,7 +24,8 @@ def title_case(s):
     return ' '.join(out)
 def tx(s, x=960, y=160, size=72, color='paper', **k): return dict(t='text', s='\n'.join(title_case(l) for l in s.split('\n')), x=x, y=y, size=size, color=color, **k)
 def name_tag(s, x, y, at=0): return dict(t='text', s=s, x=x, y=y, size=34, color='ink', bg='lemon', font='body', at=at, w=700)
-def cap(s, at=0.1): return dict(t='cap', s='Source: ' + s, x=60, y=1000, at=at, until=min(1.0, at + 0.6))
+SAFE_X = 96  # title-safe side margin (design pixels): nothing is drawn closer to the edge (creator's note, 24 Dec 2026)
+def cap(s, at=0.1): return dict(t='cap', s='Source: ' + s, x=SAFE_X, y=1000, at=at, until=min(1.0, at + 0.6))
 def badge(x, y, at=0, s='estimate'): return dict(t='badge', s=s, x=x, y=y, at=at)
 def bh(x=960, y=480, r=120, **k): return dict(t='bh', x=x, y=y, r=r, **k)
 def icon(k, x, y, s=120, **kw): return dict(t='icon', k=k, x=x, y=y, s=s, **kw)
@@ -502,7 +503,8 @@ scene('S26', [
     cap('NASA', c(1.5)),
 ], bg='space')
 
-# S27: the first look. Labels point at the black disc and the bright ring; the ring is renamed as hot gas; a drain swirls.
+# S27: the first look. Labels point at the black disc and the bright ring; the ring is renamed as hot gas; a whirlpool of
+# streaks spirals into a drain (one coherent picture, creator's note 24 Dec 2026).
 c = cue('S27')
 scene('S27', [
     bh(960, 500, [[0, 70], [1, 140]], lens=False),
@@ -514,7 +516,7 @@ scene('S27', [
     dict(t='line', x=1310, y=470, dx=-100, dy=14, color='paper', w=5, at=c(4.2), until=c(8.5)),
     tx('Not the Black Hole', 1520, 500, 40, 'red', at=c(6.6), until=c(8.5)),
     tx('Hot, Glowing Gas', 1520, 440, 52, 'lemon', at=c(9.1)),
-    icon('drain', 1520, 720, 230, at=c(11.3), sfx=[[c(11.3), 'reveal', 3]]),
+    dict(t='swirl', x=1520, y=710, s=330, at=c(11.3), sfx=[[c(11.3), 'reveal', 3]]),
     tx('Like Water Around a Drain', 1520, 900, 42, 'paper', at=c(11.6)),
 ], bg='space')
 
@@ -542,16 +544,18 @@ scene('S28', [
     cap('NASA', c(4.0)),
 ], bg='space', lens=[0, 1.0], lensAt=[960, 500])
 
-# S29: the way in. Stella's dot spirals almost twice round the hole while the clock runs to three hours.
+# S29: the way in. Stella's dot spirals almost twice round the hole as a glowing comet trail, faster as the orbit
+# tightens, passing behind the hole on the far side; each finished orbit leaves a mark, while the clock runs to three hours.
 c = cue('S29')
 scene('S29', [
-    bh(960, 540, 70, lens=False),
-    dict(t='spiral', x=960, y=540, r=430, turns=1.9, f=[[c(0.4), 0], [c(8.7), 1]]),
+    dict(t='swirl', x=960, y=560, s=640, tilt=0.42, arms=4, n=10, color='tangerine', color2='lemon', at=c(-1.0), enter='fade'),
+    bh(960, 560, 84, lens=False),
+    dict(t='orbitfall', x=960, y=560, r=470, turns=1.9, tilt=0.42, hole=84, f=[[c(0.4), 0], [c(8.7), 1]], sfx=[[c(6.2), 'tick', 2]]),
     tx('The Way In', 960, 110, 72, 'lemon', at=c(0.2)),
     dict(t='digital', x=1590, y=330, v=[[c(1.5), 0], [c(4.9), 180]], fmt='hm', label='Fall Time', w=400, at=c(1.5)),
     dict(t='chips', x=1590, y=560, items=['Orbit 1', 'Orbit 2'], vertical=True, gap=120, color='flamingo', on=[[c(3.4), 0], [c(3.9), 1], [c(6.0), 1], [c(6.5), 2]], at=c(3.4)),
-    tx('Almost Two Full Orbits', 1590, 800, 40, 'paper', at=c(6.6)),
-    tx('Stella', 300, 330, 44, 'flamingo', at=c(0.6)), dict(t='circle', x=300, y=400, r=14, fill='flamingo', at=c(0.6)),
+    tx('Almost Two Full Orbits', 1560, 800, 40, 'paper', at=c(6.6)),
+    tx('Stella', 470, 380, 44, 'flamingo', at=c(0.2), until=c(2.6)),
     cap('NASA', c(0.4)),
 ], bg='space')
 
@@ -577,8 +581,8 @@ scene('S31', [
     dict(t='clock', x=1450, y=450, r=130, rate=[[0, 1], [c(7.5), 1], [c(9.8), 0.38], [c(12.4), 0.38], [c(14.4), 0.05], [1, 0.05]], color='flamingo', label='Near Strong Gravity', at=c(-0.9)),
     ch('ollie', 960, 900, 300, [[0, 'happy'], [c(3.9), 'thinking'], [c(7.5), 'happy'], [c(13.4), 'amazed']], pose=[[0, None], [c(3.4), 'point'], [c(7.0), None]], at=c(2.2)),
     name_tag('Albert Einstein', 960, 950, at=c(2.8)),
-    tx('Slower', 1450, 300, 50, 'flamingo', at=c(9.2), until=c(13.6)),
-    tx('Much, Much Slower', 1450, 300, 50, 'flamingo', at=c(13.9)),
+    tx('Slower', 1450, 236, 50, 'flamingo', at=c(9.2), until=c(13.6)),
+    tx('Much, Much Slower', 1450, 236, 50, 'flamingo', at=c(13.9)),
     cap('NASA', c(7.5)),
 ])
 
@@ -613,19 +617,29 @@ scene('S33', [
 ], bg='space')
 
 # S34 to S36: Bo's telescope view. Stella's wave slows, her light stretches and reddens, she dims and seems to hang above the edge.
+# The telescope shade only darkens the far-away scene (it is drawn right after the black hole); Stella, her light and
+# every label stay in front of it, and her light runs bright all the way to Bo, visibly stretching and turning red
+# (creator's note, 24 Dec 2026).
 SCOPE = dict(t='scope', x=960, y=540, r=400, ident='scope')
 BH_S = dict(bh(960, 800, 230, lens=False))
+BO_EYE = (1675, 800)   # where Stella's light lands: Bo's face
+def light(ys, **k):
+    """Stella's light: starts at her (following her as she sinks, ys = her feet keyframes) and ends at Bo's face."""
+    sy = [[a, y - 110] for a, y in ys]
+    return dict(t='lightwave', ident='stella-light', x=1010, y=sy, dx=BO_EYE[0] - 1010, dy=[[a, BO_EYE[1] - y] for a, y in sy], **k)
 c = cue('S34')
+YS34 = [[0, 360], [c(4.5), 380], [c(14.0), 450], [c(27.7), 520], [1, 528]]
 scene('S34', [
     BH_S,
-    dict(t='ring', x=960, y=800, r=250, n=44, secs=1.6, color='paper', pulse=[[c(29.8), 0], [c(30.6), 1], [1, 0.5]], ident='edge'),
-    ch('stella', 960, [[0, 360], [c(4.5), 380], [c(14.0), 450], [c(27.7), 520], [1, 528]], 190, 'happy', pose='wave', helmet=True, hat=False,
-       motion=[[0, 'wave'], [c(4.5), 'slow']], redshift=[[c(19.6), 0], [c(22.0), 0.8]], opacity=[[c(22.1), 1], [c(24.2), 0.55]]),
-    dict(t='lightwave', x=1050, y=420, dx=560, dy=360, stretch=[[c(16.6), 0], [c(21.4), 1]], at=c(15.7), until=c(24.4)),
     SCOPE,
-    tx('What Bo Sees', 960, 66, 60, 'lemon', at=c(1.6)),
-    dict(t='clock', x=220, y=360, r=100, rate=[[0, 1], [c(4.5), 1], [c(14.0), 0.3], [c(27.7), 0.03], [1, 0.02]], color='flamingo', label="Stella's Second", at=c(4.6)),
-    tx('Longer and Longer', 220, 600, 40, 'paper', at=c(12.9)),
+    dict(t='ring', x=960, y=800, r=250, n=44, secs=1.6, color='paper', pulse=[[c(29.8), 0], [c(30.6), 1], [1, 0.5]], ident='edge'),
+    light(YS34, wstretch=[[c(16.6), 0], [c(21.4), 1]], opacity=[[c(22.5), 1], [c(24.2), 0.6]], at=c(15.7), sfx=[[c(16.6), 'stretch', 3]]),
+    ch('stella', 960, YS34, 190, 'happy', pose='wave', helmet=True, hat=False,
+       motion=[[0, 'wave'], [c(4.5), 'slow']], redshift=[[c(19.6), 0], [c(22.0), 0.8]], opacity=[[c(22.1), 1], [c(24.2), 0.55]]),
+    tx('What Bo Sees', 960, 86, 60, 'lemon', at=c(1.6)),
+    dict(t='clock', x=300, y=360, r=100, rate=[[0, 1], [c(4.5), 1], [c(14.0), 0.3], [c(27.7), 0.03], [1, 0.02]], color='flamingo', label="Stella's Second", at=c(4.6)),
+    tx('Longer and Longer', 300, 610, 40, 'paper', at=c(12.9)),
+    tx('Stretched and Redder', 1372, 553, 38, 'red', rot=30, at=c(19.8), until=c(29.0)),   # along the wave, just above it
     dict(t='chips', x=1640, y=240, items=['Slower', 'Redder', 'Dimmer', 'Frozen'], vertical=True, gap=104, colors=['paper', 'red', 'paper', 'aqua'], size=40,
          on=[[c(6.5), 0], [c(6.9), 1], [c(20.7), 1], [c(21.1), 2], [c(22.5), 2], [c(22.9), 3], [c(29.1), 3], [c(29.5), 4]], at=c(6.5)),
     ch('bo', 1700, 1000, 300, [[0, 'neutral'], [c(5.5), 'worried'], [c(22.3), 'sad']]),
@@ -634,27 +648,29 @@ scene('S34', [
 c = cue('S35')
 scene('S35', [
     BH_S,
-    dict(t='ring', x=960, y=800, r=250, n=44, secs=0.1, color='paper', pulse=0.5, ident='edge'),
-    ch('stella', 960, 528, 190, 'happy', pose='wave', helmet=True, hat=False, motion=[[0, 'still']], redshift=0.8, opacity=0.55, blink=False),
     SCOPE,
-    tx('"Frozen Stars"', 960, 66, 64, 'lemon', at=c(3.4), sfx=[[c(3.9), 'reveal', 4]]),
-    tx('An Old Name for Black Holes', 1640, 300, 38, 'paper', at=c(1.0), w=500),
+    dict(t='ring', x=960, y=800, r=250, n=44, secs=0.1, color='paper', pulse=0.5, ident='edge'),
+    light([[0, 528]], wstretch=1, opacity=0.6),
+    ch('stella', 960, 528, 190, 'happy', pose='wave', helmet=True, hat=False, motion=[[0, 'still']], redshift=0.8, opacity=0.55, blink=False),
+    tx('"Frozen Stars"', 960, 86, 64, 'lemon', at=c(3.4), sfx=[[c(3.9), 'reveal', 4]]),
+    tx('An Old Name for Black Holes', 1600, 300, 38, 'paper', at=c(1.0), w=500),
     ch('bo', 1700, 1000, 300, 'sad'),
 ], bg='space')
 
 c = cue('S36')
 scene('S36', [
     BH_S,
-    dict(t='ring', x=960, y=800, r=250, n=44, secs=0.1, color='paper', pulse=0.5, ident='edge'),
-    ch('stella', 960, 528, 190, 'happy', pose='wave', helmet=True, hat=False, motion=[[0, 'still']], redshift=0.9, opacity=[[0, 0.55], [c(9.4), 0.55], [c(11.2), 0]], blink=False),
     SCOPE,
-    tx('Frozen Forever?', 960, 66, 64, 'paper', at=c(2.4), until=c(6.6)),
-    dict(t='strike', x=960, y=66, s=90, at=c(5.6), until=c(6.6)),
-    tx('Myth', 960, 66, 80, 'red', at=c(6.8), enter='stamp'),
-    tx('Her Light Fades Fast', 1630, 250, 40, 'paper', at=c(9.6), w=520),
-    dict(t='bar', x=1420, y=460, w=420, f=[[c(14.9), 0], [c(16.9), 1]], color='lemon', label='Giant', val=[[c(16.3), 'A Few Minutes']], lsize=32, at=c(11.6)),
-    dict(t='bar', x=1420, y=610, w=420, f=[[c(20.0), 0], [c(20.2), 1]], color='flamingo', label='Small', val=[[c(20.2), 'A Split Second']], lsize=32, at=c(17.9), sfx=[[c(20.0), 'zap', 4]]),
-    badge(1750, 345, at=c(15.0)),
+    dict(t='ring', x=960, y=800, r=250, n=44, secs=0.1, color='paper', pulse=0.5, ident='edge'),
+    light([[0, 528]], wstretch=1, opacity=[[0, 0.6], [c(9.4), 0.6], [c(11.2), 0]]),
+    ch('stella', 960, 528, 190, 'happy', pose='wave', helmet=True, hat=False, motion=[[0, 'still']], redshift=0.9, opacity=[[0, 0.55], [c(9.4), 0.55], [c(11.2), 0]], blink=False),
+    tx('Frozen Forever?', 960, 86, 64, 'paper', at=c(2.4), until=c(6.6)),
+    dict(t='strike', x=960, y=86, s=90, at=c(5.6), until=c(6.6)),
+    tx('Myth', 960, 86, 80, 'red', at=c(6.8), enter='stamp'),
+    tx('Her Light Fades Fast', 1600, 250, 40, 'paper', at=c(9.6), w=520),
+    dict(t='bar', x=1360, y=460, w=420, f=[[c(14.9), 0], [c(16.9), 1]], color='lemon', label='Giant', val=[[c(16.3), 'A Few Minutes']], lsize=32, at=c(11.6)),
+    dict(t='bar', x=1360, y=610, w=420, f=[[c(20.0), 0], [c(20.2), 1]], color='flamingo', label='Small', val=[[c(20.2), 'A Split Second']], lsize=32, at=c(17.9), sfx=[[c(20.0), 'zap', 4]]),
+    badge(1720, 345, at=c(15.0)),
     ch('bo', 1700, 1000, 300, [[0, 'sad'], [c(10.0), 'shocked'], [c(13.0), 'sad']]),
     cap('Physics FAQ (UC Riverside)', c(11.4)),
 ], bg='space')
@@ -785,23 +801,42 @@ scene('S43', [
     ch('stella', 1710, 970, 250, [[0, 'worried'], [c(8.9), 'sad']], helmet=True, hat=False),
 ], bg='space')
 
-# S44: the thought bubble: the galaxy spins madly and the years race by. Crossed out. Then light from the future chases her and can't catch up.
+# S44: the myth. A thought bubble: the galaxy spins madly and the years race by. Then the honest version (creator's note,
+# 24 Dec 2026, checked against the Physics FAQ and Grib & Pavlov 2009): someone HOVERING just above the edge on rockets
+# sees the world outside race ahead in fast-forward; Stella, FALLING freely, crosses quickly and light from the far
+# future chases her but can't catch up.
 c = cue('S44')
+HZ = dict(bh(960, 1780, 900, lens=False))            # the edge: a huge black hole whose horizon arcs across the bottom
+SX = 1400                                            # Stella's lane on the right
 scene('S44', [
-    ch('stella', [[0, 420], [c(17.3), 420], [c(18.8), 1380]], [[0, 880], [c(17.3), 880], [c(18.8), 820]], 340, [[0, 'thinking'], [c(6.0), 'amazed'], [c(15.8), 'confused'], [c(20.2), 'happy']], helmet=True, hat=False, motion='float'),
-    tx('One More Myth', 960, 110, 76, 'lemon', at=c(0.6), until=c(17.2)),
-    dict(t='bubble', x=1200, y=470, w=680, h=440, at=c(2.6), until=c(17.4)),
-    dict(t='galaxy', x=1200, y=400, r=160, speed=260, at=c(4.6), until=c(17.4)),
-    dict(t='digital', x=1200, y=600, v=[[c(6.2), 0], [c(11.4), 9000000000]], fmt='int', suffix=' Years', w=520, h=92, size=46, at=c(6.0), until=c(17.4)),
-    tx('The Whole Future, in a Second?', 1350, 790, 44, 'paper', at=c(9.9), until=c(17.2)),
-    dict(t='strike', x=1200, y=470, s=330, at=c(15.5), until=c(17.4), sfx=[[c(15.5), 'impact', 4]]),
-    tx("Light From the Future Can't Catch Up", 960, 110, 60, 'lemon', at=c(17.7)),
-    *[dict(t='flyer', kind='photon', x=0, y=0, color='lemon', rest=True, at=c(18.2 + i * 0.3), enter='fade',
-           pts=[(140, 240 + i * 90), (420, 330 + i * 80), (700, 430 + i * 60), (980, 520 + i * 40)], f=[[c(18.3 + i * 0.3), 0], [c(20.4 + i * 0.3), 0.72], [1, 0.86]]) for i in range(3)],
-    tx('The Stars Behind Her: Yes', 640, 880, 46, 'aqua', at=c(21.2)),
-    tx('The End of Time: No', 640, 950, 46, 'red', at=c(24.0)),
-    cap('Physics FAQ', c(12.4)),
-], bg='space', lens=[0, 0.5], lensAt=[1380, 500])
+    HZ,
+    ch('stella', [[0, 420], [c(11.6), 420], [c(13.4), SX], [c(28.6), SX]], [[0, 760], [c(11.6), 760], [c(13.4), 560], [c(28.6), 560], [c(30.6), 700], [c(33.0), 1040]], 300,
+       [[0, 'thinking'], [c(6.0), 'amazed'], [c(12.4), 'confused'], [c(19.5), 'thinking'], [c(26.6), 'happy'], [c(32.8), 'amazed'], [c(36.0), 'happy']],
+       helmet=True, hat=False, motion='float'),
+    tx('One More Myth', 960, 110, 76, 'lemon', at=c(0.6), until=c(11.8)),
+    dict(t='bubble', x=1200, y=470, w=680, h=440, at=c(2.6), until=c(11.9)),
+    dict(t='galaxy', x=1200, y=400, r=160, speed=260, at=c(4.6), until=c(11.9)),
+    dict(t='digital', x=1200, y=600, v=[[c(6.2), 0], [c(10.6), 9000000000]], fmt='int', suffix=' Years', w=520, h=92, size=46, at=c(6.0), until=c(11.9)),
+    tx('The Whole Future, in a Second?', 1200, 790, 44, 'paper', at=c(8.4), until=c(11.8)),
+    # hovering: a ship holds itself just above the edge on its thrusters; the world outside races ahead
+    tx('Hovering Near the Edge', 960, 110, 70, 'lemon', at=c(12.4), until=c(19.1)),
+    dict(t='ship', x=520, y=630, s=0.9, who='tess', expr=[[0, 'neutral'], [c(20.4), 'amazed']], at=c(12.6), until=c(35.4), sfx=[[c(12.8), 'glide_up', 3]]),
+    icon('flame', 450, 735, 110, rot=180, at=c(12.9), until=c(35.4), motion='none'),
+    tx('Hovering', 520, 470, 46, 'aqua', at=c(14.2), until=c(35.4)),
+    dict(t='ffworld', x=520, y=300, r=130, speed=[[c(15.0), 1], [c(19.4), 1], [c(22.0), 14], [1, 14]], at=c(15.0), until=c(35.4), sfx=[[c(19.6), 'rise', 3]]),
+    tx('The World Outside: Fast-Forward', 960, 110, 64, 'lemon', at=c(19.5), until=c(26.3)),
+    # falling: Stella drops through the edge; light from the far future chases her from above and falls behind
+    tx('Stella Is Falling Freely', 960, 110, 70, 'flamingo', at=c(26.6), until=c(32.4)),
+    tx('Falling Freely', SX, 250, 50, 'flamingo', at=c(28.8)),
+    tx('No Fast-Forward', SX, 316, 40, 'paper', at=c(29.6)),
+    *[dict(t='flyer', kind='photon', x=SX, y=0, color='lemon', rest=True, at=c(32.4 + i * 0.35), enter='fade',
+           pts=[(420 - i * 40, 90 + i * 30), (300 - i * 30, 260 + i * 30), (170 - i * 20, 440 + i * 20), (40, 640)], f=[[c(32.5 + i * 0.35), 0], [c(34.6 + i * 0.35), 0.66 - i * 0.08], [1, 0.74 - i * 0.08]],
+           **({'sfx': [[c(32.5), 'reveal', 3]]} if i == 0 else {})) for i in range(3)],
+    tx("Light From the Future Can't Catch Up", 960, 110, 60, 'lemon', at=c(32.6)),
+    tx('The Stars Behind Her: Yes', 560, 520, 46, 'aqua', at=c(36.0)),
+    tx('The End of Time: No', 560, 600, 46, 'red', at=c(38.2)),
+    cap('Physics FAQ', c(12.4)),   # Grib and Pavlov (2009) is credited in the description
+], bg='space', lens=[0, 0.4], lensAt=[SX, 560])
 
 # ---------------- Act 7: The centre ----------------
 # S45: the equations write "gravity = infinity"; a crowd of stuff is crushed to a point while the ruler shrinks to nothing.
@@ -831,6 +866,7 @@ scene('S46', [
     tx('Nature: Probably Not Infinite', 850, 700, 46, 'aqua', at=c(6.3)),
 ])
 
+PZ_X, PZ_D, PZ_W, PZ_H = 1210, 352, 320, 220   # puzzle: centre, centre-to-centre spacing, piece body size
 # S47: the missing piece (quantum gravity); then a spinning hole, and what it does to a falling rock: flat, not long.
 c = cue('S47')
 scene('S47', [
@@ -838,11 +874,11 @@ scene('S47', [
     ch('kiki', 440, 900, 260, [[0, 'happy'], [c(8.3), 'confused'], [c(12.4), 'happy'], [c(20.6), 'excited']], pose=[[0, None], [c(8.4), 'shrug'], [c(10.2), None]]),
     name_tag('Scientists, University of Colorado', 330, 950, at=c(0.8)),
     tx('The Missing Piece', 960, 110, 74, 'lemon', at=c(3.4), until=c(10.0)),
-    dict(t='jig', x=980, y=440, s=300, side='left', s2='Gravity', at=c(4.3), until=c(10.0)),
-    dict(t='jig', x=1500, y=440, s=300, side='right', s2='Quantum', at=c(5.0), until=c(10.0)),
-    dict(t='rect', x=1215, y=440, w=190, h=230, rx=18, fill='none', stroke='lemon', sw=6, at=c(6.3), until=c(10.0)),
-    tx('?', 1215, 440, 130, 'lemon', at=c(6.6), until=c(10.0)),
-    tx('Quantum Gravity: Not Yet', 1215, 700, 54, 'paper', at=c(7.3), until=c(10.0)),
+    # three jigsaw pieces with equal spacing; the missing middle one ("?") sits exactly halfway between the other two
+    dict(t='jigsaw', x=PZ_X - PZ_D, y=440, w=PZ_W, h=PZ_H, side='left', s2='Gravity', size=48, at=c(4.3), until=c(10.0)),
+    dict(t='jigsaw', x=PZ_X + PZ_D, y=440, w=PZ_W, h=PZ_H, side='right', s2='Quantum', size=48, at=c(5.0), until=c(10.0)),
+    dict(t='jigsaw', x=PZ_X, y=440, w=PZ_W, h=PZ_H, side='gap', s2='?', size=130, at=c(6.3), until=c(10.0)),
+    tx('Quantum Gravity: Not Yet', PZ_X, 700, 54, 'paper', at=c(7.3), until=c(10.0)),
     bh(1180, 400, 110, spin=5, at=c(10.3)),
     tx('Most Real Black Holes Spin', 960, 110, 70, 'lemon', at=c(10.9)),
     icon('rock', 920, 770, 120, stretch=[[c(18.8), 0], [c(19.9), 0.75]], at=c(15.8), until=c(21.6), motion='none'),
@@ -986,14 +1022,18 @@ scene('S54', [
 
 # S55: two jigsaw pieces (gravity, quantum) slide in to join, hit the black hole between them and bounce back.
 c = cue('S55')
+JL = [[c(3.3), 400], [c(6.9), 400], [c(7.7), 740], [c(8.5), 580]]     # the pieces (and their titles) close in, bump, bounce apart
+JR = [[c(4.4), 1520], [c(6.9), 1520], [c(7.7), 1180], [c(8.5), 1340]]
 scene('S55', [
     bh(960, 520, 130, lens=False),
     dict(t='ring', x=960, y=520, r=28, n=8, secs=0.6, color='lemon', pulse=[[c(0.8), 0], [c(1.3), 1], [c(2.2), 0.3]], at=c(0.6), until=c(9.6)),
     dict(t='ring', x=960, y=520, r=150, n=36, secs=0.9, color='lemon', pulse=[[c(2.6), 0], [c(3.1), 1], [c(4.0), 0.3]], at=c(2.3)),
-    dict(t='jig', x=[[c(3.3), 360], [c(6.9), 360], [c(7.7), 760], [c(8.5), 600]], y=520, s=280, side='left', s2='Gravity', at=c(3.3), sfx=[[c(7.7), 'impact', 4]]),
-    dict(t='jig', x=[[c(4.4), 1560], [c(6.9), 1560], [c(7.7), 1160], [c(8.5), 1320]], y=520, s=280, side='right', s2='Quantum', at=c(4.4)),
-    tx("Einstein's Gravity", 480, 300, 50, 'cobalt', at=c(5.2)),
-    tx('Quantum Physics', 1440, 300, 50, 'flamingo', at=c(6.5)),
+    # the two theories as jigsaw pieces that bump together over the black hole and bounce apart (they don't fit);
+    # each sits the same distance from the centre, counting the left piece's knob
+    dict(t='jigsaw', x=JL, y=520, w=300, h=210, side='left', s2='Gravity', size=44, at=c(3.3), sfx=[[c(7.7), 'impact', 4]]),
+    dict(t='jigsaw', x=JR, y=520, w=300, h=210, side='right', s2='Quantum', size=44, at=c(4.4)),
+    tx("Einstein's Gravity", JL, 340, 50, 'cobalt', at=c(5.2)),
+    tx('Quantum Physics', JR, 340, 50, 'flamingo', at=c(6.5)),
     tx('They Stop Agreeing', 960, 820, 56, 'paper', at=c(7.7), until=c(12.8)),
     tx('Our Physics Is Unfinished', 960, 110, 76, 'lemon', at=c(13.0)),
     tx('One of the Few Places Where We Know It for Sure', 960, 900, 44, 'paper', at=c(13.3)),
@@ -1011,7 +1051,8 @@ scene('S56', [
     tx('No Way to Send the Answer Back', 960, 990, 50, 'paper', at=c(3.8)),
 ], bg='space')
 
-# ---------------- Act 10: Outro ----------------
+# ---------------- Act 10: Keep asking (the ending) ----------------
+# Never the word "Outro" on screen, and no named next video (creator's note, 24 Dec 2026: posting order unknown).
 c = cue('S57')
 scene('S57', [
     ch('stella', 800, 900, 420, [[0, 'happy'], [c(3.6), 'excited']], pose=[[0, 'wave'], [c(3.6), 'armsUp']], hat=True),
@@ -1021,19 +1062,21 @@ scene('S57', [
     ch('bo', [[c(2.6), 2140], [c(4.0), 1240]], 900, 360, [[0, 'excited']], pose=[[0, None], [c(4.0), 'armsUp']], at=c(2.6)),
     tx('She Is Fine', 960, 120, 90, 'lemon', at=c(3.8)),
 ])
+# S58: the end screen. Laid out for YouTube's end-screen elements (YouTube Help, "Add end screens to videos": the last
+# 5 to 20 s, up to 4 elements, placed by dragging on a grid; no fixed pixel spots are given). Subscribe on the left,
+# two video slots on the right, each an empty frame sized so YouTube's element snaps right onto it:
+# video slots 640 x 360 (16:9) centred at (1390, 335) and (1390, 755); subscribe circle 300 across at (460, 560).
+END_V = [(1390, 335), (1390, 755)]
+END_S = (460, 560)
 c = cue('S58')
 scene('S58', [
-    tx('Next Time: The 2029 Asteroid', 960, 110, 72, 'lemon', at=c(1.3)),
-    dict(t='globe', x=520, y=580, r=150),
-    dict(t='sats', x=520, y=580, r=340, flat=0.75, n=6, at=c(4.6)),
-    dict(t='flyer', kind='rock', x=520, y=580, s=130, color='paper', fadeEnd=True, at=c(2.6), enter='fade',
-         pts=[(-640, -300), (-380, -190), (-120, -215), (150, -205), (480, -280)], f=[[c(2.8), 0], [c(7.6), 1]], sfx=[[c(2.8), 'move', 3]]),
-    tx('Closer Than Some Satellites', 520, 990, 44, 'paper', at=c(4.4)),
-    dict(t='rect', x=1420, y=430, w=640, h=360, rx=24, fill='grid', stroke='paper', at=c(1.6)), tx('Next Video', 1420, 430, 48, 'paper', at=c(1.8)),
-    dict(t='circle', x=1180, y=800, r=96, fill='grid', stroke='lemon', w=6, at=c(8.3)), tx('Subscribe', 1180, 800, 36, 'lemon', at=c(8.4)),
-    dict(t='ring', x=1180, y=800, r=112, n=20, secs=0.8, color='lemon', pulse=[[c(8.6), 0], [c(9.2), 1], [1, 0.4]], at=c(8.4)),
-    ch('stella', 1600, 930, 280, [[0, 'happy'], [c(10.6), 'excited']], pose=[[0, 'wave']], at=c(8.6)),
-    tx('Keep Asking the Big Questions', 1400, 1005, 46, 'lemon', at=c(10.7)),
+    tx('Thanks for Watching', END_S[0], 190, 66, 'lemon', at=c(0.2), until=c(8.6)),
+    tx('Keep Asking\nthe Big Questions', END_S[0], 210, 58, 'lemon', at=c(8.8)),
+    dict(t='endslot', kind='video', x=END_V[0][0], y=END_V[0][1], w=640, at=c(0.9), sfx=[[c(1.0), 'reveal', 3]]),
+    dict(t='endslot', kind='video', x=END_V[1][0], y=END_V[1][1], w=640, phase=0.8, at=c(1.5)),
+    dict(t='endslot', kind='subscribe', x=END_S[0], y=END_S[1], w=300, color='lemon', at=c(5.7), sfx=[[c(5.8), 'reveal', 3]]),
+    ch('stella', 240, 1000, 280, [[0, 'happy'], [c(8.8), 'excited']], pose=[[0, 'wave'], [c(5.9), 'point'], [c(8.0), 'wave']], hat=True),
+    ch('bo', 690, 1000, 280, [[0, 'happy'], [c(5.9), 'excited']], pose=[[0, None], [c(5.9), 'point'], [c(8.0), None]]),
 ], bg='space')
 
 
@@ -1132,6 +1175,39 @@ for s in S[15:]:
         if os.environ.get('LEADDBG'):
             print(f"  {s['id']}: {first.get('t')} {str(first.get('s', ''))[:28]!r} now at the start (was {first['at'] * n / FPS:.1f} s in, words at {f0 * n / FPS:.1f} s)")
         first['at'] = 0
+
+# Title-safe margins (creator's note, 24 Dec 2026: text must never run to the screen edge). Each label's width is
+# estimated from its font size; a label that would come closer than SAFE_X to the left or right edge slides inwards.
+def text_w(e):
+    if e['t'] == 'counter':
+        v = max(abs(e['from']), abs(e['to']))
+        s = f"{e.get('prefix', '')}{v:,.{e.get('dec', 0)}f}{e.get('suffix', '')}"
+        size, k, pad = e.get('size', 110), 0.53, 0
+    else:
+        s = str(e['s'])
+        size = e.get('size', 26 if e['t'] == 'cap' else 72)
+        k = 0.56 if e.get('font') == 'body' or e['t'] == 'cap' else 0.53
+        pad = 36 if e.get('bg') else 0
+    w = max(len(l) for l in s.split('\n')) * size * k + pad
+    return min(w, e.get('w', 1600))
+for sc in S:
+    # a name tag low on the screen keeps clear of the source line under it
+    if any(e.get('t') == 'cap' for e in sc['els']):
+        for e in sc['els']:
+            if e.get('bg') and not isinstance(e['y'], list) and e['y'] > 935: e['y'] = 935
+for sc in S:
+    for e in sc['els']:
+        if e.get('t') not in ('text', 'counter', 'cap'): continue
+        w = text_w(e)
+        lo, hi = (SAFE_X, 1920 - SAFE_X - w) if e['t'] == 'cap' else (SAFE_X + w / 2, 1920 - SAFE_X - w / 2)
+        if isinstance(e['x'], list):
+            for _, x in e['x']:
+                if not lo - 1 <= x <= hi + 1: print(f"  margin WARNING {sc['id']}: {str(e.get('s', ''))[:30]!r} key x={x} outside {lo:.0f}..{hi:.0f}")
+            continue
+        x = min(max(e['x'], lo), max(lo, hi))
+        if abs(x - e['x']) > 0.5:
+            if os.environ.get('MARGINDBG'): print(f"  margin: {sc['id']} {str(e.get('s', e['t']))[:34]!r} x {e['x']} -> {x:.0f}")
+            e['x'] = round(x)
 
 ids = [s['id'] for s in S]
 assert ids == [f'S{i:02d}' for i in range(1, 59)], ids

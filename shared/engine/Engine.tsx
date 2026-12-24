@@ -617,10 +617,24 @@ function draw(el: El, p: number, t: number, lt: number, sceneSec = 10): React.Re
           transform={`translate(${Math.cos(a) * R},${Math.sin(a) * R}) rotate(${(a * 180) / Math.PI + 90})`} />;
       })}</>);
     }
-    case 'scope':
-      // telescope view: everything outside a circle is darkened
-      return svgLayer(<path d={`M${-W * 2},${-H * 2} H${W * 2} V${H * 2} H${-W * 2}Z M${el.r ?? 380},0 A${el.r ?? 380},${el.r ?? 380} 0 1 0 ${-(el.r ?? 380)},0 A${el.r ?? 380},${el.r ?? 380} 0 1 0 ${el.r ?? 380},0Z`}
-        fill={C.deep} fillRule="evenodd" opacity={0.92} />);
+    case 'scope': {
+      // telescope view: the world outside the lens is softly shaded (a feathered edge, not a hard black mask),
+      // with a thin rim. Draw it right after the far-away things it shades (the black hole), and the
+      // pieces that must stay bright (Stella, her light, labels) after it.
+      const r = el.r ?? 380;
+      const id = 'scopeFade' + Math.round(r);
+      return svgLayer(<>
+        <defs>
+          <radialGradient id={id} cx={0} cy={0} r={r * 1.5} gradientUnits="userSpaceOnUse">
+            <stop offset={0.62} stopColor={C.deep} stopOpacity={0} />
+            <stop offset={0.7} stopColor={C.deep} stopOpacity={0.55} />
+            <stop offset={1} stopColor={C.deep} stopOpacity={0.72} />
+          </radialGradient>
+        </defs>
+        <rect x={-W * 2} y={-H * 2} width={W * 4} height={H * 4} fill={`url(#${id})`} />
+        <circle r={r * 0.97} fill="none" stroke={C.paper} strokeOpacity={0.22} strokeWidth={4} />
+      </>);
+    }
     case 'smoke':
       return svgLayer(<>{Array.from({ length: 10 }, (_, i) => {
         const yy = -((lt * 60 + i * 40) % 300);

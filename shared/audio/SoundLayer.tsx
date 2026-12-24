@@ -5,7 +5,7 @@
 // The WAV files are built by tools/sound/make_sounds.py into public/sfx and
 // public/music (laptop only, never in Git). See shared/audio/LICENSES.md.
 import React from 'react';
-import { Audio, Sequence, interpolate, staticFile } from 'remotion';
+import { Audio, Easing, Sequence, interpolate, staticFile } from 'remotion';
 import type { SceneData, El } from '../engine/Engine';
 
 export type SfxName =
@@ -13,7 +13,7 @@ export type SfxName =
   | 'rumble_loop' | 'riser' | 'sparkle' | 'ding' | 'tick' | 'slide' | 'slide_down' | 'wobble' | 'step' | 'stretch' | 'zap'
   | 'air_1' | 'air_2' | 'air_3' | 'mallet_c' | 'mallet_e' | 'mallet_g' | 'mallet_a' | 'mallet_d'
   | 'bloop' | 'bloop_low' | 'chime_hi' | 'chime_lo' | 'swell' | 'click' | 'click_lo';
-export type MusicName = 'wonder' | 'tension' | 'mystery' | 'outro';
+export type MusicName = 'wonder' | 'tension' | 'mystery' | 'outro' | 'journey';
 
 /** Level of each effect relative to the narrator (1.0). Pure tones sit lower. */
 export const SFX_GAIN: Record<SfxName, number> = {
@@ -58,6 +58,10 @@ const SCENE_BUDGET = 3;
 /** Music level while the narrator talks, and in pauses. */
 const MUSIC_UNDER_VOICE = 0.11;
 const MUSIC_IN_GAPS = 0.3;
+/** Seconds of the equal-power crossfade when the bed changes, and of the whole-video fade in / fade out. */
+export const MUSIC_CROSSFADE_SEC = 6;
+export const MUSIC_FADE_IN_SEC = 4;
+export const MUSIC_FADE_OUT_SEC = 9;
 
 export type SceneSlot = { id: string; from: number; len: number; startAt: number; chapter: number; firstOfChapter: boolean };
 export type Cue = { frame: number; fam: Family; gain?: number; len?: number; scene?: string; prio?: number };
@@ -233,24 +237,45 @@ export const SoundLayer: React.FC<{
   const byId = Object.fromEntries(scenes.map((s) => [s.id, s]));
   const cues = mix([...slots.flatMap((sl) => (byId[sl.id] ? sceneCues(byId[sl.id], sl, fps) : [])), ...cardCues], fps);
   const talk = speechCurve(timing, fps);
-  // music: one bed per chapter, 1.5 s fades at chapter edges
+  // music (creator's rule, 24 Dec 2026: never an abrupt end or restart): chapters that share a bed are one
+  // unbroken run; a change of bed is a slow equal-power crossfade centred on the chapter change; every bed
+  // plays on the video's own clock (so a chapter render starts mid-bed, exactly as in the full video);
+  // the music fades in at the very start and fades out over the last seconds of the video
   const chapters = [...new Set(slots.map((s) => s.chapter))];
-  const fadeF = Math.round(2.5 * fps);
+  const runs: { name: MusicName; from: number; to: number }[] = [];
+  for (const c of chapters) {
+    const name = music[c];
+    const from = slots.find((s) => s.chapter === c)!.from;
+    if (!name) continue;
+    const last = runs[runs.length - 1];
+    if (last && last.name === name) continue;
+    if (last) last.to = from;
+    runs.push({ name, from, to: total });
+  }
+  const XF = Math.round(MUSIC_CROSSFADE_SEC * fps);
+  const fadeIn = Math.round(MUSIC_FADE_IN_SEC * fps);
+  const fadeOut = Math.round(MUSIC_FADE_OUT_SEC * fps);
   return (
     <>
-      {chapters.map((c) => {
-        const from = slots.find((s) => s.chapter === c)!.from;
-        const nxt = slots.find((s) => s.chapter === c + 1);
-        const to = Math.min(total, (nxt ? nxt.from : total) + fadeF);
-        const name = music[c];
-        if (!name) return null;
+      {runs.map((run, i) => {
+        const from = i === 0 ? 0 : Math.max(0, run.from - XF / 2);
+        const to = i === runs.length - 1 ? total : Math.min(total, run.to + XF / 2);
+        if (to <= from) return null;
         return (
-          <Sequence key={'m' + c} from={R(from)} durationInFrames={R(to) - R(from)} name={'music ' + name}>
-            <Audio loop src={staticFile(`music/${name}.wav`)} volume={(fr) => {
-              const f = fr / k;
-              const edge = interpolate(f, [0, fadeF, to - from - fadeF, to - from], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-              const v = talk(from + f);
-              return edge * (MUSIC_IN_GAPS + (MUSIC_UNDER_VOICE - MUSIC_IN_GAPS) * v);
+          // the Sequence starts at the video's frame 0 (silent until the run begins), so the bed loops on the
+          // video's own clock and a chapter render hears exactly what the full video plays at that moment
+          <Sequence key={'m' + i} from={0} durationInFrames={R(to)} name={'music ' + run.name}>
+            <Audio loop src={staticFile(`music/${run.name}.wav`)} volume={(fr) => {
+              const f = fr / k; // video frame
+              if (f < from) return 0;
+              const cl = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
+              // equal-power crossfades with the neighbouring beds
+              const xin = i === 0 ? 1 : Math.sin((Math.PI / 2) * interpolate(f, [from, from + XF], [0, 1], cl));
+              const xout = i === runs.length - 1 ? 1 : Math.cos((Math.PI / 2) * interpolate(f, [to - XF, to], [0, 1], cl));
+              // whole-video fade in and fade out (eased)
+              const edge = Easing.inOut(Easing.sin)(interpolate(f, [0, fadeIn], [0, 1], cl)) * Easing.inOut(Easing.sin)(interpolate(f, [total - fadeOut, total], [1, 0], cl));
+              const v = talk(f);
+              return xin * xout * edge * (MUSIC_IN_GAPS + (MUSIC_UNDER_VOICE - MUSIC_IN_GAPS) * v);
             }} />
           </Sequence>
         );

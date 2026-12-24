@@ -36,14 +36,14 @@ saved at 3840x2160 (YouTube's recommended size, checked 2026-12-24):
     Chapters
     0:00 She crossed the line
     0:51 What a Black Hole Really Is
-    3:56 Choose Your Black Hole
-    6:52 The Approach
-    8:39 Bo's Story
-    10:48 Stella's Story
-    13:34 Where Physics Breaks
-    14:36 The Unsolved Mystery
-    16:40 Both Stories Are True
-    17:42 Outro
+    3:57 Choose Your Black Hole
+    6:53 The Approach
+    8:40 Bo's Story
+    10:49 Stella's Story
+    13:50 Where Physics Breaks
+    14:52 The Unsolved Mystery
+    16:56 Both Stories Are True
+    17:58 Keep Asking
 
     Sources
     - Swinburne University, COSMOS: Schwarzschild Radius: https://astronomy.swinburne.edu.au/cosmos/S/Schwarzschild+Radius
@@ -51,10 +51,11 @@ saved at 3840x2160 (YouTube's recommended size, checked 2026-12-24):
     - LIGO Caltech news release, 11 Feb 2016: https://www.ligo.caltech.edu/news/ligo20160211
     - NASA JPL: Black Hole Image Makes History: https://www.jpl.nasa.gov/news/black-hole-image-makes-history
     - NSF: Astronomers reveal first image of the black hole at the heart of our galaxy: https://www.nsf.gov/news/we-got-it-astronomers-reveal-first-image-black-hole-heart
-    - Gemini Observatory / NOIRLab press release: https://www.gemini.edu/pr/astronomers-discover-closest-black-hole-earth
+    - ScienceAlert: Gaia's new map reveals Earth's closest known black hole (2 Dec 2026): https://www.sciencealert.com/most-detailed-map-of-the-milky-way-ever-made-reveals-earths-closest-known-black-hole
     - NASA: New NASA Black Hole Visualization Takes Viewers Beyond the Brink (6 May 2024): https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/
     - NASA SVS 14576: https://svs.gsfc.nasa.gov/14576
     - Physics FAQ (UC Riverside mirror): "If you fall into a black hole...": https://math.ucr.edu/home/baez/physics/Relativity/BlackHoles/fall_in.html
+    - Grib and Pavlov: Is it possible to see the infinite future of the Universe when falling into a black hole?: https://arxiv.org/abs/0906.1442
     - JILA, CU Boulder: What happens when you fall into a black hole (2023): https://www.colorado.edu/jila/2023/04/12/what-happens-when-you-fall-black-hole
     - Live Science: Do black holes really evaporate?: https://www.livescience.com/space/black-holes/do-black-holes-really-evaporate-and-how-do-we-know
     - Scientific American: Black Hole "Firewalls" Could Change Physics Forever: https://www.scientificamerican.com/article/black-hole-firewalls-could-change-physics-forever/
@@ -99,16 +100,18 @@ Upload `black-hole-fall-v1.srt` as English. Subtitles are not burned into the vi
       wording at upload time.
 - [ ] Category: Science & Technology; language English
 - [ ] Licence: Standard YouTube licence
-- [ ] End screen: the outro promises the 2029 asteroid video (002, Apophis). Link it once it
-      is up; until then use "subscribe" plus "best for viewer".
+- [ ] End screen (the last 20 s, from about 18:14): the video leaves three empty frames for it.
+      Add "Subscribe" on the circle at the left, and two "Video" elements on the two frames at the
+      right (for example "Most recent upload" and "Best for viewer"). Turn on the grid and snap
+      each element onto its frame. The video names no next video on purpose (posting order is open).
 - [ ] Chapters: the list above starts at 0:00, has 10 entries, each longer than 10 s
 
 ## Things to re-check before publishing
 
-- "Closest known black hole: Gaia BH21, about 650 light-years" (ESA Gaia DR4, 2 Dec 2026;
-  updated in v2 of the draft, it replaced Gaia BH1). A closer candidate, Gaia BH27 (about 420
-  light-years, arXiv preprint 3 Dec 2026), is not confirmed yet. Search for news before posting;
-  if BH27 is confirmed, the line and two labels in chapters 2 and 3 need another update.
+- "One of the closest black holes we know of is called Gaia BH21, about 650 light-years away"
+  (ESA Gaia DR4, 2 Dec 2026; it replaced Gaia BH1). The line says "one of the closest" on purpose:
+  Gaia BH27 (about 420 light-years, a preprint from 3 Dec 2026, not yet peer reviewed) may soon be
+  confirmed as closer. "One of the closest" stays true either way. Search for news before posting.
 - Everything else (EHT images, NASA 2024 simulation, 1916 Schwarzschild, 1974 Hawking,
   2012 firewall) is settled history.
 

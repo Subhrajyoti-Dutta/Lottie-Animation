@@ -334,13 +334,14 @@ together over the BlackHole. They shake and bounce apart.
 **S56 · 18:20-18:40 · "...the only way to find out for sure would be to jump in."**
 Slow push in on the BlackHole until the screen is black.
 
-### Act 10: Outro (18:40 to 19:00)
+### Act 10: Keep asking (the ending, 18:40 to 19:00)
 
 **S57 · 18:40-18:50 · "Don't worry about Stella. She is a cartoon. She is fine."**
 Lights up. Stella pops back on stage in one piece, waving, helmet under her
 arm. Bo runs in and hugs her.
 
-**S58 · 18:50-19:00 · "...an asteroid that will pass closer... 2029. Subscribe."**
-EndScreen. Teaser: a grey rock prop (no face; only the cast has faces)
-flies past a small Earth with the label "2029". YouTube end-screen slots
-on the right.
+**S58 · end screen · "...more big questions waiting in the other videos on this channel. Subscribe... keep asking the big questions."**
+End screen for YouTube's elements (last 20 s): "Thanks for Watching", then "Keep Asking the Big
+Questions" at the top left; a subscribe circle on the left with Stella and Bo pointing at it; two
+empty 16:9 frames on the right for two video elements. No "Outro" on screen and no named next
+video (creator's note, 24 Dec 2026: the posting order is open).

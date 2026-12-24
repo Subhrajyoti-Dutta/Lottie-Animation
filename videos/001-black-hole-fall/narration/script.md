@@ -2,7 +2,7 @@
 
 ---
 
-## 1. Hook
+## 1. The Fall
 
 [scene S01]
 Stella has just crossed an invisible line in space. She didn't feel a thing.
@@ -49,7 +49,7 @@ In 2015, detectors on Earth felt a tiny shiver in space itself. It came from two
 In 2019, astronomers released the first ever image of a black hole: a glowing ring around a dark centre, in a galaxy called M87. And in 2022, they did it again, this time for the giant black hole at the centre of our own galaxy, the Milky Way.
 
 [scene S15]
-The closest black hole we know of is called Gaia BH21. It is about ten times the mass of the Sun, and about 650 light-years away. So don't worry. Nobody is falling into one by accident. But today, Stella is going to do it on purpose.
+One of the closest black holes we know of is called Gaia BH21. It is about ten times the mass of the Sun, and about 650 light-years away. So don't worry. Nobody is falling into one by accident. But today, Stella is going to do it on purpose.
 
 ## 3. Choose Your Black Hole
 
@@ -144,7 +144,7 @@ So how long does she have? In NASA's simulation, once the camera crosses the eve
 A bigger black hole buys more time. For one like M87, the trip from the horizon to the centre could last up to about a day. A day of falling, knowing exactly how it ends.
 
 [scene S44]
-And here is one more myth to clear up. Some people say that as you fall in, you would look back and see the whole future of the universe flash before your eyes. Billions of years in a second. It's a great story, but for a simple black hole like this one, it's not true. Light from the future can't catch up with her. Stella can still see the stars behind her, bent and warped, but not the end of time.
+And here is one more myth to clear up. Some people say that as you fall in, you would look back and see the whole future of the universe flash before your eyes. Billions of years in a second. Something like that does happen to someone who hovers just above the edge, with powerful rockets holding them in place. Their time runs so slowly that the world outside seems to race ahead, like a video on fast-forward. But Stella is not hovering. She is falling freely, and she crosses the edge quickly. Light from the far future can't catch up with her. She can still see the stars behind her, bent and warped, but not the end of time.
 
 ## 7. Where Physics Breaks
 
@@ -188,10 +188,12 @@ But at the very centre, and maybe even at the edge, our two best theories of nat
 [scene S56]
 And the only way to find out for sure would be to jump in. With no way to ever send the answer back.
 
-## 10. Outro
+## 10. Keep Asking
 
 [scene S57]
 Don't worry about Stella. She is a cartoon. She is fine.
 
 [scene S58]
-If you enjoyed this, next time we look at an asteroid that will pass closer to Earth than some of our satellites, in 2029. Subscribe so you don't miss it. And keep asking the big questions.
+If you enjoyed this, there are more big questions waiting for you in the other videos on this channel. Subscribe so you don't miss the next one. And keep asking the big questions.
+
+[pause 12]

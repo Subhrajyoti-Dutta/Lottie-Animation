@@ -8,7 +8,7 @@ Only sounds that allow commercial use on YouTube (monetised) may be added.
 | Files | Source | Licence | Commercial use |
 |---|---|---|---|
 | public/sfx/*.wav (20 effects: whoosh, whoosh_long, swish, pop, pop_soft, boing, boing_small, thud, boom, rumble_loop, riser, sparkle, ding, tick, slide, slide_down, wobble, step, stretch, zap) | Synthesised from sine waves and noise by `tools/sound/make_sounds.py` (this repo). No samples or recordings used. | Original work owned by the channel | Yes |
-| public/music/*.wav (wonder, tension, mystery, outro) | Composed and synthesised by `tools/sound/make_sounds.py` (this repo). Chord progressions are common, uncopyrightable building blocks; no melodies copied. | Original work owned by the channel | Yes |
+| public/music/*.wav (wonder, tension, mystery, outro, journey) | Composed and synthesised by `tools/sound/make_sounds.py` (this repo). Chord progressions are common, uncopyrightable building blocks; no melodies copied. | Original work owned by the channel | Yes |
 
 The WAVs are not stored in Git (media rule). Rebuild them on the laptop with:
 

@@ -4,9 +4,9 @@
 // scene. The eye always follows one shape:
 //  1. Carry-over: the same cast member / black hole / ship / icon glides to its new place
 //     (handled by continuity() in Engine.tsx).
-//  2. Shape morph: otherwise the scene's key shape becomes a flat shape (a star for Stella,
-//     a square for Bo, a circle for a black hole...) that morphs, moves and recolours into the
-//     next scene's key shape, which then grows out of it.
+//  2. Shape morph: otherwise the scene's key shape breaks into a swarm of glowing dots in its
+//     outline (a star for Stella, a square for Bo, a circle for a black hole...) that swirls,
+//     moves and recolours into the next scene's key shape, which then grows out of it.
 //  3. Everything else leaves first, one by one (staggered), and the new scene's pieces arrive
 //     one by one after the morph lands. All moves are eased in and out.
 // The transition sits in the pause before the next paragraph, so big changes happen while
@@ -234,36 +234,62 @@ const mixHex = (a: string, b: string, m: number) => {
   return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * m).toString(16).padStart(2, '0')).join('');
 };
 
-/** The flat key shape that carries the eye from one scene into the next. */
+/** Dots that make up a shape: three nested rings of its outline (outer, middle, inner), matched by index. */
+const RINGS: [number, number][] = [[1, 2], [0.68, 3], [0.38, 4]]; // [scale, take every n-th outline point]
+const swarmPoints = (s: Shape) => RINGS.flatMap(([k, n]) => outline(s).filter((_, i) => i % n === 0).map(([x, y]) => [x * k, y * k, k] as const));
+const hash = (i: number) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+
+/**
+ * The key shape that carries the eye from one scene into the next. The old key shape breaks
+ * into a swarm of glowing dots that swirl along a gentle arc and settle into the outline of the
+ * new key shape, which then grows out of them. Never a flat filled block (creator's note,
+ * 24 Dec 2026: morphs must not pass through a plain blank shape).
+ */
 export const MorphBridge: React.FC<{ from: Key; to: Key }> = ({ from, to }) => {
   const f = useBaseFrame();
-  const m = interpolate(f, [T_MORPH_START, T_MORPH_END], [0, 1], { ...clamp, easing: easeIO });
+  const raw = interpolate(f, [T_MORPH_START - 4, T_MORPH_END + 4], [0, 1], clamp);
   const op = Math.min(
     interpolate(f, [0, T_ANCHOR_OUT], [0, 1], { ...clamp, easing: easeIO }),
-    interpolate(f, [T_ANCHOR_IN, T_ANCHOR_IN + 14], [1, 0], { ...clamp, easing: easeIO }),
+    interpolate(f, [T_ANCHOR_IN, T_ANCHOR_IN + 16], [1, 0], { ...clamp, easing: easeIO }),
   );
   if (op <= 0) return null;
-  // a gentle arc, not a straight slide
-  const cx = from.cx + (to.cx - from.cx) * m;
-  const cy = from.cy + (to.cy - from.cy) * m - Math.sin(m * Math.PI) * 40;
-  const w = from.w + (to.w - from.w) * m;
-  const h = from.h + (to.h - from.h) * m;
-  // a quarter turn of wobble while it changes, back to upright when it lands
-  const rot = Math.sin(m * Math.PI) * 6 * (to.cx >= from.cx ? 1 : -1);
-  const A = outline(from.shape);
-  const B = outline(to.shape);
-  const cs = Math.cos((rot * Math.PI) / 180);
-  const sn = Math.sin((rot * Math.PI) / 180);
-  const d = A.map(([ax, ay], i) => {
+  const A = swarmPoints(from.shape);
+  const B = swarmPoints(to.shape);
+  const dir = to.cx >= from.cx ? 1 : -1;
+  const size = Math.sqrt(Math.max(from.w * from.h, to.w * to.h));
+  const dotR = Math.max(3.5, Math.min(8, size / 55));
+  const dots = A.map(([ax, ay, k], i) => {
     const [bx, by] = B[i];
-    const x = (ax + (bx - ax) * m) * w;
-    const y = (ay + (by - ay) * m) * h;
-    return `${i ? 'L' : 'M'}${(cx + x * cs - y * sn).toFixed(1)},${(cy + x * sn + y * cs).toFixed(1)}`;
-  }).join('') + 'Z';
-  const fill = mixHex(from.colour, to.colour, m);
+    // each dot leaves a little after its neighbour, so the swarm streams rather than slides
+    const d = hash(i) * 0.3;
+    const m = easeIO(Math.max(0, Math.min(1, (raw - d) / 0.7)));
+    const cx = from.cx + (to.cx - from.cx) * m;
+    const cy = from.cy + (to.cy - from.cy) * m - Math.sin(m * Math.PI) * 60;
+    const w = from.w + (to.w - from.w) * m;
+    const h = from.h + (to.h - from.h) * m;
+    // the swarm swirls a little as it travels (inner rings turn more) and spreads out mid-flight
+    const turn = Math.sin(m * Math.PI) * (0.5 + 0.6 * (1 - k)) * dir;
+    const spread = 1 + Math.sin(m * Math.PI) * (0.18 + 0.25 * hash(i + 7));
+    const x0 = (ax + (bx - ax) * m) * w * spread;
+    const y0 = (ay + (by - ay) * m) * h * spread;
+    const x = cx + x0 * Math.cos(turn) - y0 * Math.sin(turn);
+    const y = cy + x0 * Math.sin(turn) + y0 * Math.cos(turn);
+    const twinkle = 0.75 + 0.25 * Math.sin(f * 0.5 + i * 1.3);
+    // dark key colours (a black hole's deep navy) would vanish on the navy background: lift them towards paper
+    let col0 = mixHex(from.colour, to.colour, m);
+    const [r0, g0, b0] = [1, 3, 5].map((j) => parseInt(col0.slice(j, j + 2), 16) / 255);
+    if (0.2126 * r0 + 0.7152 * g0 + 0.0722 * b0 < 0.3) col0 = mixHex(col0, C.paper, 0.55);
+    return { x, y, r: dotR * (0.65 + 0.45 * k) * twinkle, c: col0, light: i % 5 === 0 };
+  });
   return (
     <svg width={1920} height={1080} style={{ position: 'absolute', left: 0, top: 0, opacity: op }}>
-      <path d={d} fill={fill} stroke={C.paper} strokeOpacity={0.35} strokeWidth={3} strokeLinejoin="round" />
+      <defs>
+        <filter id="swarmGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={dotR * 1.6} /></filter>
+      </defs>
+      <g filter="url(#swarmGlow)" opacity={0.7}>
+        {dots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r={d.r * 2.2} fill={d.c} />)}
+      </g>
+      {dots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r={d.r} fill={d.light ? mixHex(d.c, C.paper, 0.6) : d.c} />)}
     </svg>
   );
 };

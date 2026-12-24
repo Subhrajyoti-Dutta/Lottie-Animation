@@ -9,7 +9,7 @@ import json, os
 
 T = json.load(open(os.path.join(os.path.dirname(__file__), 'narration', 'timing.json')))
 P = T['paragraphs']
-NAMES = {0: 'She crossed the line'}  # the hook needs a friendlier name than "Hook"
+NAMES = {0: "She crossed the line"}  # the first chapter reads better on YouTube as a hook line
 rows = []
 for i, p in enumerate(P):
     if i and P[i - 1]['chapter'] == p['chapter']:

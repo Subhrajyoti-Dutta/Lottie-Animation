@@ -1,9 +1,13 @@
-// Chapter title card that morphs into a small corner label for the rest of
-// the chapter (a morph, not a crossfade).
+// Chapter title card whose words glide into a small corner label for the rest of
+// the chapter (a morph, not a crossfade). Only the text moves: no panel or backing box.
 import React from 'react';
 import { interpolate, Easing } from 'remotion';
 import { useBaseFrame } from './time';
 import { C } from '../brand/palette';
+
+/** Corner label position (design pixels, 1920 x 1080). */
+export const CORNER_X = 72;
+export const CORNER_Y = 52;
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
@@ -21,28 +25,26 @@ export const ChapterCard: React.FC<{ title: string; cardFrames: number }> = ({ t
   const inK = cardFrames === 0 ? 1 : interpolate(f, [0, 24], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   const push = cardFrames === 0 ? 0 : interpolate(f, [0, cardFrames], [0, 1], clamp);
   const line = cardFrames === 0 ? 0 : interpolate(f, [12, 50], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
-  const x = interpolate(m, [0, 1], [960, 40]);
-  const y = interpolate(m, [0, 1], [500, 40]);
+  // the corner label sits inside the title-safe margin (never at the very edge)
+  const x = interpolate(m, [0, 1], [960, CORNER_X]);
+  const y = interpolate(m, [0, 1], [500, CORNER_Y]);
   const size = interpolate(m, [0, 1], [104, 26]);
   const sub = interpolate(m, [0, 1], [44, 18]);
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
-      {/* the full-screen panel shrinks into the corner label's backing pill (a morph, not a fade) */}
-      <div style={{
-        // slightly see-through, so the living background keeps moving behind the card (nothing freezes)
-        position: 'absolute', background: C.navy, opacity: inK * interpolate(m, [0, 0.85, 1], [0.8, 0.8, 0]),
-        left: interpolate(m, [0, 1], [0, 24]), top: interpolate(m, [0, 1], [0, 24]),
-        width: interpolate(m, [0, 1], [1920, 420]), height: interpolate(m, [0, 1], [1080, 66]),
-        borderRadius: interpolate(m, [0, 1], [0, 14]),
-      }} />
       <div style={{
         position: 'absolute', left: x, top: y, transformOrigin: '0 0',
         // a slow push-in while the card is up, so the title is never perfectly still
         transform: m < 1 ? `scale(${1 + 0.035 * push * (1 - m)}) translate(${-50 * (1 - m)}%, ${-50 * (1 - m)}%)` : undefined,
-        textAlign: m < 0.5 ? 'center' : 'left', opacity: inK * interpolate(m, [0, 1], [1, 0.75]),
+        opacity: inK * interpolate(m, [0, 1], [1, 0.75]),
         fontFamily: 'Fredoka', fontWeight: 600, color: C.paper, whiteSpace: 'nowrap',
+        // no panel behind the card (creator's rule): only the words travel; a soft shadow keeps them readable
+        textShadow: '0 4px 18px rgba(7,11,28,0.85), 0 0 3px rgba(7,11,28,0.6)',
       }}>
-        {num && <div style={{ fontFamily: 'Inter', fontWeight: 600, fontSize: sub, color: C.lemon, letterSpacing: 2 * (1 - m) }}>{num}</div>}
+        {/* "Chapter N" slides from centred (card) to left-aligned (corner) continuously, never a jump */}
+        {num && <div style={{ fontFamily: 'Inter', fontWeight: 600, fontSize: sub, color: C.lemon, letterSpacing: 2 * (1 - m) }}>
+          <span style={{ display: 'inline-block', marginLeft: `${50 * (1 - m)}%`, transform: `translateX(${-50 * (1 - m)}%)` }}>{num}</span>
+        </div>}
         <div style={{ fontSize: size, lineHeight: 1.1 }}>{name}</div>
         {/* an underline that draws itself, then melts away as the card becomes the corner label */}
         {m < 0.5 && <div style={{ height: 6, borderRadius: 3, background: C.lemon, margin: '18px auto 0', width: 260 * line, opacity: 1 - m * 2 }} />}

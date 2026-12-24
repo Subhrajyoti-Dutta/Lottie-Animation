@@ -40,10 +40,9 @@ const cardLen = (speechAt: number) => Math.max(45, speechAt) + 4;
 
 export const totalFrames = (fps: number = FPS) => Math.round(T.duration * fps);
 
-/** Music bed per chapter (index from 0): mood follows the story. */
-const MUSIC: Record<number, MusicName> = {
-  0: 'mystery', 1: 'wonder', 2: 'wonder', 3: 'tension', 4: 'tension', 5: 'tension', 6: 'mystery', 7: 'mystery', 8: 'wonder', 9: 'outro',
-};
+/** Music: one long seamless bed for the whole video (creator's note, 24 Dec 2026: the per-chapter beds ended
+ * and restarted abruptly). It fades in at the start and out at the end (shared/audio/SoundLayer.tsx). */
+const MUSIC: Record<number, MusicName> = Object.fromEntries(T.chapters.map((_, i) => [i, 'journey' as MusicName]));
 /** Chapter cards: one soft pad swell as the card arrives. */
 const cardCues = (L: ReturnType<typeof layout>): Cue[] =>
   T.chapters.flatMap((_, i) => {
@@ -120,13 +119,24 @@ export const BlackHole001: React.FC = () => {
         const seqLen = l.len + (nextInChapter ? T_LEN : 0);
         return (
           <React.Fragment key={l.id}>
-            <Sequence from={R(l.from)} durationInFrames={R(l.from + seqLen) - R(l.from)} name={l.id}>
+            {/* the older scene sits ABOVE the newer one: during the overlap it only holds its fading, leaving
+                pieces, which must not be covered at once by a carried panel or telescope shade in the new scene
+                (creator's note 24 Dec 2026: at 10:06 the pieces looked as if they went behind a grey curtain) */}
+            <Sequence from={R(l.from)} durationInFrames={R(l.from + seqLen) - R(l.from)} name={l.id} style={{ zIndex: 2 * (L.length - i) + 2 }}>
               <Scene data={cur} durationInFrames={seqLen} len={l.len} t0={l.from / FPS} startAt={startAtOf(l)}
                 carryIn={c.carryIn} carryOut={c.carryOut} morph={c.morph} ownBg={false} ownCamera={false}
-                enterDelay={enterDelay} exitDelay={exitDelay} anchorIn={pin.anchorIn} anchorOut={pout?.anchorOut ?? -1} />
+                enterDelay={enterDelay} exitDelay={exitDelay} anchorIn={pin.anchorIn} anchorOut={pout?.anchorOut ?? -1} layer="above" />
             </Sequence>
+            {nextInChapter && (
+              // leaving pieces that sat under a carried piece go under the next scene
+              <Sequence from={R(l.from)} durationInFrames={R(l.from + seqLen) - R(l.from)} name={l.id + ' (under next)'} style={{ zIndex: 2 * (L.length - i) - 1 }}>
+                <Scene data={cur} durationInFrames={seqLen} len={l.len} t0={l.from / FPS} startAt={startAtOf(l)}
+                  carryIn={c.carryIn} carryOut={c.carryOut} morph={c.morph} ownBg={false} ownCamera={false}
+                  enterDelay={enterDelay} exitDelay={exitDelay} anchorIn={pin.anchorIn} anchorOut={pout?.anchorOut ?? -1} layer="below" />
+              </Sequence>
+            )}
             {pin.from && pin.to && (
-              <Sequence from={R(l.from)} durationInFrames={R(l.from + T_LEN) - R(l.from)} name={'morph ' + l.id}>
+              <Sequence from={R(l.from)} durationInFrames={R(l.from + T_LEN) - R(l.from)} name={'morph ' + l.id} style={{ zIndex: 2 * L.length + 4 }}>
                 <MorphBridge from={pin.from} to={pin.to} />
               </Sequence>
             )}

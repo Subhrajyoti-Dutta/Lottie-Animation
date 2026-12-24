@@ -444,25 +444,227 @@ export function drawProp2(el: El, p: number, t: number, lt: number, sceneSec: nu
       );
     }
 
-    /** A light wave from (0,0) to (dx,dy) whose ripples stretch out (and turn red) as `stretch` goes 0..1. */
+    /**
+     * A light wave from (0,0) to (dx,dy) (both keyframable, so it can follow a moving source). As `wstretch`
+     * goes 0..1 its ripples stretch out and it turns from yellow to deep red, while bright pulses travel
+     * along it ever more slowly. It stays bright (a glow under the line); dim it with the element's opacity.
+     */
     case 'lightwave': {
-      const dx = el.dx ?? 500;
-      const dy = el.dy ?? 0;
+      const dx = K(el.dx, 500);
+      const dy = K(el.dy, 0);
       const L = Math.hypot(dx, dy);
-      const st = c01(K(el.stretch, 0));
+      // wstretch: the wave's own stretch (the element-wide `stretch` also squashes the whole drawing; kept for old scenes)
+      const st = c01(K(el.wstretch ?? el.stretch, 0));
       const c = mix(C.lemon, C.red, st);
       const wl = (el.wl ?? 36) * (1 + 3.2 * st);
-      const amp = (el.amp ?? 20) * (1 - 0.35 * st);
+      const amp = (el.amp ?? 20) * (1 - 0.3 * st);
       const g = ez(lt / 0.8);
-      const N = 160;
+      const speed = 90 * (1 - 0.75 * st);
+      const N = 200;
+      const yAt = (u: number) => {
+        const env = Math.sin(Math.PI * Math.min(1, u / L)) ** 0.5;
+        return Math.sin(((u - t * speed) / wl) * Math.PI * 2) * amp * env;
+      };
       let d = '';
       for (let i = 0; i <= N * g; i++) {
         const u = (i / N) * L;
-        const env = Math.sin(Math.PI * Math.min(1, u / L)) ** 0.5;
-        d += `${i ? 'L' : 'M'}${u.toFixed(1)},${(Math.sin(((u - t * 90 * (1 - 0.7 * st)) / wl) * Math.PI * 2) * amp * env).toFixed(1)}`;
+        d += `${i ? 'L' : 'M'}${u.toFixed(1)},${yAt(u).toFixed(1)}`;
       }
-      return S(<path d={d} fill="none" stroke={c} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" opacity={0.9 - 0.45 * st}
-        transform={`rotate(${(Math.atan2(dy, dx) * 180) / Math.PI})`} />);
+      // bright packets riding the wave, slowing as it stretches
+      const packets = [0, 1, 2].map((k) => {
+        const u = (((t * speed * 2.2) / L + k / 3) % 1) * L * g;
+        return { u, y: yAt(u) };
+      });
+      return S(<g transform={`rotate(${(Math.atan2(dy, dx) * 180) / Math.PI})`}>
+        <path d={d} fill="none" stroke={c} strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" opacity={0.22} />
+        <path d={d} fill="none" stroke={c} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+        {packets.map((q, k) => <circle key={k} cx={q.u} cy={q.y} r={9} fill={mix(C.paper, c, 0.35)} opacity={0.9} />)}
+      </g>);
+    }
+
+    /**
+     * Water around a drain, as one coherent picture: a tilted whirlpool of streaks that spiral inwards,
+     * speeding up as they near the dark centre, over faint rings. s = size (diameter).
+     */
+    case 'swirl': {
+      const R = (el.s ?? 240) / 2;
+      const tilt = el.tilt ?? 0.55;
+      const c1 = col(el.color ?? 'aqua');
+      const c2 = col(el.color2 ?? 'lemon');
+      const arms = el.arms ?? 3;
+      const per = el.n ?? 9;
+      const g = ez(lt / 1.0);
+      const streaks: React.ReactNode[] = [];
+      for (let a = 0; a < arms; a++) {
+        for (let k = 0; k < per; k++) {
+          // each streak travels from the rim to the centre over 3 s, then starts again (staggered)
+          const life = ((t / 3 + k / per + a * 0.137) % 1);
+          const r = R * (1 - life) ** 0.8 + 6;
+          const ang = (a / arms) * Math.PI * 2 + life * Math.PI * 3.2 + t * 0.6;
+          const len = 0.55 + 0.4 * life; // longer arcs near the centre (faster)
+          let d = '';
+          for (let j = 0; j <= 10; j++) {
+            const q = j / 10;
+            const rr = r * (1 + 0.25 * (1 - q) * len);
+            const aa = ang - len * (1 - q);
+            d += `${j ? 'L' : 'M'}${(Math.cos(aa) * rr).toFixed(1)},${(Math.sin(aa) * rr * tilt).toFixed(1)}`;
+          }
+          const fade = Math.sin(Math.PI * life);
+          streaks.push(<path key={a * 100 + k} d={d} fill="none" stroke={mix(c1, c2, life * 0.6)} strokeWidth={3 + 4 * life} strokeLinecap="round" opacity={fade * g} />);
+        }
+      }
+      return S(<g>
+        {[1, 0.72, 0.46].map((k, i) => <ellipse key={i} rx={R * k} ry={R * k * tilt} fill="none" stroke={c1} strokeWidth={2} opacity={0.18 * g} />)}
+        <ellipse rx={R * 1.02} ry={R * 1.02 * tilt} fill={c1} opacity={0.06 * g} />
+        {streaks}
+        <ellipse rx={R * 0.14} ry={R * 0.14 * tilt} fill={C.deep} stroke={c1} strokeWidth={3} opacity={g} />
+      </g>);
+    }
+
+    /**
+     * The way in: a tilted spiral orbit drawn as a glowing comet trail. The traveller speeds up as the
+     * orbit tightens (like a real infall), its trail fades behind it, it passes behind the black hole on
+     * the far side, and a tick lights on the path each time an orbit is completed.
+     * f = progress 0..1 (keyframed), turns, r = outer radius, tilt, hole = black hole radius (for hiding).
+     */
+    case 'orbitfall': {
+      const turns = el.turns ?? 1.9;
+      const R = el.r ?? 430;
+      const tilt = el.tilt ?? 0.42;
+      const hole = el.hole ?? 70;
+      const f = c01(K(el.f, 0));
+      // angle grows faster near the end (tight inner orbits are quicker)
+      const ang = (q: number) => turns * Math.PI * 2 * (q ** 1.35) - Math.PI * 0.75;
+      const rad = (q: number) => R * (1 - 0.82 * q) ;
+      const pt = (q: number): [number, number] => [Math.cos(ang(q)) * rad(q), Math.sin(ang(q)) * rad(q) * tilt];
+      const g = ez(lt / 1.4);
+      // faint full path (dashed), drawn on at the start
+      let path = '';
+      for (let i = 0; i <= 240 * g; i++) { const [x, y] = pt(i / 240); path += `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`; }
+      // trail: the last part of the path behind the traveller, in segments that fade
+      const segs: React.ReactNode[] = [];
+      const TR = 0.28;
+      for (let i = 0; i < 28; i++) {
+        const q0 = f - TR * (i + 1) / 28;
+        const q1 = f - TR * i / 28;
+        if (q1 <= 0) break;
+        const [x0, y0] = pt(Math.max(0, q0));
+        const [x1, y1] = pt(q1);
+        const behind = Math.sin(ang(q1)) < 0 && Math.hypot(x1, y1 / tilt) < hole * 2.4 && Math.abs(x1) < hole;
+        segs.push(<line key={i} x1={x0} y1={y0} x2={x1} y2={y1} stroke={col(el.color ?? 'flamingo')} strokeWidth={10 * (1 - i / 28) + 2} strokeLinecap="round" opacity={(1 - i / 28) * (behind ? 0.15 : 0.85)} />);
+      }
+      const [px, py] = pt(f);
+      // hidden while it is behind the black hole's disc
+      const hidden = Math.sin(ang(f)) < 0 && Math.abs(px) < hole * 0.95 && Math.abs(py) < hole * 1.1;
+      const orbitsDone = Math.floor((ang(f) + Math.PI * 0.75) / (Math.PI * 2) + 1e-6);
+      const ticks = Array.from({ length: Math.min(orbitsDone, Math.floor(turns)) }, (_, k) => {
+        const q = ((k + 1) / turns) ** (1 / 1.35);
+        const [x, y] = pt(q);
+        return <g key={'k' + k}><circle cx={x} cy={y} r={14} fill="none" stroke={C.lemon} strokeWidth={4} /><circle cx={x} cy={y} r={5} fill={C.lemon} /></g>;
+      });
+      return S(<g>
+        <path d={path} fill="none" stroke={C.paper} strokeWidth={3} strokeDasharray="8 12" opacity={0.35} />
+        {segs}
+        {ticks}
+        {!hidden && f > 0 && <>
+          <circle cx={px} cy={py} r={26 + Math.sin(t * 6) * 4} fill={col(el.color ?? 'flamingo')} opacity={0.28} />
+          <circle cx={px} cy={py} r={15} fill={col(el.color ?? 'flamingo')} stroke={C.paper} strokeWidth={3} />
+        </>}
+      </g>);
+    }
+
+    /**
+     * A proper jigsaw piece with a round knob (tab) on one side, text centred in the piece's body
+     * (labels up to w - 4 knob radii wide never touch a hole, so equal piece spacing gives equal label spacing). side: 'left' piece has its knob on the right; 'right' piece has a hole on the left
+     * that the left piece's knob fits into; 'gap' is the empty outline of the missing middle piece
+     * (holes on both sides... drawn dashed). w, h: body size; s2: label; size: font size.
+     */
+    case 'jigsaw': {
+      const w = el.w ?? 300;
+      const h = el.h ?? 230;
+      const kr = el.kr ?? Math.min(w, h) * 0.12; // knob radius (small enough that a centred label never meets a hole)
+      const side = el.side ?? 'left';
+      const x0 = -w / 2; const x1 = w / 2; const y0 = -h / 2; const y1 = h / 2;
+      const knobOut = (x: number, dir: 1 | -1) => `L${x},${-kr * 0.75} C${x + dir * kr * 0.2},${-kr * 0.9} ${x + dir * kr * 0.35},${-kr * 1.45} ${x + dir * kr * 1.1},${-kr * 1.35} C${x + dir * kr * 2.2},${-kr * 1.25} ${x + dir * kr * 2.2},${kr * 1.25} ${x + dir * kr * 1.1},${kr * 1.35} C${x + dir * kr * 0.35},${kr * 1.45} ${x + dir * kr * 0.2},${kr * 0.9} ${x},${kr * 0.75}`;
+      // right edge goes down (y -> +), left edge goes up (y -> -): mirror the knob for the left edge
+      const knobUp = (x: number, dir: 1 | -1) => `L${x},${kr * 0.75} C${x + dir * kr * 0.2},${kr * 0.9} ${x + dir * kr * 0.35},${kr * 1.45} ${x + dir * kr * 1.1},${kr * 1.35} C${x + dir * kr * 2.2},${kr * 1.25} ${x + dir * kr * 2.2},${-kr * 1.25} ${x + dir * kr * 1.1},${-kr * 1.35} C${x + dir * kr * 0.35},${-kr * 1.45} ${x + dir * kr * 0.2},${-kr * 0.9} ${x},${-kr * 0.75}`;
+      const rightEdge = side === 'left' || side === 'gap' ? knobOut(x1, 1) : '';
+      const leftEdge = side === 'right' ? knobUp(x0, 1) : side === 'gap' ? knobUp(x0, 1) : '';
+      const d = `M${x0},${y0} L${x1},${y0} ${rightEdge} L${x1},${y1} L${x0},${y1} ${leftEdge} Z`;
+      const gap = side === 'gap';
+      const c = col(el.color ?? (side === 'left' ? 'cobalt' : side === 'right' ? 'flamingo' : 'lemon'));
+      const g = ez(lt / 0.6);
+      return <>
+        {S(<g opacity={g}>
+          <path d={d} fill={gap ? 'none' : c} stroke={gap ? c : mix(c, C.paper, 0.35)} strokeWidth={gap ? 6 : 4}
+            strokeDasharray={gap ? '18 12' : undefined} strokeLinejoin="round" />
+          {!gap && <path d={`M${x0 + 14},${y0 + 14} L${x1 - 14},${y0 + 14}`} stroke={C.paper} strokeOpacity={0.3} strokeWidth={6} strokeLinecap="round" />}
+        </g>)}
+        {el.s2 && <div style={{ position: 'absolute', left: -w / 2, top: -h / 2, width: w, height: h, display: 'flex', alignItems: 'center', justifyContent: 'center',
+          fontFamily: 'Fredoka', fontWeight: 600, fontSize: el.size ?? 54, color: gap ? c : C.paper, opacity: g, lineHeight: 1, textAlign: 'center' }}>{el.s2}</div>}
+      </>;
+    }
+
+    /**
+     * A YouTube end-screen placeholder, drawn where YouTube's own element will sit: 'video' = a 16:9 frame
+     * (w wide) with a softly moving shine; 'subscribe' = a circle (w = diameter) with a pulsing ring.
+     * Empty inside on purpose: YouTube draws the real video thumbnail / channel button on top.
+     */
+    case 'endslot': {
+      const kind = el.kind ?? 'video';
+      const w = el.w ?? 640;
+      const h = kind === 'video' ? w * 9 / 16 : w;
+      const g = ez(lt / 0.9);
+      const c = col(el.color ?? 'paper');
+      if (kind === 'subscribe') {
+        const pulse = (t * 0.6) % 1;
+        return S(<g opacity={g}>
+          <circle r={w / 2 + 26 * pulse} fill="none" stroke={c} strokeWidth={4} opacity={0.5 * (1 - pulse)} />
+          <circle r={w / 2} fill={C.deep} fillOpacity={0.45} stroke={c} strokeWidth={6} />
+        </g>);
+      }
+      const sh = ((t * 0.25 + (el.phase ?? 0)) % 1.6) - 0.3;
+      return S(<g opacity={g}>
+        <defs>
+          <clipPath id={'es' + Math.round(el.x ?? 0) + Math.round(el.y ?? 0)}><rect x={-w / 2} y={-h / 2} width={w} height={h} rx={22} /></clipPath>
+        </defs>
+        <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={22} fill={C.deep} fillOpacity={0.5} stroke={c} strokeWidth={5} />
+        <g clipPath={`url(#es${Math.round(el.x ?? 0)}${Math.round(el.y ?? 0)})`}>
+          <rect x={-w / 2 + sh * w} y={-h} width={w * 0.18} height={h * 2} fill={C.paper} opacity={0.07} transform="rotate(18)" />
+        </g>
+      </g>);
+    }
+
+    /**
+     * The world outside racing ahead in fast-forward: a small Sun with an Earth whipping round it, a year
+     * counter spinning up and a fast-forward sign. speed: how fast (1 = calm). r = orbit radius.
+     */
+    case 'ffworld': {
+      const r = el.r ?? 110;
+      const sp = K(el.speed, 1);
+      const g = ez(lt / 0.8);
+      // integrate the speed so a change of speed never makes the Earth jump
+      const N = 40;
+      let acc = 0;
+      for (let i = 0; i < N; i++) acc += lin(el.speed, (p * (i + 0.5)) / N, 1);
+      const a = (acc / N) * p * sceneSec * 1.4 + 0.6;
+      const ex = Math.cos(a) * r;
+      const ey = Math.sin(a) * r * 0.45;
+      const tail = Array.from({ length: 10 }, (_, i) => {
+        const aa = a - (i + 1) * 0.09 * Math.min(4, sp);
+        return <circle key={i} cx={Math.cos(aa) * r} cy={Math.sin(aa) * r * 0.45} r={9 - i * 0.7} fill={C.cobalt} opacity={0.5 * (1 - i / 10)} />;
+      });
+      const ff = sp > 2;
+      return S(<g opacity={g}>
+        <ellipse rx={r} ry={r * 0.45} fill="none" stroke={C.paper} strokeWidth={2} opacity={0.35} />
+        <circle r={30} fill={C.lemon} />
+        <circle r={44} fill={C.lemon} opacity={0.18} />
+        {tail}
+        <circle cx={ex} cy={ey} r={13} fill={C.cobalt} stroke={C.paper} strokeWidth={2} />
+        {ff && <g transform={`translate(${r + 70},${-r * 0.1})`} opacity={c01((sp - 2) / 2)}>
+          <path d="M-34,-24 L0,0 L-34,24Z M0,-24 L34,0 L0,24Z" fill={C.paper} />
+        </g>}
+      </g>);
     }
 
     default:
