@@ -24,7 +24,7 @@ def title_case(s):
     return ' '.join(out)
 def tx(s, x=960, y=160, size=72, color='paper', **k): return dict(t='text', s='\n'.join(title_case(l) for l in s.split('\n')), x=x, y=y, size=size, color=color, **k)
 def name_tag(s, x, y, at=0): return dict(t='text', s=s, x=x, y=y, size=34, color='ink', bg='lemon', font='body', at=at, w=700)
-SAFE_X = 96  # title-safe side margin (design pixels): nothing is drawn closer to the edge (creator's note, 24 Dec 2026)
+SAFE_X = 110  # title-safe side margin (design pixels): nothing is drawn closer to the edge (creator's note, 24 Dec 2026)
 def cap(s, at=0.1): return dict(t='cap', s='Source: ' + s, x=SAFE_X, y=1000, at=at, until=min(1.0, at + 0.6))
 def badge(x, y, at=0, s='estimate'): return dict(t='badge', s=s, x=x, y=y, at=at)
 def bh(x=960, y=480, r=120, **k): return dict(t='bh', x=x, y=y, r=r, **k)
@@ -637,8 +637,8 @@ scene('S34', [
     ch('stella', 960, YS34, 190, 'happy', pose='wave', helmet=True, hat=False,
        motion=[[0, 'wave'], [c(4.5), 'slow']], redshift=[[c(19.6), 0], [c(22.0), 0.8]], opacity=[[c(22.1), 1], [c(24.2), 0.55]]),
     tx('What Bo Sees', 960, 86, 60, 'lemon', at=c(1.6)),
-    dict(t='clock', x=300, y=360, r=100, rate=[[0, 1], [c(4.5), 1], [c(14.0), 0.3], [c(27.7), 0.03], [1, 0.02]], color='flamingo', label="Stella's Second", at=c(4.6)),
-    tx('Longer and Longer', 300, 610, 40, 'paper', at=c(12.9)),
+    dict(t='clock', x=330, y=360, r=100, rate=[[0, 1], [c(4.5), 1], [c(14.0), 0.3], [c(27.7), 0.03], [1, 0.02]], color='flamingo', label="Stella's Second", at=c(4.6)),
+    tx('Longer and Longer', 330, 610, 40, 'paper', at=c(12.9)),
     tx('Stretched and Redder', 1372, 553, 38, 'red', rot=30, at=c(19.8), until=c(29.0)),   # along the wave, just above it
     dict(t='chips', x=1640, y=240, items=['Slower', 'Redder', 'Dimmer', 'Frozen'], vertical=True, gap=104, colors=['paper', 'red', 'paper', 'aqua'], size=40,
          on=[[c(6.5), 0], [c(6.9), 1], [c(20.7), 1], [c(21.1), 2], [c(22.5), 2], [c(22.9), 3], [c(29.1), 3], [c(29.5), 4]], at=c(6.5)),
@@ -872,7 +872,7 @@ c = cue('S47')
 scene('S47', [
     ch('tess', 220, 900, 260, [[0, 'neutral'], [c(5.9), 'thinking'], [c(11.5), 'happy'], [c(17.6), 'amazed']]),
     ch('kiki', 440, 900, 260, [[0, 'happy'], [c(8.3), 'confused'], [c(12.4), 'happy'], [c(20.6), 'excited']], pose=[[0, None], [c(8.4), 'shrug'], [c(10.2), None]]),
-    name_tag('Scientists, University of Colorado', 330, 950, at=c(0.8)),
+    dict(name_tag('Scientists, University of Colorado', 330, 950, at=c(0.8)), until=c(10.0)),   # gone before the rock labels arrive
     tx('The Missing Piece', 960, 110, 74, 'lemon', at=c(3.4), until=c(10.0)),
     # three jigsaw pieces with equal spacing; the missing middle one ("?") sits exactly halfway between the other two
     dict(t='jigsaw', x=PZ_X - PZ_D, y=440, w=PZ_W, h=PZ_H, side='left', s2='Gravity', size=48, at=c(4.3), until=c(10.0)),
@@ -976,7 +976,7 @@ scene('S52', [
     tx('Gone in an Instant', 1560, 260, 46, 'red', at=c(25.0), until=c(27.4)),
     tx('Einstein: Nothing Special Here', 1500, 662, 40, 'paper', at=c(29.6)),
     dict(t='paper', x=1500, y=830, w=400, h=190, title="Einstein's Theory", lines=2, tilt=3, k=[[c(27.7), 0], [c(29.4), 1]], at=c(27.5)),
-    dict(t='warn', x=1766, y=742, s=90, at=c(28.4)),
+    dict(t='warn', x=1690, y=742, s=90, at=c(28.4)),
     dict(t='chips', x=480, y=400, items=['Firewall?', 'No Firewall?'], vertical=True, gap=120, size=44, colors=['tangerine', 'aqua'], on=[[c(35.4), 0], [c(35.9), 1], [c(36.6), 1], [c(37.1), 2]], at=c(35.4)),
     tx('Still No Agreed Answer', 480, 680, 48, 'lemon', at=c(39.6)),
     cap('Scientific American', c(2.0)),
@@ -1186,7 +1186,7 @@ def text_w(e):
     else:
         s = str(e['s'])
         size = e.get('size', 26 if e['t'] == 'cap' else 72)
-        k = 0.56 if e.get('font') == 'body' or e['t'] == 'cap' else 0.53
+        k = 0.58 if e.get('font') == 'body' or e['t'] == 'cap' else 0.56
         pad = 36 if e.get('bg') else 0
     w = max(len(l) for l in s.split('\n')) * size * k + pad
     return min(w, e.get('w', 1600))

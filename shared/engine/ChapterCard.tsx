@@ -6,8 +6,8 @@ import { useBaseFrame } from './time';
 import { C } from '../brand/palette';
 
 /** Corner label position (design pixels, 1920 x 1080). */
-export const CORNER_X = 72;
-export const CORNER_Y = 52;
+export const CORNER_X = 96;
+export const CORNER_Y = 56;
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 

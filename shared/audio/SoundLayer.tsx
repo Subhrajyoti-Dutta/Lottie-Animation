@@ -262,10 +262,12 @@ export const SoundLayer: React.FC<{
         const to = i === runs.length - 1 ? total : Math.min(total, run.to + XF / 2);
         if (to <= from) return null;
         return (
+          // loopVolumeCurveBehavior="extend": the volume curve keeps counting frames across loops (Remotion's
+          // default restarts it on every loop, which dipped the bed to silence every 168 s)
           // the Sequence starts at the video's frame 0 (silent until the run begins), so the bed loops on the
           // video's own clock and a chapter render hears exactly what the full video plays at that moment
           <Sequence key={'m' + i} from={0} durationInFrames={R(to)} name={'music ' + run.name}>
-            <Audio loop src={staticFile(`music/${run.name}.wav`)} volume={(fr) => {
+            <Audio loop loopVolumeCurveBehavior="extend" src={staticFile(`music/${run.name}.wav`)} volume={(fr) => {
               const f = fr / k; // video frame
               if (f < from) return 0;
               const cl = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
@@ -285,7 +287,7 @@ export const SoundLayer: React.FC<{
         const len = c.len ?? Math.round(4.5 * fps);
         return (
           <Sequence key={'s' + i} from={R(c.frame)} durationInFrames={R(len)} name={c.sfx}>
-            <Audio src={staticFile(`sfx/${c.sfx}.wav`)} loop={c.sfx === 'rumble_loop'} volume={(fr) => {
+            <Audio src={staticFile(`sfx/${c.sfx}.wav`)} loop={c.sfx === 'rumble_loop'} loopVolumeCurveBehavior="extend" volume={(fr) => {
               const f = fr / k;
               const duck = 1 - 0.35 * talk(c.frame + f);
               const edge = c.sfx === 'rumble_loop' ? interpolate(f, [0, 20, len - 20, len], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1;
