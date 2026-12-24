@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
-# Thumbnails (1280x720 PNG) from videos/NNN-*/thumbs.json, never overwriting: out/NNN/thumbs/vK/
+# Thumbnails (1280x720 PNG) from videos/NNN-*/thumbs.json -> ~/Videos/<NNN Title>/thumbnails/vN/ (newest two kept)
 . "$(dirname "$0")/common.sh"
 [ -n "$VDIR" ] || die "no folder for video $VID"
+L="python3 tools/outputs/layout.py"
 select_video "$VID"
-O="$(next_version "out/$VID/thumbs")"; mkdir -p "$O"
 mapfile -t TH < <(comps "^V$VID-thumb[0-9]+$" | sort -V)
 [ "${#TH[@]}" -gt 0 ] || die "no thumbnails defined (thumbs.json)"
-for c in "${TH[@]}"; do npx remotion still src/index.ts "$c" "$O/${c##*-}.png" --log=error || die "still $c failed"; done
+D="$($L dir "$VID")/thumbnails"; mkdir -p "$D"; O="$D/v$($L next "$D")"; mkdir -p "$O.part"
+for c in "${TH[@]}"; do npx remotion still src/index.ts "$c" "$O.part/${c##*-}.png" --log=error || die "still $c failed"; done
+mv "$O.part" "$O"
+$L prune "$VID"; $L progress "$VID"
 result folder="$O"

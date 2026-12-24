@@ -26,8 +26,7 @@ for kv in sys.argv[2:]:
 json.dump(d, open(path, 'w'), indent=1)
 PY
 }
-# next free version folder: out/NNN/<prefix>-vK
-# Versions are always plain v1, v2, v3 ... (user rule, 2026-12-24): next_version out/NNN -> out/NNN/vK
+# next free version folder: DIR/vK. Versions are always plain v1, v2, v3 ... (user rule, 2026-12-24)
 next_version() { local base="$1" k=1; while [ -e "$base/v$k" ]; do k=$((k+1)); done; echo "$base/v$k"; }
 # composition ids of the active video matching a regex
 comps() { npx remotion compositions src/index.ts --quiet 2>/dev/null | tail -1 | tr ' ' '\n' | grep -E "$1" || true; }
