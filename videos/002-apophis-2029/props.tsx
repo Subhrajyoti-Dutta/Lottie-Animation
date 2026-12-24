@@ -741,9 +741,9 @@ export function drawX002b(el: El, p: number, t: number, lt: number, sceneSec: nu
           {txt('Chance of Impact', -w / 2, -h / 2 - 22, 30, C.paper, 'start')}
           {txt('Time', w / 2, h / 2 + 42, 30, C.paper, 'end')}
           {ghost > 0 && <polyline points={curve(0.75, 1)} fill="none" stroke={C.paper} strokeWidth={6} strokeDasharray="10 12" opacity={0.45 * ghost} />}
-          {ghost > 0 && txt('Apophis, 2004', w * 0.18, h / 2 - 0.75 * h - 20, 28, C.paper, 'middle', 0.7 * ghost)}
+          {ghost > 0 && txt('Apophis, 2004', w * 0.19, h / 2 - 0.75 * h + 6, 28, C.paper, 'start', 0.7 * ghost)}
           {k > 0 && <polyline points={curve(0.9, k)} fill="none" stroke={C.flamingo} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />}
-          {k > 0.6 && txt('3.1%', -w / 2 + 0.62 * w, yPeak - 20, 40, C.flamingo, 'middle', ez((k - 0.6) / 0.05))}
+          {k > 0.58 && txt('3.1%', -w / 2 + 0.62 * w, yPeak - 20, 40, C.flamingo, 'middle', ez((k - 0.58) / 0.04))}
         </g>,
       );
     }

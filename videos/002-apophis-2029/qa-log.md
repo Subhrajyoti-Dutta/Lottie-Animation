@@ -79,3 +79,14 @@ cast, anything in the bottom-right corner (the logo watermark goes there), "Outr
 - Cast moved out of the bottom-right corner in S21 to S26, S39, S42, S50, S51, S60. make_scenes.py now slides
   text inside a 110 px margin and warns about text in the corner or a walk-in through another cast member.
 - Flags: S22 counter (moved, fixed), S36/S41 counter digits (by design).
+
+## Round 5 (24 Dec 2026, first full draft v1 looked through; fixes are in v2)
+- Scene changes: 10 changes inside chapters had no carry-over and no morph (props without a key shape). They now have a
+  `morphKey` (or a shared ident, S04/S05), so every change inside a chapter carries something over or morphs.
+- Text or objects touching, moved apart: S03 stamp, S06 ruler, S07 heading on Jupiter's orbit, S15 map label, S26/S27
+  "Earth Is Outside" and "The Close Pass Stayed", S31 ruler, S36 telescope label, S37 date behind the signpost, S41
+  "Depends on Speed and Angle", S46 heading, S48 last line, S56 name tag, S58 "Apophis, 2004", S59 bottom lines.
+- S44: Apophis now sits inside the dinosaur asteroid's circle (it was hidden behind it), label inside too.
+- S58: "3.1%" was stuck half faded for 10 s. S03/S61: the cast stands on the curved horizon (`hill(x)`), no floating feet.
+- S61/S62: Stella and Ollie no longer pass through each other on the way to the end screen.
+- Still open: sparse stretches without cast (S39, S42, S58); each chapter card starts on an empty stage by design.
