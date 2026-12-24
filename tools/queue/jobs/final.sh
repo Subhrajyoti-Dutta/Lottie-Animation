@@ -87,7 +87,8 @@ open(out, 'w').write('\n'.join(lines) + '\n'); print('\n'.join(lines))
 PY
 RT=$(cat "$P"/*.done | paste -sd+ | bc)
 rm -rf "$P"   # scratch parts of this job, now inside the joined file
-cp "$VDIR/UPLOAD.md" "$U/" 2>/dev/null; cp "$FIN/$SLUG-v$n.srt" "$U/$SLUG.srt"
+cp "$VDIR/UPLOAD.md" "$U/" 2>/dev/null; [ -d "$VDIR/upload" ] && cp "$VDIR"/upload/*.txt "$U/"  # title, description, tags...
+cp "$FIN/$SLUG-v$n.srt" "$U/$SLUG.srt"
 TH="$($L latest "$O/thumbnails")"; [ -n "$TH" ] && cp "$TH"/*.png "$U/" 2>/dev/null
 
 # 4. checks (QA stills stay in the git folder's .tmp)
