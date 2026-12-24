@@ -98,7 +98,7 @@ pop science, animation, Behind the Questions
 
 ## Captions
 
-`out/008/final-vK/008.srt` from the `final` job (from the release narration).
+`out/008/vK/008.srt` from the `final` job (from the release narration).
 Upload as English subtitles; captions are not burned in.
 
 ## YouTube settings checklist

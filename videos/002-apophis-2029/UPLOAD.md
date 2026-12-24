@@ -79,7 +79,7 @@ DART, 2024 YR4, space science, astronomy explained, pop science, Behind the Ques
 
 ## Captions
 
-`out/002/final-vN/` holds the .srt made by the `final` job (vN = the newest final folder).
+`out/002/vN/` holds the .srt made by the `final` job (vN = the newest final folder).
 Upload it as English subtitles. Subtitles are never burned into the picture.
 
 ## Image credits

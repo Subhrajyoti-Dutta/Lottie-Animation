@@ -54,7 +54,7 @@ Credits: map outlines from Natural Earth (public domain). Music and sound effect
 536 AD, volcanic winter, year 536, worst year to be alive, Late Antique Little Ice Age, Procopius, ice cores, tree rings, volcano, Plague of Justinian, Yersinia pestis, Tambora, year without a summer, history mystery, science explained, pop science, animated history, Behind the Questions
 
 ## Captions
-Upload the .srt that the final job copies next to the video in `out/011/final-vN/` (made from the release narration). Burned-in subtitles are off, per the channel rules.
+Upload the .srt that the final job copies next to the video in `out/011/vN/` (made from the release narration). Burned-in subtitles are off, per the channel rules.
 
 ## Thumbnails
 `thumbs.json` has three (rendered by the `thumbs` job): "Who Dimmed the Sun?" (S30, my pick), "A Year Without Sunshine" (S10), "The Suspect Keeps Changing" (S48).

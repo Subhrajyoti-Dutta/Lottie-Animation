@@ -77,7 +77,7 @@ sleep and memory, Henry Molaison, science explained, animated science
 
 ## Captions
 
-Upload the `.srt` from the final render folder (`out/006/final-vN/`).
+Upload the `.srt` from the final render folder (`out/006/vN/`).
 Captions are not burned into the video.
 
 ## YouTube settings checklist

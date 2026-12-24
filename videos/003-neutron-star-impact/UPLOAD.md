@@ -81,7 +81,7 @@ science explained, what if, behind the questions
 ## Captions
 
 Upload the `.srt` that the `final` job copies next to the video in
-`out/003/final-vN/` (no burned-in subtitles, per the project rules).
+`out/003/vN/` (no burned-in subtitles, per the project rules).
 
 ## YouTube settings checklist
 

@@ -94,7 +94,7 @@ USGS, science explained, animated science
 
 ## Captions
 
-Upload the `.srt` that the `final` job copies next to the video in `out/010/final-vN/` (no burned-in
+Upload the `.srt` that the `final` job copies next to the video in `out/010/vN/` (no burned-in
 subtitles). Language: English.
 
 ## YouTube settings checklist

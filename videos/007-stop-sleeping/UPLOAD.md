@@ -8,7 +8,7 @@
 
 | What | Where (laptop, repo root `~/Code/Lottie-Animation`) |
 |---|---|
-| Video (1080p60) | `out/007/final-v1/` (written by the queue's `final` job; check its report) |
+| Video (1080p60) | `out/007/vK/`, the newest plain version folder (written by the queue's `final` job; check its report) |
 | Captions | the `.srt` in the same folder (upload as English captions; nothing is burned in) |
 | Thumbnails | `out/007/thumbs/` (from the `thumbs` job, made from `thumbs.json`) |
 

@@ -69,8 +69,8 @@ falls, physics of falling, terminal velocity, Vesna Vulovic, Juliane Koepcke, Ni
 
 ## Files
 
-- Video: `out/009/final-vN/009-fall-survival-1080p60.mp4` (and the 8K60 file when the orchestrator renders it)
-- Captions: `out/009/final-vN/*.srt` (upload as English captions; subtitles are never burned in)
+- Video: `out/009/vN/009-fall-survival-1080p60.mp4` (and the 8K60 file when the orchestrator renders it)
+- Captions: `out/009/vN/*.srt` (upload as English captions; subtitles are never burned in)
 - Thumbnails: rendered by the `thumbs` job from `videos/009-fall-survival/thumbs.json` (pick 1: "Survive 10 km, Die From 1.7 m?")
 
 ## YouTube settings checklist

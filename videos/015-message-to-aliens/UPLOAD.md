@@ -86,7 +86,7 @@ space, gliese 581d, science explained, space, animation, behind the questions
 
 ## Files
 
-- Video: `out/015/final-v1/` (1080p60 from the `final` job; 8K60 by the orchestrator)
+- Video: `out/015/vK/`, the newest plain version folder (1080p60 from the `final` job; 8K60 by the orchestrator)
 - Captions: the `.srt` written next to the final video by the `final` job
   (upload it as subtitles; never burned in)
 - Thumbnails: `out/015/thumbs/` from the `thumbs` job

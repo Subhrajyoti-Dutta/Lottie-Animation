@@ -78,7 +78,7 @@ KU Leuven 2026, tidal forces, solar wind, Behind the Questions
 
 ## Files
 
-- Video: `out/004/final-vK/` (1080p60, made by the `final` job; K = first free version)
+- Video: `out/004/vK/` (1080p60, made by the `final` job; K = first free version)
 - Captions: the `.srt` the `final` job copies next to the video (upload as
   English captions; subtitles are not burned in)
 - Thumbnails: `out/004/thumbs/vK/`

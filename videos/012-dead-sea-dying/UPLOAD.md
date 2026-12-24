@@ -25,7 +25,7 @@ Rendered by the queue's `thumbs` job from `thumbs.json` (1280x720):
 ## Description (paste)
 
 Chapter times below come from the draft narration. **Before posting, copy the
-times from the final render's report** (`out/012/final-vN/`), because the
+times from the final render's report** (`out/012/vN/`), because the
 release narration can shift them by a second or two.
 
 ```
@@ -84,7 +84,7 @@ explained, pop science, geology, water crisis, middle east water, animated scien
 ## Captions
 
 Upload the `.srt` that the `final` job copies next to the video in
-`out/012/final-vN/` (never burned in). Language: English.
+`out/012/vN/` (never burned in). Language: English.
 
 ## YouTube settings checklist
 

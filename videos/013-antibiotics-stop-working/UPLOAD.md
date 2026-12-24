@@ -2,7 +2,7 @@
 
 Chapter times below come from the cloud draft narration (draft v3, 19:21). The `final` job
 regenerates the narration with the same text and pauses, so times should match within a second;
-re-check them against `out/013/final-vN/` (the release timing.json) before publishing.
+re-check them against `out/013/vN/` (the release timing.json) before publishing.
 
 ## Title options (pick first)
 
@@ -51,7 +51,7 @@ what if, animated science, Behind the Questions
 
 ## Captions
 
-Upload the `.srt` that the `final` job copies next to the video in `out/013/final-vN/` (English).
+Upload the `.srt` that the `final` job copies next to the video in `out/013/vN/` (English).
 Do not burn subtitles into the video.
 
 ## YouTube settings checklist

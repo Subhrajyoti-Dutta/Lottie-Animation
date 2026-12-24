@@ -5,7 +5,7 @@
 
 ## Files
 
-- Video: `out/014/final-vK/` (the newest `final-v*` folder the queue's `final` job writes; 1080p60 MP4)
+- Video: `out/014/vK/` (the newest `v*` folder the queue's `final` job writes; 1080p60 MP4)
 - Captions: the `.srt` in the same folder (upload as English captions; subtitles are not burned in)
 - Thumbnails: `VNNN-thumbK` stills from `thumbs.json` (the queue's `thumbs` job), 1280x720
 - Chapter list: `python3 videos/014-woolly-mammoth/chapters.py` (re-run on the release timing; the list below is from the draft narration and may shift by a second or two)
