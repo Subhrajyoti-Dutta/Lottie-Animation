@@ -22,7 +22,7 @@ export const Thumbnail: React.FC<{ video: BuiltVideo; thumb: Thumb }> = ({ video
         : <video.At frame={f} />}
       <AbsoluteFill style={{ background: `linear-gradient(to bottom, rgba(7,11,28,0) 45%, rgba(7,11,28,0.75) 100%)` }} />
       <div style={{ position: 'absolute', left: 60, right: 60, top: ty, transform: 'translateY(-50%)', textAlign: 'center',
-        fontFamily: 'Fredoka', fontWeight: 600, fontSize: 150, lineHeight: 1.0, color: col(thumb.color ?? 'lemon'), ...stroke(18) }}>
+        fontFamily: 'Fredoka', fontWeight: 600, fontSize: 150, lineHeight: 1.0, whiteSpace: 'pre-line', color: col(thumb.color ?? 'lemon'), ...stroke(18) }}>
         {thumb.title}
         {thumb.sub && <div style={{ fontSize: 70, color: C.paper, marginTop: 14, ...stroke(12) }}>{thumb.sub}</div>}
       </div>
