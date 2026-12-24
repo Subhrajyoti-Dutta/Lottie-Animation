@@ -3335,7 +3335,7 @@
    },
    {
     "t": "text",
-    "s": "Gaia BH1",
+    "s": "Gaia BH21",
     "x": 1620,
     "y": 556,
     "size": 44,
@@ -3395,7 +3395,7 @@
    {
     "t": "counter",
     "from": 0,
-    "to": 1600,
+    "to": 650,
     "x": 960,
     "y": 340,
     "suffix": " light-years",
@@ -3554,7 +3554,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: Gemini Observatory / NOIRLab",
+    "s": "Source: ESA Gaia",
     "x": 60,
     "y": 1000,
     "at": 0.1576,
@@ -4009,7 +4009,7 @@
    },
    {
     "t": "text",
-    "s": "Gaia BH1",
+    "s": "Gaia BH21",
     "x": 1380,
     "y": 500,
     "size": 50,
