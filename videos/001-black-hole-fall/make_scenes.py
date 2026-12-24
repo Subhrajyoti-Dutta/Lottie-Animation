@@ -142,6 +142,7 @@ scene('S07', [
        [[0, 420]] + [[c(a), round(420 * r / 250)] for a, r in SQ7[:-1]] + [[c(13.4), 60], [c(13.5), 60], [c(13.6), 300]],
        [[0, 'happy'], [c(9.2), 'worried'], [c(10.0), 'shocked'], [c(15.2), 'amazed']],
        opacity=[[c(12.4), 1], [c(13.3), 0], [c(15.3), 0], [c(15.9), 1]],
+       shadow=[[0, False], [c(13.5), True]],   # standing on the Sun: no ground shadow (creator's note, 24 Dec 2026)
        motion=[[0, 'idle'], [c(0.0), 'wave'], [c(2.2), 'idle'], [c(4.2), 'nod'], [c(5.2), 'idle'], [c(10.0), 'shake'], [c(13.4), 'idle'], [c(15.9), 'bounce'], [c(16.9), 'idle']]),
     dict(t='ruler', x=960, y=[[0, 198]] + [[c(a), round(560 - r * 1.27 - 44)] for a, r in SQ7] + [[c(15.0), 478], [c(15.9), 370]],
          w=[[0, 500]] + [[c(a), 2 * r] for a, r in SQ7] + [[c(15.0), 60], [c(15.9), 180]],
@@ -874,10 +875,12 @@ scene('S47', [
     ch('kiki', 440, 900, 260, [[0, 'happy'], [c(8.3), 'confused'], [c(12.4), 'happy'], [c(20.6), 'excited']], pose=[[0, None], [c(8.4), 'shrug'], [c(10.2), None]]),
     dict(name_tag('Scientists, University of Colorado', 330, 950, at=c(0.8)), until=c(10.0)),   # gone before the rock labels arrive
     tx('The Missing Piece', 960, 110, 74, 'lemon', at=c(3.4), until=c(10.0)),
-    # three jigsaw pieces with equal spacing; the missing middle one ("?") sits exactly halfway between the other two
+    # three jigsaw pieces with equal spacing; the missing middle one ("?") sits exactly halfway between the other two.
+    # Gravity has a round tab and Quantum a square tab, so the two can never fit each other (creator's note, 24 Dec
+    # 2026); only the missing piece, with one round and one square hole, could join them.
     dict(t='jigsaw', x=PZ_X - PZ_D, y=440, w=PZ_W, h=PZ_H, side='left', s2='Gravity', size=48, at=c(4.3), until=c(10.0)),
-    dict(t='jigsaw', x=PZ_X + PZ_D, y=440, w=PZ_W, h=PZ_H, side='right', s2='Quantum', size=48, at=c(5.0), until=c(10.0)),
-    dict(t='jigsaw', x=PZ_X, y=440, w=PZ_W, h=PZ_H, side='gap', s2='?', size=130, at=c(6.3), until=c(10.0)),
+    dict(t='jigsaw', x=PZ_X + PZ_D, y=440, w=PZ_W, h=PZ_H, side='right', left='tab', knob='square', s2='Quantum', size=48, at=c(5.0), until=c(10.0)),
+    dict(t='jigsaw', x=PZ_X, y=440, w=PZ_W, h=PZ_H, side='gap', left='hole', right='hole', knobL='round', knobR='square', s2='?', size=130, at=c(6.3), until=c(10.0)),
     tx('Quantum Gravity: Not Yet', PZ_X, 700, 54, 'paper', at=c(7.3), until=c(10.0)),
     bh(1180, 400, 110, spin=5, at=c(10.3)),
     tx('Most Real Black Holes Spin', 960, 110, 70, 'lemon', at=c(10.9)),
@@ -1022,18 +1025,19 @@ scene('S54', [
 
 # S55: two jigsaw pieces (gravity, quantum) slide in to join, hit the black hole between them and bounce back.
 c = cue('S55')
-JL = [[c(3.3), 400], [c(6.9), 400], [c(7.7), 740], [c(8.5), 580]]     # the pieces (and their titles) close in, bump, bounce apart
-JR = [[c(4.4), 1520], [c(6.9), 1520], [c(7.7), 1180], [c(8.5), 1340]]
+JL = [[c(3.3), 400], [c(6.9), 400], [c(7.7), 760], [c(8.5), 580]]     # the pieces (and their titles) close in, bump, bounce apart
+JR = [[c(4.4), 1520], [c(6.9), 1520], [c(7.7), 1152], [c(8.5), 1340]]   # at the bump the round tab touches the square tab
 scene('S55', [
     bh(960, 520, 130, lens=False),
     dict(t='ring', x=960, y=520, r=28, n=8, secs=0.6, color='lemon', pulse=[[c(0.8), 0], [c(1.3), 1], [c(2.2), 0.3]], at=c(0.6), until=c(9.6)),
     dict(t='ring', x=960, y=520, r=150, n=36, secs=0.9, color='lemon', pulse=[[c(2.6), 0], [c(3.1), 1], [c(4.0), 0.3]], at=c(2.3)),
-    # the two theories as jigsaw pieces that bump together over the black hole and bounce apart (they don't fit);
+    # the two theories as jigsaw pieces that bump together over the black hole and bounce apart: a round tab meets a
+    # square tab, so they clearly can't fit (creator's note, 24 Dec 2026);
     # each sits the same distance from the centre, counting the left piece's knob
     dict(t='jigsaw', x=JL, y=520, w=300, h=210, side='left', s2='Gravity', size=44, at=c(3.3), sfx=[[c(7.7), 'impact', 4]]),
-    dict(t='jigsaw', x=JR, y=520, w=300, h=210, side='right', s2='Quantum', size=44, at=c(4.4)),
-    tx("Einstein's Gravity", JL, 340, 50, 'cobalt', at=c(5.2)),
-    tx('Quantum Physics', JR, 340, 50, 'flamingo', at=c(6.5)),
+    dict(t='jigsaw', x=JR, y=520, w=300, h=210, side='right', left='tab', knob='square', s2='Quantum', size=44, at=c(4.4)),
+    tx("Einstein's Gravity", JL, 340, 40, 'cobalt', at=c(5.2)),
+    tx('Quantum Physics', JR, 340, 40, 'flamingo', at=c(6.5)),
     tx('They Stop Agreeing', 960, 820, 56, 'paper', at=c(7.7), until=c(12.8)),
     tx('Our Physics Is Unfinished', 960, 110, 76, 'lemon', at=c(13.0)),
     tx('One of the Few Places Where We Know It for Sure', 960, 900, 44, 'paper', at=c(13.3)),

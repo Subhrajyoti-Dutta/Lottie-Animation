@@ -360,7 +360,7 @@ function drawChar(el: El, p: number, t: number, sceneSec: number, idx: number, e
       {wearLayer(true)}
       <Character who={el.who} height={hh} hat={el.hat ?? true} E={Ef} arms={r.arms} feet={r.feet ?? [[0, 0], [0, 0]]}
         gaze={gaze} blink={el.blink === false ? 0 : blinkAt(t, seed)} mouth={r.mouth}
-        dx={r.dx} dy={r.dy} rot={r.rot} sx={r.sx} sy={r.sy} />
+        dx={r.dx} dy={r.dy} rot={r.rot} sx={r.sx} sy={r.sy} shadow={Array.isArray(el.shadow) ? !!step<boolean>(el.shadow, p, true) : el.shadow !== false} />
       {el.helmet && svgLayer(
         <circle cx={0} cy={-hh * 0.6 + (r.dy ?? 0) * (hh / 338)} r={hh * 0.5} fill={C.paper} fillOpacity={0.12} stroke={C.paper} strokeWidth={4} strokeOpacity={0.8} />,
       )}

@@ -33,11 +33,13 @@ export type CharacterProps = {
   rot?: number;
   sx?: number;
   sy?: number;
+  /** false: no ground shadow (e.g. standing on a prop such as the Sun, not on the floor). */
+  shadow?: boolean;
 };
 
 const round = (n: number) => Math.round(n * 10) / 10;
 
-export const Character: React.FC<CharacterProps> = ({ who, height, hat = true, E, arms, feet, gaze, blink, mouth, dx = 0, dy = 0, rot = 0, sx = 1, sy = 1 }) => {
+export const Character: React.FC<CharacterProps> = ({ who, height, hat = true, E, arms, feet, gaze, blink, mouth, dx = 0, dy = 0, rot = 0, sx = 1, sy = 1, shadow = true }) => {
   const member = CAST.find((m: any) => m.id === who);
   // closing lids: push both lids towards fully closed (2.4 = closed at lidScale 0.45)
   const lid = [E.lid[0] + (2.4 - E.lid[0]) * blink, E.lid[1] + (2.4 - E.lid[1]) * blink];
@@ -49,6 +51,7 @@ export const Character: React.FC<CharacterProps> = ({ who, height, hat = true, E
     gaze: [round(gaze[0]), round(gaze[1])],
     ...(mouth ? { mouth } : {}),
     ...(hat ? {} : { hat: null }),
+    ...(shadow ? {} : { shadow: false }),
     size: VB_H,
   });
   const s = height / VB_H;

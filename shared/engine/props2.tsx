@@ -585,11 +585,30 @@ export function drawProp2(el: El, p: number, t: number, lt: number, sceneSec: nu
       const kr = el.kr ?? Math.min(w, h) * 0.12; // knob radius (small enough that a centred label never meets a hole)
       const side = el.side ?? 'left';
       const x0 = -w / 2; const x1 = w / 2; const y0 = -h / 2; const y1 = h / 2;
-      const knobOut = (x: number, dir: 1 | -1) => `L${x},${-kr * 0.75} C${x + dir * kr * 0.2},${-kr * 0.9} ${x + dir * kr * 0.35},${-kr * 1.45} ${x + dir * kr * 1.1},${-kr * 1.35} C${x + dir * kr * 2.2},${-kr * 1.25} ${x + dir * kr * 2.2},${kr * 1.25} ${x + dir * kr * 1.1},${kr * 1.35} C${x + dir * kr * 0.35},${kr * 1.45} ${x + dir * kr * 0.2},${kr * 0.9} ${x},${kr * 0.75}`;
-      // right edge goes down (y -> +), left edge goes up (y -> -): mirror the knob for the left edge
-      const knobUp = (x: number, dir: 1 | -1) => `L${x},${kr * 0.75} C${x + dir * kr * 0.2},${kr * 0.9} ${x + dir * kr * 0.35},${kr * 1.45} ${x + dir * kr * 1.1},${kr * 1.35} C${x + dir * kr * 2.2},${kr * 1.25} ${x + dir * kr * 2.2},${-kr * 1.25} ${x + dir * kr * 1.1},${-kr * 1.35} C${x + dir * kr * 0.35},${-kr * 1.45} ${x + dir * kr * 0.2},${-kr * 0.9} ${x},${-kr * 0.75}`;
-      const rightEdge = side === 'left' || side === 'gap' ? knobOut(x1, 1) : '';
-      const leftEdge = side === 'right' ? knobUp(x0, 1) : side === 'gap' ? knobUp(x0, 1) : '';
+      // one edge feature: a tab (sticks out) or a hole (cut in), round, square or triangle. x = the edge,
+      // dir = +1/-1 the direction it bulges in x, down = the outline runs downwards along this edge
+      const feature = (x: number, dir: number, down: boolean, shape: string) => {
+        const sy = down ? 1 : -1;
+        if (shape === 'square') {
+          const a = kr * 0.95; const b = kr * 1.75;
+          return `L${x},${-a * sy} L${x + dir * b},${-a * sy} L${x + dir * b},${a * sy} L${x},${a * sy}`;
+        }
+        if (shape === 'triangle') {
+          const a = kr * 1.1; const b = kr * 1.9;
+          return `L${x},${-a * sy} L${x + dir * b},0 L${x},${a * sy}`;
+        }
+        return `L${x},${-kr * 0.75 * sy} C${x + dir * kr * 0.2},${-kr * 0.9 * sy} ${x + dir * kr * 0.35},${-kr * 1.45 * sy} ${x + dir * kr * 1.1},${-kr * 1.35 * sy} ` +
+          `C${x + dir * kr * 2.2},${-kr * 1.25 * sy} ${x + dir * kr * 2.2},${kr * 1.25 * sy} ${x + dir * kr * 1.1},${kr * 1.35 * sy} ` +
+          `C${x + dir * kr * 0.35},${kr * 1.45 * sy} ${x + dir * kr * 0.2},${kr * 0.9 * sy} ${x},${kr * 0.75 * sy}`;
+      };
+      // edges: el.left / el.right = 'flat' | 'tab' | 'hole'; el.knob (or knobL / knobR) = 'round' | 'square' | 'triangle'.
+      // Defaults keep the old pieces: 'left' = tab on the right, 'right' = hole on the left, 'gap' = hole left, tab right.
+      const eR: string = el.right ?? (side === 'left' || side === 'gap' ? 'tab' : 'flat');
+      const eL: string = el.left ?? (side === 'right' || side === 'gap' ? 'hole' : 'flat');
+      const kR: string = el.knobR ?? el.knob ?? 'round';
+      const kL: string = el.knobL ?? el.knob ?? 'round';
+      const rightEdge = eR === 'flat' ? '' : feature(x1, eR === 'tab' ? 1 : -1, true, kR);
+      const leftEdge = eL === 'flat' ? '' : feature(x0, eL === 'tab' ? -1 : 1, false, kL);
       const d = `M${x0},${y0} L${x1},${y0} ${rightEdge} L${x1},${y1} L${x0},${y1} ${leftEdge} Z`;
       const gap = side === 'gap';
       const c = col(el.color ?? (side === 'left' ? 'cobalt' : side === 'right' ? 'flamingo' : 'lemon'));
