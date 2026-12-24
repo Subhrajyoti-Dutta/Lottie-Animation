@@ -299,7 +299,7 @@ So on Friday the 13th of April, 2029, if you are in the right part of the world,
 
 That is a mountain from the birth of the solar system, passing closer than our satellites. And for once, the only thing it will hit us with is wonder.
 
-Where would you go to watch it? Tell me in the comments. And if you want more stories behind the questions, you know what to do.
+Where would you go to watch it? Tell me in the comments. And if you want more big questions, you know what to do.
 
 ---
 

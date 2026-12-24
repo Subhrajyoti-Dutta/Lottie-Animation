@@ -189,7 +189,9 @@ export function drawX002(el: El, p: number, t: number, lt: number, sceneSec: num
             return (
               <g key={i} opacity={o} transform={`translate(0,${-r.y})`}>
                 <line x1={-60} x2={60} y1={0} y2={0} stroke={col(r.color ?? 'paper')} strokeWidth={5} strokeLinecap="round" />
-                <text x={80} y={12} fontFamily="Inter" fontWeight={600} fontSize={34} fill={col(r.color ?? 'paper')}>{r.label}</text>
+                {/* label sits clear of the platform and the satellite ring (r 170), joined to its rung by a dotted leader */}
+                <line x1={96} x2={(el.lx ?? 215) - 16} y1={0} y2={0} stroke={col(r.color ?? 'paper')} strokeWidth={3} strokeDasharray="2 9" strokeLinecap="round" opacity={0.7} />
+                <text x={el.lx ?? 215} y={12} fontFamily="Inter" fontWeight={600} fontSize={34} fill={col(r.color ?? 'paper')}>{r.label}</text>
               </g>
             );
           })}
@@ -309,24 +311,73 @@ export function drawX002(el: El, p: number, t: number, lt: number, sceneSec: num
 
     /** Apep the serpent: flat Ink curve that coils (k 0..1) around a small Sun; straighten 0..1. */
     case 'x002_serpent': {
+      // Apep, the serpent of chaos, and the Sun god (S04). k 0..1: the serpent slithers in from the left along a wavy path
+      // and coils round the Sun (follow-the-leader: every body point follows the head's path, so it really slithers).
+      // bite 0..1: the head turns to the Sun, the jaws open and the Sun dims. st 0..1: serpent and Sun shrink into the
+      // centre and fade (the asteroid named after Apep appears there). egypt 0..1: two pyramids fade in at the bottom left.
+      // No eyes or face: props never get faces.
       const k = ez(c01(K(el.k, 1)));
+      const bite = ez(c01(K(el.bite, 0)));
       const st = ez(c01(K(el.straighten, 0)));
-      const n = 60;
-      const pts: string[] = [];
-      for (let i = 0; i <= n; i++) {
-        const u = i / n;
-        const a = u * Math.PI * 2 * 1.6 * k;
-        const R = 150 + 40 * u;
-        const cx = Math.cos(a) * R * (1 - st) + (u - 0.5) * 520 * st;
-        const cy = Math.sin(a) * R * 0.6 * (1 - st) + Math.sin(u * 10 + t * 2) * 14 * (1 - st);
-        pts.push(`${cx.toFixed(1)},${cy.toFixed(1)}`);
+      const eg = ez(c01(K(el.egypt, 0)));
+      const R = 190, TILT = 0.62, A = 900, L = 1150;
+      const SEND = A + Math.PI * 2 * R * 1.12;
+      const P = (q: number): [number, number] => {
+        if (q < A) {
+          const f = q / A;
+          return [-1100 + 1100 * f, R * TILT + 55 * Math.sin(q / 70 + t * 2.2) * (1 - f ** 3)];
+        }
+        const th = Math.PI / 2 - (q - A) / R;
+        const rr = R - 18 * c01((q - A) / 1100);
+        return [Math.cos(th) * rr, Math.sin(th) * rr * TILT];
+      };
+      const head = k * SEND;
+      const N = 70;
+      const pts = Array.from({ length: N + 1 }, (_, i) => P(head - L * (1 - i / N))).map(([x, y]) => [x * (1 - st), y * (1 - st)] as [number, number]);
+      const [hx, hy] = pts[N];
+      const [px, py] = pts[N - 2];
+      let ang = Math.atan2(hy - py, hx - px);
+      const toSun = Math.atan2(-hy, -hx);
+      let dA = toSun - ang; while (dA > Math.PI) dA -= 2 * Math.PI; while (dA < -Math.PI) dA += 2 * Math.PI;
+      ang += dA * bite;
+      const jaw = 0.5 * bite + 0.06 * Math.sin(t * 5) * (1 - bite);
+      const tongue = (Math.sin(t * 7) > 0.3 ? 1 : 0) * (1 - bite);
+      const sunR = 70 * (1 - 0.22 * bite) * (1 - st);
+      const sunO = (1 - 0.5 * bite) * (1 - st);
+      const fade = 1 - st;
+      const segs: React.ReactNode[] = [];
+      for (let i = 0; i < N; i++) {
+        const w = (10 + 34 * (i / N) ** 0.7) * (1 - 0.5 * st);
+        const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+        segs.push(<line key={'o' + i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={C.ink} strokeWidth={w + 8} strokeLinecap="round" />);
       }
+      for (let i = 0; i < N; i++) {
+        const w = (10 + 34 * (i / N) ** 0.7) * (1 - 0.5 * st);
+        const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+        const band = i % 6 === 0;
+        segs.push(<line key={'b' + i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={band ? C.tangerine : mix(C.grape, C.paper, 0.12 * (i / N))} strokeWidth={w} strokeLinecap="round" />);
+      }
+      const rays = Array.from({ length: 12 }, (_, i) => {
+        const a = (i / 12) * Math.PI * 2 + t * 0.15;
+        return <line key={i} x1={Math.cos(a) * sunR * 1.25} y1={Math.sin(a) * sunR * 1.25} x2={Math.cos(a) * sunR * 1.6} y2={Math.sin(a) * sunR * 1.6}
+          stroke={C.lemon} strokeWidth={8} strokeLinecap="round" opacity={0.8 * sunO} />;
+      });
+      const pyr = (x: number, h: number) => <path d={`M${x - h},360 L${x},${360 - h} L${x + h},360 Z`} fill={mix(C.tangerine, C.deep, 0.55)} opacity={0.85 * eg} />;
       return S(
         <g>
-          <circle r={60} fill={C.lemon} opacity={1 - st} />
-          <polyline points={pts.join(' ')} fill="none" stroke={C.ink} strokeWidth={30} strokeLinecap="round" strokeLinejoin="round" />
-          <polyline points={pts.join(' ')} fill="none" stroke={C.grape} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" opacity={0.6} />
-          {(() => { const [hx, hy] = pts[pts.length - 1].split(',').map(Number); return <ellipse cx={hx} cy={hy} rx={30} ry={22} fill={C.ink} />; })()}
+          {pyr(-640, 120)}{pyr(-470, 80)}
+          <defs><radialGradient id="x002sunglow"><stop offset="0.35" stopColor={C.lemon} stopOpacity={0.35} /><stop offset="1" stopColor={C.lemon} stopOpacity={0} /></radialGradient></defs>
+          <circle r={sunR * 2.4} fill="url(#x002sunglow)" opacity={sunO} />
+          {rays}
+          <circle r={sunR} fill={mix(C.lemon, C.tangerine, 0.4 * bite)} opacity={Math.min(1, sunO + 0.25 * (1 - st))} />
+          <g opacity={fade}>
+            {segs}
+            <g transform={`translate(${hx},${hy}) rotate(${(ang * 180) / Math.PI}) scale(${1 - 0.5 * st})`}>
+              {tongue > 0 && <path d="M40,0 L70,0 L80,-8 M70,0 L80,8" stroke={C.red} strokeWidth={4} fill="none" strokeLinecap="round" />}
+              <g transform={`rotate(${-jaw * 40})`}><path d="M-22,-4 Q10,-30 46,-6 L46,0 L-22,0 Z" fill={C.grape} stroke={C.ink} strokeWidth={5} strokeLinejoin="round" /></g>
+              <g transform={`rotate(${jaw * 40})`}><path d="M-22,4 Q10,26 42,6 L42,0 L-22,0 Z" fill={mix(C.grape, C.deep, 0.25)} stroke={C.ink} strokeWidth={5} strokeLinejoin="round" /></g>
+            </g>
+          </g>
         </g>,
       );
     }
@@ -510,7 +561,8 @@ export function drawX002b(el: El, p: number, t: number, lt: number, sceneSec: nu
           {Array.from({ length: 34 }, (_, i) => <circle key={i} cx={(rnd(i, 81) - 0.5) * (w - 40)} cy={(rnd(i, 83) - 0.5) * (h - 40)} r={1.5 + 2.5 * rnd(i, 85)} fill={C.paper} opacity={0.5 + 0.4 * rnd(i, 87)} />)}
           {d > 0 && [0.25, 0.5].map((q, i) => d > q && <circle key={i} cx={-w * 0.36 + q * w * 0.62} cy={h * 0.18 - q * h * 0.34} r={7} fill={C.lemon} opacity={0.35} />)}
           {d > 0 && <circle cx={dx} cy={dy} r={9} fill={C.lemon} opacity={1 - lost} />}
-          {lost > 0 && <circle cx={w * 0.28} cy={-h * 0.1} r={30 + 90 * ez(lost)} fill={C.paper} opacity={0.22 * ez(lost)} />}
+          {/* lost: the dot fades and a dashed ring where it should be next pulses once (no grey blob over the text) */}
+          {lost > 0 && <circle cx={dx + w * 0.12} cy={dy - h * 0.06} r={14 + 26 * ez(lost)} fill="none" stroke={C.flamingo} strokeWidth={3} strokeDasharray="6 8" opacity={0.8 * Math.sin(Math.PI * Math.min(1, lost * 1.2)) + 0.25 * lost} />}
         </g>,
       );
     }
@@ -772,6 +824,66 @@ export function drawX002b(el: El, p: number, t: number, lt: number, sceneSec: nu
       );
     }
 
+    /**
+     * A hurricane seen from space (S17): soft white cloud bands that spiral into a clear eye, turning slowly
+     * anticlockwise (northern hemisphere) on the video clock, with small cloud streaks drifting inwards along the
+     * bands. r = outer radius. Grows in over 1 s.
+     */
+    /** A soft night cloud: overlapping puffs on a flat base, lit from the top-right, gently breathing. */
+    case 'x002_cloud': {
+      const w = el.w ?? 260;
+      const k = w / 260;
+      const br = 1 + 0.015 * Math.sin(t * 1.3 + (el.seed ?? 0));
+      const base = mix(C.paper, C.deep, 0.62);
+      const lit = mix(C.paper, C.deep, 0.42);
+      const puffs: [number, number, number][] = [[-80, 0, 52], [-28, -34, 66], [40, -22, 58], [92, 4, 44], [0, 8, 56]];
+      return S(
+        <g transform={`scale(${k * br},${k})`} opacity={el.o ?? 0.9}>
+          {puffs.map(([x, y, r], i) => <circle key={`b${i}`} cx={x} cy={y} r={r} fill={base} />)}
+          <rect x={-124} y={0} width={260} height={50} rx={25} fill={base} />
+          {puffs.map(([x, y, r], i) => <circle key={`l${i}`} cx={x + r * 0.18} cy={y - r * 0.2} r={r * 0.7} fill={lit} />)}
+        </g>,
+      );
+    }
+
+    case 'x002_hurricane': {
+      const R = K(el.r, 120);
+      const g = ez(lt / 1.0);
+      const spin = -t * 0.35;
+      const arm = (a0: number, q0: number, q1: number) => {
+        let d = '';
+        for (let j = 0; j <= 40; j++) {
+          const q = q0 + (q1 - q0) * (j / 40);
+          const rr = R * (0.14 + 0.86 * q);
+          const aa = a0 + spin - q * Math.PI * 2.1;
+          d += `${j ? 'L' : 'M'}${(Math.cos(aa) * rr).toFixed(1)},${(Math.sin(aa) * rr).toFixed(1)}`;
+        }
+        return d;
+      };
+      const arms = [0, 1, 2].map((i) => (i / 3) * Math.PI * 2);
+      const streaks: React.ReactNode[] = [];
+      arms.forEach((a0, i) => {
+        for (let k = 0; k < 5; k++) {
+          const life = (t / 4 + k / 5 + i * 0.21) % 1;
+          const q = 1 - life;
+          const fade = Math.sin(Math.PI * life);
+          streaks.push(<path key={i * 10 + k} d={arm(a0 + 0.25, Math.max(0, q - 0.12), q)} fill="none" stroke={C.paper}
+            strokeWidth={R * 0.035 + 2} strokeLinecap="round" opacity={0.75 * fade * g} />);
+        }
+      });
+      return S(
+        <g transform={`scale(${0.6 + 0.4 * g})`} opacity={g}>
+          <circle r={R * 1.05} fill={C.paper} opacity={0.05} />
+          {arms.map((a0, i) => <path key={'w' + i} d={arm(a0, 0, 1)} fill="none" stroke={C.paper} strokeWidth={R * 0.3} strokeLinecap="round" opacity={0.1} />)}
+          {arms.map((a0, i) => <path key={'m' + i} d={arm(a0, 0.02, 0.92)} fill="none" stroke={C.paper} strokeWidth={R * 0.16} strokeLinecap="round" opacity={0.22} />)}
+          {arms.map((a0, i) => <path key={'c' + i} d={arm(a0, 0.04, 0.75)} fill="none" stroke={C.paper} strokeWidth={R * 0.07} strokeLinecap="round" opacity={0.5} />)}
+          <circle r={R * 0.24} fill={C.paper} opacity={0.35} />
+          {streaks}
+          <circle r={R * 0.09} fill={C.deep} stroke={C.paper} strokeWidth={3} opacity={0.95} />
+        </g>,
+      );
+    }
+
     /** Thick list card (S40): title + rows; `strike` = row index to strike out at progress `at2`. */
     case 'x002_list': {
       const rows: string[] = el.rows ?? [];
@@ -799,5 +911,5 @@ export function drawX002b(el: El, p: number, t: number, lt: number, sceneSec: nu
   return undefined;
 }
 
-for (const type of ['x002_tower', 'x002_system', 'x002_ball', 'x002_dome', 'x002_field', 'x002_fan', 'x002_plane', 'x002_heat', 'x002_drift', 'x002_dipper', 'x002_map', 'x002_odds', 'x002_moonlet', 'x002_list', 'x002_star', 'x002_meter'])
+for (const type of ['x002_tower', 'x002_system', 'x002_ball', 'x002_dome', 'x002_field', 'x002_fan', 'x002_plane', 'x002_heat', 'x002_drift', 'x002_dipper', 'x002_map', 'x002_odds', 'x002_moonlet', 'x002_list', 'x002_star', 'x002_meter', 'x002_hurricane', 'x002_cloud'])
   registerElement(type, drawX002b);

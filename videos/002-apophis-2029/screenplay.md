@@ -47,7 +47,7 @@ Shared first (catalogue in docs/production/STATUS.md). Own props go in
 
 ## Scenes
 
-### 1. Hook
+### 1. Friday the 13th
 
 - **S01** Space, Earth lower centre (slow parallax stars). The rock glides in from the right edge on "mountain of rock". On "Not past the Moon" the camera pans left to a small Moon, then back on "Past us" as the rock keeps coming.
 - **S02** A thin ring of satellite dots fades up around Earth (stagger, word by word) on "ring". The rock passes inside it (gap clearly visible; small "not to scale" caption). Morph: Earth shrinks into the hill horizon. Stella and Ollie walk in from the left onto the hill on "your own eyes", look up; a tiny Paper dot slides across the stars.
@@ -149,7 +149,7 @@ Shared first (catalogue in docs/production/STATUS.md). Own props go in
 - **S59** A small craft hits a moonlet orbiting a bigger asteroid on "crashed"; the orbit timer changes "11 h 55 min" to "11 h 23 min" on "32 minutes". Tess celebrates.
 - **S60** Earlier props line up and glide past (old photo, radar dish, the tube shrinking to a thin line). Text "Fear came from not knowing" word by word. All six cast walk in from both sides and gather.
 
-### 15. Outro
+### 15. Look Up
 
 - **S61** The hill from S02 again at night; the six cast members on it, looking up as a small moving star crosses. Text "13 April 2029. Look up."
-- **S62** Shared outro: next video card (dead star the size of a city, video 003), subscribe; the cast waves.
+- **S62** End screen (24 Dec 2026 rules): "Thanks for Watching", subscribe circle on the left, two empty video frames on the right for YouTube's end-screen elements, Ollie and Stella wave; no named next video; 12 s pause at the end.

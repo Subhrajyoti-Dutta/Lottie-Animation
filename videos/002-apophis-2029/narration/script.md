@@ -6,7 +6,7 @@ scene id. "(estimate)" labels are stripped from the voice and subtitles.
 
 ---
 
-## 1. Hook
+## 1. Friday the 13th
 
 [scene S01]
 On Friday the 13th of April, 2029, a mountain of rock will fly past Earth. Not past the Moon. Past us.
@@ -214,10 +214,12 @@ And if a rock ever does stay on course, we're not helpless. In 2022, NASA crashe
 [scene S60]
 So here's the takeaway. The fear around Apophis never came from the rock. It came from not knowing. Every observation, every old photo, every radar echo turned a threat into a known path. Knowledge didn't move the asteroid one metre. It moved us, from panic to a front row seat.
 
-## 15. Outro
+## 15. Look Up
 
 [scene S61]
 So on Friday the 13th of April, 2029, if you're in the right part of the world, go outside after dark, and look for a small star that's moving. That's a mountain from the birth of the solar system, passing closer than our satellites. And for once, the only thing it will hit us with is wonder.
 
 [scene S62]
-If you enjoyed this, next time we ask what would happen if a dead star, the size of a city, came for Earth. Subscribe so you don't miss it. And keep asking the big questions.
+If you enjoyed this, there are more big questions waiting for you in the other videos on this channel. Subscribe so you don't miss the next one. And keep asking the big questions.
+
+[pause 12]

@@ -19,6 +19,6 @@ Draft 3 (20 Dec 2026, 37 scenes, with inline [F#] tags) is kept in
 - Two myths named and corrected ("it would end the world", "it will hit our
   satellites"). The impact energy keeps its "(estimate)" label.
 - Ramses facts re-checked against ESA (23 Sep 2026); no delay reported.
-- Title Case chapter titles; shared outro pointing to video 003.
+- Title Case chapter titles; end screen with two video slots and a subscribe button (no named next video, no "Outro").
 - Length: 2,474 spoken words, 62 scenes, 15 chapters. At the 001 pacing this
   comes to about 18 minutes (001: 2,572 words, 58 scenes = 18.2 min).

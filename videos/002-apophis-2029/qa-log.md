@@ -45,3 +45,37 @@ Rendered all 15 chapters (.qa/002/r4), 6 flags (all counter digits, fine). Every
 
 ## Round 3 (21 Dec 2026, chapters 2, 9, 12 on main 3fbcb08)
 Rendered .qa/002/r5 and r6. 1 flag (S41 counter digits, fine). S11, S43 and S53 fixes confirmed on the sheets. Thumbnails re-rendered and checked.
+
+## Round 4 (24 Dec 2026, rework against the user's review of video 001)
+New cloud draft narration (19.8 min, normal Edge TTS voice, no enhancement). All 15 chapters rendered (.qa/002/r8)
+and every contact sheet checked scene by scene against the 001 review: text near edges, text hidden behind
+objects, panels moving with text, unclear "blob" icons, uneven spacing, sudden darkening at hand-overs, cut-off
+cast, anything in the bottom-right corner (the logo watermark goes there), "Outro" or a named next video.
+- Channel name is now Edge of Why; chapter 1 is "Friday the 13th", chapter 15 "Look Up" (no "Outro").
+- Music: one seamless bed ('journey') for the whole video, 4 s fade in, 9 s fade out (no restart per chapter).
+- S04/S05: new Apep serpent (body follows a path and coils round the Egyptian sun, then shrinks into the rock in
+  the pause before S05). The old sun glow was a hard grey disc; now a soft gradient.
+- S10 to S12: Ollie's head no longer cut off at the Moon rung; rung labels clear of the platform; Ollie walks
+  away from the labels.
+- S14: grey glare blob replaced by a pulsing dashed ring; "Lost" and "Where Next?" moved below the field.
+- S15: map no longer covers the cast's heads. S16/S17: "somewhere in here" label appears on its words and
+  carries over; the hurricane is now a real spiral storm (x002_hurricane), not the shared swirl.
+- S21/S22: odds counter stays in one place (no vanish and reappear).
+- S24/S26/S27: plates and card moved off the cast; Earth and the risk tube are on stage while the bar fills; S27
+  opens with Earth outside the tube before the stamps.
+- S30: "A Tiny Window Near Earth" no longer under the path; the bent path now curls into the keyhole.
+- S35: "Invisible Infrared Light" no longer on Reggie. S37: drift curve starts drawing on "sounds like nothing".
+- S40: Bo and Ollie pop up in place instead of walking through Kiki (new walk-in check in make_scenes.py).
+- S41: "estimate" badge after the number. S43: meteor flash no longer covers the headings.
+- S45: calendar moved off the corner chapter label. S48: "busy belt" label no longer on Earth; the rock no
+  longer crosses the myth stamp.
+- S49: grey circles replaced by drifting clouds (x002_cloud); "prediction" badge off the source line.
+- S50/S51: tide inset stays into S51 (was on screen for 1.5 s); "Won't Break Apart" no longer on the rock.
+- S53: "No Room to Be Late" moved up from the bottom edge. S55: "About 5 m" off the craft.
+- S56/S57: cards clear of the name tag; telescope arrives on "notice".
+- S61: "A Mountain From the Birth of the Solar System" no longer over the Big Dipper.
+- S62: end screen with two video frames on the right (640x360 at 1390,335 and 1390,755) and a 300 px subscribe
+  circle on the left (460,560), 12 s silent tail. No "next video" name.
+- Cast moved out of the bottom-right corner in S21 to S26, S39, S42, S50, S51, S60. make_scenes.py now slides
+  text inside a 110 px margin and warns about text in the corner or a walk-in through another cast member.
+- Flags: S22 counter (moved, fixed), S36/S41 counter digits (by design).
