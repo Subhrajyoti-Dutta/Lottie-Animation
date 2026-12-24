@@ -112,7 +112,7 @@ check a sha256 after writing).
    re-runs make_scenes.py on the release timing, type-checks, renders
    1080p60 per chapter, joins, measures loudness, copies the .srt, commits
    locally, and writes a report. Output folder:
-   `out/NNN/final-v1/` (next free version if it exists). Read the report;
+   `out/NNN/vK/` (the next plain version number: v1, v2, v3; never "final-v1"). Read the report;
    fix and re-request if anything is off.
 8. Upload kit in `videos/NNN-name/UPLOAD.md`: 3 to 5 title options with a
    pick, description with chapter timestamps (from the release timing.json),

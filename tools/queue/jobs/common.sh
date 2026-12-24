@@ -27,7 +27,8 @@ json.dump(d, open(path, 'w'), indent=1)
 PY
 }
 # next free version folder: out/NNN/<prefix>-vK
-next_version() { local base="$1" prefix="$2" k=1; while [ -e "$base/$prefix-v$k" ]; do k=$((k+1)); done; echo "$base/$prefix-v$k"; }
+# Versions are always plain v1, v2, v3 ... (user rule, 2026-12-24): next_version out/NNN -> out/NNN/vK
+next_version() { local base="$1" k=1; while [ -e "$base/v$k" ]; do k=$((k+1)); done; echo "$base/v$k"; }
 # composition ids of the active video matching a regex
 comps() { npx remotion compositions src/index.ts --quiet 2>/dev/null | tail -1 | tr ' ' '\n' | grep -E "$1" || true; }
 select_video() { bash tools/video/select.sh "$1" || die "select.sh $1 failed"; }

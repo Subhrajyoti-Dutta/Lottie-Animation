@@ -17,7 +17,7 @@ Last update: 2026-12-21 15:15 UTC
    - selftest, fetch-images, (setup-enhance if `narrate --check-enhance` fails), speedtest8k 001
    - final + thumbs for: 003, 002, 010, 006, 004, 014, 005, 015, 013, 009, 012, 007, 008, 011
    - then render8k one video at a time while at least 10 GB stays free (user's choice: 1080p60 for all first).
-5. Each final writes `out/NNN/final-vK/<slug>-1080p60.mp4`, `.srt`, `chapters.txt` (YouTube chapter times),
+5. Each final writes `out/NNN/vK/<slug>-1080p60.mp4` (next plain version number; only the newest two versions are kept, see tools/outputs/prune.py), `.srt`, `chapters.txt` (YouTube chapter times),
    QA sheets every 30 s. Update each UPLOAD.md chapter list from chapters.txt (008: `python3 videos/008-*/chapters.py`).
 
 ## Listen-checks for the release narration (names and words flagged by the video threads)

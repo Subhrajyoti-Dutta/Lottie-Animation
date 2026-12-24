@@ -6,7 +6,7 @@
 SLUG="$(basename "$VDIR")"
 # newest final folder that holds a finished 1080p60 file (the queue's, or one made by another session)
 F1=""
-for d in $(ls -d out/$VID/final-v* 2>/dev/null | sort -rV); do
+for d in $(ls -d out/$VID/v[0-9]* 2>/dev/null | sort -rV); do
   f="$(ls "$d"/*1080p60*.mp4 2>/dev/null | grep -v '\.part' | head -1)"
   if [ -n "$f" ] && { [ -f "$d/.complete" ] || [ ! -f "$d/.queue-made" ]; }; then F1="$f"; OUT="$d"; break; fi
 done

@@ -10,8 +10,8 @@ S="$VDIR/narration/script.md"; N="$VDIR/narration/script.narration"
 SLUG="$(basename "$VDIR")"
 # reuse an unfinished final folder that the queue made (resume), else the next free version.
 # Folders made by anyone else (no .queue-made) are never touched.
-OUT="$(ls -d out/$VID/final-v* 2>/dev/null | sort -V | while read d; do [ -f "$d/.queue-made" ] && [ ! -f "$d/.complete" ] && echo "$d"; done | head -1)"
-[ -n "$OUT" ] || { OUT="$(next_version "out/$VID" final)"; mkdir -p "$OUT"; touch "$OUT/.queue-made"; }
+OUT="$(ls -d out/$VID/v[0-9]* 2>/dev/null | sort -V | while read d; do [ -f "$d/.queue-made" ] && [ ! -f "$d/.complete" ] && echo "$d"; done | head -1)"
+[ -n "$OUT" ] || { OUT="$(next_version "out/$VID")"; mkdir -p "$OUT"; touch "$OUT/.queue-made"; }
 mkdir -p "$OUT/parts" "$OUT/qa"; log "Output folder $OUT"
 result out="$OUT"
 
