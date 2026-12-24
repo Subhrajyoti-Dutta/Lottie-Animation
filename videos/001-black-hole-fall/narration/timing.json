@@ -4,7 +4,7 @@
   "mode": "draft",
   "time_unit": "seconds",
   "note": "Times are on the final audio timeline (same for every output file).",
-  "duration": 1114.475,
+  "duration": 1114.82,
   "sample_rate": 48000,
   "audio": {
     "narration": "narration.wav",
@@ -45,31 +45,31 @@
       "index": 5,
       "title": "6. Stella's Story",
       "start": 653.89,
-      "end": 830.47
+      "end": 830.815
     },
     {
       "index": 6,
       "title": "7. Where Physics Breaks",
-      "start": 834.97,
-      "end": 892.265
+      "start": 835.315,
+      "end": 892.61
     },
     {
       "index": 7,
       "title": "8. The Unsolved Mystery",
-      "start": 896.765,
-      "end": 1016.7
+      "start": 897.11,
+      "end": 1017.045
     },
     {
       "index": 8,
       "title": "9. Both Stories Are True",
-      "start": 1021.2,
-      "end": 1078.73
+      "start": 1021.545,
+      "end": 1079.075
     },
     {
       "index": 9,
       "title": "10. Keep Asking",
-      "start": 1083.23,
-      "end": 1100.975
+      "start": 1083.575,
+      "end": 1101.32
     }
   ],
   "paragraphs": [
@@ -1651,7 +1651,7 @@
       "heading": false,
       "text": "And here is one more myth to clear up. Some people say that as you fall in, you would look back and see the whole future of the universe flash before your eyes. Billions of years in a second. Something like that does happen to someone who hovers just above the edge, with powerful rockets holding them in place. Their time runs so slowly that the world outside seems to race ahead, like a video on fast-forward. But Stella is not hovering. She is falling freely, and she crosses the edge quickly. Light from the far future can't catch up with her. She can still see the stars behind her, bent and warped, but not the end of time.",
       "start": 789.555,
-      "end": 830.47,
+      "end": 830.815,
       "sentences": [
         {
           "index": 0,
@@ -1698,14 +1698,14 @@
         {
           "index": 7,
           "text": "Light from the far future can't catch up with her.",
-          "start": 822.207,
-          "end": 824.884
+          "start": 822.202,
+          "end": 825.231
         },
         {
           "index": 8,
           "text": "She can still see the stars behind her, bent and warped, but not the end of time.",
-          "start": 825.5,
-          "end": 830.44
+          "start": 825.848,
+          "end": 830.785
         }
       ]
     },
@@ -1715,32 +1715,32 @@
       "scene": "S45",
       "heading": false,
       "text": "So what is at the very centre? At the centre of a black hole, the equations say gravity becomes infinite. Everything is crushed into a single point with no size at all. Physicists call this the singularity.",
-      "start": 834.97,
-      "end": 849.185,
+      "start": 835.315,
+      "end": 849.53,
       "sentences": [
         {
           "index": 0,
           "text": "So what is at the very centre?",
-          "start": 834.97,
-          "end": 836.511
+          "start": 835.315,
+          "end": 836.856
         },
         {
           "index": 1,
           "text": "At the centre of a black hole, the equations say gravity becomes infinite.",
-          "start": 837.136,
-          "end": 841.504
+          "start": 837.481,
+          "end": 841.849
         },
         {
           "index": 2,
           "text": "Everything is crushed into a single point with no size at all.",
-          "start": 842.091,
-          "end": 846.149
+          "start": 842.436,
+          "end": 846.494
         },
         {
           "index": 3,
           "text": "Physicists call this the singularity.",
-          "start": 846.751,
-          "end": 849.155
+          "start": 847.096,
+          "end": 849.5
         }
       ]
     },
@@ -1750,20 +1750,20 @@
       "scene": "S46",
       "heading": false,
       "text": "But when an equation gives you \"infinity\", it usually means the equation has stopped working. Not that nature has actually become infinite.",
-      "start": 851.385,
-      "end": 859.765,
+      "start": 851.73,
+      "end": 860.11,
       "sentences": [
         {
           "index": 0,
           "text": "But when an equation gives you \"infinity\", it usually means the equation has stopped working.",
-          "start": 851.385,
-          "end": 856.573
+          "start": 851.73,
+          "end": 856.918
         },
         {
           "index": 1,
           "text": "Not that nature has actually become infinite.",
-          "start": 857.209,
-          "end": 859.735
+          "start": 857.554,
+          "end": 860.08
         }
       ]
     },
@@ -1773,32 +1773,32 @@
       "scene": "S47",
       "heading": false,
       "text": "Scientists at the University of Colorado point out that we won't know what really happens there until we have a full theory of quantum gravity, which we do not have yet. They also note that most real black holes spin. And inside a spinning black hole, a falling object may end up being squashed flat rather than stretched long. Pancake instead of spaghetti.",
-      "start": 861.965,
-      "end": 884.33,
+      "start": 862.31,
+      "end": 884.675,
       "sentences": [
         {
           "index": 0,
           "text": "Scientists at the University of Colorado point out that we won't know what really happens there until we have a full theory of quantum gravity, which we do not have yet.",
-          "start": 861.965,
-          "end": 871.717
+          "start": 862.31,
+          "end": 872.062
         },
         {
           "index": 1,
           "text": "They also note that most real black holes spin.",
-          "start": 872.307,
-          "end": 875.072
+          "start": 872.652,
+          "end": 875.417
         },
         {
           "index": 2,
           "text": "And inside a spinning black hole, a falling object may end up being squashed flat rather than stretched long.",
-          "start": 875.698,
-          "end": 881.919
+          "start": 876.043,
+          "end": 882.264
         },
         {
           "index": 3,
           "text": "Pancake instead of spaghetti.",
-          "start": 882.545,
-          "end": 884.3
+          "start": 882.89,
+          "end": 884.645
         }
       ]
     },
@@ -1808,20 +1808,20 @@
       "scene": "S48",
       "heading": false,
       "text": "So the honest answer to \"what happens at the centre?\" is this: nobody knows. Not yet.",
-      "start": 886.53,
-      "end": 892.265,
+      "start": 886.875,
+      "end": 892.61,
       "sentences": [
         {
           "index": 0,
           "text": "So the honest answer to \"what happens at the centre?\" is this: nobody knows.",
-          "start": 886.53,
-          "end": 891.002
+          "start": 886.875,
+          "end": 891.347
         },
         {
           "index": 1,
           "text": "Not yet.",
-          "start": 891.593,
-          "end": 892.235
+          "start": 891.938,
+          "end": 892.58
         }
       ]
     },
@@ -1831,56 +1831,56 @@
       "scene": "S49",
       "heading": false,
       "text": "And this is where the story gets even stranger. Because physics doesn't just struggle at the centre. It struggles at the edge too. In 1974, Stephen Hawking showed that, thanks to quantum physics, black holes should slowly leak energy, and very slowly shrink. This is called Hawking radiation. For a black hole the mass of the Sun, it would take far longer than the current age of the universe. And it has never been observed. But it creates a big problem.",
-      "start": 896.765,
-      "end": 927.91,
+      "start": 897.11,
+      "end": 928.255,
       "sentences": [
         {
           "index": 0,
           "text": "And this is where the story gets even stranger.",
-          "start": 896.765,
-          "end": 899.252
+          "start": 897.11,
+          "end": 899.597
         },
         {
           "index": 1,
           "text": "Because physics doesn't just struggle at the centre.",
-          "start": 899.877,
-          "end": 902.745
+          "start": 900.222,
+          "end": 903.09
         },
         {
           "index": 2,
           "text": "It struggles at the edge too.",
-          "start": 903.356,
-          "end": 905.121
+          "start": 903.701,
+          "end": 905.466
         },
         {
           "index": 3,
           "text": "In 1974, Stephen Hawking showed that, thanks to quantum physics, black holes should slowly leak energy, and very slowly shrink.",
-          "start": 905.743,
-          "end": 914.757
+          "start": 906.088,
+          "end": 915.102
         },
         {
           "index": 4,
           "text": "This is called Hawking radiation.",
-          "start": 915.364,
-          "end": 917.305
+          "start": 915.709,
+          "end": 917.65
         },
         {
           "index": 5,
           "text": "For a black hole the mass of the Sun, it would take far longer than the current age of the universe.",
-          "start": 917.941,
-          "end": 923.383
+          "start": 918.286,
+          "end": 923.728
         },
         {
           "index": 6,
           "text": "And it has never been observed.",
-          "start": 923.984,
-          "end": 925.646
+          "start": 924.329,
+          "end": 925.991
         },
         {
           "index": 7,
           "text": "But it creates a big problem.",
-          "start": 926.242,
-          "end": 927.88
+          "start": 926.587,
+          "end": 928.225
         }
       ]
     },
@@ -1890,26 +1890,26 @@
       "scene": "S50",
       "heading": false,
       "text": "Quantum physics has a rule: information is never truly destroyed. If you burn a book, the information in it is scrambled into smoke, heat and ash. But in principle, it is still there.",
-      "start": 930.11,
-      "end": 942.34,
+      "start": 930.455,
+      "end": 942.685,
       "sentences": [
         {
           "index": 0,
           "text": "Quantum physics has a rule: information is never truly destroyed.",
-          "start": 930.11,
-          "end": 934.092
+          "start": 930.455,
+          "end": 934.437
         },
         {
           "index": 1,
           "text": "If you burn a book, the information in it is scrambled into smoke, heat and ash.",
-          "start": 934.733,
-          "end": 939.806
+          "start": 935.078,
+          "end": 940.151
         },
         {
           "index": 2,
           "text": "But in principle, it is still there.",
-          "start": 940.428,
-          "end": 942.31
+          "start": 940.773,
+          "end": 942.655
         }
       ]
     },
@@ -1919,32 +1919,32 @@
       "scene": "S51",
       "heading": false,
       "text": "So what happens to the information about Stella, when the black hole finally evaporates? If it is lost, quantum physics is broken. If it escapes, how did it get out? This is the black hole information paradox, and it is still unsolved.",
-      "start": 944.54,
-      "end": 959.78,
+      "start": 944.885,
+      "end": 960.125,
       "sentences": [
         {
           "index": 0,
           "text": "So what happens to the information about Stella, when the black hole finally evaporates?",
-          "start": 944.54,
-          "end": 949.272
+          "start": 944.885,
+          "end": 949.617
         },
         {
           "index": 1,
           "text": "If it is lost, quantum physics is broken.",
-          "start": 949.888,
-          "end": 952.682
+          "start": 950.233,
+          "end": 953.027
         },
         {
           "index": 2,
           "text": "If it escapes, how did it get out?",
-          "start": 953.318,
-          "end": 955.024
+          "start": 953.663,
+          "end": 955.369
         },
         {
           "index": 3,
           "text": "This is the black hole information paradox, and it is still unsolved.",
-          "start": 955.601,
-          "end": 959.75
+          "start": 955.946,
+          "end": 960.095
         }
       ]
     },
@@ -1954,56 +1954,56 @@
       "scene": "S52",
       "heading": false,
       "text": "In 2012, a group of four physicists followed this puzzle to a shocking possibility. Maybe the event horizon is not smooth after all. Maybe, at least for old black holes, it is surrounded by a wall of high-energy particles that would burn anything that touched it. They called it a firewall. If they are right, Stella would not cross the horizon peacefully. She would be destroyed the instant she reached it. But that would break Einstein's theory, which says that a falling person should notice nothing special at the horizon. Many physicists find the firewall hard to believe, but more than a decade later, there is still no agreed answer.",
-      "start": 961.98,
-      "end": 1003.66,
+      "start": 962.325,
+      "end": 1004.005,
       "sentences": [
         {
           "index": 0,
           "text": "In 2012, a group of four physicists followed this puzzle to a shocking possibility.",
-          "start": 961.98,
-          "end": 967.938
+          "start": 962.325,
+          "end": 968.283
         },
         {
           "index": 1,
           "text": "Maybe the event horizon is not smooth after all.",
-          "start": 968.568,
-          "end": 971.715
+          "start": 968.913,
+          "end": 972.06
         },
         {
           "index": 2,
           "text": "Maybe, at least for old black holes, it is surrounded by a wall of high-energy particles that would burn anything that touched it.",
-          "start": 972.331,
-          "end": 979.611
+          "start": 972.676,
+          "end": 979.956
         },
         {
           "index": 3,
           "text": "They called it a firewall.",
-          "start": 980.202,
-          "end": 981.541
+          "start": 980.547,
+          "end": 981.886
         },
         {
           "index": 4,
           "text": "If they are right, Stella would not cross the horizon peacefully.",
-          "start": 982.152,
-          "end": 985.873
+          "start": 982.497,
+          "end": 986.218
         },
         {
           "index": 5,
           "text": "She would be destroyed the instant she reached it.",
-          "start": 986.484,
-          "end": 988.837
+          "start": 986.829,
+          "end": 989.182
         },
         {
           "index": 6,
           "text": "But that would break Einstein's theory, which says that a falling person should notice nothing special at the horizon.",
-          "start": 989.434,
-          "end": 996.051
+          "start": 989.779,
+          "end": 996.396
         },
         {
           "index": 7,
           "text": "Many physicists find the firewall hard to believe, but more than a decade later, there is still no agreed answer.",
-          "start": 996.668,
-          "end": 1003.63
+          "start": 997.013,
+          "end": 1003.975
         }
       ]
     },
@@ -2013,26 +2013,26 @@
       "scene": "S53",
       "heading": false,
       "text": "Important: the firewall is an idea, not a discovery. Nobody has ever seen one. It is one of several possible answers to a puzzle that nobody has solved yet.",
-      "start": 1005.86,
-      "end": 1016.7,
+      "start": 1006.205,
+      "end": 1017.045,
       "sentences": [
         {
           "index": 0,
           "text": "Important: the firewall is an idea, not a discovery.",
-          "start": 1005.86,
-          "end": 1009.303
+          "start": 1006.205,
+          "end": 1009.648
         },
         {
           "index": 1,
           "text": "Nobody has ever seen one.",
-          "start": 1009.928,
-          "end": 1011.516
+          "start": 1010.273,
+          "end": 1011.861
         },
         {
           "index": 2,
           "text": "It is one of several possible answers to a puzzle that nobody has solved yet.",
-          "start": 1012.153,
-          "end": 1016.67
+          "start": 1012.498,
+          "end": 1017.015
         }
       ]
     },
@@ -2042,50 +2042,50 @@
       "scene": "S54",
       "heading": false,
       "text": "So let's put Stella's story back together. She chose the giant black hole, so she reached the edge in one piece. To Bo, she slowed down, turned red, and faded away before she ever crossed. To Stella, she crossed without noticing, and then had seconds, or even hours, depending on the black hole, before the end. And both stories are true. That's not a trick. That's what Einstein's theory of gravity really says: time and space depend on where you are.",
-      "start": 1021.2,
-      "end": 1052.28,
+      "start": 1021.545,
+      "end": 1052.625,
       "sentences": [
         {
           "index": 0,
           "text": "So let's put Stella's story back together.",
-          "start": 1021.2,
-          "end": 1023.491
+          "start": 1021.545,
+          "end": 1023.836
         },
         {
           "index": 1,
           "text": "She chose the giant black hole, so she reached the edge in one piece.",
-          "start": 1024.106,
-          "end": 1028.43
+          "start": 1024.451,
+          "end": 1028.775
         },
         {
           "index": 2,
           "text": "To Bo, she slowed down, turned red, and faded away before she ever crossed.",
-          "start": 1029.026,
-          "end": 1034.071
+          "start": 1029.371,
+          "end": 1034.416
         },
         {
           "index": 3,
           "text": "To Stella, she crossed without noticing, and then had seconds, or even hours, depending on the black hole, before the end.",
-          "start": 1034.662,
-          "end": 1042.03
+          "start": 1035.007,
+          "end": 1042.375
         },
         {
           "index": 4,
           "text": "And both stories are true.",
-          "start": 1042.646,
-          "end": 1044.234
+          "start": 1042.991,
+          "end": 1044.579
         },
         {
           "index": 5,
           "text": "That's not a trick.",
-          "start": 1044.851,
-          "end": 1045.851
+          "start": 1045.196,
+          "end": 1046.196
         },
         {
           "index": 6,
           "text": "That's what Einstein's theory of gravity really says: time and space depend on where you are.",
-          "start": 1046.472,
-          "end": 1052.25
+          "start": 1046.817,
+          "end": 1052.595
         }
       ]
     },
@@ -2095,20 +2095,20 @@
       "scene": "S55",
       "heading": false,
       "text": "But at the very centre, and maybe even at the edge, our two best theories of nature, Einstein's gravity and quantum physics, stop agreeing with each other. A black hole is one of the few places in the universe where we know for sure that our physics is unfinished.",
-      "start": 1054.48,
-      "end": 1070.835,
+      "start": 1054.825,
+      "end": 1071.18,
       "sentences": [
         {
           "index": 0,
           "text": "But at the very centre, and maybe even at the edge, our two best theories of nature, Einstein's gravity and quantum physics, stop agreeing with each other.",
-          "start": 1054.48,
-          "end": 1063.992
+          "start": 1054.825,
+          "end": 1064.337
         },
         {
           "index": 1,
           "text": "A black hole is one of the few places in the universe where we know for sure that our physics is unfinished.",
-          "start": 1064.612,
-          "end": 1070.805
+          "start": 1064.957,
+          "end": 1071.15
         }
       ]
     },
@@ -2118,20 +2118,20 @@
       "scene": "S56",
       "heading": false,
       "text": "And the only way to find out for sure would be to jump in. With no way to ever send the answer back.",
-      "start": 1073.035,
-      "end": 1078.73,
+      "start": 1073.38,
+      "end": 1079.075,
       "sentences": [
         {
           "index": 0,
           "text": "And the only way to find out for sure would be to jump in.",
-          "start": 1073.035,
-          "end": 1075.993
+          "start": 1073.38,
+          "end": 1076.338
         },
         {
           "index": 1,
           "text": "With no way to ever send the answer back.",
-          "start": 1076.633,
-          "end": 1078.7
+          "start": 1076.978,
+          "end": 1079.045
         }
       ]
     },
@@ -2141,26 +2141,26 @@
       "scene": "S57",
       "heading": false,
       "text": "Don't worry about Stella. She is a cartoon. She is fine.",
-      "start": 1083.23,
-      "end": 1087.855,
+      "start": 1083.575,
+      "end": 1088.2,
       "sentences": [
         {
           "index": 0,
           "text": "Don't worry about Stella.",
-          "start": 1083.23,
-          "end": 1084.394
+          "start": 1083.575,
+          "end": 1084.739
         },
         {
           "index": 1,
           "text": "She is a cartoon.",
-          "start": 1085.024,
-          "end": 1086.2
+          "start": 1085.369,
+          "end": 1086.545
         },
         {
           "index": 2,
           "text": "She is fine.",
-          "start": 1086.837,
-          "end": 1087.825
+          "start": 1087.182,
+          "end": 1088.17
         }
       ]
     },
@@ -2170,26 +2170,26 @@
       "scene": "S58",
       "heading": false,
       "text": "If you enjoyed this, there are more big questions waiting for you in the other videos on this channel. Subscribe so you don't miss the next one. And keep asking the big questions.",
-      "start": 1090.055,
-      "end": 1100.975,
+      "start": 1090.4,
+      "end": 1101.32,
       "sentences": [
         {
           "index": 0,
           "text": "If you enjoyed this, there are more big questions waiting for you in the other videos on this channel.",
-          "start": 1090.055,
-          "end": 1095.302
+          "start": 1090.4,
+          "end": 1095.647
         },
         {
           "index": 1,
           "text": "Subscribe so you don't miss the next one.",
-          "start": 1095.922,
-          "end": 1098.246
+          "start": 1096.267,
+          "end": 1098.591
         },
         {
           "index": 2,
           "text": "And keep asking the big questions.",
-          "start": 1098.877,
-          "end": 1100.945
+          "start": 1099.222,
+          "end": 1101.29
         }
       ]
     }
