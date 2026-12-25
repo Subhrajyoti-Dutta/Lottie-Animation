@@ -347,6 +347,18 @@ def carry_jumps(a, b):
     return out
 
 
+def late_carry(a, b):
+    """Something that arrives in the last moments of scene a and is still there in scene b has no time to ease in: it pops."""
+    w = WIN[a['id']]; n = max(1, w['len'] - w['start_at']); out = []
+    for ea in a['els']:
+        left = (1 - at_of(ea)) * n
+        if left >= 15 or (ea.get('until') or 1) < 1: continue
+        for eb in b['els']:
+            if at_of(eb) <= 0.01 and eb['t'] == ea['t'] and all(_edge(ea.get(k), True) == _edge(eb.get(k), False) for k in ('x', 'y', 's', 'who', 'k')):
+                out.append(f"carry POP {a['id']} -> {b['id']}: {ea['t']} {str(ea.get('s') or ea.get('who') or '')[:40]} arrives {left:.0f} frames before the scene ends"); break
+    return out
+
+
 def finish(expect=None, out_name='scenes.json'):
     """Apply the automatic direction and write scenes.json next to make_scenes.py."""
     ids = [s['id'] for s in S]
@@ -382,6 +394,7 @@ def finish(expect=None, out_name='scenes.json'):
     for a, b in zip(S, S[1:]):
         if a['id'] in WIN and b['id'] in WIN and not WIN[b['id']]['first']:
             for m in carry_jumps(a, b): print(m)
+            for m in late_carry(a, b): print(m)
     out = os.path.join(VDIR, out_name)
     json.dump(S, open(out, 'w'), indent=1)
     print('wrote', len(S), 'scenes to', out)

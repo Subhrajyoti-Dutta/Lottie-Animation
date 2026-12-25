@@ -421,7 +421,7 @@ scene('S26', [
     dict(t='x002_tube', x=240, y=560, L=1380, w=[[0, 280], [T('tube shrank', -0.2), 280], [T('tube shrank', 1.2), 140]],
          off=[[0, 0], [T('Earth fell', -0.4), 0], [T('Earth fell', 1.4), -240]], at=0, enter='fade'),
     earth(1340, 560, 70, at=0, enter='fade'),
-    tx('Earth Is Outside', 1340, 680, 56, 'aqua', at=T('Earth fell', 1.4)),
+    tx('Earth Is Outside', 1340, 680, 56, 'aqua', at=T('Earth fell', 0.2)),
     ch('stella', 1560, 940, 240, [[0, 'happy'], [T('Earth fell'), 'excited']]),
     ch('bo', 160, 940, 240, [[0, 'happy'], [T('sharper'), 'thinking'], [T('Earth fell'), 'excited']]),
 ], bg='space')
