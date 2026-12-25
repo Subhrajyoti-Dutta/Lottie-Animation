@@ -2,234 +2,224 @@
 
 ---
 
-## 1. Hook
+## 1. Hello, Aliens!
 
 [scene S01]
-On the 16th of November, 1974, humans sent a message to aliens.
+In 1974, humans sent a letter to aliens. A real one!
 
 [scene S02]
-It lasted less than three minutes. Inside it was a drawing of a human, the chemistry of our DNA, a map of our solar system, and a picture of the machine that sent it.
+It had a drawing of a person in it. A map of where we live. Even the recipe for life!
 
 [scene S03]
-At the ceremony, the message was turned into sound and played through speakers. And when it started, much of the audience stood up and walked out.
+They played it at a big party, as a sound. And when it started, many of the guests stood up and walked out!
 
 [scene S04]
-Not in protest. They walked out of the tent to stare up at the giant telescope that was firing it into space.
+But they weren't angry. They went outside to stare at the giant telescope that was sending it into space.
 
 [scene S05]
-That message is still flying. Right now, it is about fifty-two light-years from Earth. It is heading for a target that will have moved by the time it arrives. And at least three of the facts inside it are now wrong.
+That letter is still flying, right now! And some of what it says is already wrong.
 
 [scene S06]
-So what did we actually say? Who decided? What did we get wrong? And has anyone ever answered? Let's open humanity's most famous message to the stars, and read it line by line.
+So, what did we tell the aliens? What did we get wrong? And has anybody ever answered? Let's open the letter!
 
-## 2. The Biggest Ear on Earth
+## 2. The Giant Ear
 
 [scene S07]
-To understand the message, start with the machine. In the hills of Puerto Rico, inside a natural sinkhole, scientists built a radio dish three hundred and five metres wide. That's about a thousand feet.
+This is Arecibo, on the island of Puerto Rico. A radio telescope so big, they built it inside a hole in the hills!
 
 [scene S08]
-For about half a century, it was the largest single-dish radio telescope on the planet. It was called Arecibo.
+For about fifty years, no single dish on Earth was bigger. You could fit whole football fields inside!
 
 [scene S09]
-Meet Bo. Today, Bo works at Arecibo, and most of the time his job is to listen. Arecibo measured the spin of Mercury, found early evidence for neutron stars, and bounced radar off asteroids.
+Meet Bo! He works here. And most days, his job is to listen. To planets, to asteroids, to dead stars that tick like clocks.
 
 [scene S10]
-But in 1974, the telescope got a big upgrade, including a powerful new radar transmitter. And to celebrate, the team decided to use it to send a message to the stars.
+But in 1974, the telescope got a powerful new radio transmitter. So now, it could shout!
 
 [scene S11]
-Let's be honest about why. The Cornell astronomer Donald Campbell later called it "strictly a symbolic event, to show that we could do it." A demonstration of power, not a real attempt at conversation.
+And how do you show off the loudest voice on Earth? You say hello to the stars!
 
 [scene S12]
-And it was powerful. The signal left at four hundred and fifty kilowatts, focused by that enormous dish into one narrow beam.
+And for almost three minutes, on that one radio channel, Earth outshone the Sun. Millions of times over!
+
+## 3. A Letter to a Stranger
 
 [scene S13]
-Frank Drake, the astronomer who led the design, told the guests that for those few minutes, at that one radio frequency, Earth would shine about ten million times brighter than the Sun.
+But what do you write? They don't know your words. They don't know your letters. They may not even have eyes!
 
 [scene S14]
-For under three minutes, our planet became a radio lighthouse. Pointed in one direction. Saying one thing. The question is: what?
-
-## 3. How to Write to Aliens
+This is Ollie. Today, he's playing Frank Drake, the astronomer who wrote most of the letter.
 
 [scene S15]
-Imagine you have to write a letter to someone you will never meet. You don't know their language. You don't know their alphabet. You don't even know if they have eyes.
+And he had an idea. Anybody who can build a radio telescope can count!
 
 [scene S16]
-Meet Ollie. Today, Ollie is playing Frank Drake. And Drake's bet was maths. Anyone who can build a radio telescope can count. And anyone who can count will sooner or later find prime numbers.
+So he wrote the whole letter with just two signs. Ones and zeros. On, and off.
 
 [scene S17]
-He had tested this idea before. In 1961, Drake mailed a puzzle made of ones and zeros to other scientists. Only one of them cracked it: an engineer called Bernard Oliver.
+Now meet the aliens! Kiki and Tess. They catch a long, long string of beeps. And they count them.
 
 [scene S18]
-And Oliver reportedly answered with his own coded picture. A martini glass, with an olive.
+And that number has a secret. There are only two ways to stack all those beeps into a neat rectangle.
 
 [scene S19]
-In 1974, Drake built a new puzzle, with help from students and colleagues, including the famous astronomer Carl Sagan.
+Tess tries the wide one. Hmm. Just a mess! Kiki tries the tall one. And look! A picture!
 
 [scene S20]
-Here's the trick. The message was exactly one thousand, six hundred and seventy-nine bits long. A bit is just a one or a zero. And the only way to make that number by multiplying smaller whole numbers is 23 times 73. Both are prime numbers.
+And here's the funny part. The whole letter is tiny. It would fit in about two text messages!
+
+## 4. Open the Letter
 
 [scene S21]
-So if you're an alien counting the pulses, there are only two ways to stack them into a rectangle. Kiki and Tess are playing the aliens. Tess tries seventy-three across. Noise. Kiki tries twenty-three across. And a picture appears.
+So let's read it, from top to bottom! The colours were added later, by the way. They just make it easier to see.
 
 [scene S22]
-The bits were sent by switching between two very slightly different radio frequencies, ten bits every second.
+First, the numbers, from one to ten. That's how we count. Everything else is built on that!
 
 [scene S23]
-And here's the surprise. All that power carried about two hundred and ten bytes. An old-style text message holds one hundred and forty. So humanity's great hello was about one and a half text messages.
-
-## 4. Reading the Message
+Next, five little numbers. They stand for five kinds of atoms. And those five atoms build something amazing.
 
 [scene S24]
-The colourful version you might have seen online was coloured in later. The real message was just on and off. Let's read it the way Kiki and Tess would, from top to bottom, in seven parts.
+DNA! The recipe for every living thing on Earth. The letter lists all its pieces, one by one.
 
 [scene S25]
-Part one: counting. At the very top are the numbers one to ten, written in binary. Eight, nine and ten are too big for one column, so they spill into a second one. This is how we count.
+And there it is! The famous twisted ladder.
+
+## 5. This Is Us
 
 [scene S26]
-Part two: the atoms of life. Next come five numbers: one, six, seven, eight and fifteen. Those are atomic numbers: hydrogen, carbon, nitrogen, oxygen and phosphorus. The five elements that DNA is made of.
+And right under the ladder? That's you! Well, a very blocky you.
 
 [scene S27]
-Part three: the recipe. Below that are twelve chemical formulas, written with those five elements. Together they describe the pieces of DNA: the sugar, the phosphate, and the four letters of the genetic code.
+Next to the person is a number. That's how many of us there were back then. A bit more than four billion.
 
 [scene S28]
-Part four: the double helix. Down its centre runs a long number, about four point three billion. That was the 1974 estimate for how many letter pairs are in human DNA. Remember that number.
+But how do you tell an alien how tall we are? They've never seen a ruler!
 
 [scene S29]
-Part five: us. Below the helix stands a little figure. That's a human. To its right is another huge number: about four point two nine billion, the number of people on Earth in 1974.
+So the letter uses itself! Every radio wave has a length. This one was a little shorter than your phone. Stack fourteen of them, and you get one grown-up human.
 
 [scene S30]
-To its left is a much smaller number: fourteen. Fourteen what? Not metres or feet. Aliens wouldn't know those. The unit is the radio wave that carried the message, about twelve point six centimetres long. Fourteen of them make about one point seven six metres: the average height of an American man at the time.
+Below that is our address. The Sun, and nine planets. And one of them is lifted up, right to the person's feet. We live here!
 
 [scene S31]
-The message uses its own signal as a ruler. If you received it, you would already be holding the measuring tape.
+And at the very bottom, the telescope itself. It's signed!
+
+## 6. Oops!
 
 [scene S32]
-Part six: our address. One big dot, then nine smaller ones: the Sun and its planets. The third one is lifted up, so it touches the human. This is where we live.
+It's a beautiful letter. But today, some of it is wrong.
 
 [scene S33]
-Part seven: the sender. At the bottom is a curved bowl: the Arecibo telescope itself. Below it is its width, measured in waves again. About three hundred and six metres.
+Nine planets? Not anymore! In 2006, Pluto was moved to a new group. Sorry, Pluto!
 
 [scene S34]
-For one small picture, that's impressive. But it's not perfect.
-
-## 5. What We Got Wrong
+Four billion people? Now we're more than eight billion! The aliens would only expect half of us.
 
 [scene S35]
-The message is more than fifty years old, and some of it has aged badly. Remember that DNA number? Today, after the Human Genome Project, we know the real figure is about three billion, not four point three.
+Even the DNA number was off. In 1974, nobody had read the whole thing yet. So it was a best guess, and it was too big.
 
 [scene S36]
-The message proudly shows nine planets. But in 2006, astronomers moved Pluto into a new group: dwarf planet. So any alien who reads it gets a planet count that Earth no longer uses.
+And one more thing. If the aliens hold the picture the wrong way round, we look very strange!
+
+## 7. Did They Answer?
 
 [scene S37]
-And the population. The message says about four point three billion humans. In 2022, the United Nations announced that we had passed eight billion. The message now counts only about half of us.
+Now jump to 2001. A field of wheat in England, right next to a radio telescope. And one morning, a giant picture is lying in it!
 
 [scene S38]
-Some choices were just guesses, too. Which frequency means one? Which way do you read the picture? An alien has to guess the same way, or the message turns into nonsense.
+It looks just like our letter. But somebody has changed it! The person has a huge head. And the DNA is different.
 
 [scene S39]
-Then, in August 2001, people thought aliens had replied. A giant pattern appeared in a wheat field in England, next to a radio telescope called Chilbolton. It looked almost exactly like the Arecibo message.
+Had the aliens written back? People went wild!
 
 [scene S40]
-But it had been changed. The elements now included silicon. The DNA was different. The human had a big head. And the telescope was replaced by a crop circle.
+But think about it. You can cross the whole galaxy. And you answer by flattening somebody's wheat?
 
 [scene S41]
-It was almost certainly made by humans. The SETI Institute, which searches for alien signals, called an alien origin "highly improbable". If you could cross light-years of space, would you answer by flattening some wheat?
+Almost certainly, it was people having fun. So, no. Nobody has answered yet.
 
-## 6. Where Is It Going?
+## 8. Where Is It Now?
 
 [scene S42]
-So where did we send it? The target was a star cluster called Messier 13, or M13: a tight ball of more than a hundred thousand stars. More stars in one small patch of sky means more chances that someone is listening.
+So where is the letter going? To a giant ball of stars. More than a hundred thousand of them, packed together!
 
 [scene S43]
-M13 is about twenty-five thousand light-years away. So the message needs about twenty-five thousand years to get there, and any reply another twenty-five thousand to come back. Fifty thousand years, for one hello and one hi.
+But it's far. So far that even at the speed of light, the trip takes about twenty-five thousand years!
 
 [scene S44]
-And there's a bigger problem. M13 is orbiting the centre of our galaxy, just like the Sun is. By the time the signal gets there, the cluster will have moved.
+Then somebody has to say hi back. That's another twenty-five thousand years. The slowest chat ever!
 
 [scene S45]
-How much will we miss by? Astronomers don't agree. Some say the signal will still reach the middle of the cluster. Others say most of its stars will have drifted out of the beam.
+And there's a problem. The ball of stars is moving! When the letter gets there, a lot of those stars may be somewhere else.
 
 [scene S46]
-Right now, the message is about fifty-two light-years out, and it hasn't passed a single star. According to National Geographic, the first star in its path is about three hundred and ninety-five light-years away. Roughly three hundred and forty more years.
+And after more than fifty years? It hasn't even reached its first star. That will take a few hundred years more.
+
+## 9. Should We Be Shouting?
 
 [scene S47]
-And even if it reaches someone, could they hear it? A 2025 study asked: if aliens had exactly our technology, how far away could they detect Earth?
+And not everybody was happy! Meet Reggie. He's playing Martin Ryle, one of the top astronomers in Britain.
 
 [scene S48]
-Our mobile phone signals fade into the noise within about four light-years. The loudest thing we do is planetary radar, like Arecibo's beam. That could be spotted from about twelve thousand light-years.
+He's said to have warned that the aliens might be mean. Or hungry!
 
 [scene S49]
-But M13 is twice as far. And the study assumed the listener watched for a full hour. Our message lasted under three minutes. So whoever reads it would need a radio ear far better than ours, pointed the right way, at exactly the right moment.
-
-## 7. Should We Be Shouting?
+Many years later, Stephen Hawking worried too. If strangers with better ships show up, it doesn't always end well.
 
 [scene S50]
-Not everyone was happy about the message. Meet Reggie. Today, Reggie is playing the worriers. Days after it was sent, Britain's Astronomer Royal, Sir Martin Ryle, reportedly warned that aliens might be "malevolent or hungry", and asked for future messages to be banned.
+Others say: relax! Our radars have been leaking into space for years. And one short hello won't change much.
 
 [scene S51]
-In the journal Nature, the expert Tony Lawton called it "a very nasty precedent". Now any country could send any signal, anywhere. "A little warning," he said, "a little consultation, would have been better."
+So who's right? Nobody knows. Because nobody knows who's out there!
+
+## 10. Songs, Texts and Snacks
 
 [scene S52]
-Decades later, the physicist Stephen Hawking made the same fear famous. In 2010 he said that if aliens visit us, "the outcome would be much as when Columbus landed in America, which didn't turn out well for the Native Americans."
+But did we stop? Of course not! In 2008, NASA sent a Beatles song to the North Star.
 
 [scene S53]
-In 2015, a group of scientists and writers signed a statement. Its last line sums up the whole debate: "it is prudent to listen before we shout."
+The same year, somebody beamed an advert for corn chips into space. So the first thing some aliens hear from us could be about a snack!
 
 [scene S54]
-On the other side, supporters say one short message is a tiny risk, and Earth already leaks radar into space anyway. So who is right? Nobody knows, because nobody knows who, or what, is out there.
-
-## 8. We Kept Shouting Anyway
+And in 2009, people sent thousands of text messages to a faraway planet. Then scientists looked again. And that planet probably isn't even there!
 
 [scene S55]
-But Arecibo wasn't the first time we beamed words into space, and it wasn't the last. In 1962, Soviet scientists bounced three words in Morse code off Venus: Mir, meaning peace or world, Lenin, and USSR. Those signals are still travelling outwards.
+Oops! We may have texted an empty house.
+
+## 11. The Broken Ear
 
 [scene S56]
-In 2008, NASA beamed the Beatles song "Across the Universe" towards Polaris, the North Star, about four hundred and thirty-one light-years away. Paul McCartney's reaction? "Send my love to the aliens."
+Now turn it around. What if a letter comes to us? In 2023, an art project tried it. A spacecraft near Mars sent a pretend alien message to Earth.
 
 [scene S57]
-That same year, a radar in the Arctic beamed an advert for Doritos towards a star system forty-two light-years away. If anyone is there, their first contact with humans, around 2050, could be a snack advert.
+Thousands of people tried to read it. It took about a year! And that one was written by humans.
 
 [scene S58]
-In 2009, an Australian project sent more than twenty-five thousand text messages towards a planet called Gliese 581d. They arrive around 2029. One problem: in 2014, astronomers found that Gliese 581d probably does not exist. It was likely the star's own magnetic activity. We may have texted an empty address.
+And the giant telescope? In 2020, its cables began to snap. One of them tore a hole in the dish.
 
 [scene S59]
-And in 2017, a project called Sónar Calling sent music and a maths lesson to a star about twelve light-years away. A reply could arrive in the early 2040s.
-
-## 9. The Sender Is Gone
+And then, one morning in December, the huge platform above it came crashing down. Luckily, nobody was hurt.
 
 [scene S60]
-Now flip it around. What if a message arrives here? In 2023, an art project called A Sign in Space tested exactly that. A spacecraft orbiting Mars beamed a fake alien message back to Earth.
+So the last picture in our letter shows a machine that's gone. The letter has outlived the one who sent it.
+
+## 12. What Did We Really Say?
 
 [scene S61]
-About five thousand people worked on it online, and found the signal in just ten days. But decoding the picture took until June 2024, when a father and daughter, Ken and Keli Chaffin, cracked it: five clusters of dots, five amino acids, the building blocks of life.
+So, what did we tell the aliens? We can count. We're made of this. We look like this. We live here. And we built that!
 
 [scene S62]
-Think about that. A message made by humans, for humans, that everyone knew was coming, still took about a year to understand.
+Will anybody ever read it? Probably not. And the people who sent it knew that!
 
 [scene S63]
-And Arecibo? In 2020, two of its support cables broke, one tearing a gash in the dish. The National Science Foundation decided it was too dangerous to repair.
+But maybe the letter was never really for aliens. Maybe it was for us.
 
 [scene S64]
-Then, on the 1st of December, 2020, the nine-hundred-ton platform above the dish came crashing down. Nobody was hurt.
+Because it asks a wonderful question. If you had one tiny picture to show who we are, what would you draw?
 
 [scene S65]
-A new Last Arecibo Message, written by students, was never sent. So the last picture in our message shows a machine that no longer exists. The message has outlived its sender.
-
-## 10. What It Really Said
+Kiki, Tess, any news from space? Oh! They want to know where the snacks are.
 
 [scene S66]
-So what did humanity's most famous message to aliens actually say? Not "take me to your leader". It said: we can count. We are made of these atoms. We look like this. There were four billion of us. We live on the third planet. And we built this.
-
-[scene S67]
-Some of it is out of date, it's aimed at a moving target, and the odds that anyone reads it are tiny. The people who sent it knew that.
-
-[scene S68]
-But maybe aliens were never the real audience. To write it, a handful of people had to answer a strange question: if you had two hundred bytes to explain humanity, what would you say? Their answer was our chemistry, our shape, our home, and our curiosity.
-
-## 11. Outro
-
-[scene S69]
-So now it's your turn. If you could send one thousand, six hundred and seventy-nine bits to the stars, what would you put in them? Tell us in the comments.
-
-[scene S70]
-If you enjoyed this, watch our video on the Wow! signal, the strange radio burst that came the other way. Subscribe so you don't miss the next one. And keep asking the big questions.
+So, what would you put in the letter? Tell me in the comments! Subscribe, watch another video, and keep asking the big questions!

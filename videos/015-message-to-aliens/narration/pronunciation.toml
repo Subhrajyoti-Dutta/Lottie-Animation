@@ -2,7 +2,7 @@
 # is loaded too; entries here win. Subtitles keep the real spelling.
 # Rules: plain lowercase sounds, hyphens between syllables, never capital
 # syllables (Brian spells capitals out as letters). Names in their own language.
-reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Drake", "Hercules", "Polaris", "Doritos", "Chaffin", "Lawton"]
+reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Drake", "Hercules", "Polaris", "Pluto", "Beatles", "Hawking", "Oops"]
 
 [words]
 # Spanish place name: ah-reh-SEE-bo.

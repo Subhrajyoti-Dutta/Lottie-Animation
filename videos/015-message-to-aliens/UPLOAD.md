@@ -1,52 +1,43 @@
-# Upload kit: video 015, The Message We Sent to Aliens
+# 015 Upload kit: The message we sent to aliens
 
-Length: about 17 min 49 s (draft narration timing, 1,069 s). Re-check the
-chapter times below against `narration/timing.json` after the `final` job,
-because the release narration is regenerated there.
+Status: script, voice and scenes of the simpler version (December 2026). The chapter times are written by
+`tools/qa/upload_chapters.py 015` from the recorded narration.
 
-## Title options (pick first)
+## Title options (pick: 1)
 
-1. **We Sent Aliens a Message in 1974. Here's What It Actually Said** (pick)
-2. The 1,679 Bits We Sent to the Stars
-3. Humanity's Message to Aliens Is Already Out of Date
-4. We Texted a Planet That Probably Doesn't Exist
-
-Decision made for the user (they were away): title 1, because it states the
-promise of the video (we read the message line by line) without
-exaggerating it. Easy to change.
+1. **We Sent Aliens a Letter in 1974. What Did It Say?** (pick: the promise of the video, honest and searchable)
+2. Humanity's Letter to Aliens Is Already Wrong
+3. What We Told the Aliens (and What We Got Wrong)
+4. We Texted a Planet That Probably Isn't There
+5. Has Anybody Answered Our Message to the Stars?
 
 ## Thumbnails
 
-`thumbs.json` has three candidates, rendered by the queue's `thumbs` job:
+`thumbs.json` has three (1280x720):
+1. The aliens and the blocky human, "We Sent Aliens This" (pick)
+2. The picture in the wheat field, "Did They Answer?"
+3. The giant telescope firing at night, "Hello, Aliens!"
 
-1. The full coloured message grid with the cast beside it: "We Sent Aliens This" / "in 1974" (pick)
-2. The four pieces of the message flying out of the signal: "Our Message to Aliens"
-3. The 1974 message next to the 2001 wheat-field copy: "Did Aliens Reply?"
+## Description (paste)
 
-## Description
-
-In 1974, the Arecibo radio telescope beamed a 1,679-bit picture towards a
-star cluster 25,000 light-years away. It took under three minutes. We read
-it line by line: how you write to someone with no language in common, what
-the seven parts say, which three facts are now wrong, where it is really
-going, who thought it was a terrible idea, the messages we sent after it,
-and why the telescope that sent it no longer exists.
-
-Some numbers in this video are our own calculations from the sources below
-(for example "about 52 light-years out"); they are marked on screen.
+```
+In 1974, humans sent a letter to aliens. It had a drawing of a person, a map of where we live, and even the recipe for life. So what did we really tell them? What did we get wrong? And has anybody ever answered? We open the Arecibo message and read it from top to bottom, find out where it is now, and meet the people who thought it was a terrible idea.
 
 Chapters
-0:00 Hook
-1:08 The Biggest Ear on Earth
-2:57 How to Write to Aliens
-5:05 Reading the Message
-7:54 What We Got Wrong
-9:46 Where Is It Going?
-11:55 Should We Be Shouting?
-13:18 We Kept Shouting Anyway
-15:00 The Sender Is Gone
-16:28 What It Really Said
-17:19 Outro
+0:00 Hello, Aliens!
+0:38 The Giant Ear
+1:26 A Letter to a Stranger
+2:25 Open the Letter
+3:02 This Is Us
+3:47 Oops!
+4:26 Did They Answer?
+5:04 Where Is It Now?
+5:45 Should We Be Shouting?
+6:22 Songs, Texts and Snacks
+6:56 The Broken Ear
+7:39 What Did We Really Say?
+
+The colours of the message are added so it is easier to see; the real one was only on and off. Where scientists disagree (will the stars still be there when it arrives?), we say so. Real people are played by our cartoon cast with name tags.
 
 Sources
 - Staff of the NAIC, "The Arecibo message of November, 1974", Icarus 26 (1975): https://ui.adsabs.harvard.edu/abs/10.1016/0019-1035(75)90116-5/abstract
@@ -66,43 +57,35 @@ Sources
 - Phys.org (2008), first advert broadcast into space: https://phys.org/news/2008-03-advert-space.html
 - Australian Geographic (2009), "Texting with the stars": https://australiangeographic.com.au/?p=14516
 - NASA Astrobiology (2014), Gliese 581d "not a planet after all": https://astrobiology.nasa.gov/news/not-a-planet-after-all/
-- Scientific American (2017), Sónar Calling: https://www.scientificamerican.com/article/interstellar-message-beamed-to-nearby-exoplanet/
 - ESA (2024), "Alien signal decoded": https://www.esa.int/ESA_Multimedia/Images/2024/10/Alien_signal_decoded
 - NPR (2020), Arecibo collapses: https://www.npr.org/2020/12/01/940767001/arecibo-observatory-telescope-collapses-ending-an-era-of-world-class-research
-- Palencia-Torres et al. (2024), The Last Arecibo Message: https://arxiv.org/abs/2411.09790
 - Bit pattern of the message: OEIS A248747: https://oeis.org/A248747
 
-Credits
-Animation, voice and music made for this channel. All pictures are drawn;
-the message grid is rebuilt from its published bit string. Real people are
-played by our cast with name tags. Full list in CREDITS.md.
+Images: all drawn for this channel (no photos). The message is rebuilt from its published bits.
+Sound and music: original, made for this channel.
+
+What would you put in the letter? Tell us in the comments.
+```
 
 ## Tags
 
-arecibo message, message to aliens, arecibo telescope, 1974, frank drake,
-carl sagan, seti, meti, m13, hercules cluster, aliens, extraterrestrial,
-radio telescope, binary, prime numbers, chilbolton crop circle, a sign in
-space, gliese 581d, science explained, space, animation, behind the questions
+arecibo message, message to aliens, arecibo telescope, 1974, frank drake, carl sagan, seti, aliens, extraterrestrial life,
+radio telescope, chilbolton crop circle, a sign in space, m13 star cluster, space, science explained, pop science,
+animated science
 
-## Files
+## Captions
 
-- Video: `out/015/vK/`, the newest plain version folder (1080p60 from the `final` job; 8K60 by the orchestrator)
-- Captions: the `.srt` written next to the final video by the `final` job
-  (upload it as subtitles; never burned in)
-- Thumbnails: `out/015/thumbs/` from the `thumbs` job
+Upload the `.srt` that the `final` job copies next to the video (never burned in). Language: English.
 
-## Music and sound
+## YouTube settings checklist
 
-Original music beds and sound effects made from code by
-`tools/sound/make_sounds.py` (see `shared/audio/LICENSES.md`); no third-party
-audio. The Beatles song mentioned in chapter 8 is not played or shown.
-
-## YouTube checklist
-
-- [ ] Title, description (with chapters and sources), tags pasted
-- [ ] Captions file uploaded (English)
-- [ ] Thumbnail uploaded
-- [ ] End screen: next video (Wow! signal) + subscribe, in the last 12 s
-- [ ] Category: Science & Technology; "Altered or synthetic content": voice is synthetic (Edge TTS), disclose if asked
-- [ ] Made for kids: No
-- [ ] Re-check fast-changing facts before publishing: none expected (all historical), but the "52 light-years" figure grows by one each year
+- Visibility: Private first, check playback and captions, then Public or Scheduled.
+- Audience: Not made for kids (general audience science).
+- Category: Education. Language: English. Caption certification: none needed.
+- Altered or synthetic content: No. The cartoon is clearly not real, and the voice is a stock text-to-speech voice that does not imitate a real person. (Claude's choice; check YouTube's current wording before you tick it.)
+- Chapters: the timestamps in the description (first one must be 0:00).
+- End screen: two video slots on the right (YouTube picks them), subscribe on the left.
+- Cards: none.
+- Comments: on, held for review: off.
+- Paid promotion: none.
+- Before publishing: nothing changes fast here; "more than fifty years" stays true.

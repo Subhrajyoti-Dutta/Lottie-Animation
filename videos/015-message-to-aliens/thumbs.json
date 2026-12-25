@@ -1,5 +1,133 @@
 [
-  {"scene": "S66", "p": 0.97, "title": "We Sent Aliens This", "sub": "in 1974", "color": "lemon", "titleY": 860},
-  {"scene": "S02", "p": 0.85, "title": "Our Message to Aliens", "sub": "what it really said", "color": "lemon", "titleY": 900},
-  {"scene": "S40", "p": 0.75, "title": "Did Aliens Reply?", "color": "tangerine", "titleY": 880}
+ {
+  "scene": "S36",
+  "p": 0.4,
+  "title": "We Sent Aliens This",
+  "sub": "in 1974",
+  "color": "lemon",
+  "titleY": 880,
+  "els": [
+   {
+    "t": "x015_alien",
+    "x": 960,
+    "y": 540,
+    "ident": "place-a",
+    "enter": "iris",
+    "items": [
+     "screen"
+    ],
+    "sx": 960,
+    "sw": 760
+   },
+   {
+    "t": "x015_part",
+    "x": 960,
+    "y": 485,
+    "r0": 46,
+    "r1": 54,
+    "c0": 6,
+    "c1": 14,
+    "cell": 56,
+    "c": "flamingo"
+   },
+   {
+    "t": "char",
+    "who": "kiki",
+    "x": 290,
+    "y": 800,
+    "h": 520,
+    "expr": "shocked",
+    "pose": "armsUp",
+    "hat": false,
+    "wear": [
+     {
+      "t": "x015_antenna",
+      "at": "head",
+      "dy": -42,
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "t": "char",
+    "who": "tess",
+    "x": 1630,
+    "y": 800,
+    "h": 520,
+    "expr": "amazed",
+    "pose": "armsUp",
+    "hat": false,
+    "wear": [
+     {
+      "t": "x015_antenna",
+      "at": "head",
+      "dy": -46,
+      "scale": 1.0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "scene": "S39",
+  "p": 0.6,
+  "title": "Did They Answer?",
+  "sub": "The Field in England",
+  "color": "lemon",
+  "titleY": 890,
+  "els": [
+   {
+    "t": "x015_field",
+    "x": 960,
+    "y": 540,
+    "ident": "place-a",
+    "enter": "iris",
+    "items": [],
+    "pic": 1,
+    "d": 1
+   },
+   {
+    "t": "char",
+    "who": "reggie",
+    "x": 420,
+    "y": 800,
+    "h": 560,
+    "expr": "shocked",
+    "pose": "armsUp"
+   }
+  ]
+ },
+ {
+  "scene": "S01",
+  "p": 0.8,
+  "title": "Hello, Aliens!",
+  "sub": "What We Really Said",
+  "color": "lemon",
+  "titleY": 890,
+  "els": [
+   {
+    "t": "x015_arecibo",
+    "x": 960,
+    "y": 540,
+    "ident": "place-a",
+    "enter": "iris",
+    "items": [
+     "rail"
+    ],
+    "beam": 1,
+    "glow": 1,
+    "n": 1,
+    "dy": 560
+   },
+   {
+    "t": "char",
+    "who": "ollie",
+    "x": 330,
+    "y": 810,
+    "h": 480,
+    "expr": "excited",
+    "pose": "armsUp"
+   }
+  ]
+ }
 ]

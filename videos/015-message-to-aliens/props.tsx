@@ -118,7 +118,7 @@ export const ROWS = [
   '01111001111101001111000',
 ];
 export const BITS = ROWS.join('');
-const PART_COL = [C.paper, C.grape, C.aqua, C.cobalt, C.flamingo, C.lemon, C.tangerine];
+export const PART_COL = [C.paper, C.grape, C.aqua, C.cobalt, C.flamingo, C.lemon, C.tangerine];
 /** Which of the seven parts a cell belongs to (0 counting ... 6 telescope), -1 for blank rows. */
 export const partOf = (r: number, c: number) => {
   if (r <= 3) return 0;
@@ -144,7 +144,7 @@ const REGION: Record<string, [number, number, number, number]> = {
 const CROP_HUMAN = [
   '.....###...', '....#####..', '....#####..', '.....###...', '...#######.', '.....###...', '.....###...', '.....#.#...', '....##.##..',
 ];
-const cropBits = (() => {
+export const cropBits = (() => {
   const g = ROWS.map((r) => r.split('').map(Number));
   // silicon (14) as a sixth column after phosphorus
   [[6, 15, 1], [7, 15, 1], [8, 15, 1], [9, 15, 1]].forEach(([r, c, v]) => { g[r][c] = v; });

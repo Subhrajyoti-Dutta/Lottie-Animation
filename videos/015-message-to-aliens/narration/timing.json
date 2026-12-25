@@ -1,1 +1,1925 @@
-{"duration": 10, "paragraphs": [{"scene": "S01", "start": 0.5, "end": 9, "chapter": 0, "text": "", "sentences": []}], "chapters": [{"title": "1. Hook", "start": 0, "end": 10}]}
+{
+  "version": 1,
+  "script": "narration/script.md",
+  "mode": "draft",
+  "time_unit": "seconds",
+  "note": "Times are on the final audio timeline (same for every output file).",
+  "duration": 506.69,
+  "sample_rate": 48000,
+  "audio": {
+    "narration": "narration.wav",
+    "subtitles": "subtitles.srt"
+  },
+  "chapters": [
+    {
+      "index": 0,
+      "title": "1. Hello, Aliens!",
+      "start": 0.5,
+      "end": 38.4
+    },
+    {
+      "index": 1,
+      "title": "2. The Giant Ear",
+      "start": 43.8,
+      "end": 86.7
+    },
+    {
+      "index": 2,
+      "title": "3. A Letter to a Stranger",
+      "start": 92.1,
+      "end": 145.62
+    },
+    {
+      "index": 3,
+      "title": "4. Open the Letter",
+      "start": 151.02,
+      "end": 182.94
+    },
+    {
+      "index": 4,
+      "title": "5. This Is Us",
+      "start": 188.34,
+      "end": 227.81
+    },
+    {
+      "index": 5,
+      "title": "6. Oops!",
+      "start": 233.21,
+      "end": 266.38
+    },
+    {
+      "index": 6,
+      "title": "7. Did They Answer?",
+      "start": 271.78,
+      "end": 304.55
+    },
+    {
+      "index": 7,
+      "title": "8. Where Is It Now?",
+      "start": 309.95,
+      "end": 345.23
+    },
+    {
+      "index": 8,
+      "title": "9. Should We Be Shouting?",
+      "start": 350.63,
+      "end": 382.99
+    },
+    {
+      "index": 9,
+      "title": "10. Songs, Texts and Snacks",
+      "start": 388.39,
+      "end": 416.66
+    },
+    {
+      "index": 10,
+      "title": "11. The Broken Ear",
+      "start": 422.06,
+      "end": 459.75
+    },
+    {
+      "index": 11,
+      "title": "12. What Did We Really Say?",
+      "start": 465.15,
+      "end": 505.19
+    }
+  ],
+  "paragraphs": [
+    {
+      "index": 0,
+      "chapter": 0,
+      "scene": "S01",
+      "heading": false,
+      "text": "In 1974, humans sent a letter to aliens. A real one!",
+      "start": 0.5,
+      "end": 5.17,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "In 1974, humans sent a letter to aliens.",
+          "start": 0.5,
+          "end": 3.42
+        },
+        {
+          "index": 1,
+          "text": "A real one!",
+          "start": 3.82,
+          "end": 4.37
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "chapter": 0,
+      "scene": "S02",
+      "heading": false,
+      "text": "It had a drawing of a person in it. A map of where we live. Even the recipe for life!",
+      "start": 6.37,
+      "end": 11.52,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "It had a drawing of a person in it.",
+          "start": 6.37,
+          "end": 7.83
+        },
+        {
+          "index": 1,
+          "text": "A map of where we live.",
+          "start": 8.23,
+          "end": 9.2
+        },
+        {
+          "index": 2,
+          "text": "Even the recipe for life!",
+          "start": 9.6,
+          "end": 10.72
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "chapter": 0,
+      "scene": "S03",
+      "heading": false,
+      "text": "They played it at a big party, as a sound. And when it started, many of the guests stood up and walked out!",
+      "start": 12.72,
+      "end": 18.5,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "They played it at a big party, as a sound.",
+          "start": 12.72,
+          "end": 14.78
+        },
+        {
+          "index": 1,
+          "text": "And when it started, many of the guests stood up and walked out!",
+          "start": 15.18,
+          "end": 17.7
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "chapter": 0,
+      "scene": "S04",
+      "heading": false,
+      "text": "But they weren't angry. They went outside to stare at the giant telescope that was sending it into space.",
+      "start": 19.7,
+      "end": 25.65,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But they weren't angry.",
+          "start": 19.7,
+          "end": 20.63
+        },
+        {
+          "index": 1,
+          "text": "They went outside to stare at the giant telescope that was sending it into space.",
+          "start": 21.03,
+          "end": 24.85
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "chapter": 0,
+      "scene": "S05",
+      "heading": false,
+      "text": "That letter is still flying, right now! And some of what it says is already wrong.",
+      "start": 26.85,
+      "end": 31.5,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "That letter is still flying, right now!",
+          "start": 26.85,
+          "end": 28.57
+        },
+        {
+          "index": 1,
+          "text": "And some of what it says is already wrong.",
+          "start": 28.97,
+          "end": 30.7
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "chapter": 0,
+      "scene": "S06",
+      "heading": false,
+      "text": "So, what did we tell the aliens? What did we get wrong? And has anybody ever answered? Let's open the letter!",
+      "start": 32.7,
+      "end": 38.4,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So, what did we tell the aliens?",
+          "start": 32.7,
+          "end": 34.34
+        },
+        {
+          "index": 1,
+          "text": "What did we get wrong?",
+          "start": 34.74,
+          "end": 35.57
+        },
+        {
+          "index": 2,
+          "text": "And has anybody ever answered?",
+          "start": 35.97,
+          "end": 37.24
+        },
+        {
+          "index": 3,
+          "text": "Let's open the letter!",
+          "start": 37.64,
+          "end": 38.4
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "chapter": 1,
+      "scene": "S07",
+      "heading": false,
+      "text": "This is Arecibo, on the island of Puerto Rico. A radio telescope so big, they built it inside a hole in the hills!",
+      "start": 43.8,
+      "end": 50.83,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "This is Arecibo, on the island of Puerto Rico.",
+          "start": 43.8,
+          "end": 46.28
+        },
+        {
+          "index": 1,
+          "text": "A radio telescope so big, they built it inside a hole in the hills!",
+          "start": 46.68,
+          "end": 50.03
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "chapter": 1,
+      "scene": "S08",
+      "heading": false,
+      "text": "For about fifty years, no single dish on Earth was bigger. You could fit whole football fields inside!",
+      "start": 52.03,
+      "end": 57.79,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "For about fifty years, no single dish on Earth was bigger.",
+          "start": 52.03,
+          "end": 54.78
+        },
+        {
+          "index": 1,
+          "text": "You could fit whole football fields inside!",
+          "start": 55.18,
+          "end": 56.99
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "chapter": 1,
+      "scene": "S09",
+      "heading": false,
+      "text": "Meet Bo! He works here. And most days, his job is to listen. To planets, to asteroids, to dead stars that tick like clocks.",
+      "start": 58.99,
+      "end": 67.05,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Meet Bo!",
+          "start": 58.99,
+          "end": 59.47
+        },
+        {
+          "index": 1,
+          "text": "He works here.",
+          "start": 59.87,
+          "end": 60.51
+        },
+        {
+          "index": 2,
+          "text": "And most days, his job is to listen.",
+          "start": 60.91,
+          "end": 62.67
+        },
+        {
+          "index": 3,
+          "text": "To planets, to asteroids, to dead stars that tick like clocks.",
+          "start": 63.07,
+          "end": 66.25
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "chapter": 1,
+      "scene": "S10",
+      "heading": false,
+      "text": "But in 1974, the telescope got a powerful new radio transmitter. So now, it could shout!",
+      "start": 68.25,
+      "end": 74.51,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But in 1974, the telescope got a powerful new radio transmitter.",
+          "start": 68.25,
+          "end": 72.32
+        },
+        {
+          "index": 1,
+          "text": "So now, it could shout!",
+          "start": 72.72,
+          "end": 73.71
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "chapter": 1,
+      "scene": "S11",
+      "heading": false,
+      "text": "And how do you show off the loudest voice on Earth? You say hello to the stars!",
+      "start": 75.71,
+      "end": 80.13,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And how do you show off the loudest voice on Earth?",
+          "start": 75.71,
+          "end": 77.7
+        },
+        {
+          "index": 1,
+          "text": "You say hello to the stars!",
+          "start": 78.1,
+          "end": 79.33
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "chapter": 1,
+      "scene": "S12",
+      "heading": false,
+      "text": "And for almost three minutes, on that one radio channel, Earth outshone the Sun. Millions of times over!",
+      "start": 81.33,
+      "end": 86.7,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And for almost three minutes, on that one radio channel, Earth outshone the Sun.",
+          "start": 81.33,
+          "end": 85.26
+        },
+        {
+          "index": 1,
+          "text": "Millions of times over!",
+          "start": 85.66,
+          "end": 86.7
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "chapter": 2,
+      "scene": "S13",
+      "heading": false,
+      "text": "But what do you write? They don't know your words. They don't know your letters. They may not even have eyes!",
+      "start": 92.1,
+      "end": 97.82,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But what do you write?",
+          "start": 92.1,
+          "end": 92.72
+        },
+        {
+          "index": 1,
+          "text": "They don't know your words.",
+          "start": 93.12,
+          "end": 94.06
+        },
+        {
+          "index": 2,
+          "text": "They don't know your letters.",
+          "start": 94.46,
+          "end": 95.43
+        },
+        {
+          "index": 3,
+          "text": "They may not even have eyes!",
+          "start": 95.83,
+          "end": 97.02
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "chapter": 2,
+      "scene": "S14",
+      "heading": false,
+      "text": "This is Ollie. Today, he's playing Frank Drake, the astronomer who wrote most of the letter.",
+      "start": 99.02,
+      "end": 104.31,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "This is Ollie.",
+          "start": 99.02,
+          "end": 99.62
+        },
+        {
+          "index": 1,
+          "text": "Today, he's playing Frank Drake, the astronomer who wrote most of the letter.",
+          "start": 100.02,
+          "end": 103.51
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "chapter": 2,
+      "scene": "S15",
+      "heading": false,
+      "text": "And he had an idea. Anybody who can build a radio telescope can count!",
+      "start": 105.51,
+      "end": 110.01,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And he had an idea.",
+          "start": 105.51,
+          "end": 106.45
+        },
+        {
+          "index": 1,
+          "text": "Anybody who can build a radio telescope can count!",
+          "start": 106.85,
+          "end": 109.21
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "chapter": 2,
+      "scene": "S16",
+      "heading": false,
+      "text": "So he wrote the whole letter with just two signs. Ones and zeros. On, and off.",
+      "start": 111.21,
+      "end": 116.64,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So he wrote the whole letter with just two signs.",
+          "start": 111.21,
+          "end": 113.47
+        },
+        {
+          "index": 1,
+          "text": "Ones and zeros.",
+          "start": 113.87,
+          "end": 114.78
+        },
+        {
+          "index": 2,
+          "text": "On, and off.",
+          "start": 115.18,
+          "end": 115.84
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "chapter": 2,
+      "scene": "S17",
+      "heading": false,
+      "text": "Now meet the aliens! Kiki and Tess. They catch a long, long string of beeps. And they count them.",
+      "start": 117.84,
+      "end": 124.26,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now meet the aliens!",
+          "start": 117.84,
+          "end": 118.84
+        },
+        {
+          "index": 1,
+          "text": "Kiki and Tess.",
+          "start": 119.24,
+          "end": 120.13
+        },
+        {
+          "index": 2,
+          "text": "They catch a long, long string of beeps.",
+          "start": 120.53,
+          "end": 122.35
+        },
+        {
+          "index": 3,
+          "text": "And they count them.",
+          "start": 122.75,
+          "end": 123.46
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "chapter": 2,
+      "scene": "S18",
+      "heading": false,
+      "text": "And that number has a secret. There are only two ways to stack all those beeps into a neat rectangle.",
+      "start": 125.46,
+      "end": 131.29,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And that number has a secret.",
+          "start": 125.46,
+          "end": 126.6
+        },
+        {
+          "index": 1,
+          "text": "There are only two ways to stack all those beeps into a neat rectangle.",
+          "start": 127.0,
+          "end": 130.49
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "chapter": 2,
+      "scene": "S19",
+      "heading": false,
+      "text": "Tess tries the wide one. Hmm. Just a mess! Kiki tries the tall one. And look! A picture!",
+      "start": 132.49,
+      "end": 139.55,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Tess tries the wide one.",
+          "start": 132.49,
+          "end": 133.73
+        },
+        {
+          "index": 1,
+          "text": "Hmm.",
+          "start": 134.13,
+          "end": 134.43
+        },
+        {
+          "index": 2,
+          "text": "Just a mess!",
+          "start": 134.83,
+          "end": 135.46
+        },
+        {
+          "index": 3,
+          "text": "Kiki tries the tall one.",
+          "start": 135.86,
+          "end": 137.0
+        },
+        {
+          "index": 4,
+          "text": "And look!",
+          "start": 137.4,
+          "end": 137.83
+        },
+        {
+          "index": 5,
+          "text": "A picture!",
+          "start": 138.23,
+          "end": 138.75
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "chapter": 2,
+      "scene": "S20",
+      "heading": false,
+      "text": "And here's the funny part. The whole letter is tiny. It would fit in about two text messages!",
+      "start": 140.75,
+      "end": 145.62,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And here's the funny part.",
+          "start": 140.75,
+          "end": 141.79
+        },
+        {
+          "index": 1,
+          "text": "The whole letter is tiny.",
+          "start": 142.19,
+          "end": 143.33
+        },
+        {
+          "index": 2,
+          "text": "It would fit in about two text messages!",
+          "start": 143.73,
+          "end": 145.62
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "chapter": 3,
+      "scene": "S21",
+      "heading": false,
+      "text": "So let's read it, from top to bottom! The colours were added later, by the way. They just make it easier to see.",
+      "start": 151.02,
+      "end": 157.24,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So let's read it, from top to bottom!",
+          "start": 151.02,
+          "end": 152.53
+        },
+        {
+          "index": 1,
+          "text": "The colours were added later, by the way.",
+          "start": 152.93,
+          "end": 154.7
+        },
+        {
+          "index": 2,
+          "text": "They just make it easier to see.",
+          "start": 155.1,
+          "end": 156.44
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "chapter": 3,
+      "scene": "S22",
+      "heading": false,
+      "text": "First, the numbers, from one to ten. That's how we count. Everything else is built on that!",
+      "start": 158.44,
+      "end": 163.89,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "First, the numbers, from one to ten.",
+          "start": 158.44,
+          "end": 160.28
+        },
+        {
+          "index": 1,
+          "text": "That's how we count.",
+          "start": 160.68,
+          "end": 161.48
+        },
+        {
+          "index": 2,
+          "text": "Everything else is built on that!",
+          "start": 161.88,
+          "end": 163.09
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "chapter": 3,
+      "scene": "S23",
+      "heading": false,
+      "text": "Next, five little numbers. They stand for five kinds of atoms. And those five atoms build something amazing.",
+      "start": 165.09,
+      "end": 171.91,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Next, five little numbers.",
+          "start": 165.09,
+          "end": 166.54
+        },
+        {
+          "index": 1,
+          "text": "They stand for five kinds of atoms.",
+          "start": 166.94,
+          "end": 168.66
+        },
+        {
+          "index": 2,
+          "text": "And those five atoms build something amazing.",
+          "start": 169.06,
+          "end": 171.11
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "chapter": 3,
+      "scene": "S24",
+      "heading": false,
+      "text": "DNA! The recipe for every living thing on Earth. The letter lists all its pieces, one by one.",
+      "start": 173.11,
+      "end": 179.48,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "DNA!",
+          "start": 173.11,
+          "end": 173.52
+        },
+        {
+          "index": 1,
+          "text": "The recipe for every living thing on Earth.",
+          "start": 173.92,
+          "end": 175.91
+        },
+        {
+          "index": 2,
+          "text": "The letter lists all its pieces, one by one.",
+          "start": 176.31,
+          "end": 178.68
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "chapter": 3,
+      "scene": "S25",
+      "heading": false,
+      "text": "And there it is! The famous twisted ladder.",
+      "start": 180.68,
+      "end": 182.94,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And there it is!",
+          "start": 180.68,
+          "end": 181.32
+        },
+        {
+          "index": 1,
+          "text": "The famous twisted ladder.",
+          "start": 181.72,
+          "end": 182.94
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "chapter": 4,
+      "scene": "S26",
+      "heading": false,
+      "text": "And right under the ladder? That's you! Well, a very blocky you.",
+      "start": 188.34,
+      "end": 192.58,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And right under the ladder?",
+          "start": 188.34,
+          "end": 189.35
+        },
+        {
+          "index": 1,
+          "text": "That's you!",
+          "start": 189.75,
+          "end": 190.17
+        },
+        {
+          "index": 2,
+          "text": "Well, a very blocky you.",
+          "start": 190.57,
+          "end": 191.78
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "chapter": 4,
+      "scene": "S27",
+      "heading": false,
+      "text": "Next to the person is a number. That's how many of us there were back then. A bit more than four billion.",
+      "start": 193.78,
+      "end": 199.56,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Next to the person is a number.",
+          "start": 193.78,
+          "end": 195.3
+        },
+        {
+          "index": 1,
+          "text": "That's how many of us there were back then.",
+          "start": 195.7,
+          "end": 197.18
+        },
+        {
+          "index": 2,
+          "text": "A bit more than four billion.",
+          "start": 197.58,
+          "end": 198.76
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "chapter": 4,
+      "scene": "S28",
+      "heading": false,
+      "text": "But how do you tell an alien how tall we are? They've never seen a ruler!",
+      "start": 200.76,
+      "end": 204.69,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But how do you tell an alien how tall we are?",
+          "start": 200.76,
+          "end": 202.53
+        },
+        {
+          "index": 1,
+          "text": "They've never seen a ruler!",
+          "start": 202.93,
+          "end": 203.89
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "chapter": 4,
+      "scene": "S29",
+      "heading": false,
+      "text": "So the letter uses itself! Every radio wave has a length. This one was a little shorter than your phone. Stack fourteen of them, and you get one grown-up human.",
+      "start": 205.89,
+      "end": 214.68,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So the letter uses itself!",
+          "start": 205.89,
+          "end": 207.07
+        },
+        {
+          "index": 1,
+          "text": "Every radio wave has a length.",
+          "start": 207.47,
+          "end": 208.88
+        },
+        {
+          "index": 2,
+          "text": "This one was a little shorter than your phone.",
+          "start": 209.28,
+          "end": 211.11
+        },
+        {
+          "index": 3,
+          "text": "Stack fourteen of them, and you get one grown-up human.",
+          "start": 211.51,
+          "end": 213.88
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "chapter": 4,
+      "scene": "S30",
+      "heading": false,
+      "text": "Below that is our address. The Sun, and nine planets. And one of them is lifted up, right to the person's feet. We live here!",
+      "start": 215.88,
+      "end": 223.56,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Below that is our address.",
+          "start": 215.88,
+          "end": 217.08
+        },
+        {
+          "index": 1,
+          "text": "The Sun, and nine planets.",
+          "start": 217.48,
+          "end": 218.93
+        },
+        {
+          "index": 2,
+          "text": "And one of them is lifted up, right to the person's feet.",
+          "start": 219.33,
+          "end": 221.79
+        },
+        {
+          "index": 3,
+          "text": "We live here!",
+          "start": 222.19,
+          "end": 222.76
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "chapter": 4,
+      "scene": "S31",
+      "heading": false,
+      "text": "And at the very bottom, the telescope itself. It's signed!",
+      "start": 224.76,
+      "end": 227.81,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And at the very bottom, the telescope itself.",
+          "start": 224.76,
+          "end": 226.85
+        },
+        {
+          "index": 1,
+          "text": "It's signed!",
+          "start": 227.25,
+          "end": 227.81
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "chapter": 5,
+      "scene": "S32",
+      "heading": false,
+      "text": "It's a beautiful letter. But today, some of it is wrong.",
+      "start": 233.21,
+      "end": 236.7,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "It's a beautiful letter.",
+          "start": 233.21,
+          "end": 234.15
+        },
+        {
+          "index": 1,
+          "text": "But today, some of it is wrong.",
+          "start": 234.55,
+          "end": 235.9
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "chapter": 5,
+      "scene": "S33",
+      "heading": false,
+      "text": "Nine planets? Not anymore! In 2006, Pluto was moved to a new group. Sorry, Pluto!",
+      "start": 237.9,
+      "end": 244.74,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Nine planets?",
+          "start": 237.9,
+          "end": 238.66
+        },
+        {
+          "index": 1,
+          "text": "Not anymore!",
+          "start": 239.06,
+          "end": 239.68
+        },
+        {
+          "index": 2,
+          "text": "In 2006, Pluto was moved to a new group.",
+          "start": 240.08,
+          "end": 242.72
+        },
+        {
+          "index": 3,
+          "text": "Sorry, Pluto!",
+          "start": 243.12,
+          "end": 243.94
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "chapter": 5,
+      "scene": "S34",
+      "heading": false,
+      "text": "Four billion people? Now we're more than eight billion! The aliens would only expect half of us.",
+      "start": 245.94,
+      "end": 251.6,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Four billion people?",
+          "start": 245.94,
+          "end": 246.79
+        },
+        {
+          "index": 1,
+          "text": "Now we're more than eight billion!",
+          "start": 247.19,
+          "end": 248.37
+        },
+        {
+          "index": 2,
+          "text": "The aliens would only expect half of us.",
+          "start": 248.77,
+          "end": 250.8
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "chapter": 5,
+      "scene": "S35",
+      "heading": false,
+      "text": "Even the DNA number was off. In 1974, nobody had read the whole thing yet. So it was a best guess, and it was too big.",
+      "start": 252.8,
+      "end": 260.56,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Even the DNA number was off.",
+          "start": 252.8,
+          "end": 254.31
+        },
+        {
+          "index": 1,
+          "text": "In 1974, nobody had read the whole thing yet.",
+          "start": 254.71,
+          "end": 257.41
+        },
+        {
+          "index": 2,
+          "text": "So it was a best guess, and it was too big.",
+          "start": 257.81,
+          "end": 259.76
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "chapter": 5,
+      "scene": "S36",
+      "heading": false,
+      "text": "And one more thing. If the aliens hold the picture the wrong way round, we look very strange!",
+      "start": 261.76,
+      "end": 266.38,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And one more thing.",
+          "start": 261.76,
+          "end": 262.6
+        },
+        {
+          "index": 1,
+          "text": "If the aliens hold the picture the wrong way round, we look very strange!",
+          "start": 263.0,
+          "end": 266.38
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "chapter": 6,
+      "scene": "S37",
+      "heading": false,
+      "text": "Now jump to 2001. A field of wheat in England, right next to a radio telescope. And one morning, a giant picture is lying in it!",
+      "start": 271.78,
+      "end": 279.78,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now jump to 2001.",
+          "start": 271.78,
+          "end": 273.05
+        },
+        {
+          "index": 1,
+          "text": "A field of wheat in England, right next to a radio telescope.",
+          "start": 273.45,
+          "end": 276.34
+        },
+        {
+          "index": 2,
+          "text": "And one morning, a giant picture is lying in it!",
+          "start": 276.74,
+          "end": 278.98
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "chapter": 6,
+      "scene": "S38",
+      "heading": false,
+      "text": "It looks just like our letter. But somebody has changed it! The person has a huge head. And the DNA is different.",
+      "start": 280.98,
+      "end": 287.7,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "It looks just like our letter.",
+          "start": 280.98,
+          "end": 282.08
+        },
+        {
+          "index": 1,
+          "text": "But somebody has changed it!",
+          "start": 282.48,
+          "end": 283.53
+        },
+        {
+          "index": 2,
+          "text": "The person has a huge head.",
+          "start": 283.93,
+          "end": 285.27
+        },
+        {
+          "index": 3,
+          "text": "And the DNA is different.",
+          "start": 285.67,
+          "end": 286.9
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "chapter": 6,
+      "scene": "S39",
+      "heading": false,
+      "text": "Had the aliens written back? People went wild!",
+      "start": 288.9,
+      "end": 292.04,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Had the aliens written back?",
+          "start": 288.9,
+          "end": 290.07
+        },
+        {
+          "index": 1,
+          "text": "People went wild!",
+          "start": 290.47,
+          "end": 291.24
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "chapter": 6,
+      "scene": "S40",
+      "heading": false,
+      "text": "But think about it. You can cross the whole galaxy. And you answer by flattening somebody's wheat?",
+      "start": 293.24,
+      "end": 298.75,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But think about it.",
+          "start": 293.24,
+          "end": 293.88
+        },
+        {
+          "index": 1,
+          "text": "You can cross the whole galaxy.",
+          "start": 294.28,
+          "end": 295.72
+        },
+        {
+          "index": 2,
+          "text": "And you answer by flattening somebody's wheat?",
+          "start": 296.12,
+          "end": 297.95
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "chapter": 6,
+      "scene": "S41",
+      "heading": false,
+      "text": "Almost certainly, it was people having fun. So, no. Nobody has answered yet.",
+      "start": 299.95,
+      "end": 304.55,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Almost certainly, it was people having fun.",
+          "start": 299.95,
+          "end": 301.99
+        },
+        {
+          "index": 1,
+          "text": "So, no. Nobody has answered yet.",
+          "start": 302.39,
+          "end": 304.55
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "chapter": 7,
+      "scene": "S42",
+      "heading": false,
+      "text": "So where is the letter going? To a giant ball of stars. More than a hundred thousand of them, packed together!",
+      "start": 309.95,
+      "end": 316.14,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So where is the letter going?",
+          "start": 309.95,
+          "end": 311.18
+        },
+        {
+          "index": 1,
+          "text": "To a giant ball of stars.",
+          "start": 311.58,
+          "end": 312.94
+        },
+        {
+          "index": 2,
+          "text": "More than a hundred thousand of them, packed together!",
+          "start": 313.34,
+          "end": 315.34
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "chapter": 7,
+      "scene": "S43",
+      "heading": false,
+      "text": "But it's far. So far that even at the speed of light, the trip takes about twenty-five thousand years!",
+      "start": 317.34,
+      "end": 323.2,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But it's far.",
+          "start": 317.34,
+          "end": 317.93
+        },
+        {
+          "index": 1,
+          "text": "So far that even at the speed of light, the trip takes about twenty-five thousand years!",
+          "start": 318.33,
+          "end": 322.4
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "chapter": 7,
+      "scene": "S44",
+      "heading": false,
+      "text": "Then somebody has to say hi back. That's another twenty-five thousand years. The slowest chat ever!",
+      "start": 324.4,
+      "end": 330.41,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Then somebody has to say hi back.",
+          "start": 324.4,
+          "end": 325.98
+        },
+        {
+          "index": 1,
+          "text": "That's another twenty-five thousand years.",
+          "start": 326.38,
+          "end": 328.24
+        },
+        {
+          "index": 2,
+          "text": "The slowest chat ever!",
+          "start": 328.64,
+          "end": 329.61
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "chapter": 7,
+      "scene": "S45",
+      "heading": false,
+      "text": "And there's a problem. The ball of stars is moving! When the letter gets there, a lot of those stars may be somewhere else.",
+      "start": 331.61,
+      "end": 338.3,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And there's a problem.",
+          "start": 331.61,
+          "end": 332.45
+        },
+        {
+          "index": 1,
+          "text": "The ball of stars is moving!",
+          "start": 332.85,
+          "end": 334.15
+        },
+        {
+          "index": 2,
+          "text": "When the letter gets there, a lot of those stars may be somewhere else.",
+          "start": 334.55,
+          "end": 337.5
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "chapter": 7,
+      "scene": "S46",
+      "heading": false,
+      "text": "And after more than fifty years? It hasn't even reached its first star. That will take a few hundred years more.",
+      "start": 339.5,
+      "end": 345.23,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And after more than fifty years?",
+          "start": 339.5,
+          "end": 340.99
+        },
+        {
+          "index": 1,
+          "text": "It hasn't even reached its first star.",
+          "start": 341.39,
+          "end": 343.14
+        },
+        {
+          "index": 2,
+          "text": "That will take a few hundred years more.",
+          "start": 343.54,
+          "end": 345.23
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "chapter": 8,
+      "scene": "S47",
+      "heading": false,
+      "text": "And not everybody was happy! Meet Reggie. He's playing Martin Ryle, one of the top astronomers in Britain.",
+      "start": 350.63,
+      "end": 356.95,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And not everybody was happy!",
+          "start": 350.63,
+          "end": 351.92
+        },
+        {
+          "index": 1,
+          "text": "Meet Reggie.",
+          "start": 352.32,
+          "end": 352.89
+        },
+        {
+          "index": 2,
+          "text": "He's playing Martin Ryle, one of the top astronomers in Britain.",
+          "start": 353.29,
+          "end": 356.15
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "chapter": 8,
+      "scene": "S48",
+      "heading": false,
+      "text": "He's said to have warned that the aliens might be mean. Or hungry!",
+      "start": 358.15,
+      "end": 362.23,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "He's said to have warned that the aliens might be mean.",
+          "start": 358.15,
+          "end": 360.46
+        },
+        {
+          "index": 1,
+          "text": "Or hungry!",
+          "start": 360.86,
+          "end": 361.43
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "chapter": 8,
+      "scene": "S49",
+      "heading": false,
+      "text": "Many years later, Stephen Hawking worried too. If strangers with better ships show up, it doesn't always end well.",
+      "start": 363.43,
+      "end": 369.94,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Many years later, Stephen Hawking worried too.",
+          "start": 363.43,
+          "end": 365.66
+        },
+        {
+          "index": 1,
+          "text": "If strangers with better ships show up, it doesn't always end well.",
+          "start": 366.06,
+          "end": 369.14
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "chapter": 8,
+      "scene": "S50",
+      "heading": false,
+      "text": "Others say: relax! Our radars have been leaking into space for years. And one short hello won't change much.",
+      "start": 371.14,
+      "end": 378.11,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Others say: relax!",
+          "start": 371.14,
+          "end": 372.26
+        },
+        {
+          "index": 1,
+          "text": "Our radars have been leaking into space for years.",
+          "start": 372.66,
+          "end": 375.08
+        },
+        {
+          "index": 2,
+          "text": "And one short hello won't change much.",
+          "start": 375.48,
+          "end": 377.31
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "chapter": 8,
+      "scene": "S51",
+      "heading": false,
+      "text": "So who's right? Nobody knows. Because nobody knows who's out there!",
+      "start": 379.31,
+      "end": 382.99,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So who's right?",
+          "start": 379.31,
+          "end": 380.04
+        },
+        {
+          "index": 1,
+          "text": "Nobody knows.",
+          "start": 380.44,
+          "end": 381.17
+        },
+        {
+          "index": 2,
+          "text": "Because nobody knows who's out there!",
+          "start": 381.57,
+          "end": 382.99
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "chapter": 9,
+      "scene": "S52",
+      "heading": false,
+      "text": "But did we stop? Of course not! In 2008, NASA sent a Beatles song to the North Star.",
+      "start": 388.39,
+      "end": 394.44,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But did we stop?",
+          "start": 388.39,
+          "end": 389.1
+        },
+        {
+          "index": 1,
+          "text": "Of course not!",
+          "start": 389.5,
+          "end": 390.09
+        },
+        {
+          "index": 2,
+          "text": "In 2008, NASA sent a Beatles song to the North Star.",
+          "start": 390.49,
+          "end": 393.64
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "chapter": 9,
+      "scene": "S53",
+      "heading": false,
+      "text": "The same year, somebody beamed an advert for corn chips into space. So the first thing some aliens hear from us could be about a snack!",
+      "start": 395.64,
+      "end": 402.86,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "The same year, somebody beamed an advert for corn chips into space.",
+          "start": 395.64,
+          "end": 398.98
+        },
+        {
+          "index": 1,
+          "text": "So the first thing some aliens hear from us could be about a snack!",
+          "start": 399.38,
+          "end": 402.06
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "chapter": 9,
+      "scene": "S54",
+      "heading": false,
+      "text": "And in 2009, people sent thousands of text messages to a faraway planet. Then scientists looked again. And that planet probably isn't even there!",
+      "start": 404.06,
+      "end": 413.16,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And in 2009, people sent thousands of text messages to a faraway planet.",
+          "start": 404.06,
+          "end": 408.48
+        },
+        {
+          "index": 1,
+          "text": "Then scientists looked again.",
+          "start": 408.88,
+          "end": 410.22
+        },
+        {
+          "index": 2,
+          "text": "And that planet probably isn't even there!",
+          "start": 410.62,
+          "end": 412.36
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "chapter": 9,
+      "scene": "S55",
+      "heading": false,
+      "text": "Oops! We may have texted an empty house.",
+      "start": 414.36,
+      "end": 416.66,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Oops!",
+          "start": 414.36,
+          "end": 414.72
+        },
+        {
+          "index": 1,
+          "text": "We may have texted an empty house.",
+          "start": 415.12,
+          "end": 416.66
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "chapter": 10,
+      "scene": "S56",
+      "heading": false,
+      "text": "Now turn it around. What if a letter comes to us? In 2023, an art project tried it. A spacecraft near Mars sent a pretend alien message to Earth.",
+      "start": 422.06,
+      "end": 431.56,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now turn it around.",
+          "start": 422.06,
+          "end": 423.05
+        },
+        {
+          "index": 1,
+          "text": "What if a letter comes to us?",
+          "start": 423.45,
+          "end": 424.62
+        },
+        {
+          "index": 2,
+          "text": "In 2023, an art project tried it.",
+          "start": 425.02,
+          "end": 427.22
+        },
+        {
+          "index": 3,
+          "text": "A spacecraft near Mars sent a pretend alien message to Earth.",
+          "start": 427.62,
+          "end": 430.76
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "chapter": 10,
+      "scene": "S57",
+      "heading": false,
+      "text": "Thousands of people tried to read it. It took about a year! And that one was written by humans.",
+      "start": 432.76,
+      "end": 438.15,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Thousands of people tried to read it.",
+          "start": 432.76,
+          "end": 434.28
+        },
+        {
+          "index": 1,
+          "text": "It took about a year!",
+          "start": 434.68,
+          "end": 435.53
+        },
+        {
+          "index": 2,
+          "text": "And that one was written by humans.",
+          "start": 435.93,
+          "end": 437.35
+        }
+      ]
+    },
+    {
+      "index": 57,
+      "chapter": 10,
+      "scene": "S58",
+      "heading": false,
+      "text": "And the giant telescope? In 2020, its cables began to snap. One of them tore a hole in the dish.",
+      "start": 439.35,
+      "end": 445.79,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And the giant telescope?",
+          "start": 439.35,
+          "end": 440.48
+        },
+        {
+          "index": 1,
+          "text": "In 2020, its cables began to snap.",
+          "start": 440.88,
+          "end": 443.07
+        },
+        {
+          "index": 2,
+          "text": "One of them tore a hole in the dish.",
+          "start": 443.47,
+          "end": 444.99
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "chapter": 10,
+      "scene": "S59",
+      "heading": false,
+      "text": "And then, one morning in December, the huge platform above it came crashing down. Luckily, nobody was hurt.",
+      "start": 446.99,
+      "end": 453.47,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And then, one morning in December, the huge platform above it came crashing down.",
+          "start": 446.99,
+          "end": 451.07
+        },
+        {
+          "index": 1,
+          "text": "Luckily, nobody was hurt.",
+          "start": 451.47,
+          "end": 452.67
+        }
+      ]
+    },
+    {
+      "index": 59,
+      "chapter": 10,
+      "scene": "S60",
+      "heading": false,
+      "text": "So the last picture in our letter shows a machine that's gone. The letter has outlived the one who sent it.",
+      "start": 454.67,
+      "end": 459.75,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So the last picture in our letter shows a machine that's gone.",
+          "start": 454.67,
+          "end": 457.56
+        },
+        {
+          "index": 1,
+          "text": "The letter has outlived the one who sent it.",
+          "start": 457.96,
+          "end": 459.75
+        }
+      ]
+    },
+    {
+      "index": 60,
+      "chapter": 11,
+      "scene": "S61",
+      "heading": false,
+      "text": "So, what did we tell the aliens? We can count. We're made of this. We look like this. We live here. And we built that!",
+      "start": 465.15,
+      "end": 472.89,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So, what did we tell the aliens?",
+          "start": 465.15,
+          "end": 466.79
+        },
+        {
+          "index": 1,
+          "text": "We can count.",
+          "start": 467.19,
+          "end": 467.75
+        },
+        {
+          "index": 2,
+          "text": "We're made of this.",
+          "start": 468.15,
+          "end": 468.81
+        },
+        {
+          "index": 3,
+          "text": "We look like this.",
+          "start": 469.21,
+          "end": 470.03
+        },
+        {
+          "index": 4,
+          "text": "We live here.",
+          "start": 470.43,
+          "end": 471.05
+        },
+        {
+          "index": 5,
+          "text": "And we built that!",
+          "start": 471.45,
+          "end": 472.09
+        }
+      ]
+    },
+    {
+      "index": 61,
+      "chapter": 11,
+      "scene": "S62",
+      "heading": false,
+      "text": "Will anybody ever read it? Probably not. And the people who sent it knew that!",
+      "start": 474.09,
+      "end": 478.69,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Will anybody ever read it?",
+          "start": 474.09,
+          "end": 475.28
+        },
+        {
+          "index": 1,
+          "text": "Probably not.",
+          "start": 475.68,
+          "end": 476.29
+        },
+        {
+          "index": 2,
+          "text": "And the people who sent it knew that!",
+          "start": 476.69,
+          "end": 477.89
+        }
+      ]
+    },
+    {
+      "index": 62,
+      "chapter": 11,
+      "scene": "S63",
+      "heading": false,
+      "text": "But maybe the letter was never really for aliens. Maybe it was for us.",
+      "start": 479.89,
+      "end": 484.21,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But maybe the letter was never really for aliens.",
+          "start": 479.89,
+          "end": 482.08
+        },
+        {
+          "index": 1,
+          "text": "Maybe it was for us.",
+          "start": 482.48,
+          "end": 483.41
+        }
+      ]
+    },
+    {
+      "index": 63,
+      "chapter": 11,
+      "scene": "S64",
+      "heading": false,
+      "text": "Because it asks a wonderful question. If you had one tiny picture to show who we are, what would you draw?",
+      "start": 485.41,
+      "end": 491.24,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Because it asks a wonderful question.",
+          "start": 485.41,
+          "end": 487.13
+        },
+        {
+          "index": 1,
+          "text": "If you had one tiny picture to show who we are, what would you draw?",
+          "start": 487.53,
+          "end": 490.44
+        }
+      ]
+    },
+    {
+      "index": 64,
+      "chapter": 11,
+      "scene": "S65",
+      "heading": false,
+      "text": "Kiki, Tess, any news from space? Oh! They want to know where the snacks are.",
+      "start": 492.44,
+      "end": 497.7,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Kiki, Tess, any news from space?",
+          "start": 492.44,
+          "end": 494.38
+        },
+        {
+          "index": 1,
+          "text": "Oh!",
+          "start": 494.78,
+          "end": 495.14
+        },
+        {
+          "index": 2,
+          "text": "They want to know where the snacks are.",
+          "start": 495.54,
+          "end": 496.9
+        }
+      ]
+    },
+    {
+      "index": 65,
+      "chapter": 11,
+      "scene": "S66",
+      "heading": false,
+      "text": "So, what would you put in the letter? Tell me in the comments! Subscribe, watch another video, and keep asking the big questions!",
+      "start": 498.9,
+      "end": 505.19,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So, what would you put in the letter?",
+          "start": 498.9,
+          "end": 500.32
+        },
+        {
+          "index": 1,
+          "text": "Tell me in the comments!",
+          "start": 500.72,
+          "end": 501.65
+        },
+        {
+          "index": 2,
+          "text": "Subscribe, watch another video, and keep asking the big questions!",
+          "start": 502.05,
+          "end": 505.19
+        }
+      ]
+    }
+  ]
+}
