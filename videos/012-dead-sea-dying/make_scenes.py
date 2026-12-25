@@ -292,7 +292,7 @@ DL = a('that dry land', -0.1)
 scene('S28', [
     place('top', split=ramp(a('got so low'), a('in the middle', 0.3)), sfx=[[a('broke in two'), 'impact', 4], [DL, 'rumble', 4]]),
     ch('stella', 480, G, 330, [[0, 'shocked'], [DL, 'amazed']], pose=[[0, 'armsUp'], [a('In the late'), 'point']], at=a(0.1)),
-    head('The Lake Broke in 2!', a('And then the lake', -0.1), 'ink', 96, x=560, y=200, until=a('In the late', -0.1) - 0.005), head('Late 1970s', a('In the late', -0.1), 'ink', 100, x=560, y=200),
+    head('The Lake Broke in 2!', a('And then the lake', -0.1), 'ink', 80, x=540, y=200, until=a('In the late', -0.1) - 0.005), head('Late 1970s', a('In the late', -0.1), 'ink', 100, x=560, y=200),
 ], **OUT)
 a = A('S29')
 SO_ = a('But the south', -0.1)

@@ -272,7 +272,7 @@ a = A('S22')
 KN, BN, BT = a('He has a hurt', -0.1), a('But not a single', -0.1), a('He did lose', -0.1)
 scene('S22', [
     place('wood', '-', day=[[0, 0.05], [a('wakes up', 0.8), 0.6]], sx=1690),
-    ch('bo', 760, [[0, 1000], [a('wakes up'), 1000], [a('wakes up', 0.7), G]], 340, [[0, 'asleep'], [a('wakes up'), 'shocked'], [KN, 'worried'], [BN, 'excited'], [BT, 'confused']], pose=[[0, None], [KN, 'hug'], [BN, 'armsUp'], [BT, 'shrug']], rot=[[0, -78], [a('wakes up'), -78], [a('wakes up', 0.7), 0]], motion=[[0, 'still'], [a('wakes up', 0.7), 'idle']], entrance='none', sfx=[[a('wakes up'), 'reveal', 3]], **NICK),
+    ch('bo', 760, [[0, 925], [a('wakes up'), 925], [a('wakes up', 0.7), G]], 340, [[0, 'asleep'], [a('wakes up'), 'shocked'], [KN, 'worried'], [BN, 'excited'], [BT, 'confused']], pose=[[0, None], [KN, 'hug'], [BN, 'armsUp'], [BT, 'shrug']], rot=[[0, -78], [a('wakes up'), -78], [a('wakes up', 0.7), 0]], motion=[[0, 'still'], [a('wakes up', 0.7), 'idle']], entrance='none', sfx=[[a('wakes up'), 'reveal', 3]], **NICK),
     ico('bandage', 1260, 480, 190, at=KN, until=BN, sfx=[[KN, 'tick', 2]]), X('xray', 1260, 500, kind='leg', s=220, crack=0, at=BN + 0.005, until=BT, sfx=[[BN, 'reveal', 3]]), *[ico('boot', x, 560, 170, at=a('both of his boots', 0.2 * i), sfx=[[a('both of his boots', 0.2 * i), 'step', 3]]) for i, x in enumerate((1180, 1420))],
     head('He Wakes Up!', a('he wakes', -0.1), size=92, until=KN - 0.005), head('A Hurt Knee, Some Bruises', KN, 'paper', until=BN - 0.005), head('Not 1 Broken Bone!', BN, size=92, until=BT - 0.005), head('He Lost Both Boots, Though', BT, 'paper'), source('RAF Museum', KN, color='ink'),
 ], **OUT)
@@ -332,7 +332,7 @@ a = A('S29')
 AL = a('And she was all alone', -0.1)
 scene('S29', [
     place('jungle', '-'),
-    ch('kiki', 860, [[0, 730], [a(0.7), 1000], [a('She woke up'), 1000], [a('on the ground'), G]], 340, [[0, 'asleep'], [a('She woke up'), 'confused'], [a('She had a broken'), 'worried'], [AL, 'scared']], pose=[[0, None], [a('She had a broken'), 'hug'], [AL, 'shrug']], rot=[[0, 0], [a(0.7), 80], [a('She woke up'), 80], [a('on the ground'), 0]], motion=[[0, 'still'], [a('on the ground', 0.2), 'idle']], entrance='none', wear=[specs('kiki', o=[[0, 1], [a("she'd lost"), 1], [a("lost her glasses", 0.5), 0]], drop=[[0, 0], [a("she'd lost"), 0], [a("lost her glasses", 0.5), 190]])]),
+    ch('kiki', 860, [[0, 730], [a(0.7), 905], [a('on the ground', 0.4), 905], [a('on the ground', 1.2), G]], 340, [[0, 'asleep'], [a('on the ground', 0.2), 'confused'], [a('She had a broken'), 'worried'], [AL, 'scared']], pose=[[0, None], [a('She had a broken'), 'hug'], [AL, 'shrug']], rot=[[0, 0], [a(0.7), 80], [a('on the ground', 0.4), 80], [a('on the ground', 1.2), 0]], motion=[[0, 'still'], [a('on the ground', 1.3), 'idle']], entrance='none', wear=[specs('kiki', o=[[0, 1], [a("she'd lost"), 1], [a("lost her glasses", 0.5), 0]], drop=[[0, 0], [a("she'd lost"), 0], [a("lost her glasses", 0.5), 190]])]),
     ico('bandage', 1300, 470, 180, at=a('a broken bone', -0.1), until=AL, sfx=[[a('a broken bone'), 'tick', 2]]),
     head('She Woke Up!', a('She woke up', -0.1), 'paper', 92, until=a('She had', -0.1)), head('A Broken Bone, No Glasses', a('She had'), 'paper', until=AL - 0.005), head('All Alone in a Huge Forest', AL),
 ], **OUT)
@@ -687,6 +687,9 @@ end_screen('S69', who=('stella', 'ollie', 'bo'))
 end_sky()
 
 # ---------------------------------------------------------------- write
+ENDS = {}     # where the clouds of each scene are when it ends
+
+
 def sky_flows():
     """The clouds go on where the last scene left them, and the ground and the daylight move instead of jumping."""
     E = lambda q: 4 * q ** 3 if q < 0.5 else 1 - (-2 * q + 2) ** 3 / 2
@@ -696,9 +699,9 @@ def sky_flows():
         for (a0, x), (b0, y) in zip(v, v[1:]):
             if p <= b0: return x + (y - x) * E((p - a0) / max(1e-6, b0 - a0))
         return v[-1][1]
-    off = tim = 0; last = None
+    off = tim = 0; last = None; ENDS.clear()
     for sc in sk.S:
-        airs = [e for e in sc['els'] if e and e['t'] == 'x009_air2']; sec = sk.secs(sc['id'])
+        airs = [e for e in sc['els'] if e and e['t'] in ('x009_air2', 'x009_desert')]; sec = sk.secs(sc['id'])
         for e in airs:
             if last is not None and e['ident'] == last['ident'] and not sk.WIN[sc['id']]['first'] and not e.get('at'):
                 e['o0'], e['t0'] = round(off), round(tim, 2)
@@ -711,12 +714,15 @@ def sky_flows():
         e = airs[-1] if airs else None
         if e:
             m = e.get('m', 1); mean = sum(kv(m, (i + 0.5) / 40) for i in range(40)) / 40
-            off, tim = e['o0'] + e.get('v', 300) * sec * mean, e['t0'] + sec
+            off, tim = e['o0'] + e.get('v', 300) * sec * mean, e['t0'] + sec; ENDS[sc['id']] = dict(ident=e['ident'], o0=round(off), t0=round(tim, 2), m=kv(m, 1))
         last = e if e and (e.get('until') or 1) >= 1 else None
 
 
 sky_flows()
 finish_places()
+for prev, cur in zip(sk.S, sk.S[1:]):                    # the old sky under an opening circle goes on from where it was
+    o, q = cur['els'][0], ENDS.get(prev['id'])
+    if q and o.get('ident') == q['ident'] and o.get('until'): o.update(o0=q['o0'], t0=q['t0'], m=q['m'])
 merge_captions([
     ('S10', "But That", "He Isn't", "But He Isn't Falling\nThrough Nothing"),
     ('S22', 'He Wakes Up!', 'A Hurt Knee', 'Awake! A Hurt Knee, Some Bruises'),

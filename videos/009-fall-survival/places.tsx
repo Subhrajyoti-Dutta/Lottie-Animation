@@ -25,7 +25,7 @@ const fallen = (v: number, m: any, p: number, t: number, sec: number) => {
 // from below (kind: 'fields' | 'snow' | 'jungle' | 'valley'); items: mountain (Everest's height), sun
 reg('x009_air2', (el, p, t, lt) => {
   const d = c01(N(el.day, p, 1)), [a, b] = skyAt(d), h = has(el, ['sun']), L = c01(N(el.land, p, 0)), sec = el.sec ?? 8;
-  const off = (el.o0 ?? 0) + fallen(el.v ?? 300, el.m, p, t, sec), tc = t + (el.t0 ?? 0), ly = 1320 - 560 * ez(L), k = el.kind ?? 'fields';
+  const now = lt + (el.at ?? 0) * sec, off = (el.o0 ?? 0) + fallen(el.v ?? 300, el.m, p, now, sec), tc = now + (el.t0 ?? 0), ly = 1320 - 560 * ez(L), k = el.kind ?? 'fields';
   const W = 2500, H = 1700;
   const near = [mix('#2C3E7C', '#79C06F', d), mix('#34508C', '#A6D27A', d), mix('#2A4A80', '#E8D27C', d), mix('#355A8C', '#5FB070', d)];
   return P(el, lt, <g>
@@ -142,7 +142,7 @@ reg('x009_test', (el, p, t, lt) => {
 
 // ------------------------------------------------------------------ the desert with the rocket track. v = how fast the land runs past (px/s), m = multiplier
 reg('x009_desert', (el, p, t, lt) => {
-  const off = fallen(el.v ?? 0, el.m, p, t, el.sec ?? 8);
+  const off = (el.o0 ?? 0) + fallen(el.v ?? 0, el.m, p, lt + (el.at ?? 0) * (el.sec ?? 8), el.sec ?? 8);
   const wrap = (x: number, w: number) => (((x % w) + w) % w) - 260;
   return P(el, lt, <g>
     <Grad id="e9s" c={['#2A72B4', '#8CC8E4', '#FFE9C0']} h={860} /><Sun x={1660} y={200} t={t} />{[0, 1, 2].map((i) => <Cloud key={i} x={wrap(i * 800 - off * 0.05 + t * 8, 2500)} y={260 + 50 * i} s={0.9} />)}

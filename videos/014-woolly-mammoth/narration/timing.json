@@ -1,1 +1,1990 @@
-{"duration": 10, "paragraphs": [{"scene": "S01", "start": 0.5, "end": 9, "chapter": 0, "text": "", "sentences": []}], "chapters": [{"title": "1. Hook", "start": 0, "end": 10}]}
+{
+  "version": 1,
+  "script": "narration/script.md",
+  "mode": "draft",
+  "time_unit": "seconds",
+  "note": "Times are on the final audio timeline (same for every output file).",
+  "duration": 529.22,
+  "sample_rate": 48000,
+  "audio": {
+    "narration": "narration.wav",
+    "subtitles": "subtitles.srt"
+  },
+  "chapters": [
+    {
+      "index": 0,
+      "title": "1. The Woolly Mouse",
+      "start": 0.5,
+      "end": 34.86
+    },
+    {
+      "index": 1,
+      "title": "2. Meet the Mammoth",
+      "start": 40.26,
+      "end": 79.44
+    },
+    {
+      "index": 2,
+      "title": "3. The Last Island",
+      "start": 84.84,
+      "end": 127.57
+    },
+    {
+      "index": 3,
+      "title": "4. Why Not Clone It?",
+      "start": 132.97,
+      "end": 176.52
+    },
+    {
+      "index": 4,
+      "title": "5. A Book in Tiny Pieces",
+      "start": 181.92,
+      "end": 221.2
+    },
+    {
+      "index": 5,
+      "title": "6. The Goat That Died Out Twice",
+      "start": 226.6,
+      "end": 262.19
+    },
+    {
+      "index": 6,
+      "title": "7. The Trick",
+      "start": 267.59,
+      "end": 305.85
+    },
+    {
+      "index": 7,
+      "title": "8. The Longest Wait",
+      "start": 311.25,
+      "end": 344.28
+    },
+    {
+      "index": 8,
+      "title": "9. The Wolf Fight",
+      "start": 349.68,
+      "end": 392.23
+    },
+    {
+      "index": 9,
+      "title": "10. Why Do It at All?",
+      "start": 397.63,
+      "end": 441.3
+    },
+    {
+      "index": 10,
+      "title": "11. The Trouble",
+      "start": 446.7,
+      "end": 478.13
+    },
+    {
+      "index": 11,
+      "title": "12. So, Could We?",
+      "start": 483.53,
+      "end": 527.72
+    }
+  ],
+  "paragraphs": [
+    {
+      "index": 0,
+      "chapter": 0,
+      "scene": "S01",
+      "heading": false,
+      "text": "Look at this mouse! Long, golden, woolly hair. It looks like it just walked out of a hair salon!",
+      "start": 0.5,
+      "end": 6.42,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Look at this mouse!",
+          "start": 0.5,
+          "end": 1.32
+        },
+        {
+          "index": 1,
+          "text": "Long, golden, woolly hair.",
+          "start": 1.72,
+          "end": 3.34
+        },
+        {
+          "index": 2,
+          "text": "It looks like it just walked out of a hair salon!",
+          "start": 3.74,
+          "end": 5.62
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "chapter": 0,
+      "scene": "S02",
+      "heading": false,
+      "text": "It wasn't born like that by accident. Scientists gave it the coat of a giant. A giant that died out thousands of years ago!",
+      "start": 7.62,
+      "end": 14.67,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "It wasn't born like that by accident.",
+          "start": 7.62,
+          "end": 9.25
+        },
+        {
+          "index": 1,
+          "text": "Scientists gave it the coat of a giant.",
+          "start": 9.65,
+          "end": 11.4
+        },
+        {
+          "index": 2,
+          "text": "A giant that died out thousands of years ago!",
+          "start": 11.8,
+          "end": 13.87
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "chapter": 0,
+      "scene": "S03",
+      "heading": false,
+      "text": "The woolly mammoth! And the people who made this mouse want to bring it back. Not in a film. For real!",
+      "start": 15.87,
+      "end": 21.73,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "The woolly mammoth!",
+          "start": 15.87,
+          "end": 16.57
+        },
+        {
+          "index": 1,
+          "text": "And the people who made this mouse want to bring it back.",
+          "start": 16.97,
+          "end": 19.07
+        },
+        {
+          "index": 2,
+          "text": "Not in a film.",
+          "start": 19.47,
+          "end": 20.11
+        },
+        {
+          "index": 3,
+          "text": "For real!",
+          "start": 20.51,
+          "end": 20.93
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "chapter": 0,
+      "scene": "S04",
+      "heading": false,
+      "text": "They've got hundreds of millions of dollars to do it. And they've already moved the date once.",
+      "start": 22.93,
+      "end": 27.93,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "They've got hundreds of millions of dollars to do it.",
+          "start": 22.93,
+          "end": 25.09
+        },
+        {
+          "index": 1,
+          "text": "And they've already moved the date once.",
+          "start": 25.49,
+          "end": 27.13
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "chapter": 0,
+      "scene": "S05",
+      "heading": false,
+      "text": "So, could we really bring back the woolly mammoth? The answer is stranger than yes. And a lot more fun than no!",
+      "start": 29.13,
+      "end": 34.86,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So, could we really bring back the woolly mammoth?",
+          "start": 29.13,
+          "end": 31.27
+        },
+        {
+          "index": 1,
+          "text": "The answer is stranger than yes.",
+          "start": 31.67,
+          "end": 33.32
+        },
+        {
+          "index": 2,
+          "text": "And a lot more fun than no!",
+          "start": 33.72,
+          "end": 34.86
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "chapter": 1,
+      "scene": "S06",
+      "heading": false,
+      "text": "Meet Tess! Today, she's playing a woolly mammoth. The real one was about as big as an elephant.",
+      "start": 40.26,
+      "end": 45.96,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Meet Tess!",
+          "start": 40.26,
+          "end": 40.84
+        },
+        {
+          "index": 1,
+          "text": "Today, she's playing a woolly mammoth.",
+          "start": 41.24,
+          "end": 42.84
+        },
+        {
+          "index": 2,
+          "text": "The real one was about as big as an elephant.",
+          "start": 43.24,
+          "end": 45.16
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "chapter": 1,
+      "scene": "S07",
+      "heading": false,
+      "text": "And this is Kiki. She's playing an Asian elephant. That's the closest family the mammoth has left!",
+      "start": 47.16,
+      "end": 52.92,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And this is Kiki.",
+          "start": 47.16,
+          "end": 47.97
+        },
+        {
+          "index": 1,
+          "text": "She's playing an Asian elephant.",
+          "start": 48.37,
+          "end": 49.82
+        },
+        {
+          "index": 2,
+          "text": "That's the closest family the mammoth has left!",
+          "start": 50.22,
+          "end": 52.12
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "chapter": 1,
+      "scene": "S08",
+      "heading": false,
+      "text": "Now look at the ears. Kiki's are big. Tess's are tiny! In the cold, big ears lose a lot of heat. So the mammoth kept everything small.",
+      "start": 54.12,
+      "end": 62.55,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now look at the ears.",
+          "start": 54.12,
+          "end": 55.02
+        },
+        {
+          "index": 1,
+          "text": "Kiki's are big.",
+          "start": 55.42,
+          "end": 56.15
+        },
+        {
+          "index": 2,
+          "text": "Tess's are tiny!",
+          "start": 56.55,
+          "end": 57.36
+        },
+        {
+          "index": 3,
+          "text": "In the cold, big ears lose a lot of heat.",
+          "start": 57.76,
+          "end": 59.76
+        },
+        {
+          "index": 4,
+          "text": "So the mammoth kept everything small.",
+          "start": 60.16,
+          "end": 61.75
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "chapter": 1,
+      "scene": "S09",
+      "heading": false,
+      "text": "And then, the coat! Thick, long and shaggy. Probably dark brown, like chocolate.",
+      "start": 63.75,
+      "end": 68.89,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And then, the coat!",
+          "start": 63.75,
+          "end": 64.52
+        },
+        {
+          "index": 1,
+          "text": "Thick, long and shaggy.",
+          "start": 64.92,
+          "end": 66.06
+        },
+        {
+          "index": 2,
+          "text": "Probably dark brown, like chocolate.",
+          "start": 66.46,
+          "end": 68.09
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "chapter": 1,
+      "scene": "S10",
+      "heading": false,
+      "text": "Even its blood was special! It kept working in the cold, when an elephant's blood would struggle.",
+      "start": 70.09,
+      "end": 75.43,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Even its blood was special!",
+          "start": 70.09,
+          "end": 71.25
+        },
+        {
+          "index": 1,
+          "text": "It kept working in the cold, when an elephant's blood would struggle.",
+          "start": 71.65,
+          "end": 74.63
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "chapter": 1,
+      "scene": "S11",
+      "heading": false,
+      "text": "So this was an animal built for one thing. Snow!",
+      "start": 76.63,
+      "end": 79.44,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So this was an animal built for one thing.",
+          "start": 76.63,
+          "end": 78.62
+        },
+        {
+          "index": 1,
+          "text": "Snow!",
+          "start": 79.02,
+          "end": 79.44
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "chapter": 2,
+      "scene": "S12",
+      "heading": false,
+      "text": "For hundreds of thousands of years, mammoths walked across the cold, grassy north. Millions of footsteps!",
+      "start": 84.84,
+      "end": 90.99,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "For hundreds of thousands of years, mammoths walked across the cold, grassy north.",
+          "start": 84.84,
+          "end": 88.78
+        },
+        {
+          "index": 1,
+          "text": "Millions of footsteps!",
+          "start": 89.18,
+          "end": 90.19
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "chapter": 2,
+      "scene": "S13",
+      "heading": false,
+      "text": "Then the Ice Age ended. The world got warmer. Forests grew, and the grass got smaller and smaller.",
+      "start": 92.19,
+      "end": 98.4,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Then the Ice Age ended.",
+          "start": 92.19,
+          "end": 93.32
+        },
+        {
+          "index": 1,
+          "text": "The world got warmer.",
+          "start": 93.72,
+          "end": 94.68
+        },
+        {
+          "index": 2,
+          "text": "Forests grew, and the grass got smaller and smaller.",
+          "start": 95.08,
+          "end": 97.6
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "chapter": 2,
+      "scene": "S14",
+      "heading": false,
+      "text": "And there were people, too. Hunters! So who finished the mammoth? Scientists still argue. Many say the climate did most of it.",
+      "start": 99.6,
+      "end": 107.44,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And there were people, too.",
+          "start": 99.6,
+          "end": 100.64
+        },
+        {
+          "index": 1,
+          "text": "Hunters!",
+          "start": 101.04,
+          "end": 101.48
+        },
+        {
+          "index": 2,
+          "text": "So who finished the mammoth?",
+          "start": 101.88,
+          "end": 102.96
+        },
+        {
+          "index": 3,
+          "text": "Scientists still argue.",
+          "start": 103.36,
+          "end": 104.67
+        },
+        {
+          "index": 4,
+          "text": "Many say the climate did most of it.",
+          "start": 105.07,
+          "end": 106.64
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "chapter": 2,
+      "scene": "S15",
+      "heading": false,
+      "text": "But a small group was still alive. On a lonely island, far up in the Arctic Ocean!",
+      "start": 108.64,
+      "end": 113.55,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But a small group was still alive.",
+          "start": 108.64,
+          "end": 110.16
+        },
+        {
+          "index": 1,
+          "text": "On a lonely island, far up in the Arctic Ocean!",
+          "start": 110.56,
+          "end": 112.75
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "chapter": 2,
+      "scene": "S16",
+      "heading": false,
+      "text": "They lived there for about six thousand more years. So when the Egyptians built the Great Pyramid, there were still mammoths on Earth!",
+      "start": 114.75,
+      "end": 121.68,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "They lived there for about six thousand more years.",
+          "start": 114.75,
+          "end": 117.04
+        },
+        {
+          "index": 1,
+          "text": "So when the Egyptians built the Great Pyramid, there were still mammoths on Earth!",
+          "start": 117.44,
+          "end": 120.88
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "chapter": 2,
+      "scene": "S17",
+      "heading": false,
+      "text": "We only just missed them! And we even have frozen ones. So why can't we just... make one?",
+      "start": 122.88,
+      "end": 127.57,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "We only just missed them!",
+          "start": 122.88,
+          "end": 123.83
+        },
+        {
+          "index": 1,
+          "text": "And we even have frozen ones.",
+          "start": 124.23,
+          "end": 125.5
+        },
+        {
+          "index": 2,
+          "text": "So why can't we just... make one?",
+          "start": 125.9,
+          "end": 127.57
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "chapter": 3,
+      "scene": "S18",
+      "heading": false,
+      "text": "You know how it works in films. Find some old DNA, put it in an egg, and out comes a dinosaur!",
+      "start": 132.97,
+      "end": 138.51,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "You know how it works in films.",
+          "start": 132.97,
+          "end": 134.21
+        },
+        {
+          "index": 1,
+          "text": "Find some old DNA, put it in an egg, and out comes a dinosaur!",
+          "start": 134.61,
+          "end": 137.71
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "chapter": 3,
+      "scene": "S19",
+      "heading": false,
+      "text": "Now, let's try it for real. In Siberia, the ground is frozen all year. And sometimes, a mammoth comes out. With skin, and hair!",
+      "start": 139.71,
+      "end": 147.82,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now, let's try it for real.",
+          "start": 139.71,
+          "end": 140.96
+        },
+        {
+          "index": 1,
+          "text": "In Siberia, the ground is frozen all year.",
+          "start": 141.36,
+          "end": 143.77
+        },
+        {
+          "index": 2,
+          "text": "And sometimes, a mammoth comes out.",
+          "start": 144.17,
+          "end": 145.68
+        },
+        {
+          "index": 3,
+          "text": "With skin, and hair!",
+          "start": 146.08,
+          "end": 147.02
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "chapter": 3,
+      "scene": "S20",
+      "heading": false,
+      "text": "In twenty nineteen, scientists in Japan took cells from a mammoth called Yuka. She'd been frozen for twenty-eight thousand years.",
+      "start": 149.02,
+      "end": 156.46,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "In twenty nineteen, scientists in Japan took cells from a mammoth called Yuka.",
+          "start": 149.02,
+          "end": 153.02
+        },
+        {
+          "index": 1,
+          "text": "She'd been frozen for twenty-eight thousand years.",
+          "start": 153.42,
+          "end": 155.66
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "chapter": 3,
+      "scene": "S21",
+      "heading": false,
+      "text": "They put tiny parts of those cells into mouse eggs. And then they waited. And... something happened!",
+      "start": 157.66,
+      "end": 163.39,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "They put tiny parts of those cells into mouse eggs.",
+          "start": 157.66,
+          "end": 160.04
+        },
+        {
+          "index": 1,
+          "text": "And then they waited.",
+          "start": 160.44,
+          "end": 161.17
+        },
+        {
+          "index": 2,
+          "text": "And... something happened!",
+          "start": 161.57,
+          "end": 162.59
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "chapter": 3,
+      "scene": "S22",
+      "heading": false,
+      "text": "A few of them started to wake up. For a moment, it looked like they would grow!",
+      "start": 164.59,
+      "end": 168.79,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "A few of them started to wake up.",
+          "start": 164.59,
+          "end": 166.03
+        },
+        {
+          "index": 1,
+          "text": "For a moment, it looked like they would grow!",
+          "start": 166.43,
+          "end": 167.99
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "chapter": 3,
+      "scene": "S23",
+      "heading": false,
+      "text": "But not one of them did. The DNA was too broken. Cloning a mammoth with today's tools? The scientists said: impossible!",
+      "start": 169.99,
+      "end": 176.52,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But not one of them did.",
+          "start": 169.99,
+          "end": 170.85
+        },
+        {
+          "index": 1,
+          "text": "The DNA was too broken.",
+          "start": 171.25,
+          "end": 172.61
+        },
+        {
+          "index": 2,
+          "text": "Cloning a mammoth with today's tools?",
+          "start": 173.01,
+          "end": 174.58
+        },
+        {
+          "index": 3,
+          "text": "The scientists said: impossible!",
+          "start": 174.98,
+          "end": 176.52
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "chapter": 4,
+      "scene": "S24",
+      "heading": false,
+      "text": "Why is it broken? Think of DNA as a book. A huge book, with the instructions for a whole animal.",
+      "start": 181.92,
+      "end": 187.87,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Why is it broken?",
+          "start": 181.92,
+          "end": 182.65
+        },
+        {
+          "index": 1,
+          "text": "Think of DNA as a book.",
+          "start": 183.05,
+          "end": 184.25
+        },
+        {
+          "index": 2,
+          "text": "A huge book, with the instructions for a whole animal.",
+          "start": 184.65,
+          "end": 187.07
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "chapter": 4,
+      "scene": "S25",
+      "heading": false,
+      "text": "When an animal dies, the book starts to tear. Page by page. And after thousands of years? Confetti!",
+      "start": 189.07,
+      "end": 196.01,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "When an animal dies, the book starts to tear.",
+          "start": 189.07,
+          "end": 191.33
+        },
+        {
+          "index": 1,
+          "text": "Page by page.",
+          "start": 191.73,
+          "end": 192.65
+        },
+        {
+          "index": 2,
+          "text": "And after thousands of years?",
+          "start": 193.05,
+          "end": 194.35
+        },
+        {
+          "index": 3,
+          "text": "Confetti!",
+          "start": 194.75,
+          "end": 195.21
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "chapter": 4,
+      "scene": "S26",
+      "heading": false,
+      "text": "But here's the amazing part. Scientists have learned to read confetti! They've read DNA from mammoth teeth more than a million years old.",
+      "start": 197.21,
+      "end": 204.64,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But here's the amazing part.",
+          "start": 197.21,
+          "end": 198.36
+        },
+        {
+          "index": 1,
+          "text": "Scientists have learned to read confetti!",
+          "start": 198.76,
+          "end": 200.44
+        },
+        {
+          "index": 2,
+          "text": "They've read DNA from mammoth teeth more than a million years old.",
+          "start": 200.84,
+          "end": 203.84
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "chapter": 4,
+      "scene": "S27",
+      "heading": false,
+      "text": "And once, they got really lucky. A piece of mammoth skin froze and dried so fast that the DNA turned into something like glass.",
+      "start": 205.84,
+      "end": 213.47,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And once, they got really lucky.",
+          "start": 205.84,
+          "end": 207.3
+        },
+        {
+          "index": 1,
+          "text": "A piece of mammoth skin froze and dried so fast that the DNA turned into something like glass.",
+          "start": 207.7,
+          "end": 212.67
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "chapter": 4,
+      "scene": "S28",
+      "heading": false,
+      "text": "So today, we can read the mammoth's book. But a book isn't an animal. You can read a cake recipe all day. You still don't have a cake!",
+      "start": 214.67,
+      "end": 221.2,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So today, we can read the mammoth's book.",
+          "start": 214.67,
+          "end": 216.38
+        },
+        {
+          "index": 1,
+          "text": "But a book isn't an animal.",
+          "start": 216.78,
+          "end": 217.86
+        },
+        {
+          "index": 2,
+          "text": "You can read a cake recipe all day.",
+          "start": 218.26,
+          "end": 219.81
+        },
+        {
+          "index": 3,
+          "text": "You still don't have a cake!",
+          "start": 220.21,
+          "end": 221.2
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "chapter": 5,
+      "scene": "S29",
+      "heading": false,
+      "text": "Has anybody ever brought back an animal that was gone? Yes! Once. A wild goat, from the mountains of Spain.",
+      "start": 226.6,
+      "end": 233.92,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Has anybody ever brought back an animal that was gone?",
+          "start": 226.6,
+          "end": 229.06
+        },
+        {
+          "index": 1,
+          "text": "Yes!",
+          "start": 229.46,
+          "end": 229.93
+        },
+        {
+          "index": 2,
+          "text": "Once.",
+          "start": 230.33,
+          "end": 230.74
+        },
+        {
+          "index": 3,
+          "text": "A wild goat, from the mountains of Spain.",
+          "start": 231.14,
+          "end": 233.12
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "chapter": 5,
+      "scene": "S30",
+      "heading": false,
+      "text": "In the year two thousand, the very last one died. A branch fell on her. But scientists had saved some of her skin cells.",
+      "start": 235.12,
+      "end": 242.4,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "In the year two thousand, the very last one died.",
+          "start": 235.12,
+          "end": 237.65
+        },
+        {
+          "index": 1,
+          "text": "A branch fell on her.",
+          "start": 238.05,
+          "end": 239.01
+        },
+        {
+          "index": 2,
+          "text": "But scientists had saved some of her skin cells.",
+          "start": 239.41,
+          "end": 241.6
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "chapter": 5,
+      "scene": "S31",
+      "heading": false,
+      "text": "Three years later, they made a clone. And a baby was born! For the first time ever, an animal that had died out was back!",
+      "start": 243.6,
+      "end": 250.39,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Three years later, they made a clone.",
+          "start": 243.6,
+          "end": 245.27
+        },
+        {
+          "index": 1,
+          "text": "And a baby was born!",
+          "start": 245.67,
+          "end": 246.57
+        },
+        {
+          "index": 2,
+          "text": "For the first time ever, an animal that had died out was back!",
+          "start": 246.97,
+          "end": 249.59
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "chapter": 5,
+      "scene": "S32",
+      "heading": false,
+      "text": "But its lungs were sick. It lived for only a few minutes.",
+      "start": 251.59,
+      "end": 255.28,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But its lungs were sick.",
+          "start": 251.59,
+          "end": 252.56
+        },
+        {
+          "index": 1,
+          "text": "It lived for only a few minutes.",
+          "start": 252.96,
+          "end": 254.48
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "chapter": 5,
+      "scene": "S33",
+      "heading": false,
+      "text": "So this goat died out twice. And that was with good cells, only a few years old! So what's the plan for the mammoth?",
+      "start": 256.48,
+      "end": 262.19,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So this goat died out twice.",
+          "start": 256.48,
+          "end": 257.95
+        },
+        {
+          "index": 1,
+          "text": "And that was with good cells, only a few years old!",
+          "start": 258.35,
+          "end": 260.46
+        },
+        {
+          "index": 2,
+          "text": "So what's the plan for the mammoth?",
+          "start": 260.86,
+          "end": 262.19
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "chapter": 6,
+      "scene": "S34",
+      "heading": false,
+      "text": "Here's the trick. You don't start with a dead mammoth. You start with a living elephant!",
+      "start": 267.59,
+      "end": 272.27,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Here's the trick.",
+          "start": 267.59,
+          "end": 268.24
+        },
+        {
+          "index": 1,
+          "text": "You don't start with a dead mammoth.",
+          "start": 268.64,
+          "end": 269.89
+        },
+        {
+          "index": 2,
+          "text": "You start with a living elephant!",
+          "start": 270.29,
+          "end": 271.47
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "chapter": 6,
+      "scene": "S35",
+      "heading": false,
+      "text": "Because their books are almost the same! More than ninety-nine percent of the letters match.",
+      "start": 273.47,
+      "end": 278.44,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Because their books are almost the same!",
+          "start": 273.47,
+          "end": 275.08
+        },
+        {
+          "index": 1,
+          "text": "More than ninety-nine percent of the letters match.",
+          "start": 275.48,
+          "end": 277.64
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "chapter": 6,
+      "scene": "S36",
+      "heading": false,
+      "text": "But the book is huge. So that tiny difference is still a lot of letters! Which ones make you hairy? Which ones make you love the snow?",
+      "start": 279.64,
+      "end": 287.04,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But the book is huge.",
+          "start": 279.64,
+          "end": 280.57
+        },
+        {
+          "index": 1,
+          "text": "So that tiny difference is still a lot of letters!",
+          "start": 280.97,
+          "end": 283.2
+        },
+        {
+          "index": 2,
+          "text": "Which ones make you hairy?",
+          "start": 283.6,
+          "end": 284.58
+        },
+        {
+          "index": 3,
+          "text": "Which ones make you love the snow?",
+          "start": 284.98,
+          "end": 286.24
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "chapter": 6,
+      "scene": "S37",
+      "heading": false,
+      "text": "So first, you put the two books side by side. And you look for the changes that matter.",
+      "start": 288.24,
+      "end": 293.45,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So first, you put the two books side by side.",
+          "start": 288.24,
+          "end": 290.74
+        },
+        {
+          "index": 1,
+          "text": "And you look for the changes that matter.",
+          "start": 291.14,
+          "end": 292.65
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "chapter": 6,
+      "scene": "S38",
+      "heading": false,
+      "text": "Then you take an elephant cell, and you fix the letters, one by one. The tool works like tiny scissors!",
+      "start": 294.65,
+      "end": 300.62,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Then you take an elephant cell, and you fix the letters, one by one.",
+          "start": 294.65,
+          "end": 297.93
+        },
+        {
+          "index": 1,
+          "text": "The tool works like tiny scissors!",
+          "start": 298.33,
+          "end": 299.82
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "chapter": 6,
+      "scene": "S39",
+      "heading": false,
+      "text": "And then you have to turn that cell into a baby elephant. And that is the really hard part.",
+      "start": 301.82,
+      "end": 305.85,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And then you have to turn that cell into a baby elephant.",
+          "start": 301.82,
+          "end": 304.21
+        },
+        {
+          "index": 1,
+          "text": "And that is the really hard part.",
+          "start": 304.61,
+          "end": 305.85
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "chapter": 7,
+      "scene": "S40",
+      "heading": false,
+      "text": "An elephant is pregnant for almost two years. That's longer than any other mammal on Earth!",
+      "start": 311.25,
+      "end": 316.75,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "An elephant is pregnant for almost two years.",
+          "start": 311.25,
+          "end": 313.76
+        },
+        {
+          "index": 1,
+          "text": "That's longer than any other mammal on Earth!",
+          "start": 314.16,
+          "end": 315.95
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "chapter": 7,
+      "scene": "S41",
+      "heading": false,
+      "text": "And who carries the baby? Maybe an elephant mum. Or maybe a machine! But nobody has ever built one that big.",
+      "start": 317.95,
+      "end": 324.6,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And who carries the baby?",
+          "start": 317.95,
+          "end": 319.0
+        },
+        {
+          "index": 1,
+          "text": "Maybe an elephant mum.",
+          "start": 319.4,
+          "end": 320.38
+        },
+        {
+          "index": 2,
+          "text": "Or maybe a machine!",
+          "start": 320.78,
+          "end": 321.57
+        },
+        {
+          "index": 3,
+          "text": "But nobody has ever built one that big.",
+          "start": 321.97,
+          "end": 323.8
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "chapter": 7,
+      "scene": "S42",
+      "heading": false,
+      "text": "The first plan was a baby in twenty twenty-eight. But then the list of changes got longer. And longer. And longer!",
+      "start": 325.8,
+      "end": 333.09,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "The first plan was a baby in twenty twenty-eight.",
+          "start": 325.8,
+          "end": 328.14
+        },
+        {
+          "index": 1,
+          "text": "But then the list of changes got longer.",
+          "start": 328.54,
+          "end": 330.37
+        },
+        {
+          "index": 2,
+          "text": "And longer.",
+          "start": 330.77,
+          "end": 331.35
+        },
+        {
+          "index": 3,
+          "text": "And longer!",
+          "start": 331.75,
+          "end": 332.29
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "chapter": 7,
+      "scene": "S43",
+      "heading": false,
+      "text": "At first, they wanted to change about sixty genes. Now it's more than a hundred and fifty!",
+      "start": 334.29,
+      "end": 339.61,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "At first, they wanted to change about sixty genes.",
+          "start": 334.29,
+          "end": 336.93
+        },
+        {
+          "index": 1,
+          "text": "Now it's more than a hundred and fifty!",
+          "start": 337.33,
+          "end": 338.81
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "chapter": 7,
+      "scene": "S44",
+      "heading": false,
+      "text": "So now the company says: some time after twenty thirty. Maybe!",
+      "start": 340.81,
+      "end": 344.28,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So now the company says: some time after twenty thirty.",
+          "start": 340.81,
+          "end": 343.47
+        },
+        {
+          "index": 1,
+          "text": "Maybe!",
+          "start": 343.87,
+          "end": 344.28
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "chapter": 8,
+      "scene": "S45",
+      "heading": false,
+      "text": "But wait. Didn't they already bring back an animal? In twenty twenty-five, this was in the news everywhere. Dire wolves!",
+      "start": 349.68,
+      "end": 356.76,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But wait.",
+          "start": 349.68,
+          "end": 350.08
+        },
+        {
+          "index": 1,
+          "text": "Didn't they already bring back an animal?",
+          "start": 350.48,
+          "end": 352.15
+        },
+        {
+          "index": 2,
+          "text": "In twenty twenty-five, this was in the news everywhere.",
+          "start": 352.55,
+          "end": 354.91
+        },
+        {
+          "index": 3,
+          "text": "Dire wolves!",
+          "start": 355.31,
+          "end": 355.96
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "chapter": 8,
+      "scene": "S46",
+      "heading": false,
+      "text": "Dire wolves were big wolves from the Ice Age. And the company showed three white pups, and said: they're back!",
+      "start": 357.96,
+      "end": 363.85,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Dire wolves were big wolves from the Ice Age.",
+          "start": 357.96,
+          "end": 360.04
+        },
+        {
+          "index": 1,
+          "text": "And the company showed three white pups, and said: they're back!",
+          "start": 360.44,
+          "end": 363.05
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "chapter": 8,
+      "scene": "S47",
+      "heading": false,
+      "text": "But how did they make them? They say they took cells from a normal grey wolf, and changed about twenty spots in its book.",
+      "start": 365.05,
+      "end": 371.41,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But how did they make them?",
+          "start": 365.05,
+          "end": 365.93
+        },
+        {
+          "index": 1,
+          "text": "They say they took cells from a normal grey wolf, and changed about twenty spots in its book.",
+          "start": 366.33,
+          "end": 370.61
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "chapter": 8,
+      "scene": "S48",
+      "heading": false,
+      "text": "And a lot of scientists said: hold on! That's not a dire wolf. That's a grey wolf with a few changes!",
+      "start": 372.61,
+      "end": 378.79,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And a lot of scientists said: hold on!",
+          "start": 372.61,
+          "end": 374.47
+        },
+        {
+          "index": 1,
+          "text": "That's not a dire wolf.",
+          "start": 374.87,
+          "end": 375.86
+        },
+        {
+          "index": 2,
+          "text": "That's a grey wolf with a few changes!",
+          "start": 376.26,
+          "end": 377.99
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "chapter": 8,
+      "scene": "S49",
+      "heading": false,
+      "text": "So here's a fun question. If you paint stripes on a horse, is it a zebra? And if you change a hundred stripes? A thousand?",
+      "start": 379.99,
+      "end": 387.39,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So here's a fun question.",
+          "start": 379.99,
+          "end": 381.2
+        },
+        {
+          "index": 1,
+          "text": "If you paint stripes on a horse, is it a zebra?",
+          "start": 381.6,
+          "end": 383.7
+        },
+        {
+          "index": 2,
+          "text": "And if you change a hundred stripes?",
+          "start": 384.1,
+          "end": 385.63
+        },
+        {
+          "index": 3,
+          "text": "A thousand?",
+          "start": 386.03,
+          "end": 386.59
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "chapter": 8,
+      "scene": "S50",
+      "heading": false,
+      "text": "There's no line in nature that tells you. Somebody has to choose the name!",
+      "start": 388.59,
+      "end": 392.23,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "There's no line in nature that tells you.",
+          "start": 388.59,
+          "end": 390.55
+        },
+        {
+          "index": 1,
+          "text": "Somebody has to choose the name!",
+          "start": 390.95,
+          "end": 392.23
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "chapter": 9,
+      "scene": "S51",
+      "heading": false,
+      "text": "So why would anybody want a hairy elephant? Well, one reason is under your feet. If you live in the far north!",
+      "start": 397.63,
+      "end": 403.95,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So why would anybody want a hairy elephant?",
+          "start": 397.63,
+          "end": 399.54
+        },
+        {
+          "index": 1,
+          "text": "Well, one reason is under your feet.",
+          "start": 399.94,
+          "end": 401.75
+        },
+        {
+          "index": 2,
+          "text": "If you live in the far north!",
+          "start": 402.15,
+          "end": 403.15
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "chapter": 9,
+      "scene": "S52",
+      "heading": false,
+      "text": "The ground there is frozen, and it's full of old plants. If it melts, the plants rot. And that warms up the whole planet!",
+      "start": 405.15,
+      "end": 411.7,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "The ground there is frozen, and it's full of old plants.",
+          "start": 405.15,
+          "end": 407.51
+        },
+        {
+          "index": 1,
+          "text": "If it melts, the plants rot.",
+          "start": 407.91,
+          "end": 409.23
+        },
+        {
+          "index": 2,
+          "text": "And that warms up the whole planet!",
+          "start": 409.63,
+          "end": 410.9
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "chapter": 9,
+      "scene": "S53",
+      "heading": false,
+      "text": "Now, snow is like a blanket. It keeps the ground warm. But big animals stamp it flat! And then the cold gets in.",
+      "start": 412.9,
+      "end": 419.66,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now, snow is like a blanket.",
+          "start": 412.9,
+          "end": 414.15
+        },
+        {
+          "index": 1,
+          "text": "It keeps the ground warm.",
+          "start": 414.55,
+          "end": 415.57
+        },
+        {
+          "index": 2,
+          "text": "But big animals stamp it flat!",
+          "start": 415.97,
+          "end": 417.37
+        },
+        {
+          "index": 3,
+          "text": "And then the cold gets in.",
+          "start": 417.77,
+          "end": 418.86
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "chapter": 9,
+      "scene": "S54",
+      "heading": false,
+      "text": "In Siberia, a father and son are already testing the idea. With horses and bison, though. Not mammoths!",
+      "start": 420.86,
+      "end": 427.83,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "In Siberia, a father and son are already testing the idea.",
+          "start": 420.86,
+          "end": 424.19
+        },
+        {
+          "index": 1,
+          "text": "With horses and bison, though.",
+          "start": 424.59,
+          "end": 425.98
+        },
+        {
+          "index": 2,
+          "text": "Not mammoths!",
+          "start": 426.38,
+          "end": 427.03
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "chapter": 9,
+      "scene": "S55",
+      "heading": false,
+      "text": "But you'd need huge herds. And one baby is not a herd!",
+      "start": 429.03,
+      "end": 432.74,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But you'd need huge herds.",
+          "start": 429.03,
+          "end": 430.19
+        },
+        {
+          "index": 1,
+          "text": "And one baby is not a herd!",
+          "start": 430.59,
+          "end": 431.94
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "chapter": 9,
+      "scene": "S56",
+      "heading": false,
+      "text": "The better reason might be the tools. The same company is helping to test a vaccine for baby elephants. Real ones! Living today!",
+      "start": 433.94,
+      "end": 441.3,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "The better reason might be the tools.",
+          "start": 433.94,
+          "end": 435.54
+        },
+        {
+          "index": 1,
+          "text": "The same company is helping to test a vaccine for baby elephants.",
+          "start": 435.94,
+          "end": 439.35
+        },
+        {
+          "index": 2,
+          "text": "Real ones!",
+          "start": 439.75,
+          "end": 440.33
+        },
+        {
+          "index": 3,
+          "text": "Living today!",
+          "start": 440.73,
+          "end": 441.3
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "chapter": 10,
+      "scene": "S57",
+      "heading": false,
+      "text": "But there's trouble, too. Asian elephants are in danger themselves. There are only around fifty thousand left in the wild.",
+      "start": 446.7,
+      "end": 453.7,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But there's trouble, too.",
+          "start": 446.7,
+          "end": 447.69
+        },
+        {
+          "index": 1,
+          "text": "Asian elephants are in danger themselves.",
+          "start": 448.09,
+          "end": 450.17
+        },
+        {
+          "index": 2,
+          "text": "There are only around fifty thousand left in the wild.",
+          "start": 450.57,
+          "end": 452.9
+        }
+      ]
+    },
+    {
+      "index": 57,
+      "chapter": 10,
+      "scene": "S58",
+      "heading": false,
+      "text": "Should they carry strange babies for almost two years? A lot of people say no!",
+      "start": 454.9,
+      "end": 459.63,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Should they carry strange babies for almost two years?",
+          "start": 454.9,
+          "end": 457.38
+        },
+        {
+          "index": 1,
+          "text": "A lot of people say no!",
+          "start": 457.78,
+          "end": 458.83
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "chapter": 10,
+      "scene": "S59",
+      "heading": false,
+      "text": "And elephants need a family. They learn everything from their mums and aunties. Who would teach a mammoth to be a mammoth?",
+      "start": 460.83,
+      "end": 467.12,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And elephants need a family.",
+          "start": 460.83,
+          "end": 462.18
+        },
+        {
+          "index": 1,
+          "text": "They learn everything from their mums and aunties.",
+          "start": 462.58,
+          "end": 464.5
+        },
+        {
+          "index": 2,
+          "text": "Who would teach a mammoth to be a mammoth?",
+          "start": 464.9,
+          "end": 466.32
+        }
+      ]
+    },
+    {
+      "index": 59,
+      "chapter": 10,
+      "scene": "S60",
+      "heading": false,
+      "text": "And its home is mostly gone. The cold, endless grass? It's forest and swamp now.",
+      "start": 468.32,
+      "end": 473.76,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And its home is mostly gone.",
+          "start": 468.32,
+          "end": 469.58
+        },
+        {
+          "index": 1,
+          "text": "The cold, endless grass?",
+          "start": 469.98,
+          "end": 471.23
+        },
+        {
+          "index": 2,
+          "text": "It's forest and swamp now.",
+          "start": 471.63,
+          "end": 472.96
+        }
+      ]
+    },
+    {
+      "index": 60,
+      "chapter": 10,
+      "scene": "S61",
+      "heading": false,
+      "text": "So some scientists say: spend the money on the animals we still have!",
+      "start": 474.96,
+      "end": 478.13,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So some scientists say: spend the money on the animals we still have!",
+          "start": 474.96,
+          "end": 478.13
+        }
+      ]
+    },
+    {
+      "index": 61,
+      "chapter": 11,
+      "scene": "S62",
+      "heading": false,
+      "text": "So, could we bring back the real woolly mammoth? No. Its book is torn, and nobody can clone it.",
+      "start": 483.53,
+      "end": 489.42,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So, could we bring back the real woolly mammoth?",
+          "start": 483.53,
+          "end": 485.64
+        },
+        {
+          "index": 1,
+          "text": "No. Its book is torn, and nobody can clone it.",
+          "start": 486.04,
+          "end": 488.62
+        }
+      ]
+    },
+    {
+      "index": 62,
+      "chapter": 11,
+      "scene": "S63",
+      "heading": false,
+      "text": "Could we make a hairy elephant that loves the snow? Maybe! Nobody has ever made anything like it. But it could work.",
+      "start": 490.62,
+      "end": 497.54,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Could we make a hairy elephant that loves the snow?",
+          "start": 490.62,
+          "end": 492.6
+        },
+        {
+          "index": 1,
+          "text": "Maybe!",
+          "start": 493.0,
+          "end": 493.41
+        },
+        {
+          "index": 2,
+          "text": "Nobody has ever made anything like it.",
+          "start": 493.81,
+          "end": 495.6
+        },
+        {
+          "index": 3,
+          "text": "But it could work.",
+          "start": 496.0,
+          "end": 496.74
+        }
+      ]
+    },
+    {
+      "index": 63,
+      "chapter": 11,
+      "scene": "S64",
+      "heading": false,
+      "text": "But it wouldn't be the old mammoth coming home. It would be something new. An elephant in a mammoth costume!",
+      "start": 498.74,
+      "end": 504.54,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But it wouldn't be the old mammoth coming home.",
+          "start": 498.74,
+          "end": 500.49
+        },
+        {
+          "index": 1,
+          "text": "It would be something new.",
+          "start": 500.89,
+          "end": 501.8
+        },
+        {
+          "index": 2,
+          "text": "An elephant in a mammoth costume!",
+          "start": 502.2,
+          "end": 503.74
+        }
+      ]
+    },
+    {
+      "index": 64,
+      "chapter": 11,
+      "scene": "S65",
+      "heading": false,
+      "text": "So the next time you read that an animal is back, ask one question. How much of it is old? And how much is brand new?",
+      "start": 505.74,
+      "end": 512.47,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So the next time you read that an animal is back, ask one question.",
+          "start": 505.74,
+          "end": 509.02
+        },
+        {
+          "index": 1,
+          "text": "How much of it is old?",
+          "start": 509.42,
+          "end": 510.24
+        },
+        {
+          "index": 2,
+          "text": "And how much is brand new?",
+          "start": 510.64,
+          "end": 511.67
+        }
+      ]
+    },
+    {
+      "index": 65,
+      "chapter": 11,
+      "scene": "S66",
+      "heading": false,
+      "text": "Speaking of costumes. Tess, you can take it off now. Phew! That was warm!",
+      "start": 513.67,
+      "end": 519.03,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Speaking of costumes.",
+          "start": 513.67,
+          "end": 514.78
+        },
+        {
+          "index": 1,
+          "text": "Tess, you can take it off now.",
+          "start": 515.18,
+          "end": 516.53
+        },
+        {
+          "index": 2,
+          "text": "Phew!",
+          "start": 516.93,
+          "end": 517.26
+        },
+        {
+          "index": 3,
+          "text": "That was warm!",
+          "start": 517.66,
+          "end": 518.23
+        }
+      ]
+    },
+    {
+      "index": 66,
+      "chapter": 11,
+      "scene": "S67",
+      "heading": false,
+      "text": "So, if you could bring back one animal, which one would it be? Tell me in the comments! Subscribe, watch another video, and keep asking the big questions!",
+      "start": 520.23,
+      "end": 527.72,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So, if you could bring back one animal, which one would it be?",
+          "start": 520.23,
+          "end": 522.85
+        },
+        {
+          "index": 1,
+          "text": "Tell me in the comments!",
+          "start": 523.25,
+          "end": 524.18
+        },
+        {
+          "index": 2,
+          "text": "Subscribe, watch another video, and keep asking the big questions!",
+          "start": 524.58,
+          "end": 527.72
+        }
+      ]
+    }
+  ]
+}
