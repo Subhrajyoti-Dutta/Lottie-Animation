@@ -6,6 +6,8 @@ import { registerElement } from '../../shared/engine/registry';
 import { kf, step } from '../../shared/engine/kf';
 import { C, col } from '../../shared/brand/palette';
 import { S, c01, ez, rnd, mix, label } from '../../shared/engine/props';
+import './places';
+import '../011-536-dark-sky/props';
 
 // derived tones (never picked by hand, see docs/style-guide.md)
 const SAND = mix(C.tangerine, C.deep, 0.45);
@@ -138,7 +140,7 @@ registerElement('x012_gauge', (el, p, t, lt) => {
  * gw: 0..1 progress of fresh groundwater arrows from the left. cav: 0..1 cavity eaten in the salt layer.
  * sag: 0..1 the surface collapses into the cavity. x: nothing in x/y, those are the engine's.
  */
-registerElement('x012_ground', (el, p, t, lt) => {
+registerElement('x012_ground0', (el, p, t, lt) => {
   const K = (v: any, d: number) => kf(v, p, d);
   const w = el.w ?? 1500, d = el.d ?? 520, hw = w / 2;
   const lake = c01(K(el.lake, 0));
@@ -218,7 +220,7 @@ registerElement('x012_snow', (el, p, t, lt) => {
 
 // ------------------------------------------------------------------ evaporation ponds (top view)
 /** x012_ponds: cols x rows of ponds. water 0..1, crust 0..1 (white mineral crust grows). */
-registerElement('x012_ponds', (el, p, t, lt) => {
+registerElement('x012_ponds0', (el, p, t, lt) => {
   const K = (v: any, d: number) => kf(v, p, d);
   const cols = el.cols ?? 3, rows = el.rows ?? 2, pw = el.pw ?? 260, ph = el.ph ?? 170, gap = 34;
   const water = c01(K(el.water, 1));
@@ -256,7 +258,7 @@ registerElement('x012_ponds', (el, p, t, lt) => {
  * extra: 0..1 small extra pumps along the river.
  */
 const riverPt = (s: number): [number, number] => [Math.sin(s * 9) * 26 + s * -10, -330 + s * 560];
-registerElement('x012_river', (el, p, t, lt) => {
+registerElement('x012_river0', (el, p, t, lt) => {
   const K = (v: any, d: number) => kf(v, p, d);
   const east = c01(K(el.east, 0)), west = c01(K(el.west, 0));
   const eastQ = c01(K(el.eastQ, 0)), westQ = c01(K(el.westQ, 0));
@@ -615,7 +617,7 @@ registerElement('x012_hold', (el, p, t, lt) => {
 
 // ------------------------------------------------------------------ underwater
 /** x012_under: a full-frame underwater wash with drifting light ripples. o 0..1. Place at 960, 540. */
-registerElement('x012_under', (el, p, t, lt) => {
+registerElement('x012_under0', (el, p, t, lt) => {
   const o = c01(kf(el.o, p, 1)) ;
   return S(
     <g opacity={o}>

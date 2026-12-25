@@ -1,1 +1,2144 @@
-{"duration": 10, "paragraphs": [{"scene": "S01", "start": 0.5, "end": 9, "chapter": 0, "text": "", "sentences": []}], "chapters": [{"title": "1. Hook", "start": 0, "end": 10}]}
+{
+  "version": 1,
+  "script": "narration/script.md",
+  "mode": "draft",
+  "time_unit": "seconds",
+  "note": "Times are on the final audio timeline (same for every output file).",
+  "duration": 593.83,
+  "sample_rate": 48000,
+  "audio": {
+    "narration": "narration.wav",
+    "subtitles": "subtitles.srt"
+  },
+  "chapters": [
+    {
+      "index": 0,
+      "title": "1. The Sea You Can't Sink In",
+      "start": 0.5,
+      "end": 41.33
+    },
+    {
+      "index": 1,
+      "title": "2. The Strangest Lake on Earth",
+      "start": 46.73,
+      "end": 95.33
+    },
+    {
+      "index": 2,
+      "title": "3. Where Does the Salt Come From?",
+      "start": 100.73,
+      "end": 142.41
+    },
+    {
+      "index": 3,
+      "title": "4. Who Turned Off the Tap?",
+      "start": 147.81,
+      "end": 197.1
+    },
+    {
+      "index": 4,
+      "title": "5. One Lake, Two Ends",
+      "start": 202.5,
+      "end": 258.14
+    },
+    {
+      "index": 5,
+      "title": "6. Watching It Fall",
+      "start": 263.54,
+      "end": 302.06
+    },
+    {
+      "index": 6,
+      "title": "7. The Ground Bites Back",
+      "start": 307.46,
+      "end": 360.97
+    },
+    {
+      "index": 7,
+      "title": "8. It Snows Salt",
+      "start": 366.37,
+      "end": 414.67
+    },
+    {
+      "index": 8,
+      "title": "9. It Almost Died Before",
+      "start": 420.07,
+      "end": 466.13
+    },
+    {
+      "index": 9,
+      "title": "10. Will It Disappear?",
+      "start": 471.53,
+      "end": 519.51
+    },
+    {
+      "index": 10,
+      "title": "11. Can We Save It?",
+      "start": 524.91,
+      "end": 557.2
+    },
+    {
+      "index": 11,
+      "title": "12. Down, but Not Gone",
+      "start": 562.6,
+      "end": 592.33
+    }
+  ],
+  "paragraphs": [
+    {
+      "index": 0,
+      "chapter": 0,
+      "scene": "S01",
+      "heading": false,
+      "text": "Look at Stella! She's lying on the water, reading a book. No boat. No swim ring. She can't sink, even if she tries!",
+      "start": 0.5,
+      "end": 8.28,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Look at Stella!",
+          "start": 0.5,
+          "end": 1.12
+        },
+        {
+          "index": 1,
+          "text": "She's lying on the water, reading a book.",
+          "start": 1.52,
+          "end": 3.29
+        },
+        {
+          "index": 2,
+          "text": "No boat.",
+          "start": 3.69,
+          "end": 4.17
+        },
+        {
+          "index": 3,
+          "text": "No swim ring.",
+          "start": 4.57,
+          "end": 5.33
+        },
+        {
+          "index": 4,
+          "text": "She can't sink, even if she tries!",
+          "start": 5.73,
+          "end": 7.48
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "chapter": 0,
+      "scene": "S02",
+      "heading": false,
+      "text": "This is the Dead Sea. And it has a problem. Every single year, the water drops by about a metre!",
+      "start": 9.48,
+      "end": 15.3,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "This is the Dead Sea.",
+          "start": 9.48,
+          "end": 10.34
+        },
+        {
+          "index": 1,
+          "text": "And it has a problem.",
+          "start": 10.74,
+          "end": 11.64
+        },
+        {
+          "index": 2,
+          "text": "Every single year, the water drops by about a metre!",
+          "start": 12.04,
+          "end": 14.5
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "chapter": 0,
+      "scene": "S03",
+      "heading": false,
+      "text": "Along the shore, the ground is opening up. Some of the holes could swallow a whole house!",
+      "start": 16.5,
+      "end": 21.52,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Along the shore, the ground is opening up.",
+          "start": 16.5,
+          "end": 18.49
+        },
+        {
+          "index": 1,
+          "text": "Some of the holes could swallow a whole house!",
+          "start": 18.89,
+          "end": 20.72
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "chapter": 0,
+      "scene": "S04",
+      "heading": false,
+      "text": "And down below, it's snowing. Underwater! And that snow isn't ice. It's salt.",
+      "start": 22.72,
+      "end": 28.06,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And down below, it's snowing.",
+          "start": 22.72,
+          "end": 24.05
+        },
+        {
+          "index": 1,
+          "text": "Underwater!",
+          "start": 24.45,
+          "end": 24.94
+        },
+        {
+          "index": 2,
+          "text": "And that snow isn't ice.",
+          "start": 25.34,
+          "end": 26.42
+        },
+        {
+          "index": 3,
+          "text": "It's salt.",
+          "start": 26.82,
+          "end": 27.26
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "chapter": 0,
+      "scene": "S05",
+      "heading": false,
+      "text": "At one end, the sea is running away from its beaches. At the other end, it's trying to flood the hotels!",
+      "start": 29.26,
+      "end": 34.92,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "At one end, the sea is running away from its beaches.",
+          "start": 29.26,
+          "end": 31.69
+        },
+        {
+          "index": 1,
+          "text": "At the other end, it's trying to flood the hotels!",
+          "start": 32.09,
+          "end": 34.12
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "chapter": 0,
+      "scene": "S06",
+      "heading": false,
+      "text": "So who is draining the Dead Sea? And could it disappear forever? Grab your towel. Let's find out!",
+      "start": 36.12,
+      "end": 41.33,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So who is draining the Dead Sea?",
+          "start": 36.12,
+          "end": 37.54
+        },
+        {
+          "index": 1,
+          "text": "And could it disappear forever?",
+          "start": 37.94,
+          "end": 39.2
+        },
+        {
+          "index": 2,
+          "text": "Grab your towel.",
+          "start": 39.6,
+          "end": 40.31
+        },
+        {
+          "index": 3,
+          "text": "Let's find out!",
+          "start": 40.71,
+          "end": 41.33
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "chapter": 1,
+      "scene": "S07",
+      "heading": false,
+      "text": "First surprise. The Dead Sea isn't a sea! It's a lake. It sits in a deep crack in the Earth, with Jordan on one side, and Israel and the West Bank on the other.",
+      "start": 46.73,
+      "end": 56.54,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "First surprise.",
+          "start": 46.73,
+          "end": 47.59
+        },
+        {
+          "index": 1,
+          "text": "The Dead Sea isn't a sea!",
+          "start": 47.99,
+          "end": 49.14
+        },
+        {
+          "index": 2,
+          "text": "It's a lake.",
+          "start": 49.54,
+          "end": 50.1
+        },
+        {
+          "index": 3,
+          "text": "It sits in a deep crack in the Earth, with Jordan on one side, and Israel and the West Bank on the other.",
+          "start": 50.5,
+          "end": 55.74
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "chapter": 1,
+      "scene": "S08",
+      "heading": false,
+      "text": "And it's really, really low. Imagine the Empire State Building, standing on this beach. The tip of its antenna would only just reach the level of the ocean!",
+      "start": 57.74,
+      "end": 66.18,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And it's really, really low.",
+          "start": 57.74,
+          "end": 58.85
+        },
+        {
+          "index": 1,
+          "text": "Imagine the Empire State Building, standing on this beach.",
+          "start": 59.25,
+          "end": 62.12
+        },
+        {
+          "index": 2,
+          "text": "The tip of its antenna would only just reach the level of the ocean!",
+          "start": 62.52,
+          "end": 65.38
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "chapter": 1,
+      "scene": "S09",
+      "heading": false,
+      "text": "This beach is the lowest dry land on the whole planet.",
+      "start": 67.38,
+      "end": 70.56,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "This beach is the lowest dry land on the whole planet.",
+          "start": 67.38,
+          "end": 69.76
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "chapter": 1,
+      "scene": "S10",
+      "heading": false,
+      "text": "Now, the water. Kiki, don't drink that! The ocean is salty. But this is about ten times saltier.",
+      "start": 71.76,
+      "end": 78.4,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now, the water.",
+          "start": 71.76,
+          "end": 72.56
+        },
+        {
+          "index": 1,
+          "text": "Kiki, don't drink that!",
+          "start": 72.96,
+          "end": 73.87
+        },
+        {
+          "index": 2,
+          "text": "The ocean is salty.",
+          "start": 74.27,
+          "end": 75.45
+        },
+        {
+          "index": 3,
+          "text": "But this is about ten times saltier.",
+          "start": 75.85,
+          "end": 77.6
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "chapter": 1,
+      "scene": "S11",
+      "heading": false,
+      "text": "All that salt makes the water very heavy. So Ollie takes a big breath, dives in, and pops right back up. Like a cork!",
+      "start": 79.6,
+      "end": 86.89,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "All that salt makes the water very heavy.",
+          "start": 79.6,
+          "end": 81.53
+        },
+        {
+          "index": 1,
+          "text": "So Ollie takes a big breath, dives in, and pops right back up.",
+          "start": 81.93,
+          "end": 85.13
+        },
+        {
+          "index": 2,
+          "text": "Like a cork!",
+          "start": 85.53,
+          "end": 86.09
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "chapter": 1,
+      "scene": "S12",
+      "heading": false,
+      "text": "No fish. No crabs. No seaweed. That's why people call it dead. But remember that word. The Dead Sea has a secret.",
+      "start": 88.09,
+      "end": 95.33,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "No fish.",
+          "start": 88.09,
+          "end": 88.67
+        },
+        {
+          "index": 1,
+          "text": "No crabs.",
+          "start": 89.07,
+          "end": 89.75
+        },
+        {
+          "index": 2,
+          "text": "No seaweed.",
+          "start": 90.15,
+          "end": 90.86
+        },
+        {
+          "index": 3,
+          "text": "That's why people call it dead.",
+          "start": 91.26,
+          "end": 92.53
+        },
+        {
+          "index": 4,
+          "text": "But remember that word.",
+          "start": 92.93,
+          "end": 93.81
+        },
+        {
+          "index": 5,
+          "text": "The Dead Sea has a secret.",
+          "start": 94.21,
+          "end": 95.33
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "chapter": 2,
+      "scene": "S13",
+      "heading": false,
+      "text": "So how does a lake get this salty? Watch the water. A river flows in, and it brings a tiny bit of salt.",
+      "start": 100.73,
+      "end": 106.86,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So how does a lake get this salty?",
+          "start": 100.73,
+          "end": 102.19
+        },
+        {
+          "index": 1,
+          "text": "Watch the water.",
+          "start": 102.59,
+          "end": 103.34
+        },
+        {
+          "index": 2,
+          "text": "A river flows in, and it brings a tiny bit of salt.",
+          "start": 103.74,
+          "end": 106.06
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "chapter": 2,
+      "scene": "S14",
+      "heading": false,
+      "text": "But there's no way out! No river leaves this place. It's the bottom of the world.",
+      "start": 108.06,
+      "end": 112.91,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But there's no way out!",
+          "start": 108.06,
+          "end": 108.95
+        },
+        {
+          "index": 1,
+          "text": "No river leaves this place.",
+          "start": 109.35,
+          "end": 110.59
+        },
+        {
+          "index": 2,
+          "text": "It's the bottom of the world.",
+          "start": 110.99,
+          "end": 112.11
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "chapter": 2,
+      "scene": "S15",
+      "heading": false,
+      "text": "The only exit is up. The desert sun turns the water into vapour, and it floats away. But salt can't fly. So the salt stays behind.",
+      "start": 114.11,
+      "end": 122.8,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "The only exit is up.",
+          "start": 114.11,
+          "end": 115.23
+        },
+        {
+          "index": 1,
+          "text": "The desert sun turns the water into vapour, and it floats away.",
+          "start": 115.63,
+          "end": 118.76
+        },
+        {
+          "index": 2,
+          "text": "But salt can't fly.",
+          "start": 119.16,
+          "end": 120.18
+        },
+        {
+          "index": 3,
+          "text": "So the salt stays behind.",
+          "start": 120.58,
+          "end": 122.0
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "chapter": 2,
+      "scene": "S16",
+      "heading": false,
+      "text": "Now do that for thousands and thousands of years. More water in, more water up, and a little more salt every time!",
+      "start": 124.0,
+      "end": 130.25,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now do that for thousands and thousands of years.",
+          "start": 124.0,
+          "end": 126.17
+        },
+        {
+          "index": 1,
+          "text": "More water in, more water up, and a little more salt every time!",
+          "start": 126.57,
+          "end": 129.45
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "chapter": 2,
+      "scene": "S17",
+      "heading": false,
+      "text": "Think of the lake as a piggy bank. The river puts coins in. The sun takes coins out. And for a very long time, the two were about the same.",
+      "start": 131.45,
+      "end": 139.55,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Think of the lake as a piggy bank.",
+          "start": 131.45,
+          "end": 132.78
+        },
+        {
+          "index": 1,
+          "text": "The river puts coins in.",
+          "start": 133.18,
+          "end": 134.35
+        },
+        {
+          "index": 2,
+          "text": "The sun takes coins out.",
+          "start": 134.75,
+          "end": 135.93
+        },
+        {
+          "index": 3,
+          "text": "And for a very long time, the two were about the same.",
+          "start": 136.33,
+          "end": 138.75
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "chapter": 2,
+      "scene": "S18",
+      "heading": false,
+      "text": "Then somebody stopped putting coins in.",
+      "start": 140.75,
+      "end": 142.41,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Then somebody stopped putting coins in.",
+          "start": 140.75,
+          "end": 142.41
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "chapter": 3,
+      "scene": "S19",
+      "heading": false,
+      "text": "Meet the main suspect. Well, the main victim! The Jordan River. For ages, it kept the Dead Sea full.",
+      "start": 147.81,
+      "end": 154.56,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Meet the main suspect.",
+          "start": 147.81,
+          "end": 148.84
+        },
+        {
+          "index": 1,
+          "text": "Well, the main victim!",
+          "start": 149.24,
+          "end": 150.35
+        },
+        {
+          "index": 2,
+          "text": "The Jordan River.",
+          "start": 150.75,
+          "end": 151.56
+        },
+        {
+          "index": 3,
+          "text": "For ages, it kept the Dead Sea full.",
+          "start": 151.96,
+          "end": 153.76
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "chapter": 3,
+      "scene": "S20",
+      "heading": false,
+      "text": "But this is a dry place, and a lot of people need water. So in the nineteen fifties and sixties, the countries along the river started to build. Canals, pumps and dams!",
+      "start": 155.76,
+      "end": 165.38,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But this is a dry place, and a lot of people need water.",
+          "start": 155.76,
+          "end": 158.35
+        },
+        {
+          "index": 1,
+          "text": "So in the nineteen fifties and sixties, the countries along the river started to build.",
+          "start": 158.75,
+          "end": 162.82
+        },
+        {
+          "index": 2,
+          "text": "Canals, pumps and dams!",
+          "start": 163.22,
+          "end": 164.58
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "chapter": 3,
+      "scene": "S21",
+      "heading": false,
+      "text": "And honestly, can you blame them? Ollie wants a glass of water. Bo wants to grow tomatoes. It all makes sense.",
+      "start": 166.58,
+      "end": 173.29,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And honestly, can you blame them?",
+          "start": 166.58,
+          "end": 167.93
+        },
+        {
+          "index": 1,
+          "text": "Ollie wants a glass of water.",
+          "start": 168.33,
+          "end": 169.68
+        },
+        {
+          "index": 2,
+          "text": "Bo wants to grow tomatoes.",
+          "start": 170.08,
+          "end": 171.31
+        },
+        {
+          "index": 3,
+          "text": "It all makes sense.",
+          "start": 171.71,
+          "end": 172.49
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "chapter": 3,
+      "scene": "S22",
+      "heading": false,
+      "text": "But everybody took a sip. And when the river finally reached the Dead Sea, almost nothing was left. More than nine tenths of it was gone!",
+      "start": 174.49,
+      "end": 181.94,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But everybody took a sip.",
+          "start": 174.49,
+          "end": 175.59
+        },
+        {
+          "index": 1,
+          "text": "And when the river finally reached the Dead Sea, almost nothing was left.",
+          "start": 175.99,
+          "end": 179.33
+        },
+        {
+          "index": 2,
+          "text": "More than nine tenths of it was gone!",
+          "start": 179.73,
+          "end": 181.14
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "chapter": 3,
+      "scene": "S23",
+      "heading": false,
+      "text": "Imagine that happening to your pay. Reggie used to get ten coins. Now he gets less than one! But his rent is still the same.",
+      "start": 183.14,
+      "end": 190.74,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Imagine that happening to your pay.",
+          "start": 183.14,
+          "end": 184.67
+        },
+        {
+          "index": 1,
+          "text": "Reggie used to get ten coins.",
+          "start": 185.07,
+          "end": 186.68
+        },
+        {
+          "index": 2,
+          "text": "Now he gets less than one!",
+          "start": 187.08,
+          "end": 188.18
+        },
+        {
+          "index": 3,
+          "text": "But his rent is still the same.",
+          "start": 188.58,
+          "end": 189.94
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "chapter": 3,
+      "scene": "S24",
+      "heading": false,
+      "text": "He won't be broke tomorrow. But he will be broke. And that's exactly what is happening to the Dead Sea.",
+      "start": 191.94,
+      "end": 197.1,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "He won't be broke tomorrow.",
+          "start": 191.94,
+          "end": 193.06
+        },
+        {
+          "index": 1,
+          "text": "But he will be broke.",
+          "start": 193.46,
+          "end": 194.41
+        },
+        {
+          "index": 2,
+          "text": "And that's exactly what is happening to the Dead Sea.",
+          "start": 194.81,
+          "end": 197.1
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "chapter": 4,
+      "scene": "S25",
+      "heading": false,
+      "text": "But wait, there's a second thief! The Dead Sea is full of minerals, and one of them makes great plant food. It's called potash.",
+      "start": 202.5,
+      "end": 209.74,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But wait, there's a second thief!",
+          "start": 202.5,
+          "end": 203.76
+        },
+        {
+          "index": 1,
+          "text": "The Dead Sea is full of minerals, and one of them makes great plant food.",
+          "start": 204.16,
+          "end": 207.57
+        },
+        {
+          "index": 2,
+          "text": "It's called potash.",
+          "start": 207.97,
+          "end": 208.94
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "chapter": 4,
+      "scene": "S26",
+      "heading": false,
+      "text": "To get it, companies on both sides pump the water into huge, shallow pools. Then they let the sun cook it. The water leaves, and the minerals stay.",
+      "start": 210.94,
+      "end": 219.32,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "To get it, companies on both sides pump the water into huge, shallow pools.",
+          "start": 210.94,
+          "end": 214.97
+        },
+        {
+          "index": 1,
+          "text": "Then they let the sun cook it.",
+          "start": 215.37,
+          "end": 216.47
+        },
+        {
+          "index": 2,
+          "text": "The water leaves, and the minerals stay.",
+          "start": 216.87,
+          "end": 218.52
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "chapter": 4,
+      "scene": "S27",
+      "heading": false,
+      "text": "How much of the problem is that? People argue about it! It's a real part. But the missing river is still the biggest reason.",
+      "start": 220.52,
+      "end": 227.43,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "How much of the problem is that?",
+          "start": 220.52,
+          "end": 221.64
+        },
+        {
+          "index": 1,
+          "text": "People argue about it!",
+          "start": 222.04,
+          "end": 222.97
+        },
+        {
+          "index": 2,
+          "text": "It's a real part.",
+          "start": 223.37,
+          "end": 224.12
+        },
+        {
+          "index": 3,
+          "text": "But the missing river is still the biggest reason.",
+          "start": 224.52,
+          "end": 226.63
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "chapter": 4,
+      "scene": "S28",
+      "heading": false,
+      "text": "And then the lake broke in two! In the late seventies, the water got so low that dry land appeared in the middle.",
+      "start": 228.63,
+      "end": 234.99,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And then the lake broke in two!",
+          "start": 228.63,
+          "end": 229.85
+        },
+        {
+          "index": 1,
+          "text": "In the late seventies, the water got so low that dry land appeared in the middle.",
+          "start": 230.25,
+          "end": 234.19
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "chapter": 4,
+      "scene": "S29",
+      "heading": false,
+      "text": "Today, the north is still a deep lake. But the south is only there because people keep pumping water into it.",
+      "start": 236.19,
+      "end": 242.19,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Today, the north is still a deep lake.",
+          "start": 236.19,
+          "end": 237.96
+        },
+        {
+          "index": 1,
+          "text": "But the south is only there because people keep pumping water into it.",
+          "start": 238.36,
+          "end": 241.39
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "chapter": 4,
+      "scene": "S30",
+      "heading": false,
+      "text": "And here's the crazy part. In those southern pools, salt keeps piling up on the floor. So the water rises, and creeps towards the hotels!",
+      "start": 243.39,
+      "end": 251.45,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And here's the crazy part.",
+          "start": 243.39,
+          "end": 244.57
+        },
+        {
+          "index": 1,
+          "text": "In those southern pools, salt keeps piling up on the floor.",
+          "start": 244.97,
+          "end": 247.74
+        },
+        {
+          "index": 2,
+          "text": "So the water rises, and creeps towards the hotels!",
+          "start": 248.14,
+          "end": 250.65
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "chapter": 4,
+      "scene": "S31",
+      "heading": false,
+      "text": "One end runs away from the beach. The other end tries to get into your hotel room. Welcome to the Dead Sea!",
+      "start": 252.65,
+      "end": 258.14,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "One end runs away from the beach.",
+          "start": 252.65,
+          "end": 254.13
+        },
+        {
+          "index": 1,
+          "text": "The other end tries to get into your hotel room.",
+          "start": 254.53,
+          "end": 256.75
+        },
+        {
+          "index": 2,
+          "text": "Welcome to the Dead Sea!",
+          "start": 257.15,
+          "end": 258.14
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "chapter": 5,
+      "scene": "S32",
+      "heading": false,
+      "text": "How fast is it falling? Picture a building with fifteen floors. In nineteen seventy, the water was up at the roof. Today, it's down on the street!",
+      "start": 263.54,
+      "end": 272.17,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "How fast is it falling?",
+          "start": 263.54,
+          "end": 264.65
+        },
+        {
+          "index": 1,
+          "text": "Picture a building with fifteen floors.",
+          "start": 265.05,
+          "end": 266.94
+        },
+        {
+          "index": 2,
+          "text": "In nineteen seventy, the water was up at the roof.",
+          "start": 267.34,
+          "end": 269.67
+        },
+        {
+          "index": 3,
+          "text": "Today, it's down on the street!",
+          "start": 270.07,
+          "end": 271.37
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "chapter": 5,
+      "scene": "S33",
+      "heading": false,
+      "text": "Kiki makes a mark at the water. One year later, the water is down here. And one more year? Down there!",
+      "start": 273.37,
+      "end": 279.94,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Kiki makes a mark at the water.",
+          "start": 273.37,
+          "end": 274.78
+        },
+        {
+          "index": 1,
+          "text": "One year later, the water is down here.",
+          "start": 275.18,
+          "end": 277.12
+        },
+        {
+          "index": 2,
+          "text": "And one more year?",
+          "start": 277.52,
+          "end": 278.33
+        },
+        {
+          "index": 3,
+          "text": "Down there!",
+          "start": 278.73,
+          "end": 279.14
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "chapter": 5,
+      "scene": "S34",
+      "heading": false,
+      "text": "And the shore is very flat. So when the water drops a little, the beach runs away a lot!",
+      "start": 281.14,
+      "end": 286.2,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And the shore is very flat.",
+          "start": 281.14,
+          "end": 282.42
+        },
+        {
+          "index": 1,
+          "text": "So when the water drops a little, the beach runs away a lot!",
+          "start": 282.82,
+          "end": 285.4
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "chapter": 5,
+      "scene": "S35",
+      "heading": false,
+      "text": "There was a spa here, right next to the water. Today, guests who want to swim have a really long trip. The sea is about three kilometres away!",
+      "start": 287.4,
+      "end": 295.34,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "There was a spa here, right next to the water.",
+          "start": 287.4,
+          "end": 289.51
+        },
+        {
+          "index": 1,
+          "text": "Today, guests who want to swim have a really long trip.",
+          "start": 289.91,
+          "end": 292.36
+        },
+        {
+          "index": 2,
+          "text": "The sea is about three kilometres away!",
+          "start": 292.76,
+          "end": 294.54
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "chapter": 5,
+      "scene": "S36",
+      "heading": false,
+      "text": "So now there's a lot of new, empty land. Great place for a picnic, right? No! Don't step there!",
+      "start": 296.54,
+      "end": 302.06,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So now there's a lot of new, empty land.",
+          "start": 296.54,
+          "end": 298.35
+        },
+        {
+          "index": 1,
+          "text": "Great place for a picnic, right?",
+          "start": 298.75,
+          "end": 300.24
+        },
+        {
+          "index": 2,
+          "text": "No!",
+          "start": 300.64,
+          "end": 301.01
+        },
+        {
+          "index": 3,
+          "text": "Don't step there!",
+          "start": 301.41,
+          "end": 302.06
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "chapter": 6,
+      "scene": "S37",
+      "heading": false,
+      "text": "Boom! A sinkhole. They started to show up in the nineteen eighties. And today, there are more than six thousand of them!",
+      "start": 307.46,
+      "end": 314.45,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Boom!",
+          "start": 307.46,
+          "end": 307.77
+        },
+        {
+          "index": 1,
+          "text": "A sinkhole.",
+          "start": 308.17,
+          "end": 308.78
+        },
+        {
+          "index": 2,
+          "text": "They started to show up in the nineteen eighties.",
+          "start": 309.18,
+          "end": 311.27
+        },
+        {
+          "index": 3,
+          "text": "And today, there are more than six thousand of them!",
+          "start": 311.67,
+          "end": 313.65
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "chapter": 6,
+      "scene": "S38",
+      "heading": false,
+      "text": "Some are as small as a room. Some are half as wide as a football field. And they can open with almost no warning!",
+      "start": 315.65,
+      "end": 321.82,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Some are as small as a room.",
+          "start": 315.65,
+          "end": 316.82
+        },
+        {
+          "index": 1,
+          "text": "Some are half as wide as a football field.",
+          "start": 317.22,
+          "end": 319.07
+        },
+        {
+          "index": 2,
+          "text": "And they can open with almost no warning!",
+          "start": 319.47,
+          "end": 321.02
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "chapter": 6,
+      "scene": "S39",
+      "heading": false,
+      "text": "But why? Let's cut the ground open. Hidden down there is a thick layer of old salt.",
+      "start": 323.02,
+      "end": 328.34,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But why?",
+          "start": 323.02,
+          "end": 323.48
+        },
+        {
+          "index": 1,
+          "text": "Let's cut the ground open.",
+          "start": 323.88,
+          "end": 325.06
+        },
+        {
+          "index": 2,
+          "text": "Hidden down there is a thick layer of old salt.",
+          "start": 325.46,
+          "end": 327.54
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "chapter": 6,
+      "scene": "S40",
+      "heading": false,
+      "text": "As long as salty lake water sat around it, the salt was safe. Salty water is already full. It can't eat any more salt!",
+      "start": 329.54,
+      "end": 336.93,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "As long as salty lake water sat around it, the salt was safe.",
+          "start": 329.54,
+          "end": 332.58
+        },
+        {
+          "index": 1,
+          "text": "Salty water is already full.",
+          "start": 332.98,
+          "end": 334.67
+        },
+        {
+          "index": 2,
+          "text": "It can't eat any more salt!",
+          "start": 335.07,
+          "end": 336.13
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "chapter": 6,
+      "scene": "S41",
+      "heading": false,
+      "text": "But then the lake pulls back, and fresh water from the hills comes in. And fresh water is hungry!",
+      "start": 338.13,
+      "end": 343.65,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But then the lake pulls back, and fresh water from the hills comes in.",
+          "start": 338.13,
+          "end": 341.23
+        },
+        {
+          "index": 1,
+          "text": "And fresh water is hungry!",
+          "start": 341.63,
+          "end": 342.85
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "chapter": 6,
+      "scene": "S42",
+      "heading": false,
+      "text": "It eats the salt, and leaves a big, empty cave. For a while the ground on top holds, like the crust of an empty pie. And then... crunch!",
+      "start": 344.85,
+      "end": 352.94,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "It eats the salt, and leaves a big, empty cave.",
+          "start": 344.85,
+          "end": 347.21
+        },
+        {
+          "index": 1,
+          "text": "For a while the ground on top holds, like the crust of an empty pie.",
+          "start": 347.61,
+          "end": 350.97
+        },
+        {
+          "index": 2,
+          "text": "And then... crunch!",
+          "start": 351.37,
+          "end": 352.14
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "chapter": 6,
+      "scene": "S43",
+      "heading": false,
+      "text": "A popular beach had to close. Roads broke. Palm trees fell in. One man who fights for the lake calls it nature's revenge!",
+      "start": 354.14,
+      "end": 360.97,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "A popular beach had to close.",
+          "start": 354.14,
+          "end": 355.63
+        },
+        {
+          "index": 1,
+          "text": "Roads broke.",
+          "start": 356.03,
+          "end": 356.67
+        },
+        {
+          "index": 2,
+          "text": "Palm trees fell in.",
+          "start": 357.07,
+          "end": 358.09
+        },
+        {
+          "index": 3,
+          "text": "One man who fights for the lake calls it nature's revenge!",
+          "start": 358.49,
+          "end": 360.97
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "chapter": 7,
+      "scene": "S44",
+      "heading": false,
+      "text": "Okay, let's go under the water. Because down there, something magical is happening. It's snowing!",
+      "start": 366.37,
+      "end": 372.19,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Okay, let's go under the water.",
+          "start": 366.37,
+          "end": 367.78
+        },
+        {
+          "index": 1,
+          "text": "Because down there, something magical is happening.",
+          "start": 368.18,
+          "end": 370.45
+        },
+        {
+          "index": 2,
+          "text": "It's snowing!",
+          "start": 370.85,
+          "end": 371.39
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "chapter": 7,
+      "scene": "S45",
+      "heading": false,
+      "text": "The water is so full of salt that it can't hold any more. So the extra salt turns into tiny crystals, and they slowly drift down.",
+      "start": 373.39,
+      "end": 381.32,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "The water is so full of salt that it can't hold any more.",
+          "start": 373.39,
+          "end": 376.24
+        },
+        {
+          "index": 1,
+          "text": "So the extra salt turns into tiny crystals, and they slowly drift down.",
+          "start": 376.64,
+          "end": 380.52
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "chapter": 7,
+      "scene": "S46",
+      "heading": false,
+      "text": "And they never melt! Year after year, the salt snow piles up on the floor.",
+      "start": 382.52,
+      "end": 387.04,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And they never melt!",
+          "start": 382.52,
+          "end": 383.25
+        },
+        {
+          "index": 1,
+          "text": "Year after year, the salt snow piles up on the floor.",
+          "start": 383.65,
+          "end": 386.24
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "chapter": 7,
+      "scene": "S47",
+      "heading": false,
+      "text": "Scientists love this. All over the world, there are giant layers of salt deep in the ground. And this is one of the only places where you can watch one being made!",
+      "start": 388.24,
+      "end": 396.99,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Scientists love this.",
+          "start": 388.24,
+          "end": 389.35
+        },
+        {
+          "index": 1,
+          "text": "All over the world, there are giant layers of salt deep in the ground.",
+          "start": 389.75,
+          "end": 392.93
+        },
+        {
+          "index": 2,
+          "text": "And this is one of the only places where you can watch one being made!",
+          "start": 393.33,
+          "end": 396.19
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "chapter": 7,
+      "scene": "S48",
+      "heading": false,
+      "text": "And now, the secret. In twenty eleven, divers went down to the bottom. And they found giant craters, with fresh water bubbling out!",
+      "start": 398.19,
+      "end": 405.57,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And now, the secret.",
+          "start": 398.19,
+          "end": 399.14
+        },
+        {
+          "index": 1,
+          "text": "In twenty eleven, divers went down to the bottom.",
+          "start": 399.54,
+          "end": 401.98
+        },
+        {
+          "index": 2,
+          "text": "And they found giant craters, with fresh water bubbling out!",
+          "start": 402.38,
+          "end": 404.77
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "chapter": 7,
+      "scene": "S49",
+      "heading": false,
+      "text": "And all around them, there was life! Soft, colourful carpets, made of tiny microbes. So the Dead Sea isn't dead. It's just very, very small!",
+      "start": 406.77,
+      "end": 414.67,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And all around them, there was life!",
+          "start": 406.77,
+          "end": 408.07
+        },
+        {
+          "index": 1,
+          "text": "Soft, colourful carpets, made of tiny microbes.",
+          "start": 408.47,
+          "end": 411.23
+        },
+        {
+          "index": 2,
+          "text": "So the Dead Sea isn't dead.",
+          "start": 411.63,
+          "end": 412.91
+        },
+        {
+          "index": 3,
+          "text": "It's just very, very small!",
+          "start": 413.31,
+          "end": 414.67
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "chapter": 8,
+      "scene": "S50",
+      "heading": false,
+      "text": "Maybe you're thinking, lakes change. Maybe this is just nature! Good question. So let's go back in time.",
+      "start": 420.07,
+      "end": 426.43,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Maybe you're thinking, lakes change.",
+          "start": 420.07,
+          "end": 421.49
+        },
+        {
+          "index": 1,
+          "text": "Maybe this is just nature!",
+          "start": 421.89,
+          "end": 423.0
+        },
+        {
+          "index": 2,
+          "text": "Good question.",
+          "start": 423.4,
+          "end": 424.01
+        },
+        {
+          "index": 3,
+          "text": "So let's go back in time.",
+          "start": 424.41,
+          "end": 425.63
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "chapter": 8,
+      "scene": "S51",
+      "heading": false,
+      "text": "In the last Ice Age, this whole valley was one giant lake, almost three hundred metres deeper than today!",
+      "start": 427.63,
+      "end": 433.57,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "In the last Ice Age, this whole valley was one giant lake, almost three hundred metres deeper than today!",
+          "start": 427.63,
+          "end": 432.77
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "chapter": 8,
+      "scene": "S52",
+      "heading": false,
+      "text": "And even further back? To find out, scientists drilled a very deep hole, right in the middle of the lake.",
+      "start": 434.77,
+      "end": 440.75,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And even further back?",
+          "start": 434.77,
+          "end": 435.64
+        },
+        {
+          "index": 1,
+          "text": "To find out, scientists drilled a very deep hole, right in the middle of the lake.",
+          "start": 436.04,
+          "end": 439.95
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "chapter": 8,
+      "scene": "S53",
+      "heading": false,
+      "text": "And look what Tess found! A thick layer of salt. And on top of it, little round stones. Beach stones! In the middle of the lake!",
+      "start": 441.95,
+      "end": 449.55,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And look what Tess found!",
+          "start": 441.95,
+          "end": 442.92
+        },
+        {
+          "index": 1,
+          "text": "A thick layer of salt.",
+          "start": 443.32,
+          "end": 444.28
+        },
+        {
+          "index": 2,
+          "text": "And on top of it, little round stones.",
+          "start": 444.68,
+          "end": 446.4
+        },
+        {
+          "index": 3,
+          "text": "Beach stones!",
+          "start": 446.8,
+          "end": 447.5
+        },
+        {
+          "index": 4,
+          "text": "In the middle of the lake!",
+          "start": 447.9,
+          "end": 448.75
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "chapter": 8,
+      "scene": "S54",
+      "heading": false,
+      "text": "So about a hundred and twenty thousand years ago, this was a beach. The Dead Sea had dried up, almost completely!",
+      "start": 450.75,
+      "end": 456.85,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So about a hundred and twenty thousand years ago, this was a beach.",
+          "start": 450.75,
+          "end": 453.71
+        },
+        {
+          "index": 1,
+          "text": "The Dead Sea had dried up, almost completely!",
+          "start": 454.11,
+          "end": 456.05
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "chapter": 8,
+      "scene": "S55",
+      "heading": false,
+      "text": "But back then, the rain stopped. Today, the river is still flowing. We just drink it before it gets there. So this time, it's not nature. It's us.",
+      "start": 458.05,
+      "end": 466.13,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But back then, the rain stopped.",
+          "start": 458.05,
+          "end": 459.34
+        },
+        {
+          "index": 1,
+          "text": "Today, the river is still flowing.",
+          "start": 459.74,
+          "end": 461.42
+        },
+        {
+          "index": 2,
+          "text": "We just drink it before it gets there.",
+          "start": 461.82,
+          "end": 463.35
+        },
+        {
+          "index": 3,
+          "text": "So this time, it's not nature.",
+          "start": 463.75,
+          "end": 465.25
+        },
+        {
+          "index": 4,
+          "text": "It's us.",
+          "start": 465.65,
+          "end": 466.13
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "chapter": 9,
+      "scene": "S56",
+      "heading": false,
+      "text": "So, the big question. Will the Dead Sea disappear? You may have seen the headline: gone by twenty fifty!",
+      "start": 471.53,
+      "end": 477.94,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So, the big question.",
+          "start": 471.53,
+          "end": 472.73
+        },
+        {
+          "index": 1,
+          "text": "Will the Dead Sea disappear?",
+          "start": 473.13,
+          "end": 474.32
+        },
+        {
+          "index": 2,
+          "text": "You may have seen the headline: gone by twenty fifty!",
+          "start": 474.72,
+          "end": 477.14
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "chapter": 9,
+      "scene": "S57",
+      "heading": false,
+      "text": "Probably not! And the reason is beautiful. The salt is saving it.",
+      "start": 479.14,
+      "end": 483.54,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Probably not!",
+          "start": 479.14,
+          "end": 479.71
+        },
+        {
+          "index": 1,
+          "text": "And the reason is beautiful.",
+          "start": 480.11,
+          "end": 481.4
+        },
+        {
+          "index": 2,
+          "text": "The salt is saving it.",
+          "start": 481.8,
+          "end": 482.74
+        }
+      ]
+    },
+    {
+      "index": 57,
+      "chapter": 9,
+      "scene": "S58",
+      "heading": false,
+      "text": "Salt holds on to water, like a hug. So the saltier the lake gets, the harder it is for the sun to steal the water.",
+      "start": 484.74,
+      "end": 491.44,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Salt holds on to water, like a hug.",
+          "start": 484.74,
+          "end": 486.64
+        },
+        {
+          "index": 1,
+          "text": "So the saltier the lake gets, the harder it is for the sun to steal the water.",
+          "start": 487.04,
+          "end": 490.64
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "chapter": 9,
+      "scene": "S59",
+      "heading": false,
+      "text": "So the lake shrinks, slower and slower. And one day, the little water coming in is enough. The piggy bank is balanced again!",
+      "start": 492.64,
+      "end": 499.85,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So the lake shrinks, slower and slower.",
+          "start": 492.64,
+          "end": 494.62
+        },
+        {
+          "index": 1,
+          "text": "And one day, the little water coming in is enough.",
+          "start": 495.02,
+          "end": 497.22
+        },
+        {
+          "index": 2,
+          "text": "The piggy bank is balanced again!",
+          "start": 497.62,
+          "end": 499.05
+        }
+      ]
+    },
+    {
+      "index": 59,
+      "chapter": 9,
+      "scene": "S60",
+      "heading": false,
+      "text": "Scientists think that could take hundreds of years. And by then, the lake could be another hundred metres lower, or even more. Not everybody agrees. But most of them don't think it will vanish.",
+      "start": 501.05,
+      "end": 511.42,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Scientists think that could take hundreds of years.",
+          "start": 501.05,
+          "end": 503.25
+        },
+        {
+          "index": 1,
+          "text": "And by then, the lake could be another hundred metres lower, or even more.",
+          "start": 503.65,
+          "end": 507.03
+        },
+        {
+          "index": 2,
+          "text": "Not everybody agrees.",
+          "start": 507.43,
+          "end": 508.55
+        },
+        {
+          "index": 3,
+          "text": "But most of them don't think it will vanish.",
+          "start": 508.95,
+          "end": 510.62
+        }
+      ]
+    },
+    {
+      "index": 60,
+      "chapter": 9,
+      "scene": "S61",
+      "heading": false,
+      "text": "So it won't be an empty hole. It will be a small, super salty lake, far, far down. And everything around it has to live with that.",
+      "start": 512.62,
+      "end": 519.51,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So it won't be an empty hole.",
+          "start": 512.62,
+          "end": 513.98
+        },
+        {
+          "index": 1,
+          "text": "It will be a small, super salty lake, far, far down.",
+          "start": 514.38,
+          "end": 517.46
+        },
+        {
+          "index": 2,
+          "text": "And everything around it has to live with that.",
+          "start": 517.86,
+          "end": 519.51
+        }
+      ]
+    },
+    {
+      "index": 61,
+      "chapter": 10,
+      "scene": "S62",
+      "heading": false,
+      "text": "So can't we just fill it up again? People had a huge idea! A pipe, all the way from the Red Sea.",
+      "start": 524.91,
+      "end": 530.82,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So can't we just fill it up again?",
+          "start": 524.91,
+          "end": 526.31
+        },
+        {
+          "index": 1,
+          "text": "People had a huge idea!",
+          "start": 526.71,
+          "end": 527.91
+        },
+        {
+          "index": 2,
+          "text": "A pipe, all the way from the Red Sea.",
+          "start": 528.31,
+          "end": 530.02
+        }
+      ]
+    },
+    {
+      "index": 62,
+      "chapter": 10,
+      "scene": "S63",
+      "heading": false,
+      "text": "But it was expensive, and complicated, and some scientists worried. What if the mix turns the lake white, or full of algae? In the end, Jordan dropped the plan.",
+      "start": 532.02,
+      "end": 540.89,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But it was expensive, and complicated, and some scientists worried.",
+          "start": 532.02,
+          "end": 535.17
+        },
+        {
+          "index": 1,
+          "text": "What if the mix turns the lake white, or full of algae?",
+          "start": 535.57,
+          "end": 538.0
+        },
+        {
+          "index": 2,
+          "text": "In the end, Jordan dropped the plan.",
+          "start": 538.4,
+          "end": 540.09
+        }
+      ]
+    },
+    {
+      "index": 63,
+      "chapter": 10,
+      "scene": "S64",
+      "heading": false,
+      "text": "Now Jordan is building a giant plant that turns sea water into drinking water. That's great for thirsty people. But it isn't for the lake.",
+      "start": 542.09,
+      "end": 550.43,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now Jordan is building a giant plant that turns sea water into drinking water.",
+          "start": 542.09,
+          "end": 546.45
+        },
+        {
+          "index": 1,
+          "text": "That's great for thirsty people.",
+          "start": 546.85,
+          "end": 548.27
+        },
+        {
+          "index": 2,
+          "text": "But it isn't for the lake.",
+          "start": 548.67,
+          "end": 549.63
+        }
+      ]
+    },
+    {
+      "index": 64,
+      "chapter": 10,
+      "scene": "S65",
+      "heading": false,
+      "text": "There's really only one cure. Let more of the river flow again. And that only works if the neighbours do it together.",
+      "start": 551.63,
+      "end": 557.2,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "There's really only one cure.",
+          "start": 551.63,
+          "end": 552.97
+        },
+        {
+          "index": 1,
+          "text": "Let more of the river flow again.",
+          "start": 553.37,
+          "end": 554.62
+        },
+        {
+          "index": 2,
+          "text": "And that only works if the neighbours do it together.",
+          "start": 555.02,
+          "end": 557.2
+        }
+      ]
+    },
+    {
+      "index": 65,
+      "chapter": 11,
+      "scene": "S66",
+      "heading": false,
+      "text": "So who is draining the Dead Sea? It isn't a curse. It isn't one bad guy. It's a million little sips.",
+      "start": 562.6,
+      "end": 569.2,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So who is draining the Dead Sea?",
+          "start": 562.6,
+          "end": 564.02
+        },
+        {
+          "index": 1,
+          "text": "It isn't a curse.",
+          "start": 564.42,
+          "end": 565.28
+        },
+        {
+          "index": 2,
+          "text": "It isn't one bad guy.",
+          "start": 565.68,
+          "end": 566.79
+        },
+        {
+          "index": 3,
+          "text": "It's a million little sips.",
+          "start": 567.19,
+          "end": 568.4
+        }
+      ]
+    },
+    {
+      "index": 66,
+      "chapter": 11,
+      "scene": "S67",
+      "heading": false,
+      "text": "And it probably won't disappear. It will sink and sink, until the salt says stop!",
+      "start": 570.4,
+      "end": 575.24,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And it probably won't disappear.",
+          "start": 570.4,
+          "end": 571.88
+        },
+        {
+          "index": 1,
+          "text": "It will sink and sink, until the salt says stop!",
+          "start": 572.28,
+          "end": 574.44
+        }
+      ]
+    },
+    {
+      "index": 67,
+      "chapter": 11,
+      "scene": "S68",
+      "heading": false,
+      "text": "The real question is, how much do we lose on the way down?",
+      "start": 576.44,
+      "end": 579.73,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "The real question is, how much do we lose on the way down?",
+          "start": 576.44,
+          "end": 578.93
+        }
+      ]
+    },
+    {
+      "index": 68,
+      "chapter": 11,
+      "scene": "S69",
+      "heading": false,
+      "text": "So what would you choose? More water for people, or saving a famous lake? Tell us in the comments! And if you like strange places like this one, we have many more videos for you. Subscribe, and keep asking the big questions!",
+      "start": 580.93,
+      "end": 592.33,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So what would you choose?",
+          "start": 580.93,
+          "end": 581.96
+        },
+        {
+          "index": 1,
+          "text": "More water for people, or saving a famous lake?",
+          "start": 582.36,
+          "end": 584.46
+        },
+        {
+          "index": 2,
+          "text": "Tell us in the comments!",
+          "start": 584.86,
+          "end": 585.83
+        },
+        {
+          "index": 3,
+          "text": "And if you like strange places like this one, we have many more videos for you.",
+          "start": 586.23,
+          "end": 589.73
+        },
+        {
+          "index": 4,
+          "text": "Subscribe, and keep asking the big questions!",
+          "start": 590.13,
+          "end": 592.33
+        }
+      ]
+    }
+  ]
+}

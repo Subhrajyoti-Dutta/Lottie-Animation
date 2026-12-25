@@ -114,15 +114,15 @@ a = A('S05')
 WO = a('it was the start', -0.1)
 scene('S05', [
     place('den', 'lamp'),
-    ch('ollie', 800, G, 340, [[0, 'neutral'], [WO, 'scared']], pose=[[0, 'point'], [WO, 'hug']], at=a(0.05)), name('A Harvard Historian', 800, a('One historian')),
+    ch('ollie', 900, G, 340, [[0, 'neutral'], [WO, 'scared']], pose=[[0, 'point'], [WO, 'hug']], at=a(0.05)), name('A Harvard Historian', 900, a('One historian')),
     X('page', 1300, 600, s='536', c='red', fs=130, z=[[WO, 1.3], [min(1, a('to be alive', 0.3)), 1.75]], at=a('One historian', 0.4), sfx=[[WO, 'fear', 3]]),
-    head('One of the Worst Times\nEver to Be Alive', WO, size=76, y=110), source('Michael McCormick, Harvard', a('One historian')),
+    head('One of the Worst Times\nEver to Be Alive', WO, size=76, y=110), source('M. McCormick, Harvard', WO),
 ], **OUT)
 a = A('S06')
 DE, L1, L2, L3, GO = a("So today", -0.1), a('We have old', -0.1), a('ancient trees', -0.1), a('and ice', -0.1), a("Let's go", -0.1)
 scene('S06', [
-    place('den'), pin('q', 'Why?', 1190, 260, a(0.3), s=1.15),
-    pin('letter', 'Letters', 800, 420, L1, r=-3, sfx=[[L1, 'card', 3]]), pin('tree', 'Trees', 1190, 540, L2, ph=2, s=0.95, sfx=[[L2, 'card', 4]]), pin('ice', 'Ice', 1580, 420, L3, r=3, ph=4, sfx=[[L3, 'card', 3]]),
+    place('den'), pin('q', 'Why?', 1190, 250, a(0.3), s=1.0),
+    pin('letter', 'Letters', 800, 330, L1, r=-3, sfx=[[L1, 'card', 3]]), pin('tree', 'Trees', 1190, 545, L2, ph=2, s=0.95, sfx=[[L2, 'card', 4]]), pin('ice', 'Ice', 1580, 330, L3, r=3, ph=4, sfx=[[L3, 'card', 3]]),
     ch('ollie', 340, G, 330, [[0, 'confused'], [DE, 'proud'], [GO, 'excited']], pose=[[0, 'shrug'], [DE, 'point'], [GO, 'armsUp']], at=a(0.1), **SLEUTH),
     head('Nobody Knew Why!', a('nobody knew', -0.1), 'paper', 92, until=DE - 0.005), head("Today, We're Detectives", DE, size=84, until=L1 - 0.005), head('3 Clues', L1, 'paper', 96, until=GO - 0.005), head("Let's Go!", GO, size=110),
 ], **OUT)
@@ -191,7 +191,7 @@ scene('S14', [
 a = A('S15')
 PT = a("That's a pattern", -0.1); Q = [a(w, -0.1) for w in ('Italy', 'Constantinople', 'Ireland', 'China')]
 scene('S15', [
-    place('den'), X('map', 1190, 516, w=1208, h=588, cx=50, cy=44, z=0.95, bright=1, ident='map', at=0.02, pins=[dict(lon=lo, lat=la, at=q, label=l, c='red') for l, lo, la, q in (('Italy', 13, 42, Q[0]), ('Constantinople', 29, 41, Q[1]), ('Ireland', -8, 53, Q[2]), ('China', 110, 35, Q[3]))],
+    place('den'), X('map', 1190, 516, w=1208, h=588, cx=50, cy=44, z=0.8, bright=1, ident='map', at=0.02, pins=[dict(lon=lo, lat=la, at=q, label=l, c='red', **o) for l, lo, la, q, o in (('Italy', 13, 42, Q[0], dict(lx=-60)), ('Constantinople', 29, 41, Q[1], dict(lx=70)), ('Ireland', -8, 53, Q[2], {}), ('China', 110, 35, Q[3], {}))],
       strings=[dict(a=[2, 0, 1, 3], at=a('all of them'), c='red')], sfx=[[Q[0], 'tick', 4], [Q[1], 'tick', 4], [Q[2], 'tick', 4], [Q[3], 'tick', 4]]),
     ch('ollie', 340, G, 330, [[0, 'thinking'], [a('all of them'), 'amazed'], [PT, 'excited']], pose=[[0, 'point'], [a("That's not one"), 'shrug'], [PT, 'armsUp']], entrance='none', **SLEUTH),
     head('4 Places, Thousands of Km Apart', a('Thousands of', -0.1), 'paper', until=a('That\'s not one', -0.1)), head('The Same Bad Year', a("That's not one"), 'paper', 92, until=PT - 0.005), head("That's a Pattern!", PT, size=100, sfx=[[PT, 'big', 3]]),
@@ -242,9 +242,9 @@ a = A('S21')
 CO = a('Summers in Europe', -0.1)
 scene('S21', [
     place('village', 'cypress', 'village', dim=ramp(0, a('Less sunlight', 0.8), 0.4, 1), snow=ramp(CO, min(1, a('two degrees', 0.4)), 0, 0.15)),
-    X('thermo', 1420, 580, h=560, v=[[0, 0.72], [CO, 0.72], [a('two degrees', 0.5), 0.48]], at=a(0.2), sfx=[[CO, 'glide_down', 4]]),
+    X('thermo', 1330, 760, h=470, v=[[0, 0.72], [CO, 0.72], [a('two degrees', 0.5), 0.48]], at=a(0.2), sfx=[[CO, 'glide_down', 4]]),
     ch('kiki', 760, G, 320, [[0, 'happy'], [a('colder ground'), 'worried'], [CO, 'sad']], pose=[[0, 'point'], [CO, 'hug']], at=a(0.1), **GIRL),
-    head('Less Sun, Colder Ground', a('Less sunlight', -0.1), 'paper', 84, until=CO - 0.005), head('About 2 Degrees Colder', CO, size=88), badge(1220, 190, at=CO + 0.05), source('Tree-ring studies, summer 536', CO),
+    head('Less Sun, Colder Ground', a('Less sunlight', -0.1), 'paper', 84, until=CO - 0.005), head('About 2 Degrees Colder', CO, size=88), badge(980, 200, at=CO + 0.05), source('Tree-ring studies, summer 536', CO),
 ], **OUT)
 a = A('S22')
 SJ, YO = a("That's a slightly", -0.1), a('Well, for you', -0.1)
@@ -257,8 +257,8 @@ a = A('S23')
 NE, TK, GR = a('Wheat needs', -0.1), a('Take a little', -0.1), a('the grain stays', -0.1)
 scene('S23', [
     place('farm', lib='x010_', wilt=ramp(TK, 1, 0, 0.6)),
-    *[X('ear', x, y, s=z, ph=i * 1.7, ripe=[[0, 0.1], [NE, 0.1], [a('to ripen', 0.2), 1], [TK, 1], [a('Take a little', 0.7), 0.15], [1, 0]], sad=ramp(GR, 1, 0, 0.7), at=0.02 + 0.03 * i, ident=f'ear{i}') for i, (x, y, z) in enumerate([(700, 580, 135), (980, 620, 120), (1260, 590, 132)])],
-    X('thermo', 1620, 560, h=520, v=[[NE, 0.5], [a('to ripen', 0.2), 0.8], [TK, 0.8], [GR, 0.45]], at=NE, sfx=[[TK, 'glide_down', 3]]), ch('bo', 330, G, 320, [[0, 'worried'], [NE, 'happy'], [TK, 'worried'], [GR, 'sad']], pose=[[0, 'shrug'], [NE, 'point'], [GR, 'hug']], at=a(0.1), **FARMER),
+    *[X('ear', x, y, s=z, ph=i * 1.7, ripe=[[0, 0.1], [NE, 0.1], [a('to ripen', 0.2), 1], [TK, 1], [a('Take a little', 0.7), 0.15], [1, 0]], sad=ramp(GR, 1, 0, 0.7), at=0.02 + 0.03 * i, ident=f'ear{i}') for i, (x, y, z) in enumerate([(700, 690, 108), (980, 710, 98), (1260, 695, 106)])],
+    X('thermo', 1560, 780, h=440, v=[[NE, 0.5], [a('to ripen', 0.2), 0.8], [TK, 0.8], [GR, 0.45]], at=NE, sfx=[[TK, 'glide_down', 3]]), ch('bo', 330, G, 320, [[0, 'worried'], [NE, 'happy'], [TK, 'worried'], [GR, 'sad']], pose=[[0, 'shrug'], [NE, 'point'], [GR, 'hug']], at=a(0.1), **FARMER),
     head('But Not for Wheat!', a('But not', -0.1), size=96, until=NE - 0.005), head('It Needs a Whole Warm Summer', NE, 'paper', 80, until=TK - 0.005), head('A Little Less, Every Day...', TK, 'paper', 80, until=GR - 0.005), head('It Stays Green', GR, size=100),
 ], **OUT)
 a = A('S24')
@@ -325,7 +325,7 @@ a = A('S32')
 IF, WD = a("The question isn't", -0.1), a('The question is,', -0.1)
 scene('S32', [
     place('den'), pin('letter', 'Letters', 780, 270, 0.02), pin('tree', 'Trees', 1190, 270, 0.04, ph=2), pin('q', 'Who?', 1600, 270, WD, ph=4, s=1.25, sfx=[[WD, 'card', 4]]), X('thread', 960, 540, pts=[[780, 285], [1190, 285], [1600, 285]], k=ramp(a('really happened', -0.3), WD), at=a('really happened', -0.3)),
-    small('It Happened', 985, 640, a('really happened'), 80, 'ink'), X('stamp', 985, 740, s='Proved', c='aqua', r=-5, at=a('really happened', 0.3), sfx=[[a('really happened', 0.3), 'impact', 3]]),
+    small('It Happened', 985, 600, a('really happened'), 80, 'ink'), X('stamp', 985, 745, s='Proved', c='aqua', r=-5, at=a('really happened', 0.3), sfx=[[a('really happened', 0.3), 'impact', 3]]),
     ch('ollie', 340, G, 330, [[0, 'proud'], [IF, 'thinking'], [WD, 'excited']], pose=[[0, 'armsUp'], [IF, 'chin'], [WD, 'point']], entrance='none', **SLEUTH),
     head('So It Really Happened!', a('So it really', -0.1), 'paper', 88, until=IF - 0.005), head('Not If...', IF, 'paper', 100, until=WD - 0.005), head('...but Who Did It?', WD, size=100),
 ], **OUT)
@@ -336,8 +336,8 @@ LU, ICE_ = a('Luckily', -0.1), a("And it's made", -0.1)
 scene('S33', [
     place('den', until=LU + 0.12), pin('q', 'Who?', 1190, 330, 0, s=1.4, until=LU), place('ice', 'tent', 'snow', at=LU, sfx=[[LU, 'reveal', 3]]),
     ch('ollie', 340, G, 330, [[0, 'thinking']], pose=[[0, 'chin']], entrance='none', until=LU + 0.06, **SLEUTH),
-    ch('stella', 760, TOP, 190, [[0, 'excited'], [ICE_, 'proud']], pose=[[0, 'wave'], [ICE_, 'armsUp']], at=LU + 0.06, **ICE),
-    head('We Need a Time Machine', a('we need', -0.1), 'paper', 84, until=LU - 0.005), head('Earth Has One!', LU, 'ink', 100, until=ICE_ - 0.005), head('Made of Ice', ICE_, 'ink', 110),
+    ch('stella', 760, TOP, 190, [[0, 'excited'], [ICE_, 'proud']], pose=[[0, 'wave'], [ICE_, 'armsUp']], at=LU + 0.1, **ICE),
+    head('We Need a Time Machine', a('we need', -0.1), 'paper', 84, until=LU - 0.005), head('Earth Has One!', LU + 0.1, 'ink', 100, until=ICE_ - 0.005), head('Made of Ice', ICE_, 'ink', 110),
 ], **OUT)
 a = A('S34')
 NS, SQ, DR = a('Every year', -0.1), a('and squeezes', -0.1), a('Drill down', -0.1)
@@ -425,7 +425,7 @@ a = A('S45')
 GL, SAY = a('In 2018', -0.1), a("They said, it's", -0.1)
 scene('S45', [
     place('lineupwall', on1=1, on2=ramp(0, 0.06, 1, 0), on3=ramp(0, 0.06, 1, 0)), *[sus(k, i) for k, i in TRIO if i == 0], *[sus(k, i, out=ramp(0, 0.08)) for k, i in TRIO if i],
-    X('lens', 1230, 560, s=105, sort=0, at=GL, sfx=[[GL, 'appear', 3]]), X('phone', 1610, 580, s="It's\nIceland!", at=a('And it was', -0.1), sfx=[[a('And it was', -0.1), 'card', 3]]),
+    X('lens', 1130, 560, s=[[0, 105], [a('And it was', -0.5), 105], [a('And it was', 0.1), 84]], sort=0, at=GL, sfx=[[GL, 'appear', 3]]), X('phone', 1620, 580, s="It's\nIceland!", at=a('And it was', -0.1), sfx=[[a('And it was', -0.1), 'card', 3]]),
     ch('ollie', 230, G, 300, [[0, 'happy'], [SAY, 'excited']], pose=[[0, 'point'], [SAY, 'armsUp']], entrance='none', **SLEUTH),
     head('Suspect 1: Iceland', a('Suspect number', -0.1), size=92, until=GL - 0.005), head('Volcanic Glass in the Alps', GL, 'paper', 82, until=SAY - 0.005), head("They Said: It's Iceland!", SAY, 'paper', 88), source('Loveluck et al., Antiquity (2018)', GL),
 ], **OUT)
@@ -507,7 +507,7 @@ a = A('S55')
 SHP = a('And then it got', -0.1)
 scene('S55', [
     place('harbour', 'ship', city=0, dim=0.4, ship=[[0, 1080], [a('on the ships', -0.4), 1080], [1, 1330]], ident='place-egypt', sfx=[[SHP, 'move', 3]]),
-    *[X('link', [[0, x], [SHP, x], [min(1, a('on the ships', 0.2)), 1080 + 60 * i], [1, 1200 + 60 * i]], [[0, y], [SHP, y], [min(1, a('on the ships', 0.2)), 740], [1, 740]], k='germ', s=0.62 if i else 0.8, ph=i * 2, at=a('a deadly') + 0.03 * i, ident=f'germ{i}', sfx=[[a('a deadly') + 0.03 * i, 'fear', 3]]) for i, (x, y) in enumerate([(560, 560), (760, 460), (400, 440)])],
+    *[X('link', [[0, x], [SHP, x], [min(1, a('on the ships', 0.2)), 960 + 150 * i], [1, 1130 + 170 * i]], [[0, y], [SHP, y], [min(1, a('on the ships', 0.2)), 740], [1, 740]], k='germ', s=0.6, ph=i * 2, at=a('a deadly') + 0.03 * i, ident=f'germ{i}', sfx=[[a('a deadly') + 0.03 * i, 'fear', 3]]) for i, (x, y) in enumerate([(560, 560), (760, 460), (400, 440)])],
     head('541: a Harbour in Egypt', a('In 541', -0.1), 'paper', 88, until=SHP - 0.005), head('Then It Got on the Ships', SHP, size=84), source('Procopius', a('In 541')),
 ], **OUT)
 a = A('S56')
@@ -623,5 +623,10 @@ end_sky()
 
 # ---------------------------------------------------------------- write
 finish_places()
+merge_captions([  # two captions that would each be gone too fast become one
+    ('S02', 'The Sun Looks', 'Pale, and', 'The Sun Is Pale and Blue'), ('S08', 'Meet Reggie', 'Procopius, a', 'Reggie Plays Procopius'), ('S09', 'Like the Moon', '...for a', 'Like the Moon, All Year!'),
+    ('S17', "No, It", 'Still Day', 'No! Still Day and Night'), ('S23', 'But Not', 'It Needs', 'Wheat Needs a Warm Summer'), ('S23', 'A Little Less', 'It Stays', 'Less Sun: It Stays Green'),
+    ('S25', 'The Harvest', 'The Last', 'The Harvest Failed!'), ('S43', 'We Know', 'A Volcano', 'The Weapon: a Volcano!'), ('S47', 'Even Stranger', '3 Different', '3 Kinds of Glass?!'),
+])
 fit_captions()
 finish_checked(expect=[f'S{i:02d}' for i in range(1, 70)])

@@ -203,7 +203,7 @@ a = A('S12')
 L6 = ['Six.', 'E.', 'Q.', 'U.', 'J.', 'Five']
 scene('S12', [
     room(),
-    strip(scroll=[[0, 9], [a('Until he found', -0.6), 13.5], [a('Until he found', 0.4), 14]], reveal=[k for i, s in enumerate(L6) for k in ([a(s), i], [a(s, 0.3), i + 1])],
+    strip(rows=[[0, 11], [0.09, 14]], w=[[0, 440], [0.09, 520]], h=[[0, 500], [0.09, 640]], scroll=[[0, 9], [a('Until he found', -0.6), 13.5], [a('Until he found', 0.4), 14]], reveal=[k for i, s in enumerate(L6) for k in ([a(s), i], [a(s, 0.3), i + 1])],
           circle=[[a('Five', -0.2), 0], [a('Five', 0.6), 1]], sfx=[[a('Until he found', 0.2), 'reveal', 2]] + [[a(s), 'tick', 3] for s in L6[1:5:2]]),
     printer(),
     ch('ollie', 540, G, 320, [[0, 'happy'], [a('boring job'), 'tired'], [a('Until he found'), 'amazed'], [a('Five'), 'shocked']], look=[6, 0], at=a('Jerry Ehman', -0.4)),
@@ -567,7 +567,7 @@ scene('S48', [
 a = A('S49')
 IT = [('Narrow.', 'Narrow'), ('On the hydrogen', 'On the Hydrogen Line'), ('Very bright', 'Bright, but Brief'), ('And no repeat', 'No Repeat')]
 scene('S49', [
-    dict(t='chips', x=640, y=230, vertical=True, gap=118, size=54, items=[s for _, s in IT], on=[k for i, (p, _) in enumerate(IT) for k in ([a(p, -0.1), i], [a(p, 0.3), i + 1])], colors=['aqua'] * 4, at=a(0.0), sfx=[[a(IT[i][0]), 'tick', 3] for i in (0, 2)]),
+    dict(t='chips', x=640, y=230, vertical=True, gap=118, size=54, items=[s for _, s in IT], on=[k for i, (p, _) in enumerate(IT) for k in ([a(p, -0.1), i], [a(p, 0.3), i + 1])], colors=['aqua'] * 4, at=0, sfx=[[a(IT[i][0]), 'tick', 3] for i in (0, 2)]),
     tx('Sounds a Lot Like the Wow!', 640, 740, 58, 'lemon', at=a('That sounds')),
     dict(t='paper', x=1390, y=380, w=500, h=340, title='The Astrophysical Journal', lines=5, k=[[a('Other scientists'), 0], [a('it was finally', 0.4), 1]], at=a('Other scientists', -0.3), sfx=[[a('Other scientists'), 'card', 3]]),
     tx('Published!', 1390, 640, 60, 'lemon', at=a('it was finally')), small('December 2026', 1390, 715, at=a('December 2026', -0.1), size=44),
@@ -651,9 +651,10 @@ scene('S58', [
 a = A('S59')
 scene('S59', [
     night(),
+    dict(t='icon', k='moon', x=1560, y=300, s=190, at=0),
     ch('stella', 1100, G, 380, [[0, 'happy'], [a('antenna headband'), 'proud'], [a('Just in case'), 'excited']], pose=[[0, None], [a('Just in case'), 'armsUp']], wear=hb(), at=a(-0.2)), ch('tess', 640, G, 320, [[0, 'neutral'], [a('Just in case'), 'happy']], at=a(0.0)),
     tx('Just in Case!', 870, 200, 100, 'lemon', at=a('Just in case')),
-], **OUT)
+], morph=True, **OUT)
 end_screen('S60', who=('tess', 'stella'))
 for e in sk.S[-1]['els']:
     if e.get('who') == 'stella': e['wear'] = hb()

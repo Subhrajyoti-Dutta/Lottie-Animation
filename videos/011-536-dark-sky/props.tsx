@@ -173,7 +173,7 @@ reg('scroll', (el, p) => {
     <defs><clipPath id={id}><rect x={-w / 2} y={-h / 2} width={w} height={h} /></clipPath></defs>
     <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={mix(C.paper, C.lemon, 0.18)} />
     <g clipPath={`url(#${id})`}>
-      {lines.length ? lines.map((s, i) => T(s, 0, -h / 2 + 62 + i * (el.size ?? 34) * 1.25, el.size ?? 34, C.ink, 1, 'Inter'))
+      {lines.length ? lines.map((s, i) => T(s, 0, ((el.size ?? 34) > 60 ? (i - (lines.length - 1) / 2) * el.size * 1.2 + el.size * 0.34 : -h / 2 + 62 + i * (el.size ?? 34) * 1.25), el.size ?? 34, C.ink, 1, 'Inter'))
         : Array.from({ length: 6 }, (_, i) => <rect key={i} x={-(K(el.w, p, 560)) / 2 + 50} y={-h / 2 + 40 + i * 38} width={(K(el.w, p, 560)) - 100 - (i % 3) * 60} height={8} rx={4} fill={C.ink} opacity={0.35} />)}
     </g>
     {[-1, 1].map((sd) => <g key={sd}><rect x={sd * w / 2 - 22} y={-h / 2 - 20} width={44} height={h + 40} rx={22} fill={mix(C.lemon, C.deep, 0.3)} />

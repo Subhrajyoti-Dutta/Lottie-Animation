@@ -18,17 +18,17 @@ We follow the clues like detectives: eyewitness letters, tree rings, and ice cor
 
 Chapters
 0:00 The Broken Sun
-1:00 The Witnesses
-2:00 Dim, Not Dark
-3:00 A Summer Without Heat
-4:00 The Trees Remember
-5:00 The Ice Remembers
-6:00 The Suspects
-7:00 The Second Punch
-8:00 Then Came the Plague
-9:00 Three Winters in a Row
-10:00 Could It Happen Again?
-11:00 The Case So Far
+0:50 The Witnesses
+2:08 Dim, Not Dark
+2:50 A Summer Without Heat
+3:45 The Trees Remember
+4:27 The Ice Remembers
+6:07 The Suspects
+7:17 The Second Punch
+7:48 Then Came the Plague
+8:40 Three Winters in a Row
+9:15 Could It Happen Again?
+9:56 The Case So Far
 
 Sources:
 - Procopius, History of the Wars IV.14 and II.22-23: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Procopius/Wars/4D*.html
