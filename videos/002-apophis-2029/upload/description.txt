@@ -6,20 +6,20 @@ Numbers marked "estimate" on screen are estimates. The impact scenario in chapte
 
 Chapters
 0:00 Friday the 13th
-1:14 Meet the Rock
-3:26 The Dot That Got Away
-4:20 Why the Odds Went Up
-6:16 The Photo That Changed Everything
-7:15 The Keyhole Problem
-8:49 Sunlight Pushes Asteroids
-10:08 The All Clear
-11:07 What If It Had Hit?
-12:46 The Night of the Flyby
-14:28 What Earth Does to Apophis
-15:36 Two Spacecraft, One Appointment
-16:58 Could Anything Still Go Wrong?
-17:40 The Real Lesson
-19:01 Look Up
+1:10 Meet the Rock
+3:22 The Dot That Got Away
+4:16 Why the Odds Went Up
+6:12 The Photo That Changed Everything
+7:11 The Keyhole Problem
+8:44 Sunlight Pushes Asteroids
+10:04 The All Clear
+11:02 What If It Had Hit?
+12:40 The Night of the Flyby
+14:22 What Earth Does to Apophis
+15:30 Two Spacecraft, One Appointment
+16:52 Could Anything Still Go Wrong?
+17:34 The Real Lesson
+18:54 Look Up
 
 Sources
 - NASA, Apophis facts: https://science.nasa.gov/solar-system/asteroids/apophis-facts
