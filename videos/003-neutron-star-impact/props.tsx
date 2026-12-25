@@ -5,14 +5,16 @@ import React from 'react';
 import { registerElement } from '../../shared/engine/registry';
 import { kf, step } from '../../shared/engine/kf';
 import { C, col } from '../../shared/brand/palette';
+import { OrbitRing } from '../../shared/engine/curve';
 import { S, c01, ez, rnd, mix, label, Globe } from '../../shared/engine/props';
 
 const K = (v: any, p: number, fb = 0) => kf(v, p, fb);
 const RIM = '#C9CCDA';
 
 /** The neutron star itself: darker than the night, with a thin lit rim on the top right. */
-const NeutronStar: React.FC<{ r: number; t: number; beams?: number; spin?: number; field?: number; rimO?: number }> = ({ r, t, beams = 0, spin = 120, field = 0, rimO = 1 }) => {
+const NeutronStar: React.FC<{ r: number; t: number; beams?: number; blen?: number; spin?: number; field?: number; rimO?: number }> = ({ r, t, beams = 0, blen = 9, spin = 120, field = 0, rimO = 1 }) => {
   const a = (t * spin) % 360;
+  const gid = 'nsb' + React.useId().replace(/:/g, '');
   return S(
     <g>
       {field > 0 && (
@@ -29,9 +31,12 @@ const NeutronStar: React.FC<{ r: number; t: number; beams?: number; spin?: numbe
         </g>
       )}
       {beams > 0 && (
-        <g transform={`rotate(${a})`} opacity={0.5 * c01(beams)}>
+        <g transform={`rotate(${a})`} opacity={0.75 * c01(beams)}>
+          <defs><linearGradient id={gid} x1={0} y1={0} x2={0} y2={-r * blen} gradientUnits="userSpaceOnUse">
+            <stop offset={0} stopColor={C.paper} stopOpacity={0.8} /><stop offset={0.45} stopColor={C.paper} stopOpacity={0.35} /><stop offset={1} stopColor={C.paper} stopOpacity={0} />
+          </linearGradient></defs>
           {[0, 180].map((b) => (
-            <path key={b} d={`M0,0 L${-r * 1.2},${-r * 9} L${r * 1.2},${-r * 9}Z`} fill={C.paper} transform={`rotate(${b})`} opacity={0.55} />
+            <path key={b} d={`M0,0 L${-r * 1.2},${-r * blen} L${r * 1.2},${-r * blen}Z`} fill={`url(#${gid})`} transform={`rotate(${b})`} />
           ))}
         </g>
       )}
@@ -44,7 +49,7 @@ const NeutronStar: React.FC<{ r: number; t: number; beams?: number; spin?: numbe
 };
 
 /** x003_ns: r, beams 0..1, spin (deg/s), field 0..1 (magnetic loops), rim 0..1. */
-registerElement('x003_ns', (el, p, t) => <NeutronStar r={K(el.r, p, 40)} t={t} beams={K(el.beams, p, 0)} spin={el.spin ?? 120} field={K(el.field, p, 0)} rimO={K(el.rim, p, 1)} />);
+registerElement('x003_ns', (el, p, t) => <NeutronStar r={K(el.r, p, 40)} t={t} beams={K(el.beams, p, 0)} blen={el.blen ?? 9} spin={el.spin ?? 120} field={K(el.field, p, 0)} rimO={K(el.rim, p, 1)} />);
 
 /** x003_atoms: electrons (cobalt) and protons (flamingo) pressed together into neutrons (paper). k 0..1. */
 registerElement('x003_atoms', (el, p, t) => {
@@ -121,7 +126,6 @@ registerElement('x003_car', (el, p, t) => {
   const c = col(el.color ?? 'aqua');
   return S(
     <g transform={`scale(${s})`}>
-      <ellipse cx={-6} cy={58} rx={90} ry={10} fill={C.deep} opacity={0.5} />
       <path d="M-80,30 L-80,0 Q-78,-14 -60,-16 L-36,-16 L-18,-46 Q-12,-54 0,-54 L42,-54 Q54,-54 60,-44 L76,-16 Q90,-14 90,0 L90,30Z" fill={c} />
       <path d="M-80,30 L-80,8 L90,8 L90,30Z" fill={mix(c, C.deep, 0.3)} />
       <path d="M-12,-44 L-4,-48 L38,-48 Q46,-48 50,-42 L60,-20 L-24,-20Z" fill={C.paper} opacity={0.85} />
@@ -143,7 +147,6 @@ registerElement('x003_cube', (el) => {
   const d = s * 0.32;
   return S(
     <g>
-      <ellipse cx={-s * 0.15} cy={s * 0.55} rx={s * 0.75} ry={s * 0.12} fill={C.deep} opacity={0.5} />
       <path d={`M${-s / 2},${-s / 2} L${-s / 2 + d},${-s / 2 - d} L${s / 2 + d},${-s / 2 - d} L${s / 2},${-s / 2}Z`} fill={C.paper} />
       <path d={`M${s / 2},${-s / 2} L${s / 2 + d},${-s / 2 - d} L${s / 2 + d},${s / 2 - d} L${s / 2},${s / 2}Z`} fill="#FFFFFF" />
       <rect x={-s / 2} y={-s / 2} width={s} height={s} fill={mix(C.paper, C.deep, 0.14)} />
@@ -217,7 +220,7 @@ registerElement('x003_blender', (el, p, t) => {
 
 /** x003_card: a credit card (k 0..1 = tumble while it flies; the engine moves it). */
 registerElement('x003_card', (el, p, t, lt) => {
-  const spin = (el.spin ?? 0) * lt;
+  const spin = K(el.spin, p, 0);
   return S(
     <g transform={`rotate(${spin})`}>
       <rect x={-80} y={-50} width={160} height={100} rx={12} fill={C.cobalt} />
@@ -237,20 +240,47 @@ registerElement('x003_pen', (el, p, t, lt) => S(
   </g>,
 ));
 
-/** x003_shell: a lopsided supernova shell. k 0..1 = it blows outward; the thin side is on the right. */
-registerElement('x003_shell', (el, p) => {
+/** x003_shell: a lopsided supernova. k 0..1 = it blows outward: a hot glow, streaming filaments and a ragged shell of
+ *  glowing knots that spread and thin. The blast reaches further on the left (so the star is kicked to the right). */
+registerElement('x003_shell', (el, p, t) => {
   const k = c01(K(el.k, p, 0));
   const R = (el.r ?? 420) * ez(k);
-  const pts = Array.from({ length: 40 }, (_, i) => {
-    const a = (i / 40) * Math.PI * 2;
-    const rr = R * (1 + 0.12 * Math.sin(a * 3 + 1) + 0.2 * Math.cos(a));
-    return `${(Math.cos(a) * rr).toFixed(1)},${(Math.sin(a) * rr).toFixed(1)}`;
-  }).join(' ');
+  if (R < 4) return null;
+  const gid = 'nova' + Math.round(el.r ?? 420);
+  const reach = (a: number) => R * (1 + 0.08 * Math.sin(a * 3 + 1) + 0.05 * Math.sin(a * 7 + 2) - 0.2 * Math.cos(a));
+  const cols = [C.tangerine, C.flamingo, C.lemon, C.tangerine, C.red];
+  const fade = 1 - 0.18 * ez((k - 0.7) / 0.3);
   return S(
-    <g opacity={1 - ez((k - 0.75) / 0.25) * 0.7}>
-      <polygon points={pts} fill={C.tangerine} opacity={0.18} />
-      <polygon points={pts} fill="none" stroke={C.tangerine} strokeWidth={22} strokeDasharray="60 18" opacity={0.85} />
-      <polygon points={pts} fill="none" stroke={C.lemon} strokeWidth={6} strokeDasharray="10 30" opacity={0.8} />
+    <g opacity={fade}>
+      <defs><radialGradient id={gid}>
+        <stop offset={0} stopColor={C.paper} stopOpacity={0.95 * (1 - 0.35 * k)} /><stop offset={0.14} stopColor={mix(C.lemon, C.paper, 0.3)} stopOpacity={0.85 * (1 - 0.3 * k)} />
+        <stop offset={0.42} stopColor={C.tangerine} stopOpacity={0.6} /><stop offset={0.78} stopColor={C.flamingo} stopOpacity={0.4} /><stop offset={1} stopColor={C.flamingo} stopOpacity={0} />
+      </radialGradient></defs>
+      <circle cx={-R * 0.16} r={R * 1.18} fill={`url(#${gid})`} />
+      {Array.from({ length: 46 }, (_, i) => { // billowing gas inside the blast
+        const a = i * 2.39996, u = 0.3 + 0.62 * Math.sqrt((i + 1) / 46), q = reach(a) * u;
+        return <circle key={'b' + i} cx={Math.cos(a) * q} cy={Math.sin(a) * q} r={R * (0.1 + 0.09 * rnd(i, 92)) * (1 + 0.05 * Math.sin(t * 1.6 + i))} fill={cols[(i * 2) % 5]} opacity={0.13} />;
+      })}
+      {Array.from({ length: 70 }, (_, i) => { // filaments streaming outwards, no two alike
+        const a = (i / 70) * Math.PI * 2 + (rnd(i, 81) - 0.5) * 0.2;
+        const q = reach(a), a1 = a + (rnd(i, 82) - 0.5) * 0.3;
+        const f0 = 0.3 + 0.4 * rnd(i, 83), f1 = Math.min(1.02, f0 + 0.2 + 0.3 * rnd(i, 84));
+        const m = (f0 + f1) / 2, am = (a + a1) / 2 + (rnd(i, 93) - 0.5) * 0.18;
+        return <path key={'f' + i} d={`M${Math.cos(a) * q * f0},${Math.sin(a) * q * f0} Q${Math.cos(am) * q * m},${Math.sin(am) * q * m} ${Math.cos(a1) * q * f1},${Math.sin(a1) * q * f1}`}
+          fill="none" stroke={cols[i % 5]} strokeWidth={R * (0.004 + 0.012 * rnd(i, 85))} strokeLinecap="round" opacity={0.35 + 0.35 * rnd(i, 94)} />;
+      })}
+      {Array.from({ length: 210 }, (_, i) => { // the ragged shell: knots of hot gas, many small and a few big
+        const a = (i / 210) * Math.PI * 2 + (rnd(i, 86) - 0.5) * 0.2;
+        const q = reach(a) * (1.03 - 0.3 * rnd(i, 87) * rnd(i, 99)) * (1 + 0.01 * Math.sin(t * 2 + i));
+        const s = R * (0.008 + 0.038 * rnd(i, 88) * rnd(i, 100));
+        const x = Math.cos(a) * q, y = Math.sin(a) * q;
+        return <g key={i}><circle cx={x} cy={y} r={s * 1.9} fill={cols[i % 5]} opacity={0.22} /><circle cx={x} cy={y} r={s} fill={i % 4 === 0 ? C.lemon : cols[i % 5]} opacity={0.85} /></g>;
+      })}
+      {Array.from({ length: 26 }, (_, i) => { // sparks thrown ahead
+        const a = rnd(i, 89) * Math.PI * 2;
+        const q = reach(a) * (1.04 + 0.16 * rnd(i, 90));
+        return <circle key={'s' + i} cx={Math.cos(a) * q} cy={Math.sin(a) * q} r={2.5 + 3 * rnd(i, 91)} fill={i % 3 ? C.paper : C.lemon} opacity={0.4 + 0.5 * Math.abs(Math.sin(t * 3 + i))} />;
+      })}
     </g>,
   );
 });
@@ -293,6 +323,7 @@ registerElement('x003_system', (el, p, t) => {
   const bend = K(el.bend, p, 0), peel = K(el.peel, p, 0), sunx = K(el.sunx, p, 0);
   const show = K(el.ns, p, 1);
   const AU = [0.39, 0.72, 1, 1.52, 5.2, 9.5, 19.2, 30];
+  const max = el.max ?? 8; // draw only the innermost `max` planets
   const PC = [RIM, C.tangerine, C.cobalt, C.red, C.tangerine, C.lemon, C.aqua, C.cobalt];
   const orbit = (R: number, i: number) => {
     const pts: string[] = [];
@@ -312,8 +343,8 @@ registerElement('x003_system', (el, p, t) => {
   };
   return S(
     <g>
-      {AU.map((au, i) => <polyline key={i} points={orbit(Math.sqrt(au) * k, i)} fill="none" stroke={i === 2 ? C.aqua : C.paper} strokeWidth={i === 2 ? 4 : 2.5} strokeDasharray="6 12" opacity={i === 2 ? 0.7 : 0.35} />)}
-      {AU.map((au, i) => {
+      {AU.slice(0, max).map((au, i) => <polyline key={i} points={orbit(Math.sqrt(au) * k, i)} fill="none" stroke={i === 2 ? C.aqua : C.paper} strokeWidth={i === 2 ? 4 : 2.5} strokeDasharray="6 12" opacity={i === 2 ? 0.7 : 0.35} />)}
+      {AU.slice(0, max).map((au, i) => {
         const R = Math.sqrt(au) * k;
         const a = t * (0.5 / Math.sqrt(au)) + i * 1.7;
         return <circle key={'p' + i} cx={Math.cos(a) * R + sunx} cy={Math.sin(a) * R} r={i === 2 ? 11 : i >= 4 ? 10 : 6} fill={PC[i]} />;
@@ -368,10 +399,10 @@ registerElement('x003_beach', (el, p, t) => {
   const shore = w * 0.25 - lvl * w * 0.38; // x where water ends
   return S(
     <g>
-      <path d={`M${-w / 2},0 L${w / 2},-60 L${w / 2},260 L${-w / 2},260Z`} fill={mix(C.lemon, C.tangerine, 0.25)} />
-      <path d={`M${-w / 2},40 L${w / 2},-20 L${w / 2},260 L${-w / 2},260Z`} fill={mix(C.lemon, C.deep, 0.2)} opacity={0.35} />
-      <path d={`M${shore},${-30} Q${shore - 40},${60} ${shore - 10},${260} L${w / 2},260 L${w / 2},-70 Z`} fill={C.cobalt} />
-      <path d={`M${shore},${-30} Q${shore - 40},${60} ${shore - 10},${260}`} fill="none" stroke={C.paper} strokeWidth={10} opacity={0.8} />
+      <path d={`M${-w / 2},0 L${w / 2},-60 L${w / 2},420 L${-w / 2},420Z`} fill={mix(C.lemon, C.tangerine, 0.25)} />
+      <path d={`M${-w / 2},40 L${w / 2},-20 L${w / 2},420 L${-w / 2},420Z`} fill={mix(C.lemon, C.deep, 0.2)} opacity={0.35} />
+      <path d={`M${shore},${-30} Q${shore - 40},${60} ${shore - 10},${420} L${w / 2},420 L${w / 2},-70 Z`} fill={C.cobalt} />
+      <path d={`M${shore},${-30} Q${shore - 40},${60} ${shore - 10},${420}`} fill="none" stroke={C.paper} strokeWidth={10} opacity={0.8} />
       {[0, 1, 2].map((i) => <path key={i} d={`M${shore + 120 + i * 180},${40 + i * 50} q30,-16 60,0 q30,16 60,0`} fill="none" stroke={C.paper} strokeWidth={5} opacity={0.4} transform={`translate(${Math.sin(t + i) * 12},0)`} />)}
     </g>,
   );
@@ -389,32 +420,42 @@ registerElement('x003_towel', () => S(
 
 /** x003_ground: a slice of ground. flex = how much the rock bends (0..1); crack 0..1 draws cracks; puff 0..1 a volcano puff. */
 registerElement('x003_ground', (el, p, t) => {
-  const w = el.w ?? 1700;
+  const w = el.w ?? 2000;
   const flex = K(el.flex, p, 0), crack = K(el.crack, p, 0), puff = K(el.puff, p, 0);
   const amp = 6 + flex * 70;
+  const calm = (x: number) => 1 - 0.94 * ez((Math.abs(x) - 300) / 430);
+  const top = (x: number, ph = 0) => Math.sin(x / 260 + t * 1.6 + ph) * amp * calm(x);
   const wave = (yy: number, ph: number) => {
     const pts: string[] = [];
-    for (let x = -w / 2; x <= w / 2; x += 20) pts.push(`${x},${(yy + Math.sin(x / 260 + t * 1.6 + ph) * amp).toFixed(1)}`);
+    for (let x = -w / 2; x <= w / 2; x += 20) pts.push(`${x},${(yy + top(x, ph)).toFixed(1)}`);
     return pts.join(' ');
   };
-  const layer = (y0: number, y1: number, c: string, ph: number) => (
-    <polygon points={`${wave(y0, ph)} ${w / 2},${y1 + 40} ${-w / 2},${y1 + 40}`} fill={c} />
-  );
+  const layer = (y0: number, c: string, ph: number) => <polygon points={`${wave(y0, ph)} ${w / 2},520 ${-w / 2},520`} fill={c} />;
+  const vx = 380;
   return S(
     <g>
-      {layer(0, 120, mix(C.aqua, C.deep, 0.35), 0)}
-      {layer(60, 200, mix(C.tangerine, C.deep, 0.3), 0.3)}
-      {layer(150, 300, mix(C.flamingo, C.deep, 0.45), 0.6)}
-      {crack > 0 && [-500, -120, 260, 600].map((x, i) => (
-        <polyline key={i} points={`${x},${Math.sin(x / 260 + t * 1.6) * amp} ${x + 20},${40 * crack} ${x - 10},${90 * crack} ${x + 16},${150 * crack}`} fill="none" stroke={C.deep} strokeWidth={8} strokeLinejoin="round" opacity={c01(crack * 2 - i * 0.3)} />
-      ))}
       {puff > 0 && (
-        <g transform={`translate(560,${Math.sin(560 / 260 + t * 1.6) * amp}) scale(1,${ez(puff * 2.5)})`}>
-          <path d="M-110,0 L-30,-110 L30,-110 L110,0Z" fill={mix(C.tangerine, C.deep, 0.4)} />
-          <path d="M-30,-110 L30,-110 L22,-96 L-22,-96Z" fill={C.red} />
-          {[0, 1, 2].map((i) => <circle key={i} cx={(i - 1) * 34 + Math.sin(t * 2 + i) * 6} cy={-150 - i * 30 * puff} r={30 + 26 * puff} fill={RIM} opacity={0.75 * puff} />)}
+        <g transform={`translate(${vx},${top(vx) + 14}) scale(1,${ez(puff * 2.5)})`}>
+          {[0, 1, 2, 3, 4].map((i) => { // smoke rising out of the crater
+            const u = (t * 0.22 + i / 5) % 1;
+            return <circle key={i} cx={Math.sin(u * 5 + i) * 16 + u * 40} cy={-118 - u * 130} r={(16 + 34 * u) * puff} fill={RIM} opacity={0.75 * (1 - u) * puff} />;
+          })}
+          {Array.from({ length: 9 }, (_, i) => { // glowing rocks thrown up
+            const u = (t * 0.7 + rnd(i, 95)) % 1, vxx = (rnd(i, 96) - 0.5) * 220;
+            return <circle key={'r' + i} cx={vxx * u} cy={-112 - 300 * u * (1 - u) * (0.6 + 0.5 * rnd(i, 97))} r={5 + 5 * rnd(i, 98)} fill={i % 2 ? C.tangerine : C.lemon} opacity={puff * (1 - u * 0.6)} />;
+          })}
+          <path d="M-130,0 L-32,-114 L32,-114 L130,0Z" fill={mix(C.tangerine, C.deep, 0.5)} />
+          <path d="M32,-114 L130,0 L46,0 L14,-114Z" fill={mix(C.tangerine, C.deep, 0.35)} />
+          <path d="M-32,-114 L32,-114 L26,-92 Q16,-60 8,-88 Q0,-40 -9,-86 Q-18,-66 -26,-94Z" fill={C.red} />
         </g>
       )}
+      {layer(0, mix(C.aqua, C.deep, 0.35), 0)}
+      {layer(80, mix(C.tangerine, C.deep, 0.3), 0.3)}
+      {layer(190, mix(C.flamingo, C.deep, 0.45), 0.6)}
+      {crack > 0 && [-430, -150, 120, 520].map((x, i) => {
+        const g = ez(c01(crack * 1.8 - i * 0.25)); const y0 = top(x) - 4;
+        return <path key={i} d={`M${x - 13 * g},${y0} L${x + 14},${y0 + 60 * g} L${x - 12},${y0 + 120 * g} L${x + 8},${y0 + 210 * g} L${x + 6},${y0 + 118 * g} L${x + 34 * g},${y0 + 56 * g} L${x + 13 * g},${y0}Z`} fill={C.deep} strokeLinejoin="round" opacity={g} />;
+      })}
     </g>,
   );
 });
@@ -436,8 +477,12 @@ registerElement('x003_stream', (el, p, t) => {
   const layers = [
     { c: C.cobalt, w: 1.0, d: 0.0 }, { c: C.tangerine, w: 0.8, d: 0.15 }, { c: C.flamingo, w: 0.6, d: 0.32 }, { c: C.lemon, w: 0.36, d: 0.5 },
   ];
+  const arc = (x: number) => -Math.sin(Math.PI * Math.min(1, Math.max(0, x / L))) * L * 0.16; // it falls along a curve
   const body = 1 - ez(k * 1.2);
-  return S(
+  const face = 1 - ez((k - 0.02) / 0.1); // Earth's continents, fading as the layers show
+  const bx = r * 0.9 * ez(k / 0.3), sx = (1 + 2.2 * ez(k / 0.3)) * Math.max(0.3, body), sy = body * (1 - 0.35 * ez(k / 0.3));
+  const tilt = (Math.atan2(arc(bx + 4) - arc(bx), 4) * 180) / Math.PI * ez(k / 0.12); // it leans into the curve
+  return <>{S(
     <g transform={`rotate(${ang})`}>
       {layers.map((ly, i) => {
         const f = c01((k - ly.d) / 0.5);
@@ -448,27 +493,42 @@ registerElement('x003_stream', (el, p, t) => {
         const pts: string[] = [];
         for (let s = 0; s <= 30; s++) {
           const x = tail + ((head - tail) * s) / 30;
-          const y = Math.sin(x / 90 - t * 3 + i) * 10 * (1 - x / L);
-          pts.push(`${x.toFixed(1)},${(y - th / 2 * (1 - x / (L + 1))).toFixed(1)}`);
+          const y = Math.sin(x / 90 - t * 3 + i) * 10 * (1 - x / L) + arc(x);
+          pts.push(`${x.toFixed(1)},${(y - th / 2 * (1 - 0.72 * x / L)).toFixed(1)}`);
         }
         for (let s = 30; s >= 0; s--) {
           const x = tail + ((head - tail) * s) / 30;
-          const y = Math.sin(x / 90 - t * 3 + i) * 10 * (1 - x / L);
-          pts.push(`${x.toFixed(1)},${(y + th / 2 * (1 - x / (L + 1))).toFixed(1)}`);
+          const y = Math.sin(x / 90 - t * 3 + i) * 10 * (1 - x / L) + arc(x);
+          pts.push(`${x.toFixed(1)},${(y + th / 2 * (1 - 0.72 * x / L)).toFixed(1)}`);
         }
-        return <polygon key={i} points={pts.join(' ')} fill={ly.c} opacity={0.92} />;
+        return (
+          <g key={i}>
+            {i === 0 || k > ly.d + 0.3 ? <polygon points={pts.join(' ')} fill="none" stroke={ly.c} strokeWidth={26} strokeLinejoin="round" opacity={0.2} /> : null}
+            <polygon points={pts.join(' ')} fill={ly.c} opacity={0.92} />
+            {Array.from({ length: 9 }, (_, q) => { // hot sparks running down the stream
+              const u = (t * 0.55 + rnd(q, 101 + i)) % 1, x = tail + (head - tail) * u;
+              return <circle key={q} cx={x} cy={arc(x) + (rnd(q, 111 + i) - 0.5) * th * 0.9} r={2.5 + 2.5 * rnd(q, 121 + i)} fill={q % 2 ? C.paper : C.lemon} opacity={0.75 * Math.sin(Math.PI * u) * ez(f * 3)} />;
+            })}
+          </g>
+        );
       })}
       {body > 0.02 && (
         // the planet first stretches like gum towards the neutron star (k up to 0.3), then thins out
-        <g transform={`translate(${r * 0.9 * ez(k / 0.3)},0) scale(${(1 + 2.2 * ez(k / 0.3)) * Math.max(0.3, body)},${body * (1 - 0.35 * ez(k / 0.3))})`}>
+        <g transform={`translate(${bx},${arc(bx)}) rotate(${tilt}) scale(${sx},${sy})`}>
           <circle r={r * body} fill={C.cobalt} />
-          <circle r={r * 0.75 * body} fill={C.tangerine} opacity={k > 0.15 ? 1 : 0} />
-          <circle r={r * 0.5 * body} fill={C.flamingo} opacity={k > 0.32 ? 1 : 0} />
+          <circle r={r * 0.75 * body} fill={C.tangerine} opacity={ez((k - 0.03) / 0.09)} />
+          <circle r={r * 0.5 * body} fill={C.flamingo} opacity={ez((k - 0.04) / 0.1)} />
           <circle r={r * 0.3 * body} fill={C.lemon} opacity={ez((k - 0.04) / 0.1)} />
         </g>
       )}
     </g>,
-  );
+  )}
+    {face > 0.01 && (
+      <div style={{ position: 'absolute', left: 0, top: 0, opacity: face, transform: `rotate(${ang}deg) translate(${bx}px,${arc(bx)}px) rotate(${tilt}deg) scale(${sx},${sy}) rotate(${-ang}deg)` }}>
+        <Globe r={r * body} t={t} dark={0} />
+      </div>
+    )}
+  </>;
 });
 
 /** x003_band: the Roche limit as a band between r0 and r1, drawn on with k. */
@@ -521,23 +581,36 @@ registerElement('x003_pair', (el, p, t) => {
   );
 });
 
-/** x003_cloud: the glowing cloud after the crash, with gold (Au) and platinum (Pt) tiles drifting out. k 0..1. */
-registerElement('x003_cloud', (el, p, t) => {
+/** x003_cloud: the glowing cloud after the crash, with gold (Au) and platinum (Pt) tiles drifting out evenly. k 0..1. */
+registerElement('x003_cloud', (el, p, t, lt) => {
   const k = K(el.k, p, 0);
   const n = el.n ?? 10;
+  const cols = [C.grape, C.flamingo, C.cobalt, C.flamingo, C.grape, C.tangerine];
+  const g = ez(lt / 1.2);
   return S(
     <g>
-      {Array.from({ length: 9 }, (_, i) => (
-        <circle key={i} cx={Math.cos(i * 0.7) * 90 * (1 + 0.1 * Math.sin(t + i))} cy={Math.sin(i * 1.3) * 60} r={90 + 30 * rnd(i, 61)} fill={i % 2 ? C.grape : C.flamingo} opacity={0.22} />
-      ))}
+      <defs><radialGradient id="kilo">
+        <stop offset={0} stopColor={C.paper} stopOpacity={0.95} /><stop offset={0.18} stopColor={C.lemon} stopOpacity={0.7} />
+        <stop offset={0.55} stopColor={C.flamingo} stopOpacity={0.3} /><stop offset={1} stopColor={C.grape} stopOpacity={0} />
+      </radialGradient></defs>
+      {Array.from({ length: 30 }, (_, i) => { // billowing puffs, drifting slowly outwards
+        const a = i * 2.39996 + t * 0.05, d = 34 * Math.sqrt(i) * (0.55 + 0.45 * g) * (1 + 0.04 * Math.sin(t * 1.3 + i));
+        return <circle key={i} cx={Math.cos(a) * d} cy={Math.sin(a) * d * 0.72} r={(44 + 34 * rnd(i, 61)) * g} fill={cols[i % 6]} opacity={0.26} />;
+      })}
+      <circle r={150 * g * (1 + 0.05 * Math.sin(t * 2.2))} fill="url(#kilo)" />
+      {Array.from({ length: 22 }, (_, i) => {
+        const u = (t * 0.12 + rnd(i, 64)) % 1, a = rnd(i, 65) * Math.PI * 2;
+        return <circle key={'s' + i} cx={Math.cos(a) * (60 + 220 * u)} cy={Math.sin(a) * (60 + 220 * u) * 0.72} r={2 + 3 * rnd(i, 66)} fill={i % 2 ? C.lemon : C.paper} opacity={g * Math.sin(u * Math.PI) * 0.8} />;
+      })}
       {Array.from({ length: n }, (_, i) => {
-        const f = c01((k - i / (n + 2)) / 0.3);
+        const o = (i * 5) % n; // they pop out here and there, not in a row round the circle
+        const f = c01((k - o / (n + 2)) / 0.3);
         if (f <= 0) return null;
-        const a = rnd(i, 62) * Math.PI * 2;
-        const d = 40 + ez(f) * (180 + 120 * rnd(i, 63));
+        const a = (i / n) * Math.PI * 2 + 0.2;
+        const d = 40 + ez(f) * (i % 2 ? 290 : 380);
         const gold = i % 3 !== 2;
         return (
-          <g key={i} transform={`translate(${Math.cos(a) * d},${Math.sin(a) * d * 0.7 + Math.sin(t * 1.5 + i) * 6}) rotate(${Math.sin(t + i) * 8})`} opacity={ez(f)}>
+          <g key={i} transform={`translate(${Math.cos(a) * d * 1.25},${Math.sin(a) * d * 0.62 + Math.sin(t * 1.5 + i) * 6}) rotate(${Math.sin(t + i) * 8}) scale(${0.5 + 0.5 * ez(f)})`} opacity={ez(f)}>
             <rect x={-40} y={-40} width={80} height={80} rx={14} fill={gold ? C.lemon : RIM} />
             <rect x={-40} y={-40} width={80} height={80} rx={14} fill="none" stroke={C.paper} strokeWidth={3} opacity={0.6} />
             <text x={0} y={16} textAnchor="middle" fontFamily="Fredoka" fontWeight={600} fontSize={44} fill={C.ink}>{gold ? 'Au' : 'Pt'}</text>
@@ -577,27 +650,25 @@ registerElement('x003_thermo', (el, p) => {
   );
 });
 
-/** x003_moonorbit: Earth with the Moon on a dotted orbit. pull 0..1 drags the orbit towards the right; snap 0..1 sends the Moon away. */
+/** x003_moonorbit: Earth with the Moon on a tilted dotted orbit (behind Earth on the far half, in front on the near half).
+ *  pull 0..1 drags the orbit towards the right; snap 0..1 sends the Moon away to the left. */
 registerElement('x003_moonorbit', (el, p, t) => {
   const st = K(el.pull, p, 0), snap = K(el.snap, p, 0);
   const R = el.R ?? 260;
   const a = t * 0.8;
-  const rx = R * (1 + 0.5 * st), ry = R * (1 - 0.25 * st);
-  const mx0 = Math.cos(a) * rx + st * 120, my0 = Math.sin(a) * ry;
+  const rx = R * (1 + 0.3 * st), ry = R * 0.42 * (1 - 0.15 * st), cx = st * R * 0.35;
   const fly = ez(snap);
-  const mx = mx0 + fly * 900, my = my0 - fly * 260;
-  return (
-    <>
-      {S(<ellipse cx={st * 120} rx={rx} ry={ry} fill="none" stroke={C.paper} strokeWidth={3} strokeDasharray="6 14" opacity={0.45 * (1 - fly)} />)}
-      <Globe r={el.r ?? 110} t={t} dark={0} />
-      {S(
-        <g transform={`translate(${mx},${my})`}>
-          <circle r={36} fill={RIM} />
-          <circle cx={-10} cy={-6} r={8} fill="#A9ADBF" /><circle cx={12} cy={10} r={6} fill="#A9ADBF" />
-        </g>,
-      )}
-    </>
+  const mx = Math.cos(a) * rx + cx - fly * 1300, my = Math.sin(a) * ry - fly * 40;
+  const s = 1 + 0.16 * Math.sin(a) * (1 - fly);
+  const moon = S(
+    <g transform={`translate(${mx},${my}) scale(${s})`}>
+      <circle r={36} fill={RIM} />
+      <circle cx={-10} cy={-6} r={8} fill="#A9ADBF" /><circle cx={12} cy={10} r={6} fill="#A9ADBF" />
+    </g>,
   );
+  const ring = (half: 'back' | 'front') => S(<g transform={`translate(${cx},0)`}><OrbitRing rx={rx} ry={ry} half={half} stroke={C.paper} dash="6 14" opacity={(half === 'back' ? 0.35 : 0.6) * (1 - fly)} /></g>);
+  const behind = Math.sin(a) < 0;
+  return <>{ring('back')}{behind && moon}<Globe r={el.r ?? 110} t={t} dark={0} />{ring('front')}{!behind && moon}</>;
 });
 
 /** x003_sat: a small satellite (Gaia-like or space station), drifting. kind 'gaia' | 'iss'. */
@@ -623,9 +694,9 @@ registerElement('x003_sat', (el, p, t) => S(
 /** x003_studio: a rounded studio panel (where the cast watches from, safely). */
 registerElement('x003_studio', (el) => S(
   <g>
-    <rect x={-(el.w ?? 560) / 2} y={-(el.h ?? 330) / 2} width={el.w ?? 560} height={el.h ?? 330} rx={30} fill={C.grid} opacity={0.92} />
+    <rect x={-(el.w ?? 560) / 2} y={-(el.h ?? 330) / 2} width={el.w ?? 560} height={el.h ?? 330} rx={30} fill={C.grid} opacity={0.96} />
     <rect x={-(el.w ?? 560) / 2} y={-(el.h ?? 330) / 2} width={el.w ?? 560} height={el.h ?? 330} rx={30} fill="none" stroke={C.paper} strokeWidth={4} opacity={0.4} />
-    <rect x={-(el.w ?? 560) / 2 + 30} y={(el.h ?? 330) / 2 - 40} width={(el.w ?? 560) - 60} height={10} rx={5} fill={C.deep} opacity={0.6} />
+    <path d={`M${-(el.w ?? 560) / 2 + 2},${(el.h ?? 330) / 2 - 58} L${(el.w ?? 560) / 2 - 2},${(el.h ?? 330) / 2 - 58} L${(el.w ?? 560) / 2 - 2},${(el.h ?? 330) / 2 - 30} Q${(el.w ?? 560) / 2 - 2},${(el.h ?? 330) / 2 - 2} ${(el.w ?? 560) / 2 - 30},${(el.h ?? 330) / 2 - 2} L${-(el.w ?? 560) / 2 + 30},${(el.h ?? 330) / 2 - 2} Q${-(el.w ?? 560) / 2 + 2},${(el.h ?? 330) / 2 - 2} ${-(el.w ?? 560) / 2 + 2},${(el.h ?? 330) / 2 - 30}Z`} fill="#34407A" />
   </g>,
 ));
 
@@ -652,6 +723,107 @@ registerElement('x003_dots', (el, p, t) => {
         <text key={'q' + i} x={Math.cos(i * 1.3 + 0.4) * R * 0.6} y={Math.sin(i * 1.3 + 0.4) * R * 0.6 * flat + Math.sin(t * 2 + i) * 6} textAnchor="middle" fontFamily="Fredoka" fontWeight={600}
           fontSize={52} fill={C.lemon} opacity={ez((q - i * 0.12) / 0.4)}>?</text>
       ))}
+    </g>,
+  );
+});
+
+/** x003_ice: a small tumbling lump of ice. */
+registerElement('x003_ice', (el, p, t) => {
+  const s = (el.s ?? 30) / 30, q = el.q ?? 0;
+  return S(
+    <g transform={`scale(${s}) rotate(${t * 25 + q * 70})`}>
+      <path d="M-26,-6 L-14,-24 L8,-22 L26,-8 L22,14 L2,24 L-20,16Z" fill={mix(C.aqua, C.paper, 0.35)} />
+      <path d="M-26,-6 L-14,-24 L8,-22 L-2,-4Z" fill={C.paper} opacity={0.75} />
+      <path d="M-2,-4 L26,-8 L22,14 L2,24Z" fill={mix(C.aqua, C.deep, 0.35)} opacity={0.6} />
+    </g>,
+  );
+});
+
+/** x003_street: the neutron star as a huge round city-sized ball, seen close: only its top curve is in the picture, with a
+ *  dashed road over it. The car (at 0..1 along the road) drives across. r = radius, road from -half to +half degrees. */
+registerElement('x003_street', (el, p, t) => {
+  const r = el.r ?? 900, half = el.half ?? 62;
+  const car = K(el.car, p, 0);
+  const a = (-half * 1.25 + car * half * 2.5) * (Math.PI / 180);
+  const s = 0.95, spin = t * 400;
+  return S(
+    <g>
+      <circle r={r} fill="#141B38" />
+      <circle r={r - 20} fill="none" stroke={C.grid} strokeWidth={40} />
+      <circle r={r - 20} fill="none" stroke={C.lemon} strokeWidth={5} strokeDasharray="34 26" opacity={0.85} />
+      <circle r={r} fill="none" stroke={RIM} strokeWidth={6} opacity={0.9} />
+      {[[-420, -560, 46], [-120, -640, 30], [250, -610, 52], [520, -440, 34], [30, -480, 24]].map(([x, y, q], i) => <ellipse key={i} cx={(x * r) / 900} cy={(y * r) / 900} rx={q} ry={q * 0.45} fill={C.ink} opacity={0.8} />)}
+      <g transform={`rotate(${(a * 180) / Math.PI}) translate(0,${-r - 52 * s}) scale(${s})`}>
+        <path d="M-80,30 L-80,0 Q-78,-14 -60,-16 L-36,-16 L-18,-46 Q-12,-54 0,-54 L42,-54 Q54,-54 60,-44 L76,-16 Q90,-14 90,0 L90,30Z" fill={C.aqua} />
+        <path d="M-80,30 L-80,8 L90,8 L90,30Z" fill={mix(C.aqua, C.deep, 0.3)} />
+        <path d="M-12,-44 L-4,-48 L38,-48 Q46,-48 50,-42 L60,-20 L-24,-20Z" fill={C.paper} opacity={0.85} />
+        <rect x={76} y={-8} width={14} height={10} rx={4} fill={C.lemon} />
+        {[-48, 54].map((x) => (
+          <g key={x} transform={`translate(${x},32) rotate(${spin})`}><circle r={24} fill={C.ink} /><circle r={10} fill={RIM} /><rect x={-2} y={-22} width={4} height={14} fill={RIM} /></g>
+        ))}
+      </g>
+    </g>,
+  );
+});
+
+/** x003_fill: little Earths that drop in and fill a ball of radius R (the Sun). k 0..1 = how full. */
+registerElement('x003_fill', (el, p) => {
+  const R = el.R ?? 250, g = el.gap ?? 42, k = c01(K(el.k, p, 0));
+  const P: [number, number][] = [];
+  for (let j = 0, y = R - g * 0.7; y > -R; j++, y -= g * 0.87) for (let x = -R + (j % 2 ? g / 2 : 0); x <= R; x += g) if (Math.hypot(x, y) < R - g * 0.62) P.push([x, y]);
+  return S(
+    <g>
+      {P.map(([x, y], i) => {
+        const u = ez(c01((k * (1 + 14 / P.length) - i / P.length) * (P.length / 14)));
+        return u > 0 && (
+          <g key={i} transform={`translate(${x},${y - (1 - u) * 90})`} opacity={u}>
+            <circle r={g * 0.42} fill={C.cobalt} /><path d={`M${-g * 0.26},${-g * 0.12} q${g * 0.2},${-g * 0.2} ${g * 0.34},0 q${-g * 0.06},${g * 0.2} ${-g * 0.22},${g * 0.16}Z`} fill={C.aqua} />
+          </g>
+        );
+      })}
+    </g>,
+  );
+});
+
+/** x003_ripple: waves in space itself, spreading from the pair on the same tilted plane. r = how far they reach. */
+registerElement('x003_ripple', (el, p, t, lt) => {
+  const R = el.r ?? 420, g = ez(lt / 1);
+  return S(<>{[0, 1, 2, 3, 4].map((i) => {
+    const u = (lt * 0.28 + i / 5) % 1;
+    return <ellipse key={i} rx={40 + u * R} ry={(40 + u * R) * 0.55} fill="none" stroke={C.aqua} strokeWidth={6 - 3 * u} opacity={g * Math.sin(u * Math.PI) * 0.8} />;
+  })}</>);
+});
+
+/** x003_flash: a soft flash of light that swells and fades (no hard ring). k 0..1, r = reach. */
+registerElement('x003_flash', (el, p) => {
+  const k = c01(K(el.k, p, 0)), R = (el.r ?? 300) * (0.15 + 0.85 * (1 - Math.pow(1 - k, 3)));
+  if (k <= 0 || k >= 1) return null;
+  const c = col(el.color ?? 'paper'), id = 'fl' + Math.round((el.x?.length ? 7 : el.x ?? 0) + (el.r ?? 300));
+  return S(
+    <g opacity={Math.min(1, k * 8) * (1 - ez((k - 0.25) / 0.75))}>
+      <defs><radialGradient id={id}><stop offset={0} stopColor={C.paper} stopOpacity={1} /><stop offset={0.25} stopColor={C.paper} stopOpacity={0.75} /><stop offset={0.55} stopColor={c} stopOpacity={0.4} /><stop offset={1} stopColor={c} stopOpacity={0} /></radialGradient></defs>
+      <circle r={R} fill={`url(#${id})`} />
+      {[0, 90].map((a) => <ellipse key={a} rx={R * 1.35} ry={R * 0.025} fill={C.paper} opacity={0.8} transform={`rotate(${a + 20})`} />)}
+    </g>,
+  );
+});
+
+/** x003_planet: a banded planet of another star, with a ring that runs behind and in front of it, and a small moon. */
+registerElement('x003_planet', (el, p, t) => {
+  const r = el.r ?? 90, a = t * 0.5, id = 'pl' + Math.round(r);
+  const moon = <circle cx={Math.cos(a) * r * 2.5} cy={Math.sin(a) * r * 0.75} r={r * 0.16 * (1 + 0.15 * Math.sin(a))} fill={RIM} />;
+  return S(
+    <g transform="rotate(-14)">
+      <OrbitRing rx={r * 1.75} ry={r * 0.45} half="back" stroke={C.lemon} width={r * 0.14} opacity={0.6} />
+      {Math.sin(a) < 0 && moon}
+      <defs><clipPath id={id}><circle r={r} /></clipPath></defs>
+      <circle r={r} fill={C.grape} />
+      <g clipPath={`url(#${id})`}>
+        {[-0.62, -0.2, 0.3, 0.7].map((y, i) => <rect key={i} x={-r} y={y * r} width={2 * r} height={r * (i % 2 ? 0.14 : 0.24)} fill={i % 2 ? C.flamingo : C.paper} opacity={0.22} />)}
+        <circle cx={-r * 0.45} cy={r * 0.35} r={r * 1.1} fill={C.deep} opacity={0.2} />
+      </g>
+      <OrbitRing rx={r * 1.75} ry={r * 0.45} half="front" stroke={C.lemon} width={r * 0.14} opacity={0.9} />
+      {Math.sin(a) >= 0 && moon}
     </g>,
   );
 });

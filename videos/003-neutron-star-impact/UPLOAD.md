@@ -1,8 +1,8 @@
 # Upload kit: video 003, "What If a Neutron Star Hit Earth?"
 
-Status: draft kit, written 2026-12-21 while the user was away. The chapter
-times below come from the cloud draft narration. After the laptop's `final`
-job, run `python3 videos/003-neutron-star-impact/upload_chapters.py` and
+Status: draft kit, updated 25 December 2026 for the simpler script and the new
+narrator voice. The chapter times are filled in from the recorded narration.
+After the `final` job, run `python3 videos/003-neutron-star-impact/upload_chapters.py` and
 paste its output over the chapter list (the times can move by a few seconds).
 
 ## Title (pick first)
@@ -24,11 +24,10 @@ Three options in `thumbs.json` (rendered by the `thumbs` job into the laptop's
 
     Five days before "impact", Earth would already belong to a dead star.
     We follow a neutron star from the first clue to the last half hour,
-    using real research and our own back-of-the-envelope physics, and end
-    with the twist: neutron stars may have made the gold you're wearing.
+    with real research and a few careful estimates, and end with a twist:
+    neutron stars may have made the gold you're wearing.
 
-    Numbers marked "estimate" in the video are our own calculations. Every
-    working is shown in the sources file for this video.
+    Anything marked "estimate" in the video is our own calculation.
 
     Chapters
     0:00 Five days from now
@@ -41,7 +40,7 @@ Three options in `thumbs.json` (rendered by the `thumbs` job into the laptop's
     11:45 Zero Hour
     14:25 It Doesn't Even Need to Hit
     15:55 The Gold Connection
-    17:16 Outro
+    17:16 The Whole Story
 
     Sources
     - NASA, Roman and the hunt for neutron stars: https://www.nasa.gov/missions/roman-space-telescope/nasas-roman-poised-to-transform-hunt-for-elusive-neutron-stars/
@@ -76,7 +75,7 @@ Three options in `thumbs.json` (rendered by the `thumbs` job into the laptop's
 
 neutron star, what if a neutron star hit earth, neutron star earth, pulsar,
 magnetar, roche limit, gw170817, where does gold come from, space, astronomy,
-science explained, what if, behind the questions
+science explained, what if, edge of why
 
 ## Captions
 
@@ -95,7 +94,7 @@ Upload the `.srt` that the `final` job copies next to the video in
       the question's current wording when uploading
 - [ ] Category: Science & Technology
 - [ ] Language: English; caption language English
-- [ ] End screen: link the next video (004, the Sun eats Earth) once it is up
+- [ ] End screen: two video slots on the right (YouTube's "best for viewer" and "latest upload"), subscribe button on the left
 - [ ] Cards: none needed
 - [ ] Licence: Standard YouTube licence
 

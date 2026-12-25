@@ -1,0 +1,143 @@
+"""Channel-wide finishing touches for a video's make_scenes.py (videos 003 onwards), from the creator's reviews of
+001 and 002 (docs/production/LESSONS-FROM-001.md):
+
+    from channel import end_screen, finish_checked
+    end_screen('S70')        # the shared ending: thanks, subscribe on the left, two video slots on the right
+    finish_checked()         # finish() plus the checks below; use it instead of finish()
+
+finish_checked() repairs keyframe order, slides text inside the safe side margins, keeps the watermark corner free, and
+prints what a person must look at: labels that overlap, text on the horizon, cast members in the air or walking through
+each other, watermark corner, sizes that jump.
+"""
+import json, os
+import scenekit as SK
+
+SAFE_X = 110          # title-safe side margin
+WM = (1660, 880)      # watermark corner (YouTube draws the channel logo there)
+HORIZON = (872, 932)  # the ground's edge runs through here
+
+
+def phrase_time(sid):
+    """T(phrase, off=0): scene fraction when `phrase` is spoken, plus `off` seconds."""
+    c = SK.cue(sid); P = next(p for p in SK.TIMING['paragraphs'] if p['scene'] == sid)
+
+    def T(phrase=None, off=0.0):
+        if phrase is None: return c(off)
+        for s in P['sentences']:
+            i = s['text'].lower().find(phrase.lower())
+            if i >= 0: return c(s['start'] + (s['end'] - s['start']) * i / max(1, len(s['text'])) - P['start'] + off)
+        raise KeyError(f'{sid}: {phrase!r} not in the narration')
+    return T
+
+
+def end_screen(sid, who=('ollie', 'stella')):
+    """YouTube end screen (last 5 to 20 s): two 640 x 360 video slots on the right, a subscribe circle on the left.
+    The scene's words: "... the other videos on this channel. Subscribe so ... And keep asking the big questions."
+    followed by [pause 12]. Never names the next video, never says "Outro"."""
+    T = phrase_time(sid); tx, ch = SK.tx, SK.ch
+    SK.scene(sid, [
+        tx('Thanks for Watching', 460, 190, 66, 'lemon', at=T(None, 0.2), until=T('keep asking', -0.3)),
+        tx('Keep Asking\nthe Big Questions', 460, 210, 58, 'lemon', at=T('keep asking')),
+        dict(t='endslot', kind='video', x=1390, y=335, w=640, at=T('other videos', -0.4), sfx=[[T('other videos'), 'reveal', 3]]),
+        dict(t='endslot', kind='video', x=1390, y=755, w=640, phase=0.8, at=T('other videos', 0.3)),
+        dict(t='endslot', kind='subscribe', x=460, y=560, w=300, color='lemon', at=T('Subscribe', -0.2), sfx=[[T('Subscribe'), 'reveal', 3]]),
+        ch(who[0], 690, 1000, 280, [[0, 'happy'], [T('keep asking'), 'excited']], pose=[[0, 'wave'], [T('Subscribe'), 'point'], [T('keep asking', -0.4), 'wave']]),
+        ch(who[1], 240, 1000, 280, [[0, 'happy'], [T('Subscribe'), 'excited']], pose=[[0, None], [T('Subscribe'), 'point'], [T('keep asking', -0.4), None]]),
+    ], bg='space')
+
+
+# ---------------------------------------------------------------- checks
+def _is_keys(v): return isinstance(v, list) and v and all(isinstance(q, (list, tuple)) and len(q) == 2 and isinstance(q[0], (int, float)) for q in v)
+def _vals(v): return [q[1] for q in v] if _is_keys(v) else [v]
+SKIP = {'pts', 'items', 'colors', 'marks', 'rungs', 'pages_list'}
+
+
+def order_keys():
+    for sc in SK.S:
+        for e in sc['els']:
+            for k, v in list(e.items()):
+                if k in SKIP or not _is_keys(v): continue
+                out = []
+                for t, val in sorted(v, key=lambda q: q[0]):
+                    if out and t <= out[-1][0]: t = round(out[-1][0] + 0.0005, 4)
+                    out.append([t, val])
+                e[k] = out
+
+
+def size_of(e):
+    s = e.get('size', 26 if e['t'] == 'cap' else 110 if e['t'] == 'counter' else 72)
+    return max(_vals(s))
+
+
+def text_w(e):
+    size = size_of(e)
+    if e['t'] == 'counter':
+        s = f"{e.get('prefix', '')}{max(abs(e['from']), abs(e['to'])):,.{e.get('dec', 0)}f}{e.get('suffix', '')}"; k, pad = 0.53, 0
+    else:
+        s = str(e['s']); k = 0.62 if e.get('font') == 'body' or e['t'] == 'cap' else 0.56; pad = 60 if e.get('bg') else 0
+    return min(max(len(l) for l in s.split('\n')) * size * k + pad, e.get('w', 1600))
+
+
+def box(e):
+    """Rest box of a text (its last place)."""
+    w, n = text_w(e), str(e.get('s', '')).count('\n') + 1
+    x, y, h = _vals(e['x'])[-1], _vals(e['y'])[-1], size_of(e) * 1.1 * n
+    return (x, x + w, y - h / 2, y + h / 2) if e['t'] == 'cap' else (x - w / 2, x + w / 2, y - h / 2, y + h / 2)
+
+
+def margins(sc):
+    for e in sc['els']:
+        if e.get('t') not in ('text', 'counter', 'cap'): continue
+        w = text_w(e); cap = e['t'] == 'cap'
+        lo, hi = (SAFE_X, 1920 - SAFE_X - w) if cap else (SAFE_X + w / 2, 1920 - SAFE_X - w / 2)
+        if _is_keys(e['x']):
+            for x in _vals(e['x'])[-1:]:
+                if not lo - 1 <= x <= hi + 1: print(f"margin {sc['id']}: {str(e.get('s', ''))[:34]!r} ends at x={x}, outside {lo:.0f}..{hi:.0f}")
+        else: e['x'] = round(min(max(e['x'], lo), max(lo, hi)))
+
+
+def look(sc):
+    def span(e):
+        a = SK.at_of(e); u = e.get('until'); return a, (u if isinstance(u, (int, float)) else 1.01)
+    T = [e for e in sc['els'] if e.get('t') in ('text', 'counter', 'cap', 'badge') and 's' in e or e.get('t') == 'counter']
+    B = [(e, (e['x'] - 90, e['x'] + 90, e['y'] - 20, e['y'] + 20) if e['t'] == 'badge' and not _is_keys(e['x']) and not _is_keys(e['y']) else box(e) if e['t'] != 'badge' else None) for e in T]
+    for i, (a, ba) in enumerate(B):
+        if not ba: continue
+        name = str(a.get('s', a['t']))[:34].replace('\n', ' / ')
+        if sc.get('floor') is not False and a['t'] != 'badge' and not a.get('bg') and ba[2] < HORIZON[1] and ba[3] > HORIZON[0] and not (ba[2] > 905 or ba[3] < 890):
+            print(f"horizon {sc['id']}: {name!r} y {ba[2]:.0f}..{ba[3]:.0f}")
+        if ba[1] > WM[0] and ba[3] > WM[1]: print(f"watermark {sc['id']}: {name!r}")
+        for b, bb in B[i + 1:]:
+            if not bb: continue
+            (a0, a1), (b0, b1) = span(a), span(b)
+            if min(a1, b1) - max(a0, b0) < 0.004: continue
+            if min(ba[1], bb[1]) - max(ba[0], bb[0]) > 6 and min(ba[3], bb[3]) - max(ba[2], bb[2]) > 6:
+                print(f"overlap {sc['id']}: {name!r} and {str(b.get('s', b['t']))[:34]!r}")
+    cast = [e for e in sc['els'] if e.get('t') == 'char']
+    for e in cast:
+        h = max(_vals(e.get('h', 320))); y = _vals(e['y'])[-1]; x = _vals(e['x'])[-1]
+        if sc.get('floor') is not False and not e.get('on') and not e.get('helmet') and not 900 <= y <= 1080:
+            print(f"feet {sc['id']}: {e['who']} at y={y}, the ground is 900 to 1080 (floor=False?)")
+        for t, (b, bb) in enumerate(B):
+            if not bb or b.get('bg'): continue
+            (a0, a1), (b0, b1) = span(e), span(b)
+            if min(a1, b1) - max(a0, b0) < 0.02: continue
+            if min(x + h * .3, bb[1]) - max(x - h * .3, bb[0]) > 6 and min(y, bb[3]) - max(y - h * 0.97, bb[2]) > 6:
+                print(f"cast on text {sc['id']}: {e['who']} and {str(b.get('s', b['t']))[:34]!r}")
+        if len(_vals(e['x'])) == 2 and _is_keys(e['x']) and not 0 <= _vals(e['x'])[0] <= 1920:
+            (a0, x0), (a1, x1) = e['x']
+            for o in cast:
+                if o is e or _is_keys(o['x']) and len(o['x']) > 2: continue
+                ox = _vals(o['x'])[-1]
+                if SK.at_of(o) <= a1 and o.get('until', 2) > a0 and min(x0, x1) + 40 < ox < max(x0, x1) - 40:
+                    print(f"walk {sc['id']}: {e['who']} walks through {o['who']}")
+
+
+def finish_checked(no_floor=(), **k):
+    """finish() with the channel's checks. no_floor: scenes without the drawn ground (also: scene(..., floor=False))."""
+    for sc in SK.S:
+        if sc['id'] in no_floor: sc['floor'] = False
+    order_keys(); SK.finish(**k); order_keys()
+    for sc in SK.S:
+        margins(sc); look(sc)
+    json.dump(SK.S, open(os.path.join(SK.VDIR, 'scenes.json'), 'w'), indent=1)

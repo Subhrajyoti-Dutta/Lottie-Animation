@@ -258,9 +258,9 @@ props without faces, "estimate" badge on every [C#] number.
 - **S68** Pull back to a peaceful Earth on its orbit, the cast standing on it.
   The ring glints on "helped to build it".
 
-## 11. Outro
+## 11. The Whole Story
 
 - **S69** The countdown chip rewinds through its steps (orbit, Moon, oceans,
   planet), each on its word. Green tick on "no neutron star heading our way".
 - **S70** Shared end screen. The Sun with a small "next: the Sun eats Earth"
-  card on "Next time". Stella **waves**, others **celebrate**.
+  two empty video slots. Stella **waves**, others **celebrate**.

@@ -68,7 +68,7 @@ Checked every number against its source or recalculated it (`sources.md`).
 | Real people played by cast with name tags | Added Jocelyn Bell's 1967 pulsar discovery, played by Kiki with a name tag (source S22) |
 | Myths named | "Earth hits it like an asteroid" is now called out as a myth in S52 |
 | Estimates labelled | Every [C#] number has "(estimate)" in the script and an estimate badge on screen |
-| Title Case chapters, shared outro | 11 chapters with Title Case titles; outro points to the next video (004, the Sun eats Earth) |
+| Title Case chapters, shared ending | 11 chapters with Title Case titles; the ending invites viewers to the other videos and names none |
 | Length at 001 pacing | 2,572 words took 18.2 min in 001. Trimmed 003 to about 2,430 words, about 17.5 min |
 | Pronunciation | Added `narration/pronunciation.toml` (RX J1856.5-3754, SGR 1806-20, Gliese, Roche, magnetar, LGM, joules, NICER) |
 | Cast safety | Cast moves into a "studio" panel from S48, never shown hurt |
@@ -87,9 +87,9 @@ waiting for them. These were my calls, and each one can be changed later.
    character is ever shown being torn apart.
 4. **Real person:** Jocelyn Bell (1967 pulsar discovery) is played by Kiki
    with a name tag, following the 001 rule.
-5. **Outro:** points to video 004 (the Sun eats Earth) as the next video.
+5. **Ending:** invites viewers to the other videos; no next video is named.
 6. **Music beds:** tension for the hook, wonder for chapters 2, 3 and 10,
-   mystery for 4, 6 and 9, tension for 5, 7 and 8, outro music at the end.
+   mystery for 4, 6 and 9, tension for 5, 7 and 8, ending music at the end.
 7. **Thumbnail pick:** "Earth Gets Pulled Apart" (S52). Two others in
    `thumbs.json`.
 8. **"Hit" in the title:** kept, even though the video says it never really

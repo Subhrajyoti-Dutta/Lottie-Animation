@@ -18,7 +18,7 @@ const music: Record<number, MusicName> = {
   7: 'tension', // Zero Hour
   8: 'mystery', // It Doesn't Even Need to Hit
   9: 'wonder', // The Gold Connection
-  10: 'outro', // Outro
+  10: 'outro', // The Whole Story
 };
 
 export const video = makeVideo({ id: '003', scenes: scenes as any, timing: timing as any, music, thumbs: thumbs as any });

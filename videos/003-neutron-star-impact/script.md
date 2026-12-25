@@ -303,7 +303,7 @@ smashed into each other, long before Earth existed.
 
 So the same objects that could tear our planet apart may have helped build it.
 
-## 9. Outro (17:20 to 18:02)
+## 9. The Whole Story (17:20 to 18:02)
 
 So, what would happen if a neutron star the size of a city came for Earth? Earth
 would never reach it in one piece. Its gravity would steal our orbit, then our
