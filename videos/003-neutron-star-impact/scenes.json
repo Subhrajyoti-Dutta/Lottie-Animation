@@ -9347,15 +9347,6 @@
     ]
    },
    {
-    "t": "text",
-    "s": "Not to Scale",
-    "x": 1540,
-    "y": 1000,
-    "size": 30,
-    "color": "paper",
-    "at": 0.253
-   },
-   {
     "t": "cap",
     "s": "Source: NOAA",
     "x": 110,

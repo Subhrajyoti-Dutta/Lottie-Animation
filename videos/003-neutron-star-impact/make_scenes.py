@@ -751,7 +751,6 @@ scene('S45', [
     tx('Solid Ground Rises and Falls', 960, 200, 60, 'paper', at=a('solid ground', -0.3), until=a("You've never", -0.2)),
     tx('Only Instruments Notice', 960, 200, 60, 'paper', at=a('Only instruments', -0.3), until=a('Multiply', -0.3)),
     tx('Now the Rock Itself Flexes', 960, 200, 64, 'lemon', at=a('Multiply', -0.2), sfx=[[a('flex'), 'rumble', 4]]),
-    tx('Not to Scale', 1540, 1000, 30, 'paper', at=a('rises and falls')),
     cap('NOAA', a('solid ground')),
 ], bg='space', floor=False)
 

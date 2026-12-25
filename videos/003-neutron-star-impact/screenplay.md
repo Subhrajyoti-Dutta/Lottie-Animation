@@ -182,7 +182,7 @@ props without faces, "estimate" badge on every [C#] number.
 - **S44** Tide meter shoots to "640x" on "six hundred" (log scale label).
   Chip "T minus 8 hours". Bo drops his clipboard, **shocked**.
 - **S45** Ground cross-section; the rock layer rises and falls a hair on
-  "rises and falls", label "not to scale". Then it flexes much more on
+  "rises and falls". Then it flexes much more on
   "Multiply that by six hundred".
 - **S46** Flat cracks run across the ground on "earthquakes"; a cartoon
   volcano puffs a flat cloud on "volcanic eruptions". Ollie and Tess

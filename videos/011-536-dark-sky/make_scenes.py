@@ -485,7 +485,7 @@ MO, EVT = a('And maybe one', -0.1), a('Every time', -0.1)
 scene('S52', [
     place('arena'), X('warmth', 960, 580, k=[[0, 0.15], [a('Around 540'), 0.4], [a('another giant', 0.8), 0.56], [MO, 0.62], [a('few years after', 0.4), 0.78], [1, 1]], at=0.02, sfx=[[a('another giant'), 'big', 4], [MO, 'big', 3], [EVT, 'glide_down', 3]]),
     small('536', 580, 862, 0.05, 44), small('540', 906, 862, a('Around 540'), 44), small('547?', 1233, 862, MO, 44),
-    head('540: Another Giant Eruption', a('Around 540', -0.1), size=80, until=MO - 0.005), head('...and Maybe One More', MO, 'paper', 88, until=EVT - 0.005), head('Knocked Down Again and Again', EVT, 'paper', 80), source('Sigl et al., Nature (2015); idea, not to scale', a('Around 540')),
+    head('540: Another Giant Eruption', a('Around 540', -0.1), size=80, until=MO - 0.005), head('...and Maybe One More', MO, 'paper', 88, until=EVT - 0.005), head('Knocked Down Again and Again', EVT, 'paper', 80), source('Sigl et al., Nature (2015)', a('Around 540')),
 ], **OUT)
 a = A('S53')
 GU = a('You could grow', -0.1)
