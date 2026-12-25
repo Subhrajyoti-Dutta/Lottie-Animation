@@ -1,806 +1,626 @@
-"""Writes scenes.json for video 010 (Yellowstone supervolcano). Times are fractions of each scene.
+"""Writes scenes.json for video 010 (the Yellowstone supervolcano). Times are fractions of each scene.
 
 Run: python3 videos/010-yellowstone-supervolcano/make_scenes.py
-Scene ids follow narration/script.md and screenplay.md (S01..S63). Every action lands on its word:
-w('phrase') is the scene fraction at which the narrator starts saying `phrase` (worked out from the
-sentence times in narration/timing.json, so a re-recorded narration re-times everything).
+Every action is timed to the narrator's word with a('phrase') (from narration/timing.json, so a re-recorded narration
+re-times everything). Every scene happens in a drawn place (places.tsx). No scene shows a real person.
 """
-import os, sys, re
+import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'tools', 'scenekit'))
 from scenekit import *
-import scenekit as SK
-
+import scenekit as sk
+from channel import end_screen, finish_checked
+from captions import fit_captions
+from places import finish_places, end_sky
 init(__file__)
-GY = 930  # feet line of the cast on the studio floor
 
 
-def _norm(s):
-    s = s.lower().replace("\u2019", "'")
-    s = re.sub(r"(?<=\d)[,.](?=\d)", '', s)   # 2,450 -> 2450 ; 3.46 -> 346 (same rule for phrase and text)
-    s = s.replace("'", '')
-    return re.sub(r"[^a-z0-9 ]", ' ', s)
+# ---------------------------------------------------------------- word timing
+def _para(sid):
+    return next(p for p in sk.TIMING['paragraphs'] if p['scene'] == sid)
 
 
-def _match(words, target, i):
-    """Whole words, except the last target word may be the start of a longer word (Let -> lets)."""
-    for j, tw in enumerate(target):
-        w_ = words[i + j]
-        if not (w_ == tw or (j == len(target) - 1 and w_.startswith(tw))):
-            return False
-    return True
+def wsec(sid, phrase, occ=0):
+    """Seconds after the scene's speech start at which `phrase` is spoken (by its place in the sentence)."""
+    w = sk.WIN[sid]; base = (w['frm'] + w['speech']) / FPS
+    n = 0
+    for s in _para(sid)['sentences']:
+        txt = s['text'].lower(); ph = phrase.lower(); i = txt.find(ph)
+        while i >= 0:
+            if n == occ:
+                return s['start'] + (s['end'] - s['start']) * (i / max(1, len(txt))) - base
+            n += 1; i = txt.find(ph, i + 1)
+    raise KeyError(f'{sid}: "{phrase}" (#{occ}) not in the narration')
 
 
-def word_time(sid, phrase, n=0):
-    """Seconds after the scene's speech start at which `phrase` starts (n = which occurrence)."""
-    P = next(p for p in SK.TIMING['paragraphs'] if p['scene'] == sid)
-    t0 = P['start']
-    hits = 0
-    for s in P['sentences']:
-        words = _norm(s['text']).split()
-        target = _norm(phrase).split()
-        for i in range(len(words) - len(target) + 1):
-            if _match(words, target, i):
-                if hits == n:
-                    per = (s['end'] - s['start']) / max(1, len(words))
-                    return round(s['start'] - t0 + i * per, 3)
-                hits += 1
-    raise KeyError(f'{sid}: "{phrase}" not found')
-
-
-def K(sid):
+def A(sid):
+    """a = A('S01'); a('phrase', d) = scene fraction when the phrase is spoken (+ d seconds); a(2.0) = 2 s in."""
     c = cue(sid)
-    def w(phrase, d=0.0, n=0): return c(word_time(sid, phrase, n) + d)
-    return c, w
+    w = sk.WIN[sid]; base = (w['frm'] + w['speech']) / FPS
+    last = _para(sid)['sentences'][-1]['end'] - base
+
+    def a(phrase=0.0, d=0.0, occ=0):
+        if isinstance(phrase, (int, float)): return c(phrase + d)
+        return c(wsec(sid, phrase, occ) + d)
+    a.end = c(last)
+    a.sec = secs(sid)
+    return a
 
 
-def tag(s, x, y, at, color=None, until=None):
-    e = dict(t='x010_tag', s=s, x=x, y=y, at=at)
-    if color: e['color'] = color
-    if until is not None: e['until'] = until
-    return e
+# ---------------------------------------------------------------- costumes (in the character's own units, tuned per cast member)
+def wear(k, at_='head', **kw): return dict(t='x010_wear', k=k, at=at_, **kw)
+HEAD = {'stella': (0, -6), 'bo': (0, 6), 'reggie': (0, 0), 'ollie': (0, 10), 'kiki': (0, -6), 'tess': (0, -10)}
+def hat(who, k, dx=0, dy=0, **kw):
+    hx, hy = HEAD[who]; return wear(k, 'head', dx=hx + dx, dy=hy + dy, **kw)
+TOUR = dict(hat=False, wear=[hat('kiki', 'sunhat'), wear('cam', 'body', dy=16)])          # Kiki on holiday
+RANGER = dict(hat=False, wear=[hat('reggie', 'ranger')])                                     # Reggie, the park ranger
+SCI = dict(hat=False, wear=[hat('bo', 'hardhat')])                                           # Bo, the volcano scientist
+DOC = dict(wear=[wear('steth', 'body')])                                                     # Tess listens to the ground
+
+# ---------------------------------------------------------------- helpers
+OUT = dict(floor=False)     # every place brings its own ground
+G = 960                     # where the cast stands
+TOP = 338                   # the ground line of the cut-open earth
 
 
-# =====================================================================================  1. Hook
-c, w = K('S01')
+def X(name, x, y, **k): return dict(t='x010_' + name, x=x, y=y, enter=k.pop('enter', 'fade'), **k)
+def place(name, *items, **k):
+    """A full-frame place; items: the furniture to draw (none given = the place's usual furniture, '-' = none)."""
+    if items: k['items'] = [i for i in items if i != '-']
+    lib = k.pop('lib', 'x010_'); return dict(t=lib + name, x=960, y=540, ident=k.pop('ident', 'place-' + name), enter='iris', **k)
+def home(*items, **k): return place('home', *(items or ('window', 'lamp')), lib='x009_', **dict(dict(wx=330), **k))
+def lab(*items, **k): return place('lab', *(items or ('-',)), lib='x008_', **k)
+def small(s, x, y, at=0, size=46, color='paper', **k): return tx(s, x, y, size, color, at=at, **k)
+def head(s, at=0, color='lemon', size=76, y=120, **k):
+    """Heading, kept clear of the chapter label on the left."""
+    return tx(s, k.pop('x', 980), y, min(size, int(980 / (0.53 * max(map(len, s.split('\n')))))), color, at=at, **k)
+def ramp(p, q, v0=0, v1=1): return [[p, v0], [q, v1]]
+def source(s, at, **k): return dict(cap(s, at=at), **k)
+
+# ================================================================ 1. The Thing Under Her Feet
+a = A('S01')
+PH = a('taking a photo', -0.1)
 scene('S01', [
-    dict(t='x010_pool', x=1180, y=GY + 10, r=260, ident='pool'),
-    dict(t='x010_boardwalk', x=960, y=GY + 4, w=2100, ident='walk'),
-    ch('kiki', [[0, -160], [w('Kiki'), -160], [w('standing'), 640]], GY, 300, [[0, 'happy'], [w('photo'), 'excited'], [w('no idea'), 'neutral'], [w('feet'), 'confused']],
-       pose=[[0, None], [w('taking'), 'point'], [w('no idea'), None]], entrance='none'),
-    dict(t='x010_phone', x=740, y=GY - 190, s=0.45, screen='', bg='cobalt', at=w('taking'), until=w('no idea'), ident='camera'),
-    dict(t='burst', x=760, y=GY - 210, r=90, color='paper', at=w('photo'), secs=0.5, sfx=[[w('photo'), 'tick', 3]]),
-    tx('Yellowstone National Park', 960, 150, 64, 'paper', at=w('Yellowstone')),
-])
-
-c, w = K('S02')
+    place('park'),
+    ch('kiki', [[0, 260], [a('She'), 330], [PH, 620], [1, 640]], G, 340, [[0, 'happy'], [PH, 'excited'], [a('And the pool'), 'amazed']], pose=[[0, 'wave'], [a("She's in"), None], [PH, 'reach'], [a('And the pool'), 'armsUp']], entrance='none', **TOUR),
+    dict(t='circle', x=690, y=780, r=[[a('a photo', 0.1), 20], [a('a photo', 0.5), 210]], fill='paper', opacity=[[a('a photo', 0.1), 0.9], [a('a photo', 0.55), 0]], at=a('a photo', 0.1), until=a('a photo', 0.6), nokey=True, sfx=[[a('a photo', 0.1), 'tick', 4]]),
+    head('Kiki Is on Holiday!', a('Kiki is', -0.1), 'paper', 92, until=a("She's in", -0.1)), head('Yellowstone, America', a("She's in"), 'paper', 84, until=a('And the pool', -0.1)), head('And the Pool Is Steaming', a('And the pool'), size=80),
+], **OUT)
+a = A('S02')
+SP, BR = a("there's a giant", -0.1), a('And it breathes', -0.1)
 scene('S02', [
-    dict(t='x010_ground', x=960, y=[[0, GY + 30], [w('Four'), GY + 30], [w('under the rock'), 330]], h=1500, ident='ground'),
-    dict(t='x010_boardwalk', x=960, y=[[0, GY + 4], [w('Four'), GY + 4], [w('under the rock'), 304]], w=2100, ident='walk'),
-    ch('kiki', 640, [[0, GY], [w('Four'), GY], [w('under the rock'), 300]], [[0, 300], [w('Four'), 300], [w('under the rock'), 150]], [[0, 'confused'], [w('giant'), 'amazed']], entrance='none'),
-    dict(t='x010_magma', x=960, y=[[0, 1500], [w('Four'), 1500], [w('under the rock'), 800]], r=230, swell=[[w('breathing'), 0], [w('breathing', 0.9), 1], [w('breathing', 2.6), 0]], ident='magma',
-         sfx=[[w('giant'), 'rumble', 4]]),
-    dict(t='line', x=1500, y=330, dx=0, dy=420, color='paper', w=4, dashed=True, at=w('Four', 0.6)),
-    tx('≈ 4 km Down', 1650, 560, 56, 'lemon', at=w('Four', 0.6)),
-    tx('Partly Melted', 960, 640, 46, 'paper', at=w('Some of it')),
-    cap('Rice University; Duan et al., Nature 2025', w('breathing')),
-])
-
-c, w = K('S03')
+    place('under', show=ramp(SP, a('giant sponge', 0.5)), swell=[[0, 0], [BR, 0], [a('breathes', 0.5), 1.6], [1, 0.2]]),
+    ch('kiki', 400, 306, 150, [[0, 'happy'], [a('what'), 'confused'], [SP, 'shocked'], [BR, 'scared']], pose=[[0, None], [SP, 'armsUp'], [BR, 'hug']], entrance='none', **TOUR),
+    head("Look What's Under Her Feet...", a('But look', -0.1), 'paper', until=SP - 0.005), head('A Giant Sponge of Hot Rock', SP, 'paper', until=BR - 0.005), head('And It Breathes!', BR, size=100, sfx=[[BR, 'big', 3]]),
+], **OUT)
+a = A('S03')
+BU = a('to bury a whole', -0.1); TW = a('As deep as', -0.1)
 scene('S03', [
-    dict(t='x010_magma', x=[[0, 960], [w('threw out', -0.6), 960], [w('threw out', 0.6), 260]], y=[[0, 800], [w('threw out', 0.6), 900]],
-         r=[[0, 230], [w('threw out', 0.6), 90]], ident='magma'),
-    dict(t='x010_cube', x=620, y=640, e=[[w('threw out'), 12], [w('threw out', 2.2), 250], [w('Spread', 0.2), 250], [w('bury', 0.2), 0]],
-         at=w('threw out'), sfx=[[w('threw out'), 'rumble', 3]]),
-    counter(0, 1000, x=620, y=230, suffix=' km³', size=96, at=w('threw out'), secs=2.2, color='lemon'),
-    tx('Rock and Ash', 620, 330, 44, 'paper', at=w('rock and ash')),
-    dict(t='x010_state', k='ct', x=1300, y=600, s=1.2, color='#9AA0B5', label='Connecticut', at=w('Spread', -0.4),
-         f=[[w('bury'), 0], [w('seventy'), 0.85]]),
-    tx('≈ 70 m Deep', 1200, 880, 56, 'lemon', at=w('seventy')),
-    badge(1450, 880, at=w('seventy', 0.5)),
-    dict(t='x010_rect', anchor='bottom', x=1760, y=820, w=80, h=[[w('twenty'), 10], [w('border'), 440]], rx=8, fill='grape', at=w('twenty')),
-    tx('20 Storeys', 1740, 330, 40, 'paper', at=w('twenty', 0.6)),
-    cap('USGS; US Census Bureau', w('threw out')),
-])
-
-c, w = K('S04')
+    place('erupt', day=0.7, k=ramp(a('really woke up', -0.4), a('threw out')), umb=ramp(a('threw out'), a('rock and ash', 0.8)), until=BU + 0.12), lab(at=BU),
+    X('state', 620, 580, k='ct', s=1.7, color='paper', f=ramp(BU + 0.03, a('American state', 0.6)), at=BU + 0.02, sfx=[[BU, 'rumble', 3]]),
+    X('tower', 1420, 960, n=20, h=600, w=240, aw=330, k=ramp(TW - 0.02, a('As deep as', 0.7)), ash=ramp(a('a twenty'), min(1, a('building', 0.4))), at=TW - 0.02, sfx=[[TW, 'rise', 3]]),
+    head('The Last Time It Really Woke Up', a('The last time', -0.1), 'paper', until=BU - 0.005), head('It Could Bury a Whole State!', BU, 'paper', until=TW - 0.005), head('As Deep as 20 Storeys!', TW, size=88), small('Connecticut', 620, 850, BU + 0.03, 52),
+], **OUT)
+a = A('S04')
+P1, P2, P3 = a('The animals', -0.1), a('The ground is', -0.1), a("It's overdue", -0.1)
 scene('S04', [
-    ch('bo', 1240, GY, 320, [[0, 'worried'], [w('fleeing'), 'shocked'], [w('overdue'), 'scared']], at=w('Every', -0.2)),
-    dict(t='x010_phone', x=1110, y=GY - 200, s=0.55, screen=[[0, 'NEWS'], [w('animals'), 'ANIMALS\nFLEEING'], [w('ground'), 'GROUND\nBULGING'], [w('overdue'), 'OVERDUE!!']], at=w('Every')),
-    dict(t='chips', x=540, y=300, items=['Animals Fleeing!', 'Ground Bulging!', "It's Overdue!"], colors=['flamingo', 'tangerine', 'lemon'], vertical=True, gap=130, size=44,
-         on=[[w('animals'), 0], [w('animals', 0.6), 1], [w('ground'), 1], [w('ground', 0.6), 2], [w('overdue'), 2], [w('overdue', 0.6), 3]], at=w('animals', -0.1)),
-    tx('Every Year or Two...', 960, 130, 64, 'paper', at=0),
-    cap('USGS Yellowstone Volcano Observatory', w('overdue')),
-])
-
-c, w = K('S05')
+    home(),
+    ch('ollie', 480, G, 330, [[0, 'happy'], [a('the internet'), 'confused'], [P1, 'shocked'], [P2, 'scared'], [P3, 'scared']], pose=[[0, 'reach'], [P1, 'armsUp'], [P2, 'hug'], [P3, 'armsUp']], at=a(0.1)),
+    X('post', 1260, 330, k='paw', s2='The Animals Are Leaving!', c='tangerine', s=120, r=-3, at=P1, sfx=[[P1, 'appear', 3]]), X('post', 1330, 570, k='hill', s2='The Ground Is Swelling!', c='grape', s=120, r=2, ph=2, at=P2, sfx=[[P2, 'jump', 3]]), X('post', 1240, 810, k='clock', s2="It's Overdue!", c='flamingo', s=120, r=-2, ph=4, at=P3, sfx=[[P3, 'fear', 3]]),
+    head('Every Year or Two...', a('every year', -0.1), 'paper', 88),
+], **OUT)
+a = A('S05')
+EN = a('would it be', -0.1); FO = a("Let's find", -0.1)
 scene('S05', [
-    tx('Two Honest Questions', 960, 150, 64, 'paper', at=0, until=w('Let', -0.4)),
-    ch('ollie', 300, GY, 300, [[0, 'thinking'], [w('Is Yellowstone'), 'confused'], [w('behind'), 'excited']], at=w('So today', -0.3)),
-    ch('bo', 1560, GY, 320, [[0, 'scared'], [w('how bad'), 'worried']]),
-    dict(t='bubble', x=900, y=380, w=800, h=280, at=w('Is Yellowstone', -0.3), until=w('next door', 0.2)),
-    tx('Is It About to Blow?', 900, 330, 54, 'paper', at=w('Is Yellowstone'), until=w('next door', 0.2)),
-    tx('How Bad Would It Be?', 900, 430, 54, 'lemon', at=w('how bad'), until=w('next door', 0.2)),
-    dict(t='town', x=620, y=700, w=260, at=w('next door')),
-    dict(t='city', x=920, y=700, w=240, fill='cobalt', at=w('your city')),
-    dict(t='globe', x=1220, y=600, r=[[w('whole planet'), 30], [w('whole planet', 1.2), 130]], at=w('whole planet'), ident='globe5'),
-    tx("Let's Go Behind the Question", 960, 160, 60, 'lemon', at=w('Let'), enter='stamp'),
-])
+    place('park', 'pool', 'walk', 'pines', 'sun'),
+    *[ch(w, x, G, 310, [[0, 'worried'], [EN, 'scared'], [FO, 'excited']], pose=[[0, p], [EN, 'hug'], [FO, 'armsUp']], at=0.02 + 0.03 * i, **k) for i, (w, x, p, k) in enumerate([('ollie', 330, 'shrug', {}), ('kiki', 640, 'chin', TOUR), ('reggie', 1560, 'reach', RANGER)])],
+    head('Is It Really About to Blow?', a('is Yellowstone', -0.1), 'paper', 80, until=EN - 0.005), head('Would It Be the End of Us?', EN, 'flamingo', 80, until=FO - 0.005), head("Let's Find Out!", FO, size=100),
+], **OUT)
 
-# =====================================================================================  2. A Volcano You Can Drive Through
-c, w = K('S06')
+# ================================================================ 2. The Volcano You Can't See
+a = A('S06')
+NO = a("There's no mountain", -0.1)
 scene('S06', [
-    dict(t='x010_cone', x=900, y=820, s=1.0, sink=[[w('No cone'), 0], [w('No peak'), 1]], ident='cone', sfx=[[w('No cone'), 'glide_down', 3]]),
-    dict(t='rect', x=960, y=835, w=1920, h=30, fill='#3C8C5A', at=0),
-    ch('stella', 1500, GY, 300, [[0, 'happy'], [w('climb'), 'thinking'], [w('No cone'), 'happy']], pose=[[0, None], [w('No cone', -0.3), 'point'], [w('No peak', 1.0), None]]),
-    tx('Not a Mountain', 900, 180, 72, 'paper', at=w('No cone')),
-])
-
-c, w = K('S07')
+    place('park', 'pines', 'walk', 'sun'),
+    X('helens', 1180, 560, s=120, at=a('climb this', -0.4), until=min(1, NO + 0.03), sfx=[[a('climb this', -0.4), 'rise', 3]]), dict(t='strike', x=1180, y=540, s=420, at=NO, until=a('and no smoking', -0.1), sfx=[[NO, 'impact', 3]]),
+    ch('kiki', 480, G, 340, [[0, 'happy'], [a("You can't"), 'confused'], [NO, 'amazed']], pose=[[0, None], [a("You can't"), 'point'], [NO, 'shrug']], entrance='none', **TOUR),
+    head("Surprise: You Can't Climb It!", a("You can't", -0.1), 'paper', 80, until=NO - 0.005), head('No Mountain, No Smoking Top', NO, 'paper', 80),
+], **OUT)
+a = A('S07')
+CR, ML = a('so wide that', -0.1), a('Millions of', -0.1)
 scene('S07', [
-    dict(t='circle', x=900, y=520, r=[[0, 40], [w('hole', 0.4), 150], [w('bowl'), 300]], fill='grid', stroke='paper', w=6, at=0, ident='caldera', scale=1),
-    tx('Instead: a Hole', 900, 150, 64, 'paper', at=0, until=w('85', -0.4)),
-    dict(t='circle', x=900, y=520, r=[[w('bowl'), 0], [w('caldera'), 250]], fill='#2F7A55', at=w('bowl')),
-    dict(t='line', x=600, y=520, dx=600, dy=0, color='paper', w=10, at=w('caldera')),
-    dict(t='x010_truck', x=[[w('Millions', -0.3), 560], [w('noticing'), 1140]], y=505, s=0.32, at=w('Millions', -0.3), sfx=[[w('Millions'), 'move', 2]]),
-    tx('85 km', 900, 180, 52, 'lemon', at=w('85')),
-    tx('45 km', 1310, 520, 52, 'lemon', at=w('45')),
-    counter(0, 4.8, x=900, y=900, suffix=' Million Visits (2025)', dec=1, size=60, at=w('In 2025'), secs=1.8, color='paper'),
-    ch('stella', 1600, GY, 280, [[0, 'happy'], [w('without noticing'), 'amazed']]),
-    cap('USGS; National Park Service', w('In 2025')),
-])
-
-c, w = K('S08')
+    place('bowl', ring=ramp(a("there's a hole", -0.1), a('A huge', 0.6)), car=ramp(CR, min(1, a('Millions', 0.4)))),
+    head('A Huge, Old Bowl', a("there's a hole", -0.1), 'paper', 96, until=CR - 0.005), head('About an Hour to Drive Across!', CR, 'paper', 80, until=ML - 0.005, sfx=[[CR, 'move', 3]]), head('Most Visitors Never Notice', ML, 'paper', 80), source('US National Park Service', CR, color='ink'),
+], **OUT)
+a = A('S08')
+EM, FA, CK = a('A volcano empties', -0.1), a('the ground above', -0.1), a("It's less like", -0.1)
 scene('S08', [
-    dict(t='x010_collapse', x=900, y=560, drain=[[w('empties'), 0], [w('so fast'), 1]], fall=[[w('falls'), 0], [w('hole'), 1]], ident='collapse', sfx=[[w('falls', 0.3), 'impact', 4]]),
-    ch('stella', 1600, GY, 280, [[0, 'thinking'], [w('falls'), 'shocked'], [w('cave'), 'happy']], pose=[[0, None], [w('falls', -0.2), 'armsUp'], [w('cave'), None]]),
-    tx('Caldera = Collapse', 900, 150, 72, 'lemon', at=w('less like')),
-])
-
-c, w = K('S09')
+    place('sinks', erupt=[[0, 0], [EM, 0.05], [a('so fast'), 1], [a('falls in', 0.8), 1], [CK, 0.4]], drain=ramp(EM, FA), fall=ramp(FA, a('falls in', 0.7)), sfx=[[EM, 'big', 3], [FA, 'fall', 4]], until=CK + 0.12),
+    home('lamp', 'window', at=CK), X('cake', 1100, 640, s=165, k=ramp(a('sinks', -0.3), min(1, a('middle', 0.3))), at=CK + 0.03, sfx=[[a('sinks', -0.2), 'glide_down', 4]]), ch('ollie', 420, G, 320, [[CK, 'happy'], [a('sinks', -0.2), 'shocked']], pose=[[CK, 'reach'], [a('sinks', -0.2), 'armsUp']], at=min(0.97, CK + 0.11)),
+    head('How Do You Get a Hole?', a('How do you', -0.1), 'paper', 84, until=EM - 0.005), head('It Empties Itself...', EM, 'paper', 88, until=FA - 0.005), head('...and the Ground Falls In!', FA, 'paper', 84, until=CK - 0.005), head('Like a Cake That Sinks!', CK, size=88),
+], **OUT)
+a = A('S09')
+HS = a("there's a hot spot", -0.1); HM = a('And it hardly', -0.1)
 scene('S09', [
-    tx('Why Is There a Volcano Here?', 960, 150, 60, 'paper', at=0, until=w('Deep', -0.2)),
-    dict(t='x010_ground', x=960, y=420, h=900, ident='ground9', grass=True),
-    dict(t='x010_hotspot', x=960, y=1100, h=560, k=[[w('hotspot'), 0], [w('rising'), 1]], at=w('Deep', -0.3), sfx=[[w('rising'), 'rise', 3]]),
-    tx('Hotspot', 1300, 700, 64, 'lemon', at=w('hotspot')),
-    ch('stella', 400, 420, 200, [[0, 'thinking'], [w('hotspot'), 'excited'], [w('stays put'), 'happy']], pose=[[0, None], [w('hotspot'), 'point'], [w('stays put'), None]]),
-    cap('USGS', w('stays put')),
-])
-
-c, w = K('S10')
+    place('under', show=0),
+    dict(t='x010_rise', x=960, y=540, k=ramp(HS, a('rising from', 0.8)), still=ramp(HM, a('hardly moves', 0.5)), at=HS, enter='fade', sfx=[[HS, 'rumble', 3]]),
+    ch('bo', 400, 306, 150, [[0, 'thinking'], [HS, 'amazed'], [HM, 'happy']], pose=[[0, 'chin'], [HS, 'armsUp'], [HM, 'point']], at=a(0.1), **SCI),
+    head('Why Is There a Volcano Here?', a('But why', -0.1), 'paper', 76, until=HS - 0.005), head('Deep Below: a Hot Spot', HS, size=84, until=HM - 0.005), head('It Hardly Moves', HM, 'paper', 92),
+], **OUT)
+a = A('S10')
+CA = a('So the hot spot', -0.1); MVE = a('America slides', -0.1)
 scene('S10', [
-    dict(t='x010_sheet', x=1180, y=420, w=1300, slide=[[w('North America'), 0], [w('continent'), 420]], marks=4, ident='sheet'),
-    dict(t='arrow', x=1500, y=280, dx=-300, dy=0, color='aqua', w=8, at=w('slides')),
-    tx('Southwest', 1360, 240, 40, 'aqua', at=w('slides')),
-    tx('A Few cm a Year', 1100, 640, 56, 'lemon', at=w('few centimetres')),
-    dict(t='x010_gauge', x=300, y=740, h=200, w=50, f=[[w('fingernails'), 0], [w('grow'), 0.6]], label='Fingernail', at=w('fingernails', -0.2)),
-    ch('ollie', 520, GY, 260, [[0, 'happy'], [w('fingernails'), 'amazed'], [w('candle'), 'thinking']], at=w('fingernails', -0.4)),
-    cap('USGS; Yaemsiri et al. 2010', w('fingernails')),
-])
-
-c, w = K('S11')
+    place('candle', slide=[[0, 0.08], [MVE, 0.1], [CA, 0.3], [1, 0.85]], sfx=[[MVE, 'stretch', 3]]),
+    ch('kiki', 320, G, 300, [[0, 'happy'], [a('fingernails'), 'amazed'], [CA, 'confused'], [a('keeps pulling'), 'excited']], pose=[[0, 'point'], [a('fingernails', -0.4), 'reach'], [CA, None], [a('someone', -0.2), 'reach']], at=a(0.1)),
+    head('The Ground Above It Moves!', a('But the ground', -0.1), 'paper', 80, until=MVE - 0.005), head('As Fast as Fingernails Grow', MVE, 'paper', 80, until=CA - 0.005), head('Like a Candle Under Paper', CA, size=84),
+], **OUT)
+a = A('S11')
+ID, TD = a('A long line', -0.1), a('Yellowstone is just', -0.1)
 scene('S11', [
-    dict(t='x010_track', x=960, y=540, k=[[w('scorch', -0.3), 0], [w('scorch', 1.6), 3], [w('750'), 5], [w('seventeen'), 9]], ident='track'),
-    tx('750+ km · ≈ 17 Million Years', 960, 860, 56, 'lemon', at=w('750')),
-    tx('Idaho', 560, 760, 40, 'paper', at=w('Idaho')),
-    tx('Yellowstone', 1340, 300, 44, 'tangerine', at=w('Yellowstone is')),
-    ch('ollie', 1650, GY, 260, [[0, 'thinking'], [w('Yellowstone is'), 'happy']]),
-    cap('USGS', w('750')),
-])
+    place('candle', slide=[[0, 0.85], [1, 0.97]], land=ramp(a('And you can', 0.2), ID)),
+    ch('kiki', 320, G, 300, [[0, 'happy'], [ID, 'amazed'], [TD, 'happy']], pose=[[0, None], [ID, 'point'], [TD, 'wave']], entrance='none'),
+    small('Idaho', 560, 380, ID, 64, 'paper'), small('Yellowstone', 1180, 380, TD, 64, 'lemon'),
+    head('You Can Still See the Marks!', a('And you can', -0.1), 'paper', 80, until=ID - 0.005), head('A Long Line of Old Volcanoes', ID, 'paper', 80, until=TD - 0.005), head('Today, It Burns Here', TD, size=88), source('US Geological Survey', ID),
+], **OUT)
 
-# =====================================================================================  3. The Three Giant Eruptions
-c, w = K('S12')
+# ================================================================ 3. Three Giant Eruptions
+a = A('S12')
+M1 = a('And the first', -0.1)
 scene('S12', [
-    dict(t='line', x=260, y=640, dx=1400, dy=0, color='paper', w=6, ident='tline'),
-    dict(t='circle', x=300, y=640, r=[[w('three'), 0], [w('three', 0.4), 18]], fill='tangerine', at=w('three'), ident='dot1'),
-    dict(t='circle', x=820, y=640, r=[[w('three', 0.3), 0], [w('three', 0.7), 18]], fill='tangerine', at=w('three', 0.3)),
-    dict(t='circle', x=1270, y=640, r=[[w('three', 0.6), 0], [w('three', 1.0), 18]], fill='tangerine', at=w('three', 0.6)),
-    tx('2.1 Million Years Ago', 300, 720, 32, 'paper', at=w('three', 0.2), ident='lab1'),
-    tx('1.3 Million', 820, 720, 32, 'paper', at=w('three', 0.5)),
-    tx('631,000', 1270, 720, 32, 'paper', at=w('three', 0.8)),
-    tx('Today', 1640, 720, 32, 'aqua', at=w('caldera')),
-    ch('stella', [[0, -150], [w('In the last'), 1640]], GY, 260, [[0, 'happy'], [w('three'), 'excited']], entrance='none'),
-    cap('USGS', w('three')),
-])
-
-c, w = K('S13')
+    place('erupt', day=0.75, k=0),
+    X('blast', 480, 560, r=[300][0], k=[[a('three giant', -0.1), 0], [a('three giant', 0.4), 0.72], [M1, 0.72], [M1 + 0.06, 1]], at=a('three giant', -0.1), c=None, sfx=[[a('three giant', -0.1), 'big', 3], [M1, 'impact', 4]], ident='b1'),
+    X('blast', 1000, 600, r=106, k=ramp(a('three giant', 0.2), a('three giant', 0.7)), at=a('three giant', 0.2), ident='b2', sfx=[[a('three giant', 0.2), 'jump', 3]]), X('blast', 1500, 580, r=196, k=ramp(a('three giant', 0.5), a('three giant', 1.0)), at=a('three giant', 0.5), ident='b3', sfx=[[a('three giant', 0.5), 'rumble', 3]]),
+    *[small(s, x, 960, a('three giant', 0.1 + 0.3 * i), 46) for i, (s, x) in enumerate([('2 Million Years Ago', 480), ('1.3 Million', 1000), ('630,000', 1500)])],
+    head('3 Giant Eruptions', a('three giant', -0.1), 'paper', 92, until=M1 - 0.005), head('The First Was a Monster!', M1, size=88), source('USGS: rounded ages', a('In the last', 0.2)),
+], **OUT)
+a = A('S13')
+BL, TB = a('it blew', -0.1), a('It was a terrible', -0.1)
 scene('S13', [
-    dict(t='line', x=260, y=640, dx=1400, dy=0, color='paper', w=6, ident='tline', until=w('monster', -0.2)),
-    dict(t='circle', x=300, y=640, r=[[0, 18], [w('first'), 18], [w('first', 0.6), 34]], fill='tangerine', ident='dot1', until=w('monster', -0.2)),
-    tx('2.1 Million Years Ago', 300, 720, 32, 'paper', at=0, ident='lab1', until=w('monster', -0.2)),
-    tx('The First', 960, 160, 64, 'paper', at=w('first', -0.2), until=w('monster', -0.3)),
-    dict(t='x010_cube', x=700, y=560, e=[[w('monster', -0.4), 0], [w('monster', 0.8), 380]], color='tangerine', label='2,450 km³', sub='2.1 Million Years Ago', below=80, ident='cube1', sfx=[[w('monster'), 'big', 4]]),
-    tx('The Monster', 1300, 300, 80, 'lemon', at=w('monster')),
-    ch('stella', 1500, GY, 280, [[0, 'happy'], [w('monster'), 'amazed']]),
-    cap('USGS', w('2,450')),
-])
-
-c, w = K('S14')
+    place('air2', 'sun', lib='x009_', day=1, land=0.55, kind='fields', v=0, m=0, n=3),
+    X('helens', 1060, 700, s=130, k=ramp(BL, a('whole mountain', 0.6)), at=a('meet Mount', -0.3), sfx=[[BL, 'big', 5]]),
+    ch('bo', 330, G, 310, [[0, 'happy'], [BL, 'shocked'], [TB, 'sad']], pose=[[0, 'pointL'], [a('meet Mount'), 'point'], [BL, 'armsUp'], [TB, 'hug']], at=a(0.1), **SCI),
+    head('Meet Mount Saint Helens', a('meet Mount', -0.1), 'paper', 84, until=BL - 0.005), head('1980: a Whole Side Gone!', BL, 'paper', 84, until=TB - 0.005), head('57 People Died', TB, 'paper', 84),
+], **OUT)
+a = A('S14')
+B2 = a("Yellowstone's first", -0.1)
 scene('S14', [
-    dict(t='x010_cube', x=620, y=520, e=380, color='tangerine', label='2,450 km³', below=80, ident='cube1'),
-    dict(t='x010_cone', x=1400, y=700, s=0.45, at=w('meet'), ident='helens'),
-    dict(t='burst', x=1400, y=560, r=140, color='paper', at=w('blew'), secs=0.9, sfx=[[w('blew'), 'impact', 3]]),
-    tx('Mount St. Helens, 1980', 1400, 330, 48, 'paper', at=w('meet')),
-    dict(t='x010_cube', x=1080, y=640, e=[[w('produced'), 0], [w('1.3', 0.5), 30]], color='paper', label='1.3 km³', size=34, below=50, at=w('produced')),
-    ch('ollie', [[0, 620], [w('produced'), 620], [w('produced', 1.0), 930]], [[0, 1150], [w('produced'), 1150], [w('produced', 1.0), GY]], 220,
-       [[0, 'thinking'], [w('produced'), 'confused'], [w('first Yellowstone'), 'amazed']], entrance='none', at=w('produced')),
-    tx('≈ 1,900× Bigger', 600, 160, 70, 'lemon', at=w('two thousand')),
-    badge(960, 160, at=w('two thousand', 0.6)),
-    cap('USGS', w('killed')),
-])
-
-c, w = K('S15')
+    lab(),
+    X('box', [[0, 960], [B2, 960], [B2 + 0.05, 210]], [[0, 540], [B2, 540], [B2 + 0.05, 788]], s=190, scale=[[0, 1], [B2, 1], [B2 + 0.05, 0.063]], at=0.03, morphKey='box', until=B2 + 0.08, sfx=[[0.03, 'appear', 3]]),
+    X('boxes', 960, 560, k=ramp(B2 + 0.04, a('two thousand', 1.0)), at=B2 + 0.04, sfx=[[B2, 'rise', 4]]),
+    ch('bo', 330, G, 260, [[0, 'happy'], [B2, 'amazed'], [a('two thousand'), 'shocked']], pose=[[0, 'point'], [B2, 'armsUp']], entrance='none', until=B2 - 0.01, **SCI),
+    head('Mount Saint Helens = 1 Box', a('let that blast', -0.1), 'paper', 80, until=B2 - 0.005), head('Yellowstone = 2,000 Boxes!', B2, size=84), badge(1560, 210, at=a('about two', 0.3)),
+], morph=True, **OUT)
+a = A('S15')
+T3, BW = a('And the third', -0.1), a('made the bowl', -0.1)
 scene('S15', [
-    dict(t='x010_state', k='ct', x=900, y=560, s=1.3, color='tangerine', label='Connecticut', f=[[w('scorching'), 0], [w('15,500'), 1]],
-         over=[[w('more than'), 0], [w('Connecticut', 0.5), 1]], ident='ct'),
-    tx('≈ 15,500 km² Buried', 900, 150, 64, 'lemon', at=w('buried')),
-    ch('ollie', 1600, GY, 260, [[0, 'amazed'], [w('more than'), 'shocked']]),
-    cap('USGS; US Census Bureau', w('buried')),
-])
-
-c, w = K('S16')
+    place('erupt', day=0.75, k=0, until=BW + 0.1), place('bowl', at=BW, ring=ramp(BW + 0.03, a('drive through')), car=ramp(BW, 1, 0.1, 0.6)),
+    X('blast', 960, 480, r=112, k=ramp(0.02, a('The second', 0.6)), at=0.02, until=T3, ident='b2', sfx=[[0.02, 'jump', 3]]), X('blast', 960, 480, r=230, k=ramp(T3, a('And the third', 0.7)), at=T3, until=BW - 0.01, ident='b3', sfx=[[T3, 'big', 3]]),
+    head('The Second Was Smaller', a('The second', -0.1), 'paper', 84, until=T3 - 0.005), head('About 630,000 Years Ago', T3, 'paper', 84, until=BW - 0.005), head('It Made the Bowl!', BW, size=92),
+], **OUT)
+a = A('S16')
+SU, TW2 = a('Super eruptions', -0.1), a('Yellowstone has had', -0.1)
 scene('S16', [
-    dict(t='x010_cube', x=520, y=560, e=[[w('second'), 0], [w('second', 1.0), 170]], color='cobalt', label='280 km³', sub='1.3 Million Years Ago', size=40, below=70, at=w('second', -0.2), ident='cube2'),
-    dict(t='x010_cube', x=1100, y=560, e=[[w('third'), 0], [w('third', 1.2), 300]], color='flamingo', label='1,000 km³', sub='631,000 Years Ago', size=40, below=70, at=w('third', -0.2), ident='cube3'),
-    tx('Made Today’s Caldera', 1100, 200, 52, 'lemon', at=w('drive through')),
-    ch('stella', 1650, GY, 260, [[0, 'happy'], [w('third'), 'excited']]),
-    cap('USGS', w('third')),
-])
-
-c, w = K('S17')
+    place('erupt', day=0.75, k=0),
+    X('blast', 480, 560, r=280, k=1, c=None, at=a(0.1), ident='b1'), X('blast', 1000, 600, r=100, k=1, at=a(0.3), ident='b2', until=TW2), X('blast', 1500, 580, r=186, k=1, at=a(0.5), ident='b3'),
+    *[dict(t='circle', x=x, y=y, r=r, stroke='lemon', w=14, at=TW2 + 0.05 * i, enter='draw', sfx=[[TW2 + 0.05 * i, 'reveal', 3]]) for i, (x, y, r) in enumerate([(480, 560, 306), (1500, 580, 210)])],
+    head('Scientists Have a Name...', a('Scientists', -0.1), 'paper', 80, until=SU - 0.005), head('Super Eruptions!', SU, size=110, until=TW2 - 0.005, sfx=[[SU, 'impact', 4]]), head('Yellowstone Has Had 2', TW2, 'paper', 88),
+], **OUT)
+a = A('S17')
+TO, RM = a('a volcano called', -0.1), a('So remember', -0.1)
 scene('S17', [
-    dict(t='x010_cube', x=440, y=655, e=170, color='cobalt', label='280 km³', size=40, below=70, ident='cube2'),
-    dict(t='x010_cube', x=860, y=574, e=300, color='flamingo', label='1,000 km³', size=40, below=70, ident='cube3'),
-    dict(t='x010_cube', x=1430, y=524, e=[[0, 0], [w('super eruption', -0.6), 380]], color='tangerine', label='2,450 km³', size=40, below=70, at=0),
-    dict(t='line', x=250, y=390, dx=1520, dy=0, color='flamingo', w=6, dashed=True, at=w('super eruption', -0.8)),
-    tx('Super Eruption: 1,000+ km³', 960, 300, 56, 'flamingo', at=w('super eruption')),
-    tx('Twice', 960, 150, 80, 'lemon', at=w('twice'), enter='stamp'),
-    ch('bo', 170, GY, 240, [[0, 'worried'], [w('twice'), 'shocked']]),
-    cap('USGS', w('super eruption')),
-])
+    place('erupt', day=ramp(0, 0.3, 0.75, 0.9), k=0),
+    X('blast', 420, 620, r=130, k=1, at=a(0.1), ident='b3'), X('blast', 1220, 560, r=291, k=ramp(TO, a('Toba', 0.8)), at=TO, c='red', sfx=[[TO, 'big', 5]]),
+    small("Yellowstone's Last One", 420, 830, a(0.2), 46), small('Toba, Indonesia', 1220, 930, a('Toba'), 60, 'lemon'),
+    head("But It Isn't the Champion", a("But it isn't", -0.1), 'paper', 84, until=TO - 0.005), head('About 5 Times Bigger!', a('about five times', -0.1), size=92, until=RM - 0.005), head('Remember Toba!', RM, size=100),
+], **OUT)
 
-c, w = K('S18')
+# ================================================================ 4. What Is Really Down There
+a = A('S18')
+LK, WR = a('a giant lake', -0.1), a('And that picture', -0.1)
 scene('S18', [
-    tx('Not Even the Biggest', 960, 160, 64, 'paper', at=0, until=w('five times', -0.4)),
-    dict(t='x010_cube', x=440, y=840, e=[[0, 300], [c(0.4), 110]], color='flamingo', label='Yellowstone', size=32, below=46, ident='cube3'),
-    dict(t='x010_cube', x=1250, y=[[w('volcano', -0.2), -300], [w('Toba'), 560]], e=480, color='grape', label='Toba ≈ 5,300 km³', sub='≈ 74,000 Years Ago', size=44, below=80, at=w('volcano', -0.2), ident='toba',
-         sfx=[[w('Toba'), 'big', 4]]),
-    dict(t='rect', x=1450, y=300, w=170, h=120, rx=6, fill='lemon', rot=8, at=w('Remember')),
-    dict(t='text', s='Remember\nMe', x=1450, y=290, size=32, color='ink', font='body', at=w('Remember', 0.2), rot=8),
-    tx('≈ 5× Bigger', 420, 300, 64, 'lemon', at=w('five times')),
-    ch('ollie', 210, GY, 240, [[0, 'happy'], [w('Toba'), 'amazed'], [w('good news'), 'happy']]),
-    ch('bo', 680, GY, 240, [[0, 'shocked'], [w('Toba'), 'scared'], [w('good news'), 'confused']]),
-    cap('USGS', w('five times')),
-])
-
-# =====================================================================================  4. What's Really Down There
-c, w = K('S19')
+    place('under', lava=ramp(LK, a('glowing lava', 0.2)), show=ramp(LK - 0.03, LK + 0.03)),
+    ch('ollie', 420, TOP, 160, [[0, 'happy'], [LK, 'scared'], [WR, 'confused']], pose=[[0, 'chin'], [LK, 'armsUp'], [WR, 'shrug']], at=a(0.1)),
+    dict(t='strike', x=960, y=800, s=520, at=WR, sfx=[[WR, 'impact', 4]]),
+    head('What Does It Look Like Inside?', a('what does it', -0.1), 'paper', 76, until=LK - 0.005), head('A Giant Lake of Lava?', LK, 'paper', 88, until=WR - 0.005), head('Wrong!', WR, 'flamingo', 120),
+], **OUT)
+a = A('S19')
+WV, SL = a('They send waves', -0.1), a('And in melted', -0.1)
 scene('S19', [
-    dict(t='x010_ground', x=960, y=300, h=900, ident='ground'),
-    dict(t='x010_rect', x=960, y=740, w=[[w('lake'), 0], [w('lava'), 1100]], h=240, rx=120, fill='tangerine', at=w('imagine'), until=w('wrong', 0.8)),
-    ch('bo', 1600, 300, 220, [[0, 'excited'], [w('wrong'), 'confused']]),
-    dict(t='x010_phone', x=1470, y=150, s=0.45, screen='LAVA\nLAKE!', at=w('imagine')),
-    tag('MYTH', 960, 740, w('wrong')),
-])
-
-c, w = K('S20')
+    place('under', waves=ramp(WV, a('They send waves', 0.7)), show=1, sfx=[[WV, 'glide_down', 4]]),
+    ch('tess', 420, TOP, 165, [[0, 'happy'], [WV, 'excited'], [SL, 'thinking']], pose=[[0, 'wave'], [WV, 'point'], [SL, 'chin']], at=a(0.1), **DOC),
+    head('Like a Doctor Scans a Body', a('a bit like', -0.3), 'paper', 80, until=WV - 0.005), head('Waves Through the Ground', WV, 'paper', 84, until=SL - 0.005), head('Melted Rock Slows Them Down', SL, size=80),
+], **OUT)
+a = A('S20')
+MS, SG, FI = a("It's mostly solid", -0.1), a("It's like a wet", -0.1), a('Even in the', -0.1)
 scene('S20', [
-    dict(t='x010_ground', x=960, y=300, h=900, ident='ground'),
-    tx('Scanning Yellowstone', 960, 140, 60, 'aqua', at=0, until=w('Melted', -0.4)),
-    dict(t='line', x=180, y=[[0, 330], [w('body'), 1000]], dx=1560, dy=0, color='aqua', w=6, at=w('scan', -0.2), until=w('send')),
-    dict(t='ring', x=960, y=300, r=[[w('send'), 40], [w('slow down'), 600]], n=30, color='paper', at=w('send'), secs=1.2),
-    dict(t='x010_magma', x=960, y=760, r=200, at=w('slow down'), melt=0.5, ident='magma'),
-    tx('Slow Waves = Melted Rock', 960, 140, 60, 'lemon', at=w('Melted')),
-    ch('stella', 260, 300, 220, [[0, 'thinking'], [w('slow down'), 'happy']], pose=[[0, None], [w('slow zones'), 'point']]),
-])
-
-c, w = K('S21')
+    place('under', show=1, until=SG + 0.1), lab('-', at=SG),
+    ch('tess', 420, [[0, TOP], [SG - 0.005, TOP]], 165, [[0, 'thinking'], [MS, 'amazed']], pose=[[0, 'chin'], [MS, 'armsUp']], entrance='none', until=SG, **DOC),
+    X('sponge', 760, 600, s=230, at=SG + 0.03, sfx=[[SG, 'jump', 4]]), X('tank', 1500, 610, s=125, v=ramp(FI, a('about a fifth', 0.5), 0, 0.2), at=FI, sfx=[[FI, 'card', 3]]),
+    head("It's Mostly Solid!", MS, 'paper', 96, until=SG - 0.005), head('Like a Wet Sponge', SG, 'paper', 92, until=FI - 0.005), head('Only About a Fifth Is Melted', FI, size=80), source('Maguire et al., Science (2022)', FI),
+], **OUT)
+a = A('S21')
+NS = a('So it shows', -0.1)
 scene('S21', [
-    dict(t='x010_mush', x=780, y=560, melt=[[w('16'), 0], [w('melted'), 0.18]], ident='mush'),
-    dict(t='bar', x=1240, y=420, w=520, h=44, f=[[w('16'), 0], [w('melted'), 0.18]], color='tangerine', label='Melted', val=[[w('melted'), '16–20%']], at=w('2022')),
-    tx('Mostly Solid', 1500, 250, 64, 'aqua', at=w('mostly solid')),
-    tag('FACT', 1500, 640, w('no sign'), color='aqua'),
-    ch('stella', 1700, GY, 260, [[0, 'happy'], [w('no sign'), 'proud']]),
-    cap('Maguire et al., Science 2022; USGS', w('2022')),
-])
-
-c, w = K('S22')
+    lab('-'),
+    X('tank', 960, 590, s=165, v=0.2, need=ramp(a('a lot more', -0.3), a('a lot more', 0.2)), ny=-10, at=0.03, morphKey='tank', sfx=[[a('a lot more', -0.3), 'reveal', 3]]),
+    small('Needed to Erupt', 1510, 575, a('a lot more', -0.2), 56, 'lemon'), small('Yellowstone', 1420, 790, a(0.5), 56, 'paper'),
+    ch('tess', 380, G, 320, [[0, 'thinking'], [a('a lot more'), 'happy'], [NS, 'proud']], pose=[[0, 'chin'], [a('a lot more'), 'point'], [NS, 'armsUp']], at=a(0.4), **DOC),
+    head('It Needs a Lot More Liquid', a('a volcano usually', -0.1), 'paper', 80, until=NS - 0.005), head('Not Getting Ready!', NS, 'lemon', 96),
+], morph=True, **OUT)
+a = A('S22')
+BM, LS = a('Boom', -0.1), a('And hundreds', -0.1)
 scene('S22', [
-    dict(t='rect', x=960, y=860, w=1920, h=20, fill='#2D5E46', at=0),
-    tx('2025: A New Scan', 960, 160, 64, 'paper', at=0, until=w('53,000', -0.3)),
-    dict(t='x010_truck', x=[[w('team', -0.3), -260], [w('night'), 1000]], y=850, s=0.9, at=w('team', -0.3), sfx=[[w('shaking'), 'rumble', 3]]),
-    dict(t='row', x=960, y=930, n=14, rate=4, gap=110, r=9, color='aqua', at=w('600', -0.3)),
-    tx('600+ Sensors', 960, 990, 48, 'aqua', at=w('600')),
-    tx('53,000 lb Shaking Truck', 960, 160, 56, 'lemon', at=w('53,000')),
-    ch('reggie', 1620, GY - 40, 260, [[0, 'happy'], [w('listened'), 'thinking']], at=w('team', -0.3)),
-    cap('Rice University', w('600')),
-], bg='space')
-
-c, w = K('S23')
+    place('park', 'pines', day=0.08, ident='place-nightpark'),
+    X('truck', [[0, -300], [a('shaking truck'), 640], [BM, 860], [1, 900]], 936, s=2.1, at=0.01, enter='none', sfx=[[a('shaking truck', -0.4), 'move', 3]]), X('shake', 880, 950, r=900, f=0.16, at=BM, sfx=[[BM, 'big', 3], [a('Boom', 0, 1), 'big', 3], [a('Boom', 0, 2), 'big', 3]]),
+    X('ears', 960, 1036, n=14, w=1800, at=LS, sfx=[[LS, 'tick', 4]]), ch('bo', 1500, 950, 290, [[0, 'happy'], [BM, 'shocked'], [LS, 'thinking']], pose=[[0, 'wave'], [BM, 'armsUp'], [LS, 'reach']], at=a('through the park', -0.3), **SCI),
+    head('A Giant Shaking Truck, at Night', a('a giant shaking', -0.1), 'paper', 76, until=BM - 0.005), head('Boom! Boom! Boom!', BM, size=100, until=LS - 0.005), head('Listening to the Echoes', LS, 'paper', 84),
+], **OUT)
+a = A('S23')
+LI, GS, SB = a('And they found', -0.1), a('and gas is', -0.1), a('One scientist', -0.1)
 scene('S23', [
-    dict(t='x010_ground', x=960, y=260, h=900, ident='ground', cracks=[[w('leaking'), 0], [w('cracks'), 1]]),
-    dict(t='x010_magma', x=960, y=760, r=210, swell=[[w('steady'), 0], [w('breathing'), 1], [w('Not a bomb'), 0]], ident='magma'),
-    dict(t='line', x=560, y=560, dx=800, dy=0, color='lemon', w=8, at=w('lid')),
-    tx('Cap ≈ 3.8 km Down', 960, 500, 48, 'lemon', at=w('3.8')),
-    ch('reggie', 1650, 260, 240, [[0, 'thinking'], [w('steady'), 'happy'], [w('asleep'), 'proud']], ident='reggie23', entrance='walk', pose=[[0, None], [w('steady'), 'point'], [w('Not a bomb'), None]]),
-    name_tag('Brandon Schmandt · Rice University', 1500, 330, at=w('Brandon')),
-    tx('"Steady Breathing"', 960, 130, 72, 'paper', at=w('steady')),
-    cap('Duan et al., Nature 2025; Rice University', w('Brandon')),
-])
-
-# =====================================================================================  5. Three Myths
-c, w = K('S24')
+    place('under', lid=ramp(LI, a('the lid', 0.6)), gas=ramp(GS, a('leaking out', 0.3)), swell=[[0, 0], [SB, 0], [a('steady'), 1.4], [a('breathing', 0.4), 0]], sfx=[[LI, 'reveal', 4], [GS, 'glide_up', 3]]),
+    ch('bo', 420, TOP, 165, [[0, 'happy'], [LI, 'amazed'], [SB, 'happy']], pose=[[0, None], [LI, 'armsUp'], [GS, 'point'], [SB, 'wave']], entrance='none', **SCI),
+    head('They Found the Lid!', LI, 'paper', 92, until=GS - 0.005), head('Gas Slowly Leaks Out', GS, 'paper', 88, until=SB - 0.005), head('"Steady Breathing"', SB, 'lemon', 92), source('Duan et al., Nature (2025)', LI, color='paper'),
+], **OUT)
+a = A('S24')
+AN = a("It's more like", -0.1)
 scene('S24', [
-    ch('bo', 1200, GY, 320, [[0, 'excited'], [w('overdue'), 'scared']]),
-    dict(t='x010_phone', x=1060, y=GY - 200, s=0.55, screen='OVERDUE!!', at=w('rumours')),
-    tag('MYTH 1', 600, 420, w('Myth')),
-    tx('Yellowstone Is Overdue', 600, 600, 60, 'paper', at=w('overdue')),
-])
+    place('under', lid=1, gas=ramp(0, 0.3, 1, 0.6), swell=[[0, 0], [0.25, 1.3], [0.5, 0], [0.75, 1.3], [1, 0]]),
+    dict(t='x010_bomb', x=960, y=800, s=190, out=ramp(a('burning fuse', 0.1), a('burning fuse', 0.5)), at=a('a bomb', -0.4), until=AN, enter='fade', sfx=[[a('a bomb', -0.4), 'zap', 3]]),
+    X('zzz', 1180, 660, at=AN, sfx=[[AN, 'glide_down', 3]]),
+    ch('kiki', 400, 306, 150, [[0, 'worried'], [AN, 'love']], pose=[[0, 'hug'], [AN, 'wave']], at=a(0.1), **TOUR),
+    head('Not a Bomb With a Fuse', a('not a bomb', -0.1), 'paper', 84, until=AN - 0.005), head('A Big Animal, Asleep', AN, size=92),
+], **OUT)
 
-c, w = K('S25')
+# ================================================================ 5. Three Myths
+a = A('S25')
+M1 = a('Yellowstone is overdue', -0.1)
 scene('S25', [
-    dict(t='line', x=260, y=600, dx=1400, dy=0, color='paper', w=6, ident='tline'),
-    tx('The Maths Behind It', 960, 160, 64, 'paper', at=0, until=w('gaps', -0.4)),
-    *[dict(t='circle', x=x, y=600, r=[[w(k, -0.1), 0], [w(k, 0.4), 18]], fill='tangerine', at=w(k, -0.1), sfx=[[w(k), 'tick', 2]]) for x, k in ((300, '2.1'), (820, '1.3'), (1270, '631,000'))],
-    tx('2.1 Ma', 300, 680, 32, 'paper', at=w('2.1')), tx('1.3 Ma', 820, 680, 32, 'paper', at=w('1.3')), tx('631,000', 1270, 680, 32, 'paper', at=w('631,000')),
-    dict(t='x010_rect', anchor='left', x=300, y=520, w=[[w('gaps'), 0], [w('800,000'), 520]], h=8, rx=4, fill='lemon', at=w('gaps')),
-    tx('≈ 800,000 yrs', 560, 470, 36, 'lemon', at=w('800,000')),
-    dict(t='x010_rect', anchor='left', x=820, y=520, w=[[w('670,000', -0.4), 0], [w('670,000', 0.6), 450]], h=8, rx=4, fill='lemon', at=w('670,000', -0.4)),
-    tx('≈ 670,000 yrs', 1045, 470, 36, 'lemon', at=w('670,000')),
-    dict(t='x010_rect', anchor='left', x=1270, y=520, w=[[w('since'), 0], [w('last one'), 400]], h=8, rx=4, fill='flamingo', at=w('since')),
-    tx('631,000 so far', 1470, 470, 36, 'flamingo', at=w('last one')),
-    tx('Any Day Now?', 960, 160, 64, 'flamingo', at=w('any day'), enter='stamp'),
-    ch('bo', 1600, GY, 260, [[0, 'thinking'], [w('any day'), 'excited']], pose=[[0, None], [w('any day'), 'point']]),
-])
-
-c, w = K('S26')
+    home(),
+    ch('ollie', 480, G, 330, [[0, 'confused'], [M1, 'scared']], pose=[[0, 'reach'], [M1, 'armsUp']], at=a(0.05)),
+    X('post', 1240, 560, k='clock', s2="It's Overdue!", c='flamingo', s=165, r=-2, at=M1, sfx=[[M1, 'card', 3]]),
+    head('Now, the Rumours!', a('Now', -0.1), 'paper', 92, until=a('Myth number', -0.1)), head('Myth 1: "Overdue"', a('Myth number'), size=92),
+], **OUT)
+a = A('S26')
+CL, UP_, ND = a('and they see', -0.1), a("volcanoes don't have", -0.2), a('And three eruptions', -0.1)
 scene('S26', [
-    dict(t='x010_week', x=960, y=480, k=[[w('Monday'), 0], [w('Monday', 0.5), 1], [w('Wednesday'), 1], [w('Wednesday', 0.5), 2], [w('Friday'), 2], [w('Friday', 0.5), 3]],
-         q=[[w('Sunday', -0.3), 0], [w('Sunday', 0.4), 1]], at=w('No', -0.5)),
-    tx("Two Gaps Aren't a Pattern", 960, 150, 64, 'lemon', at=w('Two gaps')),
-    tag('FACT', 1500, 800, w('plainly'), color='aqua'),
-    ch('ollie', 400, GY, 260, [[0, 'confused'], [w('plainly'), 'happy']], at=w('phone')),
-    cap('USGS', w('plainly')),
-])
-
-c, w = K('S27')
+    home(),
+    *[X('blast', x, 420, r=r, k=1, at=a('three big', 0.15 * i), ident=f'm{i}', sfx=[[a('three big', 0.15 * i), ['jump', 'appear', 'tick'][i], 3]]) for i, (x, r) in enumerate([(860, 105), (1240, 52), (1580, 80)])],
+    X('clock', 1220, 730, s=115, k=ramp(CL, a("time's up")), stop=ramp(UP_, a("volcanoes don't have", 0.5)), at=CL, sfx=[[CL, 'tick', 4], [UP_, 'impact', 4]]),
+    ch('ollie', 420, G, 330, [[0, 'confused'], [a("time's up", -0.1), 'scared'], [UP_, 'amazed'], [ND, 'thinking']], pose=[[0, 'point'], [a("time's up", -0.1), 'armsUp'], [UP_, None], [ND, 'chin']], entrance='none'),
+    head("Time's Up?", CL, 'paper', 96, until=UP_ - 0.005), head("Volcanoes Don't Have a Clock", UP_, 'paper', 80, until=ND - 0.005), head('3 Are Far Too Few for a Pattern', ND, size=76),
+], **OUT)
+a = A('S27')
+BT = a('Would you bet', -0.1); D_ = [a('Monday', -0.1), a('Wednesday', -0.1), a('Friday', -0.1)]
 scene('S27', [
-    dict(t='x010_odds', x=960, y=520, on=[[w('730,000'), 0], [w('730,000', 0.8), 1]], at=0),
-    tx('1 in 730,000 a Year', 960, 140, 68, 'lemon', at=w('730,000')),
-    dict(t='icon', k='rock', x=[[w('same', -0.3), 2050], [w('asteroid', 0.5), 1560]], y=800, s=120, at=w('same', -0.3)),
-    tx('≈ Same Odds as a 1 km Asteroid Hit', 960, 960, 44, 'paper', at=w('same')),
-    cap('USGS', w('730,000')),
-])
-
-c, w = K('S28')
+    home('lamp'),
+    X('week', 960, 430, k=[[0, 0], [D_[0], 0], [a('Monday', 0.3), 1], [D_[1], 1], [a('Wednesday', 0.3), 2], [D_[2], 2], [a('Friday', 0.3), 3]], q=ramp(a('on Sunday', -0.3), a('on Sunday', 0.2)), at=0.03, morphKey='week', sfx=[[D_[0], 'zap', 3], [D_[1], 'zap', 3], [D_[2], 'zap', 3], [a('on Sunday', -0.2), 'reveal', 3]]),
+    ch('ollie', 420, G, 320, [[0, 'happy'], [D_[0], 'shocked'], [D_[1], 'confused'], [D_[2], 'amazed'], [BT, 'worried']], pose=[[0, None], [D_[0], 'reach'], [BT, 'shrug']], entrance='none'),
+    ch('stella', 1500, G, 340, [[0, 'happy'], [BT, 'confused']], pose=[[0, 'wave'], [BT, 'chin']], at=a('Would you bet', -0.4)),
+    head('Your Phone Rings...', a('Imagine', -0.1), 'paper', 84, until=BT - 0.005), head('Would You Bet Your House?', BT, size=84),
+], morph=True, **OUT)
+a = A('S28')
+AST = a("it's about the same", -0.1)
 scene('S28', [
-    tag('MYTH 2', 420, 200, w('Myth')),
-    tx('The Animals Are Fleeing', 1100, 200, 60, 'paper', at=w('fleeing')),
-    dict(t='circle', x=1000, y=600, r=260, fill='#2F7A55', at=w('filmed', -0.3)),
-    tx('Park', 1000, 450, 40, 'paper', at=w('filmed')),
-    *[dict(t='x010_bison', x=[[w('filmed'), 1500 + i * 90], [w('deeper'), 1150 + i * 90], [1, 1050 + i * 70]], y=650 + i * 30, s=0.7, flip=-1, ph=i, at=w('filmed')) for i in range(3)],
-    tag('FACT', 1550, 880, w('deeper'), color='aqua'),
-    tx('Running Into the Park', 1000, 950, 44, 'aqua', at=w('deeper')),
-    ch('bo', 260, GY, 260, [[0, 'excited'], [w('In fact'), 'confused']]),
-    cap('USGS Yellowstone Volcano Observatory', w('In fact')),
-])
-
-c, w = K('S29')
+    place('orbit', haze=0),
+    X('asteroid', [[AST, -160], [1, 700]], [[AST, 860], [1, 430]], s=100, at=AST, sfx=[[AST, 'glide_down', 4]]),
+    head('A Super Eruption? Tiny Chance!', a('The real chance', -0.1), 'paper', 78, until=AST - 0.005), head('Like a Giant Asteroid Hitting Us', AST, 'paper', 76), source('US Geological Survey', AST),
+], **OUT)
+a = A('S29')
+VD, BT2 = a('In 2014', -0.1), a('But the bison', -0.1)
 scene('S29', [
-    tx('Viral Video, 2025', 960, 150, 60, 'paper', at=0),
-    ch('bo', 260, GY, 260, [[0, 'confused'], [w('hundreds'), 'excited'], [w('July'), 'sad']]),
-    dict(t='x010_phone', x=640, y=520, s=1.3, screen=[[0, 'NEW VIDEO'], [w('hundreds', -0.2), 'HUNDREDS\nOF LIONS!'], [w('snow'), 'ON SNOW?']], bg='flamingo', at=0),
-    dict(t='flip', x=1560, y=420, s=220, pages=[[0, 'JUL'], [w('July'), 'JULY']], color='flamingo', at=w('July', -0.5)),
-    ch('reggie', 1240, GY, 260, [[0, 'happy'], [w('40'), 'proud']], pose=[[0, None], [w('40'), 'point']], at=w('The park', -0.3)),
-    dict(t='sign', x=1000, y=640, s='About 40', w=260, h=100, color='aqua', pole=200, at=w('40', -0.4)),
-    cap('USGS Yellowstone Volcano Observatory', w('40')),
-])
-
-c, w = K('S30')
+    place('park', 'pines', 'sun'),
+    X('sign', 1460, 640, s=150, label='Deeper Into the Park', at=BT2, sfx=[[BT2, 'reveal', 4]]),
+    *[X('bison2', [[0, -260 - 330 * i], [min(BT2, a('In 2014', 0.8)), 760 - 330 * i], [BT2, 1060 - 330 * i], [1, 1640 - 300 * i]], 960 + 14 * (i % 2), s=130 - 6 * i, ph=i * 1.3, at=0.0, enter='none', ident=f'bis{i}', **({'sfx': [[VD, 'rumble', 3]]} if not i else {})) for i in range(3)],
+    head('Myth 2: "The Animals Are Running!"', a('Myth number', -0.1), size=72, until=VD - 0.005), head('One Video, All Around the World', VD, 'paper', 76, until=BT2 - 0.005), head('They Ran Deeper Into the Park!', BT2, size=80),
+], **OUT)
+a = A('S30')
+FT, SN = a('But the park only', -0.1), a('And in the video', -0.1); JU = a('In July', -0.1)
 scene('S30', [
-    tag('MYTH 3', 420, 200, w('Myth')),
-    tx('The Ground Is Rising Fast', 1100, 200, 56, 'paper', at=w('rising')),
-    dict(t='x010_wave', x=900, y=780, w=1400, amp=60, gps=True, calm=[[w('breathing'), 0], [w('bulging'), 1]], at=w('does move', -0.3)),
-    tx('2004–2010: up 7–12 cm a Year', 960, 380, 52, 'lemon', at=w('2004')),
-    ch('ollie', 1780, GY, 220, [[0, 'happy'], [w('rises'), 'excited']], at=w('does move')),
-    tag('FACT', 1550, 520, w('breathing'), color='aqua'),
-    cap('USGS', w('2004')),
-])
-
-c, w = K('S31')
+    place('park', 'pines', 'sun', snow=1, ident='place-snowpark'),
+    *[X('lion', [[0, -200 - 260 * i], [1, 1380 - 270 * i]], 950 + 16 * (i % 2), s=120, ph=i * 1.1, at=0.0, enter='none', ident=f'lion{i}') for i in range(5)],
+    ch('ollie', 1660, G, 300, [[0, 'scared'], [FT, 'confused'], [SN, 'thinking'], [JU, 'shocked']], pose=[[0, 'hug'], [FT, 'shrug'], [SN, 'chin'], [JU, 'armsUp']], at=a(0.1)),
+    head('Hundreds of Mountain Lions?', a('hundreds of', -0.1), 'paper', 80, until=FT - 0.005), head('The Park Only Has About 40!', FT, 'paper', 80, until=SN - 0.005), head('Walking Through Snow...', SN, 'paper', 84, until=JU - 0.005), head('...in July!', JU, size=120, sfx=[[JU, 'impact', 4]]),
+], **OUT)
+a = A('S31')
+TR, UPD, ALW = a('And that one is', -0.1), a('But it goes up', -0.1), a('It has always', -0.1)
 scene('S31', [
-    dict(t='x010_seismo', x=760, y=460, w=700, amp=0.1, at=0),
-    tx('1,000–3,000 Quakes a Year', 760, 200, 56, 'lemon', at=w('one and three')),
-    tx('Rocks Cracking, Not Magma Moving', 760, 700, 44, 'paper', at=w('cracking')),
-    dict(t='chips', x=1380, y=600, items=['Alert Level: Normal'], colors=['aqua'], size=56, on=[[w('right now', -0.2), 0], [w('right now', 0.3), 1]], at=w('right now', -0.3)),
-    ch('bo', [[0, 1500], [w('Normal', 0.8), 1500], [1, 2100]], GY, 260, [[0, 'confused'], [w('Normal'), 'sad']], entrance='none'),
-    cap('USGS, monthly update Oct 2026', w('Normal')),
-])
-
-# =====================================================================================  6. What If It Woke Up?
-c, w = K('S32')
+    place('under', swell=[[0, 0], [TR, 0.8], [UPD, 0], [a('it goes up', 0.4), 1.8], [a('it goes down', 0.3), -0.8], [a('goes up again', 0.3), 1.8], [ALW, 0], [a('breathing', 0), 1.6], [1, 0]], sfx=[[a('it goes up'), 'glide_up', 3], [a('it goes down'), 'glide_down', 3]]),
+    dict(t='x010_arrow', x=1500, y=300, dir=[[0, 0], [UPD, 0], [a('it goes up', 0.4), 1], [a('it goes down', 0.3), -1], [a('goes up again', 0.3), 1], [ALW, 0.4], [1, 0.4]], at=UPD, enter='fade'),
+    ch('reggie', 400, [[0, 306], [UPD, 306], [a('it goes up', 0.4), 284], [a('it goes down', 0.3), 318], [a('goes up again', 0.3), 284], [1, 306]], 150, [[0, 'happy'], [TR, 'amazed'], [ALW, 'happy']], pose=[[0, 'shrug'], [TR, 'armsUp'], [ALW, 'wave']], at=a(0.05), **RANGER),
+    head('Myth 3: "The Ground Is Swelling!"', a('Myth number', -0.1), size=72, until=TR - 0.005), head('That One Is True!', TR, 'paper', 92, until=UPD - 0.005), head('Up, Down, and Up Again', UPD, 'paper', 88, until=ALW - 0.005), head("It's Just Breathing", ALW, 'lemon', 92),
+], **OUT)
+a = A('S32')
+TT, NM = a('There are around', -0.1), a("That's completely", -0.1)
 scene('S32', [
-    dict(t='chips', x=640, y=330, items=['Not Overdue', 'No Fleeing Animals', 'No Runaway Bulge'], colors=['aqua', 'aqua', 'aqua'], vertical=True, gap=120, size=48,
-         on=[[w('overdue', -0.2), 0], [w('overdue', 0.3), 1], [w('fleeing', -0.2), 1], [w('fleeing', 0.3), 2], [w('bulge', -0.2), 2], [w('bulge', 0.3), 3]], at=0, until=w('pretend', -0.6)),
-    ch('ollie', 1100, GY, 300, [[0, 'happy'], [w('thought'), 'thinking'], [w('pretend'), 'excited'], [w('for real'), 'worried']]),
-    dict(t='rect', x=[[w('pretend', -0.5), 560], [w('odds'), 760]], y=[[w('pretend', -0.5), 620], [w('odds'), 760]], w=110, h=110, rx=20, fill='paper',
-         rot=[[w('pretend', -0.5), 0], [w('odds'), 360]], at=w('pretend', -0.5), sfx=[[w('odds'), 'impact', 3]]),
-    *[dict(t='circle', x=x, y=y, r=10, fill='ink', at=w('odds')) for x, y in ((735, 735), (785, 785))],
-    tx('What If?', 960, 200, 110, 'lemon', at=w('pretend'), enter='stamp'),
-])
+    place('watch', sfx=[[TT, 'tick', 3]]),
+    ch('bo', 420, G, 320, [[0, 'happy'], [TT, 'thinking'], [NM, 'proud']], pose=[[0, 'wave'], [TT, 'point'], [NM, 'armsUp']], at=a(0.05), **SCI),
+    head('And the Earthquakes?', a('And the earth', -0.1), 'paper', 88, until=TT - 0.005), head('About 2,000 in a Normal Year', TT, 'paper', 80, until=NM - 0.005), head('Completely Normal Here!', NM, 'lemon', 88),
+], **OUT)
 
-c, w = K('S33')
+# ================================================================ 6. What If It Woke Up?
+a = A('S33')
+PL, WK = a("But let's play", -0.1), a('Yellowstone wakes up', -0.2)
 scene('S33', [
-    dict(t='x010_seismo', x=640, y=440, w=640, amp=[[w('earthquake'), 0.1], [w('swarms'), 1]], at=0),
-    ch('stella', 280, GY, 260, [[0, 'neutral'], [w('swarms'), 'worried'], [w('time to leave'), 'thinking']]),
-    tx('Warning: Weeks to Years', 640, 180, 60, 'lemon', at=w('weeks')),
-    dict(t='x010_usmap', x=1460, y=560, s=0.5, at=w('most watched', -0.5)),
-    *[dict(t='arrow', x=1310, y=490, dx=dx, dy=dy, color='aqua', w=6, at=w('leave', -0.4 + i * 0.2)) for i, (dx, dy) in enumerate(((-160, 0), (0, -140), (160, 40), (60, 150)))],
-    tx('Time to Leave', 1460, 860, 48, 'aqua', at=w('leave')),
-    cap('USGS', w('weeks')),
-])
-
-c, w = K('S34')
+    place('erupt', day=0.95, k=ramp(WK, 1, 0, 0.6), sfx=[[WK, 'rumble', 4]], cx=1180),
+    *[small(s, 520, y, a(p, -0.1), 56, 'paper', until=PL) for s, y, p in [('Not Overdue', 300, "it's not overdue"), ('Animals: Fine', 400, 'The animals'), ('Just Breathing', 500, 'And the ground')]],
+    ch('kiki', 400, G, 330, [[0, 'happy'], [PL, 'excited'], [WK, 'shocked']], pose=[[0, 'wave'], [PL, 'armsUp'], [WK, 'hug']], at=a(0.1), **TOUR),
+    head("But Let's Play the Game!", PL, 'paper', 84, until=WK - 0.005), head('What If It Wakes Up?', WK, size=92),
+], **OUT)
+a = A('S34')
+QK, IN, LV = a('There would be strong', -0.1), a('And hundreds', -0.1), a('So people would', -0.1)
 scene('S34', [
-    dict(t='x010_layers', x=900, y=560, w=1000, n=[[w('rain'), 0], [w('rain', 0.4), 1], [w('snow'), 1], [w('snow', 0.4), 2], [w('hail'), 2], [w('hail', 0.4), 3]], ident='layers'),
-    tx('Not One Bang?', 900, 140, 72, 'lemon', at=w('one giant')),
-    ch('stella', [[w('layers', -1.2), 2080], [w('layers'), 1640]], GY, 260, [[0, 'thinking'], [w('rain'), 'amazed']], entrance='none', at=w('layers', -1.2)),
-    cap('USGS', w('rain')),
-])
-
-c, w = K('S35')
+    place('park', 'pines', 'walk', 'sun', swell=ramp(a('the ground would'), a('for weeks', 0.5)), until=IN + 0.12), place('watch', at=IN),
+    X('shake', 1240, 860, r=700, f=0.2, at=QK, until=IN, sfx=[[QK, 'rumble', 4]]),
+    ch('reggie', 480, G, 320, [[0, 'neutral'], [QK, 'worried'], [IN, 'thinking'], [LV, 'proud']], pose=[[0, 'wave'], [QK, 'point'], [IN, 'reach'], [LV, 'armsUp']], at=a(0.1), **RANGER),
+    head("It Wouldn't Be a Surprise", a("it wouldn't be", -0.1), 'paper', 80, until=QK - 0.005), head('Strong Earthquakes, Moving Ground', QK, 'paper', 72, until=IN - 0.005), head('Hundreds of Instruments Watching', IN, 'paper', 74, until=LV - 0.005), head('Time to Leave!', LV, 'lemon', 100),
+], **OUT)
+a = A('S35')
+LA, SO = a('In the old ash', -0.1), a('So there were', -0.1)
 scene('S35', [
-    tx('Start, Stop, Start…', 960, 180, 60, 'paper', at=0, until=w('terrible season', -0.5)),
-    dict(t='x010_rect', anchor='left', x=280, y=540, w=[[0, 140], [w('decades'), 1300]], h=6, rx=3, fill='paper', at=0),
-    dict(t='chips', x=900, y=650, items=['Weeks', 'Days', 'Months', 'Years', 'Decades'], colors=['paper', 'lemon', 'paper', 'tangerine', 'flamingo'], gap=290, size=48,
-         on=[[w('several weeks', -0.2), 0], [w('several weeks', 0.3), 1], [w('days'), 2], [w('months'), 3], [w('years'), 4], [w('decades'), 5]], at=w('several weeks', -0.3)),
-    *[dict(t='burst', x=x, y=540, r=60, color='tangerine', at=w(word), secs=0.9) for x, word in ((610, 'blasts'), (900, 'months'), (1480, 'last one'))],
-    tx('A Terrible Season… or a Generation', 960, 180, 60, 'lemon', at=w('terrible season')),
-    ch('ollie', 1720, GY, 220, [[0, 'thinking'], [w('decades'), 'amazed'], [w('generation'), 'worried']]),
-    cap('USGS', w('youngest')),
-])
-
-# =====================================================================================  7. The Flows and the Ash
-c, w = K('S36')
+    lab('-'),
+    X('layers', 1160, 560, w=760, n=6, at=LA, sfx=[[LA, 'stretch', 3]]),
+    ch('bo', 420, G, 320, [[0, 'happy'], [LA, 'thinking'], [SO, 'amazed']], pose=[[0, 'shrug'], [LA, 'point'], [SO, 'armsUp']], at=a(0.1), **SCI),
+    head('Maybe Not One Big Bang', a('it might not', -0.1), 'paper', 84, until=LA - 0.005), head('Signs of Rain, Snow and Hail', LA, 'paper', 80, until=SO - 0.005), head('So There Were Breaks!', SO, size=92),
+], **OUT)
+a = A('S36')
+B1, B2, B3, B4 = a('A blast', -0.1), a('Then a break', -0.1), a('Then another', -0.1), a('And then, maybe', -0.1)
 scene('S36', [
-    tx('The Deadliest Part Isn’t Lava', 960, 160, 64, 'paper', at=0, until=w('pyroclastic', -0.4)),
-    dict(t='x010_flow', x=960, y=760, w=1800, k=[[w('pyroclastic'), 0], [w('pours'), 0.35], [0.98, 1]], sfx=[[w('pyroclastic'), 'rumble', 3], [w('pours'), 'rumble', 4]]),
-    tx('Pyroclastic Flow', 960, 160, 80, 'flamingo', at=w('pyroclastic')),
-    tx('80+ km/h · 200–700 °C', 960, 900, 56, 'lemon', at=w('80')),
-    cap('USGS Volcano Hazards Program', w('80')),
-])
-
-c, w = K('S37')
+    place('erupt', day=[[0, 0.7], [B2, 0.7], [a('or months'), 0.95], [B3, 0.7], [B4, 0.7], [1, 1]], k=[[0, 0], [B1, 0.05], [a('A blast', 0.7), 1], [B2 + 0.03, 1], [a('of weeks', 0.6), 0.03], [B3, 0.03], [a('another blast', 0.6), 1], [B4, 1], [a('a break of many', 0.6), 0], [1, 0]], sfx=[[B1, 'big', 5], [B3, 'big', 5]]),
+    head('A Blast!', B1, 'paper', 100, until=B2 - 0.005), head('Then Weeks or Months of Quiet', B2, 'paper', 80, until=B3 - 0.005), head('Another Blast!', B3, 'paper', 100, until=B4 - 0.005), head('Then Maybe Many Quiet Years', B4, 'paper', 80),
+], **OUT)
+a = A('S37')
+TS, LF = a('and more like', -0.1), a('Or even', -0.1)
 scene('S37', [
-    dict(t='x010_usmap', x=900, y=560, s=0.8, zone=[[w('covered'), 0], [w('7,500'), 1]], ident='usmap'),
-    dict(t='x010_state', k='de', x=1520, y=520, s=0.6, color='tangerine', label='Delaware', f=0.9, at=w('Delaware', -0.3)),
-    tx('≈ 7,500 km²', 900, 160, 64, 'lemon', at=w('7,500')),
-    ch('reggie', 1650, GY, 240, [[0, 'neutral'], [w('Anyone'), 'sad'], [w('ash'), 'worried']]),
-    dict(t='sign', x=1450, y=GY, s='Evacuated', w=260, h=90, color='red', pole=150, at=w('warning')),
-    cap('USGS; US Census Bureau', w('7,500')),
-])
+    place('erupt', day=ramp(0, TS, 1, 0.7), k=[[0, 0], [TS, 0.9], [1, 0.8]], wind=ramp(TS, 1), rain=ramp(TS, a('terrible season', 0.4)), cx=700),
+    ch('stella', 330, G, 330, [[0, 'worried'], [TS, 'scared'], [LF, 'sad']], pose=[[0, 'shrug'], [TS, 'hug'], [LF, None]], at=a(0.1)),
+    head('Less Like One Explosion...', a('less like', -0.1), 'paper', 84, until=TS - 0.005), head('...More Like a Terrible Season', TS, 'paper', 80, until=LF - 0.005), head('Or a Terrible Lifetime', LF, size=88),
+], **OUT)
 
-c, w = K('S38')
+# ================================================================ 7. The Ash
+a = A('S38')
+CLD, RC, FS = a("It's a cloud", -0.1), a('So it races', -0.1), a('faster than a car', -0.1)
 scene('S38', [
-    dict(t='x010_plume', x=960, y=900, k=[[0, 0.5], [w('super eruption'), 1]], umbrella=[[w('umbrella'), 0], [w('against the wind'), 1]]),
-    tx('Umbrella Cloud', 960, 120, 76, 'lemon', at=w('umbrella')),
-    tx('Even Against the Wind', 960, 220, 48, 'aqua', at=w('against')),
-    ch('ollie', 1700, GY, 220, [[0, 'thinking'], [w('makes its own'), 'shocked']]),
-    cap('USGS; Mastin et al. 2014', w('umbrella')),
-])
-
-c, w = K('S39')
+    place('erupt', day=0.75, k=ramp(CLD, a('ash and rock')), flow=ramp(RC, a('in the city', 0.3)), cx=560, sfx=[[CLD, 'big', 3], [RC, 'rumble', 5]]),
+    dict(t='x009_ico', k='carsmall', x=[[FS, 1300], [1, 2150]], y=930, s=170, color='aqua', at=FS, enter='fade', sfx=[[FS, 'fast', 4]]),
+    head("The Deadliest Part Isn't the Lava", a('the deadliest part', -0.1), 'paper', 72, until=CLD - 0.005), head('Hot Gas, Ash and Rock', CLD, 'paper', 88, until=RC - 0.005), head('Faster Than a Car in the City!', RC, size=80), source('US Geological Survey', FS),
+], **OUT)
+a = A('S39')
+WN, CS, AS_ = a("That's why", -0.1), a('But this part', -0.1), a('The big story', -0.1)
 scene('S39', [
-    dict(t='x010_usmap', x=980, y=560, s=0.85, ash=[[w('simulated'), 0], [w('bull'), 1]], ident='usmap'),
-    ch('ollie', 200, GY, 240, [[0, 'thinking'], [w('bull'), 'amazed']], at=w('team', -0.3)),
-    name_tag('Larry Mastin · USGS', 330, 690, at=w('Larry')),
-    tx('Ash 1,500+ km Upwind', 980, 120, 60, 'lemon', at=w('1,500')),
-    cap('Mastin et al., G-cubed 2014', w('Larry')),
-])
-
-c, w = K('S40')
-SC = 0.85
-def cpos(k): return (980 + CITY[k][0] * SC, 560 + CITY[k][1] * SC)
-CITY = {'billings': (-200, -190), 'casper': (-200, -60), 'minneapolis': (80, -170), 'desmoines': (90, -40), 'seattle': (-640, -280), 'portland': (-650, -200),
-        'california': (-620, 40), 'newyork': (560, -120), 'washington': (520, -30)}
-G40 = [('billings', 'Billings', 'Billings', 1.0, '1 m+'), ('minneapolis', 'Minneapolis', 'Minneapolis', 0.35, 'cm'), ('seattle', 'Seattle', 'Seattle', 0.18, 'a few cm'),
-       ('california', 'California', 'California', 0.1, 'mm–cm'), ('newyork', 'New York', 'New York', 0.03, 'mm')]
+    lab('-'),
+    X('usmap', 960, 580, s=1.02, zone=ramp(0.03, a('would survive')), ash=ramp(AS_, 1, 0, 0.55), at=0.03, morphKey='usmap', ident='us', sfx=[[a('that zone', -0.2), 'fear', 3], [AS_, 'rise', 3]]),
+    head('Nobody Inside Would Survive', a('Nobody', -0.1), 'paper', 80, until=WN - 0.005), head("That's Why the Warning Matters", WN, 'paper', 76, until=CS - 0.005), head('But This Stays Close to the Park', CS, 'paper', 74, until=AS_ - 0.005), head('The Big Story Is the Ash', AS_, size=88),
+], morph=True, **OUT)
+a = A('S40')
+SU, UMB = a('But a super', -0.1), a('The cloud opens', -0.1)
 scene('S40', [
-    dict(t='x010_usmap', x=980, y=560, s=0.85, ash=1, pins=[[0, []], [w('Billings'), ['billings', 'casper']], [w('Minneapolis'), ['billings', 'casper', 'minneapolis', 'desmoines']],
-         [w('Seattle'), ['billings', 'casper', 'minneapolis', 'desmoines', 'seattle', 'portland']], [w('California'), ['billings', 'casper', 'minneapolis', 'desmoines', 'seattle', 'portland', 'california']],
-         [w('New York'), ['billings', 'casper', 'minneapolis', 'desmoines', 'seattle', 'portland', 'california', 'newyork', 'washington']]], ident='usmap'),
-    tx('City by City', 980, 120, 60, 'paper', at=0, until=w('Billings', -0.3)),
-    *[dict(t='x010_gauge', x=cpos(k)[0], y=cpos(k)[1] - 60, h=140, w=44, f=[[w(word), 0], [w(word, 1.2), f]], label=lab, size=34, at=w(word, -0.2))
-      for k, word, _, f, lab in G40],
-    ch('kiki', 1780, GY, 220, [[0, 'happy'], [w('New York'), 'confused']], at=w('California')),
-    cap('Mastin et al. 2014; AGU', w('Billings')),
-])
-
-c, w = K('S41')
+    place('erupt', day=0.8, k=ramp(0, a('the wind blows', 0.4), 0.3, 1), wind=[[0, 0], [a('the wind blows', -0.1), 0], [a('one long fan'), 0.9], [SU, 0.9], [a('its own wind'), 0]], umb=ramp(UMB, a('giant umbrella', 0.3)), cx=960, sfx=[[a('the wind blows'), 'fast', 3], [UMB, 'stretch', 5]]),
+    ch('bo', 300, G, 300, [[0, 'happy'], [SU, 'amazed'], [UMB, 'shocked']], pose=[[0, 'point'], [SU, None], [UMB, 'armsUp']], at=a(0.1), **SCI),
+    head('Normally: One Long Fan', a('Normally', -0.1), 'paper', 84, until=SU - 0.005), head('It Makes Its Own Wind!', SU, 'paper', 88, until=UMB - 0.005), head('Like a Giant Umbrella!', UMB, size=92),
+], **OUT)
+a = A('S41')
+TG = a('And it looks', -0.1)
 scene('S41', [
-    dict(t='x010_shards', x=520, y=440, scale=1.5, spark=[[w('conducts'), 0], [w('wet'), 1]], at=0),
-    dict(t='x010_barn', x=1380, y=800, load=[[w('Wet ash'), 0], [w('weak roofs'), 1]], at=w('Wet ash', -0.4)),
-    tx('10 cm+ Can Collapse Weak Roofs', 1380, 300, 44, 'lemon', at=w('ten centimetres')),
-    tx('Wet = up to 2× Heavier', 1380, 380, 40, 'paper', at=w('twice')),
-    dict(t='sign', x=500, y=GY + 20, s='Road Closed', w=300, h=90, color='red', pole=140, at=w('close the roads')),
-    dict(t='burst', x=860, y=760, r=80, color='lemon', at=w('cut the power'), secs=0.6),
-    cap('USGS Volcanic Ash Impacts', w('Wet ash')),
-])
-
-c, w = K('S42')
+    lab('-'),
+    X('usmap', 960, 580, s=1.02, ash=ramp(TG, a('in the middle')), at=0.03, morphKey='usmap', ident='us', sfx=[[TG, 'reveal', 5]]),
+    head('Where Would the Ash Fall?', a('let a computer', -0.1), 'paper', 84, until=TG - 0.005), head('It Looks Like a Target!', TG, size=92), source('Mastin et al. (2014), computer model', TG),
+], morph=True, **OUT)
+a = A('S42')
+PK, SE, NY = a('Close to the park', -0.1), a('In Seattle', -0.1), a('And in New York', -0.1)
 scene('S42', [
-    tx('Farm Country Under the Bull’s-Eye', 960, 120, 56, 'paper', at=0, until=w('farming', -0.4)),
-    dict(t='x010_usmap', x=700, y=500, s=0.6, ash=1, plains=[[w('Montana'), 0], [w('grey blanket'), 1]], ident='usmap'),
-    dict(t='x010_crops', x=1300, y=900, n=7, wilt=[[w('grey blanket'), 0], [w('many years'), 1]], at=w('farm', -0.4)),
-    ch('tess', 1750, GY, 260, [[0, 'worried'], [w('grey blanket'), 'sad']], at=w('farm')),
-    tx('Farming Hit for Many Years', 960, 120, 60, 'lemon', at=w('farming')),
-    cap('USGS', w('farming')),
-])
-
-# =====================================================================================  8. The Cold Years
-c, w = K('S43')
+    lab('-'),
+    X('usmap', 960, 580, s=1.02, ash=1, pins=[[0, []], [SE, ['seattle']], [NY, ['seattle', 'newyork']]], at=0.0, ident='us', sfx=[[SE, 'appear', 4], [NY, 'tick', 4]]),
+    small('More Than a Metre', 700, 500, PK, 50, 'lemon'), small('Seattle', 450, 300, SE, 50), small('New York', 1530, 370, NY, 50),
+    head('Near the Park: Over a Metre Deep', PK, 'paper', 74, until=SE - 0.005), head('Seattle: a Few Centimetres', SE, 'paper', 80, until=NY - 0.005), head('New York: a Layer of Dust', NY, 'paper', 80),
+], **OUT)
+a = A('S43')
+NSF, GLS, WET = a('But volcanic ash', -0.1), a("It's made of", -0.1), a('And when it gets wet', -0.1)
 scene('S43', [
-    dict(t='globe', x=760, y=560, r=230, ident='globe'),
-    dict(t='x010_haze', x=760, y=560, r=230, h=[[w('sulfur'), 0], [w('haze'), 1]], bounce=[[w('bounce'), 0], [w('space'), 1]], at=w('sulfur', -0.3), ident='haze'),
-    tx('Sulfur Haze Reflects Sunlight', 960, 120, 60, 'lemon', at=w('haze')),
-    dict(t='x010_thermo', x=1650, y=320, h=420, v=[[w('cools'), 0], [w('cools', 1.5), 0.6]], max=8, at=w('cools', -0.3), ident='thermo'),
-])
-
-c, w = K('S44')
+    place('town', lib='x008_'), X('ashfall', 960, 540, k=[[0, 0.2], [1, 0.6]], at=0.02),
+    X('grit', 1260, 560, s=150, at=GLS, sfx=[[GLS, 'reveal', 4]]),
+    ch('ollie', 480, G, 330, [[0, 'happy'], [NSF, 'confused'], [GLS, 'shocked'], [WET, 'tired']], pose=[[0, 'shrug'], [NSF, None], [GLS, 'point'], [WET, 'hug']], at=a(0.1)),
+    head("Doesn't Sound So Bad?", a("that doesn't", -0.1), 'paper', 84, until=NSF - 0.005), head("But It Isn't Soft!", NSF, 'paper', 92, until=GLS - 0.005), head('Tiny Pieces of Rock and Glass', GLS, size=80, until=WET - 0.005), head('Wet Ash Gets Really Heavy', WET, 'paper', 80),
+], **OUT)
+a = A('S44')
+RF, PW, RD, AP = a('It can break', -0.1), a('It can cut', -0.1), a('And it can close', -0.1), a('and airports', -0.1)
 scene('S44', [
-    dict(t='globe', x=760, y=560, r=230, ident='globe'),
-    dict(t='x010_haze', x=760, y=560, r=230, h=1, bounce=0.5, ident='haze'),
-    dict(t='burst', x=900, y=520, r=70, color='paper', at=w('Pinatubo'), secs=1.0),
-    tx('Pinatubo, 1991', 760, 120, 60, 'paper', at=w('Pinatubo')),
-    tx('≈ 1,000× Smaller', 760, 880, 48, 'lemon', at=w('thousand times')),
-    dict(t='x010_thermo', x=1650, y=320, h=420, v=[[w('cooled'), 0.2], [w('0.7', 0.6), 0.7]], max=8, ident='thermo', label='Pinatubo'),
-    ch('stella', 1350, GY, 240, [[0, 'thinking'], [w('cooled'), 'amazed']], pose=[[0, None], [w('0.7'), 'point']]),
-    cap('USGS', w('0.7')),
-])
-
-c, w = K('S45')
-P45 = [('New England', 'frost', 'Frost', 400), ('India', 'Famine', 'Famine', 960), ('China', 'Rice', 'Rice Failed', 1520)]
+    place('town', lib='x008_'), X('ashfall', 960, 540, k=[[0, 0.6], [1, 0.8]], at=0.0),
+    *[X('hit', x, 580, k=k, s=104, on=ramp(q + 0.03, min(1, q + 0.03 + 0.7 / a.sec)), at=q, sfx=[[q, sf, 4]]) for x, k, q, sf in [(330, 'roof', RF, 'impact'), (750, 'power', PW, 'zap'), (1170, 'road', RD, 'step'), (1590, 'plane', AP, 'glide_down')]],
+    head('It Can Break Roofs', RF, 'paper', 92, until=PW - 0.005), head('It Can Cut the Power', PW, 'paper', 92, until=RD - 0.005), head('It Can Close Roads and Airports', RD, 'paper', 76), source('USGS Volcanic Ash Impacts', RD),
+], **OUT)
+a = A('S45')
+GB = a('Under a grey', -0.1)
 scene('S45', [
-    dict(t='globe', x=760, y=560, r=230, ident='globe', until=w('year without', -0.3)),
-    dict(t='x010_haze', x=760, y=560, r=230, h=[[0, 1], [w('Tambora'), 0.2], [w('haze'), 1]], bounce=0.5, until=w('year without', -0.3), ident='haze'),
-    dict(t='burst', x=930, y=640, r=70, color='tangerine', at=w('Tambora'), secs=1.0, sfx=[[w('Tambora'), 'impact', 3]]),
-    tx('Go Back to 1815', 760, 120, 60, 'paper', at=0, until=w('Tambora', -0.3)),
-    dict(t='x010_thermo', x=1650, y=320, h=420, v=[[0, 0.7], [w('cooled'), 0.7], [w('half'), 0.5]], max=8, ident='thermo', label='Tambora', until=w('year without', -0.3)),
-    tx('1816: The Year Without a Summer', 960, 120, 64, 'lemon', at=w('year without')),
-    tx('Tambora, 1815 · −0.5 °C', 960, 220, 44, 'paper', at=w('year without', 0.4)),
-    *[x for name, word, lab, X in P45 for x in (
-        dict(t='rect', x=X, y=600, w=480, h=440, rx=24, fill='#22346B', at=w(word, -0.4)),
-        tx(name, X, 440, 40, 'paper', at=w(word, -0.2)),
-        tx(lab, X, 780, 38, 'cobalt', at=w(word, 0.2)),
-    )],
-    dict(t='x010_crops', x=400, y=700, n=4, wilt=[[w('Frost'), 0], [w('New England'), 1]], at=w('Frost', -0.3)),
-    dict(t='circle', x=960, y=660, r=70, fill='paper', at=w('Famine')),
-    dict(t='circle', x=960, y=650, r=56, fill='navy', at=w('Famine')),
-    dict(t='rect', x=1520, y=680, w=360, h=60, rx=10, fill='cobalt', at=w('Rice')),
-    ch('tess', 400, 760, 160, [[0, 'sad']], at=w('Frost'), entrance='peek'),
-    cap('National Geographic; Live Science', w('Tambora')),
-])
+    place('farm', ash=ramp(GB, min(1, a('blanket', 0.8)))),
+    ch('reggie', 1000, G, 320, [[0, 'happy'], [GB, 'shocked'], [a('maybe for years'), 'sad']], pose=[[0, 'wave'], [GB, 'armsUp'], [a('maybe for years'), 'hug']], at=a(0.1)),
+    head("America's Most Important Farms", a('are some of', -0.1), 'paper', 78, until=GB - 0.005), head('Under a Grey Blanket', GB, 'paper', 92),
+], **OUT)
 
-c, w = K('S46')
+# ================================================================ 8. The Cold Years
+a = A('S46')
+HZ, TH, CD = a('gas from the volcano', -0.1), a('It throws', -0.1), a('And the whole world', -0.1)
 scene('S46', [
-    dict(t='x010_thermo', x=720, y=300, h=520, v=[[w('8'), 0], [w('Celsius'), 8]], max=8, color='flamingo', label='Older Estimate (Toba)', ident='thermo'),
-    badge(720, 960, at=w('Celsius')),
-    tx('So What Would Yellowstone Do?', 1300, 200, 56, 'paper', at=0, until=w('honest', -0.4)),
-    tx("What We Don't Know", 1300, 200, 60, 'lemon', at=w('honest')),
-    ch('bo', 1400, GY, 280, [[0, 'thinking'], [w('8'), 'shocked']], at=w('older', -0.5)),
-    cap('National Geographic', w('8')),
-])
-
-c, w = K('S47')
+    place('orbit', volcano=ramp(0, a('gas from'), 0, 1), haze=ramp(HZ, a('bright haze', 0.4)), cold=ramp(CD, 1), sfx=[[HZ, 'glide_up', 4], [TH, 'zap', 3]]),
+    head('The Disaster Leaves America', a('the disaster', -0.1), 'paper', 80, until=HZ - 0.005), head('A Thin, Bright Haze', HZ, 'paper', 88, until=TH - 0.005), head('Sunlight Bounces Back', TH, 'paper', 88, until=CD - 0.005), head('The Whole World Gets Colder!', CD, 'lemon', 80),
+], **OUT)
+a = A('S47')
+PN, TI, ST = a('a volcano called', -0.1), a('It was tiny', -0.1), a('And still', -0.1)
 scene('S47', [
-    dict(t='x010_thermo', x=420, y=300, h=520, v=8, max=8, color='flamingo', label='Older Estimate (Toba)', ident='thermo', until=w('biggest blasts', 0.4)),
-    dict(t='x010_thermo', x=800, y=300, h=520, v=[[w('Their result'), 0], [w('one and a half'), 1.5]], max=8, color='cobalt', label='2024 Study', ident='thermo2', at=w('team')),
-    badge(800, 960, at=w('one and a half', 0.6)),
-    *[dict(t='circle', x=[[w('clump'), 1250 + (i % 3) * 70], [w('bigger'), 1320 + (i % 3) * 20]], y=[[w('clump'), 420 + (i // 3) * 70], [w('bigger'), 480 + (i // 3) * 20]],
-           r=[[w('clump'), 16], [w('bigger'), 30]], fill='paper', at=w('droplets')) for i in range(6)],
-    tx('Bigger Droplets Block Less Sun', 1250, 780, 40, 'paper', at=w('worse')),
-    ch('tess', 1720, GY, 240, [[0, 'thinking'], [w('Their result'), 'happy']], at=w('team')),
-    name_tag('Zachary McGraw · NASA / Columbia', 1560, 640, at=w('Zachary')),
-    cap('McGraw et al., J. Climate 2024', w('Their result')),
-])
-
-c, w = K('S48')
+    place('erupt', day=0.95, k=ramp(PN, a('erupted in', 0.4), 0, 0.75), cx=1200, until=ST + 0.12, sfx=[[PN, 'big', 3]]), place('orbit', at=ST, haze=ramp(ST, a('cooled down')), cold=ramp(ST, 1, 0, 0.5)),
+    ch('stella', 420, G, 330, [[0, 'happy'], [PN, 'shocked'], [TI, 'amazed']], pose=[[0, 'wave'], [PN, 'armsUp'], [TI, 'reach']], at=a(0.1), until=ST),
+    head('1991: Pinatubo, the Philippines', PN, 'paper', 76, until=TI - 0.005), head('Tiny, Next to Yellowstone!', TI, 'paper', 84, until=ST - 0.005), head('Still, the Whole World Cooled', ST, 'lemon', 80), source('USGS', TI),
+], **OUT)
+a = A('S48')
+TB, NY_, FJ, HV = a('Tambora', -0.1), a('The next year', -0.1), a('There was frost', -0.1), a('And harvests', -0.1)
 scene('S48', [
-    dict(t='x010_thermo', x=420, y=300, h=520, v=0.5, max=8, color='paper', label='1816'),
-    dict(t='x010_thermo', x=800, y=300, h=520, v=1.5, max=8, color='cobalt', label='2024 Study', ident='thermo2'),
-    tx('≈ 3×', 610, 920, 60, 'lemon', at=w('three times')),
-    badge(780, 920, at=w('three times', 0.4)),
-    *[dict(t='x010_price', x=1200 + i * 200, y=420 + (i % 2) * 120, v=[[w('higher food'), 1.0 + i * 0.5], [w('struggle'), 1.6 + i * 0.8]], ph=i, at=w('higher food', -0.4 + i * 0.2)) for i in range(3)],
-    ch('tess', 1500, GY, 260, [[0, 'worried'], [w('hunger'), 'sad']]),
-    tx('Latest Estimate, Not the Final Word', 960, 120, 56, 'paper', at=0, until=w("can't predict", -0.4)),
-    tx("Can't Predict Exactly", 960, 120, 56, 'paper', at=w("can't predict")),
-    cap('USGS', w("can't predict")),
-])
-
-# =====================================================================================  9. Is It the End of Humanity?
-c, w = K('S49')
+    place('erupt', day=0.8, k=ramp(TB, a('Indonesia', 0.4), 0.05, 1), cx=1200, until=NY_ + 0.12, sfx=[[TB, 'big', 4]]), place('farm', at=NY_, frost=ramp(a('without a summer'), a('frost in June', 0.3)), wilt=ramp(HV, a('harvests failed', 0.8))),
+    ch('stella', 1000, G, 330, [[0, 'worried'], [NY_, 'confused'], [FJ, 'shocked'], [HV, 'sad']], pose=[[0, 'chin'], [NY_, 'shrug'], [FJ, 'hug'], [HV, None]], entrance='none'),
+    head('1815: Tambora, Indonesia', a('And in 1815', -0.1), 'paper', 84, until=NY_ - 0.005), head('The Year Without a Summer!', NY_, size=84, until=FJ - 0.005), head('Frost in June', FJ, 'lemon', 100, until=HV - 0.005), head('Failed Harvests, America to China', HV, 'paper', 74),
+], **OUT)
+a = A('S49')
+NB, OD = a('Honestly', -0.1), a('Some old', -0.1)
 scene('S49', [
-    dict(t='x010_cube', x=1100, y=[[0, -300], [w('Remember', 0.5), 600]], e=520, color='grape', label='Toba ≈ 5,300 km³', size=44, below=80, ident='toba', at=0),
-    dict(t='rect', x=1300, y=[[0, -500], [w('Remember', 0.5), 280]], w=170, h=120, rx=6, fill='lemon', rot=8, at=0),
-    ch('ollie', 380, GY, 280, [[0, 'worried'], [w('wiped out'), 'scared']]),
-    tx('The End of Us?', 600, 200, 64, 'flamingo', at=w('wiped out')),
-    cap('USGS', w('wiped out')),
-])
-
-c, w = K('S50')
+    place('orbit', haze=ramp(OD, a('terribly cold')), cold=ramp(OD, 1)),
+    ch('tess', 560, 940, 300, [[0, 'thinking'], [NB, 'confused'], [OD, 'worried']], pose=[[0, 'chin'], [NB, 'shrug'], [OD, 'hug']], at=a(0.1), motion='float', entrance='float'),
+    head('What Would Yellowstone Do?', a('what would', -0.1), 'paper', 80, until=NB - 0.005), head('Nobody Knows for Sure', NB, size=88, until=OD - 0.005), head('Old Studies: Terribly Cold', OD, 'paper', 80),
+], **OUT)
+a = A('S50')
+SK_, BD, MY = a('the tiny drops', -0.1), a('And big drops', -0.1), a('So maybe', -0.1)
 scene('S50', [
-    dict(t='x010_world', x=560, y=480, k=[[w('matched'), 0], [w('kilometres'), 1]], la='Toba', lb='Pinnacle Point', at=0),
-    tx('≈ 9,000 km', 560, 120, 56, 'lemon', at=w('nine thousand')),
-    badge(780, 120, at=w('nine thousand', 0.5)),
-    dict(t='x010_dig', x=1260, y=660, scale=0.6, n=[[w('400,000'), 0], [w('Below'), 3], [w('in it'), 6], [w('above it'), 9]], at=w('Around', -0.4), ident='dig'),
-    tx('Toba Ash Layer', 1260, 860, 36, 'paper', at=w('in it')),
-    counter(0, 400000, x=1260, y=430, suffix='+ Finds', size=60, at=w('400,000'), secs=2.0, color='lemon'),
-    ch('stella', 1790, GY, 220, [[0, 'thinking'], [w('400,000'), 'excited']], at=w('digging')),
-    cap('Smith et al., Nature 2018; National Geographic', w('digging')),
-])
-
-c, w = K('S51')
+    place('air2', '-', lib='x009_', day=1, v=40, m=0.3, n=6),
+    X('drops', 960, 560, k=ramp(SK_, a('stick together', 0.7)), at=a(0.4), sfx=[[SK_, 'move', 3], [BD, 'reveal', 4]]),
+    ch('tess', 220, 950, 270, [[0, 'thinking'], [SK_, 'amazed'], [BD, 'happy']], pose=[[0, 'chin'], [SK_, 'point'], [BD, 'armsUp']], at=a(0.2), motion='float', entrance='float'),
+    head('A New Study, From 2024', a('But a new one', -0.1), 'paper', 84, until=SK_ - 0.005), head('Tiny Drops Stick Together', SK_, 'paper', 84, until=BD - 0.005), head('Big Drops Let the Sun Through!', BD, size=80, until=MY - 0.005), head('Maybe 2 or 3 Times Worse', MY, 'paper', 84), source('McGraw et al. (2024)', SK_), badge(1560, 210, at=MY),
+], **OUT)
+a = A('S51')
+FH, EX, RH, HY = a('There would be failed', -0.1), a('expensive food', -0.1), a('and real hunger', -0.1), a('For the whole world', -0.1)
 scene('S51', [
-    dict(t='x010_dig', x=[[0, 1260], [c(0.6), 1050]], y=[[0, 660], [c(0.6), 540]], scale=[[0, 0.6], [c(0.6), 0.9]], n=9, newer=[[w('new tools'), 0], [w('new tools', 0.8), 1]], ident='dig'),
-    tx('They Thrived', 1000, 150, 90, 'lemon', at=w('kept going'), enter='stamp'),
-    tx('No Extinctions From Yellowstone', 1050, 880, 48, 'aqua', at=w('extinctions')),
-    ch('ollie', 260, GY, 260, [[0, 'worried'], [w("didn't die"), 'amazed'], [w('extinctions'), 'happy']]),
-    cap('Nature 2018; USGS', w('extinctions')),
-])
+    place('town', lib='x008_'),
+    X('bread', 1180, 560, s=160, k=ramp(EX, a('real hunger')), at=FH, sfx=[[FH, 'appear', 3], [EX, 'rise', 4]]),
+    ch('bo', 420, G, 320, [[0, 'worried'], [EX, 'shocked'], [RH, 'sad']], pose=[[0, None], [EX, 'armsUp'], [RH, 'hug']], at=a(0.1)), ch('stella', 720, G, 330, [[0, 'worried'], [EX, 'scared'], [RH, 'sad']], pose=[[0, 'chin'], [EX, 'point'], [RH, 'hug']], at=a(0.3)),
+    head("That's Still Really Bad", a("And that's", -0.1), 'paper', 84, until=FH - 0.005), head('Failed Harvests, Expensive Food', FH, 'paper', 76, until=RH - 0.005), head('Real Hunger', RH, 'flamingo', 100, until=HY - 0.005), head('Some Very Hard Years', HY, 'paper', 88),
+], **OUT)
 
-c, w = K('S52')
+# ================================================================ 9. Is It the End of Us?
+a = A('S52')
+RT, WO = a('Remember Toba', -0.1), a('that it almost', -0.1)
+CR5 = [('ollie', 300), ('stella', 630), ('bo', 960), ('tess', 1290), ('reggie', 1620)]
 scene('S52', [
-    tx('So, How Bad Would It Really Be?', 960, 150, 64, 'paper', at=0),
-    dict(t='chips', x=960, y=320, items=['Near the Park: Catastrophic', 'The Heartland: Years', 'The World: Hard Years'], colors=['flamingo', 'tangerine', 'lemon'], vertical=True, gap=125, size=52,
-         on=[[w('catastrophic', -0.4), 0], [w('catastrophic'), 1], [w('heartland'), 2], [w('the world'), 3]], at=w('For the land', -0.2)),
-    tag('End of Humanity? No', 960, 770, w('Not even close'), color='aqua'),
-    *[ch(k, x, GY, 200, [[0, 'worried'], [w('Not even close'), 'happy']], at=w('how bad', 0.2 * i)) for i, (k, x) in enumerate((('kiki', 260), ('tess', 480), ('bo', 700), ('ollie', 1220), ('reggie', 1440), ('stella', 1660)))],
-])
-
-# =====================================================================================  10. What's Actually Coming
-c, w = K('S53')
+    place('savanna', lib='x008_'),
+    X('blast', 960, 430, r=170, k=ramp(RT, a('Remember Toba', 0.6)), c='red', at=RT, until=WO, ident='toba', sfx=[[RT, 'big', 4]]),
+    *[ch(w, x, G, 300, [[0, 'happy'], [RT, 'scared'], [WO, 'worried']], pose=[[0, 'wave'], [RT, 'armsUp'], [WO, 'hug']], at=0.02 + 0.02 * i, opacity=1 if i == 2 else [[0, 1], [WO, 1], [min(1, a('wiped out', 0.3)), 0.25]]) for i, (w, x) in enumerate(CR5)],
+    head('But Would It Be the End of Us?', a('But would', -0.1), 'paper', 78, until=RT - 0.005), head('Remember Toba!', RT, size=100, until=a('For years', -0.1)), head('Did It Almost Wipe Us Out?', a('For years'), 'paper', 80),
+], **OUT)
+a = A('S53')
+GL, OC = a('And they found', -0.1), a('From a volcano', -0.1)
 scene('S53', [
-    dict(t='chips', x=960, y=520, items=['Lava Flows', 'Earthquakes', 'Steam Blasts'], colors=['tangerine', 'paper', 'aqua'], gap=420, size=52, on=[[w('Smaller'), 0], [w('Much more'), 3]], at=w('Smaller', -0.2)),
-    tx('So What Should You Expect?', 960, 200, 64, 'paper', at=0, until=w('Smaller', -0.3)),
-    tx('Smaller Things, More Often', 960, 200, 70, 'lemon', at=w('Smaller')),
-    ch('stella', 960, GY, 260, [[0, 'thinking'], [w('Smaller'), 'happy']]),
-])
-
-c, w = K('S54')
+    place('shore', glass=ramp(GL, a('pieces of glass', 0.6)), sfx=[[GL, 'reveal', 4]]),
+    ch('bo', 1000, 404, 170, [[0, 'happy'], [GL, 'amazed'], [OC, 'excited']], pose=[[0, 'reach'], [GL, 'armsUp'], [OC, 'pointL']], at=a(0.1), **SCI),
+    head('South Africa, Beside the Sea', a('in South Africa', -0.1), 'paper', 80, until=GL - 0.005), head('Tiny Glass From Toba!', GL, size=88, until=OC - 0.005), head('From Across an Ocean!', OC, 'paper', 88), source('Smith et al., Nature (2018)', GL, color='ink'),
+], **OUT)
+a = A('S54')
+BE, IN_, AB = a('Below it', -0.1), a('Inside it', -0.1), a('And above it', -0.1)
 scene('S54', [
-    tx('Since the Last Super Eruption…', 960, 200, 60, 'paper', at=0, until=w('80', -0.3)),
-    dict(t='x010_lava', x=960, y=760, k=[[w('80'), 0], [w('explode'), 0.5], [1, 0.9]], at=w('80', -0.5)),
-    counter(0, 80, x=960, y=200, prefix='≈ ', suffix=' Smaller Eruptions', size=64, at=w('80'), secs=1.6, color='lemon'),
-    tx('Last One ≈ 70,000 Years Ago', 960, 320, 48, 'paper', at=w('70,000')),
-    ch('ollie', 1720, GY, 220, [[0, 'thinking'], [w('slow lava'), 'happy'], [w('very unlikely'), 'proud']], at=w('slow lava', -0.5)),
-    cap('USGS', w('80')),
-])
-
-c, w = K('S55')
+    place('shore', glass=1, tools=[[0, 0], [BE, 0.02], [min(IN_, a('Below it', 0.5)), 0.47], [IN_, 0.48], [min(AB, a('Inside it', 0.5)), 0.8], [AB, 0.81], [min(1, a('above it', 0.6)), 1]], sfx=[[BE, 'tick', 5], [IN_, 'appear', 4], [AB, 'reveal', 4]]),
+    ch('bo', 1000, 404, 170, [[0, 'thinking'], [BE, 'amazed'], [AB, 'excited']], pose=[[0, 'chin'], [BE, 'point'], [AB, 'armsUp']], entrance='none', **SCI),
+    head('And Stone Tools!', a('there were stone', -0.1), 'paper', 92, until=BE - 0.005), head('Below It', BE, 'paper', 100, until=IN_ - 0.005), head('Inside It', IN_, 'paper', 100, until=AB - 0.005), head('And Above It!', AB, size=108),
+], **OUT)
+a = A('S55')
+KG, NT = a('They kept going', -0.1), a('They even invented', -0.1)
 scene('S55', [
-    dict(t='x010_slide', x=960, y=780, k=[[w('side of a mountain'), 0], [w('campground'), 1]], lake=[[w('dammed'), 0], [w('brand new lake'), 1]], at=0),
-    tx('1959 · Magnitude 7.3', 960, 160, 64, 'paper', at=w('1959')),
-    tx('At Least 26 Died', 960, 260, 48, 'paper', at=w('At least')),
-    tx('Earthquake Lake', 1460, 720, 48, 'aqua', at=w('Earthquake Lake')),
-    cap('USGS', w('1959')),
-], bg='space')
-
-c, w = K('S56')
-B56 = w('exploded')
+    place('savanna', lib='x008_'),
+    *[ch(w, x, G, 300, [[0, 'happy'], [KG, 'excited'], [NT, 'proud']], pose=[[0, 'wave'], [KG, 'armsUp'], [NT, 'reach' if i % 2 else 'point']], at=0.02 + 0.02 * i) for i, (w, x) in enumerate(CR5)],
+    *[X('tool', x, 470 + 40 * (i % 2), s=150, r=20 * i, at=a('new tools', -0.6 + 0.2 * i), sfx=[[a('new tools', -0.6 + 0.2 * i), ['tick', 'appear', 'reveal'][i], 3]]) for i, x in enumerate([630, 960, 1290])],
+    head("They Didn't Die Out", a("the people there", -0.1), 'paper', 88, until=KG - 0.005), head('They Kept Going!', KG, size=100, until=NT - 0.005), head('They Even Invented New Tools', NT, 'paper', 80),
+], **OUT)
+a = A('S56')
+LD, AM, WD, HU = a('For the land', -0.1), a('For America', -0.1), a('For the world', -0.1), a('But the end', -0.1)
 scene('S56', [
-    dict(t='x010_pool', x=1180, y=GY + 10, r=260, burst=[[B56 - 0.01, 0], [w('into the air', 1.0), 1]], hmax=640, ident='pool', sfx=[[B56, 'big', 4]]),
-    dict(t='x010_boardwalk', x=960, y=GY + 4, w=2100, ident='walk'),
-    ch('kiki', 640, GY, 280, [[0, 'happy'], [B56, 'shocked'], [w('Nobody'), 'worried']], pose=[[0, 'point'], [B56, None]], at=w('Steam')),
-    ch('reggie', [[w('in front', -0.5), -160], [w('smashed'), 380]], GY, 300, [[0, 'worried']], entrance='none', at=w('in front', -0.5)),
-    tx('July 23, 2024 · Biscuit Basin', 960, 130, 56, 'paper', at=w('July')),
-    tx('120–180 m', 1500, 250, 56, 'lemon', at=w('120')),
-    dict(t='photo', x=[[w('smashed', -0.6), 2400], [w('smashed', 0.4), 1540]], y=500, s=480, ar=1.7778, **real('biscuit_basin'), k=1, at=w('smashed', -0.6), ident='photo'),
-    tx('No Warning on Instruments', 700, 260, 48, 'flamingo', at=w('saw nothing')),
-    cap('USGS Yellowstone Volcano Observatory', w('120')),
-])
+    place('erupt', day=0.8, k=ramp(0, LD, 0.3, 1), umb=ramp(LD, AM), until=WD + 0.1), place('orbit', at=WD, haze=0.8, cold=0.6, until=HU + 0.1), place('park', at=HU),
+    *[ch(w, x, G, 310, [[0, 'excited']], pose='armsUp', at=HU + 0.08 + 0.02 * i, **k) for i, (w, x, k) in enumerate([('ollie', 330, {}), ('kiki', 640, TOUR), ('reggie', 1560, RANGER)])],
+    head('So, How Bad?', a('how bad', -0.1), 'paper', 100, until=LD - 0.005), head('The Park: a Catastrophe', LD, 'flamingo', 84, until=AM - 0.005), head('America: Years of Disaster', AM, 'paper', 80, until=WD - 0.005), head('The World: Very Hard Years', WD, 'paper', 80, until=HU - 0.005), head('The End of Humanity? No!', HU, size=88, sfx=[[HU, 'reveal', 5]]),
+], **OUT)
 
-c, w = K('S57')
+# ================================================================ 10. What Is Really Coming
+a = A('S57')
+SM = a('Smaller things', -0.1)
 scene('S57', [
-    dict(t='x010_cooker', x=760, y=720, pop=[[w('losing'), 0], [w('lid'), 1]], heat=1, at=0),
-    tx('Hydrothermal Explosion', 760, 140, 64, 'lemon', at=w('hydrothermal')),
-    dict(t='chips', x=1500, y=360, items=['June 2026', 'Sept 2026'], colors=['paper', 'paper'], gap=90, vertical=True, size=40, on=[[w('again'), 0], [w('June'), 1], [w('September'), 2]], at=w('again', -0.2)),
-    tx('A Few Every Year', 760, 920, 44, 'paper', at=w('few times')),
-    dict(t='x010_boardwalk', x=1500, y=GY + 4, w=700, at=w('boardwalk', -1.0)),
-    dict(t='arrow', x=1500, y=640, dx=0, dy=160, color='aqua', w=10, at=w('stay')),
-    tx('Stay on the Boardwalk', 1500, 600, 48, 'aqua', at=w('stay')),
-    ch('reggie', 1300, GY, 260, [[0, 'neutral'], [w('stay'), 'happy']], pose=[[0, None], [w('stay'), 'point']], at=w('most likely')),
-    ch('kiki', 1700, GY, 240, [[0, 'worried'], [w('stay', 0.4), 'happy']], at=w('boring')),
-    cap('USGS', w('again')),
-])
-
-# =====================================================================================  11. Could We Switch It Off?
-c, w = K('S58')
+    place('park', 'geyser', 'walk', 'pines', 'sun', gx=1240),
+    ch('reggie', 520, G, 330, [[0, 'happy'], [SM, 'excited']], pose=[[0, 'wave'], [a('really expect'), 'chin'], [SM, 'point']], at=a(0.05), **RANGER),
+    head('So What Should You Expect?', a('what should', -0.1), 'paper', 80, until=SM - 0.005), head('Smaller Things, More Often!', SM, size=82),
+], **OUT)
+a = A('S58')
+LV_, LT = a('And most of them', -0.1), a('The last one', -0.1)
 scene('S58', [
-    tx('Could We Turn It Off?', 960, 140, 64, 'paper', at=0, until=w('3.46', -0.4)),
-    dict(t='x010_ground', x=960, y=560, h=700, ident='ground'),
-    dict(t='x010_magma', x=960, y=1000, r=160, ident='magma'),
-    dict(t='x010_drill', x=960, y=560, k=[[w('Drill'), 0], [w('hot rock'), 1]], flow=[[w('pump'), 0], [w('heat out'), 1]], bulb=[[w('electricity'), 0], [w('electricity', 0.5), 1]], at=w('Drill', -0.4), ident='drill'),
-    ch('bo', 1700, 560, 240, [[0, 'thinking'], [w('electricity'), 'excited']], at=w('NASA')),
-    name_tag('Brian Wilcox · NASA JPL', 1600, 640, at=w('Brian'), until=w('Rough cost')),
-    tx('≈ $3.46 Billion (2017 Idea)', 960, 140, 60, 'lemon', at=w('3.46')),
-    cap('NBC News, 2017', w('3.46')),
-])
-
-c, w = K('S59')
+    place('park', 'pines', 'sun', ident='place-plateau'),
+    X('crawl', -20, 1000, w=1250, k=[[0, 0], [LV_, 0.1], [1, 1]], at=0.02, sfx=[[LV_, 'stretch', 4]]),
+    ch('kiki', [[0, 1300], [LV_, 1300], [1, 1660]], G, 330, [[0, 'happy'], [LV_, 'amazed'], [a('just crawls'), 'happy'], [LT, 'happy']], pose=[[0, 'wave'], [LV_, 'armsUp'], [a('just crawls'), 'shrug'], [LT, 'wave']], at=a(0.1), **TOUR),
+    head('Dozens of Smaller Eruptions', a('there have been', -0.1), 'paper', 80, until=LV_ - 0.005), head('Slow, Thick Lava That Crawls', LV_, 'paper', 80, until=LT - 0.005), head('The Last: 70,000 Years Ago', LT, size=80), source('US Geological Survey', a(0.3), until=LV_),
+], **OUT)
+a = A('S59')
+QU, SL, LK_, NMQ = a('In 1959', -0.1), a('The side of a mountain', -0.1), a('And that made', -0.1), a('They call it', -0.1)
 scene('S59', [
-    dict(t='x010_ground', x=960, y=560, h=700, ident='ground'),
-    dict(t='x010_magma', x=960, y=1000, r=160, swell=[[w('trigger'), 0], [w('trigger', 0.6), 1], [w('stop'), 0]], ident='magma'),
-    dict(t='x010_drill', x=960, y=560, k=1, flow=[[0, 1], [c(0.5), 0.6]], bulb=[[0, 1], [c(0.5), 0]], seal=[[w('seal up', -0.6), 0], [w('seal up', 0.6), 1]], ident='drill'),
-    dict(t='flip', x=270, y=220, s=170, pages=[[0, '1'], [w('thousands', -0.6), '100'], [w('thousands'), '1,000'], [w('thousands', 0.5), '5,000']], color='grape', at=w('catch')),
-    tx('Thousands of Years', 270, 360, 40, 'paper', at=w('thousands')),
-    dict(t='warn', x=960, y=860, s=120, at=w('trigger')),
-    ch('bo', 1700, 560, 240, [[0, 'excited'], [w('catch'), 'confused'], [w('seal up'), 'thinking']]),
-    cap('NBC News 2017; USGS', w('trigger')),
-])
-
-c, w = K('S60')
+    place('valley', day=[[0, 0.1], [LK_, 0.1], [a("It's still there"), 1]], quake=[[0, 0], [QU, 0], [a('a strong one'), 1], [SL, 1], [a('blocked a river'), 0]], slide=ramp(SL, a('blocked a river')), lake=ramp(LK_, a('brand new lake', 0.6)), sfx=[[QU, 'rumble', 5], [SL, 'fall', 5], [LK_, 'glide_up', 3]]),
+    head('1959: a Strong Earthquake', QU, 'paper', 84, until=SL - 0.005), head('A Mountainside Slid Down', SL, 'paper', 84, until=LK_ - 0.005), head('A Brand New Lake!', LK_, size=96, until=NMQ - 0.005), head('Quake Lake', NMQ, 'paper', 110),
+], **OUT)
+a = A('S60')
+STM, EXP, HI, OKK = a('Steam', -0.1), a('suddenly exploded', -0.1), a('Rocks and hot', -0.1), a('And luckily', -0.1)
 scene('S60', [
-    dict(t='x010_seismo', x=560, y=520, w=500, amp=0.1, at=w('Seismometers', -0.2)),
-    dict(t='circle', x=1120, y=560, r=70, fill='paper', at=w('GPS', -0.2)),
-    dict(t='line', x=1120, y=560, dx=0, dy=160, color='paper', w=10, at=w('GPS', -0.2)),
-    tx('Seismometers', 560, 690, 38, 'aqua', at=w('Seismometers')),
-    tx('GPS', 1120, 770, 38, 'aqua', at=w('GPS')),
-    dict(t='x010_sat', x=[[w('satellites', -0.4), 1300], [1, 1700]], y=[[w('satellites', -0.4), 300], [1, 220]], at=w('satellites', -0.4)),
-    tx('Our Best Tool: Watching', 960, 140, 70, 'lemon', at=w('watching')),
-    ch('stella', 400, GY, 240, [[0, 'thinking'], [w('every single day'), 'happy']]),
-    ch('reggie', 1500, GY, 240, [[0, 'thinking'], [w('every single day'), 'happy']], at=w('GPS')),
-])
-
-# =====================================================================================  12. Outro
-c, w = K('S61')
+    place('park', 'pool', 'walk', 'pines', 'sun', burst=ramp(EXP, min(1, a('building', 0.6))), sfx=[[EXP, 'impact', 5], [HI, 'rumble', 4]]),
+    X('tower', 1720, 930, n=30, h=640, w=170, k=ramp(HI, a('thirty storey')), at=HI, sfx=[[a('higher than', 0), 'rise', 3]]),
+    *[ch(w, [[0, x], [EXP, x], [min(1, a('suddenly exploded', 1.2)), x - d]], G, 310, [[0, 'happy'], [STM, 'confused'], [EXP, 'shocked'], [HI, 'scared'], [OKK, 'happy']], pose=[[0, 'wave'], [STM, None], [EXP, 'armsUp'], [OKK, 'wave']], at=0.03 + 0.02 * i, **k) for i, (w, x, d, k) in enumerate([('ollie', 420, 160, {}), ('kiki', 760, 160, TOUR)])],
+    head('The Closest Danger? Steam!', a('And the closest', -0.1), 'paper', 80, until=a('In July 2024', -0.1)), head('July 2024: Boom!', a('In July 2024'), size=92, until=HI - 0.005), head('Higher Than 30 Storeys!', HI, 'paper', 84, until=OKK - 0.005), head('Luckily, Nobody Was Hurt', OKK, 'lemon', 84), source('USGS, Biscuit Basin', a('In July 2024')),
+], **OUT)
+a = A('S61')
+HWT, BO_ = a('Hot water gets', -0.1), a('Boom', -0.1)
 scene('S61', [
-    tx('So, Is Yellowstone About to Blow?', 960, 150, 64, 'paper', at=0),
-    dict(t='chips', x=960, y=300, items=['Not Overdue', 'Mostly Solid', 'Breathing Out'], colors=['aqua', 'aqua', 'aqua'], gap=420, size=50, on=[[w('overdue', -0.2), 0], [w('overdue'), 1], [w('mostly solid'), 2], [w('breathing out'), 3]], at=w('No', -0.2)),
-    dict(t='x010_magma', x=960, y=820, r=150, ident='magma', at=w('magma', -0.4)),
-    tx('We Would See It Coming', 960, 520, 56, 'lemon', at=w('see it coming')),
-    ch('ollie', 300, GY, 260, [[0, 'thinking'], [w('No'), 'happy'], [w('awful'), 'worried'], [w('see it coming'), 'happy']]),
-])
-
-c, w = K('S62')
+    place('kitchen', lib='x008_', ident='place-potkitchen'),
+    X('pot', 1060, 770, s=125, heat=ramp(HWT, a('And then, suddenly')), pop=ramp(BO_, min(1, a('Boom', 1.3))), at=a('a pot', -0.3), sfx=[[a('a pot', -0.3), 'appear', 3], [BO_, 'big', 5]]),
+    ch('ollie', 400, G, 320, [[0, 'happy'], [HWT, 'worried'], [BO_, 'shocked'], [a('Small ones'), 'amazed']], pose=[[0, 'point'], [HWT, 'hug'], [BO_, 'armsUp'], [a('Small ones'), 'shrug']], at=a(0.05)),
+    head('A Pot With a Tight Lid', a('It works like', -0.1), 'paper', 88, until=HWT - 0.005), head('Hot Water Gets Trapped...', HWT, 'paper', 84, until=BO_ - 0.005), head('Boom!', BO_, size=130, until=a('Small ones', -0.1)), head('Small Ones Happen Every Year', a('Small ones'), 'paper', 80),
+], **OUT)
+a = A('S62')
+SY = a('Stay on', -0.1)
 scene('S62', [
-    dict(t='x010_pool', x=1400, y=GY + 10, r=200, ident='pool', at=0),
-    dict(t='x010_boardwalk', x=760, y=GY + 4, w=1300, ident='walk'),
-    *[ch(k, x, GY, 220, [[0, 'happy']], at=w('dangerous', 0.25 * i)) for i, (k, x) in enumerate((('kiki', 260), ('tess', 460), ('bo', 660), ('ollie', 860), ('stella', 1060)))],
-    ch('reggie', 1240, GY, 260, [[0, 'proud']], pose=[[0, None], [w('boiling'), 'point']], at=w('isn')),
-    tx('The Real Danger: a Few Steps off the Boardwalk', 960, 160, 54, 'lemon', at=w('boiling')),
-])
+    place('park'),
+    ch('reggie', 400, G, 330, [[0, 'happy'], [a('really boring'), 'tired'], [SY, 'excited']], pose=[[0, 'wave'], [a('really boring'), 'shrug'], [SY, 'point']], at=a(0.05), **RANGER), ch('kiki', 740, G, 320, [[0, 'confused'], [SY, 'proud']], pose=[[0, None], [SY, 'armsUp']], at=a(0.2), **TOUR),
+    head('The Best Advice Is Boring', a('the best advice', -0.1), 'paper', 84, until=SY - 0.005), head('Stay on the Boardwalk!', SY, size=96),
+], **OUT)
 
-c, w = K('S63')
+# ================================================================ 11. Can We Switch It Off?
+a = A('S63')
+DR, HT, EL = a('Drill deep', -0.1), a('and take the heat', -0.1), a('You could even', -0.1)
 scene('S63', [
-    dict(t='sun', x=1300, y=420, r=150, dark=0.35, at=0),
-    dict(t='circle', x=1300, y=420, r=200, fill='paper', o=0.18, at=w('dim')),
-    tx('Next: The Year 536', 1300, 700, 64, 'lemon', at=w('536')),
-    tx('Subscribe', 510, 420, 70, 'flamingo', at=w('Subscribe'), enter='stamp'),
-    ch('ollie', 380, GY, 260, [[0, 'happy']], pose=[[0, 'wave']]),
-    ch('stella', 640, GY, 260, [[0, 'happy']], pose=[[0, 'waveL']]),
-    cap('Gibbons, Science 2018', w('worst year')),
-])
+    place('under', 'pines', 'sun', cool=[[0, 0], [HT, 0], [1, 0.35]]),
+    *[X('well', x, 332, d=300, k=ramp(DR + 0.01 * i, a('deep holes', 0.7)), flow=ramp(a('pump in'), a('cold water', 0.3)), at=DR - 0.02, sfx=[[DR, 'stretch', 4]] if not i else None) for i, x in enumerate([780, 1140])],
+    ch('bo', 420, TOP, 170, [[0, 'thinking'], [DR, 'excited'], [EL, 'proud']], pose=[[0, 'chin'], [DR, 'point'], [EL, 'armsUp']], at=a(0.1), **SCI),
+    dict(t='x009_ico', k='bulb', x=1430, y=480, s=170, enter='fade', at=EL, sfx=[[EL, 'reveal', 4]]),
+    head('Can We Just Cool It Down?', a('can we just', -0.1), 'paper', 84, until=DR - 0.005), head('Drill, and Pump In Cold Water', DR, 'paper', 80, until=EL - 0.005), head('You Could Make Electricity!', EL, size=82), source('Brian Wilcox, NASA JPL', a('A NASA')),
+], **OUT)
+a = A('S64')
+TH_, WRG = a('It would take', -0.1), a('And if you drill', -0.1)
+scene('S64', [
+    place('under', 'pines', 'sun', cool=[[0, 0.35], [WRG, 0.35], [a('start the very'), 0]], swell=[[0, 0], [WRG, 0], [1, 1.8]], gas=ramp(a('start the very', -0.2), 1)),
+    *[X('well', x, 332, d=300, k=1, flow=[[0, 1], [WRG, 1], [WRG + 0.04, 0]], at=0.0, ident=f'w{i}') for i, x in enumerate([780, 1140])],
+    dict(t='clock', x=1560, y=520, r=130, speed=9, color='lemon', at=TH_, until=WRG, sfx=[[TH_, 'tick', 4]]), X('shake', 960, 480, r=620, f=0.3, c='flamingo', at=a('you might start', -0.1), sfx=[[a('you might start'), 'fear', 5]]),
+    ch('bo', 420, TOP, 170, [[0, 'worried'], [WRG, 'scared']], pose=[[0, 'shrug'], [WRG, 'armsUp']], entrance='none', **SCI),
+    head("But There's a Catch", a("there's a catch", -0.1), 'paper', 88, until=TH_ - 0.005), head('Thousands of Years!', TH_, size=96, until=WRG - 0.005), head('You Might Wake It Up!', WRG, 'lemon', 92),
+], **OUT)
+a = A('S65')
+WT = a('We watch it', -0.1)
+scene('S65', [
+    place('watch', on=ramp(0.02, WT)),
+    ch('bo', 420, G, 320, [[0, 'happy'], [WT, 'proud']], pose=[[0, 'shrug'], [WT, 'point']], at=a(0.05), **SCI), ch('tess', 760, G, 320, [[0, 'happy'], [WT, 'excited']], pose=[[0, None], [WT, 'armsUp']], at=a(0.3)),
+    head('The Smartest Thing...', a('we do the', -0.1), 'paper', 88, until=WT - 0.005), head('We Watch It, Every Day!', WT, size=92),
+], **OUT)
 
+# ================================================================ 12. Asleep, and Breathing
+a = A('S66')
+NN, OV, SO_, BR = a('No!', -0.1), a("It isn't overdue", -0.1), a("It's mostly solid", -0.1), a("And it's slowly", -0.1)
+scene('S66', [
+    place('under', lid=1, gas=ramp(BR, a('breathing out', 0.3), 0.3, 1), swell=[[0, 0], [BR, 0], [a('breathing'), 1.6], [1, 0]]), X('zzz', 1180, 660, at=OV),
+    ch('kiki', 400, 306, 150, [[0, 'worried'], [NN, 'happy'], [BR, 'love']], pose=[[0, 'hug'], [NN, 'armsUp'], [SO_, None], [BR, 'wave']], at=a(0.05), **TOUR),
+    head('Is It About to Blow?', a('is Yellowstone', -0.1), 'paper', 88, until=NN - 0.005), head("No! It Isn't Overdue", NN, size=96, until=SO_ - 0.005), head('Mostly Solid', SO_, 'paper', 100, until=BR - 0.005), head('Slowly Breathing Out', BR, 'lemon', 92),
+], **OUT)
+a = A('S67')
+SEE, LIV = a('But we would', -0.1), a('And people have', -0.1)
+scene('S67', [
+    place('erupt', day=0.85, k=ramp(0, SEE, 0.1, 0.8), until=SEE + 0.12), place('watch', at=SEE, until=LIV + 0.12), place('savanna', lib='x008_', at=LIV),
+    ch('stella', 480, G, 330, [[0, 'worried'], [SEE, 'thinking'], [LIV, 'proud']], pose=[[0, 'hug'], [SEE, 'point'], [LIV, 'armsUp']], at=a(0.1)), ch('ollie', 900, G, 310, [[LIV, 'proud']], pose='armsUp', at=LIV + 0.1), ch('bo', 1300, G, 310, [[LIV, 'proud']], pose='armsUp', at=LIV + 0.12),
+    head('It Would Be Awful', a('it would be awful', -0.1), 'paper', 96, until=SEE - 0.005), head('But We Would See It Coming', SEE, 'paper', 82, until=LIV - 0.005), head('We Lived Through a Bigger One!', LIV, size=78),
+], **OUT)
+a = A('S68')
+BW_, OF, KS = a("It's the boiling", -0.1), a('one step off', -0.1), a('Kiki, stay', -0.1)
+scene('S68', [
+    place('park'),
+    ch('kiki', [[0, 560], [BW_, 700], [OF, 820], [KS, 860], [min(1, a('Kiki, stay', 0.7)), 660], [1, 660]], G, 320, [[0, 'happy'], [OF, 'excited'], [KS, 'shocked'], [a('the path'), 'proud']], pose=[[0, None], [BW_, 'reach'], [KS, 'armsUp'], [a('the path'), 'wave']], at=a(0.05), **TOUR),
+    ch('reggie', 330, G, 330, [[0, 'happy'], [OF, 'worried'], [KS, 'shocked'], [a('the path'), 'happy']], pose=[[0, 'wave'], [OF, None], [KS, 'reach']], at=a(0.2), **RANGER),
+    head('The Real Danger Today?', a('So the most', -0.1), 'paper', 84, until=BW_ - 0.005), head('The Boiling Water!', BW_, 'flamingo', 100, until=KS - 0.005), head('Kiki, Stay on the Path!', KS, size=92),
+], **OUT)
+end_screen('S69', who=('kiki', 'reggie'))
+end_sky()
 
-
-def _fix_keys(o, where=''):
-    """Keyframe times must rise strictly (two words can map to the same fraction). Nudge ties apart."""
-    bad = 0
-    if isinstance(o, dict):
-        for k, v in o.items(): bad += _fix_keys(v, where + '.' + str(k))
-    elif isinstance(o, list):
-        if len(o) > 1 and all(isinstance(p, list) and len(p) == 2 and isinstance(p[0], (int, float)) and not isinstance(p[0], bool) for p in o):
-            for j in range(1, len(o)):
-                if o[j][0] <= o[j - 1][0]:
-                    o[j][0] = round(o[j - 1][0] + 0.002, 4); bad += 1
-        else:
-            for v in o: bad += _fix_keys(v, where)
-    return bad
-
-
-finish()
-import json as _json
-_p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scenes.json')
-_d = _json.load(open(_p))
-_n = _fix_keys(_d)
-_json.dump(_d, open(_p, 'w'), indent=1)
-print('keyframe ties nudged:', _n)
+# ---------------------------------------------------------------- write
+finish_places()
+fit_captions()
+finish_checked(expect=[f'S{i:02d}' for i in range(1, 70)])

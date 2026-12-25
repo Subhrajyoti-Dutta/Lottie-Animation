@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'tools', 
 from scenekit import *
 import scenekit as sk
 from channel import end_screen, finish_checked
-from captions import fit_captions
+from captions import fit_captions, merge_captions
 from places import finish_places, end_sky
 init(__file__)
 
@@ -317,7 +317,7 @@ scene('S27', [
     sky(a, '-', day=[[0, 0.95], [LG, 0.9], [a('lightning', 0.4), 0.5]], kind='jungle', land=0.5, v=0, n=9),
     X('plane', [[0, 380], [1, 800]], [[0, 600], [1, 580]], s=170, split=ramp(a('hit the plane', 0.2), 1), glow=ramp(a('hit the plane'), a('hit the plane', 0.3)), at=0.0, ident='jet'),
     ico('lightning', 800, 360, 170, at=a('lightning', 0.2), sfx=[[a('lightning', 0.2), 'zap', 4]]),
-    ch('kiki', 1580, 900, 330, [[0, 'happy'], [LG, 'shocked']], pose=[[0, 'wave'], [CE, None], [LG, 'hug']], motion='float', at=a('only seventeen', -0.3), entrance='float', **JULI), tag('Juliane Koepcke', 1580, a('Juliane'), 960),
+    ch('kiki', 1500, 900, 330, [[0, 'happy'], [LG, 'shocked']], pose=[[0, 'wave'], [CE, None], [LG, 'hug']], motion='float', at=a('only seventeen', -0.3), entrance='float', **JULI), tag('Juliane Koepcke', 1500, a('Juliane'), 960),
     head('Number 3: Only 17 Years Old', a('Number three', -0.1), 'paper', until=CE - 0.005), head('Christmas Eve, 1971', CE, 'paper', 80, until=LG - 0.005), head('Lightning!', LG, size=108),
 ], **OUT)
 a = A('S28')
@@ -688,5 +688,11 @@ end_sky()
 
 # ---------------------------------------------------------------- write
 finish_places()
+merge_captions([
+    ('S10', "But That", "He Isn't", "But He Isn't Falling\nThrough Nothing"),
+    ('S22', 'He Wakes Up!', 'A Hurt Knee', 'Awake! A Hurt Knee, Some Bruises'),
+    ('S35', "Falling Doesn't", 'Some Do It', "Falling Doesn't Hurt. It's Fun!"),
+    ('S63', 'Train Your', 'Tai Chi', 'Train Your Balance: Tai Chi!'),
+])
 fit_captions()
 finish_checked(expect=[f'S{i:02d}' for i in range(1, 70)])

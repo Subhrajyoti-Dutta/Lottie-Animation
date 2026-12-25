@@ -8,17 +8,18 @@ import './props';
 
 /** Music bed per chapter, index from 0: 'wonder' | 'tension' | 'mystery' | 'outro' (last chapter defaults to outro). */
 const music: Record<number, MusicName> = {
-  0: 'mystery', // Hook
-  1: 'wonder', // A volcano you can drive through
-  2: 'tension', // The three giant eruptions
-  3: 'mystery', // What's really down there
-  4: 'wonder', // Three myths
-  5: 'tension', // What if it woke up?
-  6: 'tension', // The flows and the ash
-  7: 'mystery', // The cold years
-  8: 'mystery', // Is it the end of humanity?
-  9: 'wonder', // What's actually coming
-  10: 'wonder', // Could we switch it off?
+  0: 'mystery', // The Thing Under Her Feet
+  1: 'wonder', // The Volcano You Can't See
+  2: 'tension', // Three Giant Eruptions
+  3: 'mystery', // What Is Really Down There
+  4: 'wonder', // Three Myths
+  5: 'tension', // What If It Woke Up?
+  6: 'tension', // The Ash
+  7: 'mystery', // The Cold Years
+  8: 'mystery', // Is It the End of Us?
+  9: 'wonder', // What Is Really Coming
+  10: 'wonder', // Can We Switch It Off?
+  11: 'outro', // Asleep, and Breathing
 };
 
 export const video = makeVideo({ id: '010', scenes: scenes as any, timing: timing as any, music, thumbs: thumbs as any });

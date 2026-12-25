@@ -5,6 +5,7 @@
 import React from 'react';
 import { registerElement } from '../../shared/engine/registry';
 import './places';
+import '../../shared/engine/skies';
 import { kf } from '../../shared/engine/kf';
 import { C, col } from '../../shared/brand/palette';
 import { S, c01, ez, rnd, mix } from '../../shared/engine/props';

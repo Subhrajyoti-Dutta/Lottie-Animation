@@ -4,7 +4,7 @@
   "mode": "draft",
   "time_unit": "seconds",
   "note": "Times are on the final audio timeline (same for every output file).",
-  "duration": 710.62,
+  "duration": 671.08,
   "sample_rate": 48000,
   "audio": {
     "narration": "narration.wav",
@@ -15,55 +15,55 @@
       "index": 0,
       "title": "1. The Woman Who Fell From the Sky",
       "start": 0.5,
-      "end": 55.39
+      "end": 52.28
     },
     {
       "index": 1,
       "title": "2. Falling Has a Speed Limit",
-      "start": 60.79,
-      "end": 175.74
+      "start": 57.68,
+      "end": 167.03
     },
     {
       "index": 2,
       "title": "3. The Trees and the Snow",
-      "start": 181.14,
-      "end": 227.52
+      "start": 172.43,
+      "end": 214.66
     },
     {
       "index": 3,
       "title": "4. The Glass Roof and the Jungle",
-      "start": 232.92,
-      "end": 342.42
+      "start": 220.06,
+      "end": 320.78
     },
     {
       "index": 4,
       "title": "5. It's the Stop, Not the Fall",
-      "start": 347.82,
-      "end": 444.44
+      "start": 326.18,
+      "end": 419.5
     },
     {
       "index": 5,
       "title": "6. The Tiny Fall",
-      "start": 449.84,
-      "end": 508.15
+      "start": 424.9,
+      "end": 482.36
     },
     {
       "index": 6,
       "title": "7. Three Reasons",
-      "start": 513.55,
-      "end": 612.71
+      "start": 487.76,
+      "end": 576.56
     },
     {
       "index": 7,
       "title": "8. The Falls We Don't Fear",
-      "start": 618.11,
-      "end": 663.12
+      "start": 581.96,
+      "end": 623.58
     },
     {
       "index": 8,
       "title": "9. The Long Stop and the Short Stop",
-      "start": 668.52,
-      "end": 697.12
+      "start": 628.98,
+      "end": 657.58
     }
   ],
   "paragraphs": [
@@ -118,9 +118,9 @@
       "chapter": 0,
       "scene": "S03",
       "heading": false,
-      "text": "Her name was Vesna Vulović. She was a flight attendant. And in 1972, her plane broke apart, high in the air. It's still the world record for the highest fall that anyone has ever survived without a parachute! [R4] [R5]",
+      "text": "Her name was Vesna Vulović. She was a flight attendant. And in 1972, her plane broke apart, high in the air. It's still the world record for the highest fall that anyone has ever survived without a parachute!",
       "start": 9.96,
-      "end": 23.76,
+      "end": 22.28,
       "sentences": [
         {
           "index": 0,
@@ -145,12 +145,6 @@
           "text": "It's still the world record for the highest fall that anyone has ever survived without a parachute!",
           "start": 16.87,
           "end": 21.48
-        },
-        {
-          "index": 4,
-          "text": "[R4] [R5]",
-          "start": 21.88,
-          "end": 22.96
         }
       ]
     },
@@ -160,32 +154,32 @@
       "scene": "S04",
       "heading": false,
       "text": "And now, meet Ollie. Ollie gets up from the sofa. He trips over the rug. And down he goes!",
-      "start": 24.96,
-      "end": 31.02,
+      "start": 23.48,
+      "end": 29.54,
       "sentences": [
         {
           "index": 0,
           "text": "And now, meet Ollie.",
-          "start": 24.96,
-          "end": 25.85
+          "start": 23.48,
+          "end": 24.37
         },
         {
           "index": 1,
           "text": "Ollie gets up from the sofa.",
-          "start": 26.25,
-          "end": 27.55
+          "start": 24.77,
+          "end": 26.07
         },
         {
           "index": 2,
           "text": "He trips over the rug.",
-          "start": 27.95,
-          "end": 28.97
+          "start": 26.47,
+          "end": 27.49
         },
         {
           "index": 3,
           "text": "And down he goes!",
-          "start": 29.37,
-          "end": 30.22
+          "start": 27.89,
+          "end": 28.74
         }
       ]
     },
@@ -194,39 +188,33 @@
       "chapter": 0,
       "scene": "S05",
       "heading": false,
-      "text": "So, which fall is more dangerous? Every year, falls kill more than eight hundred thousand people around the world. And almost none of them fell out of a plane! Many of them just tripped, or slipped, on flat ground. [R1] [R23]",
-      "start": 32.22,
-      "end": 45.35,
+      "text": "So, which fall is more dangerous? Every year, falls kill more than eight hundred thousand people around the world. And almost none of them fell out of a plane! Many of them just tripped, or slipped, on flat ground.",
+      "start": 30.74,
+      "end": 42.24,
       "sentences": [
         {
           "index": 0,
           "text": "So, which fall is more dangerous?",
-          "start": 32.22,
-          "end": 33.87
+          "start": 30.74,
+          "end": 32.39
         },
         {
           "index": 1,
           "text": "Every year, falls kill more than eight hundred thousand people around the world.",
-          "start": 34.27,
-          "end": 37.95
+          "start": 32.79,
+          "end": 36.47
         },
         {
           "index": 2,
           "text": "And almost none of them fell out of a plane!",
-          "start": 38.35,
-          "end": 40.04
+          "start": 36.87,
+          "end": 38.56
         },
         {
           "index": 3,
           "text": "Many of them just tripped, or slipped, on flat ground.",
-          "start": 40.44,
-          "end": 42.92
-        },
-        {
-          "index": 4,
-          "text": "[R1] [R23]",
-          "start": 43.32,
-          "end": 44.55
+          "start": 38.96,
+          "end": 41.44
         }
       ]
     },
@@ -236,32 +224,32 @@
       "scene": "S06",
       "heading": false,
       "text": "So how can you survive a fall from a plane, and die in your own living room? It isn't only luck. It's physics! And once you see it, you'll never look at a rug the same way again.",
-      "start": 46.55,
-      "end": 55.39,
+      "start": 43.44,
+      "end": 52.28,
       "sentences": [
         {
           "index": 0,
           "text": "So how can you survive a fall from a plane, and die in your own living room?",
-          "start": 46.55,
-          "end": 49.83
+          "start": 43.44,
+          "end": 46.72
         },
         {
           "index": 1,
           "text": "It isn't only luck.",
-          "start": 50.23,
-          "end": 51.15
+          "start": 47.12,
+          "end": 48.04
         },
         {
           "index": 2,
           "text": "It's physics!",
-          "start": 51.55,
-          "end": 52.21
+          "start": 48.44,
+          "end": 49.1
         },
         {
           "index": 3,
           "text": "And once you see it, you'll never look at a rug the same way again.",
-          "start": 52.61,
-          "end": 55.39
+          "start": 49.5,
+          "end": 52.28
         }
       ]
     },
@@ -271,26 +259,26 @@
       "scene": "S07",
       "heading": false,
       "text": "Let's start with the scary part. Ollie? Step off the ledge, please!",
-      "start": 60.79,
-      "end": 65.26,
+      "start": 57.68,
+      "end": 62.15,
       "sentences": [
         {
           "index": 0,
           "text": "Let's start with the scary part.",
-          "start": 60.79,
-          "end": 62.11
+          "start": 57.68,
+          "end": 59.0
         },
         {
           "index": 1,
           "text": "Ollie?",
-          "start": 62.51,
-          "end": 62.87
+          "start": 59.4,
+          "end": 59.76
         },
         {
           "index": 2,
           "text": "Step off the ledge, please!",
-          "start": 63.27,
-          "end": 64.46
+          "start": 60.16,
+          "end": 61.35
         }
       ]
     },
@@ -299,39 +287,33 @@
       "chapter": 1,
       "scene": "S08",
       "heading": false,
-      "text": "Gravity pulls him down, faster and faster. After one second, he's as fast as a racing bike. After two, he's as fast as a car. And after three, he's as fast as a car on the motorway! [R6]",
-      "start": 66.46,
-      "end": 78.67,
+      "text": "Gravity pulls him down, faster and faster. After one second, he's as fast as a racing bike. After two, he's as fast as a car. And after three, he's as fast as a car on the motorway!",
+      "start": 63.35,
+      "end": 74.61,
       "sentences": [
         {
           "index": 0,
           "text": "Gravity pulls him down, faster and faster.",
-          "start": 66.46,
-          "end": 68.98
+          "start": 63.35,
+          "end": 65.87
         },
         {
           "index": 1,
           "text": "After one second, he's as fast as a racing bike.",
-          "start": 69.38,
-          "end": 71.91
+          "start": 66.27,
+          "end": 68.8
         },
         {
           "index": 2,
           "text": "After two, he's as fast as a car.",
-          "start": 72.31,
-          "end": 74.09
+          "start": 69.2,
+          "end": 70.98
         },
         {
           "index": 3,
           "text": "And after three, he's as fast as a car on the motorway!",
-          "start": 74.49,
-          "end": 76.92
-        },
-        {
-          "index": 4,
-          "text": "[R6]",
-          "start": 77.32,
-          "end": 77.87
+          "start": 71.38,
+          "end": 73.81
         }
       ]
     },
@@ -340,21 +322,15 @@
       "chapter": 1,
       "scene": "S09",
       "heading": false,
-      "text": "And if that just kept going, someone falling from a plane would hit the ground faster than the speed of sound! [R6]",
-      "start": 79.87,
-      "end": 86.4,
+      "text": "And if that just kept going, someone falling from a plane would hit the ground faster than the speed of sound!",
+      "start": 75.81,
+      "end": 81.39,
       "sentences": [
         {
           "index": 0,
           "text": "And if that just kept going, someone falling from a plane would hit the ground faster than the speed of sound!",
-          "start": 79.87,
-          "end": 84.65
-        },
-        {
-          "index": 1,
-          "text": "[R6]",
-          "start": 85.05,
-          "end": 85.6
+          "start": 75.81,
+          "end": 80.59
         }
       ]
     },
@@ -364,26 +340,26 @@
       "scene": "S10",
       "heading": false,
       "text": "But that doesn't happen. Because Ollie isn't falling through nothing. He's falling through air!",
-      "start": 87.6,
-      "end": 92.66,
+      "start": 82.59,
+      "end": 87.65,
       "sentences": [
         {
           "index": 0,
           "text": "But that doesn't happen.",
-          "start": 87.6,
-          "end": 88.56
+          "start": 82.59,
+          "end": 83.55
         },
         {
           "index": 1,
           "text": "Because Ollie isn't falling through nothing.",
-          "start": 88.96,
-          "end": 90.62
+          "start": 83.95,
+          "end": 85.61
         },
         {
           "index": 2,
           "text": "He's falling through air!",
-          "start": 91.02,
-          "end": 91.86
+          "start": 86.01,
+          "end": 86.85
         }
       ]
     },
@@ -393,26 +369,26 @@
       "scene": "S11",
       "heading": false,
       "text": "You know this feeling. Put your hand out of a car window, and the air pushes it back. And the faster you go, the harder it pushes!",
-      "start": 93.86,
-      "end": 100.7,
+      "start": 88.85,
+      "end": 95.69,
       "sentences": [
         {
           "index": 0,
           "text": "You know this feeling.",
-          "start": 93.86,
-          "end": 94.68
+          "start": 88.85,
+          "end": 89.67
         },
         {
           "index": 1,
           "text": "Put your hand out of a car window, and the air pushes it back.",
-          "start": 95.08,
-          "end": 97.55
+          "start": 90.07,
+          "end": 92.54
         },
         {
           "index": 2,
           "text": "And the faster you go, the harder it pushes!",
-          "start": 97.95,
-          "end": 99.9
+          "start": 92.94,
+          "end": 94.89
         }
       ]
     },
@@ -422,26 +398,26 @@
       "scene": "S12",
       "heading": false,
       "text": "So the faster Ollie falls, the harder the air pushes up. Until the push of the air is just as strong as the pull of gravity. And then, he stops getting faster!",
-      "start": 101.9,
-      "end": 110.59,
+      "start": 96.89,
+      "end": 105.58,
       "sentences": [
         {
           "index": 0,
           "text": "So the faster Ollie falls, the harder the air pushes up.",
-          "start": 101.9,
-          "end": 104.54
+          "start": 96.89,
+          "end": 99.53
         },
         {
           "index": 1,
           "text": "Until the push of the air is just as strong as the pull of gravity.",
-          "start": 104.94,
-          "end": 107.92
+          "start": 99.93,
+          "end": 102.91
         },
         {
           "index": 2,
           "text": "And then, he stops getting faster!",
-          "start": 108.32,
-          "end": 109.79
+          "start": 103.31,
+          "end": 104.78
         }
       ]
     },
@@ -450,33 +426,27 @@
       "chapter": 1,
       "scene": "S13",
       "heading": false,
-      "text": "That's called terminal velocity. It's the speed limit for falling! And for a person, it's about two hundred kilometres per hour. [R6]",
-      "start": 111.79,
-      "end": 119.98,
+      "text": "That's called terminal velocity. It's the speed limit for falling! And for a person, it's about two hundred kilometres per hour.",
+      "start": 106.78,
+      "end": 114.02,
       "sentences": [
         {
           "index": 0,
           "text": "That's called terminal velocity.",
-          "start": 111.79,
-          "end": 113.2
+          "start": 106.78,
+          "end": 108.19
         },
         {
           "index": 1,
           "text": "It's the speed limit for falling!",
-          "start": 113.6,
-          "end": 114.93
+          "start": 108.59,
+          "end": 109.92
         },
         {
           "index": 2,
           "text": "And for a person, it's about two hundred kilometres per hour.",
-          "start": 115.33,
-          "end": 118.23
-        },
-        {
-          "index": 3,
-          "text": "[R6]",
-          "start": 118.63,
-          "end": 119.18
+          "start": 110.32,
+          "end": 113.22
         }
       ]
     },
@@ -485,39 +455,33 @@
       "chapter": 1,
       "scene": "S14",
       "heading": false,
-      "text": "And you reach it quickly, in only about twelve seconds. So it hardly matters if you fall from one kilometre, or from ten. You hit the ground at about the same speed! Ten just gives you more time to think about it. [R6]",
-      "start": 121.18,
-      "end": 133.83,
+      "text": "And you reach it quickly, in only about twelve seconds. So it hardly matters if you fall from one kilometre, or from ten. You hit the ground at about the same speed! Ten just gives you more time to think about it.",
+      "start": 115.22,
+      "end": 126.92,
       "sentences": [
         {
           "index": 0,
           "text": "And you reach it quickly, in only about twelve seconds.",
-          "start": 121.18,
-          "end": 123.82
+          "start": 115.22,
+          "end": 117.86
         },
         {
           "index": 1,
           "text": "So it hardly matters if you fall from one kilometre, or from ten.",
-          "start": 124.22,
-          "end": 127.67
+          "start": 118.26,
+          "end": 121.71
         },
         {
           "index": 2,
           "text": "You hit the ground at about the same speed!",
-          "start": 128.07,
-          "end": 129.87
+          "start": 122.11,
+          "end": 123.91
         },
         {
           "index": 3,
           "text": "Ten just gives you more time to think about it.",
-          "start": 130.27,
-          "end": 132.08
-        },
-        {
-          "index": 4,
-          "text": "[R6]",
-          "start": 132.48,
-          "end": 133.03
+          "start": 124.31,
+          "end": 126.12
         }
       ]
     },
@@ -527,32 +491,32 @@
       "scene": "S15",
       "heading": false,
       "text": "Now, two hundred kilometres per hour is still terrible. Almost nobody survives that! So the real question isn't how high you were. It's what happens in the very last moment.",
-      "start": 135.03,
-      "end": 145.15,
+      "start": 128.12,
+      "end": 138.24,
       "sentences": [
         {
           "index": 0,
           "text": "Now, two hundred kilometres per hour is still terrible.",
-          "start": 135.03,
-          "end": 137.91
+          "start": 128.12,
+          "end": 131.0
         },
         {
           "index": 1,
           "text": "Almost nobody survives that!",
-          "start": 138.31,
-          "end": 139.68
+          "start": 131.4,
+          "end": 132.77
         },
         {
           "index": 2,
           "text": "So the real question isn't how high you were.",
-          "start": 140.08,
-          "end": 142.09
+          "start": 133.17,
+          "end": 135.18
         },
         {
           "index": 3,
           "text": "It's what happens in the very last moment.",
-          "start": 142.49,
-          "end": 144.35
+          "start": 135.58,
+          "end": 137.44
         }
       ]
     },
@@ -561,33 +525,27 @@
       "chapter": 1,
       "scene": "S16",
       "heading": false,
-      "text": "Size matters, too! About a hundred years ago, a scientist wrote that you could drop a mouse down a very deep hole. And if it lands on something soft, it just walks away! [R7]",
-      "start": 146.35,
-      "end": 156.76,
+      "text": "Size matters, too! About a hundred years ago, a scientist wrote that you could drop a mouse down a very deep hole. And if it lands on something soft, it just walks away!",
+      "start": 139.44,
+      "end": 148.95,
       "sentences": [
         {
           "index": 0,
           "text": "Size matters, too!",
-          "start": 146.35,
-          "end": 147.4
+          "start": 139.44,
+          "end": 140.49
         },
         {
           "index": 1,
           "text": "About a hundred years ago, a scientist wrote that you could drop a mouse down a very deep hole.",
-          "start": 147.8,
-          "end": 152.31
+          "start": 140.89,
+          "end": 145.4
         },
         {
           "index": 2,
           "text": "And if it lands on something soft, it just walks away!",
-          "start": 152.71,
-          "end": 155.06
-        },
-        {
-          "index": 3,
-          "text": "[R7]",
-          "start": 155.46,
-          "end": 155.96
+          "start": 145.8,
+          "end": 148.15
         }
       ]
     },
@@ -596,39 +554,33 @@
       "chapter": 1,
       "scene": "S17",
       "heading": false,
-      "text": "That's because a small animal has a lot of skin, for very little weight. So the air can hold it back, almost like a parachute! But we're big, and we're heavy. So we need something else. [R7]",
-      "start": 157.96,
-      "end": 168.82,
+      "text": "That's because a small animal has a lot of skin, for very little weight. So the air can hold it back, almost like a parachute! But we're big, and we're heavy. So we need something else.",
+      "start": 150.15,
+      "end": 160.11,
       "sentences": [
         {
           "index": 0,
           "text": "That's because a small animal has a lot of skin, for very little weight.",
-          "start": 157.96,
-          "end": 161.27
+          "start": 150.15,
+          "end": 153.46
         },
         {
           "index": 1,
           "text": "So the air can hold it back, almost like a parachute!",
-          "start": 161.67,
-          "end": 164.0
+          "start": 153.86,
+          "end": 156.19
         },
         {
           "index": 2,
           "text": "But we're big, and we're heavy.",
-          "start": 164.4,
-          "end": 165.55
+          "start": 156.59,
+          "end": 157.74
         },
         {
           "index": 3,
           "text": "So we need something else.",
-          "start": 165.95,
-          "end": 167.12
-        },
-        {
-          "index": 4,
-          "text": "[R7]",
-          "start": 167.52,
-          "end": 168.02
+          "start": 158.14,
+          "end": 159.31
         }
       ]
     },
@@ -638,26 +590,26 @@
       "scene": "S18",
       "heading": false,
       "text": "Let's meet four people who found it! And watch closely how each of them lands. That's the clue to our living room mystery.",
-      "start": 170.02,
-      "end": 175.74,
+      "start": 161.31,
+      "end": 167.03,
       "sentences": [
         {
           "index": 0,
           "text": "Let's meet four people who found it!",
-          "start": 170.02,
-          "end": 171.46
+          "start": 161.31,
+          "end": 162.75
         },
         {
           "index": 1,
           "text": "And watch closely how each of them lands.",
-          "start": 171.86,
-          "end": 173.66
+          "start": 163.15,
+          "end": 164.95
         },
         {
           "index": 2,
           "text": "That's the clue to our living room mystery.",
-          "start": 174.06,
-          "end": 175.74
+          "start": 165.35,
+          "end": 167.03
         }
       ]
     },
@@ -666,39 +618,33 @@
       "chapter": 2,
       "scene": "S19",
       "heading": false,
-      "text": "It's 1944, in the middle of the night. A plane is on fire, high above Germany. In the back sits a young man called Nicholas Alkemade. And his parachute is burning! [R8]",
-      "start": 181.14,
-      "end": 192.08,
+      "text": "It's 1944, in the middle of the night. A plane is on fire, high above Germany. In the back sits a young man called Nicholas Alkemade. And his parachute is burning!",
+      "start": 172.43,
+      "end": 182.54,
       "sentences": [
         {
           "index": 0,
           "text": "It's 1944, in the middle of the night.",
-          "start": 181.14,
-          "end": 183.3
+          "start": 172.43,
+          "end": 174.59
         },
         {
           "index": 1,
           "text": "A plane is on fire, high above Germany.",
-          "start": 183.7,
-          "end": 185.82
+          "start": 174.99,
+          "end": 177.11
         },
         {
           "index": 2,
           "text": "In the back sits a young man called Nicholas Alkemade.",
-          "start": 186.22,
-          "end": 188.72
+          "start": 177.51,
+          "end": 180.01
         },
         {
           "index": 3,
           "text": "And his parachute is burning!",
-          "start": 189.12,
-          "end": 190.45
-        },
-        {
-          "index": 4,
-          "text": "[R8]",
-          "start": 190.85,
-          "end": 191.28
+          "start": 180.41,
+          "end": 181.74
         }
       ]
     },
@@ -707,33 +653,27 @@
       "chapter": 2,
       "scene": "S20",
       "heading": false,
-      "text": "He can stay in the fire, or he can jump. He jumps! From more than five kilometres up. [R8]",
-      "start": 193.28,
-      "end": 199.75,
+      "text": "He can stay in the fire, or he can jump. He jumps! From more than five kilometres up.",
+      "start": 183.74,
+      "end": 189.38,
       "sentences": [
         {
           "index": 0,
           "text": "He can stay in the fire, or he can jump.",
-          "start": 193.28,
-          "end": 195.3
+          "start": 183.74,
+          "end": 185.76
         },
         {
           "index": 1,
           "text": "He jumps!",
-          "start": 195.7,
-          "end": 196.21
+          "start": 186.16,
+          "end": 186.67
         },
         {
           "index": 2,
           "text": "From more than five kilometres up.",
-          "start": 196.61,
-          "end": 198.12
-        },
-        {
-          "index": 3,
-          "text": "[R8]",
-          "start": 198.52,
-          "end": 198.95
+          "start": 187.07,
+          "end": 188.58
         }
       ]
     },
@@ -742,27 +682,21 @@
       "chapter": 2,
       "scene": "S21",
       "heading": false,
-      "text": "He falls, and falls, at full speed. And then, he crashes through the branches of a pine forest, and lands in deep snow! [R8]",
-      "start": 200.95,
-      "end": 208.78,
+      "text": "He falls, and falls, at full speed. And then, he crashes through the branches of a pine forest, and lands in deep snow!",
+      "start": 190.58,
+      "end": 197.58,
       "sentences": [
         {
           "index": 0,
           "text": "He falls, and falls, at full speed.",
-          "start": 200.95,
-          "end": 202.88
+          "start": 190.58,
+          "end": 192.51
         },
         {
           "index": 1,
           "text": "And then, he crashes through the branches of a pine forest, and lands in deep snow!",
-          "start": 203.28,
-          "end": 207.15
-        },
-        {
-          "index": 2,
-          "text": "[R8]",
-          "start": 207.55,
-          "end": 207.98
+          "start": 192.91,
+          "end": 196.78
         }
       ]
     },
@@ -771,39 +705,33 @@
       "chapter": 2,
       "scene": "S22",
       "heading": false,
-      "text": "And he wakes up! He has a hurt knee, and some bruises. But not a single broken bone! He did lose both of his boots, though. [R8]",
-      "start": 209.98,
-      "end": 217.94,
+      "text": "And he wakes up! He has a hurt knee, and some bruises. But not a single broken bone! He did lose both of his boots, though.",
+      "start": 198.78,
+      "end": 205.91,
       "sentences": [
         {
           "index": 0,
           "text": "And he wakes up!",
-          "start": 209.98,
-          "end": 210.68
+          "start": 198.78,
+          "end": 199.48
         },
         {
           "index": 1,
           "text": "He has a hurt knee, and some bruises.",
-          "start": 211.08,
-          "end": 212.7
+          "start": 199.88,
+          "end": 201.5
         },
         {
           "index": 2,
           "text": "But not a single broken bone!",
-          "start": 213.1,
-          "end": 214.36
+          "start": 201.9,
+          "end": 203.16
         },
         {
           "index": 3,
           "text": "He did lose both of his boots, though.",
-          "start": 214.76,
-          "end": 216.31
-        },
-        {
-          "index": 4,
-          "text": "[R8]",
-          "start": 216.71,
-          "end": 217.14
+          "start": 203.56,
+          "end": 205.11
         }
       ]
     },
@@ -812,39 +740,33 @@
       "chapter": 2,
       "scene": "S23",
       "heading": false,
-      "text": "When the Germans caught him, they didn't believe a word of it! They thought he'd hidden his parachute. So they checked the wreck. And there it was, burnt, and never opened! [R8]",
-      "start": 219.14,
-      "end": 227.52,
+      "text": "When the Germans caught him, they didn't believe a word of it! They thought he'd hidden his parachute. So they checked the wreck. And there it was, burnt, and never opened!",
+      "start": 207.11,
+      "end": 214.66,
       "sentences": [
         {
           "index": 0,
           "text": "When the Germans caught him, they didn't believe a word of it!",
-          "start": 219.14,
-          "end": 221.33
+          "start": 207.11,
+          "end": 209.3
         },
         {
           "index": 1,
           "text": "They thought he'd hidden his parachute.",
-          "start": 221.73,
-          "end": 223.23
+          "start": 209.7,
+          "end": 211.2
         },
         {
           "index": 2,
           "text": "So they checked the wreck.",
-          "start": 223.63,
-          "end": 224.59
+          "start": 211.6,
+          "end": 212.56
         },
         {
           "index": 3,
           "text": "And there it was, burnt, and never opened!",
-          "start": 224.99,
-          "end": 226.69
-        },
-        {
-          "index": 4,
-          "text": "[R8]",
-          "start": 227.09,
-          "end": 227.52
+          "start": 212.96,
+          "end": 214.66
         }
       ]
     },
@@ -853,33 +775,27 @@
       "chapter": 3,
       "scene": "S24",
       "heading": false,
-      "text": "Number two is Alan Magee. In 1943, he fell from a plane over France. And he had no parachute, either! [R9]",
-      "start": 232.92,
-      "end": 241.14,
+      "text": "Number two is Alan Magee. In 1943, he fell from a plane over France. And he had no parachute, either!",
+      "start": 220.06,
+      "end": 227.37,
       "sentences": [
         {
           "index": 0,
           "text": "Number two is Alan Magee.",
-          "start": 232.92,
-          "end": 234.32
+          "start": 220.06,
+          "end": 221.46
         },
         {
           "index": 1,
           "text": "In 1943, he fell from a plane over France.",
-          "start": 234.72,
-          "end": 237.51
+          "start": 221.86,
+          "end": 224.65
         },
         {
           "index": 2,
           "text": "And he had no parachute, either!",
-          "start": 237.91,
-          "end": 239.43
-        },
-        {
-          "index": 3,
-          "text": "[R9]",
-          "start": 239.83,
-          "end": 240.34
+          "start": 225.05,
+          "end": 226.57
         }
       ]
     },
@@ -888,39 +804,33 @@
       "chapter": 3,
       "scene": "S25",
       "heading": false,
-      "text": "There was no forest under him, and no snow. There was a railway station! He crashed right through its glass roof. And the glass broke, and slowed him down. [R9]",
-      "start": 242.34,
-      "end": 251.92,
+      "text": "There was no forest under him, and no snow. There was a railway station! He crashed right through its glass roof. And the glass broke, and slowed him down.",
+      "start": 228.57,
+      "end": 237.24,
       "sentences": [
         {
           "index": 0,
           "text": "There was no forest under him, and no snow.",
-          "start": 242.34,
-          "end": 244.4
+          "start": 228.57,
+          "end": 230.63
         },
         {
           "index": 1,
           "text": "There was a railway station!",
-          "start": 244.8,
-          "end": 246.0
+          "start": 231.03,
+          "end": 232.23
         },
         {
           "index": 2,
           "text": "He crashed right through its glass roof.",
-          "start": 246.4,
-          "end": 247.95
+          "start": 232.63,
+          "end": 234.18
         },
         {
           "index": 3,
           "text": "And the glass broke, and slowed him down.",
-          "start": 248.35,
-          "end": 250.21
-        },
-        {
-          "index": 4,
-          "text": "[R9]",
-          "start": 250.61,
-          "end": 251.12
+          "start": 234.58,
+          "end": 236.44
         }
       ]
     },
@@ -929,33 +839,27 @@
       "chapter": 3,
       "scene": "S26",
       "heading": false,
-      "text": "He was very badly hurt. But he lived! And he went on to live until he was eighty-four. [R9]",
-      "start": 253.12,
-      "end": 259.54,
+      "text": "He was very badly hurt. But he lived! And he went on to live until he was eighty-four.",
+      "start": 238.44,
+      "end": 243.95,
       "sentences": [
         {
           "index": 0,
           "text": "He was very badly hurt.",
-          "start": 253.12,
-          "end": 254.37
+          "start": 238.44,
+          "end": 239.69
         },
         {
           "index": 1,
           "text": "But he lived!",
-          "start": 254.77,
-          "end": 255.31
+          "start": 240.09,
+          "end": 240.63
         },
         {
           "index": 2,
           "text": "And he went on to live until he was eighty-four.",
-          "start": 255.71,
-          "end": 257.83
-        },
-        {
-          "index": 3,
-          "text": "[R9]",
-          "start": 258.23,
-          "end": 258.74
+          "start": 241.03,
+          "end": 243.15
         }
       ]
     },
@@ -964,33 +868,27 @@
       "chapter": 3,
       "scene": "S27",
       "heading": false,
-      "text": "Number three was only seventeen years old. On Christmas Eve in 1971, Juliane Koepcke was flying over the rainforest of Peru. And then, lightning hit the plane. [R10]",
-      "start": 260.74,
-      "end": 272.02,
+      "text": "Number three was only seventeen years old. On Christmas Eve in 1971, Juliane Koepcke was flying over the rainforest of Peru. And then, lightning hit the plane.",
+      "start": 245.15,
+      "end": 255.53,
       "sentences": [
         {
           "index": 0,
           "text": "Number three was only seventeen years old.",
-          "start": 260.74,
-          "end": 262.87
+          "start": 245.15,
+          "end": 247.28
         },
         {
           "index": 1,
           "text": "On Christmas Eve in 1971, Juliane Koepcke was flying over the rainforest of Peru.",
-          "start": 263.27,
-          "end": 268.5
+          "start": 247.68,
+          "end": 252.91
         },
         {
           "index": 2,
           "text": "And then, lightning hit the plane.",
-          "start": 268.9,
-          "end": 270.32
-        },
-        {
-          "index": 3,
-          "text": "[R10]",
-          "start": 270.72,
-          "end": 271.22
+          "start": 253.31,
+          "end": 254.73
         }
       ]
     },
@@ -999,33 +897,27 @@
       "chapter": 3,
       "scene": "S28",
       "heading": false,
-      "text": "She fell about three kilometres, still strapped into her row of seats! It spun round and round, like the seed of a maple tree. And then, the thick roof of the jungle caught her. [R10]",
-      "start": 273.22,
-      "end": 283.51,
+      "text": "She fell about three kilometres, still strapped into her row of seats! It spun round and round, like the seed of a maple tree. And then, the thick roof of the jungle caught her.",
+      "start": 256.73,
+      "end": 266.12,
       "sentences": [
         {
           "index": 0,
           "text": "She fell about three kilometres, still strapped into her row of seats!",
-          "start": 273.22,
-          "end": 276.28
+          "start": 256.73,
+          "end": 259.79
         },
         {
           "index": 1,
           "text": "It spun round and round, like the seed of a maple tree.",
-          "start": 276.68,
-          "end": 279.33
+          "start": 260.19,
+          "end": 262.84
         },
         {
           "index": 2,
           "text": "And then, the thick roof of the jungle caught her.",
-          "start": 279.73,
-          "end": 281.81
-        },
-        {
-          "index": 3,
-          "text": "[R10]",
-          "start": 282.21,
-          "end": 282.71
+          "start": 263.24,
+          "end": 265.32
         }
       ]
     },
@@ -1034,33 +926,27 @@
       "chapter": 3,
       "scene": "S29",
       "heading": false,
-      "text": "She woke up on the ground. She had a broken bone, and she'd lost her glasses. And she was all alone, in one of the biggest forests on Earth! [R10]",
-      "start": 284.71,
-      "end": 293.6,
+      "text": "She woke up on the ground. She had a broken bone, and she'd lost her glasses. And she was all alone, in one of the biggest forests on Earth!",
+      "start": 267.32,
+      "end": 275.31,
       "sentences": [
         {
           "index": 0,
           "text": "She woke up on the ground.",
-          "start": 284.71,
-          "end": 285.83
+          "start": 267.32,
+          "end": 268.44
         },
         {
           "index": 1,
           "text": "She had a broken bone, and she'd lost her glasses.",
-          "start": 286.23,
-          "end": 288.7
+          "start": 268.84,
+          "end": 271.31
         },
         {
           "index": 2,
           "text": "And she was all alone, in one of the biggest forests on Earth!",
-          "start": 289.1,
-          "end": 291.9
-        },
-        {
-          "index": 3,
-          "text": "[R10]",
-          "start": 292.3,
-          "end": 292.8
+          "start": 271.71,
+          "end": 274.51
         }
       ]
     },
@@ -1069,39 +955,33 @@
       "chapter": 3,
       "scene": "S30",
       "heading": false,
-      "text": "But her parents had taught her one simple rule. If you're lost, follow the water! Because sooner or later, water leads you to people. And after eleven days, it did! [R10]",
-      "start": 294.8,
-      "end": 304.9,
+      "text": "But her parents had taught her one simple rule. If you're lost, follow the water! Because sooner or later, water leads you to people. And after eleven days, it did!",
+      "start": 276.51,
+      "end": 285.71,
       "sentences": [
         {
           "index": 0,
           "text": "But her parents had taught her one simple rule.",
-          "start": 294.8,
-          "end": 296.79
+          "start": 276.51,
+          "end": 278.5
         },
         {
           "index": 1,
           "text": "If you're lost, follow the water!",
-          "start": 297.19,
-          "end": 298.6
+          "start": 278.9,
+          "end": 280.31
         },
         {
           "index": 2,
           "text": "Because sooner or later, water leads you to people.",
-          "start": 299.0,
-          "end": 301.41
+          "start": 280.71,
+          "end": 283.12
         },
         {
           "index": 3,
           "text": "And after eleven days, it did!",
-          "start": 301.81,
-          "end": 303.2
-        },
-        {
-          "index": 4,
-          "text": "[R10]",
-          "start": 303.6,
-          "end": 304.1
+          "start": 283.52,
+          "end": 284.91
         }
       ]
     },
@@ -1110,33 +990,27 @@
       "chapter": 3,
       "scene": "S31",
       "heading": false,
-      "text": "And number four is Vesna. She was trapped inside a piece of the plane. And that piece slid down the side of a mountain, covered in trees and snow. [R11]",
-      "start": 306.1,
-      "end": 315.19,
+      "text": "And number four is Vesna. She was trapped inside a piece of the plane. And that piece slid down the side of a mountain, covered in trees and snow.",
+      "start": 286.91,
+      "end": 295.06,
       "sentences": [
         {
           "index": 0,
           "text": "And number four is Vesna.",
-          "start": 306.1,
-          "end": 307.36
+          "start": 286.91,
+          "end": 288.17
         },
         {
           "index": 1,
           "text": "She was trapped inside a piece of the plane.",
-          "start": 307.76,
-          "end": 309.72
+          "start": 288.57,
+          "end": 290.53
         },
         {
           "index": 2,
           "text": "And that piece slid down the side of a mountain, covered in trees and snow.",
-          "start": 310.12,
-          "end": 313.45
-        },
-        {
-          "index": 3,
-          "text": "[R11]",
-          "start": 313.85,
-          "end": 314.39
+          "start": 290.93,
+          "end": 294.26
         }
       ]
     },
@@ -1145,45 +1019,39 @@
       "chapter": 3,
       "scene": "S32",
       "heading": false,
-      "text": "Now, some reporters say that her plane was really much lower when it broke. Nobody could prove it. But here's the thing. It hardly matters! Even from there, she would have been falling at almost full speed. [R11] [R12]",
-      "start": 316.39,
-      "end": 329.1,
+      "text": "Now, some reporters say that her plane was really much lower when it broke. Nobody could prove it. But here's the thing. It hardly matters! Even from there, she would have been falling at almost full speed.",
+      "start": 296.26,
+      "end": 307.46,
       "sentences": [
         {
           "index": 0,
           "text": "Now, some reporters say that her plane was really much lower when it broke.",
-          "start": 316.39,
-          "end": 319.82
+          "start": 296.26,
+          "end": 299.69
         },
         {
           "index": 1,
           "text": "Nobody could prove it.",
-          "start": 320.22,
-          "end": 321.09
+          "start": 300.09,
+          "end": 300.96
         },
         {
           "index": 2,
           "text": "But here's the thing.",
-          "start": 321.49,
-          "end": 322.21
+          "start": 301.36,
+          "end": 302.08
         },
         {
           "index": 3,
           "text": "It hardly matters!",
-          "start": 322.61,
-          "end": 323.54
+          "start": 302.48,
+          "end": 303.41
         },
         {
           "index": 4,
           "text": "Even from there, she would have been falling at almost full speed.",
-          "start": 323.94,
-          "end": 326.79
-        },
-        {
-          "index": 5,
-          "text": "[R11] [R12]",
-          "start": 327.19,
-          "end": 328.3
+          "start": 303.81,
+          "end": 306.66
         }
       ]
     },
@@ -1193,56 +1061,56 @@
       "scene": "S33",
       "heading": false,
       "text": "So, did you spot the clue? Trees and snow. A glass roof. A thick jungle. And a snowy slope. Nobody hit hard, flat ground! Every time, something bent, or broke, or gave way. And that's the secret!",
-      "start": 330.3,
-      "end": 342.42,
+      "start": 308.66,
+      "end": 320.78,
       "sentences": [
         {
           "index": 0,
           "text": "So, did you spot the clue?",
-          "start": 330.3,
-          "end": 331.64
+          "start": 308.66,
+          "end": 310.0
         },
         {
           "index": 1,
           "text": "Trees and snow.",
-          "start": 332.04,
-          "end": 332.78
+          "start": 310.4,
+          "end": 311.14
         },
         {
           "index": 2,
           "text": "A glass roof.",
-          "start": 333.18,
-          "end": 333.87
+          "start": 311.54,
+          "end": 312.23
         },
         {
           "index": 3,
           "text": "A thick jungle.",
-          "start": 334.27,
-          "end": 335.01
+          "start": 312.63,
+          "end": 313.37
         },
         {
           "index": 4,
           "text": "And a snowy slope.",
-          "start": 335.41,
-          "end": 336.33
+          "start": 313.77,
+          "end": 314.69
         },
         {
           "index": 5,
           "text": "Nobody hit hard, flat ground!",
-          "start": 336.73,
-          "end": 338.24
+          "start": 315.09,
+          "end": 316.6
         },
         {
           "index": 6,
           "text": "Every time, something bent, or broke, or gave way.",
-          "start": 338.64,
-          "end": 341.27
+          "start": 317.0,
+          "end": 319.63
         },
         {
           "index": 7,
           "text": "And that's the secret!",
-          "start": 341.67,
-          "end": 342.42
+          "start": 320.03,
+          "end": 320.78
         }
       ]
     },
@@ -1252,32 +1120,32 @@
       "scene": "S34",
       "heading": false,
       "text": "There's an old joke. It's not the fall that kills you. It's the sudden stop at the end! And it's exactly right.",
-      "start": 347.82,
-      "end": 354.34,
+      "start": 326.18,
+      "end": 332.7,
       "sentences": [
         {
           "index": 0,
           "text": "There's an old joke.",
-          "start": 347.82,
-          "end": 348.63
+          "start": 326.18,
+          "end": 326.99
         },
         {
           "index": 1,
           "text": "It's not the fall that kills you.",
-          "start": 349.03,
-          "end": 350.36
+          "start": 327.39,
+          "end": 328.72
         },
         {
           "index": 2,
           "text": "It's the sudden stop at the end!",
-          "start": 350.76,
-          "end": 352.1
+          "start": 329.12,
+          "end": 330.46
         },
         {
           "index": 3,
           "text": "And it's exactly right.",
-          "start": 352.5,
-          "end": 353.54
+          "start": 330.86,
+          "end": 331.9
         }
       ]
     },
@@ -1287,26 +1155,26 @@
       "scene": "S35",
       "heading": false,
       "text": "Falling doesn't hurt. Skydivers do it for fun! What hurts is going from very fast, to not moving at all.",
-      "start": 355.54,
-      "end": 361.93,
+      "start": 333.9,
+      "end": 340.29,
       "sentences": [
         {
           "index": 0,
           "text": "Falling doesn't hurt.",
-          "start": 355.54,
-          "end": 356.34
+          "start": 333.9,
+          "end": 334.7
         },
         {
           "index": 1,
           "text": "Skydivers do it for fun!",
-          "start": 356.74,
-          "end": 357.99
+          "start": 335.1,
+          "end": 336.35
         },
         {
           "index": 2,
           "text": "What hurts is going from very fast, to not moving at all.",
-          "start": 358.39,
-          "end": 361.13
+          "start": 336.75,
+          "end": 339.49
         }
       ]
     },
@@ -1316,20 +1184,20 @@
       "scene": "S36",
       "heading": false,
       "text": "So the big question is this. How much room do you have to stop?",
-      "start": 363.13,
-      "end": 366.86,
+      "start": 341.49,
+      "end": 345.22,
       "sentences": [
         {
           "index": 0,
           "text": "So the big question is this.",
-          "start": 363.13,
-          "end": 364.48
+          "start": 341.49,
+          "end": 342.84
         },
         {
           "index": 1,
           "text": "How much room do you have to stop?",
-          "start": 364.88,
-          "end": 366.06
+          "start": 343.24,
+          "end": 344.42
         }
       ]
     },
@@ -1339,38 +1207,38 @@
       "scene": "S37",
       "heading": false,
       "text": "Here are two eggs, falling at the same speed. One lands on stone. And one lands on a pillow! The stone stops the egg at once. But the pillow lets it slow down, bit by bit.",
-      "start": 368.06,
-      "end": 378.34,
+      "start": 346.42,
+      "end": 356.7,
       "sentences": [
         {
           "index": 0,
           "text": "Here are two eggs, falling at the same speed.",
-          "start": 368.06,
-          "end": 370.08
+          "start": 346.42,
+          "end": 348.44
         },
         {
           "index": 1,
           "text": "One lands on stone.",
-          "start": 370.48,
-          "end": 371.61
+          "start": 348.84,
+          "end": 349.97
         },
         {
           "index": 2,
           "text": "And one lands on a pillow!",
-          "start": 372.01,
-          "end": 373.2
+          "start": 350.37,
+          "end": 351.56
         },
         {
           "index": 3,
           "text": "The stone stops the egg at once.",
-          "start": 373.6,
-          "end": 375.12
+          "start": 351.96,
+          "end": 353.48
         },
         {
           "index": 4,
           "text": "But the pillow lets it slow down, bit by bit.",
-          "start": 375.52,
-          "end": 377.54
+          "start": 353.88,
+          "end": 355.9
         }
       ]
     },
@@ -1380,20 +1248,20 @@
       "scene": "S38",
       "heading": false,
       "text": "And the rule is very simple. Half the room to stop means twice the force!",
-      "start": 379.54,
-      "end": 384.17,
+      "start": 357.9,
+      "end": 362.53,
       "sentences": [
         {
           "index": 0,
           "text": "And the rule is very simple.",
-          "start": 379.54,
-          "end": 380.94
+          "start": 357.9,
+          "end": 359.3
         },
         {
           "index": 1,
           "text": "Half the room to stop means twice the force!",
-          "start": 381.34,
-          "end": 383.37
+          "start": 359.7,
+          "end": 361.73
         }
       ]
     },
@@ -1403,32 +1271,32 @@
       "scene": "S39",
       "heading": false,
       "text": "So a few metres of branches and snow? That's a terrible hit. But a body can sometimes take it! The same fall onto frozen ground would be many, many times harder.",
-      "start": 385.37,
-      "end": 394.58,
+      "start": 363.73,
+      "end": 372.94,
       "sentences": [
         {
           "index": 0,
           "text": "So a few metres of branches and snow?",
-          "start": 385.37,
-          "end": 387.2
+          "start": 363.73,
+          "end": 365.56
         },
         {
           "index": 1,
           "text": "That's a terrible hit.",
-          "start": 387.6,
-          "end": 388.44
+          "start": 365.96,
+          "end": 366.8
         },
         {
           "index": 2,
           "text": "But a body can sometimes take it!",
-          "start": 388.84,
-          "end": 390.2
+          "start": 367.2,
+          "end": 368.56
         },
         {
           "index": 3,
           "text": "The same fall onto frozen ground would be many, many times harder.",
-          "start": 390.6,
-          "end": 393.78
+          "start": 368.96,
+          "end": 372.14
         }
       ]
     },
@@ -1437,39 +1305,33 @@
       "chapter": 4,
       "scene": "S40",
       "heading": false,
-      "text": "Can a person really take a stop like that? In 1954, an air force doctor tried it on himself! He raced along on a rocket sled, faster than a jet airliner. And then, he stopped in less than two seconds! [R13]",
-      "start": 395.78,
-      "end": 408.59,
+      "text": "Can a person really take a stop like that? In 1954, an air force doctor tried it on himself! He raced along on a rocket sled, faster than a jet airliner. And then, he stopped in less than two seconds!",
+      "start": 374.14,
+      "end": 385.85,
       "sentences": [
         {
           "index": 0,
           "text": "Can a person really take a stop like that?",
-          "start": 395.78,
-          "end": 397.46
+          "start": 374.14,
+          "end": 375.82
         },
         {
           "index": 1,
           "text": "In 1954, an air force doctor tried it on himself!",
-          "start": 397.86,
-          "end": 400.97
+          "start": 376.22,
+          "end": 379.33
         },
         {
           "index": 2,
           "text": "He raced along on a rocket sled, faster than a jet airliner.",
-          "start": 401.37,
-          "end": 404.38
+          "start": 379.73,
+          "end": 382.74
         },
         {
           "index": 3,
           "text": "And then, he stopped in less than two seconds!",
-          "start": 404.78,
-          "end": 406.69
-        },
-        {
-          "index": 4,
-          "text": "[R13]",
-          "start": 407.09,
-          "end": 407.79
+          "start": 383.14,
+          "end": 385.05
         }
       ]
     },
@@ -1478,33 +1340,27 @@
       "chapter": 4,
       "scene": "S41",
       "heading": false,
-      "text": "He had bruises, and for a while, he couldn't see. But he got better! And his work helped to put seat belts into cars. [R13]",
-      "start": 409.79,
-      "end": 417.77,
+      "text": "He had bruises, and for a while, he couldn't see. But he got better! And his work helped to put seat belts into cars.",
+      "start": 387.05,
+      "end": 393.93,
       "sentences": [
         {
           "index": 0,
           "text": "He had bruises, and for a while, he couldn't see.",
-          "start": 409.79,
-          "end": 412.13
+          "start": 387.05,
+          "end": 389.39
         },
         {
           "index": 1,
           "text": "But he got better!",
-          "start": 412.53,
-          "end": 413.2
+          "start": 389.79,
+          "end": 390.46
         },
         {
           "index": 2,
           "text": "And his work helped to put seat belts into cars.",
-          "start": 413.6,
-          "end": 415.87
-        },
-        {
-          "index": 3,
-          "text": "[R13]",
-          "start": 416.27,
-          "end": 416.97
+          "start": 390.86,
+          "end": 393.13
         }
       ]
     },
@@ -1514,26 +1370,26 @@
       "scene": "S42",
       "heading": false,
       "text": "A seat belt, a pile of snow, a glass roof, a slope. They all do the same job. They make the stop longer!",
-      "start": 418.97,
-      "end": 425.61,
+      "start": 395.13,
+      "end": 401.77,
       "sentences": [
         {
           "index": 0,
           "text": "A seat belt, a pile of snow, a glass roof, a slope.",
-          "start": 418.97,
-          "end": 421.85
+          "start": 395.13,
+          "end": 398.01
         },
         {
           "index": 1,
           "text": "They all do the same job.",
-          "start": 422.25,
-          "end": 423.38
+          "start": 398.41,
+          "end": 399.54
         },
         {
           "index": 2,
           "text": "They make the stop longer!",
-          "start": 423.78,
-          "end": 424.81
+          "start": 399.94,
+          "end": 400.97
         }
       ]
     },
@@ -1542,45 +1398,39 @@
       "chapter": 4,
       "scene": "S43",
       "heading": false,
-      "text": "Soldiers with parachutes train the same trick. They don't land stiff like a stick. They roll! Feet, leg, hip, back. One hard hit becomes five small ones. [R14]",
-      "start": 426.81,
-      "end": 437.88,
+      "text": "Soldiers with parachutes train the same trick. They don't land stiff like a stick. They roll! Feet, leg, hip, back. One hard hit becomes five small ones.",
+      "start": 402.97,
+      "end": 412.94,
       "sentences": [
         {
           "index": 0,
           "text": "Soldiers with parachutes train the same trick.",
-          "start": 426.81,
-          "end": 429.18
+          "start": 402.97,
+          "end": 405.34
         },
         {
           "index": 1,
           "text": "They don't land stiff like a stick.",
-          "start": 429.58,
-          "end": 430.89
+          "start": 405.74,
+          "end": 407.05
         },
         {
           "index": 2,
           "text": "They roll!",
-          "start": 431.29,
-          "end": 431.78
+          "start": 407.45,
+          "end": 407.94
         },
         {
           "index": 3,
           "text": "Feet, leg, hip, back.",
-          "start": 432.18,
-          "end": 433.56
+          "start": 408.34,
+          "end": 409.72
         },
         {
           "index": 4,
           "text": "One hard hit becomes five small ones.",
-          "start": 433.96,
-          "end": 435.98
-        },
-        {
-          "index": 5,
-          "text": "[R14]",
-          "start": 436.38,
-          "end": 437.08
+          "start": 410.12,
+          "end": 412.14
         }
       ]
     },
@@ -1590,20 +1440,20 @@
       "scene": "S44",
       "heading": false,
       "text": "So a long, soft stop can save you, even from the sky. But what happens when the stop is very, very short?",
-      "start": 439.08,
-      "end": 444.44,
+      "start": 414.14,
+      "end": 419.5,
       "sentences": [
         {
           "index": 0,
           "text": "So a long, soft stop can save you, even from the sky.",
-          "start": 439.08,
-          "end": 441.78
+          "start": 414.14,
+          "end": 416.84
         },
         {
           "index": 1,
           "text": "But what happens when the stop is very, very short?",
-          "start": 442.18,
-          "end": 444.44
+          "start": 417.24,
+          "end": 419.5
         }
       ]
     },
@@ -1613,20 +1463,20 @@
       "scene": "S45",
       "heading": false,
       "text": "Back to the living room. And Ollie trips again!",
-      "start": 449.84,
-      "end": 452.86,
+      "start": 424.9,
+      "end": 427.92,
       "sentences": [
         {
           "index": 0,
           "text": "Back to the living room.",
-          "start": 449.84,
-          "end": 450.74
+          "start": 424.9,
+          "end": 425.8
         },
         {
           "index": 1,
           "text": "And Ollie trips again!",
-          "start": 451.14,
-          "end": 452.06
+          "start": 426.2,
+          "end": 427.12
         }
       ]
     },
@@ -1636,26 +1486,26 @@
       "scene": "S46",
       "heading": false,
       "text": "It looks like nothing. But when you tip over like a tree, your head is the top of that tree. And the top moves the fastest!",
-      "start": 454.06,
-      "end": 460.69,
+      "start": 429.12,
+      "end": 435.75,
       "sentences": [
         {
           "index": 0,
           "text": "It looks like nothing.",
-          "start": 454.06,
-          "end": 454.92
+          "start": 429.12,
+          "end": 429.98
         },
         {
           "index": 1,
           "text": "But when you tip over like a tree, your head is the top of that tree.",
-          "start": 455.32,
-          "end": 458.22
+          "start": 430.38,
+          "end": 433.28
         },
         {
           "index": 2,
           "text": "And the top moves the fastest!",
-          "start": 458.62,
-          "end": 459.89
+          "start": 433.68,
+          "end": 434.95
         }
       ]
     },
@@ -1665,26 +1515,26 @@
       "scene": "S47",
       "heading": false,
       "text": "So his head hits the floor at about the speed of a bicycle. That's nothing, compared to falling from the sky. But now, think about the stop!",
-      "start": 461.89,
-      "end": 469.63,
+      "start": 436.95,
+      "end": 444.69,
       "sentences": [
         {
           "index": 0,
           "text": "So his head hits the floor at about the speed of a bicycle.",
-          "start": 461.89,
-          "end": 464.87
+          "start": 436.95,
+          "end": 439.93
         },
         {
           "index": 1,
           "text": "That's nothing, compared to falling from the sky.",
-          "start": 465.27,
-          "end": 467.28
+          "start": 440.33,
+          "end": 442.34
         },
         {
           "index": 2,
           "text": "But now, think about the stop!",
-          "start": 467.68,
-          "end": 468.83
+          "start": 442.74,
+          "end": 443.89
         }
       ]
     },
@@ -1694,32 +1544,32 @@
       "scene": "S48",
       "heading": false,
       "text": "A hard floor doesn't bend. It doesn't break. So the head stops in about the width of a fingertip! And that means a huge force, for a tiny moment.",
-      "start": 470.83,
-      "end": 479.08,
+      "start": 445.89,
+      "end": 454.14,
       "sentences": [
         {
           "index": 0,
           "text": "A hard floor doesn't bend.",
-          "start": 470.83,
-          "end": 472.04
+          "start": 445.89,
+          "end": 447.1
         },
         {
           "index": 1,
           "text": "It doesn't break.",
-          "start": 472.44,
-          "end": 473.18
+          "start": 447.5,
+          "end": 448.24
         },
         {
           "index": 2,
           "text": "So the head stops in about the width of a fingertip!",
-          "start": 473.58,
-          "end": 475.59
+          "start": 448.64,
+          "end": 450.65
         },
         {
           "index": 3,
           "text": "And that means a huge force, for a tiny moment.",
-          "start": 475.99,
-          "end": 478.28
+          "start": 451.05,
+          "end": 453.34
         }
       ]
     },
@@ -1729,14 +1579,14 @@
       "scene": "S49",
       "heading": false,
       "text": "So for his head, the living room floor can be a harder stop than a whole forest was for Nicholas!",
-      "start": 480.28,
-      "end": 485.31,
+      "start": 455.34,
+      "end": 460.37,
       "sentences": [
         {
           "index": 0,
           "text": "So for his head, the living room floor can be a harder stop than a whole forest was for Nicholas!",
-          "start": 480.28,
-          "end": 484.51
+          "start": 455.34,
+          "end": 459.57
         }
       ]
     },
@@ -1746,38 +1596,38 @@
       "scene": "S50",
       "heading": false,
       "text": "Of course, it isn't quite the same. A head is not a whole body, and a tiny moment is not a long one. But the lesson is true. It's not how far you fall. It's how suddenly you stop!",
-      "start": 486.51,
-      "end": 497.2,
+      "start": 461.57,
+      "end": 472.26,
       "sentences": [
         {
           "index": 0,
           "text": "Of course, it isn't quite the same.",
-          "start": 486.51,
-          "end": 488.14
+          "start": 461.57,
+          "end": 463.2
         },
         {
           "index": 1,
           "text": "A head is not a whole body, and a tiny moment is not a long one.",
-          "start": 488.54,
-          "end": 491.87
+          "start": 463.6,
+          "end": 466.93
         },
         {
           "index": 2,
           "text": "But the lesson is true.",
-          "start": 492.27,
-          "end": 493.37
+          "start": 467.33,
+          "end": 468.43
         },
         {
           "index": 3,
           "text": "It's not how far you fall.",
-          "start": 493.77,
-          "end": 494.89
+          "start": 468.83,
+          "end": 469.95
         },
         {
           "index": 4,
           "text": "It's how suddenly you stop!",
-          "start": 495.29,
-          "end": 496.4
+          "start": 470.35,
+          "end": 471.46
         }
       ]
     },
@@ -1786,33 +1636,27 @@
       "chapter": 5,
       "scene": "S51",
       "heading": false,
-      "text": "And you can see it in the numbers. After road accidents, falls are the biggest accidental killer in the world! And about seven in ten of the people who die are sixty or older. [R1]",
-      "start": 498.4,
-      "end": 508.15,
+      "text": "And you can see it in the numbers. After road accidents, falls are the biggest accidental killer in the world! And about seven in ten of the people who die are sixty or older.",
+      "start": 473.46,
+      "end": 482.36,
       "sentences": [
         {
           "index": 0,
           "text": "And you can see it in the numbers.",
-          "start": 498.4,
-          "end": 499.68
+          "start": 473.46,
+          "end": 474.74
         },
         {
           "index": 1,
           "text": "After road accidents, falls are the biggest accidental killer in the world!",
-          "start": 500.08,
-          "end": 503.65
+          "start": 475.14,
+          "end": 478.71
         },
         {
           "index": 2,
           "text": "And about seven in ten of the people who die are sixty or older.",
-          "start": 504.05,
-          "end": 507.3
-        },
-        {
-          "index": 3,
-          "text": "[R1]",
-          "start": 507.7,
-          "end": 508.15
+          "start": 479.11,
+          "end": 482.36
         }
       ]
     },
@@ -1822,32 +1666,32 @@
       "scene": "S52",
       "heading": false,
       "text": "But why are tiny falls so dangerous for older people? There are three reasons. And Ollie is going to help us. Hello, Grandpa Ollie!",
-      "start": 513.55,
-      "end": 521.57,
+      "start": 487.76,
+      "end": 495.78,
       "sentences": [
         {
           "index": 0,
           "text": "But why are tiny falls so dangerous for older people?",
-          "start": 513.55,
-          "end": 516.01
+          "start": 487.76,
+          "end": 490.22
         },
         {
           "index": 1,
           "text": "There are three reasons.",
-          "start": 516.41,
-          "end": 517.45
+          "start": 490.62,
+          "end": 491.66
         },
         {
           "index": 2,
           "text": "And Ollie is going to help us.",
-          "start": 517.85,
-          "end": 519.26
+          "start": 492.06,
+          "end": 493.47
         },
         {
           "index": 3,
           "text": "Hello, Grandpa Ollie!",
-          "start": 519.66,
-          "end": 520.77
+          "start": 493.87,
+          "end": 494.98
         }
       ]
     },
@@ -1856,45 +1700,39 @@
       "chapter": 6,
       "scene": "S53",
       "heading": false,
-      "text": "Reason one is the head. A hard knock can tear a tiny blood vessel, inside the skull. And here's the scary part. At first, you can feel completely fine! You talk, you walk, and you make jokes. [R16]",
-      "start": 522.77,
-      "end": 535.24,
+      "text": "Reason one is the head. A hard knock can tear a tiny blood vessel, inside the skull. And here's the scary part. At first, you can feel completely fine! You talk, you walk, and you make jokes.",
+      "start": 496.98,
+      "end": 508.34,
       "sentences": [
         {
           "index": 0,
           "text": "Reason one is the head.",
-          "start": 522.77,
-          "end": 523.91
+          "start": 496.98,
+          "end": 498.12
         },
         {
           "index": 1,
           "text": "A hard knock can tear a tiny blood vessel, inside the skull.",
-          "start": 524.31,
-          "end": 527.25
+          "start": 498.52,
+          "end": 501.46
         },
         {
           "index": 2,
           "text": "And here's the scary part.",
-          "start": 527.65,
-          "end": 528.75
+          "start": 501.86,
+          "end": 502.96
         },
         {
           "index": 3,
           "text": "At first, you can feel completely fine!",
-          "start": 529.15,
-          "end": 530.96
+          "start": 503.36,
+          "end": 505.17
         },
         {
           "index": 4,
           "text": "You talk, you walk, and you make jokes.",
-          "start": 531.36,
-          "end": 533.33
-        },
-        {
-          "index": 5,
-          "text": "[R16]",
-          "start": 533.73,
-          "end": 534.44
+          "start": 505.57,
+          "end": 507.54
         }
       ]
     },
@@ -1903,27 +1741,21 @@
       "chapter": 6,
       "scene": "S54",
       "heading": false,
-      "text": "But inside, blood is slowly collecting, and pressing on the brain. And hours later, you collapse. [R16]",
-      "start": 536.44,
-      "end": 543.4,
+      "text": "But inside, blood is slowly collecting, and pressing on the brain. And hours later, you collapse.",
+      "start": 509.54,
+      "end": 515.39,
       "sentences": [
         {
           "index": 0,
           "text": "But inside, blood is slowly collecting, and pressing on the brain.",
-          "start": 536.44,
-          "end": 539.62
+          "start": 509.54,
+          "end": 512.72
         },
         {
           "index": 1,
           "text": "And hours later, you collapse.",
-          "start": 540.02,
-          "end": 541.49
-        },
-        {
-          "index": 2,
-          "text": "[R16]",
-          "start": 541.89,
-          "end": 542.6
+          "start": 513.12,
+          "end": 514.59
         }
       ]
     },
@@ -1932,33 +1764,27 @@
       "chapter": 6,
       "scene": "S55",
       "heading": false,
-      "text": "But if doctors find it quickly, most people get better! So after a knock on the head, a bad headache, or confusion, or feeling very sleepy means one thing. Get help, right away! [R16]",
-      "start": 544.6,
-      "end": 555.52,
+      "text": "But if doctors find it quickly, most people get better! So after a knock on the head, a bad headache, or confusion, or feeling very sleepy means one thing. Get help, right away!",
+      "start": 516.59,
+      "end": 526.4,
       "sentences": [
         {
           "index": 0,
           "text": "But if doctors find it quickly, most people get better!",
-          "start": 544.6,
-          "end": 546.93
+          "start": 516.59,
+          "end": 518.92
         },
         {
           "index": 1,
           "text": "So after a knock on the head, a bad headache, or confusion, or feeling very sleepy means one thing.",
-          "start": 547.33,
-          "end": 552.41
+          "start": 519.32,
+          "end": 524.4
         },
         {
           "index": 2,
           "text": "Get help, right away!",
-          "start": 552.81,
-          "end": 553.61
-        },
-        {
-          "index": 3,
-          "text": "[R16]",
-          "start": 554.01,
-          "end": 554.72
+          "start": 524.8,
+          "end": 525.6
         }
       ]
     },
@@ -1967,33 +1793,27 @@
       "chapter": 6,
       "scene": "S56",
       "heading": false,
-      "text": "And as we get older, the brain shrinks a little. So there's more room for it to move, and for blood to collect. And many older people take medicine that makes them bleed more easily. [R18] [R19]",
-      "start": 556.72,
-      "end": 568.4,
+      "text": "And as we get older, the brain shrinks a little. So there's more room for it to move, and for blood to collect. And many older people take medicine that makes them bleed more easily.",
+      "start": 527.6,
+      "end": 537.24,
       "sentences": [
         {
           "index": 0,
           "text": "And as we get older, the brain shrinks a little.",
-          "start": 556.72,
-          "end": 558.89
+          "start": 527.6,
+          "end": 529.77
         },
         {
           "index": 1,
           "text": "So there's more room for it to move, and for blood to collect.",
-          "start": 559.29,
-          "end": 561.89
+          "start": 530.17,
+          "end": 532.77
         },
         {
           "index": 2,
           "text": "And many older people take medicine that makes them bleed more easily.",
-          "start": 562.29,
-          "end": 565.56
-        },
-        {
-          "index": 3,
-          "text": "[R18] [R19]",
-          "start": 565.96,
-          "end": 567.6
+          "start": 533.17,
+          "end": 536.44
         }
       ]
     },
@@ -2002,33 +1822,27 @@
       "chapter": 6,
       "scene": "S57",
       "heading": false,
-      "text": "Reason two is the bones. Over the years, bones can become thin and weak. And then, a fall that a child would laugh about can break a hip! [R26]",
-      "start": 569.6,
-      "end": 578.65,
+      "text": "Reason two is the bones. Over the years, bones can become thin and weak. And then, a fall that a child would laugh about can break a hip!",
+      "start": 538.44,
+      "end": 546.25,
       "sentences": [
         {
           "index": 0,
           "text": "Reason two is the bones.",
-          "start": 569.6,
-          "end": 571.07
+          "start": 538.44,
+          "end": 539.91
         },
         {
           "index": 1,
           "text": "Over the years, bones can become thin and weak.",
-          "start": 571.47,
-          "end": 573.77
+          "start": 540.31,
+          "end": 542.61
         },
         {
           "index": 2,
           "text": "And then, a fall that a child would laugh about can break a hip!",
-          "start": 574.17,
-          "end": 576.61
-        },
-        {
-          "index": 3,
-          "text": "[R26]",
-          "start": 577.01,
-          "end": 577.85
+          "start": 543.01,
+          "end": 545.45
         }
       ]
     },
@@ -2037,39 +1851,33 @@
       "chapter": 6,
       "scene": "S58",
       "heading": false,
-      "text": "And a broken hip is worse than it sounds. About one in five older people who break a hip die within a year. Often, it isn't the bone. It's the operation, and the long weeks in bed, on top of everything else. [R20] [R21] [R25]",
-      "start": 579.85,
-      "end": 594.08,
+      "text": "And a broken hip is worse than it sounds. About one in five older people who break a hip die within a year. Often, it isn't the bone. It's the operation, and the long weeks in bed, on top of everything else.",
+      "start": 547.45,
+      "end": 559.13,
       "sentences": [
         {
           "index": 0,
           "text": "And a broken hip is worse than it sounds.",
-          "start": 579.85,
-          "end": 581.72
+          "start": 547.45,
+          "end": 549.32
         },
         {
           "index": 1,
           "text": "About one in five older people who break a hip die within a year.",
-          "start": 582.12,
-          "end": 585.4
+          "start": 549.72,
+          "end": 553.0
         },
         {
           "index": 2,
           "text": "Often, it isn't the bone.",
-          "start": 585.8,
-          "end": 587.0
+          "start": 553.4,
+          "end": 554.6
         },
         {
           "index": 3,
           "text": "It's the operation, and the long weeks in bed, on top of everything else.",
-          "start": 587.4,
-          "end": 590.73
-        },
-        {
-          "index": 4,
-          "text": "[R20] [R21] [R25]",
-          "start": 591.13,
-          "end": 593.28
+          "start": 555.0,
+          "end": 558.33
         }
       ]
     },
@@ -2078,39 +1886,33 @@
       "chapter": 6,
       "scene": "S59",
       "heading": false,
-      "text": "And reason three? Falling simply gets easier! Weaker legs, worse eyes, and pills that make you dizzy. And more falls means more chances to land badly. [R27]",
-      "start": 595.28,
-      "end": 605.55,
+      "text": "And reason three? Falling simply gets easier! Weaker legs, worse eyes, and pills that make you dizzy. And more falls means more chances to land badly.",
+      "start": 560.33,
+      "end": 569.4,
       "sentences": [
         {
           "index": 0,
           "text": "And reason three?",
-          "start": 595.28,
-          "end": 596.04
+          "start": 560.33,
+          "end": 561.09
         },
         {
           "index": 1,
           "text": "Falling simply gets easier!",
-          "start": 596.44,
-          "end": 597.68
+          "start": 561.49,
+          "end": 562.73
         },
         {
           "index": 2,
           "text": "Weaker legs, worse eyes, and pills that make you dizzy.",
-          "start": 598.08,
-          "end": 600.72
+          "start": 563.13,
+          "end": 565.77
         },
         {
           "index": 3,
           "text": "And more falls means more chances to land badly.",
-          "start": 601.12,
-          "end": 603.55
-        },
-        {
-          "index": 4,
-          "text": "[R27]",
-          "start": 603.95,
-          "end": 604.75
+          "start": 566.17,
+          "end": 568.6
         }
       ]
     },
@@ -2120,26 +1922,26 @@
       "scene": "S60",
       "heading": false,
       "text": "So, mystery solved! The people who fell from the sky had a long stop. And Grandpa Ollie had a very short one.",
-      "start": 606.75,
-      "end": 612.71,
+      "start": 570.6,
+      "end": 576.56,
       "sentences": [
         {
           "index": 0,
           "text": "So, mystery solved!",
-          "start": 606.75,
-          "end": 607.8
+          "start": 570.6,
+          "end": 571.65
         },
         {
           "index": 1,
           "text": "The people who fell from the sky had a long stop.",
-          "start": 608.2,
-          "end": 610.34
+          "start": 572.05,
+          "end": 574.19
         },
         {
           "index": 2,
           "text": "And Grandpa Ollie had a very short one.",
-          "start": 610.74,
-          "end": 612.71
+          "start": 574.59,
+          "end": 576.56
         }
       ]
     },
@@ -2149,32 +1951,32 @@
       "scene": "S61",
       "heading": false,
       "text": "And that means we're scared of the wrong falls! A fall from a plane is on every news channel. A fall in the bathroom isn't. So we fear the sky, and we trust the floor.",
-      "start": 618.11,
-      "end": 627.5,
+      "start": 581.96,
+      "end": 591.35,
       "sentences": [
         {
           "index": 0,
           "text": "And that means we're scared of the wrong falls!",
-          "start": 618.11,
-          "end": 619.77
+          "start": 581.96,
+          "end": 583.62
         },
         {
           "index": 1,
           "text": "A fall from a plane is on every news channel.",
-          "start": 620.17,
-          "end": 622.47
+          "start": 584.02,
+          "end": 586.32
         },
         {
           "index": 2,
           "text": "A fall in the bathroom isn't.",
-          "start": 622.87,
-          "end": 624.24
+          "start": 586.72,
+          "end": 588.09
         },
         {
           "index": 3,
           "text": "So we fear the sky, and we trust the floor.",
-          "start": 624.64,
-          "end": 626.7
+          "start": 588.49,
+          "end": 590.55
         }
       ]
     },
@@ -2183,33 +1985,27 @@
       "chapter": 7,
       "scene": "S62",
       "heading": false,
-      "text": "But here's the good news. Many of those little falls never have to happen! And the tricks are wonderfully boring. [R22]",
-      "start": 628.7,
-      "end": 635.88,
+      "text": "But here's the good news. Many of those little falls never have to happen! And the tricks are wonderfully boring.",
+      "start": 592.55,
+      "end": 598.6,
       "sentences": [
         {
           "index": 0,
           "text": "But here's the good news.",
-          "start": 628.7,
-          "end": 629.75
+          "start": 592.55,
+          "end": 593.6
         },
         {
           "index": 1,
           "text": "Many of those little falls never have to happen!",
-          "start": 630.15,
-          "end": 632.01
+          "start": 594.0,
+          "end": 595.86
         },
         {
           "index": 2,
           "text": "And the tricks are wonderfully boring.",
-          "start": 632.41,
-          "end": 633.95
-        },
-        {
-          "index": 3,
-          "text": "[R22]",
-          "start": 634.35,
-          "end": 635.08
+          "start": 596.26,
+          "end": 597.8
         }
       ]
     },
@@ -2218,39 +2014,33 @@
       "chapter": 7,
       "scene": "S63",
       "heading": false,
-      "text": "Train your legs and your balance. Tai chi is great for that! Get your eyes checked. Ask a doctor about pills that make you dizzy. [R22]",
-      "start": 637.08,
-      "end": 645.76,
+      "text": "Train your legs and your balance. Tai chi is great for that! Get your eyes checked. Ask a doctor about pills that make you dizzy.",
+      "start": 599.8,
+      "end": 607.35,
       "sentences": [
         {
           "index": 0,
           "text": "Train your legs and your balance.",
-          "start": 637.08,
-          "end": 638.53
+          "start": 599.8,
+          "end": 601.25
         },
         {
           "index": 1,
           "text": "Tai chi is great for that!",
-          "start": 638.93,
-          "end": 640.03
+          "start": 601.65,
+          "end": 602.75
         },
         {
           "index": 2,
           "text": "Get your eyes checked.",
-          "start": 640.43,
-          "end": 641.25
+          "start": 603.15,
+          "end": 603.97
         },
         {
           "index": 3,
           "text": "Ask a doctor about pills that make you dizzy.",
-          "start": 641.65,
-          "end": 643.83
-        },
-        {
-          "index": 4,
-          "text": "[R22]",
-          "start": 644.23,
-          "end": 644.96
+          "start": 604.37,
+          "end": 606.55
         }
       ]
     },
@@ -2259,39 +2049,33 @@
       "chapter": 7,
       "scene": "S64",
       "heading": false,
-      "text": "And at home, get rid of loose rugs! Put a handle in the shower. Put rails on the stairs. And turn on the lights! [R22]",
-      "start": 646.96,
-      "end": 655.03,
+      "text": "And at home, get rid of loose rugs! Put a handle in the shower. Put rails on the stairs. And turn on the lights!",
+      "start": 608.55,
+      "end": 615.49,
       "sentences": [
         {
           "index": 0,
           "text": "And at home, get rid of loose rugs!",
-          "start": 646.96,
-          "end": 648.58
+          "start": 608.55,
+          "end": 610.17
         },
         {
           "index": 1,
           "text": "Put a handle in the shower.",
-          "start": 648.98,
-          "end": 650.14
+          "start": 610.57,
+          "end": 611.73
         },
         {
           "index": 2,
           "text": "Put rails on the stairs.",
-          "start": 650.54,
-          "end": 651.77
+          "start": 612.13,
+          "end": 613.36
         },
         {
           "index": 3,
           "text": "And turn on the lights!",
-          "start": 652.17,
-          "end": 653.1
-        },
-        {
-          "index": 4,
-          "text": "[R22]",
-          "start": 653.5,
-          "end": 654.23
+          "start": 613.76,
+          "end": 614.69
         }
       ]
     },
@@ -2301,20 +2085,20 @@
       "scene": "S65",
       "heading": false,
       "text": "Nobody will ever make a movie about a handle in a shower. But we think those handles have saved more lives than all the miracle landings in history!",
-      "start": 656.23,
-      "end": 663.12,
+      "start": 616.69,
+      "end": 623.58,
       "sentences": [
         {
           "index": 0,
           "text": "Nobody will ever make a movie about a handle in a shower.",
-          "start": 656.23,
-          "end": 658.87
+          "start": 616.69,
+          "end": 619.33
         },
         {
           "index": 1,
           "text": "But we think those handles have saved more lives than all the miracle landings in history!",
-          "start": 659.27,
-          "end": 663.12
+          "start": 619.73,
+          "end": 623.58
         }
       ]
     },
@@ -2324,26 +2108,26 @@
       "scene": "S66",
       "heading": false,
       "text": "So, can you survive the worst fall? Very, very rarely, yes! If something gives you a long, soft stop.",
-      "start": 668.52,
-      "end": 675.08,
+      "start": 628.98,
+      "end": 635.54,
       "sentences": [
         {
           "index": 0,
           "text": "So, can you survive the worst fall?",
-          "start": 668.52,
-          "end": 670.25
+          "start": 628.98,
+          "end": 630.71
         },
         {
           "index": 1,
           "text": "Very, very rarely, yes!",
-          "start": 670.65,
-          "end": 672.03
+          "start": 631.11,
+          "end": 632.49
         },
         {
           "index": 2,
           "text": "If something gives you a long, soft stop.",
-          "start": 672.43,
-          "end": 674.28
+          "start": 632.89,
+          "end": 634.74
         }
       ]
     },
@@ -2353,26 +2137,26 @@
       "scene": "S67",
       "heading": false,
       "text": "And can a tiny fall kill you? Sadly, yes. Because the floor gives you no room at all.",
-      "start": 676.28,
-      "end": 681.7,
+      "start": 636.74,
+      "end": 642.16,
       "sentences": [
         {
           "index": 0,
           "text": "And can a tiny fall kill you?",
-          "start": 676.28,
-          "end": 677.57
+          "start": 636.74,
+          "end": 638.03
         },
         {
           "index": 1,
           "text": "Sadly, yes.",
-          "start": 677.97,
-          "end": 678.86
+          "start": 638.43,
+          "end": 639.32
         },
         {
           "index": 2,
           "text": "Because the floor gives you no room at all.",
-          "start": 679.26,
-          "end": 680.9
+          "start": 639.72,
+          "end": 641.36
         }
       ]
     },
@@ -2382,26 +2166,26 @@
       "scene": "S68",
       "heading": false,
       "text": "So call your grandparents this week! Tell them you love them. And then, ask them about that rug.",
-      "start": 682.9,
-      "end": 688.32,
+      "start": 643.36,
+      "end": 648.78,
       "sentences": [
         {
           "index": 0,
           "text": "So call your grandparents this week!",
-          "start": 682.9,
-          "end": 684.46
+          "start": 643.36,
+          "end": 644.92
         },
         {
           "index": 1,
           "text": "Tell them you love them.",
-          "start": 684.86,
-          "end": 685.62
+          "start": 645.32,
+          "end": 646.08
         },
         {
           "index": 2,
           "text": "And then, ask them about that rug.",
-          "start": 686.02,
-          "end": 687.52
+          "start": 646.48,
+          "end": 647.98
         }
       ]
     },
@@ -2411,26 +2195,26 @@
       "scene": "S69",
       "heading": false,
       "text": "There are more big questions waiting for you in the other videos on this channel. Subscribe so you don't miss the next one! And keep asking the big questions.",
-      "start": 689.52,
-      "end": 697.12,
+      "start": 649.98,
+      "end": 657.58,
       "sentences": [
         {
           "index": 0,
           "text": "There are more big questions waiting for you in the other videos on this channel.",
-          "start": 689.52,
-          "end": 692.95
+          "start": 649.98,
+          "end": 653.41
         },
         {
           "index": 1,
           "text": "Subscribe so you don't miss the next one!",
-          "start": 693.35,
-          "end": 695.12
+          "start": 653.81,
+          "end": 655.58
         },
         {
           "index": 2,
           "text": "And keep asking the big questions.",
-          "start": 695.52,
-          "end": 697.12
+          "start": 655.98,
+          "end": 657.58
         }
       ]
     }

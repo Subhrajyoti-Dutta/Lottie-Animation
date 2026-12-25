@@ -1,5 +1,26 @@
 [
-  {"scene": "S40", "p": 0.92, "title": "YOUR CITY?", "sub": "If Yellowstone erupted", "color": "lemon", "titleY": 160},
-  {"scene": "S02", "p": 0.9, "title": "IS IT WAKING UP?", "color": "lemon", "titleY": 160},
-  {"scene": "S38", "p": 0.85, "title": "HOW BAD, REALLY?", "color": "flamingo", "titleY": 160}
+ {
+  "scene": "S24",
+  "p": 0.4,
+  "title": "It's Breathing...",
+  "sub": "Is Yellowstone waking up?",
+  "color": "lemon",
+  "titleY": 170
+ },
+ {
+  "scene": "S40",
+  "p": 0.92,
+  "title": "If Yellowstone Erupted",
+  "sub": "How bad would it be?",
+  "color": "lemon",
+  "titleY": 860
+ },
+ {
+  "scene": "S66",
+  "p": 0.35,
+  "title": "Overdue? No!",
+  "sub": "",
+  "color": "flamingo",
+  "titleY": 170
+ }
 ]

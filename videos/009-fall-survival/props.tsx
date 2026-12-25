@@ -7,6 +7,7 @@
 // lt = seconds since the element appeared, sceneSec = scene length in seconds. Drawn centred on (0, 0).
 import React from 'react';
 import './places';
+import '../../shared/engine/skies';
 import { registerElement } from '../../shared/engine/registry';
 import { kf, step } from '../../shared/engine/kf';
 import { C, col } from '../../shared/brand/palette';

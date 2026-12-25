@@ -1,8 +1,6 @@
 # 009 Upload kit
 
-Timestamps below come from the cloud draft narration (2026-12-21, 18:24). The `final` job re-times the
-narration; re-read `narration/timing.json` after it and update the chapter times if they moved
-(`python3 -c` snippet at the bottom).
+The chapter times are written by `tools/qa/upload_chapters.py 009` from the recorded narration.
 
 ## Title options (pick: 1)
 
@@ -23,14 +21,15 @@ Real people in this video are played by our cast, with name tags. Numbers marked
 This video is for general education and is not medical advice. A bad headache, sleepiness or confusion after a knock to the head is an emergency: get medical help.
 
 Chapters
-0:00 Hook
-1:16 Falling Has a Speed Limit
-4:01 The People Who Fell From the Sky
-8:41 It's Not the Fall, It's the Stop
-11:15 The Tiny Fall
-13:41 Why Tiny Falls Are So Dangerous
-16:40 The Danger We Don't See
-17:41 Outro
+0:00 The Woman Who Fell From the Sky
+0:52 Falling Has a Speed Limit
+2:47 The Trees and the Snow
+3:34 The Glass Roof and the Jungle
+5:20 It's the Stop, Not the Fall
+6:59 The Tiny Fall
+8:02 Three Reasons
+9:36 The Falls We Don't Fear
+10:23 The Long Stop and the Short Stop
 
 Sources
 - WHO, Falls fact sheet: https://www.who.int/news-room/fact-sheets/detail/falls
@@ -82,13 +81,5 @@ falls, physics of falling, terminal velocity, Vesna Vulovic, Juliane Koepcke, Ni
 - [ ] Made for kids: No (falls, deaths and injuries are discussed)
 - [ ] Altered or synthetic content: Yes for the synthetic narration voice, if YouTube asks about realistic synthetic media; the animation is clearly animated
 - [ ] Paid promotion: No
-- [ ] End screen: link to video 010 (Yellowstone) when it is live, plus subscribe
+- [ ] End screen: two videos on the right, subscribe button on the left
 - [ ] Re-check before publishing: WHO fall deaths figure (fact sheet is updated from time to time) and the CDC 2023 figure
-
-## Re-reading chapter times after the final narration
-
-```
-python3 -c "import json;t=json.load(open('videos/009-fall-survival/narration/timing.json'));P=t['paragraphs'];pc=None
-for i,p in enumerate(P):
-  if p['chapter']!=pc: s=0 if i==0 else P[i-1]['end'];print('%d:%02d'%(s//60,s%60), t['chapters'][p['chapter']]['title'].split('. ',1)[1]);pc=p['chapter']"
-```

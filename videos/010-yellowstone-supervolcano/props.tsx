@@ -3,6 +3,8 @@
 // scene data land the action on the narrator's words.
 import React from 'react';
 import './places';
+import '../009-fall-survival/props';
+import '../../shared/engine/skies';
 import { registerElement } from '../../shared/engine/registry';
 import { kf, step } from '../../shared/engine/kf';
 import { C, col } from '../../shared/brand/palette';
@@ -288,6 +290,7 @@ export const CITIES: Record<string, [number, number]> = {
   yellowstone: [-300, -150], billings: [-200, -190], casper: [-200, -60], minneapolis: [80, -170], desmoines: [90, -40],
   seattle: [-640, -280], portland: [-650, -200], california: [-620, 40], newyork: [560, -120], washington: [520, -30], denver: [-180, 20],
 };
+const LAND = '#5FA56C';
 /** US map. ash 0..1 = bull's-eye of ash around Yellowstone; pins = keyframed list of city keys shown; zone = flow zone 0..1. */
 registerElement('x010_usmap', (el, p, t, lt) => {
   const s = el.s ?? 1;
@@ -299,10 +302,10 @@ registerElement('x010_usmap', (el, p, t, lt) => {
   return S(
     <g transform={`scale(${s})`} opacity={1}>
       <defs><clipPath id="clip010us"><path d={US} /></clipPath></defs>
-      <path d={US} fill={C.grid} stroke={C.paper} strokeWidth={4} strokeOpacity={0.5} />
+      <path d={US} fill={LAND} stroke={C.paper} strokeWidth={4} strokeOpacity={0.5} />
       <g clipPath="url(#clip010us)">
         {ash > 0 && [1600, 1200, 850, 560, 320, 160].map((R, i) => (
-          <circle key={i} cx={yx} cy={yy} r={R * ash} fill={mix(C.grid, C.paper, 0.12 + i * 0.13)} opacity={0.9} />
+          <circle key={i} cx={yx} cy={yy} r={R * ash} fill={['#E4E1EC', '#C9C4D6', '#A8A2BC', '#857E9E', '#625B7E', '#443D60'][i]} stroke={C.paper} strokeWidth={5} />
         ))}
         {plains > 0 && <path d="M-360,-300 L80,-300 L100,120 L-380,120 Z" fill={ASH} opacity={0.55 * plains} />}
       </g>
@@ -522,7 +525,7 @@ registerElement('x010_layers', (el, p, t, lt) => {
   const w = el.w ?? 900;
   const cols = [mix(ASH, C.paper, 0.4), ASH, mix(ASH, C.deep, 0.35), mix(ASH, C.paper, 0.2), mix(ASH, C.deep, 0.5)];
   const icon = (k: number, x: number, y: number, o: number) => (
-    <g key={'i' + k} transform={`translate(${x},${y})`} opacity={o}>
+    <g key={'i' + k} transform={`translate(${x},${y + 5 * Math.sin(t * 1.6 + k * 2)}) scale(2.7)`} opacity={o}>
       {k === 0 && <path d="M0,-22 C12,-6 14,6 0,14 C-14,6 -12,-6 0,-22 Z" fill={WATER} />}
       {k === 1 && [0, 60, 120].map((a) => <line key={a} x1={-18} y1={0} x2={18} y2={0} stroke={C.paper} strokeWidth={5} strokeLinecap="round" transform={`rotate(${a})`} />)}
       {k === 2 && <circle r={14} fill={C.paper} />}

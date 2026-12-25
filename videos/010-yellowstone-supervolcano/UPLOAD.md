@@ -1,7 +1,7 @@
 # Upload kit, video 010: What If Yellowstone Erupted Tomorrow?
 
-Status: ready except the chapter times. The times below come from the cloud draft narration; replace them
-with the times in the `final` report (release narration) before publishing. Everything else is final.
+Status: script, voice and scenes of the simpler version (December 2026). The chapter times are written by
+`tools/qa/upload_chapters.py 010` from the recorded narration.
 
 ## Title (pick in bold; decision made without the user, see review-notes.md)
 
@@ -13,35 +13,33 @@ with the times in the `final` report (release narration) before publishing. Ever
 
 ## Thumbnails
 
-`thumbs.json` (rendered by the `thumbs` queue job): 1 "YOUR CITY?" on the ash bull's-eye with Kiki,
-2 "IS IT WAKING UP?" on the cutaway with the glowing magma, 3 "HOW BAD, REALLY?" on the umbrella cloud.
-Pick 1 for launch; test 2 if the click rate is low.
+`thumbs.json`: 1 "It's Breathing..." on the cut-open earth with the sleeping rock sponge, 2 "If Yellowstone
+Erupted" on the umbrella cloud, 3 "Overdue? No!". Pick 1 for launch; test 2 if the click rate is low.
 
 ## Description (paste as is, then fix the chapter times)
 
-    Is Yellowstone really "overdue"? And if the supervolcano did erupt, how bad would it be for the
-    people next door, for your city, and for the whole planet? We go behind the question with the
-    latest science: the 2025 map of the "breathing" magma cap, the USGS ash model city by city, the
-    2024 study that shrank the cooling estimate, and the steam blasts that are the real danger today.
+    Is Yellowstone really about to blow? And if the supervolcano did erupt, would it be the end of us?
+    We look under the park with the newest science: a sponge of hot rock that slowly breathes, three
+    famous myths, what the ash and the cold years would do, and the danger that is much closer: steam!
 
     Chapters
-    0:00 Hook
-    1:08 A volcano you can drive through
-    2:46 The three giant eruptions
-    4:29 What's really down there
-    5:54 Three myths
-    8:12 What if it woke up?
-    9:32 The flows and the ash
-    12:08 The cold years
-    14:15 Is it the end of humanity?
-    15:27 What's actually coming
-    17:22 Could we switch it off?
-    18:22 Outro
+    0:00 The Thing Under Her Feet
+    0:41 The Volcano You Can't See
+    1:45 Three Giant Eruptions
+    2:43 What Is Really Down There
+    3:49 Three Myths
+    5:08 What If It Woke Up?
+    6:00 The Ash
+    7:16 The Cold Years
+    8:29 Is It the End of Us?
+    9:17 What Is Really Coming
+    10:23 Can We Switch It Off?
+    10:53 Asleep, and Breathing
 
     Notes on our choices
     - Numbers marked "estimate" on screen are estimates from the cited studies, not certainties.
-    - The cooling figure (about 1.5 °C) is the latest estimate (McGraw et al. 2024), not the final word.
-    - Real scientists are shown as our cartoon cast wearing name tags; no portraits are used.
+    - How cold it would get is the latest estimate (McGraw et al. 2024), not the final word.
+    - Our cartoon cast plays the visitors, the ranger and the scientists; no portraits are used.
 
     Sources
     - USGS Yellowstone Volcano Observatory, Questions about supervolcanoes:
@@ -79,10 +77,6 @@ Pick 1 for launch; test 2 if the click rate is low.
     - USGS Yellowstone monthly update, October 1, 2026: https://volcanoes.usgs.gov/hans2/volcano/wy1
     - Full list with what each source supports: sources.md in the project files.
 
-    Image credits
-    - Debris on the Biscuit Basin boardwalk after the 23 July 2024 hydrothermal explosion: National
-      Park Service photo, public domain. Cropped and resized. The NPS and USGS do not endorse this channel.
-      https://www.usgs.gov/media/images/yellowstone-national-park-staff-after-biscuit-basin-hydrothermal-explosion-july-2024
 
     Music and sound: original, made for this channel. Narration: synthetic voice.
 
@@ -106,6 +100,6 @@ subtitles). Language: English.
 - [ ] Altered or synthetic content: check YouTube's current rule for the synthetic narrator voice;
       the video is animated and shows no realistic people.
 - [ ] Thumbnail: thumbnail 1; subtitle off.
-- [ ] End screen: link video 011 (The year 536) when it is live, plus a subscribe element.
+- [ ] End screen: two videos on the right, subscribe button on the left.
 - [ ] Before publishing, re-check two fast-moving facts: the current USGS alert level (S29) and any new
       Biscuit Basin explosion after September 2026.
