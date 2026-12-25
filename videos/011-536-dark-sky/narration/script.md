@@ -2,259 +2,233 @@
 
 ---
 
-## 1. Hook
+## 1. The Broken Sun
 
 [scene S01]
-Meet Ollie. He steps outside into a perfectly normal morning. Except for one thing.
+Ollie steps outside. It's a perfectly normal morning! Except for one thing.
 
 [scene S02]
-The Sun is up, but it looks wrong. It's pale and bluish. Ollie can stare straight at it, like it's the Moon. And at noon, his shadow is so faint he can barely see it.
+The Sun looks wrong. It's pale, and a little bit blue. He can stare right at it, as if it were the Moon!
 
 [scene S03]
-Weird clouds, he thinks. It'll be gone tomorrow. It isn't. Not tomorrow, not next month. It stays like this for about a year.
+Strange clouds, he thinks. It'll be gone tomorrow. But it isn't. Not tomorrow. Not next month. It stays like this for about a year!
 
 [scene S04]
-This really happened. The year was 536. Writers in Italy and in the Eastern Roman Empire described a Sun that had lost its brightness. In China, snow was reported in summer. And in Ireland, the record for that year is just three words: "failure of bread."
+This really happened. The year was 536. Italy saw a Sun with no strength. China had snow in summer. And in Ireland, they wrote down just three words: failure of bread.
 
 [scene S05]
-One Harvard historian, Michael McCormick, put it like this: "It was the beginning of one of the worst periods to be alive, if not the worst year."
+One historian at Harvard says it was the start of one of the worst times ever to be alive.
 
 [scene S06]
-For most of the last fifteen centuries, nobody could explain it, and part of the case is still open. So let's be detectives, and follow the clues: old letters, ancient trees, and ice that has kept a secret for almost fifteen hundred years.
+And for almost fifteen hundred years, nobody knew why! So today, we're detectives. We have old letters, ancient trees, and ice that kept a secret. Let's go!
 
 ## 2. The Witnesses
 
 [scene S07]
-Every good detective starts with the witnesses: the people who were actually there.
+Every good detective starts with the witnesses. Who was actually there?
 
 [scene S08]
-Meet Reggie. Today, Reggie is playing Procopius, a historian who travelled with the army of the Eastern Roman Empire, the half of the Roman world still standing, ruled from Constantinople.
+Meet Reggie. Today he's playing Procopius, a writer who travelled with the army of the Eastern Roman Empire.
 
 [scene S09]
-Procopius wrote about the tenth year of Emperor Justinian's reign, which works out to 536. This is what he saw.
+And this is what he saw. The Sun gave its light without brightness, like the Moon, for the whole year!
 
 [scene S10]
-"The sun gave forth its light without brightness, like the moon, during this whole year." It looked, he said, like the Sun in an eclipse.
+And then it gets darker. From that moment, he says, people were never free from war, or disease, or death. It sounds like a movie trailer!
 
 [scene S11]
-Then he adds a line that sounds like a movie trailer. From that moment on, people were "free neither from war nor pestilence nor any other thing leading to death."
+But maybe he was exaggerating. So we need a second witness. Bo is playing Cassiodorus, a top official in Italy.
 
 [scene S12]
-Now, historians can exaggerate. So let's find a second witness, somewhere else. Meet Bo. Bo is playing Cassiodorus, a top Roman official who helped run the kingdom of the Goths in Italy.
+He describes a weak, bluish Sun too. And something really creepy. At midday, people had no shadows!
 
 [scene S13]
-In a letter, Cassiodorus describes a weak, bluish Sun. At midday, people's bodies cast no shadows. And he sums up the year like this: "a winter without storms, a spring without mildness, and a summer without heat."
+He says the winter had no storms, the spring was never mild, and the summer had no heat. The frost came right at harvest time!
 
 [scene S14]
-Frost came at harvest time, so Cassiodorus ordered the stored food to be used. Two witnesses, two places, the same strange Sun.
+Now let's go much further away. In China, the records talk about frost, hail and hunger. One of them even says yellow dust fell from the sky, like ash!
 
 [scene S15]
-Now go much further away. In China, official histories for 536 record frost, hail and famine, and one even describes yellow dust, like ash, falling from the sky.
+Italy. Constantinople. Ireland. China. Thousands of kilometres apart, and all of them say the same year went wrong. That's not one dramatic writer. That's a pattern!
+
+## 3. Dim, Not Dark
 
 [scene S16]
-In Ireland, the old yearly chronicles record "a failure of bread" for 536. Another one says the bread kept failing until 539.
+But careful! The internet loves to say the whole world went pitch black for eighteen months. Tess has something to say about that.
 
 [scene S17]
-And centuries later, a Syrian church leader called Michael the Syrian wrote that the Sun was dim for about eighteen months, shining for only a few hours a day, and that the fruit never ripened.
+No, it didn't! There was still day, and there was still night. The Sun was just dim, as if someone had pulled a thin curtain in front of it.
 
 [scene S18]
-Italy, Constantinople, Ireland and China, thousands of kilometres apart, all describing the same year going wrong. That's not one dramatic writer. That's a pattern.
-
-## 3. Dimmed, Not Dark
+Think of a day with heavy wildfire smoke. Now imagine that the smoke doesn't blow away!
 
 [scene S19]
-But let's be careful. The internet loves to say that "the sky went completely dark for eighteen months." Tess has something to say about that.
+And the eighteen months? That number was written down centuries later. The people who were there say about a year.
 
 [scene S20]
-The Sun did not switch off. Daylight still happened. What the witnesses describe is a Sun that was dimmed: pale, bluish, and weak enough to look at, like seeing it through a thin veil.
-
-[scene S21]
-Think of a day with heavy wildfire smoke, except the smoke doesn't blow away.
-
-[scene S22]
-And the eighteen months? Procopius, who was there, says "this whole year." The eighteen months comes from a chronicle written centuries later. The honest answer is somewhere between about a year and a year and a half.
-
-[scene S23]
-So, not pitch black. But a whole year with a broken Sun is still terrifying. Because plants run on sunlight. And people run on plants.
+So it wasn't black. But a year with a broken Sun is still terrifying. Because plants eat sunlight. And we eat plants!
 
 ## 4. A Summer Without Heat
 
+[scene S21]
+Less sunlight means colder ground. Summers in Europe got about two degrees colder.
+
+[scene S22]
+Two degrees? That's nothing! That's a slightly thicker jacket. Well, for you it is.
+
+[scene S23]
+But not for wheat! Wheat needs a whole warm summer to ripen. Take a little warmth away every single day, and the grain stays green.
+
 [scene S24]
-When less sunlight reaches the ground, the ground gets colder.
+Now meet a family in 536. Bo is the farmer, and Kiki is his daughter. There's no supermarket. No weather forecast. No ship full of food on its way. You eat what you grow!
 
 [scene S25]
-Scientists estimate that summers in Europe in 536 were about one and a half to two and a half degrees Celsius colder than normal. Two degrees might not sound like much. It's the difference between a warm jacket and a light one.
+So when the harvest fails, you open your last jars of grain. And you hope that next year will be better.
 
 [scene S26]
-But this is the average over the whole summer. Crops need a certain amount of warmth to grow and ripen. Take that warmth away for a whole season, and the grain stays green, the fruit stays hard, and the harvest fails.
+And next year is not better.
 
 [scene S27]
-Computer models suggest the whole Northern Hemisphere was, at its worst, more than two degrees colder. And researchers say 536 kicked off the coldest decade in about two thousand three hundred years.
-
-[scene S28]
-Now picture a farming family in 536. Bo is the farmer this time, and Kiki is his daughter. There's no supermarket, no weather forecast, no ships bringing food from far away. You eat what you grow.
-
-[scene S29]
-When the harvest fails, you open your stored grain, and you hope next year is better. And next year is not better.
-
-[scene S30]
-So here's the big question. What could dim the Sun for a whole year?
+It was the start of the coldest ten years in more than two thousand years! So what on Earth can dim the Sun?
 
 ## 5. The Trees Remember
 
+[scene S28]
+For a long time, a dim Sun in an old book was just a spooky story. The case went cold. Then a new witness turned up. A tree!
+
+[scene S29]
+Every year, a tree grows one new ring. A warm year gives a wide ring. A cold year gives a thin one. So a tree is a diary!
+
+[scene S30]
+Now find the page for 536. In Ireland, the oak trees almost stopped growing!
+
 [scene S31]
-For a long time, a dim Sun in an old book was easy to brush off as a spooky omen. The case went cold. Then an unlikely witness reopened it: trees.
+Trees in the Alps say the same thing. So do trees in the mountains of Asia. And trees don't exaggerate!
 
 [scene S32]
-Kiki is playing a tree ring scientist. Every year, a tree grows a new ring. In a good, warm year, the ring is wide. In a bad, cold year, the ring is thin.
-
-[scene S33]
-Scientists have matched tree rings year by year, for thousands of years. And when they looked at 536, the trees were screaming. Oak trees in Ireland barely grew at all that year, and then took another hit in 542.
-
-[scene S34]
-Trees in the Alps and in the mountains of Central Asia show the same sudden cold, starting in 536. People wrote it down, and trees recorded it in their own wood. Trees don't exaggerate. So the question is no longer, did it happen? It's, who did it?
+So it really happened. The question isn't if anymore. The question is, who did it?
 
 ## 6. The Ice Remembers
 
+[scene S33]
+To catch our suspect, we need a time machine. Luckily, Earth has one! And it's made of ice.
+
+[scene S34]
+In Greenland, the snow never melts. Every year, new snow lands on top of the old snow, and squeezes it into ice. Drill down, and you travel back in time!
+
 [scene S35]
-To catch our suspect, we need a time machine. Luckily, Earth has one. It's made of ice. Stella is our ice scientist.
+And that ice traps whatever was in the air. Dust. Smoke. And our most important clue: sulfur.
 
 [scene S36]
-In places like Greenland and Antarctica, snow falls and never melts. Each year's snow gets buried by the next one, and squashed into a layer of ice. Drill down, and you pull up a frozen timeline, layer after layer, going back thousands of years.
+Because when a really big volcano erupts, it shoots sulfur gas far above the clouds. Up there, no rain can wash it out. So it spreads, and turns into a thin haze.
 
 [scene S37]
-That ice traps whatever was in the air when the snow fell: dust, pollution, and something very important for our story. Sulfur.
+That haze bounces some of the sunlight back into space. The Sun looks pale. And the ground gets cold!
 
 [scene S38]
-When a big volcano erupts, it can blast sulfur gas high into the sky, far above the weather. Up there, the gas turns into a haze of tiny droplets.
+After a year or two, the haze falls down. Some of it lands on the ice. And that's a fingerprint!
 
 [scene S39]
-That haze bounces some of the sunlight back into space. Less light gets through, the Sun looks pale, and the ground below cools down.
+So scientists looked for the fingerprint of 536. And they found one! But in the wrong year. It was off by about seven years. Oops!
 
 [scene S40]
-After a year or two, the droplets fall out of the sky. Some land on the ice sheets, and they leave a chemical fingerprint in that year's layer.
+Then, in 2015, a team found the mistake. The fingerprint was fine. The calendar was wrong! They had counted some of the ice layers wrong.
 
 [scene S41]
-Here's the twist. For years, the big sulfur layer in the ice seemed to come from around the year 529. Close to 536, but not a match.
+How did they notice? Around the year 774, a burst of radiation from space hit the whole Earth. It left a mark in the trees, and in the ice. So the two marks have to line up!
 
 [scene S42]
-Then, in 2015, a team led by Michael Sigl checked the ice timeline again. They used a clever anchor: a burst of radiation from space that hit Earth around the year 774. It left a mark in tree rings and in ice at the same time.
+They slid the ice into place. And the fingerprint landed right on 536. Click! We've got you!
 
 [scene S43]
-When they lined up those two marks, they found the ice clock had drifted by several years. They corrected it, and the sulfur layer moved. It landed right on 536. The fingerprint matched the crime scene.
-
-[scene S44]
-The ice had more to say. The same study found a second big eruption about four years later, around 540. And it found that fifteen of the sixteen coldest summers between 500 BC and the year 1000 came right after big eruptions.
-
-[scene S45]
-Then, in 2018, scientists found tiny shards of volcanic glass from 536 in ice from a Swiss glacier. So now we know the weapon: volcanoes. But which volcano?
+So now we know the weapon. A volcano! But which one?
 
 ## 7. The Suspects
 
+[scene S44]
+And this is where it gets really good. Because the suspects keep getting away!
+
+[scene S45]
+Suspect number one: Iceland. In 2018, scientists found tiny pieces of volcanic glass in the ice of the Alps. They said, it's Iceland! And it was all over the news.
+
 [scene S46]
-This is where it gets interesting, because the suspect keeps changing.
+But in 2023, another team tested the glass in Greenland's ice. And it didn't match Iceland at all!
 
 [scene S47]
-Suspect number one: Iceland. In 2018, the team behind the Alpine ice said their glass pointed to a volcano in Iceland. It made sense, and a lot of the headlines you may have seen come from that study.
+Even stranger, the glass came in at least three different kinds. So maybe it wasn't one volcano. Maybe it was three, at almost the same time!
 
 [scene S48]
-But then the evidence moved again. In 2023, scientists published a detailed chemical study of the volcanic glass in Greenland's ice. The glass from 536 did not match Iceland.
+Suspect number two: a volcano in El Salvador, called Ilopango. It had a gigantic eruption! But about a hundred years too early. Case dismissed!
 
 [scene S49]
-Even stranger, it didn't seem to come from one volcano at all. The glass fell into at least three different chemical families. That suggests at least three eruptions, at around the same time. The closest matches point to places like Alaska and eastern California. But those matches are not confirmed.
+Suspect number three: a comet! A few scientists found strange little grains in the ice. It's a fun idea. But the evidence for volcanoes is much, much stronger.
 
 [scene S50]
-Suspect number two: Ilopango, a volcano in El Salvador. It once had a giant eruption, and some scientists linked it to the second blast, around 540. But careful dating later placed that eruption around the year 431. About a century too early. Case dismissed.
-
-[scene S51]
-Suspect number three: something from space. A few researchers have suggested a comet, pointing to tiny metal-rich grains in the ice. It's a fun idea. But the volcanic evidence is much stronger, and it's the explanation the big studies use.
-
-[scene S52]
-So here's where the case stands. We're confident volcanoes did it. The 536 blast was most likely in the north, outside the tropics, and maybe more than one eruption. The second blast, around 540, was probably in the tropics. But the exact volcanoes? Still unknown. And honestly, that's one of the best parts of this story. Science is still working on it.
+So here's the truth. It was volcanoes, probably somewhere in the north. But which ones? Nobody knows! The case is still open.
 
 ## 8. The Second Punch
 
+[scene S51]
+One bad year would be a sad little story. But the Earth was only just getting up again, when the second punch landed!
+
+[scene S52]
+Around 540, another giant volcano erupted. And maybe one more, a few years after that. Every time it started to get warmer, it was knocked down again.
+
 [scene S53]
-If 536 had been one bad year, it would be a footnote. But the Earth was still recovering when the second eruption hit, around 540. And possibly another one around 547. Each one pushed temperatures down again, before the climate could bounce back.
+Imagine you're a kid in 536. You could grow up without ever seeing a normal summer!
 
 [scene S54]
-Cold summers went on across the Northern Hemisphere for close to fifteen years. Some researchers think the cold lasted until around 660, helped by the oceans, sea ice and a quiet Sun. They call it the Late Antique Little Ice Age, though not everyone agrees on how long it lasted.
-
-[scene S55]
-So imagine being a kid in 536. You could spend most of your childhood in a colder, hungrier world. And then, things got worse.
+And then, it got even worse.
 
 ## 9. Then Came the Plague
 
+[scene S55]
+In 541, a deadly disease turned up in a harbour in Egypt. And then it got on the ships.
+
 [scene S56]
-Around 541, a deadly disease appeared in the Egyptian port of Pelusium. By the next spring, it had reached Constantinople, one of the biggest cities in the world.
+By the next spring, it was in Constantinople, one of the biggest cities in the world. And Procopius was there again! He says the city ran out of places to bury the dead.
 
 [scene S57]
-Reggie is back as Procopius, who was there again. He describes fever, painful swellings, and a city running out of places to bury the dead. He claims that at its worst, ten thousand people or more died in a day. That's his estimate, and it may be exaggerated.
+Today, we even know what it was. Scientists found its DNA in very old teeth and bones. It was the plague. The same kind of germ that later caused the Black Death!
 
 [scene S58]
-Today we know what this disease was, thanks to DNA. Scientists have found the genes of the plague germ, Yersinia pestis, in skeletons from this time, from Britain to Spain to Germany.
+So did the volcanoes cause the plague? Slow down! Hungry people get sick more easily. So the cold may have helped. But nobody has proved it.
 
 [scene S59]
-It's the same kind of germ that later caused the Black Death. This was the first recorded plague pandemic, and it kept coming back in waves for about two hundred years, until around 750.
+And how many people died? Some say almost half the people around the Mediterranean. Others say far fewer. Historians are still arguing about it today!
+
+## 10. Three Winters in a Row
 
 [scene S60]
-So did the cold cause the plague? Let's slow down. Some researchers think the cold may have helped, because failed harvests and hunger leave people weaker. But nobody has proven that the volcanoes caused the pandemic.
+In the far north, in Scandinavia, whole farms were left empty.
 
 [scene S61]
-And how many people died? Older books often say a third to half of the people around the Mediterranean. But a 2019 study looked at pollen, coins, graves and old documents, and found much less damage than that. Historians are still arguing about it.
-
-## 10. Ripples Across the World
+And there, people told a story about the end of the world. It starts with three winters in a row, and no summer in between.
 
 [scene S62]
-Big disasters can shake whole societies. The scientists who named the Late Antique Little Ice Age think the cold may have been one extra pressure, among many, on some huge changes.
+Is that a memory of 536? Some researchers think so. We can't be sure. But it gives me goosebumps!
 
 [scene S63]
-Their list includes the Eastern Roman Empire changing shape, the fall of the Persian Sasanian Empire, people moving out of the Asian steppe and Arabia, and upheaval in China. Possible links, not proven ones.
-
-[scene S64]
-Other scientists warn us not to blame everything on the weather. Many of those changes probably had other causes. Empires rise and fall for lots of reasons.
-
-[scene S65]
-But one region has a haunting story. In Scandinavia, archaeologists have pointed to abandoned farms and people on the move around this time.
-
-[scene S66]
-Some even wonder if memories of these years live on in Norse myths, in the story of the Fimbulwinter: three winters in a row, with no summer in between, before the end of the world. That's only an idea, but a spooky one.
-
-[scene S67]
-And here's a clue that things did change, a century later. That same Alpine ice shows lead pollution rising sharply around 640. Lead comes out when silver ore is melted, and right around then, coins in north-western Europe switched from gold to silver. It looks like a busier economy, about a hundred years after the Sun went dim.
+And yet, people didn't give up. About a hundred years later, the ice shows something new. Smoke from silver mines! People were making coins, and trading again.
 
 ## 11. Could It Happen Again?
 
-[scene S68]
-So, could this happen today? Giant eruptions aren't just ancient history.
+[scene S64]
+So, could it happen again? It already did! In 1815, a volcano called Tambora erupted in Indonesia.
 
-[scene S69]
-In 1815, Mount Tambora in Indonesia erupted. More than seventy thousand people died in the area around it.
+[scene S65]
+And 1816 became the year without a summer. In America, there was frost in July! Around the world, the harvests failed.
 
-[scene S70]
-The next year, 1816, became known as "the year without a summer." New England had frosts all summer long, crops failed, and in Ireland alone, famine and disease killed more than forty thousand people.
+[scene S66]
+And the next one? Scientists say the chance is about one in six in the next hundred years. That's one roll of a dice!
 
-[scene S71]
-Scientists who study ice cores estimate there's about a one in six chance of an eruption that size in the next hundred years.
-
-[scene S72]
-The good news? We're in a much better place than the people of 536. We understand volcanic haze, we can measure it, and we can move food around the world. The bad news? The same scientists say the world is "woefully underprepared" for a really big eruption.
-
-[scene S73]
-So 536 isn't just a spooky story. It's a warning label from the past.
+[scene S67]
+But we're not in 536 anymore. We'd see it coming around the world. We'd know what it is. And we can send food to each other. We just have to be ready!
 
 ## 12. The Case So Far
 
-[scene S74]
-Let's close the case file. Witnesses across the world saw a pale Sun for about a year. Trees recorded the cold. The ice recorded the sulfur and the volcanic glass. Then came a second eruption, a long cold spell, and the first plague pandemic.
+[scene S68]
+So, let's close the file. The witnesses saw a pale Sun. The trees felt the cold. And the ice kept the fingerprint. It was volcanoes. But their names? Still a secret!
 
-[scene S75]
-And the culprit? Possibly several volcanoes, still unnamed, somewhere in the north. The case is still open.
-
-## 13. Outro
-
-[scene S76]
-If you lived in 536, and the Sun went dim for a whole year, what would you do first? Tell us in the comments.
-
-[scene S77]
-Next time, we visit a sea so salty you can't sink in it, and find out why it's shrinking. Subscribe so you don't miss it. And keep asking the big questions.
+[scene S69]
+So what would you do, if the Sun went dim for a whole year? Tell us in the comments! And if you like mysteries like this one, we have many more. Subscribe, and keep asking the big questions!

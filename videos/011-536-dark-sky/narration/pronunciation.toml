@@ -3,23 +3,12 @@
 # Only the voice hears these; script and subtitles keep the real spelling.
 # Rules: plain lowercase sounds with hyphens, never capital syllables.
 # Names in their own language (Latin/Greek names in the usual English form).
-reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Constantinople", "Justinian", "Tambora", "McCormick", "Goths", "mildness", "underprepared", "Bluish", "Slavic-speaking", "Norse", "Scandinavia", "Celsius", "Volcanoes", "Empires", "Greenland", "Sulfur", "Antarctica", "Arabian", "Alps", "Alpine", "Hemisphere", "Salvador", "Unusually", "Iceland", "Arabia"]
+reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Constantinople", "Justinian", "Tambora", "McCormick", "Goths", "mildness", "underprepared", "Bluish", "Oops", "Summers", "Mediterranean", "Norse", "Scandinavia", "Celsius", "Volcanoes", "Empires", "Greenland", "Sulfur", "Antarctica", "Arabian", "Alps", "Alpine", "Hemisphere", "Salvador", "Unusually", "Iceland", "Arabia"]
 
 [words]
 # Greek historian, English form: pro-KOH-pee-us
-"Procopius" = "pro-koh-pee-us"
+"Procopius" = "Prokohpeeus"
 # Latin: kass-ee-oh-DOR-us
-"Cassiodorus" = "kass-ee-oh-dor-us"
-# Egyptian port (Latin form): peh-LOO-see-um
-"Pelusium" = "peh-loo-see-um"
-# Plague germ, named after Alexandre Yersin (French): yer-SIN-ee-uh PES-tis
-"Yersinia" = "yer-sin-ee-uh"
-"pestis" = "pes-tiss"
+"Cassiodorus" = "Kassiodorus"
 # Spanish: ee-loh-PAHN-goh
-"Ilopango" = "ee-loh-pahn-goh"
-# Persian dynasty: suh-SAY-nee-un
-"Sasanian" = "suh-say-nee-un"
-# Norse myth (English form keeps "winter")
-"Fimbulwinter" = "fim-bool winter"
-# German surname of Michael Sigl: ZEE-gl
-"Sigl" = "zee-gull"
+"Ilopango" = "Eelopahngo"

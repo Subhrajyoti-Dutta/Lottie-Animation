@@ -2308,7 +2308,7 @@
     "sig": false,
     "end": 14,
     "wrow": 3,
-    "ident": "stripb",
+    "ident": "strip",
     "scroll": [
      [
       0.5778,
@@ -2482,7 +2482,7 @@
     "sig": false,
     "end": 14,
     "wrow": 3,
-    "ident": "stripb",
+    "ident": "strip",
     "scroll": [
      [
       0.6403,
@@ -2567,7 +2567,7 @@
     "scroll": [
      [
       0,
-      0
+      9
      ],
      [
       0.5908,
@@ -2876,39 +2876,39 @@
       0
      ],
      [
-      0.8367,
+      0.8422,
       9
      ],
      [
-      0.8644,
+      0.8756,
       4
      ],
      [
-      0.8922,
+      0.9089,
       17
      ],
      [
-      0.92,
+      0.9422,
       11
      ],
      [
-      0.9478,
+      0.9756,
       25
      ],
      [
-      0.9756,
+      1.0,
       14
      ],
      [
-      1.0,
+      1.0005,
       30
      ],
      [
-      1.0005,
+      1.001,
       6
      ],
      [
-      1.001,
+      1.0015,
       12
      ]
     ],
@@ -3071,6 +3071,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -3095,7 +3096,7 @@
     "y": 130,
     "size": 68,
     "color": "paper",
-    "at": 0,
+    "at": 0.1299,
     "until": 0.5659
    },
    {
@@ -3156,7 +3157,7 @@
       31
      ]
     ],
-    "at": 0.2085,
+    "at": 0,
     "sfx": [
      [
       0.3864,
@@ -3346,6 +3347,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -3581,6 +3583,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -4480,7 +4483,7 @@
     "size": 68,
     "color": "paper",
     "at": 0.6217,
-    "until": 0.861
+    "until": 0.806
    },
    {
     "t": "text",
@@ -4489,7 +4492,7 @@
     "y": 150,
     "size": 76,
     "color": "lemon",
-    "at": 0.8706
+    "at": 0.8157
    }
   ],
   "floor": false
@@ -4743,6 +4746,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -5000,6 +5004,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -5890,6 +5895,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -6147,6 +6153,7 @@
     ]
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -7260,7 +7267,7 @@
     "size": 60,
     "color": "paper",
     "at": 0.3777,
-    "until": 0.5944
+    "until": 0.5671
    },
    {
     "t": "text",
@@ -7269,8 +7276,8 @@
     "y": 190,
     "size": 60,
     "color": "paper",
-    "at": 0.6042,
-    "until": 0.8111
+    "at": 0.5769,
+    "until": 0.7836
    },
    {
     "t": "text",
@@ -7279,7 +7286,7 @@
     "y": 190,
     "size": 80,
     "color": "lemon",
-    "at": 0.8209
+    "at": 0.7934
    }
   ],
   "floor": false
@@ -7900,7 +7907,7 @@
       3
      ]
     ],
-    "at": 0.1304
+    "at": 0.03
    },
    {
     "t": "text",
@@ -8002,6 +8009,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -8247,7 +8255,7 @@
     "y": 945,
     "enter": "fade",
     "s": 430,
-    "at": 0.2946,
+    "at": 0,
     "sfx": [
      [
       0.3205,
@@ -8274,7 +8282,7 @@
     "size": 72,
     "color": "paper",
     "at": 0.7,
-    "until": 0.8607
+    "until": 0.8468
    },
    {
     "t": "text",
@@ -8283,14 +8291,14 @@
     "y": 140,
     "size": 76,
     "color": "lemon",
-    "at": 0.8674
+    "at": 0.8532
    },
    {
     "t": "badge",
     "s": "estimate",
     "x": 700,
     "y": 240,
-    "at": 0.9127
+    "at": 0.863
    },
    {
     "t": "char",
@@ -8477,6 +8485,7 @@
     "w": 700
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -8704,15 +8713,6 @@
     "y": 540,
     "enter": "fade",
     "ident": "lineup"
-   },
-   {
-    "t": "text",
-    "s": "The Suspects",
-    "x": 960,
-    "y": 90,
-    "size": 70,
-    "color": "paper",
-    "at": 0.1067
    },
    {
     "t": "x005_suspect",
@@ -9003,6 +9003,15 @@
      ]
     ],
     "nokey": true
+   },
+   {
+    "t": "text",
+    "s": "The Suspects",
+    "x": 960,
+    "y": 90,
+    "size": 70,
+    "color": "paper",
+    "at": 0.1067
    }
   ],
   "floor": false
@@ -9310,6 +9319,74 @@
    },
    {
     "t": "char",
+    "who": "ollie",
+    "x": [
+     [
+      0.6888,
+      -138
+     ],
+     [
+      0.7608,
+      520
+     ]
+    ],
+    "y": 985,
+    "h": 230,
+    "expr": [
+     [
+      0,
+      "worried"
+     ],
+     [
+      0.8596,
+      "happy"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "shrug"
+     ],
+     [
+      0.8596,
+      "wave"
+     ]
+    ],
+    "at": 0.6888,
+    "motion": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.6888,
+      "walk"
+     ],
+     [
+      0.7608,
+      "idle"
+     ],
+     [
+      0.8368,
+      "excite"
+     ],
+     [
+      0.9393,
+      "idle"
+     ],
+     [
+      0.9443,
+      "bounce"
+     ],
+     [
+      0.995,
+      "idle"
+     ]
+    ],
+    "nokey": true
+   },
+   {
+    "t": "char",
     "who": "tess",
     "x": [
      [
@@ -9372,7 +9449,7 @@
      ],
      [
       0.3808,
-      "excite"
+      "hop"
      ],
      [
       0.4833,
@@ -10692,6 +10769,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -11040,6 +11118,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -11350,12 +11429,8 @@
       0
      ],
      [
-      0.6989,
-      1
-     ],
-     [
       0.7016,
-      0
+      1
      ],
      [
       0.711,
@@ -11363,7 +11438,7 @@
      ],
      [
       0.8201,
-      1
+      2
      ]
     ],
     "at": 0.1938,
@@ -12301,6 +12376,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -12498,6 +12574,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -12649,6 +12726,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -12860,6 +12938,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -13851,7 +13930,7 @@
     "y": 110,
     "size": 72,
     "color": "lemon",
-    "at": 0.0384,
+    "at": 0.0724,
     "until": 0.7863
    },
    {
@@ -13878,7 +13957,7 @@
       1
      ]
     ],
-    "at": 0.1464,
+    "at": 0,
     "sfx": [
      [
       0.6104,
@@ -14091,6 +14170,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {

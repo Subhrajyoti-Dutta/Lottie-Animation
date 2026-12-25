@@ -159,7 +159,8 @@ def snapshot(vid):
     """Fresh copy of the project for this draft (code, this video, media). node_modules is shared by a link."""
     d = SNAP / vid; d.mkdir(parents=True, exist_ok=True)
     others = [f'/public/{p.name}/' for p in (ROOT / 'public').glob('[0-9][0-9][0-9]') if p.name not in (vid, '001')]
-    ex = ['/.git', '/.tmp', '/.queue', '/node_modules', '/local-files', '/docs', '/src/active.generated.ts', '__pycache__', '.qa'] + others
+    ex = ['/.git', '/.tmp', '/.queue', '/node_modules', '/local-files', '/docs', '/src/active.generated.ts', '__pycache__', '.qa', 'script.narration/.cache', 'script.narration/word-tests'] + others
+    ex += [f'/videos/{p.name}/narration/script.narration' for p in (ROOT / 'videos').glob('[0-9]*') if not p.name.startswith(vid)]      # recordings of the other videos: gigabytes nobody reads here
     subprocess.run(['rsync', '-a', '--delete', *[f'--exclude={e}' for e in ex], f'{ROOT}/', f'{d}/'], check=True)
     if not (d / 'node_modules').exists(): (d / 'node_modules').symlink_to(ROOT / 'node_modules')
     (d / '.queue' / 'inbox').mkdir(parents=True, exist_ok=True)

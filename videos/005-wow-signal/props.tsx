@@ -826,7 +826,7 @@ registerElement('x005_cloud', (el, p, t) => {
 // ================================================================== magnetar: a small dead star inside huge magnetic loops
 // burst 0..1 = it erupts (a flash, rays and a shell racing outwards).
 registerElement('x005_magnetar', (el, p, t) => {
-  const r = kf(el.r, p, 60), burst = c01(kf(el.burst, p, 0)), e = Math.sin(burst * Math.PI);
+  const r = kf(el.r, p, 60), raw = kf(el.burst, p, 0) % 1, burst = raw < 0.5 ? Math.cbrt(raw / 4) : 1 - Math.cbrt((1 - raw) / 4), e = Math.sin(burst * Math.PI);
   const loop = (k: number, side: number) => <path key={k + ',' + side} d={`M0,${-r * 0.9} C${side * r * (1.6 + k * 1.5)},${-r * (1.6 + k * 0.9)} ${side * r * (1.6 + k * 1.5)},${r * (1.6 + k * 0.9)} 0,${r * 0.9}`} fill="none" stroke={mix(C.grape, C.paper, 0.35)} strokeWidth={Math.max(2, r * 0.06)} strokeDasharray={`${r * 0.5} ${r * 0.16}`} strokeDashoffset={-t * r * 0.5} opacity={0.85 - k * 0.2} />;
   return S(
     <g>
@@ -834,7 +834,7 @@ registerElement('x005_magnetar', (el, p, t) => {
       <g transform={`rotate(${20 + 7 * Math.sin(t * 0.5)})`}>{[0, 1, 2].flatMap((k) => [loop(k, -1), loop(k, 1)])}</g>
       <circle r={r * (2.2 + 3 * e)} fill="url(#mg5)" opacity={0.8} />
       {burst > 0 && burst < 1 && Array.from({ length: 22 }, (_, i) => { const a = (i / 22) * TAU + rnd(i, 7) * 0.2, L = r * (2 + (4 + 5 * rnd(i, 8)) * burst); return <line key={i} x1={Math.cos(a) * r * 1.3} y1={Math.sin(a) * r * 1.3} x2={Math.cos(a) * L} y2={Math.sin(a) * L} stroke={i % 2 ? C.paper : '#C9B0FF'} strokeWidth={r * 0.11} strokeLinecap="round" opacity={e} />; })}
-      {burst > 0 && burst < 1 && [0, 0.2].map((d) => { const u = c01(burst * 1.2 - d); return u > 0 ? <circle key={d} r={r * (1.2 + u * 9)} fill="none" stroke={C.paper} strokeWidth={r * 0.3 * (1 - u)} opacity={1 - u} /> : null; })}
+      {burst > 0 && burst < 1 && [0, 0.2].map((d) => { const u = c01(burst * 1.2 - d); return u > 0 ? <circle key={d} r={r * (1.2 + u * 9)} fill="none" stroke={C.paper} strokeWidth={r * 0.3 * (1 - u)} opacity={(1 - u) * c01(u * 8)} /> : null; })}
       <circle r={r * (1 + 0.12 * e)} fill="url(#mg5s)" />
       {[0, 1, 2].map((i) => <path key={i} d={`M${-r * 0.7},${r * (-0.4 + i * 0.4)} Q0,${r * (-0.2 + i * 0.4) + 4 * Math.sin(t + i)} ${r * 0.7},${r * (-0.4 + i * 0.4)}`} fill="none" stroke={C.grape} strokeWidth={r * 0.05} opacity={0.5} />)}
     </g>,

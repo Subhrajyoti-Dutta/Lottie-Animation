@@ -1,1 +1,2191 @@
-{"duration": 10, "paragraphs": [{"scene": "S01", "start": 0.5, "end": 9, "chapter": 0, "text": "", "sentences": []}], "chapters": [{"title": "1. Hook", "start": 0, "end": 10}]}
+{
+ "version": 1,
+ "mode": "estimate",
+ "time_unit": "seconds",
+ "duration": 816.9,
+ "chapters": [
+  {
+   "index": 0,
+   "title": "1. The Broken Sun",
+   "start": 0.5,
+   "end": 68.987
+  },
+  {
+   "index": 1,
+   "title": "2. The Witnesses",
+   "start": 74.387,
+   "end": 172.85
+  },
+  {
+   "index": 2,
+   "title": "3. Dim, Not Dark",
+   "start": 178.25,
+   "end": 231.625
+  },
+  {
+   "index": 3,
+   "title": "4. A Summer Without Heat",
+   "start": 237.025,
+   "end": 304.488
+  },
+  {
+   "index": 4,
+   "title": "5. The Trees Remember",
+   "start": 309.888,
+   "end": 358.875
+  },
+  {
+   "index": 5,
+   "title": "6. The Ice Remembers",
+   "start": 364.275,
+   "end": 487.75
+  },
+  {
+   "index": 6,
+   "title": "7. The Suspects",
+   "start": 493.15,
+   "end": 576.125
+  },
+  {
+   "index": 7,
+   "title": "8. The Second Punch",
+   "start": 581.525,
+   "end": 615.1
+  },
+  {
+   "index": 8,
+   "title": "9. Then Came the Plague",
+   "start": 620.5,
+   "end": 683.587
+  },
+  {
+   "index": 9,
+   "title": "10. Three Winters in a Row",
+   "start": 688.987,
+   "end": 728.712
+  },
+  {
+   "index": 10,
+   "title": "11. Could It Happen Again?",
+   "start": 734.112,
+   "end": 778.675
+  },
+  {
+   "index": 11,
+   "title": "12. The Case So Far",
+   "start": 784.075,
+   "end": 815.4
+  }
+ ],
+ "paragraphs": [
+  {
+   "index": 0,
+   "chapter": 0,
+   "scene": "S01",
+   "heading": false,
+   "text": "Ollie steps outside. It's a perfectly normal morning! Except for one thing.",
+   "start": 0.5,
+   "end": 6.912,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Ollie steps outside.",
+     "start": 0.5,
+     "end": 2.0
+    },
+    {
+     "index": 1,
+     "text": "It's a perfectly normal morning!",
+     "start": 2.55,
+     "end": 4.8
+    },
+    {
+     "index": 2,
+     "text": "Except for one thing.",
+     "start": 5.35,
+     "end": 6.912
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "chapter": 0,
+   "scene": "S02",
+   "heading": false,
+   "text": "The Sun looks wrong. It's pale, and a little bit blue. He can stare right at it, as if it were the Moon!",
+   "start": 8.912,
+   "end": 17.138,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "The Sun looks wrong.",
+     "start": 8.912,
+     "end": 10.412
+    },
+    {
+     "index": 1,
+     "text": "It's pale, and a little bit blue.",
+     "start": 10.963,
+     "end": 13.275
+    },
+    {
+     "index": 2,
+     "text": "He can stare right at it, as if it were the Moon!",
+     "start": 13.825,
+     "end": 17.138
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "chapter": 0,
+   "scene": "S03",
+   "heading": false,
+   "text": "Strange clouds, he thinks. It'll be gone tomorrow. But it isn't. Not tomorrow. Not next month. It stays like this for about a year!",
+   "start": 19.138,
+   "end": 31.263,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Strange clouds, he thinks.",
+     "start": 19.138,
+     "end": 21.013
+    },
+    {
+     "index": 1,
+     "text": "It'll be gone tomorrow.",
+     "start": 21.563,
+     "end": 23.25
+    },
+    {
+     "index": 2,
+     "text": "But it isn't.",
+     "start": 23.8,
+     "end": 24.863
+    },
+    {
+     "index": 3,
+     "text": "Not tomorrow.",
+     "start": 25.413,
+     "end": 26.475
+    },
+    {
+     "index": 4,
+     "text": "Not next month.",
+     "start": 27.025,
+     "end": 28.213
+    },
+    {
+     "index": 5,
+     "text": "It stays like this for about a year!",
+     "start": 28.763,
+     "end": 31.263
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "chapter": 0,
+   "scene": "S04",
+   "heading": false,
+   "text": "This really happened. The year was 536. Italy saw a Sun with no strength. China had snow in summer. And in Ireland, they wrote down just three words: failure of bread.",
+   "start": 33.263,
+   "end": 46.9,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "This really happened.",
+     "start": 33.263,
+     "end": 34.825
+    },
+    {
+     "index": 1,
+     "text": "The year was 536.",
+     "start": 35.375,
+     "end": 36.688
+    },
+    {
+     "index": 2,
+     "text": "Italy saw a Sun with no strength.",
+     "start": 37.237,
+     "end": 39.55
+    },
+    {
+     "index": 3,
+     "text": "China had snow in summer.",
+     "start": 40.1,
+     "end": 41.912
+    },
+    {
+     "index": 4,
+     "text": "And in Ireland, they wrote down just three words: failure of bread.",
+     "start": 42.462,
+     "end": 46.9
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "chapter": 0,
+   "scene": "S05",
+   "heading": false,
+   "text": "One historian at Harvard says it was the start of one of the worst times ever to be alive.",
+   "start": 48.9,
+   "end": 54.775,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "One historian at Harvard says it was the start of one of the worst times ever to be alive.",
+     "start": 48.9,
+     "end": 54.775
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "chapter": 0,
+   "scene": "S06",
+   "heading": false,
+   "text": "And for almost fifteen hundred years, nobody knew why! So today, we're detectives. We have old letters, ancient trees, and ice that kept a secret. Let's go!",
+   "start": 56.775,
+   "end": 68.987,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And for almost fifteen hundred years, nobody knew why!",
+     "start": 56.775,
+     "end": 60.4
+    },
+    {
+     "index": 1,
+     "text": "So today, we're detectives.",
+     "start": 60.95,
+     "end": 62.887
+    },
+    {
+     "index": 2,
+     "text": "We have old letters, ancient trees, and ice that kept a secret.",
+     "start": 63.437,
+     "end": 67.625
+    },
+    {
+     "index": 3,
+     "text": "Let's go!",
+     "start": 68.175,
+     "end": 68.987
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "chapter": 1,
+   "scene": "S07",
+   "heading": false,
+   "text": "Every good detective starts with the witnesses. Who was actually there?",
+   "start": 74.387,
+   "end": 79.812,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Every good detective starts with the witnesses.",
+     "start": 74.387,
+     "end": 77.575
+    },
+    {
+     "index": 1,
+     "text": "Who was actually there?",
+     "start": 78.125,
+     "end": 79.812
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "chapter": 1,
+   "scene": "S08",
+   "heading": false,
+   "text": "Meet Reggie. Today he's playing Procopius, a writer who travelled with the army of the Eastern Roman Empire.",
+   "start": 81.812,
+   "end": 89.55,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Meet Reggie.",
+     "start": 81.812,
+     "end": 82.812
+    },
+    {
+     "index": 1,
+     "text": "Today he's playing Procopius, a writer who travelled with the army of the Eastern Roman Empire.",
+     "start": 83.362,
+     "end": 89.55
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "chapter": 1,
+   "scene": "S09",
+   "heading": false,
+   "text": "And this is what he saw. The Sun gave its light without brightness, like the Moon, for the whole year!",
+   "start": 91.55,
+   "end": 98.912,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And this is what he saw.",
+     "start": 91.55,
+     "end": 93.3
+    },
+    {
+     "index": 1,
+     "text": "The Sun gave its light without brightness, like the Moon, for the whole year!",
+     "start": 93.85,
+     "end": 98.912
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "chapter": 1,
+   "scene": "S10",
+   "heading": false,
+   "text": "And then it gets darker. From that moment, he says, people were never free from war, or disease, or death. It sounds like a movie trailer!",
+   "start": 100.912,
+   "end": 111.262,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And then it gets darker.",
+     "start": 100.912,
+     "end": 102.662
+    },
+    {
+     "index": 1,
+     "text": "From that moment, he says, people were never free from war, or disease, or death.",
+     "start": 103.212,
+     "end": 108.525
+    },
+    {
+     "index": 2,
+     "text": "It sounds like a movie trailer!",
+     "start": 109.075,
+     "end": 111.262
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "chapter": 1,
+   "scene": "S11",
+   "heading": false,
+   "text": "But maybe he was exaggerating. So we need a second witness. Bo is playing Cassiodorus, a top official in Italy.",
+   "start": 113.262,
+   "end": 121.925,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But maybe he was exaggerating.",
+     "start": 113.262,
+     "end": 115.387
+    },
+    {
+     "index": 1,
+     "text": "So we need a second witness.",
+     "start": 115.937,
+     "end": 117.937
+    },
+    {
+     "index": 2,
+     "text": "Bo is playing Cassiodorus, a top official in Italy.",
+     "start": 118.487,
+     "end": 121.925
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "chapter": 1,
+   "scene": "S12",
+   "heading": false,
+   "text": "He describes a weak, bluish Sun too. And something really creepy. At midday, people had no shadows!",
+   "start": 123.925,
+   "end": 131.837,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "He describes a weak, bluish Sun too.",
+     "start": 123.925,
+     "end": 126.425
+    },
+    {
+     "index": 1,
+     "text": "And something really creepy.",
+     "start": 126.975,
+     "end": 128.975
+    },
+    {
+     "index": 2,
+     "text": "At midday, people had no shadows!",
+     "start": 129.525,
+     "end": 131.837
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "chapter": 1,
+   "scene": "S13",
+   "heading": false,
+   "text": "He says the winter had no storms, the spring was never mild, and the summer had no heat. The frost came right at harvest time!",
+   "start": 133.837,
+   "end": 142.7,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "He says the winter had no storms, the spring was never mild, and the summer had no heat.",
+     "start": 133.837,
+     "end": 139.587
+    },
+    {
+     "index": 1,
+     "text": "The frost came right at harvest time!",
+     "start": 140.137,
+     "end": 142.7
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "chapter": 1,
+   "scene": "S14",
+   "heading": false,
+   "text": "Now let's go much further away. In China, the records talk about frost, hail and hunger. One of them even says yellow dust fell from the sky, like ash!",
+   "start": 144.7,
+   "end": 155.863,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Now let's go much further away.",
+     "start": 144.7,
+     "end": 146.887
+    },
+    {
+     "index": 1,
+     "text": "In China, the records talk about frost, hail and hunger.",
+     "start": 147.438,
+     "end": 151.188
+    },
+    {
+     "index": 2,
+     "text": "One of them even says yellow dust fell from the sky, like ash!",
+     "start": 151.738,
+     "end": 155.863
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "chapter": 1,
+   "scene": "S15",
+   "heading": false,
+   "text": "Italy. Constantinople. Ireland. China. Thousands of kilometres apart, and all of them say the same year went wrong. That's not one dramatic writer. That's a pattern!",
+   "start": 157.863,
+   "end": 172.85,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Italy.",
+     "start": 157.863,
+     "end": 158.488
+    },
+    {
+     "index": 1,
+     "text": "Constantinople.",
+     "start": 159.038,
+     "end": 160.225
+    },
+    {
+     "index": 2,
+     "text": "Ireland.",
+     "start": 160.775,
+     "end": 161.525
+    },
+    {
+     "index": 3,
+     "text": "China.",
+     "start": 162.075,
+     "end": 162.7
+    },
+    {
+     "index": 4,
+     "text": "Thousands of kilometres apart, and all of them say the same year went wrong.",
+     "start": 163.25,
+     "end": 168.25
+    },
+    {
+     "index": 5,
+     "text": "That's not one dramatic writer.",
+     "start": 168.8,
+     "end": 170.988
+    },
+    {
+     "index": 6,
+     "text": "That's a pattern!",
+     "start": 171.538,
+     "end": 172.85
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "chapter": 2,
+   "scene": "S16",
+   "heading": false,
+   "text": "But careful! The internet loves to say the whole world went pitch black for eighteen months. Tess has something to say about that.",
+   "start": 178.25,
+   "end": 188.1,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But careful!",
+     "start": 178.25,
+     "end": 179.25
+    },
+    {
+     "index": 1,
+     "text": "The internet loves to say the whole world went pitch black for eighteen months.",
+     "start": 179.8,
+     "end": 184.988
+    },
+    {
+     "index": 2,
+     "text": "Tess has something to say about that.",
+     "start": 185.538,
+     "end": 188.1
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "chapter": 2,
+   "scene": "S17",
+   "heading": false,
+   "text": "No, it didn't! There was still day, and there was still night. The Sun was just dim, as if someone had pulled a thin curtain in front of it.",
+   "start": 190.1,
+   "end": 200.575,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "No, it didn't!",
+     "start": 190.1,
+     "end": 191.225
+    },
+    {
+     "index": 1,
+     "text": "There was still day, and there was still night.",
+     "start": 191.775,
+     "end": 194.963
+    },
+    {
+     "index": 2,
+     "text": "The Sun was just dim, as if someone had pulled a thin curtain in front of it.",
+     "start": 195.513,
+     "end": 200.575
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "chapter": 2,
+   "scene": "S18",
+   "heading": false,
+   "text": "Think of a day with heavy wildfire smoke. Now imagine that the smoke doesn't blow away!",
+   "start": 202.575,
+   "end": 209.0,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Think of a day with heavy wildfire smoke.",
+     "start": 202.575,
+     "end": 205.388
+    },
+    {
+     "index": 1,
+     "text": "Now imagine that the smoke doesn't blow away!",
+     "start": 205.938,
+     "end": 209.0
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "chapter": 2,
+   "scene": "S19",
+   "heading": false,
+   "text": "And the eighteen months? That number was written down centuries later. The people who were there say about a year.",
+   "start": 211.0,
+   "end": 219.85,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And the eighteen months?",
+     "start": 211.0,
+     "end": 212.75
+    },
+    {
+     "index": 1,
+     "text": "That number was written down centuries later.",
+     "start": 213.3,
+     "end": 216.363
+    },
+    {
+     "index": 2,
+     "text": "The people who were there say about a year.",
+     "start": 216.913,
+     "end": 219.85
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "chapter": 2,
+   "scene": "S20",
+   "heading": false,
+   "text": "So it wasn't black. But a year with a broken Sun is still terrifying. Because plants eat sunlight. And we eat plants!",
+   "start": 221.85,
+   "end": 231.625,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So it wasn't black.",
+     "start": 221.85,
+     "end": 223.288
+    },
+    {
+     "index": 1,
+     "text": "But a year with a broken Sun is still terrifying.",
+     "start": 223.838,
+     "end": 227.15
+    },
+    {
+     "index": 2,
+     "text": "Because plants eat sunlight.",
+     "start": 227.7,
+     "end": 229.7
+    },
+    {
+     "index": 3,
+     "text": "And we eat plants!",
+     "start": 230.25,
+     "end": 231.625
+    }
+   ]
+  },
+  {
+   "index": 20,
+   "chapter": 3,
+   "scene": "S21",
+   "heading": false,
+   "text": "Less sunlight means colder ground. Summers in Europe got about two degrees colder.",
+   "start": 237.025,
+   "end": 243.138,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Less sunlight means colder ground.",
+     "start": 237.025,
+     "end": 239.4
+    },
+    {
+     "index": 1,
+     "text": "Summers in Europe got about two degrees colder.",
+     "start": 239.95,
+     "end": 243.138
+    }
+   ]
+  },
+  {
+   "index": 21,
+   "chapter": 3,
+   "scene": "S22",
+   "heading": false,
+   "text": "Two degrees? That's nothing! That's a slightly thicker jacket. Well, for you it is.",
+   "start": 245.138,
+   "end": 252.788,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Two degrees?",
+     "start": 245.138,
+     "end": 246.138
+    },
+    {
+     "index": 1,
+     "text": "That's nothing!",
+     "start": 246.688,
+     "end": 247.875
+    },
+    {
+     "index": 2,
+     "text": "That's a slightly thicker jacket.",
+     "start": 248.425,
+     "end": 250.738
+    },
+    {
+     "index": 3,
+     "text": "Well, for you it is.",
+     "start": 251.288,
+     "end": 252.788
+    }
+   ]
+  },
+  {
+   "index": 22,
+   "chapter": 3,
+   "scene": "S23",
+   "heading": false,
+   "text": "But not for wheat! Wheat needs a whole warm summer to ripen. Take a little warmth away every single day, and the grain stays green.",
+   "start": 254.788,
+   "end": 264.7,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But not for wheat!",
+     "start": 254.788,
+     "end": 256.163
+    },
+    {
+     "index": 1,
+     "text": "Wheat needs a whole warm summer to ripen.",
+     "start": 256.713,
+     "end": 259.525
+    },
+    {
+     "index": 2,
+     "text": "Take a little warmth away every single day, and the grain stays green.",
+     "start": 260.075,
+     "end": 264.7
+    }
+   ]
+  },
+  {
+   "index": 23,
+   "chapter": 3,
+   "scene": "S24",
+   "heading": false,
+   "text": "Now meet a family in 536. Bo is the farmer, and Kiki is his daughter. There's no supermarket. No weather forecast. No ship full of food on its way. You eat what you grow!",
+   "start": 266.7,
+   "end": 281.263,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Now meet a family in 536.",
+     "start": 266.7,
+     "end": 268.513
+    },
+    {
+     "index": 1,
+     "text": "Bo is the farmer, and Kiki is his daughter.",
+     "start": 269.063,
+     "end": 272.0
+    },
+    {
+     "index": 2,
+     "text": "There's no supermarket.",
+     "start": 272.55,
+     "end": 274.238
+    },
+    {
+     "index": 3,
+     "text": "No weather forecast.",
+     "start": 274.788,
+     "end": 276.288
+    },
+    {
+     "index": 4,
+     "text": "No ship full of food on its way.",
+     "start": 276.838,
+     "end": 279.088
+    },
+    {
+     "index": 5,
+     "text": "You eat what you grow!",
+     "start": 279.638,
+     "end": 281.263
+    }
+   ]
+  },
+  {
+   "index": 24,
+   "chapter": 3,
+   "scene": "S25",
+   "heading": false,
+   "text": "So when the harvest fails, you open your last jars of grain. And you hope that next year will be better.",
+   "start": 283.263,
+   "end": 290.75,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So when the harvest fails, you open your last jars of grain.",
+     "start": 283.263,
+     "end": 287.263
+    },
+    {
+     "index": 1,
+     "text": "And you hope that next year will be better.",
+     "start": 287.813,
+     "end": 290.75
+    }
+   ]
+  },
+  {
+   "index": 25,
+   "chapter": 3,
+   "scene": "S26",
+   "heading": false,
+   "text": "And next year is not better.",
+   "start": 292.75,
+   "end": 294.75,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And next year is not better.",
+     "start": 292.75,
+     "end": 294.75
+    }
+   ]
+  },
+  {
+   "index": 26,
+   "chapter": 3,
+   "scene": "S27",
+   "heading": false,
+   "text": "It was the start of the coldest ten years in more than two thousand years! So what on Earth can dim the Sun?",
+   "start": 296.75,
+   "end": 304.488,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "It was the start of the coldest ten years in more than two thousand years!",
+     "start": 296.75,
+     "end": 301.625
+    },
+    {
+     "index": 1,
+     "text": "So what on Earth can dim the Sun?",
+     "start": 302.175,
+     "end": 304.488
+    }
+   ]
+  },
+  {
+   "index": 27,
+   "chapter": 4,
+   "scene": "S28",
+   "heading": false,
+   "text": "For a long time, a dim Sun in an old book was just a spooky story. The case went cold. Then a new witness turned up. A tree!",
+   "start": 309.888,
+   "end": 320.1,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "For a long time, a dim Sun in an old book was just a spooky story.",
+     "start": 309.888,
+     "end": 314.263
+    },
+    {
+     "index": 1,
+     "text": "The case went cold.",
+     "start": 314.813,
+     "end": 316.25
+    },
+    {
+     "index": 2,
+     "text": "Then a new witness turned up.",
+     "start": 316.8,
+     "end": 318.863
+    },
+    {
+     "index": 3,
+     "text": "A tree!",
+     "start": 319.413,
+     "end": 320.1
+    }
+   ]
+  },
+  {
+   "index": 28,
+   "chapter": 4,
+   "scene": "S29",
+   "heading": false,
+   "text": "Every year, a tree grows one new ring. A warm year gives a wide ring. A cold year gives a thin one. So a tree is a diary!",
+   "start": 322.1,
+   "end": 332.125,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Every year, a tree grows one new ring.",
+     "start": 322.1,
+     "end": 324.725
+    },
+    {
+     "index": 1,
+     "text": "A warm year gives a wide ring.",
+     "start": 325.275,
+     "end": 327.4
+    },
+    {
+     "index": 2,
+     "text": "A cold year gives a thin one.",
+     "start": 327.95,
+     "end": 330.013
+    },
+    {
+     "index": 3,
+     "text": "So a tree is a diary!",
+     "start": 330.563,
+     "end": 332.125
+    }
+   ]
+  },
+  {
+   "index": 29,
+   "chapter": 4,
+   "scene": "S30",
+   "heading": false,
+   "text": "Now find the page for 536. In Ireland, the oak trees almost stopped growing!",
+   "start": 334.125,
+   "end": 339.863,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Now find the page for 536.",
+     "start": 334.125,
+     "end": 336.0
+    },
+    {
+     "index": 1,
+     "text": "In Ireland, the oak trees almost stopped growing!",
+     "start": 336.55,
+     "end": 339.863
+    }
+   ]
+  },
+  {
+   "index": 30,
+   "chapter": 4,
+   "scene": "S31",
+   "heading": false,
+   "text": "Trees in the Alps say the same thing. So do trees in the mountains of Asia. And trees don't exaggerate!",
+   "start": 341.863,
+   "end": 350.025,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Trees in the Alps say the same thing.",
+     "start": 341.863,
+     "end": 344.425
+    },
+    {
+     "index": 1,
+     "text": "So do trees in the mountains of Asia.",
+     "start": 344.975,
+     "end": 347.538
+    },
+    {
+     "index": 2,
+     "text": "And trees don't exaggerate!",
+     "start": 348.088,
+     "end": 350.025
+    }
+   ]
+  },
+  {
+   "index": 31,
+   "chapter": 4,
+   "scene": "S32",
+   "heading": false,
+   "text": "So it really happened. The question isn't if anymore. The question is, who did it?",
+   "start": 352.025,
+   "end": 358.875,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So it really happened.",
+     "start": 352.025,
+     "end": 353.65
+    },
+    {
+     "index": 1,
+     "text": "The question isn't if anymore.",
+     "start": 354.2,
+     "end": 356.325
+    },
+    {
+     "index": 2,
+     "text": "The question is, who did it?",
+     "start": 356.875,
+     "end": 358.875
+    }
+   ]
+  },
+  {
+   "index": 32,
+   "chapter": 5,
+   "scene": "S33",
+   "heading": false,
+   "text": "To catch our suspect, we need a time machine. Luckily, Earth has one! And it's made of ice.",
+   "start": 364.275,
+   "end": 371.688,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "To catch our suspect, we need a time machine.",
+     "start": 364.275,
+     "end": 367.338
+    },
+    {
+     "index": 1,
+     "text": "Luckily, Earth has one!",
+     "start": 367.888,
+     "end": 369.575
+    },
+    {
+     "index": 2,
+     "text": "And it's made of ice.",
+     "start": 370.125,
+     "end": 371.688
+    }
+   ]
+  },
+  {
+   "index": 33,
+   "chapter": 5,
+   "scene": "S34",
+   "heading": false,
+   "text": "In Greenland, the snow never melts. Every year, new snow lands on top of the old snow, and squeezes it into ice. Drill down, and you travel back in time!",
+   "start": 373.688,
+   "end": 384.975,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "In Greenland, the snow never melts.",
+     "start": 373.688,
+     "end": 376.125
+    },
+    {
+     "index": 1,
+     "text": "Every year, new snow lands on top of the old snow, and squeezes it into ice.",
+     "start": 376.675,
+     "end": 381.675
+    },
+    {
+     "index": 2,
+     "text": "Drill down, and you travel back in time!",
+     "start": 382.225,
+     "end": 384.975
+    }
+   ]
+  },
+  {
+   "index": 34,
+   "chapter": 5,
+   "scene": "S35",
+   "heading": false,
+   "text": "And that ice traps whatever was in the air. Dust. Smoke. And our most important clue: sulfur.",
+   "start": 386.975,
+   "end": 395.288,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And that ice traps whatever was in the air.",
+     "start": 386.975,
+     "end": 389.913
+    },
+    {
+     "index": 1,
+     "text": "Dust.",
+     "start": 390.463,
+     "end": 391.063
+    },
+    {
+     "index": 2,
+     "text": "Smoke.",
+     "start": 391.613,
+     "end": 392.238
+    },
+    {
+     "index": 3,
+     "text": "And our most important clue: sulfur.",
+     "start": 392.788,
+     "end": 395.288
+    }
+   ]
+  },
+  {
+   "index": 35,
+   "chapter": 5,
+   "scene": "S36",
+   "heading": false,
+   "text": "Because when a really big volcano erupts, it shoots sulfur gas far above the clouds. Up there, no rain can wash it out. So it spreads, and turns into a thin haze.",
+   "start": 397.288,
+   "end": 409.138,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Because when a really big volcano erupts, it shoots sulfur gas far above the clouds.",
+     "start": 397.288,
+     "end": 402.788
+    },
+    {
+     "index": 1,
+     "text": "Up there, no rain can wash it out.",
+     "start": 403.338,
+     "end": 405.713
+    },
+    {
+     "index": 2,
+     "text": "So it spreads, and turns into a thin haze.",
+     "start": 406.263,
+     "end": 409.138
+    }
+   ]
+  },
+  {
+   "index": 36,
+   "chapter": 5,
+   "scene": "S37",
+   "heading": false,
+   "text": "That haze bounces some of the sunlight back into space. The Sun looks pale. And the ground gets cold!",
+   "start": 411.138,
+   "end": 419.175,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "That haze bounces some of the sunlight back into space.",
+     "start": 411.138,
+     "end": 414.825
+    },
+    {
+     "index": 1,
+     "text": "The Sun looks pale.",
+     "start": 415.375,
+     "end": 416.813
+    },
+    {
+     "index": 2,
+     "text": "And the ground gets cold!",
+     "start": 417.363,
+     "end": 419.175
+    }
+   ]
+  },
+  {
+   "index": 37,
+   "chapter": 5,
+   "scene": "S38",
+   "heading": false,
+   "text": "After a year or two, the haze falls down. Some of it lands on the ice. And that's a fingerprint!",
+   "start": 421.175,
+   "end": 428.9,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "After a year or two, the haze falls down.",
+     "start": 421.175,
+     "end": 423.988
+    },
+    {
+     "index": 1,
+     "text": "Some of it lands on the ice.",
+     "start": 424.538,
+     "end": 426.538
+    },
+    {
+     "index": 2,
+     "text": "And that's a fingerprint!",
+     "start": 427.088,
+     "end": 428.9
+    }
+   ]
+  },
+  {
+   "index": 38,
+   "chapter": 5,
+   "scene": "S39",
+   "heading": false,
+   "text": "So scientists looked for the fingerprint of 536. And they found one! But in the wrong year. It was off by about seven years. Oops!",
+   "start": 430.9,
+   "end": 442.263,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So scientists looked for the fingerprint of 536.",
+     "start": 430.9,
+     "end": 434.15
+    },
+    {
+     "index": 1,
+     "text": "And they found one!",
+     "start": 434.7,
+     "end": 436.138
+    },
+    {
+     "index": 2,
+     "text": "But in the wrong year.",
+     "start": 436.688,
+     "end": 438.313
+    },
+    {
+     "index": 3,
+     "text": "It was off by about seven years.",
+     "start": 438.863,
+     "end": 441.113
+    },
+    {
+     "index": 4,
+     "text": "Oops!",
+     "start": 441.663,
+     "end": 442.263
+    }
+   ]
+  },
+  {
+   "index": 39,
+   "chapter": 5,
+   "scene": "S40",
+   "heading": false,
+   "text": "Then, in 2015, a team found the mistake. The fingerprint was fine. The calendar was wrong! They had counted some of the ice layers wrong.",
+   "start": 444.263,
+   "end": 455.288,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Then, in 2015, a team found the mistake.",
+     "start": 444.263,
+     "end": 447.013
+    },
+    {
+     "index": 1,
+     "text": "The fingerprint was fine.",
+     "start": 447.563,
+     "end": 449.375
+    },
+    {
+     "index": 2,
+     "text": "The calendar was wrong!",
+     "start": 449.925,
+     "end": 451.613
+    },
+    {
+     "index": 3,
+     "text": "They had counted some of the ice layers wrong.",
+     "start": 452.163,
+     "end": 455.288
+    }
+   ]
+  },
+  {
+   "index": 40,
+   "chapter": 5,
+   "scene": "S41",
+   "heading": false,
+   "text": "How did they notice? Around the year 774, a burst of radiation from space hit the whole Earth. It left a mark in the trees, and in the ice. So the two marks have to line up!",
+   "start": 457.288,
+   "end": 470.563,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "How did they notice?",
+     "start": 457.288,
+     "end": 458.788
+    },
+    {
+     "index": 1,
+     "text": "Around the year 774, a burst of radiation from space hit the whole Earth.",
+     "start": 459.338,
+     "end": 464.15
+    },
+    {
+     "index": 2,
+     "text": "It left a mark in the trees, and in the ice.",
+     "start": 464.7,
+     "end": 467.7
+    },
+    {
+     "index": 3,
+     "text": "So the two marks have to line up!",
+     "start": 468.25,
+     "end": 470.563
+    }
+   ]
+  },
+  {
+   "index": 41,
+   "chapter": 5,
+   "scene": "S42",
+   "heading": false,
+   "text": "They slid the ice into place. And the fingerprint landed right on 536. Click! We've got you!",
+   "start": 472.563,
+   "end": 480.775,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "They slid the ice into place.",
+     "start": 472.563,
+     "end": 474.625
+    },
+    {
+     "index": 1,
+     "text": "And the fingerprint landed right on 536.",
+     "start": 475.175,
+     "end": 477.925
+    },
+    {
+     "index": 2,
+     "text": "Click!",
+     "start": 478.475,
+     "end": 479.1
+    },
+    {
+     "index": 3,
+     "text": "We've got you!",
+     "start": 479.65,
+     "end": 480.775
+    }
+   ]
+  },
+  {
+   "index": 42,
+   "chapter": 5,
+   "scene": "S43",
+   "heading": false,
+   "text": "So now we know the weapon. A volcano! But which one?",
+   "start": 482.775,
+   "end": 487.75,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So now we know the weapon.",
+     "start": 482.775,
+     "end": 484.65
+    },
+    {
+     "index": 1,
+     "text": "A volcano!",
+     "start": 485.2,
+     "end": 486.075
+    },
+    {
+     "index": 2,
+     "text": "But which one?",
+     "start": 486.625,
+     "end": 487.75
+    }
+   ]
+  },
+  {
+   "index": 43,
+   "chapter": 6,
+   "scene": "S44",
+   "heading": false,
+   "text": "And this is where it gets really good. Because the suspects keep getting away!",
+   "start": 493.15,
+   "end": 499.013,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And this is where it gets really good.",
+     "start": 493.15,
+     "end": 495.775
+    },
+    {
+     "index": 1,
+     "text": "Because the suspects keep getting away!",
+     "start": 496.325,
+     "end": 499.013
+    }
+   ]
+  },
+  {
+   "index": 44,
+   "chapter": 6,
+   "scene": "S45",
+   "heading": false,
+   "text": "Suspect number one: Iceland. In 2018, scientists found tiny pieces of volcanic glass in the ice of the Alps. They said, it's Iceland! And it was all over the news.",
+   "start": 501.013,
+   "end": 513.663,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Suspect number one: Iceland.",
+     "start": 501.013,
+     "end": 503.013
+    },
+    {
+     "index": 1,
+     "text": "In 2018, scientists found tiny pieces of volcanic glass in the ice of the Alps.",
+     "start": 503.563,
+     "end": 508.75
+    },
+    {
+     "index": 2,
+     "text": "They said, it's Iceland!",
+     "start": 509.3,
+     "end": 511.05
+    },
+    {
+     "index": 3,
+     "text": "And it was all over the news.",
+     "start": 511.6,
+     "end": 513.663
+    }
+   ]
+  },
+  {
+   "index": 45,
+   "chapter": 6,
+   "scene": "S46",
+   "heading": false,
+   "text": "But in 2023, another team tested the glass in Greenland's ice. And it didn't match Iceland at all!",
+   "start": 515.663,
+   "end": 522.775,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But in 2023, another team tested the glass in Greenland's ice.",
+     "start": 515.663,
+     "end": 519.788
+    },
+    {
+     "index": 1,
+     "text": "And it didn't match Iceland at all!",
+     "start": 520.338,
+     "end": 522.775
+    }
+   ]
+  },
+  {
+   "index": 46,
+   "chapter": 6,
+   "scene": "S47",
+   "heading": false,
+   "text": "Even stranger, the glass came in at least three different kinds. So maybe it wasn't one volcano. Maybe it was three, at almost the same time!",
+   "start": 524.775,
+   "end": 535.313,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Even stranger, the glass came in at least three different kinds.",
+     "start": 524.775,
+     "end": 529.025
+    },
+    {
+     "index": 1,
+     "text": "So maybe it wasn't one volcano.",
+     "start": 529.575,
+     "end": 531.763
+    },
+    {
+     "index": 2,
+     "text": "Maybe it was three, at almost the same time!",
+     "start": 532.313,
+     "end": 535.313
+    }
+   ]
+  },
+  {
+   "index": 47,
+   "chapter": 6,
+   "scene": "S48",
+   "heading": false,
+   "text": "Suspect number two: a volcano in El Salvador, called Ilopango. It had a gigantic eruption! But about a hundred years too early. Case dismissed!",
+   "start": 537.313,
+   "end": 548.713,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Suspect number two: a volcano in El Salvador, called Ilopango.",
+     "start": 537.313,
+     "end": 541.438
+    },
+    {
+     "index": 1,
+     "text": "It had a gigantic eruption!",
+     "start": 541.988,
+     "end": 543.925
+    },
+    {
+     "index": 2,
+     "text": "But about a hundred years too early.",
+     "start": 544.475,
+     "end": 546.975
+    },
+    {
+     "index": 3,
+     "text": "Case dismissed!",
+     "start": 547.525,
+     "end": 548.713
+    }
+   ]
+  },
+  {
+   "index": 48,
+   "chapter": 6,
+   "scene": "S49",
+   "heading": false,
+   "text": "Suspect number three: a comet! A few scientists found strange little grains in the ice. It's a fun idea. But the evidence for volcanoes is much, much stronger.",
+   "start": 550.713,
+   "end": 563.113,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Suspect number three: a comet!",
+     "start": 550.713,
+     "end": 552.838
+    },
+    {
+     "index": 1,
+     "text": "A few scientists found strange little grains in the ice.",
+     "start": 553.388,
+     "end": 557.138
+    },
+    {
+     "index": 2,
+     "text": "It's a fun idea.",
+     "start": 557.688,
+     "end": 558.938
+    },
+    {
+     "index": 3,
+     "text": "But the evidence for volcanoes is much, much stronger.",
+     "start": 559.488,
+     "end": 563.113
+    }
+   ]
+  },
+  {
+   "index": 49,
+   "chapter": 6,
+   "scene": "S50",
+   "heading": false,
+   "text": "So here's the truth. It was volcanoes, probably somewhere in the north. But which ones? Nobody knows! The case is still open.",
+   "start": 565.113,
+   "end": 576.125,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So here's the truth.",
+     "start": 565.113,
+     "end": 566.613
+    },
+    {
+     "index": 1,
+     "text": "It was volcanoes, probably somewhere in the north.",
+     "start": 567.163,
+     "end": 570.538
+    },
+    {
+     "index": 2,
+     "text": "But which ones?",
+     "start": 571.088,
+     "end": 572.275
+    },
+    {
+     "index": 3,
+     "text": "Nobody knows!",
+     "start": 572.825,
+     "end": 573.888
+    },
+    {
+     "index": 4,
+     "text": "The case is still open.",
+     "start": 574.438,
+     "end": 576.125
+    }
+   ]
+  },
+  {
+   "index": 50,
+   "chapter": 7,
+   "scene": "S51",
+   "heading": false,
+   "text": "One bad year would be a sad little story. But the Earth was only just getting up again, when the second punch landed!",
+   "start": 581.525,
+   "end": 589.825,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "One bad year would be a sad little story.",
+     "start": 581.525,
+     "end": 584.338
+    },
+    {
+     "index": 1,
+     "text": "But the Earth was only just getting up again, when the second punch landed!",
+     "start": 584.888,
+     "end": 589.825
+    }
+   ]
+  },
+  {
+   "index": 51,
+   "chapter": 7,
+   "scene": "S52",
+   "heading": false,
+   "text": "Around 540, another giant volcano erupted. And maybe one more, a few years after that. Every time it started to get warmer, it was knocked down again.",
+   "start": 591.825,
+   "end": 602.925,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Around 540, another giant volcano erupted.",
+     "start": 591.825,
+     "end": 594.7
+    },
+    {
+     "index": 1,
+     "text": "And maybe one more, a few years after that.",
+     "start": 595.25,
+     "end": 598.188
+    },
+    {
+     "index": 2,
+     "text": "Every time it started to get warmer, it was knocked down again.",
+     "start": 598.738,
+     "end": 602.925
+    }
+   ]
+  },
+  {
+   "index": 52,
+   "chapter": 7,
+   "scene": "S53",
+   "heading": false,
+   "text": "Imagine you're a kid in 536. You could grow up without ever seeing a normal summer!",
+   "start": 604.925,
+   "end": 611.1,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Imagine you're a kid in 536.",
+     "start": 604.925,
+     "end": 606.925
+    },
+    {
+     "index": 1,
+     "text": "You could grow up without ever seeing a normal summer!",
+     "start": 607.475,
+     "end": 611.1
+    }
+   ]
+  },
+  {
+   "index": 53,
+   "chapter": 7,
+   "scene": "S54",
+   "heading": false,
+   "text": "And then, it got even worse.",
+   "start": 613.1,
+   "end": 615.1,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And then, it got even worse.",
+     "start": 613.1,
+     "end": 615.1
+    }
+   ]
+  },
+  {
+   "index": 54,
+   "chapter": 8,
+   "scene": "S55",
+   "heading": false,
+   "text": "In 541, a deadly disease turned up in a harbour in Egypt. And then it got on the ships.",
+   "start": 620.5,
+   "end": 626.925,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "In 541, a deadly disease turned up in a harbour in Egypt.",
+     "start": 620.5,
+     "end": 624.312
+    },
+    {
+     "index": 1,
+     "text": "And then it got on the ships.",
+     "start": 624.862,
+     "end": 626.925
+    }
+   ]
+  },
+  {
+   "index": 55,
+   "chapter": 8,
+   "scene": "S56",
+   "heading": false,
+   "text": "By the next spring, it was in Constantinople, one of the biggest cities in the world. And Procopius was there again! He says the city ran out of places to bury the dead.",
+   "start": 628.925,
+   "end": 641.212,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "By the next spring, it was in Constantinople, one of the biggest cities in the world.",
+     "start": 628.925,
+     "end": 634.487
+    },
+    {
+     "index": 1,
+     "text": "And Procopius was there again!",
+     "start": 635.037,
+     "end": 637.162
+    },
+    {
+     "index": 2,
+     "text": "He says the city ran out of places to bury the dead.",
+     "start": 637.712,
+     "end": 641.212
+    }
+   ]
+  },
+  {
+   "index": 56,
+   "chapter": 8,
+   "scene": "S57",
+   "heading": false,
+   "text": "Today, we even know what it was. Scientists found its DNA in very old teeth and bones. It was the plague. The same kind of germ that later caused the Black Death!",
+   "start": 643.212,
+   "end": 655.8,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Today, we even know what it was.",
+     "start": 643.212,
+     "end": 645.462
+    },
+    {
+     "index": 1,
+     "text": "Scientists found its DNA in very old teeth and bones.",
+     "start": 646.012,
+     "end": 649.575
+    },
+    {
+     "index": 2,
+     "text": "It was the plague.",
+     "start": 650.125,
+     "end": 651.5
+    },
+    {
+     "index": 3,
+     "text": "The same kind of germ that later caused the Black Death!",
+     "start": 652.05,
+     "end": 655.8
+    }
+   ]
+  },
+  {
+   "index": 57,
+   "chapter": 8,
+   "scene": "S58",
+   "heading": false,
+   "text": "So did the volcanoes cause the plague? Slow down! Hungry people get sick more easily. So the cold may have helped. But nobody has proved it.",
+   "start": 657.8,
+   "end": 669.75,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So did the volcanoes cause the plague?",
+     "start": 657.8,
+     "end": 660.425
+    },
+    {
+     "index": 1,
+     "text": "Slow down!",
+     "start": 660.975,
+     "end": 661.85
+    },
+    {
+     "index": 2,
+     "text": "Hungry people get sick more easily.",
+     "start": 662.4,
+     "end": 664.837
+    },
+    {
+     "index": 3,
+     "text": "So the cold may have helped.",
+     "start": 665.387,
+     "end": 667.387
+    },
+    {
+     "index": 4,
+     "text": "But nobody has proved it.",
+     "start": 667.937,
+     "end": 669.75
+    }
+   ]
+  },
+  {
+   "index": 58,
+   "chapter": 8,
+   "scene": "S59",
+   "heading": false,
+   "text": "And how many people died? Some say almost half the people around the Mediterranean. Others say far fewer. Historians are still arguing about it today!",
+   "start": 671.75,
+   "end": 683.587,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And how many people died?",
+     "start": 671.75,
+     "end": 673.562
+    },
+    {
+     "index": 1,
+     "text": "Some say almost half the people around the Mediterranean.",
+     "start": 674.112,
+     "end": 677.925
+    },
+    {
+     "index": 2,
+     "text": "Others say far fewer.",
+     "start": 678.475,
+     "end": 680.037
+    },
+    {
+     "index": 3,
+     "text": "Historians are still arguing about it today!",
+     "start": 680.587,
+     "end": 683.587
+    }
+   ]
+  },
+  {
+   "index": 59,
+   "chapter": 9,
+   "scene": "S60",
+   "heading": false,
+   "text": "In the far north, in Scandinavia, whole farms were left empty.",
+   "start": 688.987,
+   "end": 693.112,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "In the far north, in Scandinavia, whole farms were left empty.",
+     "start": 688.987,
+     "end": 693.112
+    }
+   ]
+  },
+  {
+   "index": 60,
+   "chapter": 9,
+   "scene": "S61",
+   "heading": false,
+   "text": "And there, people told a story about the end of the world. It starts with three winters in a row, and no summer in between.",
+   "start": 695.112,
+   "end": 703.787,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And there, people told a story about the end of the world.",
+     "start": 695.112,
+     "end": 698.987
+    },
+    {
+     "index": 1,
+     "text": "It starts with three winters in a row, and no summer in between.",
+     "start": 699.537,
+     "end": 703.787
+    }
+   ]
+  },
+  {
+   "index": 61,
+   "chapter": 9,
+   "scene": "S62",
+   "heading": false,
+   "text": "Is that a memory of 536? Some researchers think so. We can't be sure. But it gives me goosebumps!",
+   "start": 705.787,
+   "end": 714.312,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Is that a memory of 536?",
+     "start": 705.787,
+     "end": 707.537
+    },
+    {
+     "index": 1,
+     "text": "Some researchers think so.",
+     "start": 708.087,
+     "end": 709.962
+    },
+    {
+     "index": 2,
+     "text": "We can't be sure.",
+     "start": 710.512,
+     "end": 711.825
+    },
+    {
+     "index": 3,
+     "text": "But it gives me goosebumps!",
+     "start": 712.375,
+     "end": 714.312
+    }
+   ]
+  },
+  {
+   "index": 62,
+   "chapter": 9,
+   "scene": "S63",
+   "heading": false,
+   "text": "And yet, people didn't give up. About a hundred years later, the ice shows something new. Smoke from silver mines! People were making coins, and trading again.",
+   "start": 716.312,
+   "end": 728.712,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And yet, people didn't give up.",
+     "start": 716.312,
+     "end": 718.5
+    },
+    {
+     "index": 1,
+     "text": "About a hundred years later, the ice shows something new.",
+     "start": 719.05,
+     "end": 722.862
+    },
+    {
+     "index": 2,
+     "text": "Smoke from silver mines!",
+     "start": 723.412,
+     "end": 725.162
+    },
+    {
+     "index": 3,
+     "text": "People were making coins, and trading again.",
+     "start": 725.712,
+     "end": 728.712
+    }
+   ]
+  },
+  {
+   "index": 63,
+   "chapter": 10,
+   "scene": "S64",
+   "heading": false,
+   "text": "So, could it happen again? It already did! In 1815, a volcano called Tambora erupted in Indonesia.",
+   "start": 734.112,
+   "end": 741.962,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So, could it happen again?",
+     "start": 734.112,
+     "end": 735.987
+    },
+    {
+     "index": 1,
+     "text": "It already did!",
+     "start": 736.537,
+     "end": 737.725
+    },
+    {
+     "index": 2,
+     "text": "In 1815, a volcano called Tambora erupted in Indonesia.",
+     "start": 738.275,
+     "end": 741.962
+    }
+   ]
+  },
+  {
+   "index": 64,
+   "chapter": 10,
+   "scene": "S65",
+   "heading": false,
+   "text": "And 1816 became the year without a summer. In America, there was frost in July! Around the world, the harvests failed.",
+   "start": 743.962,
+   "end": 753.062,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And 1816 became the year without a summer.",
+     "start": 743.962,
+     "end": 746.837
+    },
+    {
+     "index": 1,
+     "text": "In America, there was frost in July!",
+     "start": 747.387,
+     "end": 749.887
+    },
+    {
+     "index": 2,
+     "text": "Around the world, the harvests failed.",
+     "start": 750.437,
+     "end": 753.062
+    }
+   ]
+  },
+  {
+   "index": 65,
+   "chapter": 10,
+   "scene": "S66",
+   "heading": false,
+   "text": "And the next one? Scientists say the chance is about one in six in the next hundred years. That's one roll of a dice!",
+   "start": 755.062,
+   "end": 764.1,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And the next one?",
+     "start": 755.062,
+     "end": 756.375
+    },
+    {
+     "index": 1,
+     "text": "Scientists say the chance is about one in six in the next hundred years.",
+     "start": 756.925,
+     "end": 761.675
+    },
+    {
+     "index": 2,
+     "text": "That's one roll of a dice!",
+     "start": 762.225,
+     "end": 764.1
+    }
+   ]
+  },
+  {
+   "index": 66,
+   "chapter": 10,
+   "scene": "S67",
+   "heading": false,
+   "text": "But we're not in 536 anymore. We'd see it coming around the world. We'd know what it is. And we can send food to each other. We just have to be ready!",
+   "start": 766.1,
+   "end": 778.675,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But we're not in 536 anymore.",
+     "start": 766.1,
+     "end": 768.162
+    },
+    {
+     "index": 1,
+     "text": "We'd see it coming around the world.",
+     "start": 768.712,
+     "end": 771.212
+    },
+    {
+     "index": 2,
+     "text": "We'd know what it is.",
+     "start": 771.762,
+     "end": 773.325
+    },
+    {
+     "index": 3,
+     "text": "And we can send food to each other.",
+     "start": 773.875,
+     "end": 776.312
+    },
+    {
+     "index": 4,
+     "text": "We just have to be ready!",
+     "start": 776.862,
+     "end": 778.675
+    }
+   ]
+  },
+  {
+   "index": 67,
+   "chapter": 11,
+   "scene": "S68",
+   "heading": false,
+   "text": "So, let's close the file. The witnesses saw a pale Sun. The trees felt the cold. And the ice kept the fingerprint. It was volcanoes. But their names? Still a secret!",
+   "start": 784.075,
+   "end": 799.062,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So, let's close the file.",
+     "start": 784.075,
+     "end": 785.887
+    },
+    {
+     "index": 1,
+     "text": "The witnesses saw a pale Sun.",
+     "start": 786.437,
+     "end": 788.5
+    },
+    {
+     "index": 2,
+     "text": "The trees felt the cold.",
+     "start": 789.05,
+     "end": 790.8
+    },
+    {
+     "index": 3,
+     "text": "And the ice kept the fingerprint.",
+     "start": 791.35,
+     "end": 793.662
+    },
+    {
+     "index": 4,
+     "text": "It was volcanoes.",
+     "start": 794.212,
+     "end": 795.525
+    },
+    {
+     "index": 5,
+     "text": "But their names?",
+     "start": 796.075,
+     "end": 797.325
+    },
+    {
+     "index": 6,
+     "text": "Still a secret!",
+     "start": 797.875,
+     "end": 799.062
+    }
+   ]
+  },
+  {
+   "index": 68,
+   "chapter": 11,
+   "scene": "S69",
+   "heading": false,
+   "text": "So what would you do, if the Sun went dim for a whole year? Tell us in the comments! And if you like mysteries like this one, we have many more. Subscribe, and keep asking the big questions!",
+   "start": 801.062,
+   "end": 815.4,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So what would you do, if the Sun went dim for a whole year?",
+     "start": 801.062,
+     "end": 805.0
+    },
+    {
+     "index": 1,
+     "text": "Tell us in the comments!",
+     "start": 805.55,
+     "end": 807.3
+    },
+    {
+     "index": 2,
+     "text": "And if you like mysteries like this one, we have many more.",
+     "start": 807.85,
+     "end": 811.787
+    },
+    {
+     "index": 3,
+     "text": "Subscribe, and keep asking the big questions!",
+     "start": 812.337,
+     "end": 815.4
+    }
+   ]
+  }
+ ]
+}

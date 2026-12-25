@@ -23,10 +23,17 @@ def other_render():
         if OTHER.search(cmd) and not re.match(r'\S*(bash|sh) -c', cmd): return cmd[:90]
 
 
+def on_battery():
+    """No mains power: a render would empty the battery under the user's own work."""
+    P = [p for p in Path('/sys/class/power_supply').glob('*') if (p / 'type').read_text().strip() == 'Mains']
+    return bool(P) and all((p / 'online').read_text().strip() == '0' for p in P)
+
+
 def main(vid, *chapters):
     d = ROOT / '.tmp' / 'qa' / vid; d.mkdir(parents=True, exist_ok=True)
     skip = [f'/public/{p.name}/' for p in (ROOT / 'public').glob('[0-9][0-9][0-9]') if p.name not in (vid, '001')]
-    ex = ['/.git', '/.tmp', '/.queue', '/node_modules', '/local-files', '/docs', '/src/active.generated.ts', '__pycache__', '.qa'] + skip
+    ex = ['/.git', '/.tmp', '/.queue', '/node_modules', '/local-files', '/docs', '/src/active.generated.ts', '__pycache__', '.qa', 'script.narration/.cache', 'script.narration/word-tests'] + skip
+    ex += [f'/videos/{p.name}/narration/script.narration' for p in (ROOT / 'videos').glob('[0-9]*') if not p.name.startswith(vid)]      # recordings of the other videos: gigabytes nobody reads here
     r = subprocess.run(['rsync', '-a', '--delete', *[f'--exclude={e}' for e in ex], f'{ROOT}/', f'{d}/'])
     if r.returncode not in (0, 24): raise SystemExit(f'rsync failed: {r.returncode}')      # 24: a scratch file vanished meanwhile, harmless
     if not (d / 'node_modules').exists(): (d / 'node_modules').symlink_to(ROOT / 'node_modules')
@@ -39,6 +46,7 @@ def main(vid, *chapters):
     if chapters: ids = [c for c in ids if int(c[-2:]) in map(int, chapters)]
     for c in ids:
         while (o := other_render()): print('waiting for', o, flush=True); time.sleep(20)
+        while on_battery(): print('waiting: the laptop runs on battery', flush=True); time.sleep(60)
         t = time.time()
         subprocess.run(['nice', '-n', '15', 'npx', 'remotion', 'render', 'src/index.ts', c, str(run / f'{c[-4:]}.mp4'), '--muted', '--scale=0.5',
                         f"--concurrency={os.environ.get('QA_CONC', '4')}", '--jpeg-quality=75', '--log=error'], cwd=d, check=True)

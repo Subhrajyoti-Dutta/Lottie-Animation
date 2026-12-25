@@ -185,7 +185,7 @@ scene('S10', [
     small('First to Listen for Aliens, Full Time', 600, 290, at=a('to listen for aliens'), size=46, until=a('This is called', -0.1)),
     tx('SETI', 600, 180, 120, 'lemon', at=a('This is called', 0.4), until=a('the printouts', -0.2)),
     small('The Search for Extraterrestrial Intelligence', 600, 300, at=a('the Search for'), size=42, until=a('the printouts', -0.2)),
-    strip(1360, 540, w=440, h=500, rows=11, sig=False, scroll=[[a('Night after night', -0.3), 0], [1, 26]], at=a('Night after night', -0.5), ident='stripb'), printer(1360, 790, at=a('Night after night', -0.5)),
+    strip(1360, 540, w=440, h=500, rows=11, sig=False, scroll=[[a('Night after night', -0.3), 0], [1, 26]], at=a('Night after night', -0.5), ident='strip'), printer(1360, 790, at=a('Night after night', -0.5)),
     ch('ollie', 1770, G, 240, [[0, 'happy'], [a('Night after night', 1.0), 'neutral'], [a('Nothing.'), 'tired']], at=a('Night after night', 0.2)),
     stamp('Nothing', 600, 260, at=a('Nothing.'), color='red', size=120),
 ], **OUT)
@@ -196,14 +196,14 @@ scene('S11', [
     night(), ear(545, 900, 72, wave=[[a('running all on its own', -0.4), 0], [a('Nobody', 1.2), 1]], sfx=[[a('running all on its own'), 'glide_down', 3]]),
     tx('August 15, 1977', 600, 205, 92, 'lemon', at=a('August')),
     small('Nobody Was Listening', 600, 310, at=a('Nobody'), size=50),
-    strip(1360, 540, w=440, h=500, rows=11, sig=False, scroll=[[a('Just a computer', -0.4), 0], [1, 9]], ident='stripb', at=0, sfx=[[a('quietly printing'), 'tick', 3]]), printer(1360, 790),
+    strip(1360, 540, w=440, h=500, rows=11, sig=False, scroll=[[a('Just a computer', -0.4), 0], [1, 9]], ident='strip', at=0, sfx=[[a('quietly printing'), 'tick', 3]]), printer(1360, 790),
     dict(t='icon', k='moon', x=1700, y=200, s=130),
 ], **OUT)
 a = A('S12')
 L6 = ['Six.', 'E.', 'Q.', 'U.', 'J.', 'Five']
 scene('S12', [
     room(),
-    strip(scroll=[[0, 0], [a('Until he found', -0.6), 13.5], [a('Until he found', 0.4), 14]], reveal=[k for i, s in enumerate(L6) for k in ([a(s), i], [a(s, 0.3), i + 1])],
+    strip(scroll=[[0, 9], [a('Until he found', -0.6), 13.5], [a('Until he found', 0.4), 14]], reveal=[k for i, s in enumerate(L6) for k in ([a(s), i], [a(s, 0.3), i + 1])],
           circle=[[a('Five', -0.2), 0], [a('Five', 0.6), 1]], sfx=[[a('Until he found', 0.2), 'reveal', 2]] + [[a(s), 'tick', 3] for s in L6[1:5:2]]),
     printer(),
     ch('ollie', 540, G, 320, [[0, 'happy'], [a('boring job'), 'tired'], [a('Until he found'), 'amazed'], [a('Five'), 'shocked']], look=[6, 0], at=a('Jerry Ehman', -0.4)),
@@ -216,19 +216,19 @@ scene('S13', [
     tx('A Secret Code?', 820, 540, 76, 'paper', at=a('a secret code', -0.5), until=a("It's a volume", -0.2)),
     dict(t='strike', x=820, y=540, s=180, at=a('a secret code', 0.4), until=a("It's a volume", -0.2), sfx=[[a('a secret code', 0.4), 'tick', 3]]),
     tx('A Volume Meter!', 820, 540, 84, 'aqua', at=a("It's a volume")),
-    X('meter', 1330, 420, h=600, w=130, level=[[a("It's a volume"), 0]] + [[a("It's a volume", 0.25 * i), v] for i, v in enumerate([0, 9, 4, 17, 11, 25, 14, 30, 6, 12], 0) if i], at=a("It's a volume", -0.2), sfx=[[a("It's a volume", 0.2), 'rise', 3]]),
+    X('meter', 1330, 420, h=600, w=130, level=[[a("It's a volume"), 0]] + [[a("It's a volume", 0.3 * i), v] for i, v in enumerate([0, 9, 4, 17, 11, 25, 14, 30, 6, 12], 0) if i], at=a("It's a volume", -0.2), sfx=[[a("It's a volume", 0.2), 'rise', 3]]),
     ch('ollie', 440, G, 280, [[0, 'happy'], [a('not a secret'), 'neutral'], [a("It's a volume"), 'proud']]),
     ch('stella', 1660, G, 280, [[0, 'excited'], [a('not a secret'), 'shocked'], [a("It isn't something"), 'sad'], [a("It's a volume"), 'thinking']], at=a('a myth'), wear=hb()),
-])
+], morph=True)
 a = A('S14')
 scene('S14', [
     tx('How Loud Was the Sky?', 960, 130, 68, 'paper', at=a('how loud', -0.2), until=a('it ran out', -0.2)),
     tx('Out of Numbers? Use Letters!', 960, 130, 68, 'lemon', at=a('it ran out')),
     X('scale', 960, 690, w=1600, h=440, n=[[a('A blank space'), 0], [a('A blank space', 0.4), 1], [a('one, two', -0.1), 1], [a('to nine', 0.3), 10], [a('A is louder', -0.1), 10], [a('A is louder', 0.4), 11], [a('B is louder', -0.1), 11], [a('B is louder', 0.3), 12],
-      [a('And so on', -0.7), 12], [a('And so on', 0.5), 31]], at=a('A blank space', -0.3), sfx=[[a('one, two'), 'rise', 3], [a('And so on'), 'rise', 2]]),
+      [a('And so on', -0.7), 12], [a('And so on', 0.5), 31]], at=0.03, sfx=[[a('one, two'), 'rise', 3], [a('And so on'), 'rise', 2]]),
     ch('ollie', 300, G, 200, [[0, 'happy'], [a('ran out of numbers'), 'amazed'], [a('And so on'), 'excited']]),
     ch('stella', 1640, G, 200, [[0, 'thinking'], [a('switched to letters'), 'amazed'], [a('And so on'), 'happy']], wear=hb()),
-])
+], morph=True)
 a = A('S15')
 VALS = [6, 14, 26, 30, 19, 5]
 CH = dict(w=1100, h=580, vals=VALS, ident='chart')
@@ -238,7 +238,7 @@ scene('S15', [
     tx('The Peak!', 1040, 120, 68, 'lemon', at=a("That's the peak"), until=a('The signal climbed', -0.1)),
     tx('Climbed, Peaked, Faded', 1040, 120, 64, 'paper', at=a('climbed')),
     ch('ollie', 270, G, 290, [[0, 'happy'], [a('Q, louder'), 'amazed'], [a("That's the peak"), 'excited'], [a('faded'), 'neutral']], pose=[[0, None], [a('Six.'), 'point'], [a("That's the peak"), 'armsUp'], [a('Then J'), None]]),
-])
+], morph=True)
 a = A('S16')
 scene('S16', [
     X('chart', 1040, 510, n=6, beam=[[a("That's exactly"), 0], [a('one point in the sky', 1.0), 1]], sfx=[[a("That's exactly"), 'reveal', 2]], **CH),
@@ -288,7 +288,7 @@ scene('S20', [
     small('A Tiny Radio Whisper', 460, 650, at=a('gives off', 0.1), size=48),
     ch('kiki', 1440, G, 260, [[0, 'confused'], [a('hydrogen'), 'happy'], [a('radio whisper'), 'amazed'], [a('Anyone who'), 'excited']]),
     ch('stella', 1700, G, 260, [[0, 'excited']], pose=[[0, 'armsUp']], at=a('Even aliens', -0.3), wear=hb()),
-])
+], morph=True)
 a = A('S21')
 TW = a('the tallest tower', -0.3)
 scene('S21', [
@@ -297,7 +297,7 @@ scene('S21', [
     tx('The Hydrogen Line', 960, 130, 76, 'lemon', at=a('the hydrogen line'), sfx=[[a('the hydrogen line'), 'reveal', 2]]),
     ch('kiki', [[0, 1440], [a('would both head', -0.2), 1440], [a('the tallest tower', 1.4), 1130]], G, 260, [[0, 'worried'], [a('would both head'), 'happy'], [a('And for'), 'excited']], pose=[[0, None], [a('the tallest tower', 1.4), 'wave']]),
     ch('stella', [[0, 420], [a('would both head', -0.2), 420], [a('the tallest tower', 1.4), 790]], G, 260, [[0, 'confused'], [a('would both head'), 'happy'], [a('And for'), 'love']], pose=[[0, None], [a('the tallest tower', 1.4), 'waveL']], wear=hb(), at=a('Lost in a', -0.3)),
-])
+], morph=True)
 a = A('S22')
 scene('S22', [
     night(),
@@ -321,7 +321,7 @@ scene('S23', [
 a = A('S24')
 scene('S24', [
     X('channels', 960, 660, w=1400, h=420, hot=31, lit=[[a('just one of', -0.3), 0], [a('just one of', 0.4), 1], [a('Natural radio', -0.2), 1], [a('Natural radio', 0.4), 0], [a('one person whistling', -0.2), 0], [a('one person whistling', 0.5), 1]],
-      smear=[[a('spread across', -0.2), 0], [a('spread across', 0.9), 1], [a('A narrow signal', -0.1), 1], [a('A narrow signal', 0.6), 0]], at=a('fifty channels', -0.4), sfx=[[a('just one of'), 'zap', 2], [a('spread across'), 'rise', 3], [a('one person whistling'), 'glide_up', 3]]),
+      smear=[[a('spread across', -0.2), 0], [a('spread across', 0.9), 1], [a('A narrow signal', -0.1), 1], [a('A narrow signal', 0.6), 0]], at=0.03, sfx=[[a('just one of'), 'zap', 2], [a('spread across'), 'rise', 3], [a('one person whistling'), 'glide_up', 3]]),
     small('50 Channels', 960, 730, at=a('fifty channels'), size=44, until=a('Natural radio', 0.4)),
     tx('Just One Channel!', 960, 140, 72, 'lemon', at=a('just one of'), until=a('Natural radio', -0.1)),
     tx('Natural: Like a Crowd', 960, 140, 72, 'aqua', at=a('Natural radio', 0.2), until=a('A narrow signal', -0.1)),
@@ -329,7 +329,7 @@ scene('S24', [
     tx('Usually a Machine', 960, 140, 76, 'paper', at=a('on Earth, the things')),
     ch('tess', 330, G, 250, [[0, 'neutral'], [a('just one of'), 'amazed'], [a('one person'), 'happy'], [a('usually machines'), 'thinking']]),
     ch('kiki', 1600, G, 250, [[0, 'happy'], [a('like a crowd'), 'amazed'], [a('one person'), 'love'], [a('usually machines'), 'confused']]),
-])
+], morph=True)
 a = A('S25')
 IT = [('Strong', 'Strong'), ('Narrow', 'Narrow'), ('On the hydrogen', 'On the Hydrogen Line'), ("In a band where", 'In a Quiet Band'), ('And moving', 'Moving With the Stars')]
 scene('S25', [
@@ -337,7 +337,7 @@ scene('S25', [
     ch('stella', 1560, G, 310, [[0, 'happy'], [a('already celebrating'), 'excited']], pose=[[0, None], [a('already celebrating', -0.3), 'armsUp']], motion=[[0, 'idle'], [a('already celebrating'), 'bounce']], wear=hb(), at=a('Strong', -0.4)),
     ch('tess', 340, G, 300, [[0, 'neutral'], [a('one finger'), 'thinking'], [a('there was'), 'worried']], pose=[[0, None], [a('one finger'), 'point']]),
     tx('One Problem...', 960, 820, 72, 'flamingo', at=a('there was a problem', -0.3), sfx=[[a('there was a problem', -0.2), 'impact', 3]]),
-])
+], morph=True)
 
 # ================================================================ 5. The Signal That Switched Off
 W2 = dict(w=600, h=380, gap=100, horns=2, drift=-45, cid=2, ident='two')
@@ -421,11 +421,11 @@ a = A('S34')
 BIT = a('But the fish')
 scene('S34', [
     night(),
-    X('fish', 560, 805, tug=[[a('a pretty strong tug', -0.2), 0], [a('a pretty strong tug', 0.3), 1], [BIT, 0.8], [a('But the fish', 0.5), 0]], gone=[[a('But the fish', 0.2), 0], [a('never bit', 1.4), 1]], sfx=[[a('a pretty strong tug'), 'stretch', 2], [a('But the fish', 0.4), 'glide_up', 3]], at=a(0.0)),
+    X('fish', 560, 805, tug=[[a('a pretty strong tug', -0.2), 0], [a('a pretty strong tug', 0.3), 1], [BIT, 0.8], [a('But the fish', 0.5), 0]], gone=[[a('But the fish', 0.2), 0], [a('never bit', 1.4), 1]], sfx=[[a('a pretty strong tug'), 'stretch', 2], [a('But the fish', 0.4), 'glide_up', 3]], at=0.03),
     tx('More Than 20 Years', 960, 130, 76, 'lemon', at=a('more than twenty', -0.2), until=a('He called', -0.1)),
     quote('a pretty strong tug on the cosmic fishing line', 1250, 760, a('a pretty strong tug', -0.2), size=48, w=860),
     ch('reggie', 470, G, 320, [[0, 'neutral'], [a('a pretty strong tug'), 'excited'], [a('But the fish'), 'shocked'], [a('never bit'), 'sad']], pose=[[0, 'point']]),
-], **OUT)
+], morph=True, **OUT)
 a = A('S35')
 scene('S35', [
     X('starchart', 880, 370, boxes=1, pick=[[a('one good candidate', -0.2), 0], [a('one good candidate', 0.5), 1]], sfx=[[a('one good candidate'), 'reveal', 2]], at=0, **CHART5),
@@ -437,13 +437,13 @@ scene('S35', [
 a = A('S36')
 scene('S36', [
     night(),
-    X('lighthouse', 1420, 945, s=430, at=a('like a lighthouse', -0.4), sfx=[[a('like a lighthouse'), 'glide_up', 3]]),
+    X('lighthouse', 1420, 945, s=430, at=0.03, sfx=[[a('like a lighthouse'), 'glide_up', 3]]),
     tx('What If It Repeats at Random?', 760, 140, 64, 'lemon', at=a('What if'), until=a('All that', -0.1)),
     tx("Still Not Ruled Out!", 700, 140, 72, 'paper', at=a("still wasn't"), until=a('Someone would', -0.1)),
     tx('About 2 More Months', 700, 140, 76, 'lemon', at=a('two more months', -0.6)), badge(700, 240, at=a('two more months', 0.1)),
     ch('reggie', 420, G, 300, [[0, 'thinking'], [a('Gray and'), 'neutral'], [a("still wasn't"), 'amazed'], [a('Someone would'), 'happy']]),
     ch('ollie', 1000, G, 270, [[0, 'neutral'], [a('worked it out'), 'thinking'], [a("still wasn't"), 'amazed'], [a('Someone would'), 'excited']], at=a('David Kipping', -0.4)), name_tag('David Kipping', 1000, 1010, at=a('David Kipping')),
-], **OUT)
+], morph=True, **OUT)
 a = A('S37')
 scene('S37', [
     night(), X('lighthouse', 1420, 945, s=430),
@@ -466,11 +466,12 @@ def sus(i, on=0, v=0, **k):
 a = A('S38')
 lit = lambda p0, p1: [[a(p0, -0.3), 0], [a(p0, 0.2), 1], [a(p1, -0.4), 1], [a(p1, 0.1), 0]]
 scene('S38', [
-    lineup(), tx('The Suspects', 960, 90, 70, 'paper', at=a('the suspects', -0.4)),
+    lineup(),
     sus(0, lit('A planet?', 'A plane?'), [[a('None near'), 0], [a('None near', 0.4), 1]], sfx=[[a('None near'), 'card', 3]]), sus(1, lit('A plane?', 'A satellite?'), [[a('zoom across', 0.3), 0], [a('zoom across', 0.7), 1]]),
     sus(2, [[a('A satellite?', -0.3), 0], [a('A satellite?', 0.2), 1]], [[a('None that we'), 0], [a('None that we', 0.4), 1]], sfx=[[a('None that we'), 'card', 3]]), sus(3), sus(4), sus(5),
     ch('tess', [[0, 960], [a('A planet?', -0.8), 960], [a('A planet?', 0.3), 420], [a('A plane?', -0.3), 420], [a('A plane?', 0.5), 690], [a('A satellite?', -0.3), 690], [a('A satellite?', 0.5), 960]], 985, 230,
        [[0, 'happy'], [a('A planet?'), 'thinking'], [a('A plane?'), 'confused'], [a('A satellite?'), 'thinking'], [a("shouldn't use"), 'proud']], at=a('Tess has', -0.2)),
+    tx('The Suspects', 960, 90, 70, 'paper', at=a('the suspects', -0.4)),
 ], **OUT)
 a = A('S39')
 ST = a('Still, many', -0.2)
@@ -480,6 +481,7 @@ scene('S39', [
     small('Space Junk', 1480, 480, at=a('space junk', -0.1), size=48, until=ST), tx('An Echo of Ourselves?', 960, 120, 68, 'lemon', at=a('bouncing back'), until=ST),
     lineup(until=a('A radio signal', 0.3)), *[sus(i, 1 if i == 2 else 0, 1 if i < 3 else 0, until=a('A radio signal', -0.2)) if i != 3 else sus(3, [[a('Next suspect'), 0], [a('Next suspect', 0.4), 1]], 0, until=a('A radio signal', -0.2)) for i in range(6)],
     X('lineup', 960, 540, at=ST, ident='lineup2'), *[dict(sus(i, 1 if i == 3 else 0, [[a('probably something', -0.2), 0], [a('probably something', 0.3), 1]] if i == 3 else 1 if i < 3 else 0, at=ST), ident=f'susb{i}') for i in range(6)],
+    ch('ollie', 520, 985, 230, [[0, 'worried'], [a('Boring answers', 0.4), 'happy']], pose=[[0, 'shrug'], [a('Boring answers', 0.4), 'wave']], at=a('probably something', 0.2), entrance='walk'),
     ch('tess', [[0, 960], [a('Next suspect'), 960], [a('Next suspect', 1.2), 1230]], 985, 230, [[0, 'proud'], [a('A radio signal'), 'thinking'], [a('much less'), 'confused'], [a('probably something'), 'neutral'], [a('Boring answers'), 'proud']]),
 ], bg='space', ground=True, **OUT)
 a = A('S40')
@@ -520,7 +522,7 @@ scene('S44', [
     X('arecibo', 960, 640, s=108, ident='arecibo', at=a(-0.2), fall=[[CD, 0], [a('crashed down', 0.7), 1], [a('But just a few', 0.1), 1], [a('But just a few', 1.3), 0]], scan=[[a('scanning', -0.5), 0], [a('scanning', 0.4), 1]], sfx=[[a('crashed down', 0.5), 'rumble', 1], [a('But just a few', 0.1), 'rise', 3]]),
     tx('Arecibo', 960, 110, 84, 'lemon', at=a('Arecibo'), until=a('In December', -0.1)), tx('December 2020', 960, 110, 76, 'flamingo', at=a('In December'), until=a('But just a few', -0.1)), tx('A Few Months Earlier', 960, 110, 68, 'lemon', at=a('But just a few')),
     ch('bo', 1640, 1000, 250, [[0, 'proud'], [CD, 'shocked'], [a('was gone'), 'sad'], [a('But just a few'), 'thinking'], [a('scanning'), 'excited']]),
-], bg='space', **OUT)
+], morph=True, bg='space', **OUT)
 a = A('S45')
 SP = [(760, 330), (1010, 480), (1230, 300), (1450, 470), (1640, 300)]
 scene('S45', [
@@ -531,7 +533,7 @@ scene('S45', [
     tx('Just Like the Wow!', 1130, 120, 66, 'lemon', at=a('a lot like'), until=a('Just about', -0.1)), tx('But 100 Times Fainter', 1130, 120, 66, 'paper', at=a('Just about'), until=a("But they weren't", -0.1)),
     tx('Cold Hydrogen Clouds!', 1130, 120, 72, 'aqua', at=a('They came from')),
     ch('bo', 1000, G, 270, [[0, 'happy'], [a('they found'), 'amazed'], [a("weren't aliens"), 'neutral'], [a('They came from'), 'love']]),
-])
+], morph=True)
 a = A('S46')
 scene('S46', [
     X('cloud', 960, 440, r=[[0, 92], [a('one of these clouds', -0.4), 92], [a('one of these clouds', 0.9), 240]], bright=[[a('suddenly got', -0.1), 0], [a('hundred times brighter', 0.8), 1]], ident='cloud', at=0, sfx=[[a('hundred times brighter', -0.2), 'big', 2]]),
@@ -542,7 +544,7 @@ a = A('S47')
 ER = a('magnetars erupt', 0.3)
 scene('S47', [
     X('cloud', [[0, 960], [a('What could', 0.3), 960], [a('is a magnetar', -0.2), 380]], [[0, 440], [a('is a magnetar', -0.2), 400]], r=[[0, 240], [a('What could', 0.3), 240], [a('is a magnetar', -0.2), 130]], bright=[[0, 1], [a('What could', 0.8), 0]], ident='cloud'),
-    X('magnetar', 1100, 460, r=[[a('is a magnetar', -0.4), 20], [a('is a magnetar', 0.8), 86]], burst=[[ER, 0], [a('magnetars erupt', 1.9), 1], [a('one burst', -0.05), 1], [a('one burst'), 0], [a('one burst', 2.2), 1]], at=a('is a magnetar', -0.4), ident='mag', sfx=[[a('is a magnetar'), 'appear', 2], [ER, 'big', 1]]),
+    X('magnetar', 1100, 460, r=[[a('is a magnetar', -0.4), 20], [a('is a magnetar', 0.8), 86]], burst=[[ER, 0], [a('magnetars erupt', 1.9), 1], [a('one burst'), 1], [a('one burst', 2.2), 2]], at=a('is a magnetar', -0.4), ident='mag', sfx=[[a('is a magnetar'), 'appear', 2], [ER, 'big', 1]]),
     tx('A Magnetar', 1100, 120, 84, 'lemon', at=a('is a magnetar'), until=a('And every so', -0.1)), small('Small, Dead, and Incredibly Magnetic', 1100, 790, at=a('one of the strongest', -0.3), size=46, until=a('And every so', -0.1)),
     tx('1 Burst = 1,000 Years of Sunlight', 1000, 120, 62, 'lemon', at=a('one burst')),
     ch('kiki', 360, G, 260, [[0, 'shocked'], [a('is a magnetar'), 'confused'], [a('one of the strongest'), 'amazed'], [ER, 'scared'], [a('one burst'), 'amazed']]),
@@ -570,7 +572,7 @@ scene('S49', [
     dict(t='paper', x=1390, y=380, w=500, h=340, title='The Astrophysical Journal', lines=5, k=[[a('Other scientists'), 0], [a('it was finally', 0.4), 1]], at=a('Other scientists', -0.3), sfx=[[a('Other scientists'), 'card', 3]]),
     tx('Published!', 1390, 640, 60, 'lemon', at=a('it was finally')), small('December 2026', 1390, 715, at=a('December 2026', -0.1), size=44),
     ch('bo', 1680, G, 240, [[0, 'happy'], [a('That sounds'), 'excited'], [a('Other scientists'), 'neutral'], [a('it was finally'), 'proud']], at=a(0.1)),
-])
+], morph=True)
 a = A('S50')
 scene('S50', [
     X('box', 330, 950, w=400, h=250, s='OHIO DATA', size=44, open=[[a('rescued'), 0], [a('original data', 0.4), 1]], at=a(0.0)),
@@ -578,13 +580,13 @@ scene('S50', [
       at=a('looked at it again', -0.6), sfx=[[a('four times stronger', -0.4), 'rise', 1]]),
     tx('Over 4 Times Stronger!', 1130, 110, 68, 'lemon', at=a('four times stronger'), until=a('And its spot', -0.1)), tx('And in a New Spot', 1130, 110, 68, 'aqua', at=a('And its spot')),
     ch('bo', 760, G, 250, [[0, 'happy'], [a('looked at it again'), 'thinking'], [a('the Wow! changed'), 'shocked'], [a('And its spot'), 'amazed']]),
-])
+], morph=True)
 a = A('S51')
 scene('S51', [
     X('starchart', 800, 390, boxes=1, shift=[[a('nobody found it'), 0], [a('nobody found it', 1.0), 1]], miss=[[a('Some searches', -0.2), 0], [a('Some searches', 0.6), 1]], at=0, sfx=[[a('Some searches', 0.3), 'reveal', 3]], **CHART5),
     tx('Missed by a Little?', 960, 110, 72, 'lemon', at=a('slightly to the side', -0.4), until=a('But careful', -0.1)), tx('Still Being Checked', 960, 110, 72, 'paper', at=a('But careful')), badge(960, 205, at=a("haven't finished"), s='not final'),
     ch('bo', 1600, G, 270, [[0, 'happy'], [a('Some searches'), 'thinking'], [a('But careful'), 'worried']], pose=[[0, None], [a('But careful'), 'point']]),
-])
+], morph=True)
 a = A('S52')
 scene('S52', [
     X('box', 480, 950, w=460, h=280, s='OHIO DATA', size=48, open=[[a('In that same'), 0], [a('In that same', 0.9), 1]], at=0),
@@ -592,7 +594,7 @@ scene('S52', [
     X('cloud', [[a('another signal'), 480], [a('turned out', 0.4), 1060]], [[a('another signal'), 640], [a('turned out', 0.4), 420]], r=[[a('another signal'), 60], [a('turned out', 0.4), 210]], bright=[[a('another signal'), 1], [a('a hydrogen cloud'), 0.3]], at=a('another signal')),
     tx('A Hydrogen Cloud!', 1060, 120, 68, 'aqua', at=a('a hydrogen cloud')),
     ch('bo', 1600, G, 270, [[0, 'neutral'], [a('from 1980'), 'thinking'], [a('a hydrogen cloud'), 'shocked'], [a('So Big Ear'), 'excited']]), ch('ollie', 940, G, 250, [[0, 'amazed']], at=a('So Big Ear', -0.2)),
-])
+], morph=True)
 
 # ================================================================ 9. Case Closed?
 a = A('S53')
@@ -629,12 +631,12 @@ scene('S56', [
 a = A('S57')
 scene('S57', [
     tx('The Twist in the Twist!', 960, 110, 72, 'lemon', at=a('the twist in the twist', -0.2), until=a("That's how science", -0.1)),
-    strip(660, 510, w=440, h=620, scroll=14, reveal=6, circle=[[a('red pen', -0.2), 0], [a('red pen', 0.8), 1]], at=a('Even if'), ident='stripc', sfx=[[a('red pen'), 'stretch', 3]]),
+    strip(660, 510, w=440, h=620, scroll=14, reveal=6, circle=[[a('red pen', -0.2), 0], [a('red pen', 0.8), 1]], at=0.03, ident='stripc', sfx=[[a('red pen'), 'stretch', 3]]),
     X('cloud', 1240, 450, r=[[a('a cold cloud can', -0.3), 60], [a('a cold cloud can', 0.6), 210]], bright=[[a('fake an'), 0], [a('fake an', 0.8), 1], [a('is there'), 0]], at=a('a cold cloud can', -0.3), sfx=[[a('fake an'), 'appear', 3]]),
     tx('Is It Just a Cloud?', 1240, 760, 60, 'aqua', at=a('is there a cold')),
     tx('Science Learns From Its Mistakes', 960, 110, 64, 'paper', at=a("That's how science")),
     ch('tess', 260, G, 250, [[0, 'happy'], [a('a cold cloud can'), 'thinking'], [a("That's how science"), 'proud']]), ch('stella', 1660, G, 260, [[0, 'neutral'], [a('may help us'), 'excited'], [a('a cold cloud can'), 'thinking'], [a("That's how science"), 'love']], wear=hb()),
-])
+], morph=True)
 a = A('S58')
 AR = a('But the data')
 scene('S58', [
