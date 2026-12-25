@@ -138,8 +138,8 @@ Script draft 4 (2026-12-21): rewritten with the lessons from video 001. Brackete
 
 **S58.** Big Ear is gone. It was taken apart in 1998, and its land became part of a golf course [9]. Arecibo is gone [18]. Robert Gray is gone [15]. But the data they left behind is still talking. The Ohio archive holds tens of thousands of narrow signals, and most of it has never been explored [3][5]. Somewhere in there, maybe, is another Wow!, waiting for someone to circle it.
 
-## 11. Outro
+## 11. Ending
 
 **S59.** Stella is keeping her antenna headband. Just in case.
 
-**S60.** If you enjoyed this, next time we find out why your brain quietly deletes most of your life. Subscribe so you don't miss it. And keep asking the big questions.
+**S60.** If you enjoyed this, there are more big questions in the other videos on this channel. Subscribe so you don't miss it. And keep asking the big questions.

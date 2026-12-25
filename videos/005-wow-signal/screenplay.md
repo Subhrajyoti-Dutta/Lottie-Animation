@@ -1,5 +1,7 @@
 # Screenplay: The Wow! signal (draft 4)
 
+> Old text. Since 25 December 2026 the script is simpler (10 chapters) and all pictures are redrawn: see `make_scenes.py`.
+
 Matches `narration/script.md` scene ids S01 to S60 (draft 4, 2026-12-21).
 Rewritten with `docs/production/LESSONS-FROM-001.md`: every idea acted out on
 the word, motivated cast entrances, shape-morph transitions, living
@@ -150,7 +152,7 @@ on Stella).
 **S57** A future-checklist card gains a line "Check for cold hydrogen clouds" with a tick. Stella puts the headband back on, **excited**, a small "checker" sticker on it.
 **S58** Big Ear's field fades into grass with a golf flag; the Arecibo dish fades out; Reggie's hat on the little dish (callback). The printout stretches into a long glowing river of marks, "tens of thousands of signals"; far down the river, a faint Flamingo circle with "?". Kiki walks toward it.
 
-## 11. Outro
+## 11. Ending
 
 **S59** Stella adjusts her headband (**happy**). Tess rolls her eyes, smiling.
-**S60** Shared outro: next-video card ("Why your brain deletes most of your life"), subscribe, whole cast waves.
+**S60** Shared ending: two video slots on the right, subscribe on the left, Tess and Stella wave.

@@ -286,13 +286,13 @@ text, Motion and sound. Text on screen is kept short (B2 viewers, mobile).
 - On-screen text: "1998: Big Ear dismantled", "Tens of thousands of signals unexplored".
 - Motion and sound: music swells softly.
 
-### OUTRO
+### ENDING
 
-**S39 · Outro · 18:19 to 18:44**
+**S39 · Ending · 18:19 to 18:44**
 - Visual: whole cast lined up (Kiki, Stella, Tess, Ollie, Reggie, Bo) in front of the printout. "72 s · 49 years · 1 good answer" recap. Comment prompt card with a red pen icon. `EndScreen` with space for two video tiles and subscribe.
 - Characters: all six, **happy**, wave.
 - On-screen text: "What would YOU write in the margin?", channel name.
-- Motion and sound: channel outro sting.
+- Motion and sound: channel ending sting.
 
 ---
 

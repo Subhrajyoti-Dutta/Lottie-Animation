@@ -1,1 +1,2356 @@
-{"duration": 10, "paragraphs": [{"scene": "S01", "start": 0.5, "end": 9, "chapter": 0, "text": "", "sentences": []}], "chapters": [{"title": "1. Hook", "start": 0, "end": 10}]}
+{
+ "version": 1,
+ "mode": "estimate",
+ "time_unit": "seconds",
+ "duration": 1093.821,
+ "chapters": [
+  {
+   "index": 0,
+   "title": "1. One Word in Red",
+   "start": 0.5,
+   "end": 74.368
+  },
+  {
+   "index": 1,
+   "title": "2. The Ear in the Field",
+   "start": 79.768,
+   "end": 166.935
+  },
+  {
+   "index": 2,
+   "title": "3. Six Letters on a Printout",
+   "start": 172.335,
+   "end": 287.318
+  },
+  {
+   "index": 3,
+   "title": "4. The Magic Number",
+   "start": 292.718,
+   "end": 444.241
+  },
+  {
+   "index": 4,
+   "title": "5. The Signal That Switched Off",
+   "start": 449.641,
+   "end": 508.059
+  },
+  {
+   "index": 5,
+   "title": "6. The Hunt",
+   "start": 513.459,
+   "end": 639.092
+  },
+  {
+   "index": 6,
+   "title": "7. The Suspects",
+   "start": 644.492,
+   "end": 734.876
+  },
+  {
+   "index": 7,
+   "title": "8. The Twist",
+   "start": 740.276,
+   "end": 921.215
+  },
+  {
+   "index": 8,
+   "title": "9. Case Closed?",
+   "start": 926.615,
+   "end": 979.386
+  },
+  {
+   "index": 9,
+   "title": "10. So, Was It Aliens?",
+   "start": 984.786,
+   "end": 1080.321
+  }
+ ],
+ "paragraphs": [
+  {
+   "index": 0,
+   "chapter": 0,
+   "scene": "S01",
+   "heading": false,
+   "text": "It's 1977. Ollie is reading a long strip of paper. Rows and rows of boring numbers. Ones. Twos. Blank spaces. And then, he stops!",
+   "start": 0.5,
+   "end": 13.398,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "It's 1977.",
+     "start": 0.5,
+     "end": 1.356
+    },
+    {
+     "index": 1,
+     "text": "Ollie is reading a long strip of paper.",
+     "start": 1.956,
+     "end": 4.57
+    },
+    {
+     "index": 2,
+     "text": "Rows and rows of boring numbers.",
+     "start": 5.17,
+     "end": 7.359
+    },
+    {
+     "index": 3,
+     "text": "Ones.",
+     "start": 7.959,
+     "end": 8.559
+    },
+    {
+     "index": 4,
+     "text": "Twos.",
+     "start": 9.159,
+     "end": 9.759
+    },
+    {
+     "index": 5,
+     "text": "Blank spaces.",
+     "start": 10.359,
+     "end": 11.397
+    },
+    {
+     "index": 6,
+     "text": "And then, he stops!",
+     "start": 11.997,
+     "end": 13.398
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "chapter": 0,
+   "scene": "S02",
+   "heading": false,
+   "text": "In one column, the numbers suddenly turn into letters! Ollie grabs a red pen, draws a circle around them, and writes one word in the margin. \"Wow!\"",
+   "start": 15.098,
+   "end": 25.836,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "In one column, the numbers suddenly turn into letters!",
+     "start": 15.098,
+     "end": 18.621
+    },
+    {
+     "index": 1,
+     "text": "Ollie grabs a red pen, draws a circle around them, and writes one word in the margin.",
+     "start": 19.221,
+     "end": 24.623
+    },
+    {
+     "index": 2,
+     "text": "\"Wow!\"",
+     "start": 25.223,
+     "end": 25.836
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "chapter": 0,
+   "scene": "S03",
+   "heading": false,
+   "text": "And this really happened! A radio telescope in Ohio heard something about thirty times louder than the hiss of space around it. It lasted a little over a minute. And then, it was gone! Nobody has ever heard it again.",
+   "start": 27.536,
+   "end": 44.035,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And this really happened!",
+     "start": 27.536,
+     "end": 29.302
+    },
+    {
+     "index": 1,
+     "text": "A radio telescope in Ohio heard something about thirty times louder than the hiss of space around it.",
+     "start": 29.902,
+     "end": 36.273
+    },
+    {
+     "index": 2,
+     "text": "It lasted a little over a minute.",
+     "start": 36.873,
+     "end": 39.123
+    },
+    {
+     "index": 3,
+     "text": "And then, it was gone!",
+     "start": 39.723,
+     "end": 41.306
+    },
+    {
+     "index": 4,
+     "text": "Nobody has ever heard it again.",
+     "start": 41.906,
+     "end": 44.035
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "chapter": 0,
+   "scene": "S04",
+   "heading": false,
+   "text": "Stella is sure she knows what it was. Aliens! Tess isn't so sure. And for almost fifty years, nobody could prove either of them wrong.",
+   "start": 45.735,
+   "end": 56.474,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Stella is sure she knows what it was.",
+     "start": 45.735,
+     "end": 48.227
+    },
+    {
+     "index": 1,
+     "text": "Aliens!",
+     "start": 48.827,
+     "end": 49.502
+    },
+    {
+     "index": 2,
+     "text": "Tess isn't so sure.",
+     "start": 50.102,
+     "end": 51.503
+    },
+    {
+     "index": 3,
+     "text": "And for almost fifty years, nobody could prove either of them wrong.",
+     "start": 52.103,
+     "end": 56.474
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "chapter": 0,
+   "scene": "S05",
+   "heading": false,
+   "text": "But in December 2026, a team of astronomers published a new answer! It involves a dead star, a cloud of cold gas, and a box of old data that almost nobody had opened. So, did aliens send us a message in 1977? Let's find out!",
+   "start": 58.174,
+   "end": 74.368,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But in December 2026, a team of astronomers published a new answer!",
+     "start": 58.174,
+     "end": 62.485
+    },
+    {
+     "index": 1,
+     "text": "It involves a dead star, a cloud of cold gas, and a box of old data that almost nobody had opened.",
+     "start": 63.085,
+     "end": 69.274
+    },
+    {
+     "index": 2,
+     "text": "So, did aliens send us a message in 1977?",
+     "start": 69.874,
+     "end": 72.609
+    },
+    {
+     "index": 3,
+     "text": "Let's find out!",
+     "start": 73.209,
+     "end": 74.368
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "chapter": 1,
+   "scene": "S06",
+   "heading": false,
+   "text": "First, meet the machine that heard it. Its nickname was Big Ear! It belonged to Ohio State University, and it sat in a field near the town of Delaware, Ohio.",
+   "start": 79.768,
+   "end": 91.112,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "First, meet the machine that heard it.",
+     "start": 79.768,
+     "end": 82.321
+    },
+    {
+     "index": 1,
+     "text": "Its nickname was Big Ear!",
+     "start": 82.921,
+     "end": 84.686
+    },
+    {
+     "index": 2,
+     "text": "It belonged to Ohio State University, and it sat in a field near the town of Delaware, Ohio.",
+     "start": 85.286,
+     "end": 91.112
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "chapter": 1,
+   "scene": "S07",
+   "heading": false,
+   "text": "Forget the giant round dish you're imagining. Big Ear looked more like a huge metal parking lot! A flat metal reflector, tilted up at the sky. Radio waves bounced off it, onto a curved metal wall at the far end, and down into a receiver.",
+   "start": 92.812,
+   "end": 109.794,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Forget the giant round dish you're imagining.",
+     "start": 92.812,
+     "end": 95.789
+    },
+    {
+     "index": 1,
+     "text": "Big Ear looked more like a huge metal parking lot!",
+     "start": 96.389,
+     "end": 99.67
+    },
+    {
+     "index": 2,
+     "text": "A flat metal reflector, tilted up at the sky.",
+     "start": 100.27,
+     "end": 103.247
+    },
+    {
+     "index": 3,
+     "text": "Radio waves bounced off it, onto a curved metal wall at the far end, and down into a receiver.",
+     "start": 103.847,
+     "end": 109.794
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "chapter": 1,
+   "scene": "S08",
+   "heading": false,
+   "text": "And here's the clever part. Big Ear couldn't swing around to follow a star. So it let the Earth do the work! As our planet turns, the sky slowly slides past, like scenery past a train window. Big Ear just stared at one strip of sky, and waited for the stars to roll through.",
+   "start": 111.494,
+   "end": 131.508,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And here's the clever part.",
+     "start": 111.494,
+     "end": 113.38
+    },
+    {
+     "index": 1,
+     "text": "Big Ear couldn't swing around to follow a star.",
+     "start": 113.98,
+     "end": 117.079
+    },
+    {
+     "index": 2,
+     "text": "So it let the Earth do the work!",
+     "start": 117.679,
+     "end": 119.868
+    },
+    {
+     "index": 3,
+     "text": "As our planet turns, the sky slowly slides past, like scenery past a train window.",
+     "start": 120.468,
+     "end": 125.688
+    },
+    {
+     "index": 4,
+     "text": "Big Ear just stared at one strip of sky, and waited for the stars to roll through.",
+     "start": 126.288,
+     "end": 131.508
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "chapter": 1,
+   "scene": "S09",
+   "heading": false,
+   "text": "Any single point in the sky took about seventy-two seconds to cross its view. Seventy-two seconds! Remember that number. You'll need it in a moment.",
+   "start": 133.208,
+   "end": 144.795,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Any single point in the sky took about seventy-two seconds to cross its view.",
+     "start": 133.208,
+     "end": 138.124
+    },
+    {
+     "index": 1,
+     "text": "Seventy-two seconds!",
+     "start": 138.724,
+     "end": 140.186
+    },
+    {
+     "index": 2,
+     "text": "Remember that number.",
+     "start": 140.786,
+     "end": 142.309
+    },
+    {
+     "index": 3,
+     "text": "You'll need it in a moment.",
+     "start": 142.909,
+     "end": 144.795
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "chapter": 1,
+   "scene": "S10",
+   "heading": false,
+   "text": "In 1973, Big Ear became the first observatory in the world to listen for aliens full time! This is called SETI, the Search for Extraterrestrial Intelligence. Night after night, it listened. And night after night, the printouts said the same thing. Nothing. Just noise.",
+   "start": 146.495,
+   "end": 166.935,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "In 1973, Big Ear became the first observatory in the world to listen for aliens full time!",
+     "start": 146.495,
+     "end": 152.2
+    },
+    {
+     "index": 1,
+     "text": "This is called SETI, the Search for Extraterrestrial Intelligence.",
+     "start": 152.8,
+     "end": 157.05
+    },
+    {
+     "index": 2,
+     "text": "Night after night, it listened.",
+     "start": 157.65,
+     "end": 159.779
+    },
+    {
+     "index": 3,
+     "text": "And night after night, the printouts said the same thing.",
+     "start": 160.379,
+     "end": 164.083
+    },
+    {
+     "index": 4,
+     "text": "Nothing.",
+     "start": 164.683,
+     "end": 165.418
+    },
+    {
+     "index": 5,
+     "text": "Just noise.",
+     "start": 166.018,
+     "end": 166.935
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "chapter": 2,
+   "scene": "S11",
+   "heading": false,
+   "text": "Then came the night of August the 15th, 1977. It was late, and the telescope was running all on its own. Nobody was listening! Just a computer, quietly printing characters onto paper.",
+   "start": 172.335,
+   "end": 186.044,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Then came the night of August the 15th, 1977.",
+     "start": 172.335,
+     "end": 175.312
+    },
+    {
+     "index": 1,
+     "text": "It was late, and the telescope was running all on its own.",
+     "start": 175.912,
+     "end": 179.677
+    },
+    {
+     "index": 2,
+     "text": "Nobody was listening!",
+     "start": 180.277,
+     "end": 181.8
+    },
+    {
+     "index": 3,
+     "text": "Just a computer, quietly printing characters onto paper.",
+     "start": 182.4,
+     "end": 186.044
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "chapter": 2,
+   "scene": "S12",
+   "heading": false,
+   "text": "A few days later, an astronomer called Jerry Ehman sat down to check the printouts. Ollie is playing him! This was usually a very boring job. Until he found this. Six. E. Q. U. J. Five!",
+   "start": 187.744,
+   "end": 203.261,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "A few days later, an astronomer called Jerry Ehman sat down to check the printouts.",
+     "start": 187.744,
+     "end": 193.024
+    },
+    {
+     "index": 1,
+     "text": "Ollie is playing him!",
+     "start": 193.624,
+     "end": 195.147
+    },
+    {
+     "index": 2,
+     "text": "This was usually a very boring job.",
+     "start": 195.747,
+     "end": 198.118
+    },
+    {
+     "index": 3,
+     "text": "Until he found this.",
+     "start": 198.718,
+     "end": 200.18
+    },
+    {
+     "index": 4,
+     "text": "Six.",
+     "start": 200.78,
+     "end": 201.38
+    },
+    {
+     "index": 5,
+     "text": "E. Q. U. J. Five!",
+     "start": 201.98,
+     "end": 203.261
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "chapter": 2,
+   "scene": "S13",
+   "heading": false,
+   "text": "Now, here's a myth. Six E Q U J five is not a secret code! It isn't something an alien typed. It's a volume meter.",
+   "start": 204.961,
+   "end": 214.488,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Now, here's a myth.",
+     "start": 204.961,
+     "end": 206.362
+    },
+    {
+     "index": 1,
+     "text": "Six E Q U J five is not a secret code!",
+     "start": 206.962,
+     "end": 209.515
+    },
+    {
+     "index": 2,
+     "text": "It isn't something an alien typed.",
+     "start": 210.115,
+     "end": 212.426
+    },
+    {
+     "index": 3,
+     "text": "It's a volume meter.",
+     "start": 213.026,
+     "end": 214.488
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "chapter": 2,
+   "scene": "S14",
+   "heading": false,
+   "text": "The computer wrote down how loud the sky was. A blank space meant almost nothing. Then came one, two, three, all the way to nine. And after nine, it ran out of numbers, so it switched to letters! A is louder than nine. B is louder than A. And so on.",
+   "start": 216.188,
+   "end": 235.476,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "The computer wrote down how loud the sky was.",
+     "start": 216.188,
+     "end": 219.165
+    },
+    {
+     "index": 1,
+     "text": "A blank space meant almost nothing.",
+     "start": 219.765,
+     "end": 222.136
+    },
+    {
+     "index": 2,
+     "text": "Then came one, two, three, all the way to nine.",
+     "start": 222.736,
+     "end": 225.835
+    },
+    {
+     "index": 3,
+     "text": "And after nine, it ran out of numbers, so it switched to letters!",
+     "start": 226.435,
+     "end": 230.624
+    },
+    {
+     "index": 4,
+     "text": "A is louder than nine.",
+     "start": 231.224,
+     "end": 232.808
+    },
+    {
+     "index": 5,
+     "text": "B is louder than A. And so on.",
+     "start": 233.408,
+     "end": 235.476
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "chapter": 2,
+   "scene": "S15",
+   "heading": false,
+   "text": "So let's read it the way Ollie did! Six. Then E, louder. Q, louder still! And U, the loudest of them all. That's the peak! Then J. And five. The signal climbed, peaked and faded, in about seventy-two seconds.",
+   "start": 237.176,
+   "end": 255.665,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So let's read it the way Ollie did!",
+     "start": 237.176,
+     "end": 239.547
+    },
+    {
+     "index": 1,
+     "text": "Six.",
+     "start": 240.147,
+     "end": 240.747
+    },
+    {
+     "index": 2,
+     "text": "Then E, louder.",
+     "start": 241.347,
+     "end": 242.506
+    },
+    {
+     "index": 3,
+     "text": "Q, louder still!",
+     "start": 243.106,
+     "end": 244.326
+    },
+    {
+     "index": 4,
+     "text": "And U, the loudest of them all.",
+     "start": 244.926,
+     "end": 247.055
+    },
+    {
+     "index": 5,
+     "text": "That's the peak!",
+     "start": 247.655,
+     "end": 248.874
+    },
+    {
+     "index": 6,
+     "text": "Then J. And five.",
+     "start": 249.474,
+     "end": 250.755
+    },
+    {
+     "index": 7,
+     "text": "The signal climbed, peaked and faded, in about seventy-two seconds.",
+     "start": 251.355,
+     "end": 255.665
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "chapter": 2,
+   "scene": "S16",
+   "heading": false,
+   "text": "Wait. Seventy-two seconds? That's exactly the time it took one point in the sky to drift through Big Ear's view! A plane would have crossed too fast. A transmitter on the ground wouldn't drift through at all. But this rose and fell just like something far out in space, sitting still among the stars while the Earth turned!",
+   "start": 257.365,
+   "end": 281.185,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Wait.",
+     "start": 257.365,
+     "end": 257.965
+    },
+    {
+     "index": 1,
+     "text": "Seventy-two seconds?",
+     "start": 258.565,
+     "end": 260.027
+    },
+    {
+     "index": 2,
+     "text": "That's exactly the time it took one point in the sky to drift through Big Ear's view!",
+     "start": 260.627,
+     "end": 266.029
+    },
+    {
+     "index": 3,
+     "text": "A plane would have crossed too fast.",
+     "start": 266.629,
+     "end": 269.061
+    },
+    {
+     "index": 4,
+     "text": "A transmitter on the ground wouldn't drift through at all.",
+     "start": 269.661,
+     "end": 273.426
+    },
+    {
+     "index": 5,
+     "text": "But this rose and fell just like something far out in space, sitting still among the stars while the Earth turned!",
+     "start": 274.026,
+     "end": 281.185
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "chapter": 2,
+   "scene": "S17",
+   "heading": false,
+   "text": "That was the first clue. The second one was even bigger!",
+   "start": 282.885,
+   "end": 287.318,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "That was the first clue.",
+     "start": 282.885,
+     "end": 284.589
+    },
+    {
+     "index": 1,
+     "text": "The second one was even bigger!",
+     "start": 285.189,
+     "end": 287.318
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "chapter": 3,
+   "scene": "S18",
+   "heading": false,
+   "text": "To understand it, we go back to 1959. Two physicists, Giuseppe Cocconi and Philip Morrison, asked a simple question. If aliens wanted to send us a radio message, which channel would they use?",
+   "start": 292.718,
+   "end": 306.123,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "To understand it, we go back to 1959.",
+     "start": 292.718,
+     "end": 295.211
+    },
+    {
+     "index": 1,
+     "text": "Two physicists, Giuseppe Cocconi and Philip Morrison, asked a simple question.",
+     "start": 295.811,
+     "end": 300.788
+    },
+    {
+     "index": 2,
+     "text": "If aliens wanted to send us a radio message, which channel would they use?",
+     "start": 301.388,
+     "end": 306.123
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "chapter": 3,
+   "scene": "S19",
+   "heading": false,
+   "text": "It's a hard question! There are billions of possible channels. It's like Kiki trying to meet a friend in a huge city, with no address and no time. Where would you go?",
+   "start": 307.823,
+   "end": 320.502,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "It's a hard question!",
+     "start": 307.823,
+     "end": 309.345
+    },
+    {
+     "index": 1,
+     "text": "There are billions of possible channels.",
+     "start": 309.945,
+     "end": 312.62
+    },
+    {
+     "index": 2,
+     "text": "It's like Kiki trying to meet a friend in a huge city, with no address and no time.",
+     "start": 313.22,
+     "end": 318.5
+    },
+    {
+     "index": 3,
+     "text": "Where would you go?",
+     "start": 319.1,
+     "end": 320.502
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "chapter": 3,
+   "scene": "S20",
+   "heading": false,
+   "text": "Their answer was hydrogen! It's the most common element in the universe. And every now and then, a hydrogen atom gives off a tiny radio whisper, always at exactly the same spot on the dial. Anyone who studies the sky with radio telescopes would know it. Even aliens!",
+   "start": 322.202,
+   "end": 341.73,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Their answer was hydrogen!",
+     "start": 322.202,
+     "end": 324.027
+    },
+    {
+     "index": 1,
+     "text": "It's the most common element in the universe.",
+     "start": 324.627,
+     "end": 327.605
+    },
+    {
+     "index": 2,
+     "text": "And every now and then, a hydrogen atom gives off a tiny radio whisper, always at exactly the same spot on the dial.",
+     "start": 328.205,
+     "end": 335.485
+    },
+    {
+     "index": 3,
+     "text": "Anyone who studies the sky with radio telescopes would know it.",
+     "start": 336.085,
+     "end": 340.153
+    },
+    {
+     "index": 4,
+     "text": "Even aliens!",
+     "start": 340.753,
+     "end": 341.73
+    }
+   ]
+  },
+  {
+   "index": 20,
+   "chapter": 3,
+   "scene": "S21",
+   "heading": false,
+   "text": "So it's a natural meeting point. Lost in a huge city, Kiki and her friend would both head for the tallest tower. And for radio astronomers, the hydrogen line is that tower!",
+   "start": 343.43,
+   "end": 355.683,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So it's a natural meeting point.",
+     "start": 343.43,
+     "end": 345.62
+    },
+    {
+     "index": 1,
+     "text": "Lost in a huge city, Kiki and her friend would both head for the tallest tower.",
+     "start": 346.22,
+     "end": 351.258
+    },
+    {
+     "index": 2,
+     "text": "And for radio astronomers, the hydrogen line is that tower!",
+     "start": 351.858,
+     "end": 355.683
+    }
+   ]
+  },
+  {
+   "index": 21,
+   "chapter": 3,
+   "scene": "S22",
+   "heading": false,
+   "text": "The very next year, astronomer Frank Drake listened to two nearby stars, close to that channel. And early on, he picked up a strong signal! It turned out to be a plane. Lesson one of alien hunting: most exciting signals turn out to be us.",
+   "start": 357.383,
+   "end": 374.426,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "The very next year, astronomer Frank Drake listened to two nearby stars, close to that channel.",
+     "start": 357.383,
+     "end": 363.391
+    },
+    {
+     "index": 1,
+     "text": "And early on, he picked up a strong signal!",
+     "start": 363.991,
+     "end": 366.847
+    },
+    {
+     "index": 2,
+     "text": "It turned out to be a plane.",
+     "start": 367.447,
+     "end": 369.394
+    },
+    {
+     "index": 3,
+     "text": "Lesson one of alien hunting: most exciting signals turn out to be us.",
+     "start": 369.994,
+     "end": 374.426
+    }
+   ]
+  },
+  {
+   "index": 22,
+   "chapter": 3,
+   "scene": "S23",
+   "heading": false,
+   "text": "Now, back to 1977. The Wow! signal landed right next to the hydrogen line. Right by the tallest tower! And on Earth, that part of the radio dial is protected. Nobody is allowed to broadcast there, so astronomers can hear the sky clearly. A strong signal there wasn't supposed to be one of ours!",
+   "start": 376.126,
+   "end": 398.141,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Now, back to 1977.",
+     "start": 376.126,
+     "end": 377.467
+    },
+    {
+     "index": 1,
+     "text": "The Wow! signal landed right next to the hydrogen line.",
+     "start": 378.067,
+     "end": 381.65
+    },
+    {
+     "index": 2,
+     "text": "Right by the tallest tower!",
+     "start": 382.25,
+     "end": 384.136
+    },
+    {
+     "index": 3,
+     "text": "And on Earth, that part of the radio dial is protected.",
+     "start": 384.736,
+     "end": 388.32
+    },
+    {
+     "index": 4,
+     "text": "Nobody is allowed to broadcast there, so astronomers can hear the sky clearly.",
+     "start": 388.92,
+     "end": 393.897
+    },
+    {
+     "index": 5,
+     "text": "A strong signal there wasn't supposed to be one of ours!",
+     "start": 394.497,
+     "end": 398.141
+    }
+   ]
+  },
+  {
+   "index": 23,
+   "chapter": 3,
+   "scene": "S24",
+   "heading": false,
+   "text": "And it was narrow. Big Ear listened on fifty channels side by side, and the Wow! showed up in just one of them! Natural radio sources usually spread across many channels, like a crowd shouting. A narrow signal is like one person whistling a single clear note. And on Earth, the things that whistle like that are usually machines!",
+   "start": 399.841,
+   "end": 423.188,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And it was narrow.",
+     "start": 399.841,
+     "end": 401.182
+    },
+    {
+     "index": 1,
+     "text": "Big Ear listened on fifty channels side by side, and the Wow! showed up in just one of them!",
+     "start": 401.782,
+     "end": 407.608
+    },
+    {
+     "index": 2,
+     "text": "Natural radio sources usually spread across many channels, like a crowd shouting.",
+     "start": 408.208,
+     "end": 413.367
+    },
+    {
+     "index": 3,
+     "text": "A narrow signal is like one person whistling a single clear note.",
+     "start": 413.967,
+     "end": 418.156
+    },
+    {
+     "index": 4,
+     "text": "And on Earth, the things that whistle like that are usually machines!",
+     "start": 418.756,
+     "end": 423.188
+    }
+   ]
+  },
+  {
+   "index": 24,
+   "chapter": 3,
+   "scene": "S25",
+   "heading": false,
+   "text": "So put it all together! Strong. Narrow. On the hydrogen line. In a band where we don't transmit. And moving with the stars! Stella is already celebrating. But Tess has one finger up. Because there was a problem.",
+   "start": 424.888,
+   "end": 444.241,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So put it all together!",
+     "start": 424.888,
+     "end": 426.532
+    },
+    {
+     "index": 1,
+     "text": "Strong.",
+     "start": 427.132,
+     "end": 427.806
+    },
+    {
+     "index": 2,
+     "text": "Narrow.",
+     "start": 428.406,
+     "end": 429.08
+    },
+    {
+     "index": 3,
+     "text": "On the hydrogen line.",
+     "start": 429.68,
+     "end": 431.203
+    },
+    {
+     "index": 4,
+     "text": "In a band where we don't transmit.",
+     "start": 431.803,
+     "end": 434.114
+    },
+    {
+     "index": 5,
+     "text": "And moving with the stars!",
+     "start": 434.714,
+     "end": 436.539
+    },
+    {
+     "index": 6,
+     "text": "Stella is already celebrating.",
+     "start": 437.139,
+     "end": 439.208
+    },
+    {
+     "index": 7,
+     "text": "But Tess has one finger up.",
+     "start": 439.808,
+     "end": 441.694
+    },
+    {
+     "index": 8,
+     "text": "Because there was a problem.",
+     "start": 442.294,
+     "end": 444.241
+    }
+   ]
+  },
+  {
+   "index": 25,
+   "chapter": 4,
+   "scene": "S26",
+   "heading": false,
+   "text": "Big Ear didn't listen with one ear. It had two, side by side, each looking at a slightly different patch of sky. As the Earth turned, anything real in space should drift past the first ear, and a few minutes later, past the second one.",
+   "start": 449.641,
+   "end": 465.712,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Big Ear didn't listen with one ear.",
+     "start": 449.641,
+     "end": 452.012
+    },
+    {
+     "index": 1,
+     "text": "It had two, side by side, each looking at a slightly different patch of sky.",
+     "start": 452.612,
+     "end": 457.468
+    },
+    {
+     "index": 2,
+     "text": "As the Earth turned, anything real in space should drift past the first ear, and a few minutes later, past the second one.",
+     "start": 458.068,
+     "end": 465.712
+    }
+   ]
+  },
+  {
+   "index": 26,
+   "chapter": 4,
+   "scene": "S27",
+   "heading": false,
+   "text": "The Wow! showed up in one ear. And then, it never showed up in the other! Whatever it was, it seems to have switched off, within minutes.",
+   "start": 467.412,
+   "end": 477.544,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "The Wow! showed up in one ear.",
+     "start": 467.412,
+     "end": 469.48
+    },
+    {
+     "index": 1,
+     "text": "And then, it never showed up in the other!",
+     "start": 470.08,
+     "end": 472.876
+    },
+    {
+     "index": 2,
+     "text": "Whatever it was, it seems to have switched off, within minutes.",
+     "start": 473.476,
+     "end": 477.544
+    }
+   ]
+  },
+  {
+   "index": 27,
+   "chapter": 4,
+   "scene": "S28",
+   "heading": false,
+   "text": "Worse, the computer didn't write down which ear heard it! So nobody is sure exactly where in the sky it came from. The best guess is two small patches side by side, in the constellation Sagittarius.",
+   "start": 479.244,
+   "end": 493.073,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Worse, the computer didn't write down which ear heard it!",
+     "start": 479.244,
+     "end": 482.948
+    },
+    {
+     "index": 1,
+     "text": "So nobody is sure exactly where in the sky it came from.",
+     "start": 483.548,
+     "end": 487.192
+    },
+    {
+     "index": 2,
+     "text": "The best guess is two small patches side by side, in the constellation Sagittarius.",
+     "start": 487.792,
+     "end": 493.073
+    }
+   ]
+  },
+  {
+   "index": 28,
+   "chapter": 4,
+   "scene": "S29",
+   "heading": false,
+   "text": "For a scientist, this is a nightmare! Science works by checking. If you can't hear it again, you can't test it. So people went looking. For a very, very long time!",
+   "start": 494.773,
+   "end": 508.059,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "For a scientist, this is a nightmare!",
+     "start": 494.773,
+     "end": 497.265
+    },
+    {
+     "index": 1,
+     "text": "Science works by checking.",
+     "start": 497.865,
+     "end": 499.691
+    },
+    {
+     "index": 2,
+     "text": "If you can't hear it again, you can't test it.",
+     "start": 500.291,
+     "end": 503.329
+    },
+    {
+     "index": 3,
+     "text": "So people went looking.",
+     "start": 503.929,
+     "end": 505.573
+    },
+    {
+     "index": 4,
+     "text": "For a very, very long time!",
+     "start": 506.173,
+     "end": 508.059
+    }
+   ]
+  },
+  {
+   "index": 29,
+   "chapter": 5,
+   "scene": "S30",
+   "heading": false,
+   "text": "First, Ehman and his team pointed Big Ear back at the same strip of sky, again and again and again. Around a hundred attempts in total! And they heard nothing.",
+   "start": 513.459,
+   "end": 524.924,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "First, Ehman and his team pointed Big Ear back at the same strip of sky, again and again and again.",
+     "start": 513.459,
+     "end": 519.709
+    },
+    {
+     "index": 1,
+     "text": "Around a hundred attempts in total!",
+     "start": 520.309,
+     "end": 522.68
+    },
+    {
+     "index": 2,
+     "text": "And they heard nothing.",
+     "start": 523.28,
+     "end": 524.924
+    }
+   ]
+  },
+  {
+   "index": 30,
+   "chapter": 5,
+   "scene": "S31",
+   "heading": false,
+   "text": "Then came Robert Gray. Reggie is playing him! Gray wasn't a professional astronomer. He was a data analyst from Chicago, who simply couldn't let this go.",
+   "start": 526.624,
+   "end": 538.515,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Then came Robert Gray.",
+     "start": 526.624,
+     "end": 528.208
+    },
+    {
+     "index": 1,
+     "text": "Reggie is playing him!",
+     "start": 528.808,
+     "end": 530.391
+    },
+    {
+     "index": 2,
+     "text": "Gray wasn't a professional astronomer.",
+     "start": 530.991,
+     "end": 533.544
+    },
+    {
+     "index": 3,
+     "text": "He was a data analyst from Chicago, who simply couldn't let this go.",
+     "start": 534.144,
+     "end": 538.515
+    }
+   ]
+  },
+  {
+   "index": 31,
+   "chapter": 5,
+   "scene": "S32",
+   "heading": false,
+   "text": "He built his own little radio observatory, with a dish he bought at a swap meet! Nothing. He borrowed a bigger dish, at Harvard. Nothing. Then he got time on the Very Large Array in New Mexico, one of the most powerful radio telescopes on Earth! Still, nothing like the Wow!",
+   "start": 540.215,
+   "end": 561.018,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "He built his own little radio observatory, with a dish he bought at a swap meet!",
+     "start": 540.215,
+     "end": 545.314
+    },
+    {
+     "index": 1,
+     "text": "Nothing.",
+     "start": 545.914,
+     "end": 546.648
+    },
+    {
+     "index": 2,
+     "text": "He borrowed a bigger dish, at Harvard.",
+     "start": 547.248,
+     "end": 549.802
+    },
+    {
+     "index": 3,
+     "text": "Nothing.",
+     "start": 550.402,
+     "end": 551.136
+    },
+    {
+     "index": 4,
+     "text": "Then he got time on the Very Large Array in New Mexico, one of the most powerful radio telescopes on Earth!",
+     "start": 551.736,
+     "end": 558.471
+    },
+    {
+     "index": 5,
+     "text": "Still, nothing like the Wow!",
+     "start": 559.071,
+     "end": 561.018
+    }
+   ]
+  },
+  {
+   "index": 32,
+   "chapter": 5,
+   "scene": "S33",
+   "heading": false,
+   "text": "So he went to the other side of the planet! From Tasmania, in Australia, that patch of sky stays up much longer. He and astronomer Simon Ellingsen could watch it for hours and hours. And still, it never came back.",
+   "start": 562.718,
+   "end": 578.245,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So he went to the other side of the planet!",
+     "start": 562.718,
+     "end": 565.574
+    },
+    {
+     "index": 1,
+     "text": "From Tasmania, in Australia, that patch of sky stays up much longer.",
+     "start": 566.174,
+     "end": 570.545
+    },
+    {
+     "index": 2,
+     "text": "He and astronomer Simon Ellingsen could watch it for hours and hours.",
+     "start": 571.145,
+     "end": 575.577
+    },
+    {
+     "index": 3,
+     "text": "And still, it never came back.",
+     "start": 576.177,
+     "end": 578.245
+    }
+   ]
+  },
+  {
+   "index": 33,
+   "chapter": 5,
+   "scene": "S34",
+   "heading": false,
+   "text": "Gray hunted for more than twenty years! He called the Wow! \"a pretty strong tug on the cosmic fishing line\". But the fish never bit again.",
+   "start": 579.945,
+   "end": 590.927,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Gray hunted for more than twenty years!",
+     "start": 579.945,
+     "end": 582.559
+    },
+    {
+     "index": 1,
+     "text": "He called the Wow!",
+     "start": 583.159,
+     "end": 584.5
+    },
+    {
+     "index": 2,
+     "text": "\"a pretty strong tug on the cosmic fishing line\".",
+     "start": 585.1,
+     "end": 588.32
+    },
+    {
+     "index": 3,
+     "text": "But the fish never bit again.",
+     "start": 588.92,
+     "end": 590.927
+    }
+   ]
+  },
+  {
+   "index": 34,
+   "chapter": 5,
+   "scene": "S35",
+   "heading": false,
+   "text": "Then others joined the hunt. In 2020, astronomer Alberto Caballero looked for stars like our Sun in that patch of sky, and picked out one good candidate! Two years later, two big telescopes listened to it. No aliens there, either.",
+   "start": 592.627,
+   "end": 609.185,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Then others joined the hunt.",
+     "start": 592.627,
+     "end": 594.574
+    },
+    {
+     "index": 1,
+     "text": "In 2020, astronomer Alberto Caballero looked for stars like our Sun in that patch of sky, and picked out one good candidate!",
+     "start": 595.174,
+     "end": 602.939
+    },
+    {
+     "index": 2,
+     "text": "Two years later, two big telescopes listened to it.",
+     "start": 603.539,
+     "end": 606.88
+    },
+    {
+     "index": 3,
+     "text": "No aliens there, either.",
+     "start": 607.48,
+     "end": 609.185
+    }
+   ]
+  },
+  {
+   "index": 35,
+   "chapter": 5,
+   "scene": "S36",
+   "heading": false,
+   "text": "One idea was left. What if the signal does repeat, but only at random, like a lighthouse that sometimes swings past us? Gray and astronomer David Kipping worked it out. All that searching still wasn't enough to rule it out! Someone would have to watch for about two more months.",
+   "start": 610.885,
+   "end": 631.141,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "One idea was left.",
+     "start": 610.885,
+     "end": 612.226
+    },
+    {
+     "index": 1,
+     "text": "What if the signal does repeat, but only at random, like a lighthouse that sometimes swings past us?",
+     "start": 612.826,
+     "end": 619.136
+    },
+    {
+     "index": 2,
+     "text": "Gray and astronomer David Kipping worked it out.",
+     "start": 619.736,
+     "end": 622.895
+    },
+    {
+     "index": 3,
+     "text": "All that searching still wasn't enough to rule it out!",
+     "start": 623.495,
+     "end": 627.018
+    },
+    {
+     "index": 4,
+     "text": "Someone would have to watch for about two more months.",
+     "start": 627.618,
+     "end": 631.141
+    }
+   ]
+  },
+  {
+   "index": 36,
+   "chapter": 5,
+   "scene": "S37",
+   "heading": false,
+   "text": "Robert Gray died before that paper was finished. He never found out what the Wow! was.",
+   "start": 632.841,
+   "end": 639.092,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Robert Gray died before that paper was finished.",
+     "start": 632.841,
+     "end": 636.0
+    },
+    {
+     "index": 1,
+     "text": "He never found out what the Wow! was.",
+     "start": 636.6,
+     "end": 639.092
+    }
+   ]
+  },
+  {
+   "index": 37,
+   "chapter": 6,
+   "scene": "S38",
+   "heading": false,
+   "text": "So, what was it? Tess has lined up the suspects! A planet? None near that spot. A plane? It would zoom across the sky, but this stayed fixed like a star. A satellite? None that we know of, and they shouldn't use that protected channel anyway.",
+   "start": 644.492,
+   "end": 664.935,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So, what was it?",
+     "start": 644.492,
+     "end": 645.712
+    },
+    {
+     "index": 1,
+     "text": "Tess has lined up the suspects!",
+     "start": 646.312,
+     "end": 648.441
+    },
+    {
+     "index": 2,
+     "text": "A planet?",
+     "start": 649.041,
+     "end": 649.836
+    },
+    {
+     "index": 3,
+     "text": "None near that spot.",
+     "start": 650.436,
+     "end": 651.898
+    },
+    {
+     "index": 4,
+     "text": "A plane?",
+     "start": 652.498,
+     "end": 653.233
+    },
+    {
+     "index": 5,
+     "text": "It would zoom across the sky, but this stayed fixed like a star.",
+     "start": 653.833,
+     "end": 657.962
+    },
+    {
+     "index": 6,
+     "text": "A satellite?",
+     "start": 658.562,
+     "end": 659.539
+    },
+    {
+     "index": 7,
+     "text": "None that we know of, and they shouldn't use that protected channel anyway.",
+     "start": 660.139,
+     "end": 664.935
+    }
+   ]
+  },
+  {
+   "index": 38,
+   "chapter": 6,
+   "scene": "S39",
+   "heading": false,
+   "text": "Next suspect: us! A radio signal from Earth, bouncing back off a piece of space junk. Ehman took this one seriously at first, but later he thought it was much less likely. Still, many astronomers today think it was probably something human. Boring answers are usually the right ones!",
+   "start": 666.635,
+   "end": 687.194,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Next suspect: us!",
+     "start": 666.635,
+     "end": 667.915
+    },
+    {
+     "index": 1,
+     "text": "A radio signal from Earth, bouncing back off a piece of space junk.",
+     "start": 668.515,
+     "end": 672.826
+    },
+    {
+     "index": 2,
+     "text": "Ehman took this one seriously at first, but later he thought it was much less likely.",
+     "start": 673.426,
+     "end": 678.827
+    },
+    {
+     "index": 3,
+     "text": "Still, many astronomers today think it was probably something human.",
+     "start": 679.427,
+     "end": 683.798
+    },
+    {
+     "index": 4,
+     "text": "Boring answers are usually the right ones!",
+     "start": 684.398,
+     "end": 687.194
+    }
+   ]
+  },
+  {
+   "index": 39,
+   "chapter": 6,
+   "scene": "S40",
+   "heading": false,
+   "text": "Next: comets! In 2017, one researcher said two comets, wrapped in clouds of hydrogen, had drifted past that night. Some headlines said the mystery was solved! That's another myth. The comets weren't in the right place at the right time. And a huge, fuzzy comet cloud can't just switch off between two ears!",
+   "start": 688.894,
+   "end": 711.636,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Next: comets!",
+     "start": 688.894,
+     "end": 689.932
+    },
+    {
+     "index": 1,
+     "text": "In 2017, one researcher said two comets, wrapped in clouds of hydrogen, had drifted past that night.",
+     "start": 690.532,
+     "end": 696.842
+    },
+    {
+     "index": 2,
+     "text": "Some headlines said the mystery was solved!",
+     "start": 697.442,
+     "end": 700.298
+    },
+    {
+     "index": 3,
+     "text": "That's another myth.",
+     "start": 700.898,
+     "end": 702.361
+    },
+    {
+     "index": 4,
+     "text": "The comets weren't in the right place at the right time.",
+     "start": 702.961,
+     "end": 706.605
+    },
+    {
+     "index": 5,
+     "text": "And a huge, fuzzy comet cloud can't just switch off between two ears!",
+     "start": 707.205,
+     "end": 711.636
+    }
+   ]
+  },
+  {
+   "index": 40,
+   "chapter": 6,
+   "scene": "S41",
+   "heading": false,
+   "text": "And the last suspect: aliens! Stella's favourite. It's not impossible. But one signal, heard once, by one telescope, and never again, is about the weakest evidence there is.",
+   "start": 713.336,
+   "end": 726.439,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And the last suspect: aliens!",
+     "start": 713.336,
+     "end": 715.344
+    },
+    {
+     "index": 1,
+     "text": "Stella's favourite.",
+     "start": 715.944,
+     "end": 717.345
+    },
+    {
+     "index": 2,
+     "text": "It's not impossible.",
+     "start": 717.945,
+     "end": 719.408
+    },
+    {
+     "index": 3,
+     "text": "But one signal, heard once, by one telescope, and never again, is about the weakest evidence there is.",
+     "start": 720.008,
+     "end": 726.439
+    }
+   ]
+  },
+  {
+   "index": 41,
+   "chapter": 6,
+   "scene": "S42",
+   "heading": false,
+   "text": "And for almost fifty years, that's where things stood. Until someone opened a box of old data!",
+   "start": 728.139,
+   "end": 734.876,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And for almost fifty years, that's where things stood.",
+     "start": 728.139,
+     "end": 731.662
+    },
+    {
+     "index": 1,
+     "text": "Until someone opened a box of old data!",
+     "start": 732.262,
+     "end": 734.876
+    }
+   ]
+  },
+  {
+   "index": 42,
+   "chapter": 7,
+   "scene": "S43",
+   "heading": false,
+   "text": "Meet Abel Méndez. Bo is playing him! Méndez runs a lab at the University of Puerto Rico at Arecibo, that studies which planets could have life.",
+   "start": 740.276,
+   "end": 750.771,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Meet Abel Méndez.",
+     "start": 740.276,
+     "end": 741.556
+    },
+    {
+     "index": 1,
+     "text": "Bo is playing him!",
+     "start": 742.156,
+     "end": 743.497
+    },
+    {
+     "index": 2,
+     "text": "Méndez runs a lab at the University of Puerto Rico at Arecibo, that studies which planets could have life.",
+     "start": 744.097,
+     "end": 750.771
+    }
+   ]
+  },
+  {
+   "index": 43,
+   "chapter": 7,
+   "scene": "S44",
+   "heading": false,
+   "text": "Arecibo was home to one of the most famous telescopes ever built. A giant dish, sitting in the hills! In December 2020, its huge platform crashed down onto the dish, and the telescope was gone. But just a few months earlier, it had been scanning the sky.",
+   "start": 752.471,
+   "end": 770.483,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Arecibo was home to one of the most famous telescopes ever built.",
+     "start": 752.471,
+     "end": 756.661
+    },
+    {
+     "index": 1,
+     "text": "A giant dish, sitting in the hills!",
+     "start": 757.261,
+     "end": 759.632
+    },
+    {
+     "index": 2,
+     "text": "In December 2020, its huge platform crashed down onto the dish, and the telescope was gone.",
+     "start": 760.232,
+     "end": 765.997
+    },
+    {
+     "index": 3,
+     "text": "But just a few months earlier, it had been scanning the sky.",
+     "start": 766.597,
+     "end": 770.483
+    }
+   ]
+  },
+  {
+   "index": 44,
+   "chapter": 7,
+   "scene": "S45",
+   "heading": false,
+   "text": "Méndez and his team went back through that data. And they found narrow signals, right by the hydrogen line, that looked a lot like the Wow! Just about a hundred times fainter. But they weren't aliens! They came from small, cold clouds of hydrogen gas, floating between the stars.",
+   "start": 772.183,
+   "end": 792.5,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Méndez and his team went back through that data.",
+     "start": 772.183,
+     "end": 775.342
+    },
+    {
+     "index": 1,
+     "text": "And they found narrow signals, right by the hydrogen line, that looked a lot like the Wow!",
+     "start": 775.942,
+     "end": 781.647
+    },
+    {
+     "index": 2,
+     "text": "Just about a hundred times fainter.",
+     "start": 782.247,
+     "end": 784.618
+    },
+    {
+     "index": 3,
+     "text": "But they weren't aliens!",
+     "start": 785.218,
+     "end": 786.923
+    },
+    {
+     "index": 4,
+     "text": "They came from small, cold clouds of hydrogen gas, floating between the stars.",
+     "start": 787.523,
+     "end": 792.5
+    }
+   ]
+  },
+  {
+   "index": 45,
+   "chapter": 7,
+   "scene": "S46",
+   "heading": false,
+   "text": "And that raised a wild question! What if the Wow! was one of these clouds, that, for a few minutes, suddenly got a hundred times brighter?",
+   "start": 794.2,
+   "end": 803.603,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And that raised a wild question!",
+     "start": 794.2,
+     "end": 796.389
+    },
+    {
+     "index": 1,
+     "text": "What if the Wow! was one of these clouds, that, for a few minutes, suddenly got a hundred times brighter?",
+     "start": 796.989,
+     "end": 803.603
+    }
+   ]
+  },
+  {
+   "index": 46,
+   "chapter": 7,
+   "scene": "S47",
+   "heading": false,
+   "text": "What could light up a cloud like that? The team's main suspect is a magnetar! A magnetar is a small, dead star, with one of the strongest magnetic fields in the universe. And every so often, magnetars erupt! In 1979, one burst released as much energy as our Sun gives off in a thousand years.",
+   "start": 805.303,
+   "end": 826.408,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "What could light up a cloud like that?",
+     "start": 805.303,
+     "end": 807.856
+    },
+    {
+     "index": 1,
+     "text": "The team's main suspect is a magnetar!",
+     "start": 808.456,
+     "end": 811.009
+    },
+    {
+     "index": 2,
+     "text": "A magnetar is a small, dead star, with one of the strongest magnetic fields in the universe.",
+     "start": 811.609,
+     "end": 817.435
+    },
+    {
+     "index": 3,
+     "text": "And every so often, magnetars erupt!",
+     "start": 818.035,
+     "end": 820.467
+    },
+    {
+     "index": 4,
+     "text": "In 1979, one burst released as much energy as our Sun gives off in a thousand years.",
+     "start": 821.067,
+     "end": 826.408
+    }
+   ]
+  },
+  {
+   "index": 47,
+   "chapter": 7,
+   "scene": "S48",
+   "heading": false,
+   "text": "So here's the idea. Picture the cold cloud as a crowd, each atom humming quietly on its own. Then, a flash from a magnetar hits the cloud! It pushes the atoms into step, so they all let go of their energy together. Like a whole choir, suddenly singing the same note!",
+   "start": 828.108,
+   "end": 847.636,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So here's the idea.",
+     "start": 828.108,
+     "end": 829.509
+    },
+    {
+     "index": 1,
+     "text": "Picture the cold cloud as a crowd, each atom humming quietly on its own.",
+     "start": 830.109,
+     "end": 834.723
+    },
+    {
+     "index": 2,
+     "text": "Then, a flash from a magnetar hits the cloud!",
+     "start": 835.323,
+     "end": 838.3
+    },
+    {
+     "index": 3,
+     "text": "It pushes the atoms into step, so they all let go of their energy together.",
+     "start": 838.9,
+     "end": 843.695
+    },
+    {
+     "index": 4,
+     "text": "Like a whole choir, suddenly singing the same note!",
+     "start": 844.295,
+     "end": 847.636
+    }
+   ]
+  },
+  {
+   "index": 48,
+   "chapter": 7,
+   "scene": "S49",
+   "heading": false,
+   "text": "And look what you get! Narrow. On the hydrogen line. Very bright, but brief. And no repeat, unless another flash comes along. That sounds a lot like the Wow! Other scientists spent nearly two years checking the idea, before it was finally published in December 2026.",
+   "start": 849.336,
+   "end": 870.444,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And look what you get!",
+     "start": 849.336,
+     "end": 850.92
+    },
+    {
+     "index": 1,
+     "text": "Narrow.",
+     "start": 851.52,
+     "end": 852.194
+    },
+    {
+     "index": 2,
+     "text": "On the hydrogen line.",
+     "start": 852.794,
+     "end": 854.317
+    },
+    {
+     "index": 3,
+     "text": "Very bright, but brief.",
+     "start": 854.917,
+     "end": 856.561
+    },
+    {
+     "index": 4,
+     "text": "And no repeat, unless another flash comes along.",
+     "start": 857.161,
+     "end": 860.32
+    },
+    {
+     "index": 5,
+     "text": "That sounds a lot like the Wow!",
+     "start": 860.92,
+     "end": 863.048
+    },
+    {
+     "index": 6,
+     "text": "Other scientists spent nearly two years checking the idea, before it was finally published in December 2026.",
+     "start": 863.648,
+     "end": 870.444
+    }
+   ]
+  },
+  {
+   "index": 49,
+   "chapter": 7,
+   "scene": "S50",
+   "heading": false,
+   "text": "The team also rescued the original data from Ohio, and looked at it again with modern tools. And the Wow! changed! It was more than four times stronger than anyone thought. And its spot in the sky had shifted, just slightly.",
+   "start": 872.144,
+   "end": 888.338,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "The team also rescued the original data from Ohio, and looked at it again with modern tools.",
+     "start": 872.144,
+     "end": 877.97
+    },
+    {
+     "index": 1,
+     "text": "And the Wow! changed!",
+     "start": 878.57,
+     "end": 880.092
+    },
+    {
+     "index": 2,
+     "text": "It was more than four times stronger than anyone thought.",
+     "start": 880.692,
+     "end": 884.397
+    },
+    {
+     "index": 3,
+     "text": "And its spot in the sky had shifted, just slightly.",
+     "start": 884.997,
+     "end": 888.338
+    }
+   ]
+  },
+  {
+   "index": 50,
+   "chapter": 7,
+   "scene": "S51",
+   "heading": false,
+   "text": "That may help explain why nobody found it again. Some searches may have looked slightly to the side, or listened on slightly the wrong channel! But careful. Other scientists haven't finished checking this second study yet.",
+   "start": 890.038,
+   "end": 906.111,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "That may help explain why nobody found it again.",
+     "start": 890.038,
+     "end": 893.197
+    },
+    {
+     "index": 1,
+     "text": "Some searches may have looked slightly to the side, or listened on slightly the wrong channel!",
+     "start": 893.797,
+     "end": 899.744
+    },
+    {
+     "index": 2,
+     "text": "But careful.",
+     "start": 900.344,
+     "end": 901.321
+    },
+    {
+     "index": 3,
+     "text": "Other scientists haven't finished checking this second study yet.",
+     "start": 901.921,
+     "end": 906.111
+    }
+   ]
+  },
+  {
+   "index": 51,
+   "chapter": 7,
+   "scene": "S52",
+   "heading": false,
+   "text": "And here's a strange footnote. In that same archive from Ohio, there's another signal, from 1980, that turned out to be a hydrogen cloud. So Big Ear may have heard one of these clouds before!",
+   "start": 907.811,
+   "end": 921.215,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And here's a strange footnote.",
+     "start": 907.811,
+     "end": 909.879
+    },
+    {
+     "index": 1,
+     "text": "In that same archive from Ohio, there's another signal, from 1980, that turned out to be a hydrogen cloud.",
+     "start": 910.479,
+     "end": 917.153
+    },
+    {
+     "index": 2,
+     "text": "So Big Ear may have heard one of these clouds before!",
+     "start": 917.753,
+     "end": 921.215
+    }
+   ]
+  },
+  {
+   "index": 52,
+   "chapter": 8,
+   "scene": "S53",
+   "heading": false,
+   "text": "So, mystery solved? Not so fast! This idea has real problems, and the team says so too. First, nobody has ever seen a hydrogen cloud burst like this. And second, there's no record of any flash that night.",
+   "start": 926.615,
+   "end": 942.386,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So, mystery solved?",
+     "start": 926.615,
+     "end": 928.017
+    },
+    {
+     "index": 1,
+     "text": "Not so fast!",
+     "start": 928.617,
+     "end": 929.594
+    },
+    {
+     "index": 2,
+     "text": "This idea has real problems, and the team says so too.",
+     "start": 930.194,
+     "end": 933.717
+    },
+    {
+     "index": 3,
+     "text": "First, nobody has ever seen a hydrogen cloud burst like this.",
+     "start": 934.317,
+     "end": 938.264
+    },
+    {
+     "index": 4,
+     "text": "And second, there's no record of any flash that night.",
+     "start": 938.864,
+     "end": 942.386
+    }
+   ]
+  },
+  {
+   "index": 53,
+   "chapter": 8,
+   "scene": "S54",
+   "heading": false,
+   "text": "Other astronomers are careful. Michael Garrett said the idea \"feels a bit contrived\", because several unlikely things would have to happen at once. And Yvette Cendes said it \"has promise\", but she still thinks a human signal is more likely.",
+   "start": 944.086,
+   "end": 960.461,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Other astronomers are careful.",
+     "start": 944.086,
+     "end": 946.155
+    },
+    {
+     "index": 1,
+     "text": "Michael Garrett said the idea \"feels a bit contrived\", because several unlikely things would have to happen at once.",
+     "start": 946.755,
+     "end": 954.035
+    },
+    {
+     "index": 2,
+     "text": "And Yvette Cendes said it \"has promise\", but she still thinks a human signal is more likely.",
+     "start": 954.635,
+     "end": 960.461
+    }
+   ]
+  },
+  {
+   "index": 54,
+   "chapter": 8,
+   "scene": "S55",
+   "heading": false,
+   "text": "And the team is careful too. They don't rule out a human signal, or even an alien one! When Méndez was asked whether it could be aliens after all, he said, \"No, I don't think so\". Not \"definitely not\". Just, he doesn't think so!",
+   "start": 962.161,
+   "end": 979.386,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And the team is careful too.",
+     "start": 962.161,
+     "end": 964.108
+    },
+    {
+     "index": 1,
+     "text": "They don't rule out a human signal, or even an alien one!",
+     "start": 964.708,
+     "end": 968.412
+    },
+    {
+     "index": 2,
+     "text": "When Méndez was asked whether it could be aliens after all, he said, \"No, I don't think so\".",
+     "start": 969.012,
+     "end": 974.838
+    },
+    {
+     "index": 3,
+     "text": "Not \"definitely not\".",
+     "start": 975.438,
+     "end": 976.961
+    },
+    {
+     "index": 4,
+     "text": "Just, he doesn't think so!",
+     "start": 977.561,
+     "end": 979.386
+    }
+   ]
+  },
+  {
+   "index": 55,
+   "chapter": 9,
+   "scene": "S56",
+   "heading": false,
+   "text": "So, did aliens send us a message in 1977? Here's the honest answer. Probably not! It was most likely something natural, like a glowing cloud, or a human signal that nobody caught. But \"probably not\" isn't \"definitely not\"! Nobody can prove what it was, because nobody can hear it again.",
+   "start": 984.786,
+   "end": 1006.317,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So, did aliens send us a message in 1977?",
+     "start": 984.786,
+     "end": 987.521
+    },
+    {
+     "index": 1,
+     "text": "Here's the honest answer.",
+     "start": 988.121,
+     "end": 989.886
+    },
+    {
+     "index": 2,
+     "text": "Probably not!",
+     "start": 990.486,
+     "end": 991.524
+    },
+    {
+     "index": 3,
+     "text": "It was most likely something natural, like a glowing cloud, or a human signal that nobody caught.",
+     "start": 992.124,
+     "end": 998.253
+    },
+    {
+     "index": 4,
+     "text": "But \"probably not\" isn't \"definitely not\"!",
+     "start": 998.853,
+     "end": 1001.648
+    },
+    {
+     "index": 5,
+     "text": "Nobody can prove what it was, because nobody can hear it again.",
+     "start": 1002.248,
+     "end": 1006.317
+    }
+   ]
+  },
+  {
+   "index": 56,
+   "chapter": 9,
+   "scene": "S57",
+   "heading": false,
+   "text": "And here's the twist in the twist! Even if it wasn't aliens, the Wow! may help us find them. Because now, alien hunters know that a cold cloud can fake an alien signal. So next time someone grabs a red pen, they can ask: is there a cold cloud in that direction? That's how science gets better. By learning to spot its own mistakes!",
+   "start": 1008.017,
+   "end": 1032.274,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And here's the twist in the twist!",
+     "start": 1008.017,
+     "end": 1010.327
+    },
+    {
+     "index": 1,
+     "text": "Even if it wasn't aliens, the Wow! may help us find them.",
+     "start": 1010.927,
+     "end": 1014.632
+    },
+    {
+     "index": 2,
+     "text": "Because now, alien hunters know that a cold cloud can fake an alien signal.",
+     "start": 1015.232,
+     "end": 1020.027
+    },
+    {
+     "index": 3,
+     "text": "So next time someone grabs a red pen, they can ask: is there a cold cloud in that direction?",
+     "start": 1020.627,
+     "end": 1026.453
+    },
+    {
+     "index": 4,
+     "text": "That's how science gets better.",
+     "start": 1027.053,
+     "end": 1029.182
+    },
+    {
+     "index": 5,
+     "text": "By learning to spot its own mistakes!",
+     "start": 1029.782,
+     "end": 1032.274
+    }
+   ]
+  },
+  {
+   "index": 57,
+   "chapter": 9,
+   "scene": "S58",
+   "heading": false,
+   "text": "Big Ear is gone. Its field is part of a golf course now. Arecibo is gone. Robert Gray is gone. But the data they left behind is still talking! The archive in Ohio holds tens of thousands of narrow signals, and most of them have never been explored. Maybe, somewhere in there, is another Wow!, waiting for someone to circle it!",
+   "start": 1033.974,
+   "end": 1058.718,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Big Ear is gone.",
+     "start": 1033.974,
+     "end": 1035.194
+    },
+    {
+     "index": 1,
+     "text": "Its field is part of a golf course now.",
+     "start": 1035.794,
+     "end": 1038.408
+    },
+    {
+     "index": 2,
+     "text": "Arecibo is gone.",
+     "start": 1039.008,
+     "end": 1040.227
+    },
+    {
+     "index": 3,
+     "text": "Robert Gray is gone.",
+     "start": 1040.827,
+     "end": 1042.289
+    },
+    {
+     "index": 4,
+     "text": "But the data they left behind is still talking!",
+     "start": 1042.889,
+     "end": 1045.988
+    },
+    {
+     "index": 5,
+     "text": "The archive in Ohio holds tens of thousands of narrow signals, and most of them have never been explored.",
+     "start": 1046.588,
+     "end": 1053.202
+    },
+    {
+     "index": 6,
+     "text": "Maybe, somewhere in there, is another Wow!, waiting for someone to circle it!",
+     "start": 1053.802,
+     "end": 1058.718
+    }
+   ]
+  },
+  {
+   "index": 58,
+   "chapter": 9,
+   "scene": "S59",
+   "heading": false,
+   "text": "And Stella? She's keeping her antenna headband. Just in case!",
+   "start": 1060.418,
+   "end": 1065.944,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And Stella?",
+     "start": 1060.418,
+     "end": 1061.335
+    },
+    {
+     "index": 1,
+     "text": "She's keeping her antenna headband.",
+     "start": 1061.935,
+     "end": 1064.306
+    },
+    {
+     "index": 2,
+     "text": "Just in case!",
+     "start": 1064.906,
+     "end": 1065.944
+    }
+   ]
+  },
+  {
+   "index": 59,
+   "chapter": 9,
+   "scene": "S60",
+   "heading": false,
+   "text": "If you enjoyed this, there are more big questions waiting for you in the other videos on this channel. Subscribe so you don't miss the next one! And keep asking the big questions.",
+   "start": 1067.644,
+   "end": 1080.321,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "If you enjoyed this, there are more big questions waiting for you in the other videos on this channel.",
+     "start": 1067.644,
+     "end": 1074.076
+    },
+    {
+     "index": 1,
+     "text": "Subscribe so you don't miss the next one!",
+     "start": 1074.676,
+     "end": 1077.411
+    },
+    {
+     "index": 2,
+     "text": "And keep asking the big questions.",
+     "start": 1078.011,
+     "end": 1080.321
+    }
+   ]
+  }
+ ]
+}

@@ -357,9 +357,9 @@ Somewhere in there, maybe, is another Wow!, waiting for someone to circle it.
 
 ---
 
-## OUTRO
+## ENDING
 
-### S39 · Outro
+### S39 · Ending
 
 Seventy-two seconds of noise. Almost fifty years of questions. And an answer that is good, but not final.
 

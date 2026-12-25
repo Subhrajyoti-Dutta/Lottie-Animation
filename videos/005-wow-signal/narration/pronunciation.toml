@@ -1,22 +1,19 @@
 # Video 005 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
 # is loaded too; entries here win. Subtitles keep the real spelling.
-# Names in their own language, lowercase, hyphens, never capital syllables.
-reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Ohio", "Delaware", "Tasmania", "Massachusetts", "Chicago", "Kipping", "Ellingsen", "Drake", "Morrison", "Garrett"]
+# Joined, no hyphens (the voice pauses at a hyphen).
+reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Ohio", "Delaware", "Tasmania", "Harvard", "Chicago", "Kipping", "Ellingsen", "Drake", "Morrison", "Garrett", "Sagittarius"]
 
 [words]
+# German-American family name: EE-man
+"Ehman" = "Eeman"
 # Italian: joo-ZEP-peh kok-KOH-nee
-"Giuseppe" = "joo-zep-peh"
-"Cocconi" = "kok-koh-nee"
+"Giuseppe" = "Joozeppeh"
+"Cocconi" = "Kokkohnee"
 # Spanish names
-"Méndez" = "men-dess"
-"Abel" = "ah-bel"
-"Caballero" = "kah-bah-yeh-roh"
-"Arecibo" = "ah-reh-see-boh"
-# Star name: "kye" as in "kite", Latin genitive of Sagittarius
-"Chi Sagittarii" = "kye saj-ih-tair-ee-eye"
-# Acronym said as a word; Brian may spell it out
-"SETI" = "set-ee"
-# Coined word: split into real words
-"superradiance" = "super radiance"
-"magnetar" = "mag-nuh-tar"
-"Cendes" = "sen-dez"
+"Méndez" = "Mendess"
+"Abel" = "Ahbell"
+"Caballero" = "Kahbahyairo"
+"Arecibo" = "Arrehseebo"
+# Acronym said as a word
+"SETI" = "Setty"
+"Cendes" = "Sendez"

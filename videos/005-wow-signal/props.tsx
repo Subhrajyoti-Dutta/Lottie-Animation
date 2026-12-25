@@ -10,7 +10,7 @@ import { C, col } from '../../shared/brand/palette';
 import { S, c01, ez, rnd, mix } from '../../shared/engine/props';
 
 // Fade-in on first appearance only: a copy carried over from the previous scene sets built: true (no second fade).
-const IN = (el: any, lt: number, d: number) => (el.built ? 1 : ez(lt / d));
+const IN = (_el: any, _lt: number, _d: number) => 1; // the engine fades things in and out
 const SHADE = (c: string) => mix(c, C.deep, 0.3);
 const FONT = 'Fredoka';
 const BODY = 'Inter';
@@ -47,12 +47,14 @@ registerElement('x005_printout', (el, p, t, lt) => {
       let ch = v < 0.55 ? ' ' : v < 0.85 ? '1' : v < 0.96 ? '2' : '3';
       let fill: string = C.ink;
       let op = 0.75;
-      const k = r - wowRow;
-      if (c === wc && k >= 0 && k < 6 && el.reveal !== undefined) {
+      const k = rr - ((el.end ?? 15) + wowRow); // the signal sits on a fixed row of the strip and scrolls in with it
+      if (el.sig && c > wc && k >= 0 && k <= 5) continue; // room for the handwritten word
+      if (c === wc && k >= 0 && k < 6 && el.sig) {
+        ch = String(1 + Math.floor(3 * rnd(k, 9)));
         const on = c01(reveal - k);
         if (on > 0) { ch = WOW[k]; fill = mix(C.ink, '#B8860B', on); op = 0.75 + 0.25 * on; }
       }
-      if (ch !== ' ') cells.push(<text key={`${r}-${c}`} x={x0 + c * cw + cw / 2} y={y} textAnchor="middle" fontFamily={BODY} fontWeight={600} fontSize={rh * 0.62} fill={fill} opacity={op}>{ch}</text>);
+      if (ch !== ' ') cells.push(<text key={`${r}-${c}`} x={x0 + c * cw + cw / 2} y={y} textAnchor="middle" fontFamily={BODY} fontWeight={600} fontSize={rh * 0.84} fill={fill} opacity={op}>{ch}</text>);
     }
   }
   // the pen circle: an ellipse round the six letters, drawn as a stroke that grows
@@ -64,7 +66,6 @@ registerElement('x005_printout', (el, p, t, lt) => {
   const glow = el.reveal !== undefined ? c01(reveal / 6) : 0;
   return S(
     <g opacity={g}>
-      <rect x={-w / 2 + 14} y={-h / 2 + 14} width={w} height={h} rx={10} fill={C.deep} opacity={0.45} />
       <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={10} fill={C.paper} />
       <rect x={-w / 2} y={-h / 2} width={w * 0.07} height={h} fill={mix(C.paper, C.deep, 0.08)} />
       <rect x={w / 2 - w * 0.07} y={-h / 2} width={w * 0.07} height={h} fill={mix(C.paper, C.deep, 0.08)} />
@@ -83,62 +84,6 @@ registerElement('x005_printout', (el, p, t, lt) => {
           <text x={0} y={18} fontFamily={FONT} fontWeight={600} fontSize={72} fill={C.flamingo} clipPath={`url(#wowclip${el.wid ?? 0})`}>Wow!</text>
         </g>
       )}
-    </g>,
-  );
-});
-
-// ------------------------------------------------------------------ Big Ear
-// Side view: ground, the long flat reflector tilted up, the curved wall at the far end, the receiver hut
-// in between. wave 0..1 sends a Lemon radio wave down from the sky, off the flat reflector, to the curved
-// wall and down into the receiver. s = scale (1 = 1400 px wide).
-registerElement('x005_bigear', (el, p, t, lt) => {
-  const s = kf(el.s, p, 100) / 100;
-  const wave = c01(kf(el.wave, p, 0));
-  const g = (i: number) => IN(el, lt - i * 0.12, 0.7);
-  const metal = '#9AA6C8';
-  const path: [number, number][] = [[260, -620], [170, -120], [-560, -300], [-430, -60]];
-  const seg = (f: number) => {
-    // point along the three-segment path at fraction f
-    const n = path.length - 1;
-    const k = Math.min(n - 1, Math.floor(f * n));
-    const u = f * n - k;
-    const [a, b] = [path[k], path[k + 1]];
-    return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
-  };
-  const pts: string[] = [];
-  for (let i = 0; i <= 60; i++) { const f = (i / 60) * wave; const [x, y] = seg(f); pts.push(`${x.toFixed(1)},${y.toFixed(1)}`); }
-  const head = seg(wave);
-  return S(
-    <g transform={`scale(${s})`}>
-      <rect x={-760} y={0} width={1520} height={40} rx={20} fill={C.grid} opacity={g(0)} />
-      {/* flat reflector: long tilted plane on legs (lit from the top right) */}
-      <g opacity={g(1)} transform={`translate(0,${(1 - g(1)) * 30})`}>
-        {[-460, -260, -60, 140, 340, 520].map((x, i) => <rect key={i} x={x} y={-80 - (x + 460) * 0.07} width={14} height={80 + (x + 460) * 0.07} fill={C.grid} />)}
-        <path d="M-480,-84 L560,-160 L560,-130 L-480,-58Z" fill={metal} />
-        <path d="M-480,-84 L560,-160 L560,-148 L-480,-76Z" fill={C.paper} opacity={0.65} />
-        {Array.from({ length: 12 }, (_, i) => <line key={i} x1={-480 + i * 87} y1={-84 - i * 6.3} x2={-480 + i * 87} y2={-58 - i * 6.3} stroke={C.grid} strokeWidth={3} opacity={0.6} />)}
-      </g>
-      {/* curved wall at the far (left) end */}
-      <g opacity={g(2)} transform={`translate(0,${(1 - g(2)) * 30})`}>
-        <path d="M-700,0 L-700,-330 Q-640,-360 -560,-350 L-560,0Z" fill={SHADE(metal)} />
-        <path d="M-700,-330 Q-640,-360 -560,-350 L-560,-300 Q-630,-312 -690,-290Z" fill={metal} />
-        {Array.from({ length: 6 }, (_, i) => <line key={i} x1={-690 + i * 22} y1={-320 + i * 3} x2={-690 + i * 22} y2={0} stroke={C.grid} strokeWidth={3} opacity={0.5} />)}
-      </g>
-      {/* receiver hut with horns */}
-      <g opacity={g(3)} transform={`translate(-430,0)`}>
-        <rect x={-50} y={-70} width={100} height={70} rx={8} fill={C.cobalt} />
-        <rect x={-50} y={-70} width={30} height={70} rx={8} fill={SHADE(C.cobalt)} />
-        <rect x={10} y={-50} width={22} height={18} rx={3} fill={C.lemon} opacity={0.6 + 0.3 * Math.sin(t * 2)} />
-        <path d="M-30,-70 L-46,-104 L-14,-104Z" fill={C.paper} /><path d="M14,-70 L-2,-104 L30,-104Z" fill={C.paper} />
-      </g>
-      {wave > 0 && wave < 1.0 && (
-        <g>
-          <polyline points={pts.join(' ')} fill="none" stroke={C.lemon} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="22 14" strokeDashoffset={-t * 60} />
-          <circle cx={head[0]} cy={head[1]} r={16} fill={C.lemon} />
-          <circle cx={head[0]} cy={head[1]} r={30 + Math.sin(t * 8) * 5} fill={C.lemon} opacity={0.25} />
-        </g>
-      )}
-      {wave >= 1 && <circle cx={-430} cy={-80} r={26 + Math.sin(t * 5) * 6} fill={C.lemon} opacity={0.35} />}
     </g>,
   );
 });
@@ -164,14 +109,18 @@ registerElement('x005_sky', (el, p, t, lt) => {
     return (
       <g key={i} transform={`translate(${ox},0)`}>
         <clipPath id={id}><rect x={-w / 2} y={-h / 2} width={w} height={h} rx={34} /></clipPath>
-        <rect x={-w / 2 + 12} y={-h / 2 + 12} width={w} height={h} rx={34} fill={C.deep} opacity={0.5} />
-        <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={34} fill={C.deep} />
+        <radialGradient id={id + 'm'}><stop offset={0} stopColor="#B9A8F4" stopOpacity={0.3} /><stop offset={1} stopColor="#8E9BE8" stopOpacity={0} /></radialGradient><linearGradient id={id + 'g'} x1={0} y1={0} x2={0.4} y2={1}><stop offset={0} stopColor="#131C52" /><stop offset={0.55} stopColor="#2A2F7C" /><stop offset={1} stopColor="#1A4A72" /></linearGradient>
+        <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={34} fill={`url(#${id}g)`} />
         <g clipPath={`url(#${id})`}>
-          {Array.from({ length: 34 }, (_, k) => {
+          {Array.from({ length: 9 }, (_, k) => { // a band of soft light that slides past with the stars
+            const span = w + 900, xx = ((k * span / 9 - t * drift * 0.7 - i * 137) % span + span) % span - span / 2;
+            return <ellipse key={'m' + k} cx={xx} cy={h * 0.22 * Math.sin(k * 1.9)} rx={300} ry={h * 0.32} fill={`url(#${id}m)`} opacity={k % 3 ? 0.8 : 1} transform={`rotate(-14 ${xx} 0)`} />;
+          })}
+          {Array.from({ length: 60 }, (_, k) => {
             const span = w + 200;
             const xx = ((rnd(k, 3) * span - t * drift - i * 137) % span + span) % span - span / 2;
             const yy = (rnd(k, 5) - 0.5) * h;
-            return <circle key={k} cx={xx} cy={yy} r={1.5 + rnd(k, 9) * 2.5} fill={C.paper} opacity={0.35 + 0.5 * Math.abs(Math.sin(t * (0.6 + rnd(k, 2)) + k))} />;
+            return <circle key={k} cx={xx} cy={yy} r={1.4 + 3.4 * rnd(k, 9) * rnd(k, 11)} fill={k % 7 === 0 ? '#FFE3A0' : k % 5 === 0 ? '#BFD4FF' : C.paper} opacity={0.35 + 0.5 * Math.abs(Math.sin(t * (0.6 + rnd(k, 2)) + k))} />;
           })}
           {src !== null && srcO > 0 && (
             <g opacity={srcO}>
@@ -182,9 +131,9 @@ registerElement('x005_sky', (el, p, t, lt) => {
         </g>
         <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={34} fill="none" stroke={on > 0.02 ? mix(C.paper, C.lemon, on) : C.paper} strokeWidth={6 + 4 * on} opacity={0.9} />
         {/* meter under the window */}
-        <rect x={-w * 0.3} y={h / 2 + 26} width={w * 0.6} height={22} rx={11} fill={C.grid} />
-        <rect x={-w * 0.3} y={h / 2 + 26} width={Math.max(22, w * 0.6 * on)} height={22} rx={11} fill={on > 0.02 ? C.lemon : C.grid} />
-        {horns === 2 && <text x={0} y={-h / 2 - 24} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={40} fill={C.paper}>{`Horn ${i + 1}`}</text>}
+        {horns === 2 && <rect x={-w * 0.3} y={h / 2 + 26} width={w * 0.6} height={22} rx={11} fill="#2F3A78" />}
+        {horns === 2 && <rect x={-w * 0.3} y={h / 2 + 26} width={Math.max(22, w * 0.6 * on)} height={22} rx={11} fill={on > 0.02 ? C.lemon : '#2F3A78'} />}
+        {horns === 2 && <text x={0} y={-h / 2 - 24} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={40} fill={C.paper}>{`Ear ${i + 1}`}</text>}
       </g>
     );
   };
@@ -210,17 +159,20 @@ registerElement('x005_chart', (el, p, t, lt) => {
   const X = (i: number) => -w / 2 + 60 + ((i + 0.5) / vals.length) * (w - 80);
   const Y = (v: number) => h / 2 - 40 - (v / max) * (h - 90) * ys;
   const Yg = (v: number) => h / 2 - 40 - (v / max) * (h - 90);
-  const k = Math.floor(n);
-  const u = n - k;
-  const pts: string[] = [];
-  for (let i = 0; i < Math.min(k, vals.length); i++) pts.push(`${X(i)},${Y(vals[i])}`);
-  if (k >= 1 && k < vals.length && u > 0) pts.push(`${X(k - 1) + (X(k) - X(k - 1)) * u},${Y(vals[k - 1]) + (Y(vals[k]) - Y(vals[k - 1])) * u}`);
+  // a smooth curve through the points (Catmull-Rom), drawn as far as n points
+  const at = (q: number, H: (v: number) => number): [number, number] => {
+    const i = Math.max(0, Math.min(vals.length - 2, Math.floor(q))), u = q - i, g = (j: number) => vals[Math.max(0, Math.min(vals.length - 1, j))];
+    const v = 0.5 * (2 * g(i) + (g(i + 1) - g(i - 1)) * u + (2 * g(i - 1) - 5 * g(i) + 4 * g(i + 1) - g(i + 2)) * u * u + (3 * g(i) - g(i - 1) - 3 * g(i + 1) + g(i + 2)) * u * u * u);
+    return [X(0) + (X(1) - X(0)) * q, H(v)];
+  };
+  const smooth = (to: number, H: (v: number) => number) => Array.from({ length: 121 }, (_, i) => at((to * i) / 120, H)).map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`);
+  const pts: string[] = n > 1 ? smooth(Math.min(vals.length - 1, n - 1), Y) : [];
   // beam curve: a smooth bump that peaks between U and J, the shape a fixed point makes crossing the beam
   const bpts: string[] = [];
   for (let i = 0; i <= 80 * beam; i++) {
     const f = i / 80;
     const xx = -w / 2 + 60 + f * (w - 80);
-    const v = 31 * Math.exp(-Math.pow((f - 0.52) / 0.2, 2));
+    const v = 31 * Math.exp(-Math.pow((f - 0.53) / 0.31, 2));
     bpts.push(`${xx},${Yg(v)}`);
   }
   return S(
@@ -229,11 +181,11 @@ registerElement('x005_chart', (el, p, t, lt) => {
       <line x1={-w / 2 + 40} y1={h / 2 - 40} x2={-w / 2 + 40} y2={-h / 2} stroke={C.paper} strokeWidth={4} strokeLinecap="round" />
       <text x={w / 2} y={h / 2 + 8} textAnchor="end" fontFamily={BODY} fontWeight={500} fontSize={30} fill={C.paper} opacity={0.8}>{el.xlab ?? '72 seconds'}</text>
       <text x={-w / 2 + 52} y={-h / 2 + 10} fontFamily={BODY} fontWeight={500} fontSize={30} fill={C.paper} opacity={0.8}>{el.ylab ?? 'Louder'}</text>
-      {ghost > 0 && <polyline points={vals.map((v, i) => `${X(i)},${Yg(v)}`).join(' ')} fill="none" stroke={C.paper} strokeWidth={5} strokeDasharray="10 10" opacity={0.45 * ghost} />}
+      {ghost > 0 && <polyline points={smooth(vals.length - 1, (v) => h / 2 - 40 - (v / max) * (h - 90) * 0.24).join(' ')} fill="none" stroke={C.paper} strokeWidth={5} strokeDasharray="10 10" opacity={0.45 * ghost} />}
       {bpts.length > 1 && <polyline points={bpts.join(' ')} fill="none" stroke={C.aqua} strokeWidth={6} strokeDasharray="16 12" strokeLinecap="round" />}
       {pts.length > 1 && <polyline points={pts.join(' ')} fill="none" stroke={C.lemon} strokeWidth={8} strokeLinejoin="round" strokeLinecap="round" />}
       {vals.map((v, i) => {
-        const o = c01((n - i) * 3);
+        const o = c01((n - i) * 4);
         if (o <= 0) return null;
         return (
           <g key={i} opacity={o} transform={`translate(${X(i)},${Y(v)})`}>
@@ -272,11 +224,11 @@ registerElement('x005_dial', (el, p, t, lt) => {
       {band > 0 && <rect x={bx - 40} y={-76} width={80} height={112} rx={20} fill={C.aqua} opacity={0.35 * band} />}
       {ticks}
       <line x1={-w / 2} y1={-10} x2={w / 2} y2={-10} stroke={C.paper} strokeWidth={4} opacity={0.6} />
-      {band > 0 && <text x={bx} y={110} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={46} fill={C.aqua} opacity={band}>1420 MHz</text>}
+      {band > 0 && <text x={bx} y={120} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={46} fill={C.aqua} opacity={band}>{el.lab ?? 'Hydrogen'}</text>}
       {fence > 0 && (
         <g opacity={fence}>
-          {Array.from({ length: 7 }, (_, i) => <rect key={i} x={bx - 120 + i * 40 - 6} y={-130 + (1 - fence) * 40} width={12} height={70} rx={6} fill={C.tangerine} />)}
-          <rect x={bx - 126} y={-112 + (1 - fence) * 40} width={252} height={12} rx={6} fill={C.tangerine} />
+          {Array.from({ length: 7 }, (_, i) => <rect key={i} x={bx - 120 + i * 40 - 6} y={-10 + (1 - fence) * 40} width={12} height={70} rx={6} fill={C.tangerine} />)}
+          <rect x={bx - 126} y={10 + (1 - fence) * 40} width={252} height={12} rx={6} fill={C.tangerine} />
         </g>
       )}
       {markO > 0 && (
@@ -379,104 +331,6 @@ registerElement('x005_dish', (el, p, t, lt) => {
   );
 });
 
-// ------------------------------------------------------------------ suspect card
-// A card on the suspect board: title, a drawn icon (planet, asteroid, plane, satellite, earth, comet,
-// alien), flip 0..1 turns it face up, stamp text lands as stampAt keyframe passes, stamp colour.
-const SUSPECT_ICON = (k: string, t: number) => {
-  switch (k) {
-    case 'planet': return <g><circle r={44} fill={C.tangerine} /><ellipse rx={72} ry={14} fill="none" stroke={C.paper} strokeWidth={6} transform="rotate(-15)" /></g>;
-    case 'asteroid': return <path d="M-40,-10 L-20,-38 L18,-34 L42,-6 L30,30 L-10,40 L-38,22Z" fill="#9AA6C8" />;
-    case 'plane': return <g transform={`translate(${Math.sin(t * 2) * 6},0)`}><path d="M-50,0 L40,-6 Q56,0 40,6 Z" fill={C.paper} /><path d="M-6,-2 L-26,-40 L-12,-40 L18,-2Z" fill={C.paper} /><path d="M-6,2 L-26,40 L-12,40 L18,2Z" fill={C.paper} /><path d="M-46,0 L-56,-18 L-46,-18 L-36,0Z" fill={C.paper} /></g>;
-    case 'satellite': return <g transform={`rotate(${Math.sin(t) * 8})`}><rect x={-14} y={-14} width={28} height={28} rx={4} fill={C.paper} /><rect x={-62} y={-10} width={40} height={20} fill={C.cobalt} /><rect x={22} y={-10} width={40} height={20} fill={C.cobalt} /></g>;
-    case 'earth': return <g><circle r={44} fill={C.cobalt} /><path d="M-20,-30 Q0,-36 10,-20 Q-4,-6 -24,-10Z M10,8 Q30,4 34,20 Q14,34 6,22Z" fill={C.aqua} /></g>;
-    case 'comet': return <g><path d="M-50,30 L20,-10 L30,8Z" fill={C.paper} opacity={0.5} /><circle cx={26} cy={-2} r={18} fill={C.paper} /></g>;
-    case 'alien': return <g><circle r={36} fill={C.grid} stroke={C.lemon} strokeWidth={6} /><text y={20} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={60} fill={C.lemon}>?</text><line x1={-16} y1={-34} x2={-26} y2={-62} stroke={C.lemon} strokeWidth={5} /><line x1={16} y1={-34} x2={26} y2={-62} stroke={C.lemon} strokeWidth={5} /><circle cx={-26} cy={-64} r={7} fill={C.lemon} /><circle cx={26} cy={-64} r={7} fill={C.lemon} /></g>;
-    default: return null;
-  }
-};
-registerElement('x005_card', (el, p, t, lt) => {
-  const w = el.w ?? 250;
-  const h = el.h ?? 300;
-  const flip = c01(kf(el.flip, p, 1));
-  const st = c01(kf(el.stamp, p, 0));
-  const sx = Math.abs(Math.cos((1 - flip) * Math.PI));
-  const face = flip > 0.5;
-  const sc = col(el.scol ?? 'red');
-  return S(
-    <g opacity={IN(el, lt, 0.4)}>
-      <g transform={`scale(${Math.max(0.02, sx)},1)`}>
-        <rect x={-w / 2 + 10} y={-h / 2 + 10} width={w} height={h} rx={22} fill={C.deep} opacity={0.5} />
-        <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={22} fill={face ? C.grid : C.cobalt} stroke={C.paper} strokeWidth={5} />
-        {face ? (
-          <g>
-            <g transform={`translate(0,${-h * 0.12})`}>{SUSPECT_ICON(el.k ?? 'planet', t)}</g>
-            <text y={h / 2 - 34} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={el.size ?? 34} fill={C.paper}>{el.title ?? ''}</text>
-          </g>
-        ) : <text y={22} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={80} fill={C.paper} opacity={0.8}>?</text>}
-      </g>
-      {st > 0 && (
-        <g transform={`rotate(-12) scale(${1 + 0.6 * (1 - ez(st))})`} opacity={ez(st)}>
-          <rect x={-w * 0.56} y={-34} width={w * 1.12} height={68} rx={12} fill={C.navy} fillOpacity={0.85} stroke={sc} strokeWidth={6} />
-          <text y={14} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={el.ssize ?? 34} fill={sc}>{el.stext ?? 'UNLIKELY'}</text>
-        </g>
-      )}
-    </g>,
-  );
-});
-
-// ------------------------------------------------------------------ hydrogen cloud / choir
-// A cold hydrogen cloud as n Aqua dots. Each blinks on its own (hum) until sync 0..1 pulls them into
-// step; then they blink together and send a Lemon pulse (burst 0..1). flash 0..1 = a Grape sweep across.
-registerElement('x005_cloud', (el, p, t, lt) => {
-  const n = el.n ?? 46;
-  const r = el.r ?? 230;
-  const sync = c01(kf(el.sync, p, 0));
-  const flash = c01(kf(el.flash, p, 0));
-  const bright = kf(el.bright, p, 0);
-  const g = IN(el, lt, 0.8);
-  return S(
-    <g opacity={g}>
-      <ellipse rx={r * 1.15} ry={r * 0.8} fill={C.aqua} opacity={0.08 + 0.1 * c01(bright)} />
-      {Array.from({ length: n }, (_, i) => {
-        const a = rnd(i, 1) * Math.PI * 2;
-        const d = Math.sqrt(rnd(i, 2));
-        const x = Math.cos(a) * d * r * 1.05 + Math.sin(t * 0.4 + i) * 4;
-        const y = Math.sin(a) * d * r * 0.72 + Math.cos(t * 0.5 + i) * 4;
-        const own = 0.5 + 0.5 * Math.sin(t * (2 + rnd(i, 3) * 3) + i * 2.1);
-        const tog = 0.5 + 0.5 * Math.sin(t * 4);
-        const v = own * (1 - sync) + tog * sync;
-        return <circle key={i} cx={x} cy={y} r={7 + 4 * v + 3 * c01(bright)} fill={mix(C.aqua, C.lemon, c01((sync - 0.4) / 0.6) * c01((tog - 0.45) * 2.5))} opacity={0.35 + 0.6 * v} />;
-      })}
-      {flash > 0 && flash < 1 && <rect x={-r * 1.6 + flash * r * 3.2 - 40} y={-r} width={80} height={r * 2} rx={40} fill={C.grape} opacity={0.45 * Math.sin(flash * Math.PI)} />}
-    </g>,
-  );
-});
-
-// ------------------------------------------------------------------ magnetar
-// A small dense Grape star with looping field lines that slowly turn; burst 0..1 = a flare ring.
-registerElement('x005_magnetar', (el, p, t, lt) => {
-  const r = el.r ?? 60;
-  const burst = c01(kf(el.burst, p, 0));
-  const g = IN(el, lt, 0.6);
-  return S(
-    <g opacity={g}>
-      <g transform={`rotate(${t * 12})`}>
-        {[1, 2, 3].map((k) => (
-          <g key={k}>
-            <ellipse cx={0} cy={-r * (0.9 + k * 0.7)} rx={r * (0.5 + k * 0.45)} ry={r * (0.9 + k * 0.7)} fill="none" stroke={C.grape} strokeWidth={4} opacity={0.7 - k * 0.15} />
-            <ellipse cx={0} cy={r * (0.9 + k * 0.7)} rx={r * (0.5 + k * 0.45)} ry={r * (0.9 + k * 0.7)} fill="none" stroke={C.grape} strokeWidth={4} opacity={0.7 - k * 0.15} />
-          </g>
-        ))}
-      </g>
-      <circle r={r * 1.5} fill={C.grape} opacity={0.18 + 0.06 * Math.sin(t * 3)} />
-      <circle r={r} fill={C.grape} />
-      <circle cx={r * 0.3} cy={-r * 0.3} r={r * 0.45} fill={mix(C.grape, C.paper, 0.35)} />
-      {burst > 0 && burst < 1 && <circle r={r * (1.4 + burst * 9)} fill="none" stroke={C.paper} strokeWidth={18 * (1 - burst)} opacity={c01(burst * 6) * (1 - burst)} />}
-      {burst > 0 && burst < 1 && <circle r={r * (1.2 + burst * 6)} fill={C.grape} opacity={0.4 * c01(burst * 6) * (1 - burst)} />}
-    </g>,
-  );
-});
-
 // ------------------------------------------------------------------ lighthouse in space
 // A lighthouse whose beam swings past at random moments (deterministic). spin 0..1 brightness.
 registerElement('x005_lighthouse', (el, p, t, lt) => {
@@ -511,7 +365,6 @@ registerElement('x005_box', (el, p, t, lt) => {
   const brown = '#C98A4B';
   return S(
     <g opacity={IN(el, lt, 0.5)}>
-      <rect x={-w / 2 + 12} y={-h + 12} width={w} height={h} rx={10} fill={C.deep} opacity={0.5} />
       {open > 0.05 && (
         <g>
           <circle cx={-w * 0.18} cy={-h - 10 * open} r={44} fill={C.grid} stroke={C.paper} strokeWidth={5} />
@@ -521,9 +374,7 @@ registerElement('x005_box', (el, p, t, lt) => {
       )}
       <rect x={-w / 2} y={-h} width={w} height={h} rx={10} fill={brown} />
       <rect x={-w / 2} y={-h} width={w * 0.22} height={h} rx={10} fill={SHADE(brown)} />
-      <g transform={`translate(${-w / 2},${-h}) rotate(${-70 * open})`}>
-        <rect x={0} y={-18} width={w} height={26} rx={8} fill={mix(brown, C.paper, 0.15)} />
-      </g>
+      {[-1, 1].map((s) => <g key={s} transform={`translate(${s * w / 2},${-h}) scale(${-s},1) rotate(${-206 * open})`}><rect x={0} y={-14} width={w * 0.34} height={18} rx={7} fill={mix(brown, C.paper, 0.18)} /></g>)}
       <rect x={-w * 0.34} y={-h * 0.62} width={w * 0.68} height={h * 0.34} rx={8} fill={C.paper} />
       <text x={0} y={-h * 0.4} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={el.size ?? 34} fill={C.ink}>{el.s ?? 'OHIO DATA'}</text>
       {Array.from({ length: 5 }, (_, i) => <circle key={i} cx={(rnd(i, 1) - 0.5) * w * 0.9} cy={-rnd(i, 2) * h} r={3} fill={C.paper} opacity={0.25 + 0.2 * Math.sin(t + i)} />)}
@@ -558,8 +409,8 @@ registerElement('x005_starchart', (el, p, t, lt) => {
       })}
       {TEAPOT.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={7} fill={C.paper} />)}
       <text x={-140} y={240} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={40} fill={C.paper} opacity={lines}>Sagittarius</text>
-      {[[150, 90], [172, 70], [160, 112]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={6} fill={C.lemon} opacity={0.8 * boxes} />)}
-      <text x={160} y={44} textAnchor="middle" fontFamily={BODY} fontWeight={600} fontSize={26} fill={C.lemon} opacity={boxes}>Chi Sagittarii</text>
+      
+      
       {boxes > 0 && [0, 1].map((i) => (
         <g key={i} opacity={boxes}>
           <rect x={bx + i * 76 - 34} y={by - 60} width={68} height={120} rx={10} fill={C.lemon} fillOpacity={0.12} stroke={C.lemon} strokeWidth={4} strokeDasharray="10 8" />
@@ -580,25 +431,11 @@ registerElement('x005_atom', (el, p, t, lt) => {
   return S(
     <g opacity={IN(el, lt, 0.5)}>
       <ellipse rx={150} ry={60} fill="none" stroke={C.paper} strokeWidth={3} opacity={0.35} transform="rotate(-20)" />
-      <circle r={38} fill={C.aqua} /><circle cx={10} cy={-10} r={16} fill={mix(C.aqua, C.paper, 0.4)} />
-      <g transform={`rotate(-20) translate(${150 * Math.cos((ang * Math.PI) / 180)},${60 * Math.sin((ang * Math.PI) / 180)})`}>
-        <circle r={16} fill={C.paper} />
-        <path d={`M0,-30 L${-10},-14 L10,-14Z`} fill={C.lemon} transform={`rotate(${flip * 180})`} />
-      </g>
+      {[-1, 1].map((half) => <React.Fragment key={half}>
+        {half === 1 && <g><circle r={44} fill={C.aqua} /><circle cx={12} cy={-12} r={18} fill={mix(C.aqua, C.paper, 0.45)} /></g>}
+        {(Math.sin((ang * Math.PI) / 180) >= 0 ? 1 : -1) === half && <g transform={`rotate(-20) translate(${150 * Math.cos((ang * Math.PI) / 180)},${60 * Math.sin((ang * Math.PI) / 180)})`}><circle r={18} fill={C.lemon} /><circle cx={5} cy={-5} r={6} fill={C.paper} /></g>}
+      </React.Fragment>)}
       {flip > 0 && flip < 1 && [0, 1, 2].map((i) => <circle key={i} r={60 + (flip * 3 - i * 0.4) * 160} fill="none" stroke={C.aqua} strokeWidth={6} opacity={c01(1 - flip) * c01(flip * 3 - i * 0.4)} />)}
-    </g>,
-  );
-});
-
-// One tall tower that rises out of a city (the meeting point). rise 0..1.
-registerElement('x005_tower', (el, p, t, lt) => {
-  const rise = c01(kf(el.rise, p, 0));
-  const h = (el.h ?? 520) * ez(rise);
-  return S(
-    <g>
-      <rect x={-40} y={-h} width={80} height={h} rx={8} fill={C.aqua} />
-      <rect x={-40} y={-h} width={26} height={h} rx={8} fill={SHADE(C.aqua)} />
-      {rise > 0.9 && <circle cx={0} cy={-h - 20} r={14 + 6 * Math.sin(t * 4)} fill={C.lemon} />}
     </g>,
   );
 });
@@ -642,7 +479,8 @@ registerElement('x005_door', (el, p, t, lt) => {
   const open = c01(kf(el.open, p, 0.25));
   return S(
     <g opacity={IN(el, lt, 0.5)}>
-      <path d={`M-70,0 L${-70 + 140 * (1 - open * 0.6)},0 L${-70 + 140 * (1 - open * 0.6)},-260 L-70,-260Z`} fill={C.lemon} opacity={0.35} />
+      <rect x={-70} y={-260} width={140} height={260} fill={C.lemon} opacity={0.9 * c01(open * 4)} />
+      {open > 0.05 && Array.from({ length: 5 }, (_, i) => <circle key={i} cx={52 - 14 * (i % 2)} cy={-40 - 44 * i + 5 * Math.sin(t * 2 + i)} r={5} fill={C.paper} opacity={c01(open * 3)} />)}
       <rect x={-80} y={-270} width={160} height={270} rx={6} fill="none" stroke={C.paper} strokeWidth={6} />
       <g transform={`translate(-70,0) scale(${1 - open * 0.6},1)`}>
         <rect x={0} y={-260} width={140} height={260} rx={4} fill={C.grape} /><circle cx={118} cy={-130} r={8} fill={C.lemon} />
@@ -661,43 +499,6 @@ registerElement('x005_flag', (el, p, t, lt) => (
     <ellipse cx={0} cy={0} rx={16} ry={5} fill={C.deep} />
   </g>)
 ));
-
-// A long glowing "river" of tiny signal marks (the archive): marks flow from left to right; ring 0..1
-// circles one mark far down the river in Flamingo with a "?".
-registerElement('x005_river', (el, p, t, lt) => {
-  const w = el.w ?? 1500;
-  const ring = c01(kf(el.ring, p, 0));
-  const g = IN(el, lt, 0.8);
-  return S(
-    <g opacity={g}>
-      <path d={`M${-w / 2},40 C${-w / 4},-60 ${w / 4},120 ${w / 2},0`} fill="none" stroke={C.lemon} strokeWidth={90} opacity={0.08} strokeLinecap="round" />
-      {Array.from({ length: 140 }, (_, i) => {
-        const f = (rnd(i, 1) + t * 0.01) % 1;
-        const x = -w / 2 + f * w;
-        const yb = 40 * (1 - f) * (1 - f) * (1 - f) + 3 * (1 - f) * (1 - f) * f * -60 + 3 * (1 - f) * f * f * 120;
-        const y = yb + (rnd(i, 2) - 0.5) * 70;
-        return <rect key={i} x={x} y={y} width={4} height={10 + rnd(i, 3) * 14} rx={2} fill={rnd(i, 4) < 0.12 ? C.lemon : C.paper} opacity={0.3 + 0.4 * rnd(i, 5)} />;
-      })}
-      {ring > 0 && <g transform={`translate(${w * 0.36},10)`} opacity={ring}><ellipse rx={46} ry={34} fill="none" stroke={C.flamingo} strokeWidth={6} strokeDasharray={`${260 * ring} 400`} /><text x={60} y={-30} fontFamily={FONT} fontWeight={600} fontSize={52} fill={C.flamingo}>?</text></g>}
-    </g>,
-  );
-});
-
-// A big "probably not" bar: f = fill 0..1 of "Probably not"; the rest stays as a thin sliver.
-registerElement('x005_verdict', (el, p, t, lt) => {
-  const w = el.w ?? 1100;
-  const f = c01(kf(el.f, p, 0));
-  const sl = c01(kf(el.sliver, p, 0));
-  return S(
-    <g opacity={IN(el, lt, 0.5)}>
-      <rect x={-w / 2} y={-50} width={w} height={100} rx={50} fill={C.grid} stroke={C.paper} strokeWidth={4} strokeOpacity={0.4} />
-      <rect x={-w / 2} y={-50} width={Math.max(1, w * 0.9 * f)} height={100} rx={Math.min(50, w * 0.45 * f)} fill={C.aqua} opacity={c01(f * 8)} />
-      {f > 0.3 && <text x={-w / 2 + 40} y={16} fontFamily={FONT} fontWeight={600} fontSize={48} fill={C.ink} opacity={c01((f - 0.3) * 3)}>Probably Not Aliens</text>}
-      {sl > 0 && <g opacity={sl}><rect x={w / 2 - w * 0.1 + 6} y={-50} width={w * 0.1 - 6} height={100} rx={30} fill={C.lemon} />
-        <text x={w / 2 - w * 0.05} y={110} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={34} fill={C.lemon}>Not Ruled Out</text></g>}
-    </g>,
-  );
-});
 
 export const _keep = [C, col];
 
@@ -741,4 +542,367 @@ registerElement('x005_headband', (el, p, t) => {
       {stalk(1)}
     </g>,
   );
+});
+
+// ================================================================== places (full frame, drawn round the frame centre)
+const TAU = Math.PI * 2;
+const line = (n: number, f: (i: number) => [number, number]) => Array.from({ length: n }, (_, i) => f(i)).map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
+
+// Ohio at night: a deep sky with the Milky Way, far trees, a grass field the cast stands on (y = 900 and below).
+registerElement('x005_night', (el, p, t) => {
+  const tops = (x: number) => 340 - 16 * Math.abs(Math.sin(x * 0.021 + 1)) - 12 * Math.abs(Math.sin(x * 0.047)) - 8 * Math.sin(x * 0.006);
+  return S(
+    <g>
+      <defs>
+        <linearGradient id="n5sky" x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor="#0B1130" /><stop offset={0.55} stopColor="#17235A" /><stop offset={0.82} stopColor="#2B3F86" /></linearGradient>
+        <radialGradient id="n5mw"><stop offset={0} stopColor="#8E9BE8" stopOpacity={0.2} /><stop offset={1} stopColor="#8E9BE8" stopOpacity={0} /></radialGradient>
+      </defs>
+      <rect x={-1100} y={-640} width={2200} height={1280} fill="url(#n5sky)" />
+      <g transform={`rotate(${-24 + t * 0.05})`}>
+        {Array.from({ length: 7 }, (_, i) => <ellipse key={i} cx={-900 + i * 300} cy={-120 + 40 * Math.sin(i * 1.7)} rx={330} ry={120 + 30 * Math.sin(i * 2.3)} fill="url(#n5mw)" />)}
+      </g>
+      {Array.from({ length: 150 }, (_, i) => {
+        const x = -1080 + 2160 * rnd(i, 61), y = -620 + 900 * rnd(i, 62);
+        return <circle key={i} cx={x} cy={y} r={1 + 2.2 * rnd(i, 63) * rnd(i, 64)} fill={C.paper} opacity={0.35 + 0.45 * Math.abs(Math.sin(t * (0.4 + 0.5 * rnd(i, 65)) + i))} />;
+      })}
+      <path d={`M-1100,640 ${line(111, (i) => [-1100 + i * 20, tops(-1100 + i * 20)]).replace('M', 'L')} L1100,640Z`} fill="#152A55" />
+      <path d={`M-1100,640 ${line(56, (i) => [-1100 + i * 40, 362 + 6 * Math.sin((-1100 + i * 40) * 0.008)]).replace('M', 'L')} L1100,640Z`} fill="#1F5A5A" />
+      <path d={`M-1100,640 ${line(56, (i) => [-1100 + i * 40, 470 + 10 * Math.sin((-1100 + i * 40) * 0.006 + 2)]).replace('M', 'L')} L1100,640Z`} fill="#184A4E" />
+      {Array.from({ length: 52 }, (_, i) => {
+        const x = -960 + i * 37 + 20 * rnd(i, 66), y = 392 + 140 * rnd(i, 67), s = 9 + 8 * rnd(i, 68), b = 4 * Math.sin(t * 1.2 + x * 0.01);
+        return <path key={i} d={`M${x - 5},${y} q${b * 0.3},${-s} ${b - 3},${-s * 1.5} M${x},${y} q0,${-s} ${b * 0.6},${-s * 1.9} M${x + 5},${y} q${b * 0.3},${-s} ${b + 5},${-s * 1.4}`} fill="none" stroke="#3E8A7C" strokeWidth={3} strokeLinecap="round" opacity={0.65} />;
+      })}
+      {Array.from({ length: 9 }, (_, i) => <circle key={i} cx={-820 + i * 205 + 40 * Math.sin(t * 0.4 + i * 2)} cy={330 + 60 * rnd(i, 69) + 18 * Math.sin(t * 0.7 + i)} r={4} fill={C.lemon} opacity={0.25 + 0.55 * Math.max(0, Math.sin(t * 1.4 + i * 1.9))} />)}
+    </g>,
+  );
+});
+
+// The 1977 office: wall, night window, shelves, a big computer with turning tape reels, a lamp. Floor from y = 905.
+registerElement('x005_room', (el, p, t) => {
+  const reel = (x: number, y: number, r: number, sp: number) => (
+    <g key={x + ',' + y} transform={`translate(${x},${y}) rotate(${t * sp})`}>
+      <circle r={r} fill="#E9E2D2" /><circle r={r * 0.8} fill="#4B4468" /><circle r={r * 0.34} fill="#E9E2D2" />
+      {[0, 120, 240].map((a) => <circle key={a} cx={r * 0.57} cy={0} r={r * 0.16} fill="#E9E2D2" transform={`rotate(${a})`} />)}
+    </g>
+  );
+  return S(
+    <g>
+      <defs>
+        <linearGradient id="r5wall" x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor="#2A2450" /><stop offset={1} stopColor="#3D3468" /></linearGradient>
+        <radialGradient id="r5lamp"><stop offset={0} stopColor={C.lemon} stopOpacity={0.3} /><stop offset={1} stopColor={C.lemon} stopOpacity={0} /></radialGradient>
+      </defs>
+      <rect x={-1100} y={-640} width={2200} height={1010} fill="url(#r5wall)" />
+      <rect x={-1100} y={365} width={2200} height={280} fill="#5A3F3A" />
+      {Array.from({ length: 6 }, (_, i) => <line key={i} x1={-1100} x2={1100} y1={398 + i * 40} y2={398 + i * 40} stroke="#4A332F" strokeWidth={4} />)}
+      <rect x={-1100} y={349} width={2200} height={18} fill="#241E45" />
+      {/* window onto the night */}
+      <g transform="translate(-640,-190)">
+        <rect x={-150} y={-130} width={300} height={260} rx={10} fill="#0E1640" stroke="#6A5E9C" strokeWidth={14} />
+        {Array.from({ length: 16 }, (_, i) => <circle key={i} cx={-130 + 260 * rnd(i, 71)} cy={-110 + 220 * rnd(i, 72)} r={1.5 + 2 * rnd(i, 73)} fill={C.paper} opacity={0.4 + 0.5 * Math.abs(Math.sin(t * 0.8 + i))} />)}
+        <line x1={0} x2={0} y1={-130} y2={130} stroke="#6A5E9C" strokeWidth={8} /><line x1={-150} x2={150} y1={0} y2={0} stroke="#6A5E9C" strokeWidth={8} />
+      </g>
+      {/* the computer */}
+      <g transform="translate(700,60)">
+        <rect x={-190} y={-330} width={380} height={630} rx={16} fill="#6C7FB8" /><rect x={-190} y={-330} width={34} height={630} rx={14} fill="#566799" />
+        <rect x={-140} y={-300} width={310} height={210} rx={12} fill="#2B2F55" />
+        {reel(-66, -196, 62, 50)}{reel(94, -196, 62, 50)}
+        <path d="M-66,-134 Q14,-96 94,-134" fill="none" stroke="#C9B48A" strokeWidth={5} />
+        {Array.from({ length: 24 }, (_, i) => <circle key={i} cx={-122 + (i % 8) * 38} cy={-50 + Math.floor(i / 8) * 34} r={9} fill={[C.lemon, C.aqua, C.tangerine][i % 3]} opacity={0.25 + 0.75 * (Math.sin(t * (1.5 + 2 * rnd(i, 74)) + i * 2) > 0.1 ? 1 : 0.1)} />)}
+        <rect x={-140} y={80} width={310} height={170} rx={10} fill="#566799" />{[0, 1, 2, 3].map((i) => <rect key={i} x={-110} y={104 + i * 34} width={250} height={10} rx={5} fill="#40507E" />)}
+      </g>
+      {/* lamp */}
+      <g transform="translate(-350,-540)">
+        <line x1={0} y1={-100} x2={0} y2={90} stroke="#241E45" strokeWidth={8} /><path d="M-70,150 L-34,90 L34,90 L70,150Z" fill={C.tangerine} /><ellipse cy={150} rx={70} ry={12} fill={C.lemon} />
+        <circle cy={170} r={620} fill="url(#r5lamp)" opacity={0.9 + 0.05 * Math.sin(t * 2)} />
+      </g>
+    </g>,
+  );
+});
+
+// A city at night. Streets at y = 905 where the cast stands. tower 0..1 raises one glowing tower in the middle.
+registerElement('x005_city', (el, p, t) => {
+  const k = ez(c01(kf(el.tower, p, 0))), H = 590 * k;
+  const row = (n: number, y: number, h0: number, h1: number, col1: string, sd: number, op: number) => Array.from({ length: n }, (_, i) => {
+    const w = 2200 / n, x = -1100 + i * w, h = h0 + (h1 - h0) * rnd(i, sd);
+    return (
+      <g key={sd + '-' + i}>
+        <rect x={x + 2} y={y - h} width={w - 6} height={h + 40} fill={col1} />
+        {i % 3 === 0 && <rect x={x + w / 2 - 3} y={y - h - 34} width={6} height={36} fill={col1} />}
+        {Array.from({ length: Math.floor(h / 42) * 3 }, (_, j) => rnd(i * 40 + j, sd + 1) > 0.45 && <rect key={j} x={x + 16 + (j % 3) * ((w - 34) / 3)} y={y - h + 18 + Math.floor(j / 3) * 42} width={(w - 60) / 3} height={20} rx={3} fill={C.lemon} opacity={op * (0.4 + 0.6 * (Math.sin(t * 0.3 * (1 + rnd(j, i)) + i * 3 + j) > -0.6 ? 1 : 0.2))} />)}
+      </g>
+    );
+  });
+  return S(
+    <g>
+      <defs><linearGradient id="c5sky" x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor="#10173C" /><stop offset={0.85} stopColor="#3A3E86" /></linearGradient>
+        <linearGradient id="c5t" x1={0} y1={0} x2={1} y2={0}><stop offset={0} stopColor="#1C8F80" /><stop offset={0.5} stopColor={C.aqua} /><stop offset={1} stopColor="#8CF0DF" /></linearGradient></defs>
+      <rect x={-1100} y={-640} width={2200} height={1280} fill="url(#c5sky)" />
+      {Array.from({ length: 60 }, (_, i) => <circle key={i} cx={-1080 + 2160 * rnd(i, 81)} cy={-620 + 500 * rnd(i, 82)} r={1 + 1.8 * rnd(i, 83)} fill={C.paper} opacity={0.4 + 0.3 * Math.sin(t + i)} />)}
+      {row(20, 360, 190, 480, '#28327A', 84, 0.35)}
+      {k > 0 && <g>
+        <circle cx={0} cy={350 - H} r={78 + 8 * Math.sin(t * 3)} fill={C.lemon} opacity={0.16 * k} />
+        <path d={`M-62,360 L-40,${360 - H * 0.86} L40,${360 - H * 0.86} L62,360Z`} fill="url(#c5t)" />
+        <path d={`M-40,${360 - H * 0.86} L0,${360 - H} L40,${360 - H * 0.86}Z`} fill="#8CF0DF" />
+        {Array.from({ length: 9 }, (_, i) => <rect key={i} x={-26} y={360 - H * (0.12 + i * 0.08)} width={52} height={Math.max(1, 12 * k)} rx={4} fill="#0F5B55" opacity={0.6} />)}
+        <circle cx={0} cy={350 - H} r={15 + 4 * Math.sin(t * 5)} fill={C.lemon} />
+      </g>}
+      {row(13, 366, 90, 250, '#1A2152', 86, 0.6)}
+      <rect x={-1100} y={362} width={2200} height={290} fill="#2A2F5E" /><rect x={-1100} y={362} width={2200} height={12} fill="#474E8C" />
+      {Array.from({ length: 13 }, (_, i) => <rect key={i} x={-1060 + i * 170} y={500} width={90} height={10} rx={5} fill={C.paper} opacity={0.3} />)}
+    </g>,
+  );
+});
+
+// The police line-up wall: height lines and a floor.
+registerElement('x005_lineup', (el, p, t) => S(
+  <g>
+    <defs><linearGradient id="l5" x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor="#26305F" /><stop offset={1} stopColor="#33407A" /></linearGradient></defs>
+    <rect x={-1100} y={-640} width={2200} height={1010} fill="url(#l5)" />
+    {Array.from({ length: 9 }, (_, i) => <line key={i} x1={-1100} x2={1100} y1={-300 + i * 78} y2={-300 + i * 78} stroke={C.paper} strokeWidth={i % 2 ? 2 : 4} opacity={0.12} />)}
+    <rect x={-1100} y={365} width={2200} height={290} fill="#1E2650" /><rect x={-1100} y={360} width={2200} height={10} fill="#4A5797" />
+  </g>,
+));
+
+// ================================================================== Big Ear, seen from the side and a little from above.
+// Origin = middle of its front edge on the ground. A metal floor; on the right the flat reflector leaning back towards the
+// sky; on the left the curved wall; near the middle right the receiver with its two horns.
+// wave 0..1: a radio wave comes down, bounces off the flat reflector, crosses to the curved wall, and back into the receiver.
+registerElement('x005_bigear', (el, p, t) => {
+  const s = kf(el.s, p, 100) / 100, wave = c01(kf(el.wave, p, 0));
+  const way: [number, number][] = [[120, -640], [536, -190], [-590, -170], [318, -112]];
+  const L = way.slice(1).map(([x, y], i) => Math.hypot(x - way[i][0], y - way[i][1])), sum = L.reduce((a, b) => a + b, 0);
+  const at = (d: number): [number, number] => { let k = 0; while (k < L.length - 1 && d > L[k]) { d -= L[k]; k++; } const u = Math.min(1, d / L[k]); return [way[k][0] + (way[k + 1][0] - way[k][0]) * u, way[k][1] + (way[k + 1][1] - way[k][1]) * u]; };
+  const head = wave * sum, tail = Math.max(0, head - 900);
+  const q = (u: number, v: number): [number, number] => [420 + 100 * u + 130 * v, -110 * u - 260 * v]; // the flat reflector: u = into the depth, v = up
+  const c = (u: number, v: number): [number, number] => { const x = -600 + 80 * u - 46 * Math.sin(u * Math.PI); return [x, -110 * u - 250 * v]; };
+  const P = (a: [number, number][]) => a.map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`).join('') + 'Z';
+  const cu = Array.from({ length: 13 }, (_, i) => i / 12);
+  return S(
+    <g transform={`scale(${s})`}>
+      {/* metal floor */}
+      <path d="M-600,0 L420,0 L520,-110 L-520,-110Z" fill="#7F8DBC" /><path d="M-600,0 L420,0 L420,12 L-600,12Z" fill="#4C588A" />
+      {Array.from({ length: 13 }, (_, i) => <line key={i} x1={-600 + i * 85} y1={0} x2={-520 + i * 86.6} y2={-110} stroke="#5D6A9C" strokeWidth={3} />)}
+      {[0.33, 0.66].map((u) => <line key={u} x1={-600 + 80 * u} y1={-110 * u} x2={420 + 100 * u} y2={-110 * u} stroke="#5D6A9C" strokeWidth={3} />)}
+      {/* curved wall */}
+      <path d={P([...cu.map((u) => c(u, 0)), ...cu.slice().reverse().map((u) => c(u, 1))])} fill="#A9B5DE" />
+      <path d={P([...cu.slice(0, 7).map((u) => c(u, 0)), ...cu.slice(0, 7).reverse().map((u) => c(u, 1))])} fill="#8E9BCB" />
+      {cu.map((u) => <line key={u} x1={c(u, 0)[0]} y1={c(u, 0)[1]} x2={c(u, 1)[0]} y2={c(u, 1)[1]} stroke="#6E7BAE" strokeWidth={3} />)}
+      {[0.25, 0.5, 0.75].map((v) => <polyline key={v} points={cu.map((u) => c(u, v).join(',')).join(' ')} fill="none" stroke="#6E7BAE" strokeWidth={2.5} />)}
+      <polyline points={cu.map((u) => c(u, 1).join(',')).join(' ')} fill="none" stroke={C.paper} strokeWidth={6} strokeLinecap="round" />
+      {/* struts and the flat reflector */}
+      {[0, 1].map((u) => <g key={u}><line x1={q(u, 0.95)[0]} y1={q(u, 0.95)[1]} x2={q(u, 0)[0] + 230} y2={q(u, 0)[1]} stroke="#4C588A" strokeWidth={10} /><line x1={q(u, 0.5)[0]} y1={q(u, 0.5)[1]} x2={q(u, 0)[0] + 230} y2={q(u, 0)[1]} stroke="#4C588A" strokeWidth={7} /></g>)}
+      <path d={P([q(0, 0), q(1, 0), q(1, 1), q(0, 1)])} fill="#C3CCEB" />
+      {Array.from({ length: 6 }, (_, i) => <line key={i} x1={q(i / 5, 0)[0]} y1={q(i / 5, 0)[1]} x2={q(i / 5, 1)[0]} y2={q(i / 5, 1)[1]} stroke="#7F8DBC" strokeWidth={3} />)}
+      {Array.from({ length: 7 }, (_, i) => <line key={i} x1={q(0, i / 6)[0]} y1={q(0, i / 6)[1]} x2={q(1, i / 6)[0]} y2={q(1, i / 6)[1]} stroke="#7F8DBC" strokeWidth={3} />)}
+      <path d={P([q(0, 1), q(1, 1), q(1, 0.97), q(0, 0.97)])} fill={C.paper} />
+      {/* receiver hut with its two horns */}
+      <g transform="translate(330,-46)">
+        <path d="M-34,0 L34,0 L52,-20 L-14,-20Z" fill="#28407E" /><rect x={-34} y={-48} width={68} height={48} rx={4} fill={C.cobalt} /><path d="M34,-48 L52,-64 L52,-18 L34,0Z" fill="#2850B0" />
+        <rect x={-18} y={-32} width={20} height={16} rx={3} fill={C.lemon} opacity={0.7 + 0.25 * Math.sin(t * 2)} />
+        <path d="M-26,-48 L-46,-82 L-14,-82 L-12,-48Z" fill={C.paper} /><path d="M6,-48 L-6,-82 L26,-82 L22,-48Z" fill={C.paper} /><ellipse cx={-30} cy={-82} rx={16} ry={6} fill="#2B2F55" /><ellipse cx={10} cy={-82} rx={16} ry={6} fill="#2B2F55" />
+        {wave >= 0.985 && <circle cx={-10} cy={-84} r={40 + 8 * Math.sin(t * 6)} fill={C.lemon} opacity={0.4} />}
+      </g>
+      {wave > 0 && wave < 1 && <g>
+        {Array.from({ length: 30 }, (_, i) => { const d = tail + ((head - tail) * i) / 30; if (d < 0) return null; const [x, y] = at(d); const [x2, y2] = at(Math.min(head, d + 6)); const a = Math.atan2(y2 - y, x2 - x); const w = 16 * Math.sin((d - t * 260) * 0.05);
+          return <circle key={i} cx={x - Math.sin(a) * w} cy={y + Math.cos(a) * w} r={6} fill={C.lemon} opacity={0.25 + 0.75 * (i / 30)} />; })}
+        <circle cx={at(head)[0]} cy={at(head)[1]} r={14} fill={C.lemon} /><circle cx={at(head)[0]} cy={at(head)[1]} r={30} fill={C.lemon} opacity={0.3} />
+      </g>}
+    </g>,
+  );
+});
+
+// The line printer the strip grows out of (origin = top middle of the machine, where the paper leaves it).
+registerElement('x005_printer', (el, p, t) => S(
+  <g>
+    <rect x={-300} y={6} width={600} height={150} rx={22} fill="#6C7FB8" /><rect x={-300} y={6} width={600} height={40} rx={20} fill="#8A9BD0" /><rect x={-270} y={0} width={540} height={16} rx={8} fill="#2B2F55" />
+    {[0, 1, 2].map((i) => <circle key={i} cx={200 + i * 32} cy={90} r={10} fill={[C.aqua, C.lemon, C.red][i]} opacity={0.35 + 0.6 * (Math.sin(t * (3 + i) + i) > 0 ? 1 : 0)} />)}
+    <rect x={-260} y={72} width={300} height={12} rx={6} fill="#566799" /><rect x={-260} y={100} width={240} height={12} rx={6} fill="#566799" />
+    <rect x={-250} y={156} width={26} height={120} fill="#40507E" /><rect x={224} y={156} width={26} height={120} fill="#40507E" />
+  </g>,
+));
+
+// ================================================================== a suspect in the line-up
+// origin = its middle; on 0..1 = its spotlight; v 0..1 = the verdict plate under it lands. A drawn, moving thing, no face.
+registerElement('x005_suspect', (el, p, t) => {
+  const on = c01(kf(el.on, p, 0)), v = c01(kf(el.v, p, 0)), c = col(el.vcol ?? 'red'), id = 'su' + el.k, R = 92, bob = 5 * Math.sin(t * 1.3 + (el.ph ?? 0));
+  const art = () => {
+    switch (el.k) {
+      case 'planet': return <g><path d="M-150,30 A150,34 -14 0 1 146,-36" fill="none" stroke="#E9C98A" strokeWidth={14} opacity={0.7} /><circle r={78} fill={C.tangerine} /><path d="M-74,-24 Q0,-6 74,-24 M-77,8 Q0,28 77,8 M-66,40 Q0,56 66,40" fill="none" stroke="#C2542A" strokeWidth={10} /><path d="M146,-36 A150,34 -14 0 1 -150,30" fill="none" stroke="#E9C98A" strokeWidth={14} /></g>;
+      case 'plane': return <g transform={`rotate(${-8 + 3 * Math.sin(t * 1.6)})`}><path d="M-120,4 Q-124,-22 -92,-22 L70,-24 Q118,-20 124,2 Q112,24 70,24 L-92,24 Q-118,22 -120,4Z" fill={C.paper} /><path d="M-10,8 L-64,86 L-34,86 L48,8Z" fill="#B9C3E4" /><path d="M-92,-20 L-126,-78 L-98,-78 L-58,-20Z" fill={C.cobalt} />{[0, 1, 2, 3, 4].map((i) => <circle key={i} cx={-54 + i * 26} cy={-6} r={7} fill={C.cobalt} />)}<path d="M80,-16 Q104,-14 112,-2 L84,-2Z" fill={C.cobalt} /></g>;
+      case 'satellite': return <g transform={`rotate(${-16 + 6 * Math.sin(t * 0.9)})`}><line x1={-140} x2={140} y1={0} y2={0} stroke="#9AA6C8" strokeWidth={8} />{[-1, 1].map((s) => <g key={s} transform={`translate(${s * 96},0)`}><rect x={-46} y={-32} width={92} height={64} rx={6} fill={C.cobalt} stroke={C.paper} strokeWidth={4} /><path d="M-15,-32 V32 M16,-32 V32 M-46,0 H46" stroke={C.paper} strokeWidth={3} opacity={0.6} /></g>)}<rect x={-34} y={-42} width={68} height={84} rx={10} fill={C.lemon} /><path d="M-30,58 Q0,96 30,58Z" fill={C.paper} /><line x1={0} y1={42} x2={0} y2={60} stroke="#9AA6C8" strokeWidth={7} /></g>;
+      case 'us': return <g><circle r={80} fill={C.cobalt} /><path d="M-52,-48 Q-10,-70 6,-38 Q-10,-8 -40,-14Z M8,10 Q52,-6 62,26 Q36,62 12,44Z M-60,20 Q-36,14 -30,38 Q-42,54 -56,44Z" fill={C.aqua} /><g transform="translate(52,-66) rotate(24)"><rect x={-4} y={-40} width={8} height={44} fill={C.paper} />{[0, 1, 2].map((i) => <path key={i} d={`M${-14 - i * 12},${-48 - i * 9} Q0,${-66 - i * 14} ${14 + i * 12},${-48 - i * 9}`} fill="none" stroke={C.lemon} strokeWidth={6} strokeLinecap="round" opacity={0.3 + 0.7 * Math.max(0, Math.sin(t * 4 - i))} />)}</g></g>;
+      case 'comet': return <g transform="rotate(-24)">{Array.from({ length: 12 }, (_, i) => <circle key={i} cx={-i * 17 + 40} cy={3 * Math.sin(t * 2 + i)} r={52 - i * 3.6} fill={C.aqua} opacity={0.13} />)}<circle cx={48} r={30} fill={C.paper} /><circle cx={56} cy={-8} r={9} fill="#C3CCEB" /></g>;
+      default: return <g><path d="M-120,16 Q0,-34 120,16 Q0,64 -120,16Z" fill="#8E9BCB" /><path d="M-52,-2 Q-46,-70 0,-72 Q46,-70 52,-2 Q0,14 -52,-2Z" fill={C.aqua} opacity={0.85} />{[-78, -28, 28, 78].map((x, i) => <circle key={x} cx={x} cy={20} r={9} fill={C.lemon} opacity={0.35 + 0.65 * Math.max(0, Math.sin(t * 5 - i))} />)}<text y={-18} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={54} fill={C.navy}>?</text></g>;
+    }
+  };
+  return S(
+    <g>
+      <defs><linearGradient id={id} x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor={C.lemon} stopOpacity={0.5} /><stop offset={1} stopColor={C.lemon} stopOpacity={0.05} /></linearGradient></defs>
+      {on > 0 && <path d={`M-26,-262 L26,-262 L${120},${R + 60} L-120,${R + 60}Z`} fill={`url(#${id})`} opacity={on * 0.75} />}
+      <g transform={`translate(0,${bob}) scale(${0.8 + 0.1 * on})`}>{art()}</g>
+      <text y={R + 70} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={40} fill={C.paper}>{el.title}</text>
+      {v > 0 && <g transform={`translate(0,${R + 128}) rotate(-4) scale(${1 + 0.35 * (1 - ez(v))})`} opacity={ez(v)}>
+        <rect x={-122} y={-32} width={244} height={62} rx={14} fill={C.navy} stroke={c} strokeWidth={5} /><text y={11} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={32} fill={c}>{el.verdict}</text>
+      </g>}
+    </g>,
+  );
+});
+
+// ================================================================== the cosmic fishing line
+// Origin = the angler's hand. A rod, a line that hangs in a curve up into the stars, and a fish made of light.
+// tug 0..1 pulls the rod and line tight; gone 0..1: the fish swims off and the line goes slack.
+registerElement('x005_fish', (el, p, t) => {
+  const tug = c01(kf(el.tug, p, 0)), gone = ez(c01(kf(el.gone, p, 0))), sh = tug * Math.sin(t * 16) * 9;
+  const tip: [number, number] = [190 + 40 * tug, -290 + 60 * tug + sh * 0.4], F: [number, number] = [860 + 30 * Math.sin(t * 0.7) + sh * 2 + gone * 700, -420 + 20 * Math.sin(t * 1.1) + sh - gone * 260];
+  const end: [number, number] = [F[0] * (1 - gone) + (tip[0] + 60) * gone, F[1] * (1 - gone) + (-40 + 12 * Math.sin(t * 1.5)) * gone], sag = 170 * (1 - tug) * (1 - gone);
+  return S(
+    <g>
+      <path d={`M0,0 Q${90 + 50 * tug},${-190 + 20 * tug} ${tip[0]},${tip[1]}`} fill="none" stroke="#C98A4B" strokeWidth={11} strokeLinecap="round" />
+      <path d={`M${tip[0]},${tip[1]} Q${(tip[0] + end[0]) / 2},${(tip[1] + end[1]) / 2 + sag} ${end[0]},${end[1]}`} fill="none" stroke={C.paper} strokeWidth={4} />
+      <circle cx={end[0]} cy={end[1]} r={6} fill={C.red} opacity={gone} />
+      <g transform={`translate(${F[0]},${F[1]}) rotate(${-10 + sh * 0.8 - gone * 14})`} opacity={1 - c01((gone - 0.75) * 4)}>
+        <circle r={150} fill={C.lemon} opacity={0.1 + 0.05 * Math.sin(t * 2)} />
+        <g transform="scale(-1,1)"><g transform={`rotate(${10 * Math.sin(t * 6)} -84 0)`}><path d="M-72,0 L-142,-48 Q-122,0 -142,48Z" fill={C.tangerine} /></g></g>
+        <g transform="scale(-1,1)"><path d="M-84,0 Q-20,-70 70,-24 Q104,0 70,24 Q-20,70 -84,0Z" fill={C.lemon} /><path d="M-20,-48 Q6,-84 40,-40Z" fill={C.tangerine} /><path d="M-6,8 Q-34,34 -50,16" fill="none" stroke={C.tangerine} strokeWidth={8} strokeLinecap="round" /></g>
+        {Array.from({ length: 9 }, (_, i) => <circle key={i} cx={-60 + 130 * rnd(i, 91)} cy={-24 + 48 * rnd(i, 92)} r={3} fill={C.paper} opacity={0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i))} />)}
+      </g>
+    </g>,
+  );
+});
+
+// ================================================================== Arecibo: a bowl in green hills under a hanging platform
+// Origin = middle of the bowl's rim. fall 0..1: the cables let go and the platform drops into the dish; scan 0..1: it listens.
+registerElement('x005_arecibo', (el, p, t) => {
+  const s = (el.s ?? 100) / 100, fall = c01(kf(el.fall, p, 0)), scan = c01(kf(el.scan, p, 0)), f = fall * fall, py = -250 + f * 275;
+  const hill = (y: number, a: number, k: number) => `M-1100,560 ${line(56, (i) => { const x = -1100 + i * 40; return [x, y - a * (0.5 + 0.5 * Math.sin(x * 0.0052 + k)) - a * 0.25 * Math.sin(x * 0.013 + k * 2)]; }).replace('M', 'L')} L1100,560Z`;
+  const T: [number, number, number][] = [[-520, 40, -370], [0, -80, -420], [520, 40, -370]];
+  return S(
+    <g transform={`scale(${s})`}>
+      <path d={hill(-60, 130, 0.6)} fill="#1C5A5E" /><path d={hill(20, 90, 2.4)} fill="#1F6E66" />
+      {T.slice(1, 2).map(([x, y0, y1], i) => <path key={i} d={`M${x - 16},${y0} L${x - 9},${y1} L${x + 9},${y1} L${x + 16},${y0}Z`} fill="#8E9BCB" />)}
+      <ellipse rx={450} ry={104} fill="#174D50" /><ellipse rx={430} ry={94} fill="#B9C3E4" />
+      <path d="M-430,0 A430,94 0 0 1 430,0 Q0,70 -430,0Z" fill="#8E9BCB" />
+      {Array.from({ length: 13 }, (_, i) => { const a = (i / 12) * Math.PI; return <path key={i} d={`M${-430 * Math.cos(a)},${-94 * Math.sin(a)} Q${-190 * Math.cos(a)},30 ${-430 * Math.cos(a)},${94 * Math.sin(a)}`} fill="none" stroke="#6E7BAE" strokeWidth={2.5} opacity={0.7} />; })}
+      {[0.35, 0.68].map((q) => <ellipse key={q} cy={18 * (1 - q)} rx={430 * q} ry={94 * q} fill="none" stroke="#6E7BAE" strokeWidth={2.5} opacity={0.7} />)}
+      {scan > 0 && <g opacity={scan}><path d={`M-40,${py - 20} L40,${py - 20} L150,-438 L-150,-438Z`} fill={C.lemon} opacity={0.14} />{Array.from({ length: 5 }, (_, i) => { const u = (t * 0.45 + i / 5) % 1; return <ellipse key={i} cy={-425 + u * (py + 385)} rx={135 - 92 * u} ry={16 - 8 * u} fill="none" stroke={C.lemon} strokeWidth={5} opacity={Math.sin(u * Math.PI)} />; })}</g>}
+      {T.map(([x, , y1], i) => { const g = c01((fall - 0.08 * i) * 3); return <path key={i} d={`M${x},${y1} Q${x * (0.5 + 0.35 * g)},${(y1 + py) / 2 + 40 + 190 * g} ${x * 0.12 + x * 0.8 * g},${py - 14 + g * (y1 * 0.2 + 260 - py)}`} fill="none" stroke={C.paper} strokeWidth={4} opacity={0.75} />; })}
+      <g transform={`translate(0,${py}) rotate(${f * 17})`}>
+        <path d="M-92,-20 L92,-20 L70,14 L-70,14Z" fill="#6C7FB8" stroke={C.paper} strokeWidth={4} /><path d="M-80,-16 L-40,10 L0,-16 L40,10 L80,-16" fill="none" stroke={C.paper} strokeWidth={3} opacity={0.6} />
+        <path d="M-46,14 A46,46 0 0 0 46,14Z" fill={C.paper} /><rect x={-5} y={40} width={10} height={44} rx={5} fill={C.tangerine} />
+      </g>
+      {[T[0], T[2]].map(([x, y0, y1], i) => <path key={i} d={`M${x - 18},${y0} L${x - 10},${y1} L${x + 10},${y1} L${x + 18},${y0}Z`} fill="#C3CCEB" />)}
+      {fall > 0.92 && Array.from({ length: 18 }, (_, i) => { const u = c01((fall - 0.92) / 0.08), a = Math.PI * (0.08 + 0.84 * rnd(i, 95)); return <circle key={i} cx={Math.cos(a) * 230 * u * (0.4 + rnd(i, 96))} cy={20 - Math.sin(a) * 120 * u * (0.3 + rnd(i, 97)) + 6 * Math.sin(t + i)} r={16 + 22 * rnd(i, 98)} fill={C.paper} opacity={0.16} />; })}
+      <path d={hill(250, 60, 4.1)} fill="#2A8272" />
+    </g>,
+  );
+});
+
+// ================================================================== cold hydrogen cloud
+// Soft gas with n atoms that each hum on their own; sync 0..1 brings them into step; bright 0..1 lights the whole cloud;
+// flash 0..1 = a wave of light sweeps across it from the right.
+registerElement('x005_cloud', (el, p, t) => {
+  const n = el.n ?? 46, r = kf(el.r, p, 230), sync = c01(kf(el.sync, p, 0)), flash = c01(kf(el.flash, p, 0)), b = c01(kf(el.bright, p, 0)), id = 'cl' + (el.cid ?? 0);
+  const tog = 0.5 + 0.5 * Math.sin(t * 3.4), pulse = sync * tog;
+  const fx = r * 1.7 - flash * r * 3.4;
+  return S(
+    <g>
+      <defs>
+        <radialGradient id={id}><stop offset={0} stopColor={mix(C.aqua, C.lemon, b * 0.55)} stopOpacity={0.42} /><stop offset={0.6} stopColor={mix(C.aqua, C.lemon, b * 0.3)} stopOpacity={0.2} /><stop offset={1} stopColor={C.aqua} stopOpacity={0} /></radialGradient>
+        <radialGradient id={id + 'g'}><stop offset={0} stopColor={C.lemon} stopOpacity={0.55} /><stop offset={1} stopColor={C.lemon} stopOpacity={0} /></radialGradient>
+      </defs>
+      {(b > 0 || pulse > 0) && <circle r={r * (1.7 + 0.15 * tog)} fill={`url(#${id}g)`} opacity={Math.max(b * 0.75, pulse * 0.6)} />}
+      {Array.from({ length: 11 }, (_, i) => { const a = i * 2.4, d = r * 0.62 * Math.sqrt((i + 0.3) / 11); return <ellipse key={i} cx={Math.cos(a) * d * 1.35 + 8 * Math.sin(t * 0.3 + i)} cy={Math.sin(a) * d * 0.85 + 6 * Math.cos(t * 0.35 + i)} rx={r * (0.62 + 0.14 * rnd(i, 4))} ry={r * (0.44 + 0.1 * rnd(i, 5))} fill={`url(#${id})`} opacity={0.6 + 0.4 * Math.max(b, pulse)} />; })}
+      {Array.from({ length: n }, (_, i) => {
+        const a = i * 2.39996, d = Math.sqrt((i + 0.5) / n), x = Math.cos(a) * d * r * 1.15 + Math.sin(t * 0.4 + i) * 5, y = Math.sin(a) * d * r * 0.7 + Math.cos(t * 0.5 + i) * 5;
+        const own = 0.5 + 0.5 * Math.sin(t * (1.5 + rnd(i, 3) * 2.5) + i * 2.1), v = own * (1 - sync) + tog * sync, hit = flash > 0 && flash < 1 ? c01(1 - Math.abs(x - fx) / (r * 0.35)) : 0;
+        return <g key={i}><circle cx={x} cy={y} r={(11 + 6 * v) * Math.min(1, r / 160)} fill={mix(C.aqua, C.lemon, Math.max(b, sync * tog, hit))} opacity={0.18 + 0.25 * v} /><circle cx={x} cy={y} r={(5 + 3 * v + 2 * hit) * Math.min(1, r / 160)} fill={mix('#9FF0E2', C.lemon, Math.max(b * 0.8, sync * tog, hit))} opacity={0.5 + 0.5 * Math.max(v, hit)} /></g>;
+      })}
+      {flash > 0 && flash < 1 && <ellipse cx={fx} rx={r * 0.2} ry={r * 1.05} fill="#D9C8FF" opacity={0.42 * Math.sin(flash * Math.PI)} />}
+    </g>,
+  );
+});
+
+// ================================================================== magnetar: a small dead star inside huge magnetic loops
+// burst 0..1 = it erupts (a flash, rays and a shell racing outwards).
+registerElement('x005_magnetar', (el, p, t) => {
+  const r = kf(el.r, p, 60), burst = c01(kf(el.burst, p, 0)), e = Math.sin(burst * Math.PI);
+  const loop = (k: number, side: number) => <path key={k + ',' + side} d={`M0,${-r * 0.9} C${side * r * (1.6 + k * 1.5)},${-r * (1.6 + k * 0.9)} ${side * r * (1.6 + k * 1.5)},${r * (1.6 + k * 0.9)} 0,${r * 0.9}`} fill="none" stroke={mix(C.grape, C.paper, 0.35)} strokeWidth={Math.max(2, r * 0.06)} strokeDasharray={`${r * 0.5} ${r * 0.16}`} strokeDashoffset={-t * r * 0.5} opacity={0.85 - k * 0.2} />;
+  return S(
+    <g>
+      <defs><radialGradient id="mg5"><stop offset={0} stopColor="#C9B0FF" stopOpacity={0.6} /><stop offset={1} stopColor={C.grape} stopOpacity={0} /></radialGradient><radialGradient id="mg5s" cx={0.62} cy={0.35}><stop offset={0} stopColor={C.paper} /><stop offset={0.5} stopColor="#B99BFF" /><stop offset={1} stopColor={C.grape} /></radialGradient></defs>
+      <g transform={`rotate(${20 + 7 * Math.sin(t * 0.5)})`}>{[0, 1, 2].flatMap((k) => [loop(k, -1), loop(k, 1)])}</g>
+      <circle r={r * (2.2 + 3 * e)} fill="url(#mg5)" opacity={0.8} />
+      {burst > 0 && burst < 1 && Array.from({ length: 22 }, (_, i) => { const a = (i / 22) * TAU + rnd(i, 7) * 0.2, L = r * (2 + (4 + 5 * rnd(i, 8)) * burst); return <line key={i} x1={Math.cos(a) * r * 1.3} y1={Math.sin(a) * r * 1.3} x2={Math.cos(a) * L} y2={Math.sin(a) * L} stroke={i % 2 ? C.paper : '#C9B0FF'} strokeWidth={r * 0.11} strokeLinecap="round" opacity={e} />; })}
+      {burst > 0 && burst < 1 && [0, 0.2].map((d) => { const u = c01(burst * 1.2 - d); return u > 0 ? <circle key={d} r={r * (1.2 + u * 9)} fill="none" stroke={C.paper} strokeWidth={r * 0.3 * (1 - u)} opacity={1 - u} /> : null; })}
+      <circle r={r * (1 + 0.12 * e)} fill="url(#mg5s)" />
+      {[0, 1, 2].map((i) => <path key={i} d={`M${-r * 0.7},${r * (-0.4 + i * 0.4)} Q0,${r * (-0.2 + i * 0.4) + 4 * Math.sin(t + i)} ${r * 0.7},${r * (-0.4 + i * 0.4)}`} fill="none" stroke={C.grape} strokeWidth={r * 0.05} opacity={0.5} />)}
+    </g>,
+  );
+});
+
+// ================================================================== the answer gauge
+// A half dial from "No" to "Yes". k = where the needle points (0 = definitely not, 1 = definitely). zones named on the arc.
+registerElement('x005_gauge', (el, p, t) => {
+  const k = kf(el.k, p, 0.5) + 0.006 * Math.sin(t * 2.6), R = el.r ?? 360, zones: [string, string][] = [['Definitely Not', '#C2413A'], ['Probably Not', C.tangerine], ['Maybe', C.lemon], ['Yes', C.aqua]];
+  const pt = (f: number, q: number): [number, number] => { const a = Math.PI * (1 - f); return [Math.cos(a) * R * q, -Math.sin(a) * R * q]; };
+  const seg = (a: number, b: number) => { const n = 24; const o = Array.from({ length: n + 1 }, (_, i) => pt(a + ((b - a) * i) / n, 1)), q = Array.from({ length: n + 1 }, (_, i) => pt(b - ((b - a) * i) / n, 0.72)); return [...o, ...q].map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('') + 'Z'; };
+  const hot = Math.max(0, Math.min(3, Math.floor(k * 4)));
+  const [nx, ny] = pt(k, 0.94);
+  return S(
+    <g>
+      {zones.map(([, c], i) => <path key={i} d={seg(i / 4 + 0.006, (i + 1) / 4 - 0.006)} fill={c} opacity={i === hot ? 1 : 0.5} />)}
+      {zones.map(([s], i) => { const [x, y] = pt(i / 4 + 0.125, 1.1); return <text key={s} x={x} y={y + (i === 0 || i === 3 ? 14 : 0)} textAnchor={i < 2 ? 'end' : 'start'} fontFamily={FONT} fontWeight={600} fontSize={i === hot ? 50 : 40} fill={C.paper} opacity={i === hot ? 1 : 0.75}>{s}</text>; })}
+      <path d={`M${-ny * 0.045},${nx * 0.045} L${nx},${ny} L${ny * 0.045},${-nx * 0.045}Z`} fill={C.paper} /><circle r={30} fill={C.paper} /><circle r={13} fill={C.navy} />
+    </g>,
+  );
+});
+
+// Musical notes rising (the choir).
+registerElement('x005_notes', (el, p, t) => S(
+  <g>{Array.from({ length: 10 }, (_, i) => { const u = (t * 0.28 + i / 10) % 1, x = -((el.w ?? 900) / 2) + (el.w ?? 900) * rnd(i, 31) + 24 * Math.sin(t * 1.6 + i); return <g key={i} transform={`translate(${x},${-230 * u}) rotate(${10 * Math.sin(t * 2 + i)})`} opacity={Math.sin(u * Math.PI)}><ellipse rx={15} ry={11} fill={i % 2 ? C.lemon : C.aqua} transform="rotate(-18)" /><path d="M13,-4 V-52 Q30,-44 32,-26" fill="none" stroke={i % 2 ? C.lemon : C.aqua} strokeWidth={6} strokeLinecap="round" /></g>; })}</g>,
+));
+
+// ================================================================== the loudness scale: blank, 1 to 9, then A to U, each on a taller bar
+registerElement('x005_scale', (el, p, t) => {
+  const n = kf(el.n, p, 31), w = el.w ?? 1600, h = el.h ?? 430, bw = w / 31;
+  return S(
+    <g>
+      {Array.from({ length: 31 }, (_, i) => {
+        const on = ez(c01(n - i)); if (on <= 0) return null;
+        const letter = i > 9, s = i === 0 ? '·' : letter ? String.fromCharCode(55 + i) : String(i), hh = (8 + (h * i) / 30) * on * (1 + 0.025 * Math.sin(t * 5 + i * 1.3)), x = -w / 2 + (i + 0.5) * bw;
+        return <g key={i} opacity={on}><rect x={x - bw * 0.36} y={-hh} width={bw * 0.72} height={hh} rx={9} fill={letter ? C.lemon : C.aqua} opacity={0.9} /><text x={x} y={48} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={42} fill={letter ? C.lemon : C.paper}>{s}</text></g>;
+      })}
+      <line x1={-w / 2} x2={w / 2} y1={3} y2={3} stroke={C.paper} strokeWidth={4} strokeLinecap="round" opacity={0.6} />
+    </g>,
+  );
+});
+
+// ================================================================== a radio signal leaving Earth and bouncing off a tumbling piece of junk
+// Origin = middle. out 0..1 the wave travels to the junk; back 0..1 it comes home.
+registerElement('x005_bounce', (el, p, t) => {
+  const out = c01(kf(el.out, p, 0)), back = c01(kf(el.back, p, 0)), A: [number, number] = [-470, 60], B: [number, number] = [520, -190];
+  const arcs = (k: number, f: [number, number], g: [number, number], c: string) => k > 0 && k < 1 && Array.from({ length: 5 }, (_, i) => {
+    const u = k * 1.25 - i * 0.06; if (u < 0 || u > 1) return null;
+    const x = f[0] + (g[0] - f[0]) * u, y = f[1] + (g[1] - f[1]) * u, a = (Math.atan2(g[1] - f[1], g[0] - f[0]) * 180) / Math.PI;
+    return <path key={i} d="M-14,-52 Q18,0 -14,52" fill="none" stroke={c} strokeWidth={9} strokeLinecap="round" transform={`translate(${x},${y}) rotate(${a})`} opacity={1 - i * 0.17} />;
+  });
+  return S(
+    <g>
+      <line x1={A[0]} y1={A[1]} x2={B[0]} y2={B[1]} stroke={C.paper} strokeWidth={3} strokeDasharray="4 16" strokeLinecap="round" opacity={0.3} />
+      {arcs(out, A, B, C.lemon)}{arcs(back, B, A, C.tangerine)}
+      <g transform={`translate(${B[0]},${B[1]}) rotate(${t * 26}) scale(1.7)`}><path d="M-34,-20 L26,-26 L34,10 L10,24 L-30,18Z" fill="#9AA6C8" /><path d="M-34,-20 L-12,-22 L-8,20 L-30,18Z" fill="#6E7BAE" /><rect x={32} y={-10} width={44} height={18} fill={C.cobalt} /><line x1={-30} y1={0} x2={-62} y2={-22} stroke={C.paper} strokeWidth={4} /></g>
+    </g>,
+  );
+});
+
+// Three little worlds going round a star (which planets could have life?). The far half of each orbit is behind the star.
+registerElement('x005_worlds', (el, p, t) => {
+  const W = [{ a: 170, r: 26, c: '#E9785A', s: 0.75 }, { a: 285, r: 36, c: C.cobalt, s: 0.5 }, { a: 400, r: 31, c: '#C9B0FF', s: 0.34 }];
+  const at = (i: number) => { const f = t * W[i].s + i * 2.2; return [Math.cos(f) * W[i].a, Math.sin(f) * W[i].a * 0.34, Math.sin(f)]; };
+  const half = (front: boolean) => W.map((w, i) => {
+    const [x, y, z] = at(i);
+    return <g key={i}><path d={`M${-w.a},0 A${w.a},${w.a * 0.34} 0 0 ${front ? 0 : 1} ${w.a},0`} fill="none" stroke={C.paper} strokeWidth={3} opacity={0.35} />
+      {(z >= 0) === front && <g transform={`translate(${x},${y})`}><circle r={w.r} fill={w.c} />{i === 1 && <path d="M-22,-16 Q-4,-28 6,-14 Q-4,0 -20,-2Z M4,6 Q24,0 26,14 Q12,28 2,18Z" fill={C.aqua} />}{i === 1 && <text y={-50} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={46} fill={C.lemon}>?</text>}</g>}</g>;
+  });
+  return S(<g>{half(false)}<circle r={96 + 4 * Math.sin(t * 2)} fill={C.lemon} opacity={0.2} /><circle r={62} fill={C.lemon} />{half(true)}</g>);
 });

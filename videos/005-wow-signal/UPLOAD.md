@@ -1,5 +1,8 @@
 # Upload sheet: video 005, the Wow! signal
 
+Updated 25 December 2026 for the simpler script and the new narrator voice. After recording, refresh the chapter times with
+`python3 tools/qa/upload_chapters.py 005`.
+
 Editorial choices in this sheet were made by Claude while you were away. Change anything you like.
 
 ## Title options
@@ -17,26 +20,14 @@ Editorial choices in this sheet were made by Claude while you were away. Change 
 
 ## Description
 
-In August 1977, a radio telescope in Ohio called Big Ear picked up a signal about thirty times louder than the background hiss of space. It lasted 72 seconds. An astronomer circled it on the printout and wrote "Wow!". Nobody has heard it again.
+In August 1977, a radio telescope in Ohio called Big Ear picked up a signal about thirty times louder than the background hiss of space. It lasted a little over a minute. An astronomer circled it on the printout and wrote "Wow!". Nobody has heard it again.
 
 Was it aliens? In December 2026 a team led by Abel Méndez published a new explanation in The Astrophysical Journal: a cold hydrogen cloud, briefly lit up by a flare from a dead star called a magnetar. We go through the whole story, every suspect, and what scientists still don't know.
 
 Note: the new explanation is a proposal, not a proven answer. Where the video gives estimates or opinions, it says so on screen.
 
 Chapters
-0:00 Hook
-1:18 The Ear in the Field
-2:55 Six Letters on a Printout
-5:01 The Magic Number
-7:40 The Signal That Switched Off
-8:46 The Hunt
-11:20 The Suspects
-13:14 The Twist
-16:37 Case Closed?
-17:48 So, Was It Aliens?
-19:15 Outro
-
-(Timestamps come from draft narration v3. Recompute from `narration/timing.json` if the final narration is re-made.)
+0:00 One Word in Red
 
 Sources
 - Ehman, "The Big Ear Wow! Signal: What We Know and Don't Know About It After 20 Years": https://bigear.org/wow20th.htm
@@ -61,7 +52,7 @@ Full list with what each source supports: sources.md
 
 ## Tags
 
-wow signal, wow signal explained, aliens, SETI, big ear telescope, 1977 signal, radio signal from space, magnetar, superradiance, arecibo, hydrogen line, 1420 MHz, astronomy, space mystery, pop science, animated science, Behind the Questions
+wow signal, wow signal explained, aliens, SETI, big ear telescope, 1977 signal, radio signal from space, magnetar, arecibo, hydrogen line, 1420 MHz, astronomy, space mystery, pop science, animated science, Edge of Why
 
 ## Settings
 
@@ -71,7 +62,7 @@ wow signal, wow signal explained, aliens, SETI, big ear telescope, 1977 signal, 
 
 ## Checklist
 
-- [ ] Watch the 1080p60 final once at normal speed
+- [ ] Watch the final once at normal speed
 - [ ] Pick title and thumbnail
 - [ ] Paste description, chapters, sources, credits
 - [ ] Upload captions file
