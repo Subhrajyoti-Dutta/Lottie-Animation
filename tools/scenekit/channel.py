@@ -9,7 +9,7 @@ finish_checked() repairs keyframe order, slides text inside the safe side margin
 prints what a person must look at: labels that overlap, text on the horizon, cast members in the air or walking through
 each other, watermark corner, sizes that jump.
 """
-import json, os
+import json, os, re
 import scenekit as SK
 
 SAFE_X = 110          # title-safe side margin
@@ -201,6 +201,17 @@ def handover(wait=0.75):
             if any(min(b[1], q[1]) - max(b[0], q[0]) > 6 and min(b[3], q[3]) - max(b[2], q[2]) > 6 for q in map(box, old)) and (e.get('until') or 2) * L > wait + 1: e['at'] = round(wait / L, 4)
 
 
+def sound_names():
+    """A sound the mixer does not know stops the render, so stop here instead (families live in shared/audio/SoundLayer.tsx)."""
+    src = open(os.path.join(os.path.dirname(__file__), '..', '..', 'shared', 'audio', 'SoundLayer.tsx')).read()
+    known = set(re.findall(r"^  (\w+): \[", src[src.index('const FAMILY'):src.index('} as const')], re.M))
+    for sc in SK.S:
+        for e in sc['els'] + [sc]:
+            x = e.get('sfx') or []
+            for q in ([[0, x]] if isinstance(x, str) else x):
+                if q[1] not in known: raise SystemExit(f"{sc['id']}: unknown sound '{q[1]}' (known: {', '.join(sorted(known))})")
+
+
 def finish_checked(no_floor=(), **k):
     """finish() with the channel's checks. no_floor: scenes without the drawn ground (also: scene(..., floor=False))."""
     for sc in SK.S:
@@ -208,4 +219,5 @@ def finish_checked(no_floor=(), **k):
     order_keys(); SK.finish(**k); order_keys(); transitions(); handover()
     for sc in SK.S:
         margins(sc); clear_label(sc); look(sc)
+    sound_names()
     json.dump(SK.S, open(os.path.join(SK.VDIR, 'scenes.json'), 'w'), indent=1)

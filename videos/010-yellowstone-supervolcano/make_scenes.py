@@ -134,7 +134,7 @@ scene('S07', [
 a = A('S08')
 EM, FA, CK = a('A volcano empties', -0.1), a('the ground above', -0.1), a("It's less like", -0.1)
 scene('S08', [
-    place('sinks', erupt=[[0, 0], [EM, 0.05], [a('so fast'), 1], [a('falls in', 0.1), 1], [CK + 0.1, 0.4]], drain=ramp(EM, FA), fall=ramp(FA, a('falls in', 0.7)), sfx=[[EM, 'big', 3], [FA, 'fall', 4]], until=CK + 0.12),
+    place('sinks', erupt=[[0, 0], [EM, 0.05], [a('so fast'), 1], [a('falls in', 0.1), 1], [CK + 0.1, 0.4]], drain=ramp(EM, FA), fall=ramp(FA, a('falls in', 0.7)), sfx=[[EM, 'big', 3], [FA, 'glide_down', 4]], until=CK + 0.12),
     home('lamp', 'window', at=CK), X('cake', 1100, 640, s=165, k=ramp(a('sinks', -0.3), min(1, a('middle', 0.3))), at=CK + 0.03, sfx=[[a('sinks', -0.2), 'glide_down', 4]]), ch('ollie', 420, G, 320, [[CK, 'happy'], [a('sinks', -0.2), 'shocked']], pose=[[CK, 'reach'], [a('sinks', -0.2), 'armsUp']], at=min(0.97, CK + 0.11)),
     head('How Do You Get a Hole?', a('How do you', -0.1), 'paper', 84, until=EM - 0.005), head('It Empties Itself...', EM, 'paper', 88, until=FA - 0.005), head('...and the Ground Falls In!', FA, 'paper', 84, until=CK - 0.005), head('Like a Cake That Sinks!', CK, size=88),
 ], **OUT)
@@ -540,7 +540,7 @@ scene('S58', [
 a = A('S59')
 QU, SL, LK_, NMQ = a('In 1959', -0.1), a('The side of a mountain', -0.1), a('And that made', -0.1), a('They call it', -0.1)
 scene('S59', [
-    place('valley', day=[[0, 0.1], [LK_, 0.1], [a("It's still there"), 1]], quake=[[0, 0], [QU, 0], [a('a strong one'), 1], [SL, 1], [a('blocked a river'), 0]], slide=ramp(SL, a('blocked a river')), lake=ramp(LK_, a('brand new lake', 0.6)), sfx=[[QU, 'rumble', 5], [SL, 'fall', 5], [LK_, 'glide_up', 3]]),
+    place('valley', day=[[0, 0.1], [LK_, 0.1], [a("It's still there"), 1]], quake=[[0, 0], [QU, 0], [a('a strong one'), 1], [SL, 1], [a('blocked a river'), 0]], slide=ramp(SL, a('blocked a river')), lake=ramp(LK_, a('brand new lake', 0.6)), sfx=[[QU, 'rumble', 5], [SL, 'glide_down', 5], [LK_, 'glide_up', 3]]),
     head('1959: a Strong Earthquake', QU, 'paper', 84, until=SL - 0.005), head('A Mountainside Slid Down', SL, 'paper', 84, until=LK_ - 0.005), head('A Brand New Lake!', LK_, size=96, until=NMQ - 0.005), head('Quake Lake', NMQ, 'paper', 110),
 ], **OUT)
 a = A('S60')

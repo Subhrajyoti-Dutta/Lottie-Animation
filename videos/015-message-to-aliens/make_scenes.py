@@ -555,7 +555,7 @@ scene('S54', [
     place('station', 'bush', 'texts', 'world', ident='place-stbush', go=ramp(a('people sent'), a('faraway planet')), gone=ramp(LK, a('even there'))),
     ch('reggie', 340, G, 320, [[0, 'happy'], [TH2, 'thinking'], [LK, 'shocked']], pose=[[0, 'wave'], [TH2, 'chin'], [LK, 'armsUp']], at=a(0.1)), X('phone', 610, 730, s=0.6, fill=ramp(a('people sent'), a('text messages', 0.4), 0, 2), at=a(0.4)),
     head('Thousands of Text Messages', a('thousands of', -0.1), size=84, until=TH2 - 0.005), head('Then They Looked Again...', TH2, 'paper', 88, until=LK - 0.005), head("It Probably Isn't There!", LK, 'flamingo', 88), source('NASA Astrobiology, 2014', LK),
-], sfx=[[a('even there'), 'fall', 4]], **OUT)
+], sfx=[[a('even there'), 'glide_down', 4]], **OUT)
 a = A('S55')
 WM = a('We may have', -0.1)
 scene('S55', [

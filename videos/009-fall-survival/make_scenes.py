@@ -91,7 +91,7 @@ EV, NP = a("She's higher", -0.1), a('And she has', -0.1)
 scene('S01', [
     sky(a, 'sun', 'mountain', v=520, peak=[[0, 0], [EV, 0], [a('Mount Everest', 0.5), 1]], px=1540, sx=1690),
     X('air', 760, 560, w=340, at=0),
-    ch('stella', 760, [[0, -240], [a('falls', -0.3), -240], [a('falls', 1.0), 700], [1, 730]], 340, [[0, 'shocked'], [EV, 'amazed'], [NP, 'scared']], pose=[[0, 'wide'], [NP, 'armsUp']], sfx=[[a('falls', -0.2), 'fall', 3]], **FALL, **VESNA),
+    ch('stella', 760, [[0, -240], [a('falls', -0.3), -240], [a('falls', 1.0), 700], [1, 730]], 340, [[0, 'shocked'], [EV, 'amazed'], [NP, 'scared']], pose=[[0, 'wide'], [NP, 'armsUp']], sfx=[[a('falls', -0.2), 'glide_down', 3]], **FALL, **VESNA),
     ico('pack', 1240, 480, 150, at=NP + 0.01), dict(t='strike', x=1240, y=480, s=190, at=a('no parachute', 0.3), sfx=[[a('no parachute', 0.3), 'tick', 3]]),
     head('Falling Out of the Sky', a('A woman', -0.1), 'paper', 84, until=EV - 0.005), head('Higher Than Mount Everest!', EV, 'paper', until=NP - 0.005), head('No Parachute!', NP, 'flamingo', 96),
 ], **OUT)
@@ -142,7 +142,7 @@ a = A('S07')
 ST_ = a('Step off', -0.1)
 scene('S07', [
     sky(a, 'sun', kind='valley', land=0.55, v=0, n=7), X('cliff', 330, 760, w=760, h=640),
-    ch('ollie', [[0, 330], [a('Ollie?', -0.1), 430], [ST_, 430], [a('the ledge', 0.5), 760]], [[0, 760], [a('the ledge', 0.1), 760], [a('the ledge', 0.6), 700], [min(1, a('please', 1.0)), 1400]], 320, [[0, 'happy'], [a('scary part'), 'scared'], [a('Ollie?'), 'shocked'], [ST_, 'scared']], pose=[[0, 'wave'], [a('scary part'), 'hug'], [a('Ollie?'), None], [ST_, 'armsUp']], entrance='none', sfx=[[a('the ledge', 0.6), 'fall', 3]]),
+    ch('ollie', [[0, 330], [a('Ollie?', -0.1), 430], [ST_, 430], [a('the ledge', 0.5), 760]], [[0, 760], [a('the ledge', 0.1), 760], [a('the ledge', 0.6), 700], [min(1, a('please', 1.0)), 1400]], 320, [[0, 'happy'], [a('scary part'), 'scared'], [a('Ollie?'), 'shocked'], [ST_, 'scared']], pose=[[0, 'wave'], [a('scary part'), 'hug'], [a('Ollie?'), None], [ST_, 'armsUp']], entrance='none', sfx=[[a('the ledge', 0.6), 'glide_down', 3]]),
     head('The Scary Part', a('the scary part', -0.2), 'paper', 84, until=a('Ollie?', -0.1)), head('Step Off, Please!', a('Ollie?', 0.2), 'lemon', 92),
 ], **OUT)
 a = A('S08')
@@ -219,7 +219,7 @@ DR, WK = a('you could drop a mouse', -0.1), a('it just walks', -0.1)
 HX = 1240
 scene('S16', [
     place('deep', hx=HX),
-    X('animal', [[0, 980], [DR, 980], [a('drop a mouse', 0.6), HX], [WK, HX], [1, HX + 90]], [[0, 300], [a('drop a mouse', 0.3), 290], [a('drop a mouse', 0.7), 320], [a('something soft', 0.2), 935], [WK, 925], [1, 928]], kind='mouse', s=150, at=a('Size matters', 0.4), rot=[[a('drop a mouse', 0.6), 0], [a('something soft', 0.1), 360]], ident='mouse', sfx=[[a('drop a mouse', 0.6), 'fall', 3], [WK, 'step', 3]]),
+    X('animal', [[0, 980], [DR, 980], [a('drop a mouse', 0.6), HX], [WK, HX], [1, HX + 90]], [[0, 300], [a('drop a mouse', 0.3), 290], [a('drop a mouse', 0.7), 320], [a('something soft', 0.2), 935], [WK, 925], [1, 928]], kind='mouse', s=150, at=a('Size matters', 0.4), rot=[[a('drop a mouse', 0.6), 0], [a('something soft', 0.1), 360]], ident='mouse', sfx=[[a('drop a mouse', 0.6), 'glide_down', 3], [WK, 'step', 3]]),
     ch('tess', 420, 336, 250, [[0, 'happy'], [a('a scientist'), 'thinking'], [DR, 'shocked'], [WK, 'amazed']], pose=[[0, None], [DR, 'point'], [WK, 'armsUp']], at=a(0.1), wear=[wear('stetho', 'body', dx=0, dy=0)]),
     small('A Very Deep Hole', 560, 640, a('a very deep hole'), 64), small('...and It Walks Away!', 560, 760, WK, 64, 'lemon'),
     head('Size Matters, Too!', a('Size matters', -0.1), 'paper', 80, x=1000), source('J. B. S. Haldane (1926)', a('a scientist wrote')),
@@ -403,7 +403,7 @@ scene('S37', [
     place('test', 'ruler', rx=1800),
     X('stone', XA, 900, w=420, at=0), X('pillow', XB, 860, w=520, sink=[[0, 0], [BB, 0], [a('bit by bit', 0.3), 1]], at=0),
     X('egg', XA, [[0, 230], [ST, 420], [a('at once'), 740]], s=125, crack=[[0, 0], [a('at once'), 0], [a('at once', 0.2), 1]], at=a('two eggs', -0.2), sfx=[[a('at once'), 'impact', 3]]), X('yolk', XA, 850, k=ramp(a('at once'), a('at once', 0.6)), at=a('at once')),
-    X('egg', XB, [[0, 230], [ST, 420], [BB, 590], [a('bit by bit', 0.3), 720]], s=125, at=a('two eggs', 0.1), sfx=[[a('two eggs'), 'fall', 2], [BB, 'glide_down', 2]]),
+    X('egg', XB, [[0, 230], [ST, 420], [BB, 590], [a('bit by bit', 0.3), 720]], s=125, at=a('two eggs', 0.1), sfx=[[a('two eggs'), 'glide_down', 2], [BB, 'glide_down', 2]]),
     small('Stone', XA, 1010, O1, 54), small('Pillow', XB, 1010, O2, 54),
     head('2 Eggs, the Same Speed', a('two eggs', -0.2), 'paper', 80, until=ST - 0.005), head('Stopped at Once!', ST, 'flamingo', 84, until=BB - 0.005), head('Slowed Down, Bit by Bit', BB, size=80),
 ], **OUT)

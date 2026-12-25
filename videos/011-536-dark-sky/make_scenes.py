@@ -271,7 +271,7 @@ scene('S24', [
 a = A('S25')
 OP, HO = a('you open', -0.1), a('And you hope', -0.1)
 scene('S25', [
-    place('farmhouse', jar=ramp(OP, a('of grain', 0.6), 0.8, 0.22), dim=1, sfx=[[OP, 'fall', 3]]),
+    place('farmhouse', jar=ramp(OP, a('of grain', 0.6), 0.8, 0.22), dim=1, sfx=[[OP, 'glide_down', 3]]),
     ch('bo', [[0, 420], [OP, 420], [a('jars of grain'), 700]], G, 340, [[0, 'worried'], [HO, 'happy']], pose=[[0, 'hug'], [OP, 'reach'], [HO, 'shrug']], entrance='none', **FARMER), ch('kiki', [[0, 860], [OP, 860], [a('jars of grain'), 1010]], G, 280, [[0, 'worried'], [HO, 'love']], pose=[[0, None], [HO, 'hug']], entrance='none', **GIRL),
     head('The Harvest Failed', a('So when', -0.1), 'paper', 92, until=OP - 0.005), head('The Last Jars of Grain', OP, 'paper', 88, until=HO - 0.005), head('Next Year Will Be Better!', HO, size=84),
 ], **OUT)
@@ -342,7 +342,7 @@ scene('S33', [
 a = A('S34')
 NS, SQ, DR = a('Every year', -0.1), a('and squeezes', -0.1), a('Drill down', -0.1)
 scene('S34', [
-    place('ice', 'tent', 'snow', 'rig', pile=[[0, 0], [NS, 0], [SQ, 1.6], [DR, 2.9], [1, 2.9]], drill=ramp(DR, min(1, a('back in time', 0.3)), 0, 0.85), sfx=[[NS, 'fall', 3], [DR, 'rumble', 3]]),
+    place('ice', 'tent', 'snow', 'rig', pile=[[0, 0], [NS, 0], [SQ, 1.6], [DR, 2.9], [1, 2.9]], drill=ramp(DR, min(1, a('back in time', 0.3)), 0, 0.85), sfx=[[NS, 'glide_down', 3], [DR, 'rumble', 3]]),
     ch('stella', 760, TOP, 190, [[0, 'happy'], [NS, 'amazed'], [DR, 'excited']], pose=[[0, 'point'], [SQ, 'hug'], [DR, 'armsUp']], entrance='none', **ICE),
     head('Greenland: the Snow Never Melts', a('In Greenland', -0.1), 'ink', until=NS - 0.005), head('New Snow on Old Snow', NS, 'ink', 88, until=SQ - 0.005), head('Squeezed Into Ice', SQ, 'ink', 92, until=DR - 0.005), head('Drill Down, Go Back in Time!', DR, 'ink', 80),
 ], **OUT)
@@ -369,7 +369,7 @@ scene('S37', [
 a = A('S38')
 LA, FP = a('Some of it', -0.1), a("And that's a", -0.1)
 scene('S38', [
-    place('ice', 'tent', fall=ramp(a('the haze falls', -0.2), FP), hl=ramp(FP, a('fingerprint', 0.5)), sfx=[[LA, 'fall', 3], [FP, 'reveal', 4]]),
+    place('ice', 'tent', fall=ramp(a('the haze falls', -0.2), FP), hl=ramp(FP, a('fingerprint', 0.5)), sfx=[[LA, 'glide_down', 3], [FP, 'reveal', 4]]),
     ch('stella', 760, TOP, 190, [[0, 'amazed'], [FP, 'excited']], pose=[[0, 'reach'], [FP, 'armsUp']], at=a(0.2), **ICE),
     head('The Haze Falls Down', a('the haze', -0.1), 'ink', 88, until=LA - 0.005), head('...and Lands on the Ice', LA, 'ink', 84, until=FP - 0.005), head("That's a Fingerprint!", FP, 'ink', 92),
 ], **OUT)
@@ -515,7 +515,7 @@ PR, BU = a('And Procopius', -0.1), a('He says', -0.1)
 scene('S56', [
     place('harbour', 'ship', city=1, dim=0.6, ship=[[0, 1500], [PR, 1160], [1, 1160]], night=ramp(PR, a('the dead'), 0, 0.85), ident='place-const'),
     ch('reggie', 520, G, 340, [[0, 'happy'], [PR, 'worried'], [BU, 'sad']], pose=[[0, 'point'], [PR, 'wave'], [BU, 'hug']], at=PR, entrance='walk', **PROC), name('Procopius', 520, PR + 0.06),
-    X('gate', 1420, 960, at=BU, sfx=[[BU, 'fall', 3]]),
+    X('gate', 1420, 960, at=BU, sfx=[[BU, 'glide_down', 3]]),
     head('Constantinople, 542', a('By the next', -0.1), 'paper', 92, until=PR - 0.005), head('Procopius Was There Again!', PR, 'paper', 80, until=BU - 0.005), head('The City Ran Out of Graves', BU, size=80),
 ], **OUT)
 a = A('S57')

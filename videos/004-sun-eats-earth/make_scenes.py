@@ -677,7 +677,7 @@ scene('S38', [
     planet('venus', [[0, 1180], [c(VE + 0.2), 1180], [c(VE + 2.4), 660]], 580, 34, at=c(VE - 0.3), until=c(VE + 2.8)),
     sun([[0, 960], [G0, 960], [G1, 420]], [[0, 370], [G0, 370], [G1, 520]], [[0, 150], [G0, 150], [G1, 330]], 3, ident='giant7'),
     dict(t='burst', x=755, y=440, r=80, color='lemon', at=c(ME + 1.8), sfx=[[c(ME + 1.8), 'impact', 4]]),
-    dict(t='burst', x=755, y=580, r=110, color='lemon', at=c(VE + 1.7), sfx=[[c(VE + 1.7), 'land', 4]]),
+    dict(t='burst', x=755, y=580, r=110, color='lemon', at=c(VE + 1.7), sfx=[[c(VE + 1.7), 'impact', 4]]),
     tx('Mercury: Gone', 1300, 200, 54, 'paper', at=c(ME + 1.8)),
     tx('Venus: Gone', 1300, 290, 54, 'paper', at=c(VE + 1.7)),
     earth(1330, 700, 50, ident='earth7', at=c(ME)),

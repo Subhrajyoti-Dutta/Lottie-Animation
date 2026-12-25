@@ -97,7 +97,7 @@ a = A('S03')
 SW = a('Some of the holes', -0.1)
 scene('S03', [
     place('shore', '-', low=0.6, holes=ramp(a('the ground is', -0.1), a('opening up', 0.5)), sfx=[[a('the ground is'), 'rumble', 5]]),
-    ic('house', 1370, [[0, 740], [a('swallow a', 0.1), 740], [min(1, a('whole house', 0.7)), 930]], [[0, 330], [a('swallow a', 0.1), 330], [min(1, a('whole house', 0.7)), 0]], at=a(0.15), sfx=[[a(0.15), 'appear', 3], [a('swallow a'), 'fall', 4]]),
+    ic('house', 1370, [[0, 740], [a('swallow a', 0.1), 740], [min(1, a('whole house', 0.7)), 930]], [[0, 330], [a('swallow a', 0.1), 330], [min(1, a('whole house', 0.7)), 0]], at=a(0.15), sfx=[[a(0.15), 'appear', 3], [a('swallow a'), 'glide_down', 4]]),
     ch('ollie', [[0, 640], [SW, 640], [1, 560]], G, 330, [[0, 'happy'], [a('the ground is'), 'shocked'], [SW, 'scared']], pose=[[0, None], [a('the ground is'), 'armsUp'], [SW, 'hug']], at=a(0.05)),
     head('The Ground Is Opening Up', a('the ground is', -0.1), 'paper', 88, until=SW - 0.005), head('Big Enough for a House!', SW, size=88),
 ], **OUT)
@@ -162,7 +162,7 @@ DV, PO = a('dives in', -0.1), a('and pops', -0.1); CK = a('Like a cork', -0.1)
 scene('S11', [
     place('float', lvl=1, dive=[[DV, 0], [a('dives in', 0.7), 1], [min(1, a('Like a cork', 0.8)), 0]], bx=880),
     ch('ollie', [[0, 70], [DV, 70], [a('dives in', 0.9), 880], [1, 900]], [[0, 545], [DV, 545], [a('dives in', 0.35), 400], [a('dives in', 0.95), 860], [a('and pops', 0.15), 900], [a('back up', 0.35), WL(1) - 40], [min(1, a('Like a cork', 0.4)), WL(1) + 130], [1, WL(1) + 100]], 280,
-       [[0, 'happy'], [a('takes a big'), 'excited'], [PO, 'shocked'], [CK, 'love']], pose=[[0, None], [a('takes a big'), 'armsUp'], [CK, 'wave']], motion=[[0, 'idle'], [a('dives in', 0.9), 'float']], entrance='none', sfx=[[DV, 'jump', 4], [a('dives in', 0.9), 'fall', 4], [PO, 'rise', 4]]),
+       [[0, 'happy'], [a('takes a big'), 'excited'], [PO, 'shocked'], [CK, 'love']], pose=[[0, None], [a('takes a big'), 'armsUp'], [CK, 'wave']], motion=[[0, 'idle'], [a('dives in', 0.9), 'float']], entrance='none', sfx=[[DV, 'jump', 4], [a('dives in', 0.9), 'glide_down', 4], [PO, 'rise', 4]]),
     thing('cork', 1330, WL(1) + 6, 110, at=CK, sfx=[[CK, 'appear', 4]]),
     head('Very Heavy Water', a('All that salt', -0.1), 'paper', 92, until=PO - 0.005), head('Like a Cork!', PO, size=116),
 ], **OUT)
@@ -252,7 +252,7 @@ scene('S22', [
 a = A('S23')
 TC, NW, RN = a('Reggie used', -0.1), a('Now he gets', -0.1), a('But his rent', -0.1)
 scene('S23', [
-    home(wx=250), X('pay', 1160, 480, k=ramp(NW, a('less than one', 0.4)), at=TC, ident='pay', sfx=[[TC, 'card', 4], [NW, 'fall', 4]]), ic('rent', 1160, 790, 170, at=RN, sfx=[[RN, 'card', 4]]),
+    home(wx=250), X('pay', 1160, 480, k=ramp(NW, a('less than one', 0.4)), at=TC, ident='pay', sfx=[[TC, 'card', 4], [NW, 'glide_down', 4]]), ic('rent', 1160, 790, 170, at=RN, sfx=[[RN, 'card', 4]]),
     ch('reggie', 460, G, 330, [[0, 'happy'], [NW, 'shocked'], [RN, 'worried']], pose=[[0, 'wave'], [TC, 'point'], [NW, 'armsUp'], [RN, 'hug']], at=a(0.1)),
     head('What if It Were Your Pay?', a('Imagine', -0.1), 'paper', 84, until=TC - 0.005), head('Reggie Used to Get 10 Coins', TC, 'paper', 80, until=NW - 0.005), head('Now Less Than 1!', NW, 'flamingo', 104, until=RN - 0.005), head('Same Rent...', RN, size=104),
 ], **OUT)
@@ -305,7 +305,7 @@ scene('S29', [
 a = A('S30')
 PI_, CR = a('In those southern', -0.1), a('So the water', -0.1)
 scene('S30', [
-    place('hotel', salt=ramp(PI_, min(1, a('the hotels', 0.3))), sfx=[[PI_, 'fall', 4], [CR, 'glide_up', 4]]),
+    place('hotel', salt=ramp(PI_, min(1, a('the hotels', 0.3))), sfx=[[PI_, 'glide_down', 4], [CR, 'glide_up', 4]]),
     ch('kiki', 1805, 706, 230, [[0, 'happy'], [CR, 'shocked'], [a('the hotels'), 'scared']], pose=[[0, 'wave'], [CR, 'armsUp']], at=a(0.1)),
     head('The Crazy Part...', a("here's the crazy", -0.1), 'paper', 96, until=PI_ - 0.005), head('Salt Piles Up on the Floor', PI_, 'paper', 84, until=CR - 0.005), head('So the Water Rises!', CR, 'flamingo', 100), source('ICL salt harvesting report (2018)', CR),
 ], **OUT)
@@ -406,7 +406,7 @@ scene('S42', [
 a = A('S43')
 RB, PF, NR = a('Roads broke', -0.1), a('Palm trees', -0.1), a('One man', -0.1)
 scene('S43', [
-    place('shore', 'palms', 'fence', low=1, holes=ramp(RB, a('Palm trees fell', 0.6), 0, 5), fall=ramp(PF, a('fell in', 0.6)), ident='place-closed', sfx=[[RB, 'rumble', 5], [PF, 'fall', 5]]),
+    place('shore', 'palms', 'fence', low=1, holes=ramp(RB, a('Palm trees fell', 0.6), 0, 5), fall=ramp(PF, a('fell in', 0.6)), ident='place-closed', sfx=[[RB, 'rumble', 5], [PF, 'glide_down', 5]]),
     ch('bo', 800, G, 330, [[0, 'sad'], [RB, 'shocked'], [NR, 'worried']], pose=[[0, 'shrug'], [RB, 'armsUp'], [NR, 'point']], at=a(0.1)), name('Gidon Bromberg', 800, NR),
     head('A Popular Beach Had to Close', a('A popular', -0.1), 'paper', 80, until=NR - 0.005), head("Nature's Revenge!", NR, 'flamingo', 104), source('AFP (2021)', NR),
 ], **OUT)
@@ -556,7 +556,7 @@ scene('S62', [
 a = A('S63')
 WH, AL, JD = a('What if the mix', -0.1), a('or full of', -0.1), a('In the end', -0.1)
 scene('S63', [
-    place('pipe', pipe=1, mix=[[0, 0], [WH, 0], [a('lake white', 0.4), 1], [AL, 1], [a('algae', 0.3), 0.1], [1, 0]], algae=[[0, 0], [AL, 0], [a('algae', 0.3), 1], [JD, 1], [a('dropped the plan'), 0]], off=ramp(a('dropped the plan', -0.2), 1), sfx=[[WH, 'fear', 3], [a('dropped the plan', -0.2), 'fall', 5]]),
+    place('pipe', pipe=1, mix=[[0, 0], [WH, 0], [a('lake white', 0.4), 1], [AL, 1], [a('algae', 0.3), 0.1], [1, 0]], algae=[[0, 0], [AL, 0], [a('algae', 0.3), 1], [JD, 1], [a('dropped the plan'), 0]], off=ramp(a('dropped the plan', -0.2), 1), sfx=[[WH, 'fear', 3], [a('dropped the plan', -0.2), 'glide_down', 5]]),
     small('Red Sea', 150, 748, 0, 44), small('Dead Sea', 1690, 800, 0, 54, 'navy'),
     ch('kiki', 900, G, 310, [[0, 'worried'], [WH, 'shocked'], [JD, 'sad']], pose=[[0, 'shrug'], [WH, 'point'], [JD, 'hug']], entrance='none'),
     head('Expensive and Complicated', a('But it was', -0.1), 'paper', 84, until=WH - 0.005), head('White Water? Algae?', WH, 'paper', 96, until=JD - 0.005), head('Jordan Dropped the Plan', JD, 'flamingo', 88), source('Times of Israel (2021)', JD),

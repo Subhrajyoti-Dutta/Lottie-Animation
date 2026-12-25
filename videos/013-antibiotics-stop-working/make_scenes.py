@@ -584,7 +584,7 @@ PH, LL, OW = a("They're called", -0.1), a('They look like', -0.1), a('And they l
 scene('S55', [
     place('germland'), X('germ', 1060, 800, r=130, color='red', dead=ramp(OW, a('our own', 0.8)), at=a('only attack', -0.2)),
     X('phage', [[0, 1300], [a('only attack', 0.2), 1060]], [[a(0.1), 330], [a('only attack', 0.2), 350], [a('attack bacteria', 0.7), 640]], s=250, land=ramp(a('attack bacteria', 0.3), a('attack bacteria', 0.8)), inject=ramp(PH, a('phages', 0.8)), at=a(0.1), sfx=[[a('attack bacteria', 0.5), 'jump', 5], [PH, 'zap', 3]]),
-    pic('lander', 1540, 640, s=150, at=LL, sfx=[[a('tiny moon'), 'fall', 4]]),
+    pic('lander', 1540, 640, s=150, at=LL, sfx=[[a('tiny moon'), 'glide_down', 4]]),
     ch('kiki', 460, G, 330, [[0, 'shocked'], [a('Yes'), 'happy'], [LL, 'amazed'], [OW, 'proud']], pose=[[0, 'armsUp'], [a('Yes'), 'point'], [LL, 'armsUp'], [OW, 'hug']], at=a(0.05), **STEFF),
     head('A Virus?!', a(0.1), 'paper', 130, until=PH - 0.005), head('Phages', PH, size=140, until=LL - 0.005), head('Tiny Moon Landers!', LL, size=100, until=OW - 0.005), head('Our Own Cells Are Safe', OW, 'paper', 88),
 ], **OUT)
