@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Frame-by-frame check of a video on the laptop, without disturbing anything else.
+
+  python3 tools/qa/laptop.py 003            all chapters
+  python3 tools/qa/laptop.py 003 3 4        chapters 3 and 4 only
+
+Renders tiny (240p), silent chapters at low priority from a private copy of the project (.tmp/qa/NNN), one at a time,
+and waits while any other render is running. Then tools/qa/analyze.py looks at every frame (pops, snaps, frozen
+moments) and makes strips of every scene change. Output: .qa/NNN/rK/report.md, sheets/, strips/.
+"""
+import os, re, subprocess, sys, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+os.environ['PATH'] = f"{Path.home()}/.local/node/bin:{os.environ['PATH']}"
+OTHER = re.compile(r'remotion.* render |\bmanim\b')
+
+
+def other_render():
+    for p in Path('/proc').glob('[0-9]*'):
+        try: cmd = (p / 'cmdline').read_bytes().replace(b'\0', b' ').decode(errors='replace')
+        except OSError: continue
+        if OTHER.search(cmd) and not re.match(r'\S*(bash|sh) -c', cmd): return cmd[:90]
+
+
+def main(vid, *chapters):
+    d = ROOT / '.tmp' / 'qa' / vid; d.mkdir(parents=True, exist_ok=True)
+    skip = [f'/public/{p.name}/' for p in (ROOT / 'public').glob('[0-9][0-9][0-9]') if p.name not in (vid, '001')]
+    ex = ['/.git', '/.tmp', '/.queue', '/node_modules', '/local-files', '/docs', '/src/active.generated.ts', '__pycache__', '.qa'] + skip
+    subprocess.run(['rsync', '-a', '--delete', *[f'--exclude={e}' for e in ex], f'{ROOT}/', f'{d}/'], check=True)
+    if not (d / 'node_modules').exists(): (d / 'node_modules').symlink_to(ROOT / 'node_modules')
+    subprocess.run(['bash', 'tools/video/select.sh', vid], cwd=d, check=True, stdout=subprocess.DEVNULL)
+    k = 1
+    while (ROOT / '.qa' / vid / f'r{k}').exists(): k += 1
+    run = ROOT / '.qa' / vid / f'r{k}'; run.mkdir(parents=True)
+    out = subprocess.run(['npx', 'remotion', 'compositions', 'src/index.ts', '--quiet'], cwd=d, capture_output=True, text=True, check=True).stdout
+    ids = sorted({c for c in out.split() if re.fullmatch(rf'V{vid}-ch\d+', c)})
+    if chapters: ids = [c for c in ids if int(c[-2:]) in map(int, chapters)]
+    for c in ids:
+        while (o := other_render()): print('waiting for', o, flush=True); time.sleep(20)
+        t = time.time()
+        subprocess.run(['nice', '-n', '15', 'npx', 'remotion', 'render', 'src/index.ts', c, str(run / f'{c[-4:]}.mp4'), '--muted', '--scale=0.5',
+                        f"--concurrency={os.environ.get('QA_CONC', '4')}", '--jpeg-quality=75', '--log=error'], cwd=d, check=True)
+        print(c, f'{time.time() - t:.0f} s', flush=True)
+    lib = ROOT / '.tmp' / 'pylib'                      # numpy comes from the narration tool's environment, Pillow from the system
+    if not lib.exists():
+        lib.mkdir(parents=True)
+        for q in Path.home().glob('.venvs/narrate/lib/python3*/site-packages/numpy*'):
+            if not q.name.endswith('.dist-info'): (lib / q.name).symlink_to(q)
+    subprocess.run(['nice', '-n', '15', '/usr/bin/python3', 'tools/qa/analyze.py', vid, str(run)], cwd=ROOT, check=True, env={**os.environ, 'PYTHONPATH': str(lib)})
+    print('report', run / 'report.md', flush=True)
+
+
+main(*sys.argv[1:])

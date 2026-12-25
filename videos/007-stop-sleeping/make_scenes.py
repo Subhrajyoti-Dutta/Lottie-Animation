@@ -1,1125 +1,685 @@
-"""Writes scenes.json for video 007 (What happens to your body if you stop sleeping?).
+"""Writes scenes.json for video 007 (what happens if you stop sleeping). Times are fractions of each scene.
 
 Run: python3 videos/007-stop-sleeping/make_scenes.py
-Follows screenplay.md (S01..S75). Every action is timed with W('phrase'): the scene fraction at
-which the narrator says that phrase (estimated inside its sentence from narration/timing.json),
-so a re-recorded narration only changes timing.json.
-
-Standing devices (screenplay.md): Ollie is the volunteer; the Awake Clock (top right) counts his
-hours and carries over between scenes; while a study is on screen Ollie watches from the corner;
-real people are played by cast with lemon name tags; animals are faceless props.
+Every action is timed to the narrator's word with a('phrase'): the moment that phrase is spoken (from
+narration/timing.json, so a re-recorded narration re-times everything automatically). Every scene happens in a
+drawn place (places.tsx); the Awake Clock at the top right counts the hours.
 """
-import json, os, sys
+import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'tools', 'scenekit'))
 from scenekit import *
-import scenekit as SK
-
+import scenekit as sk
+from channel import end_screen, finish_checked
+from captions import fit_captions
+from places import finish_places
 init(__file__)
-P = {p['scene']: p for p in SK.TIMING['paragraphs']}
 
 
-def wt(sid, phrase, after=False, k=0):
-    """Seconds after scene `sid`'s speech starts at which `phrase` is said (k-th time; after=True: its end)."""
-    p = P[sid]
-    low = phrase.lower()
-    hits = []
-    for s in p['sentences']:
-        txt = s['text'].lower()
-        i = txt.find(low)
-        while i >= 0:
-            hits.append((s, i))
-            i = txt.find(low, i + 1)
-    if len(hits) <= k:
-        raise KeyError(f'{sid}: phrase not found: {phrase!r}')
-    s, i = hits[k]
-    j = i + (len(low) if after else 0)
-    return s['start'] + (s['end'] - s['start']) * j / max(1, len(s['text'])) - p['start']
+# ---------------------------------------------------------------- word timing
+def _para(sid):
+    return next(p for p in sk.TIMING['paragraphs'] if p['scene'] == sid)
 
 
-def S_(sid):
-    """c(sec), W(phrase, d, after, k) and E(d) (end of the narration) for one scene, all as scene fractions."""
-    c = cue(sid)
-    def W(phrase, d=0.0, after=False, k=0):
-        return c(wt(sid, phrase, after, k) + d)
-    def E(d=0.0):
-        return c(P[sid]['end'] - P[sid]['start'] + d)
-    return c, W, E
-
-
-OFF_L, OFF_R = -260, 2180
-GROUND = 900
-
-
-def walk(sid, x, arrive=None, frm=None, leave=None, to=None):
-    """x keyframes for a cast member: walks in from `frm` ('L'/'R' or an x) to arrive at fraction `arrive`,
-    and/or walks off to `to` ('L'/'R' or an x) starting at fraction `leave`. Speed about 520 px/s."""
-    sec = secs(sid)
-    k = []
-    if arrive is not None:
-        x0 = OFF_L if frm == 'L' else OFF_R if frm == 'R' else frm
-        d = min(2.4, max(1.1, abs(x - x0) / 520)) / sec
-        a0 = max(0.0, arrive - d)
-        k += [[round(a0, 4), x0], [round(arrive, 4), x]]
-    else:
-        k += [[0, x]]
-    if leave is not None:
-        x1 = OFF_L if to == 'L' else OFF_R if to == 'R' else to
-        d = min(2.4, max(1.1, abs(x - x1) / 520)) / sec
-        k += [[round(leave, 4), x], [round(min(1.0, leave + d), 4), x1]]
-    return k
-
-
-def ollie(x, y=GROUND, h=340, expr='neutral', **k):
-    return ch('ollie', x, y, h, expr, **k)
-
-
-CX, CY, CH = 1730, GROUND, 250
-OLLIE_CAR_Y = 748  # Ollie's feet when he sits in the S17 car (head shows in the window)  # Ollie's corner seat while a study is on screen
-
-
-def corner(expr='neutral', **k):
-    return ch('ollie', CX, CY, CH, expr, **k)
-
-
-def clock(v, **k):
-    """The Awake Clock, top right. v = hours (number or keyframes, read in straight lines)."""
-    return dict(t='x007_awake', x=k.pop('x', 1650), y=k.pop('y', 170), v=v, ident='awake', **k)
-
-
-def card(year, who, lines=(), x=480, y=300, at=0, w=520, h=None, **k):
-    """Lab card for a study."""
-    h = h or (210 + 50 * len(lines))
-    return dict(t='x007_card', year=str(year), who=who, lines=list(lines), x=x, y=y, w=w, h=h, at=at, **k)
-
-
-def strike_x(x, y, s, at):
-    return dict(t='strike', x=x, y=y, s=s, at=at, sfx=[[at, 'tick', 3]])
-
-
-# =====================================================================================
-# 1. Hook
-# =====================================================================================
-c, W, E = S_('S01')
-scene('S01', [
-    dict(t='flip', x=430, y=470, s=300, head='1963', pages=[[0, 'Dec 28']], color='flamingo'),
-    tx('Stay Awake Longer Than Anyone?', 960, 140, 70, 'lemon', at=W('decided')),
-    ch('reggie', walk('S01', 1100, arrive=W('in San Diego'), frm='L'), GROUND, 380, [[0, 'happy'], [W('decided'), 'excited']], hat=False,
-       pose=[[0, None], [W('stay awake'), 'armsUp'], [W('on record'), None]], at=W('a seventeen')),
-    name_tag('Randy Gardner, 17', 1100, 960, at=W('in San Diego', 0.4)),
-    dict(t='sign', x=1560, y=GROUND, s='San Diego', color='cobalt', w=300, h=96, pole=170, at=W('San Diego')),
-], bg='space')
-
-c, W, E = S_('S02')
-NUMS = [('100', 'one hundred'), ('93', 'Ninety-three'), ('86', 'Eighty-six'), ('79', 'Seventy-nine'), ('72', 'Seventy-two'), ('65', 'Sixty-five')]
-NX = [700, 880, 1060, 1240, 1420, 1600]
-scene('S02', [
-    dict(t='flip', x=430, y=470, s=300, head='1963', pages=[[0, 'Dec 28'], [W('Eleven days'), 'Day 11']], color='flamingo'),
-    ch('reggie', 1100, GROUND, 380, [[0, 'happy'], [W('Eleven days', 0.6), 'tired'], [W('Start at'), 'thinking']], hat=False,
-       lid=[[0, 0], [W('later'), 0.35]]),
-    name_tag('Randy Gardner, 17', 1100, 960),
-    tx('Count Back in Sevens', 960, 140, 64, 'paper', at=W('count backwards')),
-    *[tx(n, x, 330, 84, 'lemon' if i else 'paper', at=W(ph)) for i, ((n, ph), x) in enumerate(zip(NUMS, NX))],
-], bg='space')
-
-c, W, E = S_('S03')
-scene('S03', [
-    dict(t='flip', x=430, y=470, s=300, head='1963', pages=[[0, 'Day 11']], color='flamingo'),
-    ch('reggie', 1100, GROUND, 380, [[0, 'thinking'], [W('stopped'), 'tired'], [W('forgotten'), 'confused']], hat=False,
-       lid=[[0, 0.35], [W('stopped'), 0.45]]),
-    name_tag('Randy Gardner, 17', 1100, 960),
-    tx('Count Back in Sevens', 960, 140, 64, 'paper', until=W('forgotten', -0.2)),
-    *[tx(n, x, 330, 84, 'lemon' if i else 'paper') for i, ((n, ph), x) in enumerate(zip(NUMS, NX))],
-    dict(t='x007_cursor', x=1690, y=330, at=W('stopped')),
-    tx('Forgot What He Was Doing', 960, 140, 64, 'flamingo', at=W('forgotten')),
-], bg='space')
-
-c, W, E = S_('S04')
-scene('S04', [
-    tx('He Survived', 960, 140, 76, 'aqua', at=c(-0.3), until=W('kept rats', 0.4)),
-    ch('reggie', walk('S04', 1100, leave=W('He survived', 1.0), to='R'), GROUND, 380, [[0, 'confused'], [W('He survived'), 'happy']], hat=False, lid=0.45),
-    dict(name_tag('Randy Gardner, 17', 1100, 960), until=W('He survived', 0.9)),
-    dict(t='x007_disc', x=620, y=640, r=260, at=W('kept rats'), spin=[[W('kept rats'), 0], [1, 120]]),
-    dict(t='x007_rat', x=620, y=585, s=200, walk=[[0, 1]], dim=[[W('did not'), 0], [W('did not', 1.2), 1]], at=W('rats awake')),
-    tx('The Rats Did Not', 620, 880, 52, 'paper', at=W('did not')),
-    dict(t='x007_brain', x=1330, y=500, s=480, thal=[[W('slowly lose'), 0], [W('slowly lose', 1.2), 1]], at=W('real disease')),
-    tx('A Disease With No Cure', 1330, 880, 52, 'tangerine', at=W('no cure')),
-    cap('Rechtschaffen and Bergmann; Cortelli', at=W('kept rats')),
-], bg='space')
-
-c, W, E = S_('S05')
-scene('S05', [
-    tx('What Happens If You\nStop Sleeping?', 960, 250, 100, 'paper'),
-    clock([[W('Hour by hour'), 0], [W('Hour by hour', 1.2), 6], [W('day by day'), 24], [W("let's find out", 1.0), 264]], x=960, y=560, at=W('Hour by hour', -0.3)),
-    dict(t='warn', x=1440, y=560, s=110, at=W('scariest part')),
-    dict(t='flip', x=430, y=640, s=240, head='1963', pages=[[0, 'Day 11']], color='flamingo', at=W('eleven days', -0.6), until=W('It might be you')),
-    dict(t='x007_crowd', x=960, y=880, n=9, gap=130, dim=[[W('six hours'), 0], [W('six hours', 1.6), 9]], at=W('It might be you')),
-    dict(t='sign', x=1720, y=GROUND, s='6 Hours\na Night', color='grape', w=260, h=130, pole=150, size=36, at=W('six hours')),
-], bg='space')
-
-# =====================================================================================
-# 2. Meet the Volunteer
-# =====================================================================================
-c, W, E = S_('S06')
-TX6 = walk('S06', 330, arrive=W('Please do not'), frm='L')
-scene('S06', [
-    tx('Our Volunteer', 960, 150, 76, 'lemon', at=W('volunteer')),
-    ollie(walk('S06', 960, arrive=W('Meet Ollie', 0.6), frm='R'), GROUND, 380, [[0, 'happy'], [W('bravely'), 'excited'], [W('cartoon'), 'happy']],
-          pose=[[0, None], [W('Meet Ollie', 0.7), 'wave'], [W('agreed'), None], [W('bravely', 1.0), 'armsUp'], [W('cartoon'), None]], at=W('Meet')),
-    name_tag('A Cartoon. Thought Experiment Only.', 960, 990, at=W('cartoon')),
-    ch('tess', TX6, GROUND, 300, [[0, 'worried']], at=TX6[0][0]),
-])
-
-c, W, E = S_('S07')
-scene('S07', [
-    ollie(960, GROUND, 380, [[0, 'happy'], [W('Awake Clock'), 'amazed'], [W('Everybody'), 'thinking'], [W('But the order'), 'happy']], look=[5, -4]),
-    clock(0, at=W('Awake Clock'), sfx=[[W('Awake Clock'), 'reveal', 4]]),
-    ch('tess', walk('S07', 330, leave=c(-1.9), to='L'), GROUND, 300, [[0, 'worried'], [c(-1.9), 'happy']]),
-    badge(1650, 300, at=W('rough')),
-    tx('Times: Rough', 520, 380, 56, 'paper', at=W('rough')),
-    tx('Order: From Real Experiments', 520, 470, 52, 'lemon', at=W('the order')),
-])
-
-c, W, E = S_('S08')
-scene('S08', [
-    tx('Two Forces', 960, 140, 76, 'paper', until=W('The first')),
-    dict(t='chips', x=760, y=420, items=['Pressure', 'Body Clock'], colors=['lemon', 'aqua'], gap=380, size=48, on=[[W('two forces'), 0], [W('two forces', 0.8), 2]], until=W('The first')),
-    tx('1. Pressure', 520, 160, 64, 'lemon', at=W('pressure')),
-    dict(t='x007_hourglass', x=520, y=540, s=300, at=W('pressure', -0.2), enter='fade',
-         sand=[[W('Every second'), 0], [W('sleepier you feel', 0.6), 0.97]],
-         flow=[[W('Every second'), 0], [W('Every second', 0.4), 1], [W('tips the hourglass'), 1], [W('tips the hourglass', 0.2), 0], [W('tips the hourglass', 1.3), 0], [W('tips the hourglass', 1.8), 1]],
-         flip=[[W('tips the hourglass'), 0], [W('tips the hourglass', 1.2), 1]],
-         sfx=[[W('tips the hourglass'), 'glide_down', 4]]),
-    tx('Adenosine', 520, 860, 50, 'lemon', at=W('adenosine')),
-    ollie(1300, GROUND, 340, [[0, 'neutral'], [W('piles up'), 'thinking'], [W('The more sand'), 'tired'], [W('Sleep tips'), 'asleep'], [W('resets it', 0.9), 'happy']],
-          lid=[[0, 0], [W('The more sand'), 0.2], [W('Sleep tips'), 0], [W('resets it', 0.9), 0]],
-          rot=[[W('Sleep tips', -0.2), 0], [W('Sleep tips', 0.8), -84], [W('resets it', 0.2), -84], [W('resets it', 1.2), 0]],
-          motion=[[0, 'idle'], [W('Sleep tips', -0.2), 'still'], [W('resets it', 1.2), 'hop'], [W('resets it', 2.0), 'idle']]),
-    clock(0),
-    cap('Sleep Foundation; Borbely', at=W('adenosine')),
-])
-
-c, W, E = S_('S09')
-BX9 = walk('S09', 1680, arrive=W('coffee', 0.4), frm='R', leave=W('just can'), to='R')
-scene('S09', [
-    tx('Coffee Gives You Energy?', 960, 150, 64, 'paper', at=c(-0.2)),
-    dict(stamp('Myth', 960, 270, at=W("It doesn't"), size=90), until=W('Caffeine', 0.8)),
-    dict(t='x007_hourglass', x=520, y=540, s=300, flip=1,
-         sand=[[0, 0.97], [1, 0.55]], flow=1, cover=[[W('Caffeine'), 0], [W('Caffeine', 1.0), 1]]),
-    dict(t='x007_sockets', x=1000, y=480, at=W('Caffeine'),
-         cap=[[W('blocks'), 0], [W('blocks', 1.4), 1]], plug=[[W('adenosine'), 0], [W('plug in'), 1]]),
-    tx('Caffeine Blocks the Signal', 1000, 640, 44, 'paper', at=W('blocks', 0.6)),
-    tx('Sand Still Piling Up', 520, 860, 46, 'lemon', at=W('still piling')),
-    ollie(1300, GROUND, 340, [[0, 'happy'], [W('Caffeine'), 'thinking'], [W('still piling'), 'worried'], [W('just can'), 'happy']]),
-    ch('bo', BX9, GROUND, 300, [[0, 'happy'], [W("It doesn't"), 'confused']], at=BX9[0][0],
-       wear=[dict(t='x007_food', kind='mug', at='body', dx=95, dy=-5, scale=0.55)]),
-    clock(0),
-    cap('Sleep Foundation', at=W('Caffeine')),
-])
-
-c, W, E = S_('S10')
-scene('S10', [
-    tx('2. Body Clock', 1120, 160, 64, 'aqua', at=W('body clock')),
-    dict(t='x007_hourglass', x=520, y=540, s=300, flip=1, sand=[[0, 0.55], [1, 0.42]], flow=1, cover=[[0, 1], [c(-0.6), 0]]),
-    dict(t='x007_wheel', x=1460, y=650, r=210, at=W('body clock', -0.3), enter='fade',
-         a=[[W('body clock'), 150], [W('twenty-four'), 210], [W('When morning'), 270], [W('more alert'), 360]]),
-    tx('About 24 Hours', 1460, 760, 46, 'paper', at=W('twenty-four')),
-    ollie(960, GROUND, 340, [[0, 'happy'], [W('skipped bed'), 'tired'], [W('more alert'), 'happy']],
-          lid=[[0, 0], [W('skipped bed'), 0.35], [W('more alert', -0.4), 0.35], [W('more alert', 0.6), 0]]),
-    clock(0),
-    cap('Sleep Foundation', at=W('roughly')),
-])
-
-c, W, E = S_('S11')
-scene('S11', [
-    dict(t='x007_chart', x=820, y=520, w=900, h=380, show='pressure', k=[[c(-0.8), 0], [W('goes up', 0.6), 1]]),
-    dict(t='x007_chart', x=820, y=520, w=900, h=380, show='clock', nobg=True, k=[[W('The clock'), 0], [W('up and down', 0.8), 1]], at=W('The clock', -0.1)),
-    tx('Two Forces, One Story', 820, 140, 64, 'paper', at=W('Together')),
-    ollie(1640, GROUND, 320, [[0, 'thinking'], [W('Together'), 'happy'], [W('start the clock'), 'excited']],
-          pose=[[0, None], [W("Let's start"), 'armsUp']]),
-    clock(0, sfx=[[W('start the clock'), 'tick', 4]]),
-    dict(t='ring', x=1650, y=176, r=190, n=30, secs=0.8, color='lemon', at=W('start the clock'), pulse=[[W('start the clock'), 0], [W('start the clock', 0.6), 1], [1, 0.3]]),
-])
-
-# =====================================================================================
-# 3. Drunk Without a Drink
-# =====================================================================================
-c, W, E = S_('S12')
-KX = [[W('normal day', -1.4), OFF_L], [W('evening', 1.2), OFF_R]]
-scene('S12', [
-    dict(t='x007_wheel', x=960, y=640, r=330,
-         a=[[0, -75], [W('evening'), 120], [W('Midnight'), 180], [W('One in'), 195], [W('Two.'), 210]]),
-    ollie(960, GROUND, 340, [[0, 'happy'], [W('Midnight'), 'neutral'], [W('a bit tired'), 'tired'], [W('basically fine'), 'happy']],
-          lid=[[0, 0], [W('Midnight'), 0.1], [W('a bit tired'), 0.25]],
-          pose=[[0, None], [W('normal day', -0.2), 'wave'], [W('evening'), None]]),
-    ch('kiki', KX, GROUND, 300, [[0, 'happy']], pose=[[0, 'waveL']], at=KX[0][0], entrance='none'),
-    dict(t='x007_food', kind='donut', x=[[W('evening'), 1150], [W('Midnight'), 1150]], y=640, s=90, at=W('evening'), until=W('Midnight', 0.4), motion='drift'),
-    dict(t='text', s='7 AM', x=400, y=160, size=56, color='paper', at=c(0), until=W('evening')),
-    tx('Midnight', 400, 160, 56, 'paper', at=W('Midnight'), until=W('One in', -0.1)),
-    dict(t='text', s='1 AM', x=400, y=160, size=56, color='paper', at=W('One in'), until=W('Two.', -0.1)),
-    dict(t='text', s='2 AM', x=400, y=160, size=56, color='lemon', at=W('Two.')),
-    tx('Basically Fine?', 960, 450, 60, 'paper', at=W('basically fine')),
-    clock([[0, 0], [W('evening'), 12], [W('Midnight'), 17], [W('One in'), 18], [W('Two.'), 19]]),
-], bg='space')
-
-c, W, E = S_('S13')
-scene('S13', [
-    dict(t='x007_wheel', x=960, y=640, r=330, a=210),
-    ollie(960, GROUND, [[0, 340], [1, 380]], [[0, 'happy'], [W('not fine'), 'neutral']], lid=0.25),
-    tx('Ollie Is Not Fine', 960, 460, 76, 'flamingo', at=W('not fine')),
-    clock(19),
-    dict(t='ring', x=1650, y=176, r=190, n=30, secs=0.8, color='flamingo', at=W('not fine'), pulse=[[W('not fine'), 0], [W('not fine', 0.6), 1], [1, 0.2]]),
-], bg='space')
-
-c, W, E = S_('S14')
-scene('S14', [
-    card(2000, 'Australia: 39 People', ['Transport Workers, Soldiers'], x=500, y=300, at=c(-0.2)),
-    dict(t='x007_crowd', x=500, y=590, n=39, cols=13, gap=60, s=0.8, at=W('thirty-nine', -0.2), until=W('compared', -0.2)),
-    icon('moon', 1000, 380, 110, at=W('awake through')),
-    dict(t='x007_crowd', x=1290, y=470, n=4, gap=90, dim=[[W('awake through'), 0], [W('the night', 0.8), 4]], at=W('awake through', -0.2)),
-    dict(t='x007_food', kind='glass', x=1000, y=700, s=110, at=W('alcohol')),
-    dict(t='x007_crowd', x=1290, y=770, n=4, gap=90, rot=[[W('alcohol'), 0], [W('alcohol', 1.0), 6]], at=W('alcohol', -0.2)),
-    tx('No Sleep', 1290, 560, 40, 'paper', at=W('awake through', 0.6)),
-    tx('Alcohol', 1290, 860, 40, 'paper', at=W('alcohol', 0.4)),
-    dict(t='scale', x=500, y=720, at=W('compared')),
-    tx('Compare the Scores', 500, 930, 46, 'lemon', at=W('compared', 0.3)),
-    corner('thinking', lid=0.25),
-    clock(19),
-    cap('Williamson and Feyer, 2000', at=W('researchers')),
-])
-
-c, W, E = S_('S15')
-scene('S15', [
-    tx('17 to 19 Hours Awake', 960, 140, 64, 'paper', at=c(-0.2)),
-    dict(t='x007_gauge', x=900, y=600, r=230, ident='gauge', v=[[W('blood alcohol'), 0], [W('0.05', 0.8), 0.05]], at=c(-1.6), sfx=[[W('0.05'), 'reveal', 4]]),
-    tx('As Bad As', 1330, 560, 50, 'lemon', at=W('as bad as')),
-    name_tag('EU Recommended Limit for Drivers', 900, 880, at=W('European')),
-    corner([[0, 'thinking'], [W('as bad as'), 'shocked']], lid=0.25),
-    clock(19),
-    cap('Williamson and Feyer, 2000; European Commission', at=W('blood alcohol')),
-])
-
-c, W, E = S_('S16')
-L16, L16b, P16a, P16b = W('reactions'), W('reactions', 0.2), W('reactions', 0.35), W('fifty percent', -0.2)
-LAMP16 = [[L16, 0], [L16b, 1], [W('kept up', -0.5), 1], [W('kept up', -0.2), 0]]
-scene('S16', [
-    dict(t='x007_gauge', x=[[0, 900], [W('reactions', -0.6), 900], [W('reactions', 0.6), 1260]], y=600, r=230, ident='gauge',
-         v=[[0, 0.05], [W('kept up even longer'), 0.05], [W('0.1', 0.8), 0.1]], sfx=[[W('0.1'), 'reveal', 3]]),
-    dict(t='x007_buzzer', x=360, y=820, light=LAMP16,
-         press=[[P16a, 0], [P16a + 0.02, 1], [W('kept up'), 1], [W('kept up', 0.3), 0]], at=W('reactions', -0.6)),
-    dict(t='x007_buzzer', x=700, y=820, light=LAMP16,
-         press=[[P16b, 0], [P16b + 0.02, 1], [W('kept up'), 1], [W('kept up', 0.3), 0]], at=W('reactions', -0.6), sfx=[[P16b, 'tick', 3]]),
-    tx('Rested', 360, 940, 40, 'paper', at=W('reactions', -0.4)),
-    tx('19 h Awake', 700, 940, 40, 'paper', at=W('reactions', -0.4)),
-    tx('Up to 50% Slower', 530, 420, 56, 'flamingo', at=W('fifty percent')),
-    corner([[0, 'worried']], lid=0.25),
-    clock(19),
-    cap('Williamson and Feyer, 2000', at=W('reactions')),
-])
-
-c, W, E = S_('S17')
-CAR17 = [[c(-2.0), -300], [W('driven home'), 860]]
-OL17 = [[a, x + 40] for a, x in CAR17]
-scene('S17', [
-    dict(t='x007_road', x=960, y=830, speed=300, wobble=[[W('driving like'), 0], [W('driving like', 1.0), 1]]),
-    ollie(OL17, OLLIE_CAR_Y, 230, [[0, 'tired'], [W('driving like'), 'worried']], lid=0.3, motion=[[0, 'still']], entrance='none'),
-    dict(t='x007_car', x=CAR17, y=716, s=1.2, roll=CAR17, color='tangerine', sfx=[[c(-0.8), 'move', 3]]),
-    tx('Late Night, Then Driving Home', 960, 150, 60, 'paper', at=W('stayed up')),
-    tx('No Drink Needed', 960, 300, 72, 'lemon', at=W('Without a single'), enter='stamp'),
-    clock(19),
-])
-
-# =====================================================================================
-# 4. Your Brain Naps Without You
-# =====================================================================================
-c, W, E = S_('S18')
-scene('S18', [
-    ollie(620, GROUND, 380, [[0, 'tired'], [W('all-nighter'), 'tired'], [W('something strange'), 'confused'], [W('fall asleep'), 'tired']], lid=[[0, 0.3], [W('twenty-four'), 0.4]]),
-    dict(t='text', s='7 AM, Day Two', x=620, y=150, size=60, color='paper', at=c(-0.2)),
-    tx('The All-Nighter', 620, 230, 50, 'lemon', at=W('all-nighter')),
-    dict(t='bubble', x=1270, y=470, w=640, h=480, tail=-1, at=W('Parts of')),
-    dict(t='x007_brain', x=1270, y=470, s=440, dots=1, off=[[W('fall asleep'), 0], [W('fall asleep', 1.0), 0.35]], at=W('Parts of', 0.3)),
-    clock([[0, 19], [W('Seven'), 19], [W('twenty-four'), 24]], sfx=[[W('twenty-four'), 'tick', 4]]),
-])
-
-c, W, E = S_('S19')
-RAT19 = [[W('rats', -0.6), 1500], [W('Eyes open', 0.6), 820]]
-scene('S19', [
-    card(2011, 'Rats Kept Awake', ['Single Brain Cells Recorded'], x=470, y=290, at=c(-0.2)),
-    dict(t='x007_brain', x=1100, y=440, s=440, dots=1, off=[[0, 0.35], [W('switching off'), 0.35], [W('switching off', 1.0), 0.6]]),
-    dict(t='x007_rat', x=RAT19, y=790, s=160, flip=True, walk=[[W('rats', -0.6), 1], [W('Eyes open', 0.6), 1], [W('Eyes open', 1.0), 0.15]], at=W('rats', -0.6)),
-    dict(t='circle', x=560, y=820, r=16, fill='lemon', at=W('doing a task')),
-    tx('Tiny Naps Inside', 1100, 150, 50, 'lemon', at=W('tiny naps')),
-    corner('tired', lid=0.4),
-    clock(24),
-    cap('Vyazovskiy et al., 2011', at=W('scientists')),
-])
-
-c, W, E = S_('S20')
-RA = W('miss', -0.6)
-scene('S20', [
-    dict(t='x007_brain', x=1100, y=440, s=440, dots=1, off=[[0, 0.6], [W('more often'), 0.8]]),
-    dict(t='x007_rat', x=820, y=790, s=160, flip=True, walk=0.15, reach=[[RA, 0], [RA + 0.05, 1], [RA + 0.12, 0], [RA + 0.2, 1], [RA + 0.27, 0]]),
-    dict(t='circle', x=560, y=820, r=16, fill='lemon'),
-    tx('More Often', 1100, 150, 50, 'lemon', at=W('more often')),
-    tx('Miss!', 600, 680, 60, 'flamingo', at=W('miss'), enter='stamp'),
-    corner('tired', lid=0.4),
-    clock(24),
-])
-
-c, W, E = S_('S21')
-TESS21 = [[W('tired driver', -0.4), OFF_R], [W('seeing'), 1300]]
-SW = W('tired driver', -0.6)
-scene('S21', [
-    card(2017, 'Los Angeles: 12 Patients', ['Electrodes Already in Place'], x=470, y=290, at=c(-0.2), until=SW),
-    dict(t='x007_crowd', x=470, y=620, n=12, cols=6, gap=72, at=W('Twelve', -0.2), until=SW,
-         dim=[[W('stayed up all night'), 0], [W('stayed up all night', 1.6), 12]]),
-    dict(t='x007_brain', x=1100, y=440, s=440, dots=1, waves=[[W('more slowly'), 0], [W('more slowly', 1.2), 1]], until=SW),
-    tx('Slower, Weaker Signals', 1100, 760, 50, 'lemon', at=W('more slowly'), until=SW),
-    dict(t='x007_road', x=960, y=860, speed=0, at=SW),
-    *[dict(t='rect', x=1300 + dx, y=930, w=40, h=120, rx=6, fill='paper', o=0.8, at=SW) for dx in (-120, -40, 40, 120)],
-    dict(t='x007_car', x=[[SW, -300], [W('very act'), 380]], y=748, roll=[[SW, -300], [W('very act'), 380]], at=SW),
-    dict(t='x007_cone', x=590, y=660, L=700, fill=[[W('seeing'), 0], [E(-0.2), 1]], at=W('seeing', -0.3)),
-    ch('tess', TESS21, 870, 260, [[0, 'neutral'], [W('slows down'), 'shocked']], at=TESS21[0][0]),
-    tx('Seeing Slows Down', 960, 150, 64, 'lemon', at=W('slows down')),
-    corner('tired', lid=0.4),
-    clock(24),
-    cap('Nir et al., 2017 (UCLA)', at=W('team')),
-])
-
-c, W, E = S_('S22')
-G0, G1 = W('simply gone'), W('simply gone', 2.4)
-scene('S22', [
-    ollie(960, GROUND, 400, [[0, 'tired'], [W('microsleep'), 'tired'], [W("don't notice"), 'neutral']], lid=[[0, 0.45], [G0, 0.0], [G1, 0.0], [G1 + 0.05, 0.45]], look=[0, 0]),
-    tx('Microsleep', 960, 150, 80, 'lemon', at=W('microsleep')),
-    dict(t='rect', x=960, y=540, w=2100, h=1300, rx=0, fill='deep', opacity=[[G0, 0], [G0 + 0.04, 0.88], [G1, 0.88], [G1 + 0.04, 0]], at=G0 - 0.01, enter='fade'),
-    tx('A Few Seconds, Gone', 960, 420, 64, 'paper', at=W('lose a few')),
-    clock(25),
-    cap('Sleep Foundation', at=W('microsleep')),
-])
-
-c, W, E = S_('S23')
-RUN = [[W('almost thirty'), 380], [W('almost thirty', 1.0), 1280], [W('almost thirty', 1.01), 380], [W('almost thirty', 2.0), 1280]]
-scene('S23', [
-    dict(t='x007_road', x=960, y=760, speed=0),
-    dict(t='x007_car', x=[[0, 380], [W('almost thirty'), 380], [W('almost thirty', 1.6), 1300]], y=648, roll=[[0, 0], [W('almost thirty'), 0], [W('almost thirty', 1.6), 920]], color='cobalt'),
-    dict(t='ruler', x=1020, y=920, w=900, label='About 28 m Every Second', size=44, at=W('almost thirty')),
-    tx('100 km/h', 960, 160, 76, 'lemon', at=W('hundred kilometres')),
-    badge(960, 250, at=W('almost thirty', 0.6), s='our calculation'),
-    ollie(1730, GROUND, 250, 'worried', lid=0.45),
-    clock(25),
-])
-
-c, W, E = S_('S24')
-scene('S24', [
-    card(2018, 'Video of 700+ Real Crashes', ['AAA Foundation, USA'], x=960, y=210, w=640, at=c(-1.6)),
-    dict(t='x007_cars100', x=960, y=640, gap=66, hot=[[W('nine and a half'), 0], [W('nine and a half', 1.6), 9.5]], out=[[W('Official figures'), 0], [W('one to two', 0.2), 2]], at=W('seven hundred', -0.3)),
-    tx('Drowsiness: 9.5%', 620, 900, 54, 'tangerine', at=W('nine and a half', 0.6)),
-    tx('Official Figures: 1 to 2%', 1240, 900, 54, 'paper', at=W('Official figures', 0.3)),
-    corner('tired', lid=0.45),
-    clock(26),
-    cap('AAA Foundation for Traffic Safety, 2018', at=W('road safety')),
-])
-
-c, W, E = S_('S25')
-SL = W('In the lab', -0.6)
-scene('S25', [
-    dict(t='x007_wheel', x=960, y=640, r=330, a=[[0, -110], [W('mid-morning'), -40]], until=SL + 0.06),
-    ollie([[0, 960], [SL, 960], [SL + 0.12, 420]], GROUND, 360, [[0, 'tired'], [W('feels better'), 'happy']],
-          lid=[[0, 0.45], [W('feels better'), 0.15]], pose=[[0, None], [W('feels better'), 'armsUp'], [W("body clock"), None]]),
-    tx('Mid-Morning', 960, 150, 60, 'paper', at=W('mid-morning'), until=SL),
-    tx('Ollie Feels Better', 960, 230, 56, 'lemon', at=W('feels better'), until=SL),
-    dict(t='x007_chart', x=[[SL, 2500], [SL + 0.12, 1220]], y=520, w=860, h=380, k=1, now=[[SL, 4], [W('next day'), 27]], at=SL),
-    tx('Worst Before Dawn, Then Partly Better', 1000, 140, 46, 'paper', at=W('worst')),
-    clock(27),
-    cap('Sleep Foundation; Van Dongen and Dinges', at=W('In the lab')),
-])
-
-c, W, E = S_('S26')
-scene('S26', [
-    ollie(420, GROUND, 360, [[0, 'happy'], [W("You haven't"), 'worried']], lid=0.15),
-    dict(t='x007_chart', x=1220, y=520, w=860, h=380, k=1, now=27, felt=[[W('second wind'), 0], [W('beaten tiredness', 0.6), 1]], dash=[[W('still piling'), 0], [W('still piling', 1.2), 1]]),
-    tx('The Second Wind', 1220, 140, 60, 'lemon', at=W('second wind')),
-    stamp('Not Recovered', 1220, 920, at=W("You haven't"), size=80),
-    tx('The Clock Is Covering for It', 420, 300, 44, 'aqua', at=W('covering')),
-    clock(28),
-])
-
-# =====================================================================================
-# 5. The Alarm Without Brakes
-# =====================================================================================
-c, W, E = S_('S27')
-scene('S27', [
-    tx('Day Two, Afternoon', 960, 140, 64, 'paper', at=c(-0.2)),
-    dict(t='x007_desk', x=760, y=700),
-    dict(t='x007_laptop', x=700, y=700, s=320, spin=[[W('slow web'), 0], [W('slow web', 0.4), 1]]),
-    ollie(1250, GROUND, 360, [[0, 'tired'], [W('annoying'), 'confused'], [W('personal attack'), 'angry']], lid=0.3,
-          motion=[[0, 'idle'], [W('personal attack'), 'shake'], [W('personal attack', 1.2), 'idle']]),
-    tx('A Personal Attack!', 1250, 420, 56, 'red', at=W('personal attack', 0.2), enter='stamp'),
-    clock([[0, 28], [W('thirty hours'), 30]]),
-])
-
-c, W, E = S_('S28')
-scene('S28', [
-    dict(t='x007_brain', x=960, y=520, s=640, amy=[[W('amygdala'), 0], [W('amygdala', 0.8), 1]], ring=[[W('alarm'), 0], [W('alarm', 0.4), 1], [W('Normally'), 0.15]],
-         front=[[W('front of your brain'), 0], [W('front of your brain', 0.8), 1]], link=[[W('under control'), 0], [W('under control', 0.6), 1]],
-         sfx=[[W('alarm'), 'zap', 3]]),
-    tx('Amygdala: Emotional Alarm', 600, 860, 50, 'flamingo', at=W('emotional alarm')),
-    tx('Front: The Calm Manager', 1330, 170, 50, 'cobalt', at=W('calm manager')),
-    corner('tired', lid=0.35),
-    clock(30),
-])
-
-c, W, E = S_('S29')
-scene('S29', [
-    card(2007, '35 Hours Awake', ['Upsetting Pictures, Brain Scans'], x=960, y=200, w=600, at=c(-1.6)),
-    dict(t='x007_brain', x=620, y=590, s=400, amy=1, front=1, link=1, bell=0.9, at=W('Compared', -0.4)),
-    dict(t='x007_brain', x=1240, y=590, s=400, amy=1, front=1, bell=[[W('sixty percent'), 0.9], [W('sixty percent', 1.0), 1.5]], ring=[[W('sixty percent'), 0], [W('sixty percent', 0.5), 1]],
-         link=[[W('weakened'), 1], [W('weakened', 1.2), 0.15]], at=W('awake for', -0.2)),
-    tx('Slept', 620, 880, 50, 'aqua', at=W('people who had slept')),
-    tx('No Sleep: Alarm 60% Stronger', 1240, 880, 50, 'flamingo', at=W('sixty percent', 0.4)),
-    tx('Weaker Link', 1450, 360, 44, 'paper', at=W('weakened', 0.4)),
-    corner('tired', lid=0.35),
-    clock(30),
-    cap('Yoo et al., 2007', at=W('researchers')),
-])
-
-c, W, E = S_('S30')
-TESS30 = walk('S30', 1360, arrive=W('manager', -0.8), frm='R')
-scene('S30', [
-    dict(t='x007_brain', x=620, y=590, s=400, amy=1, front=0.4, bell=1.5, ring=[[0, 1]], link=0.15),
-    tx('Alarm Louder', 620, 880, 50, 'flamingo', at=c(0)),
-    ch('tess', TESS30, 860, 300, [[0, 'tired'], [W('stopped picking'), 'asleep']], at=TESS30[0][0],
-       rot=[[W('stopped picking'), 0], [W('stopped picking', 0.8), -12]]),
-    dict(t='x007_desk', x=1360, y=720, ring=[[W('the phone', -0.6), 0], [W('the phone', -0.3), 1]]),
-    name_tag('The Calm Manager', 1360, 960, at=W('manager')),
-    corner('tired', lid=0.35),
-    clock(30),
-])
-
-c, W, E = S_('S31')
-SAL = [[W('And not', -0.5), 1260], [W('salad', 0.1), 2200]]
-scene('S31', [
-    ollie(860, GROUND, 380, [[0, 'tired'], [W('hungry'), 'excited'], [W('salad'), 'confused']], lid=0.3),
-    dict(t='x007_food', kind='crisps', x=600, y=430, s=130, motion='float', at=W('hungry')),
-    dict(t='x007_food', kind='cake', x=1110, y=380, s=130, motion='float', at=W('Very hungry')),
-    dict(t='x007_food', kind='donut', x=560, y=640, s=110, motion='float', at=W('Very hungry', 0.4)),
-    dict(t='x007_food', kind='salad', x=SAL, y=620, s=130, at=W('hungry', 0.2)),
-    tx('Not for Salad', 860, 150, 64, 'lemon', at=W('salad')),
-    clock(31),
-])
-
-c, W, E = S_('S32')
-scene('S32', [
-    card(2004, '12 Young Men', ['4 Hours a Night, 2 Nights'], x=960, y=210, w=560, at=W('In one study', -0.3)),
-    tx('Two Hunger Hormones', 960, 150, 60, 'paper', at=c(-0.4), until=W('In one study', -0.6)),
-    ch('kiki', walk('S32', 420, arrive=W('two hormones'), frm='L'), GROUND, 340, [[0, 'happy'], [W('Not even'), 'neutral']], at=c(-1.8)),
-    dict(t='sign', x=660, y=GROUND, s="Leptin:\nI'm Full", color='aqua', w=280, h=130, pole=200, size=36, at=W('Leptin', 0.3)),
-    ch('bo', walk('S32', 1500, arrive=W('Ghrelin'), frm='R'), GROUND, 340, [[0, 'happy'], [W('feed me'), 'excited']], at=W('Ghrelin', -1.5)),
-    dict(t='sign', x=1260, y=GROUND, s='Ghrelin:\nFeed Me', color='flamingo', w=280, h=130, pole=200, size=36, at=W('Ghrelin', 0.3)),
-    corner('tired', lid=0.35),
-    clock(31),
-    cap('Spiegel et al., 2004', at=W('In one study')),
-])
-
-c, W, E = S_('S33')
-scene('S33', [
-    ch('kiki', 420, GROUND, [[W('eighteen'), 340], [W('eighteen', 1.0), 280]], [[0, 'neutral'], [W('eighteen'), 'sad']]),
-    dict(t='sign', x=660, y=GROUND, s="Leptin:\nI'm Full", color='aqua', w=280, h=130, pole=200, size=36),
-    tx('-18%', 420, 420, 72, 'aqua', at=W('eighteen', 0.4)),
-    ch('bo', 1500, GROUND, [[W('twenty-eight'), 340], [W('twenty-eight', 1.0), 435]], [[0, 'excited'], [W('twenty-eight'), 'happy'], [W('voted'), 'excited']]),
-    dict(t='sign', x=1260, y=GROUND, s='Ghrelin:\nFeed Me', color='flamingo', w=280, h=130, pole=200, size=36),
-    tx('+28%', 1500, 330, 72, 'flamingo', at=W('twenty-eight', 0.4)),
-    tx('Hunger +24%', 960, 200, 60, 'lemon', at=W('a quarter')),
-    dict(t='x007_food', kind='cake', x=830, y=420, s=100, motion='float', at=W('sweets')),
-    dict(t='x007_food', kind='crisps', x=960, y=400, s=100, motion='float', at=W('salty')),
-    dict(t='x007_food', kind='donut', x=1090, y=420, s=90, motion='float', at=W('starchy')),
-    dict(t='x007_ballot', x=960, y=700, at=W('bag of crisps'), k=[[W('voted'), 0], [W('voted', 1.0), 1]], s='Crisps', sfx=[[W('voted', 0.9), 'impact', 3]]),
-    corner('tired', lid=0.35),
-    clock(31),
-    cap('Spiegel et al., 2004', at=W('dropped')),
-])
-
-c, W, E = S_('S34')
-scene('S34', [
-    tx("Something Ollie Can't Feel", 960, 140, 64, 'paper', at=c(-0.2)),
-    ch('kiki', walk('S34', 420, leave=c(-2.0), to='L'), GROUND, 280, 'sad'),
-    ch('bo', walk('S34', 1500, leave=c(-2.0), to='R'), GROUND, 435, 'excited'),
-    card(2018, 'US National Institutes of Health', ['20 People, 1 Sleepless Night'], x=480, y=420, w=600, whoSize=40, at=W('In 2018')),
-    dict(t='x007_brain', x=1200, y=520, s=520, at=W("Ollie's brain", -0.3)),
-    corner('tired', lid=0.35),
-    clock(32),
-    cap('Shokri-Kojori et al., 2018', at=W('In 2018')),
-])
-
-c, W, E = S_('S35')
-scene('S35', [
-    tx("Something Ollie Can't Feel", 960, 140, 64, 'paper'),
-    dict(t='x007_brain', x=1200, y=520, s=520, hippo=[[W('important for memory', -0.4), 0], [W('important for memory', 0.6), 0.8]],
-         amyloid=[[W('beta-amyloid'), 0], [W('five percent', 0.8), 1]]),
-    tx('Beta-Amyloid: About +5%', 480, 420, 56, 'grape', at=W('five percent')),
-    tx('Near a Memory Area', 480, 510, 44, 'paper', at=W('important for memory')),
-    corner('tired', lid=0.35),
-    clock(33),
-    cap('Shokri-Kojori et al., 2018', at=W('beta-amyloid')),
-])
-
-c, W, E = S_('S36')
-scene('S36', [
-    dict(t='x007_brain', x=1200, y=520, s=520, hippo=0.8, amyloid=1, opacity=[[0, 1], [W('So does'), 0.6]]),
-    tx("Clumps in Alzheimer's Disease", 960, 140, 58, 'grape', at=c(-1.4), until=W('So does', -0.5)),
-    tx("One All-Nighter Gives You Alzheimer's?", 960, 140, 58, 'paper', at=W('So does')),
-    stamp('Myth', 1200, 860, at=W("That's a myth"), size=110),
-    ch('stella', walk('S36', 420, arrive=W('So does', 0.4), frm='L'), GROUND, 340, [[0, 'thinking'], [W('No.'), 'worried'], [W('small study'), 'neutral']],
-       pose=[[0, None], [W('small study'), 'point'], [W('both ways', 0.6), None]], at=W('Beta-amyloid')),
-    dict(t='chips', x=700, y=440, items=['Small Study', 'Cause Not Clear', 'May Run Both Ways'], vertical=True, gap=110, size=40,
-         on=[[W('small study'), 0], [W('small study', 0.4), 1], [W('cause'), 1], [W('cause', 0.4), 2], [W('both ways', -0.6), 2], [W('both ways', -0.2), 3]]),
-    corner('tired', lid=0.35),
-    clock(33),
-])
-
-c, W, E = S_('S37')
-scene('S37', [
-    tx('How Does Sleep Clean the Brain?', 960, 150, 60, 'paper', at=c(-1.6), until=W('In 2013', -0.6)),
-    card(2013, 'Mice', ['During Sleep'], x=620, y=210, w=460, at=W('In 2013', -0.3)),
-    dict(t='x007_cells', x=620, y=600, w=560, h=330, gap=[[W('opened up'), 0], [W('sixty percent', 0.6), 1]], flow=[[W('flushed'), 0], [W('flushed', 0.6), 1.6]], at=W('famous study')),
-    dict(t='x007_mouse', x=980, y=230, s=110, at=W('in mice')),
-    tx('Gaps +60%', 620, 830, 48, 'lemon', at=W('sixty percent', 0.4)),
-    tx('Waste Out 2x Faster', 620, 900, 48, 'aqua', at=W('twice as fast')),
-    ch('stella', walk('S37', 240, arrive=W('arguing'), frm='L'), GROUND, 300, [[0, 'neutral'], [W('flushed'), 'happy']], at=c(-1.4)),
-    corner('tired', lid=0.35),
-    clock(34),
-    cap('Xie et al., 2013', at=W('In 2013')),
-])
-
-c, W, E = S_('S38')
-TESS38 = walk('S38', 1650, arrive=W('fought over', -0.6), frm='R')
-scene('S38', [
-    card(2013, 'Mice', ['During Sleep'], x=620, y=210, w=460),
-    dict(t='x007_cells', x=620, y=600, w=560, h=330, gap=1, flow=1.6),
-    tx('Gaps +60%', 620, 830, 48, 'lemon'),
-    tx('Waste Out 2x Faster', 620, 900, 48, 'aqua'),
-    dict(t='text', s='VS', x=960, y=600, size=80, color='paper', at=W('in 2024'), enter='stamp'),
-    card(2024, 'Mice, Another Method', ['During Sleep'], x=1200, y=210, w=400, whoSize=34, at=W('in 2024')),
-    dict(t='x007_cells', x=1300, y=600, w=560, h=330, gap=0.25, flow=[[W('opposite'), 0], [W('more slowly'), 0.6]], at=W('measured')),
-    tx('Clearing 30% Slower', 1300, 830, 48, 'flamingo', at=W('thirty percent')),
-    ch('stella', 240, GROUND, 300, [[0, 'happy'], [W('the opposite'), 'confused']]),
-    ch('tess', TESS38, GROUND, 300, [[0, 'confused']], at=TESS38[0][0]),
-    tx('?', 960, 860, 120, 'lemon', at=W('fought over')),
-    clock(34),
-    cap('Miao et al., 2024', at=W('in 2024')),
-])
-
-c, W, E = S_('S39')
-scene('S39', [
-    ollie(walk('S39', 960, arrive=W('remember', 0.6), frm=CX), GROUND, [[0, CH], [W('remember', 0.6), 360]], [[0, 'tired'], [W('one night'), 'worried']], lid=0.35),
-    clock(35, x=[[0, 1650], [W('remember'), 1650], [W('missed', -0.2), 960]], y=[[0, 170], [W('remember'), 170], [W('missed', -0.2), 380]],
-          scale=[[W('remember'), 1], [W('missed', -0.2), 1.35]]),
-    name_tag('Nights Missed: 1', 960, 560, at=W('one night')),
-])
-
-# =====================================================================================
-# 6. The Walls Start Breathing
-# =====================================================================================
-c, W, E = S_('S40')
-scene('S40', [
-    tx('Night Two', 960, 140, 70, 'paper', at=c(-0.2)),
-    dict(t='x007_hourglass', x=440, y=540, s=280, sand=0.97, flow=1, at=W('pressure is huge', -0.2)),
-    tx('Pressure: Huge', 440, 830, 46, 'lemon', at=W('pressure is huge')),
-    dict(t='x007_wheel', x=1440, y=650, r=210, a=[[W('body clock', -0.6), 120], [W('lowest point'), 180]], at=W('body clock', -0.6), enter='fade'),
-    tx('Body Clock: Lowest', 1440, 830, 46, 'aqua', at=W('lowest point')),
-    ollie(940, GROUND, 360, [[0, 'tired'], [W('much harder'), 'tired']], lid=[[0, 0.4], [W('much harder'), 0.6]]),
-    clock([[0, 35], [W('forty hours'), 40]], sfx=[[W('forty hours'), 'tick', 3]]),
-], bg='space')
-
-c, W, E = S_('S41')
-scene('S41', [
-    card(2018, '21 Studies, 760 People', ['A Review of Sleep Loss'], x=760, y=520, w=640, at=c(-0.2)),
-    dict(t='x007_hours', x=860, y=230, w=1120, marker=0, at=W('pattern', -0.8)),
-    tx('A Pattern, Again and Again', 760, 800, 50, 'lemon', at=W('pattern')),
-    corner('tired', lid=0.6),
-    clock(40),
-    cap('Waters et al., 2018', at=W('reviewed')),
-], bg='space')
-
-c, W, E = S_('S42')
-scene('S42', [
-    dict(t='x007_hours', x=860, y=230, w=1120, marker=[[0, 0], [W('Within one'), 24], [W('two days'), 48]], b0=24, b1=[[W('Within one'), 24], [W('two days'), 48]]),
-    *[dict(t='circle', x=x, y=y, r=r, fill='none', stroke='paper', w=4, o=0.6, motion='float', at=W('seem to move', -0.2)) for x, y, r in ((380, 520, 50), (1560, 470, 40), (300, 760, 30))],
-    dict(t='rect', x=1610, y=760, w=90, h=90, rx=10, fill='none', stroke='paper', sw=4, o=0.6, motion='float', at=W('seem to move')),
-    ollie(960, GROUND, 360, [[0, 'tired'], [W('seem to move'), 'confused'], [W('anxious'), 'worried'], [W('outside'), 'confused']], lid=0.55),
-    ch('ollie', [[W('outside', -0.6), 960], [1, 1060]], [[W('outside', -0.6), GROUND], [1, GROUND - 40]], 360, 'neutral', lid=0.55,
-       opacity=[[W('outside', -0.6), 0], [W('outside', 0.4), 0.3]], at=W('outside', -0.6), entrance='none', motion=[[0, 'float']]),
-    dict(t='chips', x=960, y=400, items=['Shapes Move', 'Time Confusing', 'Anxious'], gap=420, size=40,
-         on=[[W('Shapes'), 0], [W('Shapes', 0.4), 1], [W('Time gets'), 1], [W('Time gets', 0.4), 2], [W('anxious'), 2], [W('anxious', 0.4), 3]]),
-    clock([[0, 40], [W('two days'), 48]]),
-    cap('Waters et al., 2018', at=W('Within')),
-], bg='space')
-
-c, W, E = S_('S43')
-scene('S43', [
-    dict(t='x007_hours', x=860, y=230, w=1120, marker=[[0, 48], [W('four days'), 72]], b0=[[0, 24], [W('Between'), 48]], b1=[[0, 48], [W('four days'), 96]]),
-    ollie(960, GROUND, 360, [[0, 'confused'], [W('hallucinations'), 'shocked'], [W('delusions'), 'worried'], [W('sight'), 'scared']], lid=0.55),
-    dict(t='chips', x=520, y=420, items=['Hallucinations', 'Muddled Thinking', 'Delusions'], vertical=True, gap=110, size=40,
-         on=[[W('full hallucinations'), 0], [W('full hallucinations', 0.4), 1], [W('muddled'), 1], [W('muddled', 0.4), 2], [W('delusions'), 2], [W('delusions', 0.4), 3]]),
-    dict(t='x007_sense', kind='eye', x=1360, y=430, s=130, lit=[[W('sight'), 0], [W('sight', 0.2), 1]], at=W('By the third', -0.2)),
-    dict(t='x007_sense', kind='ear', x=1530, y=560, s=130, lit=[[W('sound'), 0], [W('sound', 0.2), 1]], at=W('By the third')),
-    dict(t='x007_sense', kind='hand', x=1360, y=690, s=130, lit=[[W('touch'), 0], [W('touch', 0.2), 1]], at=W('By the third', 0.2)),
-    clock([[0, 48], [W('After about three'), 72]]),
-    cap('Waters et al., 2018', at=W('Between')),
-], bg='space')
-
-c, W, E = S_('S44')
-scene('S44', [
-    dict(t='x007_hours', x=860, y=230, w=1120, marker=[[0, 72], [1, 76]], b0=48, b1=96),
-    dict(t='x007_breathe', x=960, y=540, k=[[W('breathing', -0.6), 0], [W('breathing', 1.0), 1]]),
-    ollie(960, GROUND, 360, [[0, 'worried'], [W('hat'), 'confused'], [W('call his name'), 'scared'], [W('psychosis'), 'tired']], lid=0.5,
-          pose=[[0, None], [W('hat', 0.3), 'armsUp'], [W("isn't there"), None]],
-          wear=[dict(t='x007_hat', at='head', dy=-38, scale=1.15, flicker=[[W('hat', -0.4), 0], [W('hat'), 1], [W('Might hear'), 1], [W('Might hear', 0.6), 0]])]),
-    dict(t='bubble', x=1500, y=470, w=300, h=150, tail=-1, at=W('call his name')),
-    tx('Ollie?', 1500, 470, 52, 'paper', at=W('call his name', 0.2)),
-    tx('A Slide Toward Something Like Psychosis', 960, 990, 46, 'lemon', at=W('gradual slide')),
-    clock(76),
-], bg='space')
-
-# =====================================================================================
-# 7. The Boy Who Stayed Awake
-# =====================================================================================
-c, W, E = S_('S45')
-scene('S45', [
-    ch('reggie', walk('S45', 700, arrive=c(0.4), frm='L'), GROUND, 380, [[0, 'happy'], [W('break the record'), 'excited'], [W('science fair'), 'proud']], hat=False),
-    name_tag('Randy Gardner, 1963', 700, 960, at=W('Randy Gardner')),
-    dict(t='x007_map', x=1380, y=520, s=0.95, pin=[[W('San Diego'), 0], [W('San Diego', 0.6), 1]], at=W('family'), until=W('as a project')),
-    dict(t='x007_board', x=1380, y=560, at=W('science fair', -0.6)),
-    tx('Science Fair Project', 1380, 860, 48, 'lemon', at=W('science fair')),
-    cap('NPR; Ross, 1965', at=W('His name')),
-])
-
-c, W, E = S_('S46')
-BO46 = walk('S46', 380, arrive=W('Bruce'), frm='L')
-TS46 = walk('S46', 1540, arrive=W('Joe Marciano'), frm='R')
-scene('S46', [
-    ch('reggie', 960, GROUND, 380, [[0, 'happy'], [W('keeping him awake'), 'tired']], hat=False, lid=[[0, 0], [W('keeping'), 0.2]]),
-    dict(name_tag('Randy Gardner', 960, 960), until=W('Bruce')),
-    ch('bo', BO46, GROUND, 320, [[0, 'happy'], [W('timing'), 'thinking']], pose=[[0, None], [W('timing'), 'point'], [W('keeping'), None]], at=BO46[0][0]),
-    name_tag('Bruce McAllister', 380, 960, at=W('Bruce', 0.3)),
-    ch('tess', TS46, GROUND, 300, [[0, 'happy'], [W('reporters'), 'excited']], at=TS46[0][0]),
-    name_tag('Joe Marciano', 1540, 960, at=W('Joe Marciano', 0.3)),
-    dict(t='x007_news', x=620, y=330, s='Boy Stays Awake', tilt=-6, seed=1, at=W('reporters'), sfx=[[W('reporters'), 'appear', 3]]),
-    dict(t='x007_news', x=1300, y=300, s='Day 4 and Counting', tilt=5, seed=2, at=W('picked up')),
-    cap('NPR', at=W('Two friends')),
-])
-
-c, W, E = S_('S47')
-ST47 = walk('S47', 1680, arrive=W('William Dement', 0.6), frm='R')
-KK47 = walk('S47', 320, arrive=W('John Ross'), frm='L')
-scene('S47', [
-    dict(t='x007_map', x=1240, y=500, s=0.9, stanford=[[W('Stanford'), 0], [W('Stanford', 0.6), 1]], k=[[W('drove down'), 0], [W('San Diego to watch'), 1]], at=W('Stanford', -0.4), until=W('A Navy', -0.1)),
-    ch('reggie', 760, GROUND, 380, [[0, 'tired'], [W('checked'), 'neutral']], hat=False, lid=0.25),
-    ch('bo', walk('S47', 380, leave=c(-2.0), to='L'), GROUND, 320, 'happy'),
-    ch('tess', walk('S47', 1540, leave=c(-2.0), to='R'), GROUND, 300, 'excited'),
-    ch('stella', ST47, GROUND, 320, [[0, 'excited'], [W('curious'), 'amazed']], at=ST47[0][0]),
-    name_tag('William Dement', 1680, 960, at=W('William Dement', 0.8)),
-    ch('kiki', KK47, GROUND, 310, [[0, 'neutral'], [W("Randy's health"), 'thinking']], at=KK47[0][0]),
-    dict(t='circle', x=320, y=470, r=46, fill='paper', at=W('John Ross', 0.2)),
-    dict(t='rect', x=320, y=470, w=56, h=16, rx=4, fill='red', at=W('John Ross', 0.2)),
-    dict(t='rect', x=320, y=470, w=16, h=56, rx=4, fill='red', at=W('John Ross', 0.2)),
-    name_tag('John Ross, Navy Doctor', 320, 960, at=W('John Ross', 0.3)),
-    cap('NPR; Ross, 1965', at=W('Stanford')),
-])
-
-c, W, E = S_('S48')
-scene('S48', [
-    dict(t='flip', x=1380, y=300, s=260, head='Day', pages=[[0, 'Day 3'], [W('As the days'), 'Day 5'], [W('paranoia'), 'Day 7'], [W('hallucinations'), 'Day 9']], color='flamingo', at=c(-0.2)),
-    ch('reggie', 820, GROUND, 380, [[0, 'sad'], [W('trouble remembering'), 'confused'], [W('mood swings'), 'angry'], [W('concentrating'), 'confused'], [W('paranoia'), 'scared'], [W('hallucinations'), 'shocked']],
-       hat=False, lid=[[0, 0.25], [W('As the days'), 0.4]]),
-    ch('stella', walk('S48', 1680, leave=c(-2.0), to='R'), GROUND, 320, 'amazed'),
-    ch('kiki', 320, GROUND, 310, [[0, 'thinking'], [W('Ross noted'), 'worried']], pose=[[0, None], [W('Ross noted'), 'point'], [W('paranoia'), None]]),
-    name_tag('John Ross', 320, 960),
-    dict(t='chips', x=1380, y=560, items=['Mood Swings', 'Trouble Concentrating', 'Paranoia', 'Hallucinations'], vertical=True, gap=95, size=38,
-         on=[[W('mood swings'), 0], [W('mood swings', 0.3), 1], [W('concentrating'), 1], [W('concentrating', 0.3), 2], [W('paranoia'), 2], [W('paranoia', 0.3), 3], [W('hallucinations'), 3], [W('hallucinations', 0.3), 4]]),
-    tx('Felt Sick, Hard to Remember', 820, 160, 52, 'paper', at=W('felt sick')),
-    cap('Ross, 1965; Gulevich et al., 1966', at=W('Ross noted')),
-])
-
-c, W, E = S_('S49')
-BALL = [[W('basketball', -0.4), 0], [W('basketball', 1.0), 1]]
-scene('S49', [
-    ch('reggie', 960, GROUND, 380, [[0, 'tired'], [W('seemed fine'), 'happy'], [W('basketball'), 'excited']], hat=False, lid=0.4,
-       pose=[[0, None], [W('basketball', -0.6), 'armsUp'], [W('pinball'), None]]),
-    tx('Physically Fine', 960, 160, 64, 'aqua', at=W('seemed fine')),
-    dict(t='x007_hoop', x=1520, y=700, k=BALL, miss=True, at=W('Dement', -0.3), sfx=[[W('basketball', 0.9), 'impact', 3]]),
-    ch('stella', walk('S49', 560, arrive=W('Dement', 0.4), frm='L'), GROUND, 320, [[0, 'happy'], [W('pinball'), 'excited']], at=W('Dement', -0.8)),
-    dict(name_tag('William Dement', 560, 960, at=W('Dement', 0.5))),
-    dict(t='x007_pinball', x=250, y=860, at=W('pinball', -0.3)),
-    cap('Ross, 1965', at=W('Dement')),
-])
-
-c, W, E = S_('S50')
-NUM50 = [('100', 'One hundred'), ('93', 'ninety-three'), ('86', 'eighty-six'), ('79', 'seventy-nine'), ('72', 'seventy-two'), ('65', 'sixty-five')]
-scene('S50', [
-    dict(t='flip', x=430, y=470, s=300, head='1964', pages=[[0, 'Day 11']], color='flamingo', at=c(-0.2)),
-    ch('reggie', 1100, GROUND, 380, [[0, 'tired'], [W('counting test'), 'thinking'], [W('Stop.'), 'confused']], hat=False, lid=0.45),
-    tx('The Counting Test', 960, 140, 64, 'paper', at=W('counting test')),
-    *[tx(n, x, 330, 84, 'lemon' if i else 'paper', at=W(ph)) for i, ((n, ph), x) in enumerate(zip(NUM50, NX))],
-    dict(t='x007_cursor', x=1690, y=330, at=W('Stop.')),
-    stamp('Stop', 1100, 520, at=W('Stop.'), size=100),
-])
-
-c, W, E = S_('S51')
-LIE = W('went to sleep', -0.4)
-scene('S51', [
-    dict(t='flip', x=380, y=360, s=260, head='1964', pages=[[0, 'Jan 8']], color='flamingo', at=c(-0.2)),
-    counter(0, 264, 960, 170, suffix=' Hours', size=96, at=W('two hundred'), secs=2.2),
-    dict(t='x007_pillow', x=760, y=820, s=300, at=W('went to sleep', -1.2)),
-    ch('reggie', [[0, 1100], [LIE, 1100], [LIE + 0.08, 1140]], [[0, GROUND], [LIE, GROUND], [LIE + 0.08, 860]], 380, [[0, 'tired'], [W('went to sleep'), 'asleep']],
-       hat=False, lid=[[0, 0.45]], rot=[[LIE, 0], [LIE + 0.08, -86]], motion=[[0, 'idle'], [LIE, 'still']], entrance='none'),
-    dict(t='x007_zzz', x=720, y=700, on=[[W('went to sleep'), 0], [W('went to sleep', 1.0), 1]], at=W('went to sleep')),
-    dict(t='digital', x=1440, y=420, v=[[W('fourteen'), 0], [W('forty-six', 0.8), 886]], fmt='hm', w=420, label='Slept For', at=W('fourteen', -0.3)),
-    tx('No Major Lasting Differences Found', 960, 980, 46, 'aqua', at=W('no major')),
-    cap('Gulevich et al., 1966', at=W('Tests in the weeks')),
-])
-
-c, W, E = S_('S52')
-scene('S52', [
-    dict(t='x007_trophy', x=760, y=600, s=320, at=c(-0.2)),
-    ch('reggie', walk('S52', 380, arrive=c(0.6), frm='L'), GROUND, 360, [[0, 'proud'], [W('stopped accepting'), 'neutral']], hat=False,
-       pose=[[0, 'armsUp'], [c(2.0), None]], at=c(-1.6)),
-    tx('Record Holder', 760, 820, 48, 'lemon', at=c(0.2)),
-    tx('Same Year: Longer Claims', 1340, 330, 50, 'paper', at=W('Others claimed')),
-    dict(t='sign', x=1100, y=GROUND, s='Closed', color='red', w=260, h=100, pole=180, size=44, at=W('stopped accepting')),
-    tx('Late 1990s: No More Attempts', 1340, 450, 50, 'flamingo', at=W('late 1990s')),
-    tx('Because of the Risk to Health', 1340, 530, 40, 'paper', at=W('risk to health')),
-    cap('NPR; Guinness World Records', at=W('Guinness')),
-])
-
-c, W, E = S_('S53')
-scene('S53', [
-    ch('reggie', 1150, 860, 300, [[0, 'tired'], [W('Nobody can say'), 'thinking'], [W('karmic'), 'happy'], [W('So Randy survived'), 'tired']], hat=True, lid=0.3,
-       entrance='peek', at=W('Decades', -0.2)),
-    dict(t='x007_bed', x=960, y=860, q=[[W('kept going', -0.8), 0], [W('kept going', 0.2), 1]], at=c(-0.2)),
-    tx('Decades Later: Insomnia', 960, 150, 60, 'paper', at=W('insomnia')),
-    tx('Cause Unknown', 420, 600, 48, 'aqua', at=W('Nobody can say')),
-    tx('"Karmic Payback"', 1500, 420, 52, 'lemon', at=W('karmic')),
-    tx('What If He Had Kept Going?', 960, 990, 54, 'flamingo', at=W('What if')),
-    cap('NPR', at=W('Decades')),
-])
-
-# =====================================================================================
-# 8. Can No Sleep Kill You?
-# =====================================================================================
-c, W, E = S_('S54')
-SP = W('disc turned')
-scene('S54', [
-    tx("We Can't Test This on People", 960, 140, 64, 'paper', at=c(-0.2)),
-    card('1980s', 'Chicago: Rats', ['Kept Awake for Weeks'], x=470, y=420, w=500, at=W('In the 1980s')),
-    dict(t='x007_disc', x=1260, y=660, r=260, spin=[[SP, 0], [SP + 0.12, 140]], at=W('small disc')),
-    dict(t='x007_rat', x=[[0, 1260], [SP, 1260], [SP + 0.12, 1180]], y=610, s=150, walk=[[SP, 0], [SP + 0.02, 1], [SP + 0.14, 1], [SP + 0.16, 0.2]], at=W('kept rats')),
-    tx('Turn, or Get Wet', 1260, 900, 46, 'aqua', at=W('walk or get wet')),
-    corner([[0, 'worried']], lid=0.3, at=c(-1.6)),
-    cap('Rechtschaffen and Bergmann, 2002', at=W('In the 1980s')),
-])
-
-c, W, E = S_('S55')
-scene('S55', [
-    dict(t='x007_disc', x=1260, y=660, r=260, spin=[[0, 140], [1, 180]]),
-    dict(t='x007_rat', x=1180, y=610, s=150, walk=0.2, dim=[[0, 0], [W('temperature'), 0.15]]),
-    dict(t='bar', x=200, y=260, w=480, h=36, label='Food Eaten', f=[[W('ate more'), 0.45], [W('ate more', 1.0), 0.8]], val=[[W('ate more', 0.6), 'More']], color='aqua', at=W('ate more', -0.3)),
-    dict(t='bar', x=200, y=400, w=480, h=36, label='Body Weight', f=[[W('lost weight'), 0.7], [W('lost weight', 1.0), 0.42]], val=[[W('lost weight', 0.6), 'Less']], color='flamingo', at=W('but still', -0.2)),
-    icon('flame', 440, 590, [[W('twice'), 90], [W('twice', 0.8), 170]], at=W('burned energy')),
-    tx('Energy Burned: 2x', 440, 720, 44, 'tangerine', at=W('twice')),
-    dict(t='x007_thermo', x=760, y=900, h=260, v=[[W('temperature dropped'), 0.45], [W('temperature dropped', 0.8), 0.25], [W('very hot'), 0.25], [W('fifty degrees'), 0.95]], label='', at=W('temperature', -0.4)),
-    tx('Over 50 °C', 860, 520, 44, 'red', at=W('fifty degrees')),
-    corner('worried', lid=0.3),
-    cap('Rechtschaffen and Bergmann, 2002', at=W('ate more')),
-])
-
-c, W, E = S_('S56')
-ST56 = walk('S56', 380, arrive=W('creepiest', 0.4), frm='L')
-scene('S56', [
-    dict(t='x007_disc', x=1260, y=660, r=260, spin=180),
-    dict(t='x007_rat', x=1180, y=610, s=150, walk=[[0, 0.2], [W('they died'), 0]], dim=[[0, 0.15], [W('they died'), 0.15], [W('close to it'), 1]]),
-    dict(t='x007_days', x=480, y=380, cell=56, a=14, b=[[W('two to three'), 14], [W('three weeks', 0.6), 21]], at=W('Within', -0.4)),
-    tx('About 2 to 3 Weeks', 480, 600, 44, 'paper', at=W('three weeks')),
-    ch('stella', ST56, GROUND, 320, [[0, 'thinking'], [W('never found'), 'confused']], at=ST56[0][0]),
-    dict(t='x007_glass', x=540, y=760, s=130, at=W('never found', -0.2)),
-    tx('Cause of Death: ?', 1260, 300, 56, 'lemon', at=W('clear cause')),
-    tx('Kept Warm', 1100, 940, 40, 'paper', at=W('Keeping the rats')), strike_x(1100, 940, 50, W("didn't save")),
-    tx('Antibiotics', 1420, 940, 40, 'paper', at=W('antibiotics')), strike_x(1420, 940, 50, W('antibiotics', 0.6)),
-    corner('worried', lid=0.3),
-    cap('Rechtschaffen and Bergmann, 2002', at=W('Within')),
-])
-
-c, W, E = S_('S57')
-scene('S57', [
-    card(2020, 'Harvard: Fruit Flies', ['Kept Awake'], x=430, y=290, w=480, at=c(-1.6)),
-    corner('thinking', lid=0.3),
-    dict(t='x007_fly', x=430, y=640, s=170, at=W('fruit flies')),
-    dict(t='x007_survival', x=1200, y=520, w=800, h=360, kT=[[W('started dying'), 0], [W('day twenty', 0.6), 0.5]], kN=[[W('Normal flies'), 0], [W('twice as long'), 1]], at=W('Flies kept awake', -0.3)),
-    tx('No Sleep', 900, 800, 40, 'tangerine', at=W('day twenty')),
-    tx('Normal', 1450, 800, 40, 'aqua', at=W('twice as long')),
-    cap('Vaccaro et al., 2020', at=W('Harvard')),
-])
-
-c, W, E = S_('S58')
-SAVE = W('antioxidants')
-scene('S58', [
-    dict(t='x007_survival', x=1200, y=520, w=800, h=360, kT=0.5, kN=1, save=[[SAVE, 0], [SAVE + 0.08, 1]]),
-    dict(t='x007_fly', x=[[0, 430], [W('It was in the gut', -0.4), 380]], y=[[0, 640], [W('It was in the gut', -0.4), 520]], s=[[0, 170], [W('It was in the gut', -0.4), 300]],
-         sparks=[[W('in the gut'), 0], [W('intestines'), 1], [SAVE, 1], [SAVE + 0.06, 0.1]]),
-    tx('Gut', 380, 800, 52, 'lemon', at=W('in the gut')),
-    tx('Antioxidants', 1200, 140, 56, 'aqua', at=SAVE),
-    dict(t='x007_mouse', x=380, y=900, s=130, sparks=[[W('Mice'), 0], [W('build-up'), 1]], at=W('Mice', -0.3)),
-    tx('Mice Too', 600, 900, 44, 'paper', at=W('build-up')),
-    corner('thinking', lid=0.3),
-    cap('Vaccaro et al., 2020', at=W('gut')),
-])
-
-c, W, E = S_('S59')
-BO59 = walk('S59', 640, arrive=c(0.6), frm='L')
-TS59 = walk('S59', 1300, arrive=c(1.4), frm='R')
-scene('S59', [
-    ch('bo', BO59, GROUND, 330, [[0, 'excited'], [W('this was in flies'), 'confused']], at=BO59[0][0],
-       wear=[dict(t='x007_basket', at='body', dx=110, dy=20, scale=0.7)]),
-    ch('tess', TS59, GROUND, 320, [[0, 'neutral'], [W('Nobody'), 'thinking']], pose=[[0, None], [c(1.6), 'point'], [W('Nobody', 0.8), None]], at=TS59[0][0]),
-    dict(t='sign', x=1560, y=GROUND, s='Stop', color='red', w=200, h=110, pole=200, size=48, at=c(1.6)),
-    tx('Flies and Mice Only', 960, 200, 64, 'lemon', at=W('flies and mice')),
-    tx('Not Shown in Humans', 960, 300, 50, 'paper', at=W('Nobody has shown')),
-])
-
-c, W, E = S_('S60')
-scene('S60', [
-    tx('Fatal Familial Insomnia', 960, 140, 70, 'lemon', at=W('fatal familial')),
-    dict(t='x007_brain', x=1180, y=480, s=540, thal=[[W('thalamus'), 0], [W('thalamus', 0.8), 1]], at=c(-1.6)),
-    corner('worried', lid=0.3, at=c(-1.4)),
-    tx('Thalamus', 1180, 780, 48, 'tangerine', at=W('thalamus', 0.3)),
-    tx('Rare, Inherited', 460, 380, 50, 'paper', at=W('rare inherited')),
-    tx('Usually Starts Around 40', 460, 470, 46, 'paper', at=W('age forty')),
-    dict(t='x007_moons', x=960, y=900, n=5, gap=200, on=[[W('First it gets'), 0], [W('hard to sleep'), 1], [W('Then harder'), 2], [W('Then harder', 0.6), 3], [W('the person'), 4], [W('at all'), 5]]),
-    cap('MSD Manual; Cortelli', at=W('fatal')),
-])
-
-c, W, E = S_('S61')
-scene('S61', [
-    tx('Fatal Familial Insomnia', 960, 140, 70, 'lemon'),
-    dict(t='x007_brain', x=1180, y=480, s=540, thal=1, front=[[W('many ways'), 0], [W('many ways', 0.6), 0.8]], hippo=[[W('many ways', 0.3), 0], [W('many ways', 0.9), 0.8]],
-         amy=[[W('many ways', 0.5), 0], [W('many ways', 1.1), 0.7]], bell=0.6),
-    stamp('No Treatment', 460, 380, at=W('no treatment'), size=72),
-    tx('Under 1 Year to About 6 Years', 460, 520, 44, 'paper', at=W('anywhere')),
-    tx('Damages the Brain in Many Ways', 960, 860, 50, 'tangerine', at=W('many ways')),
-    tx('Sleep Loss Alone? Not Proven', 960, 950, 46, 'aqua', at=W('alone')),
-    corner('worried', lid=0.3),
-    cap('MSD Manual', at=W('no treatment')),
-])
-
-c, W, E = S_('S62')
-scene('S62', [
-    tx('How Long Could a Human Last?', 960, 150, 64, 'paper', at=c(-0.2)),
-    clock(264, x=960, y=420, q=[[W("we don't know"), 0], [W("we don't know", 0.5), 1]], scale=1.3, at=c(-1.6)),
-    ollie(walk('S62', 960, arrive=c(1.2), frm=CX), GROUND, [[0, CH], [c(1.2), 340]], [[0, 'thinking'], [W("we don't know"), 'confused']]),
-    tx('No Ethical Way to Find Out', 960, 990, 50, 'lemon', at=W('no ethical')),
-])
-
-# =====================================================================================
-# 9. The Slow Version
-# =====================================================================================
-c, W, E = S_('S63')
-scene('S63', [
-    dict(counter(264, 264, 960, 300, suffix=' Hours', size=80, at=c(-0.2), secs=0.1), until=W('But here')),
-    ollie(960, GROUND, 380, [[0, 'neutral'], [W('promised'), 'happy']], pose=[[0, None], [W('promised'), 'point']]),
-    tx('The Part I Promised You', 960, 160, 70, 'lemon', at=W('promised')),
-])
-
-c, W, E = S_('S64')
-GX = [330, 690, 1050, 1410]
-SIGNS = [('8 Hours', 'eight hours', 'aqua'), ('6 Hours', 'One got six', 'lemon'), ('4 Hours', 'One got four', 'tangerine'), ('3 Nights Awake', 'stayed awake', 'flamingo')]
-scene('S64', [
-    card(2003, 'Pennsylvania: 48 Adults', ['2 Weeks'], x=960, y=190, w=600, at=c(-1.6)),
-    corner([[0, 'happy'], [W('stayed awake'), 'worried']], at=0),
-    *[dict(t='sign', x=x, y=720, s=s, color=col, w=300 if len(s) < 10 else 340, h=90, pole=150, size=38, at=W(ph)) for x, (s, ph, col) in zip(GX, SIGNS)],
-    *[dict(t='x007_crowd', x=[[W(ph, -0.8), x + (-900 if x < 960 else 900)], [W(ph, 0.4), x]], y=GROUND, n=3, gap=70, color=col, at=W(ph, -0.8),
-           dim=[[0, 0], [W('stayed awake', 1.0), 0], [W('stayed awake', 2.0), 3 if i == 3 else 0]]) for i, (x, (s, ph, col)) in enumerate(zip(GX, SIGNS))],
-    cap('Van Dongen et al., 2003', at=W('In 2003')),
-])
-
-c, W, E = S_('S65')
-scene('S65', [
-    dict(t='x007_lapses', x=900, y=540, w=900, h=420, at=c(-1.6), k=[[c(0), 0], [W('as bad as'), 1]], hi='6h', level=[[W('two full nights'), 0], [W('two full nights', 1.0), 1]]),
-    tx('6 Hours a Night, 2 Weeks', 900, 120, 60, 'lemon', at=c(-1.2)),
-    corner([[0, 'worried']], lid=0.3),
-    tx('As Bad As 2 Nights With No Sleep', 900, 960, 50, 'flamingo', at=W('two full nights')),
-    cap('Van Dongen et al., 2003', at=c(0.4)),
-])
-
-c, W, E = S_('S66')
-scene('S66', [
-    tx("Here's the Scary Part", 960, 130, 64, 'flamingo', at=c(-0.2)),
-    dict(t='x007_trap', x=960, y=560, w=1000, h=420, kFelt=[[W('Their sleepiness'), 0], [W('barely changed', 0.6), 1]], kScore=[[W('Their scores'), 0], [W('worse', 0.6), 1]],
-         gap=[[W("didn't notice"), 0], [W("didn't notice", 1.0), 1]], at=c(-1.4)),
-    corner([[0, 'worried']], lid=0.3),
-    cap('Van Dongen et al., 2003', at=W('six-hour')),
-])
-
-c, W, E = S_('S67')
-scene('S67', [
-    tx("That's the Trap", 960, 130, 76, 'lemon', at=c(-0.2)),
-    ollie(walk('S67', 960, arrive=c(0.3), frm='R'), GROUND, [[0, 360], [1, 420]], [[0, 'happy']], lid=0.5, pose=[[0, None], [W('used to feeling'), 'wave'], [W('Your brain'), None]]),
-    tx('You Get Used to Feeling Tired', 480, 450, 46, 'aqua', at=W('used to feeling')),
-    tx("Your Brain Doesn't Get Used to Being Tired", 1440, 450, 46, 'flamingo', at=W("brain doesn't"), w=700),
-])
-
-c, W, E = S_('S68')
-SN = W('cold', -1.5)
-scene('S68', [
-    tx("It's Not Just Your Brain", 960, 130, 64, 'paper', at=c(-1.4)),
-    corner('neutral', lid=0.4),
-    dict(t='x007_sugar', x=520, y=520, w=640, h=320, k=[[W('six nights'), 0], [W('forty percent', 0.6), 1]], at=W('young men', -0.6)),
-    tx('40% Longer to Recover', 520, 800, 46, 'tangerine', at=W('forty percent')),
-    dict(t='x007_crowd', x=1380, y=470, n=8, cols=8, gap=72, color='aqua', sneeze=[[SN, 0], [SN + 0.05, 1]], at=W('people who slept', -0.3)),
-    tx('Slept 7+ Hours', 1380, 520, 36, 'aqua', at=W('people who slept')),
-    dict(t='x007_crowd', x=1380, y=720, n=8, cols=8, gap=72, color='tangerine', sneeze=[[SN, 0], [SN + 0.05, 4.2]], at=W('less than six', -0.3)),
-    tx('Under 6 Hours', 1380, 770, 36, 'tangerine', at=W('less than six')),
-    tx('Over 4x More Colds', 1380, 880, 50, 'lemon', at=W('four times')),
-    cap('Spiegel et al., 1999; Prather et al., 2015', at=W('young men')),
-])
-
-c, W, E = S_('S69')
-SF = W('spring forward')
-scene('S69', [
-    dict(t='x007_dial', x=430, y=500, r=150, h=[[0, 2], [SF, 2], [SF + 0.04, 3]], at=c(-0.2), sfx=[[SF, 'tick', 4]]),
-    tx('Clocks Spring Forward', 430, 720, 46, 'paper', at=SF),
-    dict(t='x007_week', x=1250, y=760, k=[[W('hospitals'), 0], [W('twenty-five', -0.2), 1]], hi=[[W('Monday', -0.2), 0], [W('Monday', 0.7), 1]], flat=[[W('total for the week'), 0], [W("didn't change"), 1]], at=W('hospitals', -0.3)),
-    tx('Monday: +25% Heart Attacks', 1250, 380, 50, 'red', at=W('twenty-five')),
-    tx('Same Total for the Week', 1250, 900, 44, 'lemon', at=W("didn't change")),
-    tx('One Hour', 960, 150, 70, 'flamingo', at=W('One hour', k=0)),
-    cap('Sandhu et al., 2014 (Michigan)', at=W('Michigan')),
-    corner('worried', lid=0.4),
-])
-
-c, W, E = S_('S70')
-scene('S70', [
-    tx('Adults Need at Least 7 Hours', 960, 150, 64, 'aqua', at=W('seven hours')),
-    dict(t='x007_crowd', x=960, y=700, n=10, gap=120, s=1.4, dim=[[W('three in ten'), 0], [W('three in ten', 1.2), 3]], at=W('Health experts')),
-    tx('2024: About 3 in 10 US Adults Got Less', 960, 900, 50, 'lemon', at=W('three in ten')),
-    cap('CDC NCHS Data Brief 559 (2024 data)', at=W('In 2024')),
-])
-
-# =====================================================================================
-# 10. Sleep Is Maintenance
-# =====================================================================================
-c, W, E = S_('S71')
-RC = ['Thinks Like He Is Drunk', 'Brain Naps in Pieces', 'Emotions Lose Their Brakes', 'Appetite Goes Wild', 'Reality Bends', 'In Animals: Fatal']
-RW = ['drunk', 'napping in pieces', 'lose their brakes', 'appetite', 'reality itself', 'in animals']
-scene('S71', [
-    ollie(480, GROUND, 360, [[0, 'tired'], [W('drunk'), 'confused'], [W('napping'), 'tired'], [W('brakes'), 'angry'], [W('appetite'), 'excited'], [W('reality'), 'scared'], [W('in animals'), 'worried']],
-          lid=[[0, 0.35], [W('reality'), 0.55]]),
-    dict(t='chips', x=1180, y=270, items=RC, vertical=True, gap=100, size=40,
-         on=[[0, 0]] + [kv for i, ph in enumerate(RW) for kv in ([W(ph), i], [W(ph, 0.4), i + 1])]),
-    clock([[0, 0], [W('drunk'), 19], [W('napping'), 24], [W('brakes'), 30], [W('appetite'), 31], [W('reality'), 72]]),
-])
-
-c, W, E = S_('S72')
-UP = W('bounced back', -0.6)
-scene('S72', [
-    dict(t='x007_wheel', x=960, y=680, r=330, a=[[0, -100], [UP, -30]]),
-    dict(t='x007_pillow', x=760, y=820, s=300, until=UP + 0.1),
-    ch('reggie', [[0, 1140], [UP, 1140], [UP + 0.06, 1100]], [[0, 860], [UP, 860], [UP + 0.06, GROUND]], 380, [[0, 'asleep'], [UP, 'happy']], hat=False,
-       rot=[[0, -86], [UP, -86], [UP + 0.06, 0]], pose=[[0, None], [UP + 0.07, 'armsUp'], [W('The men'), None]], motion=[[0, 'still'], [UP + 0.07, 'cheer'], [UP + 0.2, 'idle']], entrance='none'),
-    dict(t='x007_zzz', x=720, y=700, on=[[0, 1], [UP, 0]]),
-    tx('Good News', 960, 140, 70, 'aqua', at=c(-0.2)),
-    tx('Randy Bounced Back', 960, 230, 50, 'paper', at=W('bounced back')),
-    tx('Blood Sugar Recovered Too', 1440, 450, 46, 'lemon', at=W('recovered')),
-    tx('A Few Bad Nights: Repairable', 960, 990, 50, 'aqua', at=W('repair')),
-    cap('Ross, 1965; Spiegel et al., 1999', at=W('recovered')),
-])
-
-c, W, E = S_('S73')
-DOWN = W('go to bed', -0.2)
-scene('S73', [
-    dict(t='x007_hourglass', x=1400, y=520, s=260, sand=0.97,
-         flip=[[W('maintenance'), 0], [W('maintenance', 1.2), 1]], flow=[[0, 1], [W('maintenance'), 1], [W('maintenance', 0.2), 0], [W('maintenance', 1.3), 0], [W('maintenance', 1.8), 1]], at=c(-0.2)),
-    tx("Sleep Isn't Wasted Time", 960, 140, 64, 'paper', at=c(0)),
-    tx('Maintenance', 1400, 820, 56, 'lemon', at=W('maintenance')),
-    dict(t='x007_pillow', x=420, y=830, s=280, at=W('So, Ollie')),
-    ollie([[0, 760], [DOWN, 760], [DOWN + 0.1, 760]], [[0, GROUND], [DOWN, GROUND], [DOWN + 0.1, 860]], 360, [[0, 'tired'], [W('So, Ollie'), 'happy'], [DOWN, 'asleep']],
-          lid=0.5, rot=[[DOWN, 0], [DOWN + 0.1, -86]], motion=[[0, 'idle'], [DOWN, 'still']], entrance='none'),
-    dict(t='x007_blanket', x=620, y=850, w=420, k=[[DOWN + 0.1, 0], [DOWN + 0.2, 1]], at=DOWN + 0.08),
-    clock([[0, 72], [DOWN, 72], [DOWN + 0.1, 0]], x=[[0, 1650], [DOWN + 0.1, 1650], [1, 2300]]),
-])
-
-# =====================================================================================
-# 11. Outro
-# =====================================================================================
-c, W, E = S_('S74')
-scene('S74', [
-    dict(t='x007_pillow', x=420, y=830, s=280),
-    ollie(760, 860, 360, 'asleep', rot=-86, motion=[[0, 'still']], entrance='none'),
-    dict(t='x007_blanket', x=620, y=850, w=420, k=1),
-    dict(t='x007_zzz', x=380, y=700),
-    dict(t='x007_phone', x=1380, y=520, s=320, dim=[[W('go to sleep'), 0], [W('go to sleep', 0.8), 1]], at=c(-0.2)),
-    dict(t='text', s='Watching at 2 AM?', x=1380, y=160, size=60, color='paper', at=c(0)),
-    tx('Go to Sleep', 1380, 820, 64, 'lemon', at=W('go to sleep')),
-])
-
-c, W, E = S_('S75')
-CAST = [('stella', 1040, 'happy'), ('bo', 1250, 'excited'), ('reggie', 1460, 'happy'), ('kiki', 1660, 'happy'), ('tess', 1840, 'excited')]
-scene('S75', [
-    dict(t='x007_pillow', x=420, y=830, s=280),
-    ollie(760, 860, 360, 'asleep', rot=-86, motion=[[0, 'still']], entrance='none'),
-    dict(t='x007_blanket', x=620, y=850, w=420, k=1),
-    dict(t='x007_zzz', x=380, y=700),
-    dict(t='rect', x=1380, y=380, w=620, h=340, rx=24, fill='grid', stroke='paper', at=c(-0.2)),
-    dict(t='x007_worm', x=1380, y=380, at=W('parasites')),
-    tx('Next: Mind-Control Parasites', 1380, 140, 56, 'lemon', at=W('next time')),
-    dict(t='circle', x=520, y=330, r=110, fill='grid', stroke='lemon', w=6, at=W('Subscribe', -0.3)),
-    tx('Subscribe', 520, 330, 40, 'lemon', at=W('Subscribe')),
-    dict(t='ring', x=520, y=330, r=126, n=22, secs=0.8, color='lemon', pulse=[[W('Subscribe'), 0], [W('Subscribe', 0.6), 1], [1, 0.4]], at=W('Subscribe')),
-    *[ch(w, walk('S75', x, arrive=W('Subscribe', 0.2 * i), frm='R'), GROUND, 220, [[0, e], [W('keep asking'), 'excited']],
-         pose=[[0, None], [W('keep asking', 0.1 * i), 'wave']], at=W('Subscribe', -1.6 + 0.2 * i)) for i, (w, x, e) in enumerate(CAST)],
-    tx('Keep Asking the Big Questions', 960, 1000, 50, 'lemon', at=W('keep asking')),
-])
-
-
-
-def _monotonic(v):
-    """Keyframe times must rise strictly (Remotion's interpolate): nudge ties forward by 1e-4."""
-    if isinstance(v, list) and v and all(isinstance(k, list) and len(k) == 2 and isinstance(k[0], (int, float)) and not isinstance(k[0], bool) for k in v):
-        last = None
-        for k in v:
-            if last is not None and k[0] <= last:
-                k[0] = round(last + 1e-4, 5)
-            last = k[0]
-    elif isinstance(v, list):
-        for x in v: _monotonic(x)
-    elif isinstance(v, dict):
-        for x in v.values(): _monotonic(x)
-
-
-def _hold_carried(scenes):
-    """A prop that carries over into the next scene (same type, same words, same place) keeps its look:
-    some shared props (signs) grow in from their own clock, which restarts in the new scene, so the
-    new scene's copy gets at=-1 (already grown). Only inside a chapter; cast and text are left alone."""
-    chap = {p['scene']: p['chapter'] for p in SK.TIMING['paragraphs']}
-    first = lambda v: v[0][1] if isinstance(v, list) and v and isinstance(v[0], list) else v
-    last = lambda v: v[-1][1] if isinstance(v, list) and v and isinstance(v[0], list) else v
-    key = lambda e, f: (e['t'], str(e.get('who', e.get('k', e.get('s', '')))), round(f(e.get('x', 960)) or 0), round(f(e.get('y', 540)) or 0))
-    skip = {'char', 'text', 'icon', 'badge', 'counter', 'cap'}
+def wsec(sid, phrase, occ=0):
+    """Seconds after the scene's speech start at which `phrase` is spoken (by its place in the sentence)."""
+    w = sk.WIN[sid]; base = (w['frm'] + w['speech']) / FPS
     n = 0
-    for a, b in zip(scenes, scenes[1:]):
-        if chap.get(a['id']) != chap.get(b['id']):
-            continue
-        live = [key(e, last) for e in a['els'] if e.get('until', 1) >= 1]
-        for e in b['els']:
-            if e['t'] in skip or e.get('at', 0) > 0.01:
-                continue
-            k = key(e, first)
-            if k in live:
-                live.remove(k)
-                e['at'] = -1
-                n += 1
-    return n
+    for s in _para(sid)['sentences']:
+        txt = s['text'].lower(); ph = phrase.lower(); i = txt.find(ph)
+        while i >= 0:
+            if n == occ:
+                return s['start'] + (s['end'] - s['start']) * (i / max(1, len(txt))) - base
+            n += 1; i = txt.find(ph, i + 1)
+    raise KeyError(f'{sid}: "{phrase}" (#{occ}) not in the narration')
 
 
-out = finish()
-_monotonic(out)
-print('carried props held:', _hold_carried(out))
-json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scenes.json'), 'w'), indent=1)
+def A(sid):
+    """a = A('S01'); a('phrase', d) = scene fraction when the phrase is spoken (+ d seconds); a(2.0) = 2 s in."""
+    c = cue(sid)
+    w = sk.WIN[sid]; base = (w['frm'] + w['speech']) / FPS
+    last = _para(sid)['sentences'][-1]['end'] - base
+
+    def a(phrase=0.0, d=0.0, occ=0):
+        if isinstance(phrase, (int, float)): return c(phrase + d)
+        return c(wsec(sid, phrase, occ) + d)
+    a.end = c(last)
+    a.sec = secs(sid)
+    return a
+
+
+# ---------------------------------------------------------------- helpers
+OUT = dict(floor=False)     # every place brings its own ground
+G = 960                     # where the cast stands
+
+
+def X(name, x, y, **k): return dict(t='x007_' + name, x=x, y=y, enter=k.pop('enter', 'fade'), **k)
+def place(name, *items, **k):
+    """A full-frame place; items: the furniture to draw (none given = the place's usual furniture, '-' = none)."""
+    if items: k['items'] = [i for i in items if i != '-']
+    return X(name, 960, 540, ident='place-' + name, enter='iris', **k)
+def small(s, x, y, at=0, size=42, color='paper', **k): return tx(s, x, y, size, color, at=at, **k)
+def head(s, at=0, color='lemon', size=64, y=120, **k):
+    """Heading, kept clear of the chapter label on the left and the Awake Clock on the right."""
+    return tx(s, k.pop('x', 960), y, min(size, int(905 / (0.53 * max(map(len, s.split('\n')))))), color, at=at, **k)
+def ramp(p, q, v0=0, v1=1): return [[p, v0], [q, v1]]
+def awake(v, **k): return X('awake', k.pop('x', 1640), k.pop('y', 180), v=v, ident='awake', **k)
+def ollie(x, expr, **k): return ch('ollie', x, k.pop('y', G), k.pop('h', 320), expr, **k)
+def sleeper(who, x, y, h=300, **k): return ch(who, x, y, h, 'asleep', rot=-86, pose='hug', motion=[[0, 'still']], entrance='none', **k)
+def food(kind, x, y, s=100, **k): return X('food', x, y, kind=kind, s=s, **k)
+
+
+# ================================================================ 1. Eleven Days Awake
+a = A('S01')
+scene('S01', [
+    place('boyroom', 'window', 'pennant', 'radio', day=ramp(0, a.end, 0.75, 0.15)),
+    head('San Diego, Winter of 1963', a('winter of', -0.1), until=a('He wants to', -0.1)), head('Stay Awake Longer Than Anyone!', a('He wants to')),
+    ch('reggie', 960, G, 340, [[0, 'happy'], [a('has an idea'), 'thinking'], [a('He wants to'), 'excited']], pose=[[0, None], [a('has an idea', -0.3), 'chin'], [a('longer than'), 'armsUp']], entrance='none'),
+    icon('bulb', 960, 480, 150, at=a('has an idea'), until=a('He wants to', 0.2), sfx=[[a('has an idea'), 'reveal', 2]]),
+    X('trophy', 960, 500, s=150, at=a('longer than', -0.1), sfx=[[a('longer than'), 'glide_up', 3]]),
+], **OUT)
+a = A('S02')
+NUM = [('100', 'one hundred'), ('93', 'Ninety-three'), ('86', 'Eighty-six'), ('79', 'Seventy-nine'), ('72', 'Seventy-two'), ('65', 'Sixty-five')]
+scene('S02', [
+    place('boyroom', 'radio', day=ramp(0, a('very simple', 0.4), 0.15, 0)),
+    head('11 Days Later: a Simple Test', a('Eleven days', -0.1), until=a('taking away', -0.3)), head('Keep Taking Away 7', a('taking away', -0.1)),
+    ch('reggie', 1150, G, 340, [[0, 'tired'], [a('Seventy-nine'), 'thinking'], [a('Sixty-five'), 'tired']], pose=[[0, None], [a('Ninety-three'), 'chin']], lid=0.4),
+    ch('stella', 640, G, 300, [[0, 'happy'], [a('Start at'), 'neutral']], pose=[[0, None], [a('Start at'), 'point']], at=a(0.6)),
+    *[tx(n, 300 + i * 232, 370 + (i % 2) * 40, 110, 'lemon' if i % 2 else 'paper', at=a(p, 0.0, 0), sfx=[[a(p), 'tick', 2]]) for i, (n, p) in enumerate(NUM)],
+], **OUT)
+a = A('S03')
+scene('S03', [
+    place('boyroom', 'radio', day=0),
+    *[tx(n, 300 + i * 232, [[0, 370 + (i % 2) * 40], [a('he just stops', 0.3 + 0.12 * i), 370 + (i % 2) * 40], [a('he just stops', 1.7 + 0.12 * i), 290 + (i % 2) * 40]], 110, 'lemon' if i % 2 else 'paper', until=a('Not because', 0.1 * i)) for i, (n, p) in enumerate(NUM)],
+    head('He Just Stops', a('he just stops'), until=a('Because he', -0.1)), head('He Forgot What He Was Doing!', a('Because he'), 'flamingo'),
+    ch('reggie', 1150, G, 340, [[0, 'tired'], [a('he just stops'), 'confused'], [a('Not because'), 'neutral'], [a('Because he'), 'shocked']], pose=[[0, None], [a('Because he'), 'shrug']], lid=0.4),
+    ch('stella', 640, G, 300, [[0, 'neutral'], [a('he just stops'), 'worried'], [a('Because he'), 'shocked']]),
+    *[tx('?', 1150 + dx, y, z, 'lemon', at=a('Because he', 0.25 * i + 0.3)) for i, (dx, y, z) in enumerate(((-190, 560, 110), (0, 480, 160), (190, 560, 110)))],
+], **OUT)
+a = A('S04')
+RL = a('real disease', -0.6)
+scene('S04', [
+    place('oldlab', 'clock', until=RL + 0.1), place('head', '-', at=RL),
+    ch('reggie', 480, G, 320, [[0, 'happy']], until=a('But when', 0.5)), head('He Survived', a('He survived'), 'aqua', until=a('But when', -0.1)),
+    X('disc', 960, 760, r=260, spin=ramp(a('kept rats', -0.4), RL, 0, 150), at=a('kept rats', -0.7), until=RL),
+    X('rat', 960, 705, s=210, walk=[[a('kept rats', -0.7), 1], [a("the rats didn't", 0.4), 1], [a("the rats didn't", 1.0), 0]], dim=ramp(a("the rats didn't"), a("the rats didn't", 1.4)), at=a('kept rats', -0.7), until=RL),
+    head("The Rats Didn't", a("the rats didn't"), 'flamingo', until=RL),
+    X('brain', 960, 500, s=560, thal=ramp(a('slowly lose'), a('slowly lose', 1.4)), at=RL + 0.02, sfx=[[a('slowly lose'), 'glide_down', 2]]),
+    head('A Disease That Takes Sleep Away', a('slowly lose', -0.2), until=a('It has no', -0.1)), head('No Cure', a('no cure', -0.2), 'flamingo', 84),
+], **OUT)
+a = A('S05')
+scene('S05', [
+    place('street', day=ramp(0, a('hour by hour'), 0, 0.12)),
+    head('What Happens If You Stop Sleeping?', a('what really happens', -0.1), until=a('And stay', -0.1)),
+    head('The Scariest Part?', a('the scariest', -0.1), until=a('It might be', -0.1)), head('You, on 6 Hours a Night!', a('It might be'), 'flamingo', 76),
+    dict(t='clock', x=960, y=470, r=140, speed=2.4, color='lemon', at=a('hour by hour', -0.4), until=a('the scariest', 0.2)),
+    X('crowd', 960, 1015, n=7, gap=125, s=1.8, dim=ramp(a('on six hours', -0.2), a.end, 0, 7), at=a('It might be you', -0.5), sfx=[[a('It might be you'), 'impact', 3]]),
+    ollie(960, [[0, 'happy'], [a("Let's find"), 'excited'], [a('the scariest'), 'worried'], [a('It might be'), 'shocked']], until=a('It might be you', -0.2)),
+], **OUT)
+
+# ================================================================ 2. Meet the Volunteer
+a = A('S06')
+scene('S06', [
+    place('flat', 'window', 'plant', 'poster', 'rug', day=1),
+    head('Meet Ollie!', a('Meet Ollie', -0.1), size=88, until=a('never sleep again', -0.4)), head('Never Sleeping Again', a('never sleep again', -0.2), until=a('Now, Ollie', -0.1)),
+    head('Ollie Is a Cartoon', a('Now, Ollie', 0.1), 'paper', until=a('Please', -0.1)), head('Do Not Be Ollie!', a('do not be', -0.4), 'flamingo', 84),
+    ollie(960, [[0, 'happy'], [a('never sleep again'), 'proud'], [a('Now, Ollie'), 'happy'], [a('do not be'), 'shocked']], h=400, pose=[[0, 'wave'], [a('has very bravely'), 'hips'], [a('do not be', -0.3), 'shrug']], at=a('Meet Ollie', -0.3)),
+    icon('cross', 960, 420, 150, at=a('do not be', 0.2), sfx=[[a('do not be'), 'impact', 2]]),
+], **OUT)
+a = A('S07')
+scene('S07', [
+    place('flat', 'window', 'plant', 'bed', day=1),
+    awake([[0, 0], [a('It starts'), 0], [a('experiments'), 7], [a.end, 9]], x=[[a('Awake Clock', -0.4), 960], [a('It starts', -0.2), 960], [a('It starts', 1.0), 1640]], y=[[a('Awake Clock', -0.4), 470], [a('It starts', -0.2), 470], [a('It starts', 1.0), 180]], at=a('Awake Clock', -0.4), sfx=[[a('Awake Clock'), 'reveal', 3]]),
+    ollie(760, [[0, 'excited'], [a('It starts'), 'happy'], [a('Everybody'), 'neutral'], [a('real people'), 'amazed']], pose=[[0, None], [a('Awake Clock', -0.2), 'point'], [a('It starts'), None]]),
+    head('The Awake Clock', a('Awake Clock', 0.2), until=a('Everybody', -0.1)), head('Rough Times, Real Order', a('so the times', -0.2), 'paper'), badge(960, 210, at=a('are rough')),
+], **OUT)
+a = A('S08')
+scene('S08', [
+    place('head'),
+    awake(9),
+    X('hourglass', 960, 560, s=430, sand=[[a('is pressure'), 0], [a('The more sand', 1.2), 0.85], [a('And only sleep'), 0.9]], flow=[[a('piles up', -0.4), 0], [a('piles up'), 1], [a('And only sleep'), 1], [a('And only sleep', 0.3), 0], [a('hourglass over', 0.6), 0], [a('hourglass over', 1.0), 1]], flip=ramp(a('hourglass over', -0.7), a('hourglass over', 0.6)), at=a('is pressure', -0.3), sfx=[[a('hourglass over', -0.5), 'stretch', 3]]),
+    head('Force 1: Pressure', a('is pressure', -0.2), until=a('called adenosine', -0.2)), head('Adenosine Piles Up', a('called adenosine'), until=a('The more sand', -0.1)), head('More Sand, Sleepier', a('The more sand'), until=a('And only sleep', -0.1)), head('Only Sleep Turns It Over', a('And only sleep'), 'aqua'),
+    ollie(400, [[0, 'neutral'], [a('is pressure'), 'worried'], [a('sleepier you'), 'tired'], [a('hourglass over'), 'happy']], h=300),
+    ch('bo', 1500, G, 290, [[0, 'happy'], [a('burns energy'), 'excited'], [a('The more sand'), 'thinking']], at=a('While you', -0.2)),
+], **OUT)
+a = A('S09')
+CF = a('Caffeine just', -0.3)
+scene('S09', [
+    place('head'),
+    awake(9),
+    ollie(400, [[0, 'happy'], [a('gives you energy'), 'excited'], [a("It doesn't"), 'shocked'], [a("can't feel"), 'happy']], h=300, wear=[dict(t='x007_food', kind='mug', at='body', dx=95, dy=-5, scale=0.55)]),
+    head('Coffee Gives You Energy?', a('coffee', -0.2), 'paper', until=CF), dict(badge(960, 210, at=a("It doesn't"), s='myth'), until=CF),
+    food('mug', 1060, 520, 260, at=a('coffee', -0.2), until=CF), icon('cross', 1060, 520, 230, at=a("It doesn't"), until=CF, sfx=[[a("It doesn't"), 'impact', 2]]),
+    head('It Just Blocks the Sand', a('just blocks', -0.1), until=a('So the sand', -0.1)), head("Still Piling Up. You Can't Feel It!", a('still piling', -0.2), 'flamingo', size=56),
+    X('sockets', 1060, 640, s=1, cap=ramp(a('just blocks', -0.2), a('would land')), plug=ramp(a('would land', -0.2), a("can't feel")), scale=1.35, at=CF + 0.01),
+    small('Caffeine', 1060, 830, a('just blocks'), 44, 'tangerine', until=a('still piling', -0.1)), small('Sand', 1060, 390, a('still piling', 0.3), 44, 'lemon'),
+], **OUT)
+a = A('S10')
+scene('S10', [
+    place('street', mx=1300, day=[[0, 0.9], [a('once a day'), 0.9], [a("doesn't care", 0.4), 0], [a('When morning'), 0], [a('a little', 0.2), 0.95]]),
+    awake([[0, 9], [a('once a day'), 14], [a('When morning'), 23], [a('a little'), 25]]),
+    ollie(960, [[0, 'happy'], [a("doesn't care"), 'tired'], [a('When morning'), 'tired'], [a('wakes you'), 'happy']], lid=[[a("doesn't care"), 0], [a("doesn't care", 0.6), 0.4], [a('wakes you'), 0.4], [a('wakes you', 0.5), 0]]),
+    head('Force 2: Your Body Clock', a('second force', -0.1), size=60, until=a("doesn't care", -0.2)), head("It Doesn't Care You Skipped Bed", a("doesn't care"), 'paper', size=56, until=a('When morning', -0.1)), head('A Little Push, Every Morning', a('it wakes you', -0.2), size=60),
+], **OUT)
+a = A('S11')
+scene('S11', [
+    place('lab', '-'),
+    awake([[0, 25], [a('So the', 0.4), 25], [a('Together', 0.2), 0]]),
+    X('chart', 840, 500, w=920, h=390, show='pressure', k=ramp(a(0.0), a('only goes up', 0.7)), at=a(-0.2)),
+    X('chart', 840, 500, w=920, h=390, show='clock', nobg=True, k=ramp(a('And the clock'), a('and down', 0.8)), at=a('And the clock', -0.1)),
+    head('Pressure: Only Up', a('only goes up', -0.4), 'lemon', until=a('And the clock', -0.1)), head('Clock: Up and Down', a('And the clock', 0.1), 'aqua', until=a('Together', -0.1)), head("Start the Clock!", a("Let's start", -0.2), size=80),
+    ollie(1560, [[0, 'neutral'], [a('Together'), 'thinking'], [a('Ready'), 'excited']], pose=[[0, None], [a("Let's start", -0.2), 'armsUp']]),
+], **OUT)
+
+# ================================================================ 3. Drunk Without a Drink
+a = A('S12')
+MN = a("it's midnight")
+scene('S12', [
+    place('flat', 'window', 'plant', 'lamp', 'rug', day=[[0, 0.75], [a('lovely'), 1], [a('normal day'), 0.9], [MN, 0]]),
+    awake([[0, 0], [a('wakes up', 0.4), 0], [MN, 17], [a("One o'clock"), 18], [a("Two o'clock"), 19]]),
+    ollie([[0, 760], [MN, 760], [a("Two o'clock"), 960]], [[0, 'happy'], [a('lovely'), 'excited'], [a("One o'clock"), 'neutral'], [a('a bit tired'), 'tired'], [a('feels fine'), 'happy']], pose=[[0, 'wave'], [a('lovely'), None], [a('feels fine', -0.2), 'hips']], lid=[[a('a bit tired', -0.3), 0], [a('a bit tired', 0.2), 0.35]]),
+    *[tx(s, 1080, 420, 120, 'lemon', at=a(p), until=u, sfx=[[a(p), 'tick', 3]]) for s, p, u in (('7:00', 'at seven', a('lovely', 0.2)), ('Midnight', "it's midnight", a("One o'clock", -0.05)), ('1:00', "One o'clock", a("Two o'clock", -0.05)), ('2:00', "Two o'clock", a('nineteen hours', -0.2)))],
+    head('Awake for About 19 Hours', a('nineteen hours', -0.6), size=60, until=a('feels fine', -0.3)), head('"I Feel Fine!"', a('feels fine', -0.1), size=80),
+], **OUT)
+a = A('S13')
+scene('S13', [
+    place('flat', 'window', 'plant', 'lamp', 'rug', day=0),
+    awake(19),
+    ollie(960, [[0, 'happy'], [a('not fine'), 'shocked']], h=[[0, 320], [a('not fine', 0.4), 400]], lid=0.35, rot=[[0, 0], [a('not fine', 0.2), -7], [a('not fine', 0.8), 7], [1, -4]]),
+    head('Ollie Is Not Fine!', a('not fine', -0.3), 'flamingo', size=92, sfx=[[a('not fine'), 'impact', 3]]),
+], **OUT)
+a = A('S14')
+AL = a('Another time', -0.1)
+scene('S14', [
+    place('lab', 'window', 'bench', hx=960),
+    head('Australia, 2000', a('In the year', -0.1), until=a('One night', -0.1)), head('Night 1: No Sleep', a('One night'), 'aqua', until=AL), head('Night 2: Alcohol', AL, 'tangerine', until=a('they compared', -0.1)), head('Same People. Same Tests.', a('they compared')),
+    *[ch(w, x, 745, 270, [[0, 'happy'], [a('awake', 0.2), 'tired'], [AL, 'happy'], [a('they compared'), 'thinking']], lid=[[a('awake'), 0], [a('awake', 0.6), 0.45], [AL, 0.45], [AL + 0.03, 0]], rot=[[AL, 0], [a('alcohol', 0.4), 9], [a('alcohol', 1.4), -9], [a('they compared'), 0]], entrance='none') for w, x in (('bo', 700), ('kiki', 960), ('tess', 1220))],
+    *[food('glass', x, 700, 90, at=a('alcohol', -0.5 + 0.2 * i), until=a('they compared', 0.1)) for i, x in enumerate((830, 1090, 1350))],
+    cap('Williamson & Feyer (2000)', a('researchers')),
+], **OUT)
+a = A('S15')
+scene('S15', [
+    place('lab', '-'),
+    X('gauge', 960, 640, r=300, v=[[a('eighteen hours', -0.2), 0], [a('few drinks', 0.6), 0.05]], at=a(-0.2), ident='gauge', sfx=[[a('few drinks'), 'reveal', 2]]),
+    head('About 18 Hours Awake...', a('about eighteen', -0.2), until=a('just as bad', -0.2)), head('...as Bad as After a Few Drinks!', a('just as bad'), 'flamingo', until=a('As bad as someone', -0.1)), head('The Legal Limit in Most of Europe', a('legal limit', -0.4), size=60),
+    ollie(380, [[0, 'happy'], [a('just as bad'), 'shocked'], [a('legal limit'), 'worried']], h=300, lid=0.3), ch('stella', 1540, G, 300, [[0, 'neutral'], [a('just as bad'), 'amazed'], [a('legal limit'), 'worried']], at=a('about eighteen')),
+], **OUT)
+a = A('S16')
+LP = [[0, 0], [a('people reacted'), 0], [a('people reacted', 0.15), 1], [a('half as fast', 0.8), 1], [a('half as fast', 1.0), 0], [a('stayed up'), 0], [a('stayed up', 0.15), 1], [a.end, 1]]
+scene('S16', [
+    place('lab', 'window'),
+    head('Reactions: Half as Fast!', a('half as fast', -0.5), 'flamingo', 72),
+    X('buzzer', 700, 900, light=LP, press=[[a('people reacted', 0.4), 0], [a('people reacted', 0.6), 1], [a('people reacted', 0.9), 0], [a('stayed up', 0.4), 0], [a('stayed up', 0.6), 1], [a('stayed up', 0.9), 0]], scale=1.3, at=a(-0.2), sfx=[[a('people reacted', 0.5), 'zap', 3]]),
+    X('buzzer', 1220, 900, light=LP, press=[[a('people reacted', 1.4), 0], [a('people reacted', 1.8), 1], [a('people reacted', 2.2), 0], [a('stayed up', 1.7), 0], [a('stayed up', 2.1), 1], [a('stayed up', 2.5), 0]], scale=1.3, at=a(-0.1)),
+    ch('stella', 400, G, 320, [[0, 'happy'], [a('people reacted', 0.4), 'excited']], pose=[[0, None], [a('people reacted', 0.3), 'point'], [a('half as fast', 0.6), None], [a('stayed up', 0.3), 'point']]), ollie(1540, [[0, 'tired'], [a('people reacted', 1.6), 'confused'], [a('worse it got'), 'tired']], lid=0.6, pose=[[0, None], [a('people reacted', 1.3), 'pointL'], [a('people reacted', 2.4), None], [a('stayed up', 1.6), 'pointL']]),
+    small('Slept', 400, 560, a('people reacted', -0.4), 50, 'aqua'), small('Awake', 1540, 560, a('people reacted', -0.4), 50, 'tangerine'),
+], **OUT)
+a = A('S17')
+CAR = [[0, 640], [a('driven home'), 760], [a('In some ways'), 900], [a.end, 1060]]
+scene('S17', [
+    place('motorway', dist=ramp(0, 1, 0, 5200)),
+    head('Late Night. Then the Drive Home.', a('stayed up very', -0.2), 'paper', size=60, until=a('In some ways', -0.1)), head("Like You'd Been Drinking", a('like you', -0.2), 'flamingo', 72, until=a('Without', -0.1)), head('Without a Single Drink!', a('Without'), size=76),
+    ollie(CAR, [[0, 'tired'], [a('In some ways'), 'worried'], [a('Without'), 'tired']], y=852, h=250, lid=[[0, 0.5], [a('driven home'), 0.7], [a('In some ways'), 0.2], [1, 0.8]], entrance='none'),
+    X('car', CAR, [[0, 860], [a('In some ways'), 860], [a('drinking', 0.2), 885], [a('Without'), 840], [1, 868]], s=1.7, roll=ramp(0, 1, 0, 5200), color='tangerine', sfx=[[a('driven home'), 'move', 3]]),
+], **OUT)
+
+# ================================================================ 4. Your Brain Naps Without You
+a = A('S18')
+scene('S18', [
+    place('flat', 'window', 'plant', 'rug', day=[[0, 0.25], [a('for a whole day'), 0.8], [a.end, 0.95]]),
+    awake([[0, 22], [a('day two'), 24]]),
+    head('Day 2, 7:00', a('Seven in', -0.1), until=a('And now', -0.1)), head('Parts of the Brain Fall Asleep!', a('Parts of'), 'flamingo', size=58),
+    ollie(620, [[0, 'tired'], [a('And now'), 'worried'], [a('Parts of'), 'shocked'], [a('while Ollie'), 'tired']], lid=0.45),
+    X('brain', 1250, 540, s=600, dots=1, off=ramp(a('fall asleep'), a('while Ollie', 0.8), 0, 0.5), at=a('really strange', -0.2), sfx=[[a('fall asleep'), 'glide_down', 2]]),
+], **OUT)
+a = A('S19')
+scene('S19', [
+    place('lab', 'bench', hx=640),
+    X('rat', [[0, 520], [a('moving around'), 760], [a('But inside'), 640]], 690, s=250, walk=[[0, 1], [a('But inside'), 1], [a('But inside', 0.5), 0.1]], at=a('watched single', -0.6)),
+    head('Rats Kept Awake, 2011', a('In 2011', -0.1), until=a('The rats looked', -0.1)), head('Eyes Open, Moving Around', a('Eyes open'), 'aqua', until=a('But inside', -0.1)), head('Tiny Naps, Inside!', a('Like tiny naps', -0.3), 'lemon', 80),
+    X('brain', 1370, 520, s=560, dots=1, off=[[a('But inside'), 0], [a('switching off'), 0.55]], at=a('single brain', -0.2), sfx=[[a('switching off'), 'tick', 2]]),
+    cap('Vyazovskiy et al., Nature (2011)', a('In 2011')),
+], **OUT)
+a = A('S20')
+scene('S20', [
+    place('lab', 'bench', hx=640),
+    X('rat', 640, 690, s=250, walk=0.1, reach=[[a('miss the treat', -0.7), 0], [a('miss the treat', -0.2), 1], [a('miss the treat', 0.4), 0], [a('reaching for', -0.1), 0], [a('reaching for', 0.4), 1], [a('reaching for', 1.0), 0]]),
+    food('donut', [[a('And when it did'), 960], [a('miss the treat', -0.2), 960], [a('miss the treat', 0.4), 1030]], 680, 125, at=a('And when it did', -0.2), sfx=[[a('miss the treat'), 'jump', 3]]),
+    X('brain', 1370, 520, s=560, dots=1, off=[[0, 0.55], [a('more often', 0.5), 0.85]]),
+    head('More Tiny Naps, Every Hour', a('the more often', -0.2), until=a('And when it did', -0.1)), head('Missed It!', a('miss the treat', 0.2), 'flamingo', 88),
+], **OUT)
+a = A('S21')
+DR = a('For a tired', -0.3)
+scene('S21', [
+    place('lab', '-', until=DR + 0.12), place('motorway', at=DR, dist=ramp(DR, 1, 0, 2600)),
+    head('The Same Thing in People', a('very similar', -0.2), until=a('answered more', -0.2)), head('Slower and Weaker Answers', a('answered more'), 'flamingo', until=DR), head('Even Seeing Takes Longer!', a('even seeing', -0.1), 'flamingo'),
+    X('brain', 960, 560, s=640, dots=1, waves=ramp(a('answered more'), a('more weakly')), off=ramp(a('sleepier', -0.2), a('more weakly', 0.4), 0, 0.5), at=a('A few years', 0.2), until=DR),
+    ch('kiki', 360, G, 300, [[0, 'happy'], [a('sleepier'), 'tired']], lid=0.3, until=DR, at=a('in people', -0.4)),
+    ch('tess', 1480, 905, 230, [[0, 'happy'], [a('even seeing'), 'shocked']], at=a('someone step', -0.2)),
+    X('cone', 760, 790, L=560, fill=ramp(a('even seeing'), a.end), at=a('even seeing', -0.3)),
+    ollie(560, [[0, 'tired'], [a('takes longer'), 'shocked']], y=852, h=250, lid=0.5, at=DR + 0.02, entrance='none'),
+    X('car', 560, 860, s=1.7, roll=ramp(DR, 1, 0, 2600), color='tangerine', at=DR + 0.02),
+], **OUT)
+a = A('S22')
+MS = a('your brain is', -0.2)
+scene('S22', [
+    place('motorway', dist=ramp(0, 1, 2600, 8600)),
+    head('A Microsleep', a('a microsleep', -0.2), size=80, until=MS), head('Brain: Gone', MS, 'flamingo', 88, until=a('Sometimes', -0.1)), head('Eyes Wide Open!', a('wide open', -0.5), size=80, until=a("don't even", -0.1)), head("You Don't Even Notice", a("don't even"), 'paper', 72),
+    ollie(960, [[0, 'tired'], [MS, 'neutral'], [a('Sometimes'), 'amazed']], y=852, h=250, lid=[[0, 0.4], [MS, 0.9], [a('Sometimes'), 0.9], [a('wide open'), 0]], entrance='none'),
+    X('car', 960, [[0, 860], [MS, 860], [a('wide open'), 885], [1, 870]], s=1.7, roll=ramp(0, 1, 2600, 8600), color='tangerine'),
+    X('zzz', 1080, 500, on=[[MS, 0], [MS + 0.03, 1], [a("don't even"), 1], [a("don't even", 0.6), 0]], at=MS),
+], **OUT)
+a = A('S23')
+D3 = a('in three seconds', -0.2)
+scene('S23', [
+    place('motorway', dist=[[0, 8600], [D3, 10100], [a('football pitch', 0.6), 13800], [1, 15100]]),
+    head('A Few Seconds? Harmless!', a('sounds harmless', -0.6), 'paper', until=a('Until', -0.1)), head('3 Seconds = Almost a Football Pitch', D3, size=60, until=a('With nobody', -0.1)), head('With Nobody Driving!', a('With nobody'), 'flamingo', 80), badge(1560, 210, at=a('football', 0.3)),
+    X('pitch', 940, 440, w=1080, h=260, k=ramp(D3, a('football pitch', 0.7)), at=a('At that speed', -0.2), sfx=[[D3, 'fast', 3]]),
+    ollie([[0, 960], [D3, 520], [a('football pitch', 0.6), 1400], [1, 1440]], [[0, 'happy'], [a('Until'), 'asleep']], y=852, h=250, entrance='none'),
+    X('car', [[0, 960], [D3, 520], [a('football pitch', 0.6), 1400], [1, 1440]], 860, s=1.7, roll=[[0, 8600], [D3, 9660], [a('football pitch', 0.6), 14240], [1, 15580]], color='tangerine'),
+], **OUT)
+a = A('S24')
+ES = a('Their estimate', -0.2)
+scene('S24', [
+    place('motorway', dist=ramp(0, 1, 15100, 18100)),
+    head('Drivers on Camera, Before a Crash', a("drivers' faces", -0.4), 'paper', size=60, until=ES), head('Nearly 1 in 10 Crashes: Sleepy', a('one in ten', -0.4), 'flamingo', 66, until=a('Many times', -0.1)), head('Far More Than Officially Counted!', a('Many times'), size=60),
+    ch('reggie', 1040, 862, 260, [[0, 'neutral'], [a("drivers' faces"), 'tired'], [a('real crashes'), 'asleep']], lid=0.5, until=ES, entrance='none', at=0), X('car', 1040, 860, s=1.7, roll=ramp(0, 1, 0, 3000), color='cobalt', until=ES, at=0),
+    X('viewfinder', 1040, 700, w=760, h=560, at=a('studied videos', -0.2), until=ES, sfx=[[a('studied videos'), 'card', 2]]),
+    X('cars100', 960, 520, gap=72, hot=ramp(a('one in ten', -0.2), a('sleepy driver'), 0, 9.5), out=ramp(a('official numbers', -0.5), a('official numbers', 0.4), 0, 2), at=ES + 0.02),
+    small('Officially Counted: 1 or 2', 960, 800, a('official numbers', -0.2), 46),
+    cap('AAA Foundation (2018)', a('In 2018')),
+], **OUT)
+a = A('S25')
+scene('S25', [
+    place('flat', 'window', 'plant', 'rug', day=[[0, 0.95], [1, 1]], at=0),
+    awake([[0, 24], [a('something odd'), 28]]),
+    ollie(960, [[0, 'tired'], [a('feels better'), 'excited'], [a('Did he'), 'proud']], h=360, lid=[[0, 0.45], [a('feels better'), 0]], pose=[[0, None], [a('feels better', -0.1), 'armsUp'], [a('Did he'), 'hips']]),
+    head('Ollie Feels Better!', a('feels better', -0.3), 'aqua', size=76, until=a('Did he', -0.1)), head('Did He Beat It?', a('Did he'), size=80),
+], **OUT)
+a = A('S26')
+scene('S26', [
+    place('flat', '-', day=1),
+    awake(28),
+    X('chart', 860, 500, w=900, h=370, k=ramp(a('body clock', -0.6), a('second wind')), felt=ramp(a('giving him'), a('second wind', 0.8)), dash=ramp(a('But the sand'), a('piling up', 0.8)), at=a('body clock', -0.8)),
+    head('Nope!', a('Nope', -0.05), 'flamingo', 110, until=a('body clock', -0.9)), head('A Second Wind', a('second wind', -0.3), 'aqua', until=a('But the sand', -0.1)), head('The Sand Is Still Piling Up!', a('But the sand'), size=60),
+    ollie(1580, [[0, 'proud'], [a('Nope'), 'shocked'], [a('second wind'), 'happy'], [a('But the sand'), 'worried']], h=300),
+], **OUT)
+
+# ================================================================ 5. The Alarm Without Brakes
+a = A('S27')
+scene('S27', [
+    place('flat', 'window', 'plant', 'desk', dx=1240, day=1),
+    awake(30),
+    head('Day 2, Afternoon', a('Day two', -0.1), until=a('and tiny things', -0.1)), head('Very, Very Annoying', a('very, very', -0.1), 'flamingo', size=76),
+    X('laptop', 1240, 726, s=420, spin=1),
+    ollie(760, [[0, 'tired'], [a('and tiny things'), 'worried'], [a('very, very'), 'angry']], lid=0.25, pose=[[0, None], [a('very, very'), 'hips'], [a('on purpose', -0.3), 'armsUp']]),
+    small('Loading...', 1240, 385, a('This page', -0.2), 60, 'lemon'),
+], **OUT)
+a = A('S28')
+scene('S28', [
+    place('head'),
+    X('brain', 1060, 540, s=720, amy=ramp(a('size of an almond', -0.4), a('size of an almond', 0.4)), front=ramp(a('front of your brain'), a('front of your brain', 0.8)), link=ramp(a('under control', -0.4), a('under control', 0.6), -1, 1), at=a(0.1), sfx=[[a('size of an almond'), 'appear', 3], [a('under control'), 'reveal', 2]]),
+    head('The Amygdala: Your Alarm', a('the amygdala', -0.1), 'flamingo', until=a('Normally', -0.1)), head('The Front: a Calm Manager', a('front of your brain'), 'aqua'),
+    ollie(330, [[0, 'neutral'], [a('the amygdala'), 'amazed'], [a('calm manager'), 'happy']], pose=[[0, None], [a('the amygdala'), 'point'], [a('Normally'), None]]),
+], **OUT)
+a = A('S29')
+scene('S29', [
+    place('lab', '-'),
+    head('Awake for a Day and a Half', a('kept people awake', -0.2), until=a('showed them', -0.1)), head('Then: Upsetting Pictures', a('showed them'), 'paper', until=a('their alarm went', -0.2)), head('A Much, Much Stronger Alarm!', a('their alarm went'), 'flamingo', until=a('And the line', -0.1)), head('The Line to the Manager: Weak', a('And the line'), size=62),
+    X('scan', 470, 560, on=ramp(a('showed them', -0.4), a('showed them')), at=a('In 2007', -0.2)), ch('kiki', 470, 632, 170, [[0, 'tired'], [a('upsetting'), 'worried'], [a('their alarm went'), 'scared']], lid=0.3, entrance='none', at=a('kept people awake', -0.2)),
+    X('brain', 1250, 540, s=700, amy=1, front=1, bell=ramp(a('their alarm went'), a('much more strongly', 0.4), 0.8, 1.7), ring=ramp(a('their alarm went'), a('much more strongly')), link=ramp(a('And the line'), a('gone weak', 0.5), 1, 0.1), at=a('compared with', -0.3), sfx=[[a('their alarm went'), 'zap', 3], [a('gone weak'), 'glide_down', 3]]),
+    cap('Yoo et al., Current Biology (2007)', a('In 2007')),
+], **OUT)
+a = A('S30')
+scene('S30', [
+    place('head', warm=ramp(0, a('got louder', 0.5))),
+    head('The Alarm Got Louder', a('alarm got', -0.2), 'flamingo', size=72, until=a('And the manager', -0.1)), head("The Manager Isn't Picking Up!", a('stopped picking', -0.4)),
+    X('brain', 520, 480, s=520, amy=1, front=ramp(a('And the manager'), a('stopped picking'), 1, 0.15), bell=ramp(0, a('got louder'), 1.4, 2.0), ring=1, link=0.05),
+    X('desk', 1380, 770, ring=ramp(a('And the manager', 0.2), a('stopped picking')), scale=1.25, at=a('alarm got', 0.2), sfx=[[a('stopped picking'), 'tick', 3]]),
+    ch('stella', 960, G, 290, [[0, 'worried'], [a('stopped picking'), 'shocked']], at=a('And the manager', -0.2)),
+], **OUT)
+a = A('S31')
+scene('S31', [
+    place('flat', 'window', 'kitchen', 'rug', day=1),
+    awake(31),
+    ollie(760, [[0, 'neutral'], [a('hungry'), 'excited'], [a('And not for'), 'confused']], pose=[[0, None], [a('Very hungry'), 'wide'], [a('And not for', 0.2), 'shrug']]),
+    head('Very Hungry!', a('Very hungry', -0.1), size=84, until=a('And not for', -0.1)), head('Not for Salad', a('And not for'), 'flamingo', size=80),
+    food('cake', 1100, 560, 160, at=a('Ollie is hungry')), food('crisps', 1290, 420, 160, at=a('Very hungry')), food('salad', 1090, 340, 150, at=a('not for salad', -0.3)), icon('cross', 1090, 340, 130, at=a('salad', 0.2), sfx=[[a('salad', 0.2), 'impact', 2]]),
+], **OUT)
+a = A('S32')
+scene('S32', [
+    place('flat', 'kitchen', 'rug', day=1),
+    head('2 Hunger Messengers', a('two messengers', -0.2), until=a('In one study', -0.1)), head('2 Nights, Only 4 Hours of Sleep', a('four hours', -0.6), 'paper', size=60),
+    ch('tess', 560, G, 320, [[0, 'happy'], [a("I'm full"), 'proud']], pose=[[0, None], [a("I'm full", -0.2), 'hips']], at=0), ch('bo', 1240, G, 320, [[0, 'happy'], [a('feed me'), 'excited']], pose=[[0, None], [a('feed me', -0.2), 'armsUp']], at=a('The other one', -0.3)),
+    dict(t='sign', x=640, y=540, w=360, h=130, s="I'm Full!", color='aqua', at=a("I'm full", -0.2), sfx=[[a("I'm full"), 'appear', 2]]), dict(t='sign', x=1150, y=540, w=360, h=130, s='Feed Me!', color='tangerine', at=a('feed me', -0.2), sfx=[[a('feed me'), 'jump', 2]]),
+    cap('Spiegel et al. (2004)', a('In one study')),
+], **OUT)
+a = A('S33')
+QT = a('got quieter', -0.2)
+scene('S33', [
+    place('flat', 'kitchen', 'rug', day=1),
+    dict(t='sign', x=640, y=540, w=360, h=130, s="I'm Full!", color='aqua', scale=[[0, 1], [QT, 1], [a('got quieter', 0.8), 0.62]], until=a('And what', 0.1)), dict(t='sign', x=1150, y=540, w=360, h=130, s='Feed Me!', color='tangerine', scale=[[0, 1], [a('got louder', -0.2), 1], [a('got louder', 0.6), 1.35]], until=a('And what', 0.1)),
+    ch('tess', 560, G, [[0, 320], [QT, 320], [a('got quieter', 0.8), 210]], [[0, 'proud'], [QT, 'sad']]), ch('bo', 1240, G, [[0, 320], [a('got louder', -0.2), 320], [a('got louder', 0.6), 390]], [[0, 'happy'], [a('got louder', -0.2), 'excited']], pose=[[0, None], [a('got louder', -0.2), 'armsUp']], until=a('So if your', 0.1)),
+    head('What Did They Want Most?', a('And what', -0.1), until=a('Sweets', -0.1)), head('Sweets, Salty Snacks and Bread!', a('Sweets'), size=62, until=a("don't blame", -0.2)), head('Blame the Messengers!', a('Blame the', -0.1), 'lemon', 80),
+    food('donut', 740, 450, 150, at=a('Sweets')), food('cake', 900, 330, 150, at=a('Sweets', 0.2)), food('crisps', 1060, 450, 160, at=a('salty')),
+    ollie(960, [[0, 'happy'], [a("don't blame"), 'worried'], [a('Blame the'), 'happy']], at=a('So if your'), entrance='peek'),
+], **OUT)
+a = A('S34')
+scene('S34', [
+    place('lab', '-'),
+    awake(31),
+    head("Something Ollie Can't Feel", a('something else', -0.2), 'paper', size=60, until=a('In 2018', -0.1)), head('One Normal Night. One Without Sleep.', a('after a normal'), size=52, until=a('And after just', -0.1)), head('A Sticky Protein Went Up', a('a sticky', -0.2), 'flamingo', size=62),
+    X('scan', 470, 560, on=ramp(a('scientists scanned', -0.4), a('scientists scanned')), at=a('In 2018', -0.4)), ch('bo', 470, 630, 170, [[0, 'happy'], [a('with no sleep'), 'tired']], entrance='none', at=a('scientists scanned', -0.3)),
+    X('brain', 1200, 590, s=600, at=a('scientists scanned', 0.2)), X('clump', 1190, 560, w=460, n=22, k=[[a('after a normal'), 0], [a('and again'), 0.35], [a('a sticky'), 0.35], [a('by a little', 0.4), 0.6]], at=a('after a normal', -0.2)),
+    cap('Shokri-Kojori et al., PNAS (2018)', a('In 2018')),
+], **OUT)
+a = A('S35')
+scene('S35', [
+    place('head'),
+    X('clump', 1060, 530, w=780, n=34, k=[[0, 0.3], [a('clumps together', 0.8), 1]], sfx=[[a('clumps together'), 'stretch', 2]]),
+    head("It Clumps Together in Alzheimer's", a('clumps together', -0.3), size=60, until=a('So does one', -0.1)), head("1 All-Nighter = Alzheimer's?", a('So does one'), 'paper', until=a('No!', -0.1)), head('No!', a('No!'), 'flamingo', 110, until=a('It was a small', -0.1)), head('A Small Study. Nobody Knows Yet.', a('It was a small'), 'paper', size=60),
+    badge(960, 220, at=a("a myth", -0.2), s='myth'),
+    ch('stella', 380, G, 300, [[0, 'thinking'], [a('So does one'), 'worried'], [a('No!'), 'happy'], [a('nobody knows'), 'confused']], pose=[[0, None], [a('nobody knows'), 'shrug']], at=a(0.1)),
+], **OUT)
+a = A('S36')
+scene('S36', [
+    place('head'),
+    head('Does Sleep Wash Your Brain?', a('does sleep', -0.1), until=a('In 2013', -0.1)), head('2013: Yes, Twice as Fast!', a('famous study', -0.2), 'aqua', until=a('But in 2024', -0.1)), head('2024: No, the Opposite!', a('another team', -0.2), 'tangerine', until=a('So sleep and', -0.1)), head('Linked. But How?', a('be linked', -0.4), size=76),
+    X('cells', 520, 450, w=700, h=400, gap=ramp(a('While they slept'), a('rinsed out', 0.4)), flow=ramp(a('While they slept', 0.4), a('twice as fast'), 0.2, 1.8), at=0, sfx=[[a('rinsed out'), 'glide_up', 2]]),
+    X('cells', 1400, 450, w=700, h=400, gap=0.3, flow=ramp(a('found the opposite', -0.4), a('found the opposite', 0.6), 0.9, 0.25), at=a('But in 2024', -0.2)),
+    small('2013: Mice Asleep', 520, 215, a('In 2013'), 44, 'aqua'), small('2024: Another Method', 1400, 215, a('But in 2024'), 44, 'tangerine'),
+    ch('tess', 640, G, 260, [[0, 'happy'], [a('still arguing'), 'angry']], at=a('still arguing', -1.2), entrance='peek'), ch('reggie', 1280, G, 260, [[0, 'happy'], [a('still arguing'), 'angry']], at=a('still arguing', -0.9), entrance='peek'),
+    cap('Xie et al. (2013); Miao et al. (2024)', a('In 2013')),
+], **OUT)
+a = A('S37')
+scene('S37', [
+    place('flat', 'window', 'plant', 'lamp', 'rug', day=[[0, 0.9], [1, 0.5]]),
+    awake([[0, 32], [1, 34]]),
+    ollie(960, [[0, 'tired'], [a('only one night'), 'shocked']], h=360, lid=0.4, at=a(0.2)),
+    head('So Far: Only 1 Night Missed!', a('only one', -0.6), size=62),
+], **OUT)
+
+# ================================================================ 6. The Walls Start Breathing
+a = A('S38')
+scene('S38', [
+    place('flat', 'window', 'plant', 'lamp', 'rug', day=0, lamp=0.7),
+    awake([[0, 36], [a('forty hours'), 40]], q=0),
+    head('Night 2', a('Night two', -0.1), size=92, until=a('The pressure', -0.1)), head('Huge Pressure. Lowest Clock.', a('The pressure'), 'flamingo', size=60),
+    ollie(760, [[0, 'tired'], [a('much harder'), 'worried'], [a('lowest point'), 'tired']], h=340, lid=[[0, 0.5], [a('lowest point'), 0.95]]),
+    X('hourglass', 1180, 560, s=360, sand=ramp(a('The pressure', -0.2), a('is huge', 0.4), 0.7, 0.97), flow=1, at=a('The pressure', -0.4)),
+], **OUT)
+a = A('S39')
+scene('S39', [
+    place('lab', '-'),
+    X('papers', 960, 490, n=21, cols=7, k=ramp(a('went through', -0.3), a('twenty-one', 1.0)), hi=ramp(a('the same pattern', -0.2), a.end), at=a('went through', -0.3), sfx=[[a('twenty-one'), 'card', 2], [a('the same pattern'), 'reveal', 2]]),
+    head('21 Studies', a('twenty-one', -0.2), size=84, until=a('And they kept', -0.1)), head('The Same Pattern, Again and Again', a('the same pattern', -0.2), size=62),
+    ch('kiki', 300, G, 290, [[0, 'thinking'], [a('the same pattern'), 'amazed']], at=a(0.1)), cap('Waters et al. (2018)', a('In 2018')),
+], **OUT)
+a = A('S40')
+scene('S40', [
+    place('flat', 'window', 'lamp', 'rug', day=0, lamp=0.7, breathe=ramp(a('Shapes seem'), a('Time feels'), 0, 0.35)),
+    awake([[0, 40], [1, 46]]),
+    X('warps', 840, 470, k=ramp(a('Shapes seem', -0.3), a('to move', 0.5)), at=a('small things', -0.2), until=a('Time feels', 0.1)),
+    dict(t='clock', x=1240, y=520, r=130, speed=5, color='grape', at=a('Time feels', -0.1), until=a('And some people', 0.2)),
+    head('Shapes Move', a('Shapes seem'), 'aqua', size=76, until=a('Time feels', -0.1)), head('Time Feels Strange', a('Time feels'), size=72, until=a('And some people', -0.1)), head('Watching Yourself From Outside', a('watching themselves', -0.4), 'flamingo', size=56),
+    ollie(700, [[0, 'tired'], [a('Shapes seem'), 'confused'], [a('watching themselves'), 'scared']], lid=0.35),
+    ch('ollie', [[a('watching themselves', -0.3), 700], [a('outside'), 1240]], [[a('watching themselves', -0.3), 960], [a('outside'), 820]], 320, 'neutral', opacity=0.45, at=a('watching themselves', -0.3), ident='ghost', entrance='none', motion='float'),
+], **OUT)
+a = A('S41')
+scene('S41', [
+    place('flat', 'lamp', 'rug', day=0, lamp=0.7, breathe=0.35),
+    awake([[0, 46], [a('after two days'), 48], [a('after about three'), 72]]),
+    *[X('sense', x, 440, kind=kd, s=190, lit=ramp(a(p), a(p, 0.3)), at=a('start to', -0.3 + 0.15 * i), sfx=[[a(p), 'appear', 2]]) for i, (kd, x, p) in enumerate((('eye', 460, 'to see'), ('ear', 800, 'hear and'), ('hand', 1140, 'feel things')))],
+    head("Things That Aren't There", a("feel things", 0.1), 'flamingo', until=a('And after about', -0.1)), head("Beliefs That Aren't True", a('believe things', -0.1), 'flamingo', until=a('But to them', -0.1)), head('It Feels Completely Real', a('But to them')),
+    ollie(800, [[0, 'tired'], [a('to see'), 'scared'], [a('believe things'), 'confused'], [a('But to them'), 'worried']], h=300, lid=0.3),
+], **OUT)
+a = A('S42')
+BR = a('walls are breathing', -0.6)
+scene('S42', [
+    place('flat', 'window', 'lamp', 'rug', day=0, lamp=0.7, breathe=[[0, 0.35], [BR, 0.35], [a('are breathing', 0.4), 1]]),
+    awake(72),
+    ollie(960, [[0, 'tired'], [a('feel a hat'), 'confused'], [a('call his name'), 'scared'], [BR, 'shocked']], h=380, lid=0.25, wear=[dict(t='x007_hat', at='head', dy=-38, scale=1.15, flicker=[[a('feel a hat', -0.2), 0], [a('feel a hat', 0.3), 1], [a('He might hear'), 1], [a('He might hear', 0.6), 0]])]),
+    head("A Hat That Isn't There", a('feel a hat', -0.2), until=a('He might hear', -0.1)), head('A Voice in an Empty Room', a('call his name', -0.4), 'aqua', until=a('And he might be', -0.1)), head('The Walls Are Breathing!', BR, 'flamingo', size=70, sfx=[[BR, 'fear', 4]]),
+    *[dict(t='text', s='Ollie...', x=x, y=y, size=z, color='paper', opacity=0.75, at=a('call his name', d), until=a('And he might be'), enter='fade', motion='drift') for x, y, z, d in ((1420, 480, 70, 0), (460, 720, 56, 0.6), (1500, 700, 48, 1.1))],
+], **OUT)
+
+# ================================================================ 7. The Boy Who Stayed Awake
+a = A('S43')
+scene('S43', [
+    place('fair'),
+    ch('reggie', 720, G, 360, [[0, 'happy'], [a('Reggie is'), 'proud'], [a('A science fair'), 'excited']], pose=[[0, 'wave'], [a('Reggie is'), 'hips'], [a('A science fair', -0.2), 'pointL']]), name_tag('Randy Gardner', 720, 1015, at=a('Randy Gardner')),
+    head('Randy Gardner, 17', a('Randy Gardner', -0.1), until=a('And the reason', -0.1)), head('A Science Fair Project!', a('A science fair'), size=80),
+    X('board', 1280, 730, scale=1.3, at=a('And the reason', -0.2), sfx=[[a('A science fair'), 'reveal', 3]]),
+], **OUT)
+a = A('S44')
+scene('S44', [
+    place('boyroom', 'window', 'radio', day=[[0, 0.9], [a('took turns'), 0.9], [a('keep him awake'), 0]]),
+    ch('reggie', 960, G, 340, [[0, 'happy'], [a('took turns'), 'tired'], [a('keep him awake'), 'shocked'], [a('And soon'), 'amazed']], lid=0.3), name_tag('Randy', 960, 1015),
+    ch('ollie', 480, G, 300, [[0, 'happy'], [a('test him'), 'thinking'], [a('keep him awake'), 'excited']], pose=[[0, None], [a('keep him awake', -0.2), 'armsUp']], at=a('Bruce')), name_tag('Bruce', 480, 1015, at=a('Bruce', 0.2)),
+    ch('bo', 1360, G, 300, [[0, 'happy'], [a('keep him awake'), 'excited']], pose=[[0, None], [a('keep him awake'), 'wide']], at=a('Joe')), name_tag('Joe', 1360, 1015, at=a('Joe', 0.2)),
+    head('Watch Him. Test Him. Keep Him Awake!', a('to watch him', -0.1), size=58, until=a('And soon', -0.1)), head('In the Newspapers!', a('the newspapers', -0.2)),
+    *[X('news', x, y, tilt=r, seed=i, s='Boy Stays Awake', at=a('the newspapers', 0.2 * i), sfx=[[a('the newspapers'), 'card', 3]] if i == 0 else None) for i, (x, y, r) in enumerate(((740, 420, -7), (1180, 400, 6)))],
+], **OUT)
+a = A('S45')
+DV = a('drove down', -0.2)
+scene('S45', [
+    place('court'),
+    X('map', 1260, 570, s=1.05, stanford=ramp(a('William Dement', -0.3), a('William Dement', 0.4)), k=ramp(DV, a('for himself')), pin=ramp(a('to San Diego', -0.3), a('to San Diego', 0.3)), at=a('a sleep scientist', -0.4), sfx=[[DV, 'move', 3]]),
+    ch('stella', 560, G, 340, [[0, 'happy'], [a('so curious'), 'amazed'], [DV, 'excited']], pose=[[0, None], [DV, 'point']], at=a('a sleep scientist', -0.2)), name_tag('William Dement', 560, 1015, at=a('William Dement')),
+    head('A Sleep Scientist Hears About It', a('a sleep scientist', -0.2), size=60, until=a('so curious', -0.2)), head('He Had to See It Himself!', a('so curious'), size=70),
+], **OUT)
+a = A('S46')
+BB = a('basketball', -0.5)
+scene('S46', [
+    place('court'),
+    ch('reggie', 720, G, 340, [[0, 'tired'], [a('felt sick'), 'sad'], [a('forget things'), 'confused'], [a('mood swings'), 'angry'], [a('he saw things'), 'scared'], [a('And yet'), 'happy'], [BB, 'excited']], lid=[[0, 0.4], [a('And yet'), 0.1]], pose=[[0, None], [BB, 'reach'], [BB + 0.06, 'armsUp']]), name_tag('Randy', 720, 1015),
+    head('Day 3: Sick and Forgetful', a('By day three', -0.1), 'paper', until=a('Then came', -0.1)), head('Mood Swings', a('mood swings', -0.2), 'paper', 76, until=a('Then, he saw', -0.1)), head("Seeing Things That Aren't There", a('he saw things', -0.1), 'paper', until=a('And yet', -0.1)), head('But His Body Seemed Fine!', a('his body seemed', -0.1), 'lemon', until=a('Dement even', -0.1)), head('Basketball With a Scientist', a('played basketball', -0.2)),
+    X('hoop', 1420, 765, k=ramp(BB, a('to keep him')), at=a('And yet', -0.4), sfx=[[BB, 'jump', 3]]),
+    ch('stella', 340, G, 300, [[0, 'happy'], [a('to keep him'), 'excited']], at=a('Dement even', -0.4)), name_tag('Dement', 340, 1015, at=a('Dement even')),
+], **OUT)
+a = A('S47')
+scene('S47', [
+    place('boyroom', 'radio', day=0),
+    head('Day 11', a('day eleven', -0.1), size=92, until=a('One hundred', -0.1)), head('...and Stop.', a('And stop', -0.1), 'flamingo', 88),
+    ch('reggie', 1150, G, 340, [[0, 'tired'], [a('Sixty-five'), 'thinking'], [a('And stop'), 'confused']], lid=0.5),
+    *[tx(n, 300 + i * 232, 370 + (i % 2) * 40, 110, 'lemon' if i % 2 else 'paper', at=a(p), sfx=[[a(p), 'tick', 2]]) for i, (n, p) in enumerate(NUM)],
+], **OUT)
+a = A('S48')
+WK = a('almost fifteen', 0.9)
+scene('S48', [
+    place('boyroom', 'window', 'bed', bx=1080, day=[[0, 0], [a('almost fifteen', -0.4), 0], [WK, 0.9]]),
+    sleeper('reggie', 1150, 690, 320, at=a(0.2), until=WK), X('blanket', 1200, 706, w=245, k=1, scale=1.35, at=a(0.3), until=WK), X('zzz', 860, 560, at=a('went to sleep', -0.2), until=WK),
+    ch('reggie', 640, G, 340, [[0, 'happy'], [a('no big'), 'excited']], pose=[[0, None], [a('no big'), 'armsUp']], at=WK + 0.03, entrance='none', ident='randy2'), name_tag('Randy', 640, 1015, at=WK + 0.04),
+    head('Finally: Sleep!', a('went to sleep', -0.4), until=a('He slept', -0.1)), head('Almost 15 Hours!', a('almost fifteen'), size=84, until=a('And in the weeks', -0.1)), head('No Big Lasting Damage', a('no big', -0.3), 'aqua'),
+], **OUT)
+a = A('S49')
+scene('S49', [
+    place('fair'),
+    X('trophy', 960, 620, s=330, at=a('Others soon', -0.2)),
+    ch('kiki', 480, G, 310, [[0, 'excited'], [a("won't accept"), 'sad'], [a('too dangerous'), 'worried']], at=a('Others soon')), ch('tess', 1440, G, 310, [[0, 'excited'], [a("won't accept"), 'shocked']], at=a('longer times')),
+    head('Even Longer Times?', a('even longer', -0.2), 'paper', until=a('But today', -0.1)), head('Record Closed', a("won't accept", -0.1), 'flamingo', 84, until=a("It's simply", -0.1)), head('Too Dangerous!', a('too dangerous', -0.4), 'flamingo', 88),
+    icon('cross', 960, 610, 300, at=a("won't accept", 0.1), sfx=[[a("won't accept"), 'impact', 3]]),
+], **OUT)
+a = A('S50')
+scene('S50', [
+    place('street', day=[[0, 0.35], [a('But what if'), 0], [1, 0]]),
+    ch('reggie', 960, G, 360, [[0, 'neutral'], [a('serious trouble'), 'tired'], [a('Was it because'), 'thinking'], [a('Nobody knows'), 'confused'], [a('karma'), 'happy'], [a('But what if'), 'worried']], lid=[[0, 0], [a('serious trouble'), 0.5], [a('karma'), 0.2]], pose=[[0, None], [a('Nobody knows', -0.2), 'shrug'], [a('karma'), None]], at=a(0.1)), name_tag('Randy, Years Later', 960, 1015, at=a('Many years'), until=a('So, Randy')),
+    head('Years Later: Trouble Sleeping', a('serious trouble', -0.2), 'paper', until=a('Was it', -0.1)), head('Because of the Experiment?', a('Was it'), until=a('Nobody', -0.1)), head('Nobody Knows', a('Nobody knows'), 'flamingo', until=a('But he called', -0.1)), head('"Karma"', a('karma', -0.2), size=92, until=a('So, Randy', -0.1)), head('What If He Had Kept Going?', a('But what if'), size=72),
+], **OUT)
+
+# ================================================================ 8. Can No Sleep Kill You?
+a = A('S51')
+SP = a('started to turn', -0.2)
+scene('S51', [
+    place('oldlab', 'clock'),
+    X('disc', 960, 770, r=300, spin=[[0, 0], [SP, 0], [a.end, 260]], at=a('scientists in Chicago', -0.3), sfx=[[SP, 'stretch', 3]]),
+    X('rat', 960, 700, s=320, walk=[[SP, 0], [SP + 0.02, 1], [1, 1]], at=a('tested it on rats', -0.3)),
+    head("Can't Test That on People", a("can't test", -0.1), 'paper', until=a('But in', -0.1)), head('Chicago, 1980s: Rats', a('1980s', -0.1), until=a('Every time', -0.1)), head('Asleep? The Floor Turns.', a('fell asleep', -0.1), 'flamingo', until=a('and it had', -0.1)), head('Walk, or Get Wet', a('and it had'), 'aqua'),
+    X('zzz', 1090, 560, on=[[a('fell asleep', -0.3), 0], [a('fell asleep'), 1], [SP, 1], [SP + 0.02, 0]], at=a('fell asleep', -0.3), until=SP + 0.05),
+    cap('Rechtschaffen & Bergmann (1989)', a('scientists in Chicago')),
+], **OUT)
+a = A('S52')
+scene('S52', [
+    place('oldlab', 'bench', hx=960),
+    X('rat', 740, [[0, 710], [a('ate more', 1.0), 710], [a('lost weight', 1.0), 726]], s=[[0, 320], [a('ate more', 1.0), 320], [a('lost weight', 1.0), 245]], walk=0.1, motion=[[0, 'still'], [a('always cold'), 'shake']]),
+    *[food(kd, x, 720, 110, at=a('ate more', 0.3 * i), until=a('but they still', 0.2 * i)) for i, (kd, x) in enumerate((('cake', 1010), ('donut', 1160), ('crisps', 1310)))],
+    dict(t='flame', x=1150, y=650, s=150, at=a('burned energy', -0.3), until=a('And they were', 0.1)), X('thermo', 1150, 770, h=330, v=ramp(a('always cold', -0.3), a('warm them up'), 0.6, 0.08), label='', at=a('And they were'), sfx=[[a('always cold'), 'glide_down', 3]]),
+    head('Eating More, Losing Weight', a('ate more', -0.2), until=a('Their bodies', -0.1)), head('Burning Energy Twice as Fast', a('burned energy', -0.2), 'tangerine', until=a('And they were', -0.1)), head('Always Cold', a('always cold', -0.2), 'aqua', 84),
+], **OUT)
+a = A('S53')
+scene('S53', [
+    place('oldlab', 'clock', 'bench', hx=960),
+    X('rat', 960, 726, s=245, walk=0, dim=ramp(a('they died', -0.2), a('very close'))),
+    head('After 2 or 3 Weeks', a('two or three', -0.2), 'paper', until=a('they died', -0.1)), head('They Died, or Almost', a('they died'), 'flamingo', until=a('And the creepiest', -0.1)), head('Nobody Found Out Why', a('never found', -0.2), size=76),
+    X('glass', 1010, 700, s=200, at=a('never found', -0.3), motion='drift'),
+    ch('tess', 300, G, 300, [[0, 'thinking'], [a('exactly why'), 'confused']], at=a('The scientists', -0.4)),
+    *[tx('?', x, y, 130, 'lemon', at=a('exactly why', 0.2 * i)) for i, (x, y) in enumerate(((700, 480), (960, 400), (1220, 480)))],
+], **OUT)
+a = A('S54')
+scene('S54', [
+    place('lab', 'window'),
+    head('Harvard: Fruit Flies', a('at Harvard', -0.1), until=a('And without', -0.1)), head('Without Sleep: Half the Life', a('And without'), 'flamingo'),
+    X('fly', [[a('fruit flies', -1.0), 2050], [a('fruit flies', 0.2), 480]], [[a('fruit flies', -1.0), 300], [a('fruit flies', -0.4), 640], [a('fruit flies', 0.2), 470]], s=230, at=a('fruit flies', -1.0), until=a('And without', 0.3), sfx=[[a('fruit flies', -0.6), 'move', 3]]),
+    X('survival', 1150, 520, w=900, h=400, kN=ramp(a('And without', -0.4), a('the flies lived')), kT=ramp(a('the flies lived'), a('half as long', 0.5)), at=a('And without', -0.6)),
+    small('Slept', 1450, 330, a('And without', 0.4), 40, 'aqua'), small('No Sleep', 890, 620, a('half as long', -0.2), 40, 'tangerine'),
+    ch('stella', 400, G, 300, [[0, 'happy'], [a('half as long'), 'sad']], at=a('at Harvard')), cap('Vaccaro et al., Cell (2020)', a('at Harvard')),
+], **OUT)
+a = A('S55')
+scene('S55', [
+    place('lab', '-'),
+    X('fly', 640, 480, s=430, sparks=[[a('Harmful molecules', -0.2), 0], [a('piled up there', 0.6), 1], [a('mops them up', -0.2), 1], [a('mops them up', 1.0), 0.05]], at=0, sfx=[[a('piled up there'), 'zap', 3], [a('mops them up'), 'glide_up', 3]]),
+    X('brain', 1340, 500, s=420, at=a("wasn't in", -0.4), until=a('It was in', 0.1)), icon('cross', 1340, 500, 260, at=a('in the brain'), until=a('It was in', 0.1)),
+    head('Not the Brain...', a("wasn't in", -0.2), 'paper', until=a('It was in', -0.1)), head('...the Gut!', a('in the gut', -0.3), 'flamingo', 92, until=a('Harmful', -0.1)), head('Harmful Molecules Pile Up', a('Harmful'), 'tangerine', until=a('And when', -0.1)), head('Mop Them Up: Almost Normal Lives', a('mops them up', -0.2), 'aqua', size=60),
+    X('basket', 1280, 560, s=260, at=a('got something', -0.2)), ch('kiki', 1280, G, 300, [[0, 'happy'], [a('piled up there'), 'worried'], [a('almost normal'), 'amazed']], at=a('Harmful')),
+], **OUT)
+a = A('S56')
+scene('S56', [
+    place('lab', 'window'),
+    ollie([[0, 420], [a('run off'), 420], [a('some pills', 0.2), 860]], [[0, 'excited'], [a('That was in'), 'shocked'], [a('Nobody has'), 'neutral']]), X('basket', 1280, 860, s=300),
+    head('Before You Buy Any Pills...', a('before you', -0.1), until=a('That was', -0.1)), head('That Was in Flies!', a('That was'), 'flamingo', 84, until=a('Nobody has', -0.1)), head('Not Shown in People', a('Nobody has'), 'paper', 76),
+    X('fly', 1280, 500, s=230, at=a('That was', -0.2), sfx=[[a('in flies'), 'jump', 3]]),
+], **OUT)
+a = A('S57')
+TH = a('It damages', -0.3)
+scene('S57', [
+    place('street', '-', day=0.12, until=TH + 0.1), place('head', '-', at=TH, off=ramp(a('First, sleep'), a.end, 0, 0.85)),
+    X('family', 960, 590, ill=ramp(a('a few families', -0.4), a('a few families', 0.8)), scale=1.2, at=a('very rare', -0.2), until=TH, sfx=[[a('a few families'), 'appear', 2]]),
+    head('Very Rare, in a Few Families', a('very rare', -0.1), 'paper', until=a("It's called", -0.1)), head('Fatal Familial Insomnia', a("It's called"), 'flamingo', 72, until=TH),
+    head('It Damages the Sleep Helper', TH + 0.02, 'tangerine', until=a('First, sleep', -0.1)), head('First: Difficult', a('First, sleep'), 'paper', 72, until=a('Then, it gets', -0.1)), head('Then: Harder and Harder', a('Then, it gets'), 'tangerine', 72, until=a('And in the end', -0.1)), head('In the End: No Sleep', a('And in the end'), 'flamingo', 76),
+    X('brain', 960, 540, s=660, thal=ramp(a('a part of the brain', -0.3), a('a part of the brain', 0.6)), at=TH + 0.02),
+], **OUT)
+a = A('S58')
+scene('S58', [
+    place('head', '-', off=0.85),
+    X('brain', 1160, 540, s=640, thal=1, hippo=ramp(a('in many ways', -0.6), a('in many ways')), front=ramp(a('in many ways', -0.3), a('in many ways', 0.3)), amy=ramp(a('in many ways'), a('in many ways', 0.5))),
+    head('No Cure', a('no cure', -0.2), 'flamingo', 84, until=a('But this', -0.1)), head('It Harms the Brain in Many Ways', a('harms the brain', -0.2), 'paper', size=60, until=a("So we can't", -0.1)), head('Is It the Missing Sleep? Unclear.', a("So we can't"), size=60),
+    ch('stella', 380, G, 310, [[0, 'sad'], [a('many ways'), 'thinking'], [a("can't say"), 'confused']], at=a(0.1)),
+], **OUT)
+a = A('S59')
+scene('S59', [
+    place('flat', 'window', 'plant', 'lamp', 'rug', day=0, lamp=0.6),
+    awake(96, q=ramp(a('how long', -0.2), a('survive', 0.2))),
+    ollie(960, [[0, 'tired'], [a('how long'), 'worried'], [a("we don't know"), 'confused']], h=360, lid=0.45, pose=[[0, None], [a("we don't know", -0.2), 'shrug'], [a('And there'), None]]),
+    head('How Long Could You Survive?', a('could a healthy', -0.2), size=60, until=a('The honest', -0.1)), head("We Don't Know!", a("we don't know", -0.2), 'flamingo', size=88, until=a('And there', -0.1)), head('No Fair Way to Find Out', a('no fair way', -0.3), 'paper'),
+], **OUT)
+
+# ================================================================ 9. The Slow Version
+a = A('S60')
+scene('S60', [
+    place('street', day=0.12),
+    ollie(960, [[0, 'happy'], [a('But now'), 'thinking'], [a('I promised'), 'worried']], h=340), ch('kiki', 540, G, 310, [[0, 'happy'], [a('But now'), 'amazed']], at=a('But now', -0.4)), ch('bo', 1380, G, 310, [[0, 'tired'], [a('But now'), 'worried']], lid=0.3, at=a('But now', -0.2)),
+    head('11 Days? Most of Us Never Will', a('eleven days', -0.6), 'paper', until=a('But now', -0.1)), head('But Now... the Part I Promised', a('But now'), size=62),
+], **OUT)
+a = A('S61')
+GR = [('stella', 420, '8 Hours', 'aqua', 'eight hours'), ('bo', 960, '6 Hours', 'lemon', 'One group got six'), ('reggie', 1500, '0 Hours,\n3 Nights', 'flamingo', "didn't sleep")]
+scene('S61', [
+    place('lab', '-'),
+    head('2 Weeks, 3 Groups', a('into groups', -0.3)), cap('Van Dongen et al., Sleep (2003)', a('In 2003')),
+    *[ch(w, x, G, 310, [[0, 'happy'], [a(p), e]], lid=ld, at=a('into groups', -0.6 + 0.2 * i)) for i, ((w, x, s, c, p), e, ld) in enumerate(zip(GR, ('happy', 'neutral', 'tired'), (0, 0.15, 0.5)))],
+    *[dict(t='rect', x=x, y=420, w=400, h=230, rx=30, fill='grid', stroke=c, sw=8, at=a(p, -0.2), sfx=[[a(p), 'card', 2]]) for w, x, s, c, p in GR],
+    *[tx(s, x, 420, 76, c, at=a(p)) for w, x, s, c, p in GR], 
+], **OUT)
+a = A('S62')
+scene('S62', [
+    place('lab', '-'),
+    X('lapses', 900, 500, w=880, h=400, k=ramp(a('after two weeks'), a('six hours', 0.6)), hi='6h', level=ramp(a('stayed up', -0.4), a('night or two')), at=a(-0.2), sfx=[[a('night or two'), 'reveal', 2]]),
+    head('6 Hours a Night, for 2 Weeks...', a('two weeks', -0.2), size=60, until=a('as people who', -0.1)), head('...as Bad as 1 or 2 Nights Awake!', a('as people who'), 'flamingo', size=60),
+    ch('bo', 1640, G, 290, [[0, 'neutral'], [a('as badly'), 'worried'], [a('night or two'), 'shocked']], lid=0.25),
+], **OUT)
+a = A('S63')
+scene('S63', [
+    place('lab', '-'),
+    X('trap', 900, 500, w=980, h=400, kFelt=ramp(a('They felt'), a('got used to it', 0.4)), kScore=ramp(a('But their scores'), a.end), gap=ramp(a('and worse', 0, 0), a.end), at=a('They thought', -0.6), sfx=[[a('But their scores'), 'glide_down', 3]]),
+    head('"We\'re Fine!"', a('were fine', -0.3), 'aqua', 84, until=a('But their scores', -0.1)), head('Worse, and Worse, and Worse', a('getting worse', -0.1), 'flamingo'),
+    ch('bo', 1660, G, 290, [[0, 'worried'], [a('were fine'), 'proud'], [a('They felt'), 'happy'], [a('getting worse'), 'happy']], lid=0.25),
+], **OUT)
+a = A('S64')
+scene('S64', [
+    place('head', off=ramp(a('But your brain'), a.end, 0, 0.6)),
+    ch('bo', 420, G, 320, [[0, 'happy'], [a('But your brain'), 'worried']], lid=0.2), X('brain', 1250, 540, s=640, dots=1, off=ramp(a('But your brain'), a.end, 0.1, 0.8), at=a(0.2)),
+    head("That's the Trap!", a('the trap', -0.3), size=88, until=a('You get used', -0.1)), head('You Get Used to It...', a('You get used'), 'aqua', until=a('But your brain', -0.1)), head("...Your Brain Doesn't!", a('But your brain'), 'flamingo', 84),
+], **OUT)
+a = A('S65')
+scene('S65', [
+    place('lab', 'window'),
+    head('Not Only Your Brain!', a("not only", -0.1), until=a('In one study', -0.1)), head('Less Than 6 Hours a Night...', a('less than six', -0.3), 'paper', until=a('four times', -0.3)), head('...About 4 Times More Colds!', a('four times', -0.2), 'flamingo', 70),
+    ch('kiki', 520, G, 330, [[0, 'happy'], [a('less than six'), 'tired'], [a('catch a cold'), 'sad']], lid=[[0, 0], [a('less than six'), 0.4]]),
+    X('crowd', 1240, 945, n=6, cols=6, gap=95, s=1.8, sneeze=ramp(a('catch a cold', -0.2), a('catch a cold', 0.8), 0, 4), at=a('people who', -0.2)),
+    *[X('virus', [[a('given the virus', -1.4 + 0.2 * i), 2060], [a('given the virus', 0.2 + 0.2 * i), x]], y, s=s, seed=i, at=a('given the virus', -1.4 + 0.2 * i), sfx=[[a('given the virus', -0.6), 'fast', 3]] if i == 0 else None) for i, (x, y, s) in enumerate(((900, 440, 90), (1240, 380, 120), (1560, 480, 80)))],
+    cap('Prather et al. (2015)', a('In one study')),
+], **OUT)
+a = A('S66')
+scene('S66', [
+    place('street', '-', day=ramp(0, a('hospitals saw'), 0.12, 0.85)),
+    X('dial', 480, 520, r=170, h=[[a('one lost hour'), 2], [a('show up', 0.5), 3]], at=a(-0.1), sfx=[[a('one lost hour'), 'tick', 3]]),
+    X('week', 1260, 800, k=ramp(a('hospitals saw', -0.2), a('a quarter more')), hi=ramp(a('on the Monday', -0.2), a('on the Monday', 0.6)), flat=ramp(a('Those heart'), a('coming anyway')), at=a('hospitals saw', -0.4)),
+    dict(t='heart', x=930, y=430, s=110, at=a('heart attacks', -0.2), sfx=[[a('heart attacks'), 'impact', 3]]),
+    head('1 Lost Hour', a('one lost hour', -0.2), size=84, until=a('In the American', -0.1)), head('Heart Attacks: a Quarter More on Monday', a('a quarter more', -0.3), 'flamingo', size=56, until=a('Those heart', -0.1)), head('Probably Coming Anyway', a('Those heart'), 'paper', until=a('But still', -0.1)), head('But Still. 1 Hour!', a('But still'), size=88),
+    cap('Sandhu et al., Open Heart (2014)', a('In the American')),
+], **OUT)
+a = A('S67')
+scene('S67', [
+    place('street', day=[[0, 0.85], [1, 0.95]]),
+    head('How Much Do You Need?', a('how much', -0.1), until=a('Health experts', -0.1)), head('At Least 7 Hours', a('at least seven', -0.2), 'aqua', 92, until=a('And in the', -0.1)), head("3 in 10 Don't Get It", a('three in ten', -0.2), 'flamingo', 84),
+    dict(t='clock', x=960, y=460, r=170, speed=0.8, color='aqua', at=a('how much'), until=a('And in the', 0.1)),
+    X('crowd', 960, 1000, n=10, gap=96, s=1.7, dim=ramp(a('three in ten'), a.end, 0, 3), at=a('And in the', -0.2)), ollie(960, [[0, 'thinking'], [a('at least seven'), 'happy']], until=a('And in the', -0.1)),
+], **OUT)
+
+# ================================================================ 10. Sleep Is Maintenance
+a = A('S68')
+REC = [('First, you', 'Like You\'re Drunk', 'glass', 460), ('Then, your', 'Tiny Naps', 'brain', 790), ('Your feelings', 'No Brakes', 'bell', 1130), ('and you want', 'All the Snacks', 'crisps', 1460)]
+scene('S68', [
+    place('flat', '-', day=[[0, 0.8], [a('And after a few'), 0.1]], breathe=ramp(a('even the walls', -0.3), a.end)),
+    head('What Happens if You Stop Sleeping?', a('what happens', -0.1), size=62, until=a('even the walls', -0.3)), head('Even the Walls Move!', a('even the walls', -0.1), 'flamingo', 80),
+    *[dict(t='circle', x=x, y=430, r=140, fill='grid', stroke='lemon', at=a(p, -0.1), sfx=[[a(p), 'appear', 3]]) for p, s, k, x in REC],
+    food('glass', 460, 440, 130, at=a('First, you')), X('brain', 790, 430, s=210, dots=1, off=0.6, at=a('Then, your')), X('brain', 1130, 430, s=210, amy=1, ring=1, bell=1.8, at=a('Your feelings')), food('crisps', 1460, 435, 130, at=a('and you want')),
+    *[small(s, x, 620, a(p, 0.1), 42, 'lemon') for p, s, k, x in REC],
+    ollie(960, [[0, 'tired'], [a('Your feelings'), 'angry'], [a('and you want'), 'excited'], [a('even the walls'), 'scared']], h=290, lid=0.4),
+], **OUT)
+a = A('S69')
+scene('S69', [
+    place('boyroom', 'window', 'pennant', 'radio', day=ramp(0, a('bounced back'), 0.2, 1)),
+    ch('reggie', 960, G, 360, [[0, 'tired'], [a('good news'), 'happy'], [a('bounced back'), 'excited'], [a('sleep can fix'), 'proud']], lid=[[0, 0.5], [a('good news'), 0]], pose=[[0, None], [a('bounced back', -0.1), 'armsUp'], [a('For most'), None]]), name_tag('Randy', 960, 1015),
+    head('Good News!', a('good news', -0.2), size=92, until=a('Randy slept', -0.1)), head('15 Hours, and He Bounced Back', a('fifteen hours', -0.2), 'aqua', until=a('For most', -0.1)), head('Sleep Can Fix a Few Bad Nights', a('sleep can fix', -0.8), size=62),
+], **OUT)
+a = A('S70')
+BD = a('You can go', 0.4)
+scene('S70', [
+    place('flat', 'window', 'bed', 'lamp', bx=1180, day=[[0, 0.4], [a('So, Ollie'), 0]], lamp=[[0, 1], [BD, 1], [1, 0.4]]),
+    X('hourglass', 1500, 430, s=280, sand=0.95, flip=ramp(a('does its repairs', -0.5), a('does its repairs', 0.9)), flow=[[0, 1], [a('does its repairs', -0.5), 0], [a('does its repairs', 1.0), 0], [a('So, Ollie'), 1]], at=a("isn't wasted", 0.2), until=a('So, Ollie', 0.6), sfx=[[a('does its repairs'), 'stretch', 3]]),
+    head("Sleep Isn't Wasted Time", a("isn't wasted", -0.2), until=a("It's when", -0.1)), head("It's Repair Time!", a('does its repairs', -0.4), 'aqua', 80, until=a('So, Ollie', -0.1)), head('Bed, Ollie!', a('You can go', -0.2), size=88),
+    ollie(700, [[0, 'tired'], [a('So, Ollie'), 'happy'], [a('You can go'), 'love']], h=300, lid=0.4, until=BD), sleeper('ollie', 1225, 690, 300, at=BD + 0.03, ident='sleeping'), X('blanket', 1255, 706, w=215, scale=1.35, k=ramp(BD + 0.04, BD + 0.14), at=BD + 0.04),
+], **OUT)
+a = A('S71')
+scene('S71', [
+    place('flat', 'window', 'bed', 'lamp', bx=1180, day=0, lamp=[[0, 0.4], [a('Go to sleep'), 0.4], [a('Go to sleep', 0.8), 0]]),
+    sleeper('ollie', 1225, 690, 300, ident='sleeping'), X('blanket', 1255, 706, w=215, scale=1.35, k=1), X('zzz', 1090, 480),
+    X('phone', 785, 560, s=300, dim=ramp(a('Go to sleep', 0.2), a('Go to sleep', 1.0)), at=a("watching this", -0.3)),
+    head('Watching at 2 in the Morning?', a('at two in', -0.4), 'paper', until=a('Go to sleep', -0.1)), head('Go to Sleep!', a('Go to sleep'), size=92),
+], **OUT)
+end_screen('S72', who=('stella', 'reggie'))
+sk.S[-1]['els'][-1]['entrance'] = 'peek'
+sk.S[-1]['els'].insert(0, dict(t='x000_sky', x=960, y=540, tint='violet', gr=1, ident='sky', enter='fade', nokey=True)); sk.S[-1]['floor'] = False
+
+finish_places()
+fit_captions()
+finish_checked(expect=[f'S{i:02d}' for i in range(1, 73)])

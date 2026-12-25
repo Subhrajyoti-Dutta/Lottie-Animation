@@ -51,14 +51,24 @@ const CAST: Record<string, { shape: Shape; colour: string }> = {
 export type Key = { shape: Shape; colour: string; cx: number; cy: number; w: number; h: number };
 
 /** Rough on-screen box, shape and colour of an element at the start (p=0) or end (p=1) of its scene. */
-export const keyOf = (el: El, p: 0 | 1): Key | null => {
-  const k = rawKey(el, p);
+export const keyOf = (el: El, p: 0 | 1, auto = false): Key | null => {
+  const k = rawKey(el, p) ?? (auto ? guessKey(el, p) : null);
   if (!k) return k;
   // a giant prop (a black hole filling the screen) morphs from a screen-sized version of itself
   const s = Math.min(1, 520 / Math.max(k.w, k.h));
   const w = k.w * s;
   const h = k.h * s;
   return { ...k, w, h, cx: Math.max(w / 2 + 40, Math.min(1880 - w / 2, k.cx)), cy: Math.max(h / 2 + 40, Math.min(1040 - h / 2, k.cy)) };
+};
+/** A video's own prop without a morphKey: a round or square shape of about its size (scenes with a backdrop only). */
+const guessKey = (el: El, p: 0 | 1): Key | null => {
+  if (!/^x\d{3}_/.test(el.t)) return null;
+  const x = at(el.x, p, 960), y = at(el.y, p, 540), z = at(el.scale, p, 1);
+  const c = typeof el.color === 'string' ? el.color : typeof el.fill === 'string' && el.fill !== 'none' ? el.fill : 'lemon';
+  const box = el.w !== undefined ? [at(el.w, p, 300), at(el.h, p, at(el.w, p, 300) * 0.6)] : null;
+  const s = at(el.s, p, 0);
+  const d = el.r !== undefined ? 2 * at(el.r, p, 100) : s > 20 ? s : s > 0 ? 180 * s : 220;
+  return { shape: box ? 'square' : 'circle', colour: col(c), cx: x, cy: y, w: (box ? box[0] : d) * z, h: (box ? box[1] : d) * z };
 };
 const rawKey = (el: El, p: 0 | 1): Key | null => {
   const x = at(el.x, p, 960);
@@ -156,22 +166,24 @@ export const planTransition = (prev: SceneData | undefined, cur: SceneData, carr
   const none: Plan = { anchorOut: -1, anchorIn: -1 };
   if (!prev) return none;
   // a carry-over is the match cut; a scene can still ask for a shape morph between the pieces that don't carry (morph: true)
-  if (carriedIn.some(Boolean) && !cur.morph) return none;
+  // (a full-frame place or a small counter in the corner that stays is not what the eye follows)
+  if (carriedIn.some((c, i) => c && !cur.els[i].backdrop && !cur.els[i].hud) && !cur.morph) return none;
+  const auto = cur.els.some((e) => e.backdrop);
   const pick = (els: El[], ok: (e: El, i: number) => boolean, p: 0 | 1) => {
     let best = -1;
     let bw = 0;
     let key: Key | undefined;
     els.forEach((e, i) => {
       if (!ok(e, i)) return;
-      const k = keyOf(e, p);
+      const k = keyOf(e, p, auto);
       if (!k) return;
       const w = weight(e, k);
       if (w > bw) { bw = w; best = i; key = k; }
     });
     return { best, key };
   };
-  const o = pick(prev.els, (e, i) => (e.until ?? 1) >= 1 && !carriedOut[i] && !e.nokey && !(at(e.opacity, 1, 1) < 0.2), 1);
-  const n = pick(cur.els, (e, i) => (e.at ?? 0) <= 0.05 && !carriedIn[i] && !e.nokey, 0);
+  const o = pick(prev.els, (e, i) => (e.until ?? 1) >= 1 && !carriedOut[i] && !e.nokey && !e.backdrop && !e.hud && !(at(e.opacity, 1, 1) < 0.2), 1);
+  const n = pick(cur.els, (e, i) => (e.at ?? 0) <= 0.05 && !carriedIn[i] && !e.nokey && !e.backdrop && !e.hud, 0);
   if (o.best < 0 || n.best < 0) return none;
   return { anchorOut: o.best, anchorIn: n.best, from: o.key, to: n.key };
 };

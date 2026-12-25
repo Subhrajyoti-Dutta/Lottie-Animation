@@ -1,1 +1,2506 @@
-{"duration": 10, "paragraphs": [{"scene": "S01", "start": 0.5, "end": 9, "chapter": 0, "text": "", "sentences": []}], "chapters": [{"title": "1. Hook", "start": 0, "end": 10}]}
+{
+ "version": 1,
+ "mode": "estimate",
+ "time_unit": "seconds",
+ "duration": 1091.587,
+ "chapters": [
+  {
+   "index": 0,
+   "title": "1. Eleven Days Awake",
+   "start": 0.5,
+   "end": 70.1
+  },
+  {
+   "index": 1,
+   "title": "2. Meet the Volunteer",
+   "start": 75.5,
+   "end": 175.4
+  },
+  {
+   "index": 2,
+   "title": "3. Drunk Without a Drink",
+   "start": 180.8,
+   "end": 251.338
+  },
+  {
+   "index": 3,
+   "title": "4. Your Brain Naps Without You",
+   "start": 256.738,
+   "end": 393.188
+  },
+  {
+   "index": 4,
+   "title": "5. The Alarm Without Brakes",
+   "start": 398.588,
+   "end": 566.975
+  },
+  {
+   "index": 5,
+   "title": "6. The Walls Start Breathing",
+   "start": 572.375,
+   "end": 642.487
+  },
+  {
+   "index": 6,
+   "title": "7. The Boy Who Stayed Awake",
+   "start": 647.887,
+   "end": 760.5
+  },
+  {
+   "index": 7,
+   "title": "8. Can No Sleep Kill You?",
+   "start": 765.9,
+   "end": 895.462
+  },
+  {
+   "index": 8,
+   "title": "9. The Slow Version",
+   "start": 900.862,
+   "end": 1005.412
+  },
+  {
+   "index": 9,
+   "title": "10. Sleep Is Maintenance",
+   "start": 1010.812,
+   "end": 1078.087
+  }
+ ],
+ "paragraphs": [
+  {
+   "index": 0,
+   "chapter": 0,
+   "scene": "S01",
+   "heading": false,
+   "text": "It's the winter of 1963. In San Diego, a seventeen-year-old boy has an idea. He wants to stay awake longer than anyone on record!",
+   "start": 0.5,
+   "end": 10.287,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "It's the winter of 1963.",
+     "start": 0.5,
+     "end": 2.25
+    },
+    {
+     "index": 1,
+     "text": "In San Diego, a seventeen-year-old boy has an idea.",
+     "start": 2.8,
+     "end": 6.237
+    },
+    {
+     "index": 2,
+     "text": "He wants to stay awake longer than anyone on record!",
+     "start": 6.787,
+     "end": 10.287
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "chapter": 0,
+   "scene": "S02",
+   "heading": false,
+   "text": "Eleven days later, he gets a very simple test. Start at one hundred, and keep taking away seven. Ninety-three. Eighty-six. Seventy-nine. Seventy-two. Sixty-five.",
+   "start": 12.287,
+   "end": 27.025,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Eleven days later, he gets a very simple test.",
+     "start": 12.287,
+     "end": 15.412
+    },
+    {
+     "index": 1,
+     "text": "Start at one hundred, and keep taking away seven.",
+     "start": 15.963,
+     "end": 19.275
+    },
+    {
+     "index": 2,
+     "text": "Ninety-three.",
+     "start": 19.825,
+     "end": 20.887
+    },
+    {
+     "index": 3,
+     "text": "Eighty-six.",
+     "start": 21.438,
+     "end": 22.375
+    },
+    {
+     "index": 4,
+     "text": "Seventy-nine.",
+     "start": 22.925,
+     "end": 23.988
+    },
+    {
+     "index": 5,
+     "text": "Seventy-two.",
+     "start": 24.538,
+     "end": 25.538
+    },
+    {
+     "index": 6,
+     "text": "Sixty-five.",
+     "start": 26.088,
+     "end": 27.025
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "chapter": 0,
+   "scene": "S03",
+   "heading": false,
+   "text": "And then, he just stops. Not because he's bored! Because he has forgotten what he was doing.",
+   "start": 29.025,
+   "end": 36.5,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And then, he just stops.",
+     "start": 29.025,
+     "end": 30.775
+    },
+    {
+     "index": 1,
+     "text": "Not because he's bored!",
+     "start": 31.325,
+     "end": 33.013
+    },
+    {
+     "index": 2,
+     "text": "Because he has forgotten what he was doing.",
+     "start": 33.562,
+     "end": 36.5
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "chapter": 0,
+   "scene": "S04",
+   "heading": false,
+   "text": "He survived. But when scientists kept rats awake, the rats didn't. And there's a real disease, where people slowly lose the ability to sleep. It has no cure.",
+   "start": 38.5,
+   "end": 50.775,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "He survived.",
+     "start": 38.5,
+     "end": 39.5
+    },
+    {
+     "index": 1,
+     "text": "But when scientists kept rats awake, the rats didn't.",
+     "start": 40.05,
+     "end": 43.612
+    },
+    {
+     "index": 2,
+     "text": "And there's a real disease, where people slowly lose the ability to sleep.",
+     "start": 44.162,
+     "end": 49.037
+    },
+    {
+     "index": 3,
+     "text": "It has no cure.",
+     "start": 49.587,
+     "end": 50.775
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "chapter": 0,
+   "scene": "S05",
+   "heading": false,
+   "text": "So what really happens to your body, if you stop sleeping? Let's find out, hour by hour! And stay to the end. Because the scariest part might not be the boy who stayed up for eleven days. It might be you, on six hours a night!",
+   "start": 52.775,
+   "end": 70.1,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So what really happens to your body, if you stop sleeping?",
+     "start": 52.775,
+     "end": 56.65
+    },
+    {
+     "index": 1,
+     "text": "Let's find out, hour by hour!",
+     "start": 57.2,
+     "end": 59.262
+    },
+    {
+     "index": 2,
+     "text": "And stay to the end.",
+     "start": 59.812,
+     "end": 61.312
+    },
+    {
+     "index": 3,
+     "text": "Because the scariest part might not be the boy who stayed up for eleven days.",
+     "start": 61.862,
+     "end": 66.925
+    },
+    {
+     "index": 4,
+     "text": "It might be you, on six hours a night!",
+     "start": 67.475,
+     "end": 70.1
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "chapter": 1,
+   "scene": "S06",
+   "heading": false,
+   "text": "To do this properly, we need a volunteer. Meet Ollie! Ollie has very bravely agreed to never sleep again. Now, Ollie is a cartoon. Please, do not be Ollie!",
+   "start": 75.5,
+   "end": 88.387,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "To do this properly, we need a volunteer.",
+     "start": 75.5,
+     "end": 78.312
+    },
+    {
+     "index": 1,
+     "text": "Meet Ollie!",
+     "start": 78.862,
+     "end": 79.8
+    },
+    {
+     "index": 2,
+     "text": "Ollie has very bravely agreed to never sleep again.",
+     "start": 80.35,
+     "end": 83.787
+    },
+    {
+     "index": 3,
+     "text": "Now, Ollie is a cartoon.",
+     "start": 84.337,
+     "end": 86.087
+    },
+    {
+     "index": 4,
+     "text": "Please, do not be Ollie!",
+     "start": 86.637,
+     "end": 88.387
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "chapter": 1,
+   "scene": "S07",
+   "heading": false,
+   "text": "We'll follow him on the Awake Clock. It starts the moment he wakes up! Everybody is different, so the times are rough. But the order of what happens comes from real experiments, on real people.",
+   "start": 90.387,
+   "end": 104.912,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "We'll follow him on the Awake Clock.",
+     "start": 90.387,
+     "end": 92.887
+    },
+    {
+     "index": 1,
+     "text": "It starts the moment he wakes up!",
+     "start": 93.437,
+     "end": 95.75
+    },
+    {
+     "index": 2,
+     "text": "Everybody is different, so the times are rough.",
+     "start": 96.3,
+     "end": 99.487
+    },
+    {
+     "index": 3,
+     "text": "But the order of what happens comes from real experiments, on real people.",
+     "start": 100.037,
+     "end": 104.912
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "chapter": 1,
+   "scene": "S08",
+   "heading": false,
+   "text": "Right now, two forces are fighting over Ollie's brain. The first one is pressure! While you're awake, your brain burns energy, and a chemical called adenosine piles up. Like sand in an hourglass! The more sand, the sleepier you feel. And only sleep turns the hourglass over.",
+   "start": 106.912,
+   "end": 127.975,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Right now, two forces are fighting over Ollie's brain.",
+     "start": 106.912,
+     "end": 110.537
+    },
+    {
+     "index": 1,
+     "text": "The first one is pressure!",
+     "start": 111.087,
+     "end": 112.962
+    },
+    {
+     "index": 2,
+     "text": "While you're awake, your brain burns energy, and a chemical called adenosine piles up.",
+     "start": 113.512,
+     "end": 119.137
+    },
+    {
+     "index": 3,
+     "text": "Like sand in an hourglass!",
+     "start": 119.687,
+     "end": 121.562
+    },
+    {
+     "index": 4,
+     "text": "The more sand, the sleepier you feel.",
+     "start": 122.112,
+     "end": 124.675
+    },
+    {
+     "index": 5,
+     "text": "And only sleep turns the hourglass over.",
+     "start": 125.225,
+     "end": 127.975
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "chapter": 1,
+   "scene": "S09",
+   "heading": false,
+   "text": "You've probably heard that coffee gives you energy. It doesn't! Caffeine just blocks the spots where the sand would land. So the sand is still piling up. You just can't feel it!",
+   "start": 129.975,
+   "end": 144.238,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "You've probably heard that coffee gives you energy.",
+     "start": 129.975,
+     "end": 133.412
+    },
+    {
+     "index": 1,
+     "text": "It doesn't!",
+     "start": 133.962,
+     "end": 134.9
+    },
+    {
+     "index": 2,
+     "text": "Caffeine just blocks the spots where the sand would land.",
+     "start": 135.45,
+     "end": 139.262
+    },
+    {
+     "index": 3,
+     "text": "So the sand is still piling up.",
+     "start": 139.812,
+     "end": 142.0
+    },
+    {
+     "index": 4,
+     "text": "You just can't feel it!",
+     "start": 142.55,
+     "end": 144.238
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "chapter": 1,
+   "scene": "S10",
+   "heading": false,
+   "text": "The second force is your body clock. It goes round about once a day, and it doesn't care that you skipped bed! When morning comes, it wakes you up a little. Even if you never slept!",
+   "start": 146.238,
+   "end": 160.013,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "The second force is your body clock.",
+     "start": 146.238,
+     "end": 148.738
+    },
+    {
+     "index": 1,
+     "text": "It goes round about once a day, and it doesn't care that you skipped bed!",
+     "start": 149.288,
+     "end": 154.1
+    },
+    {
+     "index": 2,
+     "text": "When morning comes, it wakes you up a little.",
+     "start": 154.65,
+     "end": 157.713
+    },
+    {
+     "index": 3,
+     "text": "Even if you never slept!",
+     "start": 158.263,
+     "end": 160.013
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "chapter": 1,
+   "scene": "S11",
+   "heading": false,
+   "text": "So the pressure only goes up. And the clock goes up, and down. Together, they explain almost everything Ollie is about to go through. Ready? Let's start the clock!",
+   "start": 162.013,
+   "end": 175.4,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So the pressure only goes up.",
+     "start": 162.013,
+     "end": 164.075
+    },
+    {
+     "index": 1,
+     "text": "And the clock goes up, and down.",
+     "start": 164.625,
+     "end": 166.875
+    },
+    {
+     "index": 2,
+     "text": "Together, they explain almost everything Ollie is about to go through.",
+     "start": 167.425,
+     "end": 172.05
+    },
+    {
+     "index": 3,
+     "text": "Ready?",
+     "start": 172.6,
+     "end": 173.225
+    },
+    {
+     "index": 4,
+     "text": "Let's start the clock!",
+     "start": 173.775,
+     "end": 175.4
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "chapter": 2,
+   "scene": "S12",
+   "heading": false,
+   "text": "Ollie wakes up at seven, and has a lovely, normal day. Then it's midnight. One o'clock. Two o'clock! He has been awake for about nineteen hours. He's a bit tired, but he feels fine.",
+   "start": 180.8,
+   "end": 196.05,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Ollie wakes up at seven, and has a lovely, normal day.",
+     "start": 180.8,
+     "end": 184.425
+    },
+    {
+     "index": 1,
+     "text": "Then it's midnight.",
+     "start": 184.975,
+     "end": 186.413
+    },
+    {
+     "index": 2,
+     "text": "One o'clock.",
+     "start": 186.963,
+     "end": 187.963
+    },
+    {
+     "index": 3,
+     "text": "Two o'clock!",
+     "start": 188.513,
+     "end": 189.513
+    },
+    {
+     "index": 4,
+     "text": "He has been awake for about nineteen hours.",
+     "start": 190.063,
+     "end": 193.0
+    },
+    {
+     "index": 5,
+     "text": "He's a bit tired, but he feels fine.",
+     "start": 193.55,
+     "end": 196.05
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "chapter": 2,
+   "scene": "S13",
+   "heading": false,
+   "text": "Ollie is not fine!",
+   "start": 198.05,
+   "end": 199.425,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Ollie is not fine!",
+     "start": 198.05,
+     "end": 199.425
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "chapter": 2,
+   "scene": "S14",
+   "heading": false,
+   "text": "In the year 2000, researchers in Australia tried something clever. One night, they kept people awake. Another time, they gave the same people alcohol! Then, they compared the scores.",
+   "start": 201.425,
+   "end": 215.263,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "In the year 2000, researchers in Australia tried something clever.",
+     "start": 201.425,
+     "end": 205.8
+    },
+    {
+     "index": 1,
+     "text": "One night, they kept people awake.",
+     "start": 206.35,
+     "end": 208.725
+    },
+    {
+     "index": 2,
+     "text": "Another time, they gave the same people alcohol!",
+     "start": 209.275,
+     "end": 212.525
+    },
+    {
+     "index": 3,
+     "text": "Then, they compared the scores.",
+     "start": 213.075,
+     "end": 215.263
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "chapter": 2,
+   "scene": "S15",
+   "heading": false,
+   "text": "And after about eighteen hours without sleep, some of the scores were just as bad as after a few drinks! As bad as someone at the legal limit for driving, in most of Europe.",
+   "start": 217.263,
+   "end": 229.063,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And after about eighteen hours without sleep, some of the scores were just as bad as after a few drinks!",
+     "start": 217.263,
+     "end": 224.013
+    },
+    {
+     "index": 1,
+     "text": "As bad as someone at the legal limit for driving, in most of Europe.",
+     "start": 224.563,
+     "end": 229.063
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "chapter": 2,
+   "scene": "S16",
+   "heading": false,
+   "text": "On the worst tests, people reacted only about half as fast! And the longer they stayed up, the worse it got.",
+   "start": 231.063,
+   "end": 238.8,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "On the worst tests, people reacted only about half as fast!",
+     "start": 231.063,
+     "end": 235.0
+    },
+    {
+     "index": 1,
+     "text": "And the longer they stayed up, the worse it got.",
+     "start": 235.55,
+     "end": 238.8
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "chapter": 2,
+   "scene": "S17",
+   "heading": false,
+   "text": "So if you've ever stayed up very late, and then driven home? In some ways, you were driving like you'd been drinking. Without a single drink!",
+   "start": 240.8,
+   "end": 251.338,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So if you've ever stayed up very late, and then driven home?",
+     "start": 240.8,
+     "end": 244.8
+    },
+    {
+     "index": 1,
+     "text": "In some ways, you were driving like you'd been drinking.",
+     "start": 245.35,
+     "end": 249.1
+    },
+    {
+     "index": 2,
+     "text": "Without a single drink!",
+     "start": 249.65,
+     "end": 251.338
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "chapter": 3,
+   "scene": "S18",
+   "heading": false,
+   "text": "Seven in the morning, day two. Ollie has been awake for a whole day! And now, something really strange begins. Parts of his brain start to fall asleep, while Ollie is still awake!",
+   "start": 256.738,
+   "end": 270.388,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Seven in the morning, day two.",
+     "start": 256.738,
+     "end": 258.863
+    },
+    {
+     "index": 1,
+     "text": "Ollie has been awake for a whole day!",
+     "start": 259.413,
+     "end": 261.975
+    },
+    {
+     "index": 2,
+     "text": "And now, something really strange begins.",
+     "start": 262.525,
+     "end": 265.338
+    },
+    {
+     "index": 3,
+     "text": "Parts of his brain start to fall asleep, while Ollie is still awake!",
+     "start": 265.888,
+     "end": 270.388
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "chapter": 3,
+   "scene": "S19",
+   "heading": false,
+   "text": "In 2011, scientists watched single brain cells in rats that were kept awake. The rats looked wide awake! Eyes open, moving around. But inside, little groups of brain cells kept switching off for a moment. Like tiny naps!",
+   "start": 272.388,
+   "end": 289.338,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "In 2011, scientists watched single brain cells in rats that were kept awake.",
+     "start": 272.388,
+     "end": 277.388
+    },
+    {
+     "index": 1,
+     "text": "The rats looked wide awake!",
+     "start": 277.938,
+     "end": 279.875
+    },
+    {
+     "index": 2,
+     "text": "Eyes open, moving around.",
+     "start": 280.425,
+     "end": 282.238
+    },
+    {
+     "index": 3,
+     "text": "But inside, little groups of brain cells kept switching off for a moment.",
+     "start": 282.788,
+     "end": 287.6
+    },
+    {
+     "index": 4,
+     "text": "Like tiny naps!",
+     "start": 288.15,
+     "end": 289.338
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "chapter": 3,
+   "scene": "S20",
+   "heading": false,
+   "text": "And the longer the rats stayed up, the more often it happened. And when it did, they were more likely to miss the treat they were reaching for!",
+   "start": 291.338,
+   "end": 301.263,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And the longer the rats stayed up, the more often it happened.",
+     "start": 291.338,
+     "end": 295.463
+    },
+    {
+     "index": 1,
+     "text": "And when it did, they were more likely to miss the treat they were reaching for!",
+     "start": 296.013,
+     "end": 301.263
+    }
+   ]
+  },
+  {
+   "index": 20,
+   "chapter": 3,
+   "scene": "S21",
+   "heading": false,
+   "text": "A few years later, a team in Los Angeles saw something very similar in people. As they got sleepier, their brain cells answered more slowly, and more weakly. For a tired driver, that means even seeing someone step onto the road takes longer!",
+   "start": 303.263,
+   "end": 320.05,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "A few years later, a team in Los Angeles saw something very similar in people.",
+     "start": 303.263,
+     "end": 308.388
+    },
+    {
+     "index": 1,
+     "text": "As they got sleepier, their brain cells answered more slowly, and more weakly.",
+     "start": 308.938,
+     "end": 314.063
+    },
+    {
+     "index": 2,
+     "text": "For a tired driver, that means even seeing someone step onto the road takes longer!",
+     "start": 314.613,
+     "end": 320.05
+    }
+   ]
+  },
+  {
+   "index": 21,
+   "chapter": 3,
+   "scene": "S22",
+   "heading": false,
+   "text": "Push it further, and you get a microsleep. For a few seconds, your brain is simply gone! Sometimes, with your eyes wide open. And you don't even notice.",
+   "start": 322.05,
+   "end": 334.013,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Push it further, and you get a microsleep.",
+     "start": 322.05,
+     "end": 324.925
+    },
+    {
+     "index": 1,
+     "text": "For a few seconds, your brain is simply gone!",
+     "start": 325.475,
+     "end": 328.538
+    },
+    {
+     "index": 2,
+     "text": "Sometimes, with your eyes wide open.",
+     "start": 329.088,
+     "end": 331.588
+    },
+    {
+     "index": 3,
+     "text": "And you don't even notice.",
+     "start": 332.138,
+     "end": 334.013
+    }
+   ]
+  },
+  {
+   "index": 22,
+   "chapter": 3,
+   "scene": "S23",
+   "heading": false,
+   "text": "A few seconds? That sounds harmless! Until you're on a motorway. At that speed, in three seconds, you travel almost the length of a football pitch! With nobody driving.",
+   "start": 336.013,
+   "end": 349.713,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "A few seconds?",
+     "start": 336.013,
+     "end": 337.138
+    },
+    {
+     "index": 1,
+     "text": "That sounds harmless!",
+     "start": 337.688,
+     "end": 339.25
+    },
+    {
+     "index": 2,
+     "text": "Until you're on a motorway.",
+     "start": 339.8,
+     "end": 341.738
+    },
+    {
+     "index": 3,
+     "text": "At that speed, in three seconds, you travel almost the length of a football pitch!",
+     "start": 342.288,
+     "end": 347.663
+    },
+    {
+     "index": 4,
+     "text": "With nobody driving.",
+     "start": 348.213,
+     "end": 349.713
+    }
+   ]
+  },
+  {
+   "index": 23,
+   "chapter": 3,
+   "scene": "S24",
+   "heading": false,
+   "text": "In 2018, American researchers studied videos of drivers' faces, from just before hundreds of real crashes. Their estimate? Nearly one in ten crashes involved a sleepy driver. Many times more than the official numbers said!",
+   "start": 351.713,
+   "end": 368.05,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "In 2018, American researchers studied videos of drivers' faces, from just before hundreds of real crashes.",
+     "start": 351.713,
+     "end": 358.588
+    },
+    {
+     "index": 1,
+     "text": "Their estimate?",
+     "start": 359.138,
+     "end": 360.325
+    },
+    {
+     "index": 2,
+     "text": "Nearly one in ten crashes involved a sleepy driver.",
+     "start": 360.875,
+     "end": 364.313
+    },
+    {
+     "index": 3,
+     "text": "Many times more than the official numbers said!",
+     "start": 364.863,
+     "end": 368.05
+    }
+   ]
+  },
+  {
+   "index": 24,
+   "chapter": 3,
+   "scene": "S25",
+   "heading": false,
+   "text": "And then, later that morning, something odd happens. Ollie feels better! Did he beat it?",
+   "start": 370.05,
+   "end": 377.275,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And then, later that morning, something odd happens.",
+     "start": 370.05,
+     "end": 373.55
+    },
+    {
+     "index": 1,
+     "text": "Ollie feels better!",
+     "start": 374.1,
+     "end": 375.538
+    },
+    {
+     "index": 2,
+     "text": "Did he beat it?",
+     "start": 376.088,
+     "end": 377.275
+    }
+   ]
+  },
+  {
+   "index": 25,
+   "chapter": 3,
+   "scene": "S26",
+   "heading": false,
+   "text": "Nope! That's just his body clock, giving him a push. People call it a second wind. But the sand is still piling up! The clock is only covering for it. For now.",
+   "start": 379.275,
+   "end": 393.188,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Nope!",
+     "start": 379.275,
+     "end": 379.875
+    },
+    {
+     "index": 1,
+     "text": "That's just his body clock, giving him a push.",
+     "start": 380.425,
+     "end": 383.55
+    },
+    {
+     "index": 2,
+     "text": "People call it a second wind.",
+     "start": 384.1,
+     "end": 386.163
+    },
+    {
+     "index": 3,
+     "text": "But the sand is still piling up!",
+     "start": 386.713,
+     "end": 388.963
+    },
+    {
+     "index": 4,
+     "text": "The clock is only covering for it.",
+     "start": 389.513,
+     "end": 391.888
+    },
+    {
+     "index": 5,
+     "text": "For now.",
+     "start": 392.438,
+     "end": 393.188
+    }
+   ]
+  },
+  {
+   "index": 26,
+   "chapter": 4,
+   "scene": "S27",
+   "heading": false,
+   "text": "Day two, afternoon. Ollie has been awake for about thirty hours, and tiny things are suddenly very, very annoying. This page is loading slowly, on purpose!",
+   "start": 398.588,
+   "end": 410.0,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Day two, afternoon.",
+     "start": 398.588,
+     "end": 400.025
+    },
+    {
+     "index": 1,
+     "text": "Ollie has been awake for about thirty hours, and tiny things are suddenly very, very annoying.",
+     "start": 400.575,
+     "end": 406.7
+    },
+    {
+     "index": 2,
+     "text": "This page is loading slowly, on purpose!",
+     "start": 407.25,
+     "end": 410.0
+    }
+   ]
+  },
+  {
+   "index": 27,
+   "chapter": 4,
+   "scene": "S28",
+   "heading": false,
+   "text": "Deep in your brain sits something the size of an almond. It's called the amygdala. Think of it as your alarm! Normally, the front of your brain keeps that alarm under control. Like a calm manager.",
+   "start": 412.0,
+   "end": 427.45,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Deep in your brain sits something the size of an almond.",
+     "start": 412.0,
+     "end": 415.75
+    },
+    {
+     "index": 1,
+     "text": "It's called the amygdala.",
+     "start": 416.3,
+     "end": 418.113
+    },
+    {
+     "index": 2,
+     "text": "Think of it as your alarm!",
+     "start": 418.663,
+     "end": 420.538
+    },
+    {
+     "index": 3,
+     "text": "Normally, the front of your brain keeps that alarm under control.",
+     "start": 421.088,
+     "end": 425.4
+    },
+    {
+     "index": 4,
+     "text": "Like a calm manager.",
+     "start": 425.95,
+     "end": 427.45
+    }
+   ]
+  },
+  {
+   "index": 28,
+   "chapter": 4,
+   "scene": "S29",
+   "heading": false,
+   "text": "In 2007, researchers kept people awake for a day and a half, and then showed them upsetting pictures. And compared with people who had slept, their alarm went off much, much more strongly! And the line to the calm manager had gone weak.",
+   "start": 429.45,
+   "end": 445.925,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "In 2007, researchers kept people awake for a day and a half, and then showed them upsetting pictures.",
+     "start": 429.45,
+     "end": 436.013
+    },
+    {
+     "index": 1,
+     "text": "And compared with people who had slept, their alarm went off much, much more strongly!",
+     "start": 436.563,
+     "end": 442.188
+    },
+    {
+     "index": 2,
+     "text": "And the line to the calm manager had gone weak.",
+     "start": 442.738,
+     "end": 445.925
+    }
+   ]
+  },
+  {
+   "index": 29,
+   "chapter": 4,
+   "scene": "S30",
+   "heading": false,
+   "text": "So the alarm got louder. And the manager stopped picking up the phone!",
+   "start": 447.925,
+   "end": 453.288,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So the alarm got louder.",
+     "start": 447.925,
+     "end": 449.675
+    },
+    {
+     "index": 1,
+     "text": "And the manager stopped picking up the phone!",
+     "start": 450.225,
+     "end": 453.288
+    }
+   ]
+  },
+  {
+   "index": 30,
+   "chapter": 4,
+   "scene": "S31",
+   "heading": false,
+   "text": "Meanwhile, Ollie is hungry. Very hungry! And not for salad.",
+   "start": 455.288,
+   "end": 460.7,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Meanwhile, Ollie is hungry.",
+     "start": 455.288,
+     "end": 457.225
+    },
+    {
+     "index": 1,
+     "text": "Very hungry!",
+     "start": 457.775,
+     "end": 458.775
+    },
+    {
+     "index": 2,
+     "text": "And not for salad.",
+     "start": 459.325,
+     "end": 460.7
+    }
+   ]
+  },
+  {
+   "index": 31,
+   "chapter": 4,
+   "scene": "S32",
+   "heading": false,
+   "text": "Your appetite is partly run by two messengers. One of them says: I'm full! The other one says: feed me! In one study, young men slept only about four hours, for just two nights.",
+   "start": 462.7,
+   "end": 476.225,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Your appetite is partly run by two messengers.",
+     "start": 462.7,
+     "end": 465.825
+    },
+    {
+     "index": 1,
+     "text": "One of them says: I'm full!",
+     "start": 466.375,
+     "end": 468.313
+    },
+    {
+     "index": 2,
+     "text": "The other one says: feed me!",
+     "start": 468.863,
+     "end": 470.863
+    },
+    {
+     "index": 3,
+     "text": "In one study, young men slept only about four hours, for just two nights.",
+     "start": 471.413,
+     "end": 476.225
+    }
+   ]
+  },
+  {
+   "index": 32,
+   "chapter": 4,
+   "scene": "S33",
+   "heading": false,
+   "text": "And the \"I'm full\" messenger got quieter. The \"feed me\" messenger got louder. And what did they want most? Sweets, salty snacks and bread! So if your late night ends with a bag of crisps, don't blame yourself. Blame the messengers!",
+   "start": 478.225,
+   "end": 496.6,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And the \"I'm full\" messenger got quieter.",
+     "start": 478.225,
+     "end": 481.038
+    },
+    {
+     "index": 1,
+     "text": "The \"feed me\" messenger got louder.",
+     "start": 481.588,
+     "end": 484.025
+    },
+    {
+     "index": 2,
+     "text": "And what did they want most?",
+     "start": 484.575,
+     "end": 486.575
+    },
+    {
+     "index": 3,
+     "text": "Sweets, salty snacks and bread!",
+     "start": 487.125,
+     "end": 489.313
+    },
+    {
+     "index": 4,
+     "text": "So if your late night ends with a bag of crisps, don't blame yourself.",
+     "start": 489.863,
+     "end": 494.488
+    },
+    {
+     "index": 5,
+     "text": "Blame the messengers!",
+     "start": 495.038,
+     "end": 496.6
+    }
+   ]
+  },
+  {
+   "index": 33,
+   "chapter": 4,
+   "scene": "S34",
+   "heading": false,
+   "text": "And something else is happening, that Ollie can't feel at all. In 2018, scientists scanned people's brains after a normal night, and again after a night with no sleep. And after just one sleepless night, a sticky protein had gone up, by a little.",
+   "start": 498.6,
+   "end": 515.7,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And something else is happening, that Ollie can't feel at all.",
+     "start": 498.6,
+     "end": 502.725
+    },
+    {
+     "index": 1,
+     "text": "In 2018, scientists scanned people's brains after a normal night, and again after a night with no sleep.",
+     "start": 503.275,
+     "end": 510.025
+    },
+    {
+     "index": 2,
+     "text": "And after just one sleepless night, a sticky protein had gone up, by a little.",
+     "start": 510.575,
+     "end": 515.7
+    }
+   ]
+  },
+  {
+   "index": 34,
+   "chapter": 4,
+   "scene": "S35",
+   "heading": false,
+   "text": "That protein is the one that clumps together in Alzheimer's disease. So does one all-nighter give you Alzheimer's? No! That's a myth. It was a small study, and nobody knows yet what the rise really means.",
+   "start": 517.7,
+   "end": 533.813,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "That protein is the one that clumps together in Alzheimer's disease.",
+     "start": 517.7,
+     "end": 522.2
+    },
+    {
+     "index": 1,
+     "text": "So does one all-nighter give you Alzheimer's?",
+     "start": 522.75,
+     "end": 525.813
+    },
+    {
+     "index": 2,
+     "text": "No!",
+     "start": 526.363,
+     "end": 526.963
+    },
+    {
+     "index": 3,
+     "text": "That's a myth.",
+     "start": 527.513,
+     "end": 528.638
+    },
+    {
+     "index": 4,
+     "text": "It was a small study, and nobody knows yet what the rise really means.",
+     "start": 529.188,
+     "end": 533.813
+    }
+   ]
+  },
+  {
+   "index": 35,
+   "chapter": 4,
+   "scene": "S36",
+   "heading": false,
+   "text": "So does sleep wash your brain clean? In 2013, a famous study in mice said yes! While they slept, the brain rinsed out its waste about twice as fast. But in 2024, another team measured it in a different way, and found the opposite! So sleep and brain waste seem to be linked. But how? Scientists are still arguing about it.",
+   "start": 535.813,
+   "end": 560.613,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So does sleep wash your brain clean?",
+     "start": 535.813,
+     "end": 538.313
+    },
+    {
+     "index": 1,
+     "text": "In 2013, a famous study in mice said yes!",
+     "start": 538.863,
+     "end": 541.675
+    },
+    {
+     "index": 2,
+     "text": "While they slept, the brain rinsed out its waste about twice as fast.",
+     "start": 542.225,
+     "end": 546.788
+    },
+    {
+     "index": 3,
+     "text": "But in 2024, another team measured it in a different way, and found the opposite!",
+     "start": 547.338,
+     "end": 552.65
+    },
+    {
+     "index": 4,
+     "text": "So sleep and brain waste seem to be linked.",
+     "start": 553.2,
+     "end": 556.138
+    },
+    {
+     "index": 5,
+     "text": "But how?",
+     "start": 556.688,
+     "end": 557.438
+    },
+    {
+     "index": 6,
+     "text": "Scientists are still arguing about it.",
+     "start": 557.988,
+     "end": 560.613
+    }
+   ]
+  },
+  {
+   "index": 36,
+   "chapter": 4,
+   "scene": "S37",
+   "heading": false,
+   "text": "And remember. So far, Ollie has missed only one night!",
+   "start": 562.613,
+   "end": 566.975,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And remember.",
+     "start": 562.613,
+     "end": 563.675
+    },
+    {
+     "index": 1,
+     "text": "So far, Ollie has missed only one night!",
+     "start": 564.225,
+     "end": 566.975
+    }
+   ]
+  },
+  {
+   "index": 37,
+   "chapter": 5,
+   "scene": "S38",
+   "heading": false,
+   "text": "Night two! Ollie has been awake for forty hours, and this night is much harder than the first one. The pressure is huge. And his body clock is at its very lowest point.",
+   "start": 572.375,
+   "end": 585.338,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Night two!",
+     "start": 572.375,
+     "end": 573.25
+    },
+    {
+     "index": 1,
+     "text": "Ollie has been awake for forty hours, and this night is much harder than the first one.",
+     "start": 573.8,
+     "end": 579.488
+    },
+    {
+     "index": 2,
+     "text": "The pressure is huge.",
+     "start": 580.038,
+     "end": 581.6
+    },
+    {
+     "index": 3,
+     "text": "And his body clock is at its very lowest point.",
+     "start": 582.15,
+     "end": 585.338
+    }
+   ]
+  },
+  {
+   "index": 38,
+   "chapter": 5,
+   "scene": "S39",
+   "heading": false,
+   "text": "In 2018, a team went through twenty-one studies of people who didn't sleep. And they kept finding the same pattern, again and again!",
+   "start": 587.338,
+   "end": 596.575,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "In 2018, a team went through twenty-one studies of people who didn't sleep.",
+     "start": 587.338,
+     "end": 592.275
+    },
+    {
+     "index": 1,
+     "text": "And they kept finding the same pattern, again and again!",
+     "start": 592.825,
+     "end": 596.575
+    }
+   ]
+  },
+  {
+   "index": 39,
+   "chapter": 5,
+   "scene": "S40",
+   "heading": false,
+   "text": "First, small things look wrong. Shapes seem to move. Time feels strange. And some people feel as if they're watching themselves, from the outside!",
+   "start": 598.575,
+   "end": 610.162,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "First, small things look wrong.",
+     "start": 598.575,
+     "end": 600.763
+    },
+    {
+     "index": 1,
+     "text": "Shapes seem to move.",
+     "start": 601.312,
+     "end": 602.812
+    },
+    {
+     "index": 2,
+     "text": "Time feels strange.",
+     "start": 603.362,
+     "end": 604.8
+    },
+    {
+     "index": 3,
+     "text": "And some people feel as if they're watching themselves, from the outside!",
+     "start": 605.35,
+     "end": 610.162
+    }
+   ]
+  },
+  {
+   "index": 40,
+   "chapter": 5,
+   "scene": "S41",
+   "heading": false,
+   "text": "Then, after two days or more, people start to see, hear and feel things that aren't there. And after about three days, some of them believe things that aren't true at all! But to them, it feels completely real.",
+   "start": 612.162,
+   "end": 627.012,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Then, after two days or more, people start to see, hear and feel things that aren't there.",
+     "start": 612.162,
+     "end": 618.037
+    },
+    {
+     "index": 1,
+     "text": "And after about three days, some of them believe things that aren't true at all!",
+     "start": 618.587,
+     "end": 623.837
+    },
+    {
+     "index": 2,
+     "text": "But to them, it feels completely real.",
+     "start": 624.387,
+     "end": 627.012
+    }
+   ]
+  },
+  {
+   "index": 41,
+   "chapter": 5,
+   "scene": "S42",
+   "heading": false,
+   "text": "So by day three, Ollie might feel a hat on his head, that isn't there. He might hear someone call his name, in an empty room. And he might be very, very sure, that the walls are breathing!",
+   "start": 629.012,
+   "end": 642.487,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So by day three, Ollie might feel a hat on his head, that isn't there.",
+     "start": 629.012,
+     "end": 633.637
+    },
+    {
+     "index": 1,
+     "text": "He might hear someone call his name, in an empty room.",
+     "start": 634.187,
+     "end": 637.812
+    },
+    {
+     "index": 2,
+     "text": "And he might be very, very sure, that the walls are breathing!",
+     "start": 638.362,
+     "end": 642.487
+    }
+   ]
+  },
+  {
+   "index": 42,
+   "chapter": 6,
+   "scene": "S43",
+   "heading": false,
+   "text": "And that brings us back to our seventeen-year-old. His name was Randy Gardner! Reggie is playing him today. And the reason for all this? A science fair!",
+   "start": 647.887,
+   "end": 660.587,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And that brings us back to our seventeen-year-old.",
+     "start": 647.887,
+     "end": 651.262
+    },
+    {
+     "index": 1,
+     "text": "His name was Randy Gardner!",
+     "start": 651.812,
+     "end": 653.75
+    },
+    {
+     "index": 2,
+     "text": "Reggie is playing him today.",
+     "start": 654.3,
+     "end": 656.3
+    },
+    {
+     "index": 3,
+     "text": "And the reason for all this?",
+     "start": 656.85,
+     "end": 658.85
+    },
+    {
+     "index": 4,
+     "text": "A science fair!",
+     "start": 659.4,
+     "end": 660.587
+    }
+   ]
+  },
+  {
+   "index": 43,
+   "chapter": 6,
+   "scene": "S44",
+   "heading": false,
+   "text": "Two friends, Bruce and Joe, took turns to watch him, test him, and keep him awake. And soon, the newspapers heard about it!",
+   "start": 662.587,
+   "end": 671.262,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Two friends, Bruce and Joe, took turns to watch him, test him, and keep him awake.",
+     "start": 662.587,
+     "end": 667.962
+    },
+    {
+     "index": 1,
+     "text": "And soon, the newspapers heard about it!",
+     "start": 668.512,
+     "end": 671.262
+    }
+   ]
+  },
+  {
+   "index": 44,
+   "chapter": 6,
+   "scene": "S45",
+   "heading": false,
+   "text": "The story even reached a sleep scientist, called William Dement. And he was so curious, that he drove down to San Diego to see it for himself!",
+   "start": 673.262,
+   "end": 683.125,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "The story even reached a sleep scientist, called William Dement.",
+     "start": 673.262,
+     "end": 677.512
+    },
+    {
+     "index": 1,
+     "text": "And he was so curious, that he drove down to San Diego to see it for himself!",
+     "start": 678.062,
+     "end": 683.125
+    }
+   ]
+  },
+  {
+   "index": 45,
+   "chapter": 6,
+   "scene": "S46",
+   "heading": false,
+   "text": "By day three, Randy felt sick, and started to forget things. Then came the mood swings. Then, he saw things that weren't there. And yet, his body seemed fine! Dement even played basketball with him, to keep him awake.",
+   "start": 685.125,
+   "end": 701.887,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "By day three, Randy felt sick, and started to forget things.",
+     "start": 685.125,
+     "end": 689.125
+    },
+    {
+     "index": 1,
+     "text": "Then came the mood swings.",
+     "start": 689.675,
+     "end": 691.55
+    },
+    {
+     "index": 2,
+     "text": "Then, he saw things that weren't there.",
+     "start": 692.1,
+     "end": 694.787
+    },
+    {
+     "index": 3,
+     "text": "And yet, his body seemed fine!",
+     "start": 695.337,
+     "end": 697.462
+    },
+    {
+     "index": 4,
+     "text": "Dement even played basketball with him, to keep him awake.",
+     "start": 698.012,
+     "end": 701.887
+    }
+   ]
+  },
+  {
+   "index": 46,
+   "chapter": 6,
+   "scene": "S47",
+   "heading": false,
+   "text": "Then came day eleven, and that little test. One hundred. Ninety-three. Eighty-six. Seventy-nine. Seventy-two. Sixty-five. And stop.",
+   "start": 703.887,
+   "end": 717.487,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Then came day eleven, and that little test.",
+     "start": 703.887,
+     "end": 706.825
+    },
+    {
+     "index": 1,
+     "text": "One hundred.",
+     "start": 707.375,
+     "end": 708.375
+    },
+    {
+     "index": 2,
+     "text": "Ninety-three.",
+     "start": 708.925,
+     "end": 709.987
+    },
+    {
+     "index": 3,
+     "text": "Eighty-six.",
+     "start": 710.537,
+     "end": 711.475
+    },
+    {
+     "index": 4,
+     "text": "Seventy-nine.",
+     "start": 712.025,
+     "end": 713.087
+    },
+    {
+     "index": 5,
+     "text": "Seventy-two.",
+     "start": 713.637,
+     "end": 714.637
+    },
+    {
+     "index": 6,
+     "text": "Sixty-five.",
+     "start": 715.187,
+     "end": 716.125
+    },
+    {
+     "index": 7,
+     "text": "And stop.",
+     "start": 716.675,
+     "end": 717.487
+    }
+   ]
+  },
+  {
+   "index": 47,
+   "chapter": 6,
+   "scene": "S48",
+   "heading": false,
+   "text": "After eleven days, Randy finally went to sleep! He slept for almost fifteen hours. And in the weeks after that, doctors found no big lasting damage.",
+   "start": 719.487,
+   "end": 730.462,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "After eleven days, Randy finally went to sleep!",
+     "start": 719.487,
+     "end": 722.675
+    },
+    {
+     "index": 1,
+     "text": "He slept for almost fifteen hours.",
+     "start": 723.225,
+     "end": 725.6
+    },
+    {
+     "index": 2,
+     "text": "And in the weeks after that, doctors found no big lasting damage.",
+     "start": 726.15,
+     "end": 730.462
+    }
+   ]
+  },
+  {
+   "index": 48,
+   "chapter": 6,
+   "scene": "S49",
+   "heading": false,
+   "text": "Others soon claimed even longer times. But today, Guinness World Records won't accept this record any more. It's simply too dangerous!",
+   "start": 732.462,
+   "end": 742.562,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Others soon claimed even longer times.",
+     "start": 732.462,
+     "end": 735.087
+    },
+    {
+     "index": 1,
+     "text": "But today, Guinness World Records won't accept this record any more.",
+     "start": 735.637,
+     "end": 740.137
+    },
+    {
+     "index": 2,
+     "text": "It's simply too dangerous!",
+     "start": 740.687,
+     "end": 742.562
+    }
+   ]
+  },
+  {
+   "index": 49,
+   "chapter": 6,
+   "scene": "S50",
+   "heading": false,
+   "text": "Many years later, Randy did get serious trouble sleeping. Was it because of the experiment? Nobody knows! But he called it karma. So, Randy survived eleven days. But what if he had kept going?",
+   "start": 744.562,
+   "end": 760.5,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Many years later, Randy did get serious trouble sleeping.",
+     "start": 744.562,
+     "end": 748.375
+    },
+    {
+     "index": 1,
+     "text": "Was it because of the experiment?",
+     "start": 748.925,
+     "end": 751.237
+    },
+    {
+     "index": 2,
+     "text": "Nobody knows!",
+     "start": 751.787,
+     "end": 752.85
+    },
+    {
+     "index": 3,
+     "text": "But he called it karma.",
+     "start": 753.4,
+     "end": 755.087
+    },
+    {
+     "index": 4,
+     "text": "So, Randy survived eleven days.",
+     "start": 755.637,
+     "end": 757.825
+    },
+    {
+     "index": 5,
+     "text": "But what if he had kept going?",
+     "start": 758.375,
+     "end": 760.5
+    }
+   ]
+  },
+  {
+   "index": 50,
+   "chapter": 7,
+   "scene": "S51",
+   "heading": false,
+   "text": "We can't test that on people. But in the 1980s, scientists in Chicago tested it on rats. And it isn't a nice story. Every time a rat fell asleep, the floor under it started to turn, and it had to walk, or get wet.",
+   "start": 765.9,
+   "end": 781.675,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "We can't test that on people.",
+     "start": 765.9,
+     "end": 767.962
+    },
+    {
+     "index": 1,
+     "text": "But in the 1980s, scientists in Chicago tested it on rats.",
+     "start": 768.512,
+     "end": 772.387
+    },
+    {
+     "index": 2,
+     "text": "And it isn't a nice story.",
+     "start": 772.937,
+     "end": 774.812
+    },
+    {
+     "index": 3,
+     "text": "Every time a rat fell asleep, the floor under it started to turn, and it had to walk, or get wet.",
+     "start": 775.362,
+     "end": 781.675
+    }
+   ]
+  },
+  {
+   "index": 51,
+   "chapter": 7,
+   "scene": "S52",
+   "heading": false,
+   "text": "The rats ate more and more, but they still lost weight. Their bodies burned energy about twice as fast! And they were always cold. As if nothing could warm them up.",
+   "start": 783.675,
+   "end": 796.387,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "The rats ate more and more, but they still lost weight.",
+     "start": 783.675,
+     "end": 787.362
+    },
+    {
+     "index": 1,
+     "text": "Their bodies burned energy about twice as fast!",
+     "start": 787.912,
+     "end": 791.1
+    },
+    {
+     "index": 2,
+     "text": "And they were always cold.",
+     "start": 791.65,
+     "end": 793.525
+    },
+    {
+     "index": 3,
+     "text": "As if nothing could warm them up.",
+     "start": 794.075,
+     "end": 796.387
+    }
+   ]
+  },
+  {
+   "index": 52,
+   "chapter": 7,
+   "scene": "S53",
+   "heading": false,
+   "text": "After two or three weeks, they died, or came very close. And the creepiest part? The scientists never found out exactly why!",
+   "start": 798.387,
+   "end": 807.862,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "After two or three weeks, they died, or came very close.",
+     "start": 798.387,
+     "end": 802.137
+    },
+    {
+     "index": 1,
+     "text": "And the creepiest part?",
+     "start": 802.687,
+     "end": 804.375
+    },
+    {
+     "index": 2,
+     "text": "The scientists never found out exactly why!",
+     "start": 804.925,
+     "end": 807.862
+    }
+   ]
+  },
+  {
+   "index": 53,
+   "chapter": 7,
+   "scene": "S54",
+   "heading": false,
+   "text": "Many years later, a team at Harvard looked again. This time, in fruit flies! And without sleep, the flies lived only about half as long.",
+   "start": 809.862,
+   "end": 820.087,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Many years later, a team at Harvard looked again.",
+     "start": 809.862,
+     "end": 813.175
+    },
+    {
+     "index": 1,
+     "text": "This time, in fruit flies!",
+     "start": 813.725,
+     "end": 815.6
+    },
+    {
+     "index": 2,
+     "text": "And without sleep, the flies lived only about half as long.",
+     "start": 816.15,
+     "end": 820.087
+    }
+   ]
+  },
+  {
+   "index": 54,
+   "chapter": 7,
+   "scene": "S55",
+   "heading": false,
+   "text": "But the trouble wasn't in the brain. It was in the gut! Harmful molecules had piled up there. And when the flies got something that mops them up, they lived almost normal lives. Even without sleep!",
+   "start": 822.087,
+   "end": 837.6,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But the trouble wasn't in the brain.",
+     "start": 822.087,
+     "end": 824.587
+    },
+    {
+     "index": 1,
+     "text": "It was in the gut!",
+     "start": 825.137,
+     "end": 826.512
+    },
+    {
+     "index": 2,
+     "text": "Harmful molecules had piled up there.",
+     "start": 827.062,
+     "end": 829.625
+    },
+    {
+     "index": 3,
+     "text": "And when the flies got something that mops them up, they lived almost normal lives.",
+     "start": 830.175,
+     "end": 835.612
+    },
+    {
+     "index": 4,
+     "text": "Even without sleep!",
+     "start": 836.162,
+     "end": 837.6
+    }
+   ]
+  },
+  {
+   "index": 55,
+   "chapter": 7,
+   "scene": "S56",
+   "heading": false,
+   "text": "Now, before you run off to buy some pills. That was in flies! Nobody has shown that it works in people.",
+   "start": 839.6,
+   "end": 847.762,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Now, before you run off to buy some pills.",
+     "start": 839.6,
+     "end": 842.475
+    },
+    {
+     "index": 1,
+     "text": "That was in flies!",
+     "start": 843.025,
+     "end": 844.4
+    },
+    {
+     "index": 2,
+     "text": "Nobody has shown that it works in people.",
+     "start": 844.95,
+     "end": 847.762
+    }
+   ]
+  },
+  {
+   "index": 56,
+   "chapter": 7,
+   "scene": "S57",
+   "heading": false,
+   "text": "And then, there's a very rare disease that runs in a few families. It's called fatal familial insomnia. It damages a part of the brain that helps you fall asleep. First, sleep gets difficult. Then, it gets harder and harder. And in the end, it doesn't come at all.",
+   "start": 849.762,
+   "end": 870.2,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And then, there's a very rare disease that runs in a few families.",
+     "start": 849.762,
+     "end": 854.137
+    },
+    {
+     "index": 1,
+     "text": "It's called fatal familial insomnia.",
+     "start": 854.687,
+     "end": 857.187
+    },
+    {
+     "index": 2,
+     "text": "It damages a part of the brain that helps you fall asleep.",
+     "start": 857.737,
+     "end": 861.612
+    },
+    {
+     "index": 3,
+     "text": "First, sleep gets difficult.",
+     "start": 862.162,
+     "end": 864.162
+    },
+    {
+     "index": 4,
+     "text": "Then, it gets harder and harder.",
+     "start": 864.712,
+     "end": 866.962
+    },
+    {
+     "index": 5,
+     "text": "And in the end, it doesn't come at all.",
+     "start": 867.512,
+     "end": 870.2
+    }
+   ]
+  },
+  {
+   "index": 57,
+   "chapter": 7,
+   "scene": "S58",
+   "heading": false,
+   "text": "There's no cure, and people die from it. But this disease harms the brain in many ways at once. So we can't say it's the missing sleep that kills.",
+   "start": 872.2,
+   "end": 883.05,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "There's no cure, and people die from it.",
+     "start": 872.2,
+     "end": 874.95
+    },
+    {
+     "index": 1,
+     "text": "But this disease harms the brain in many ways at once.",
+     "start": 875.5,
+     "end": 879.125
+    },
+    {
+     "index": 2,
+     "text": "So we can't say it's the missing sleep that kills.",
+     "start": 879.675,
+     "end": 883.05
+    }
+   ]
+  },
+  {
+   "index": 58,
+   "chapter": 7,
+   "scene": "S59",
+   "heading": false,
+   "text": "So how long could a healthy person survive, with no sleep at all? The honest answer is, we don't know! And there's no fair way to find out.",
+   "start": 885.05,
+   "end": 895.462,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So how long could a healthy person survive, with no sleep at all?",
+     "start": 885.05,
+     "end": 889.362
+    },
+    {
+     "index": 1,
+     "text": "The honest answer is, we don't know!",
+     "start": 889.912,
+     "end": 892.412
+    },
+    {
+     "index": 2,
+     "text": "And there's no fair way to find out.",
+     "start": 892.962,
+     "end": 895.462
+    }
+   ]
+  },
+  {
+   "index": 59,
+   "chapter": 8,
+   "scene": "S60",
+   "heading": false,
+   "text": "Most of us will never stay awake for eleven days. But now comes the part I promised you at the start!",
+   "start": 900.862,
+   "end": 908.162,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Most of us will never stay awake for eleven days.",
+     "start": 900.862,
+     "end": 904.175
+    },
+    {
+     "index": 1,
+     "text": "But now comes the part I promised you at the start!",
+     "start": 904.725,
+     "end": 908.162
+    }
+   ]
+  },
+  {
+   "index": 60,
+   "chapter": 8,
+   "scene": "S61",
+   "heading": false,
+   "text": "In 2003, scientists in Pennsylvania split healthy adults into groups. For two weeks, one group got eight hours in bed. One group got six. And one group didn't sleep at all, for three nights!",
+   "start": 910.162,
+   "end": 924.5,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "In 2003, scientists in Pennsylvania split healthy adults into groups.",
+     "start": 910.162,
+     "end": 914.725
+    },
+    {
+     "index": 1,
+     "text": "For two weeks, one group got eight hours in bed.",
+     "start": 915.275,
+     "end": 918.525
+    },
+    {
+     "index": 2,
+     "text": "One group got six.",
+     "start": 919.075,
+     "end": 920.45
+    },
+    {
+     "index": 3,
+     "text": "And one group didn't sleep at all, for three nights!",
+     "start": 921.0,
+     "end": 924.5
+    }
+   ]
+  },
+  {
+   "index": 61,
+   "chapter": 8,
+   "scene": "S62",
+   "heading": false,
+   "text": "And after two weeks, the people with six hours did as badly on some tests, as people who had stayed up for a whole night or two!",
+   "start": 926.5,
+   "end": 934.75,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And after two weeks, the people with six hours did as badly on some tests, as people who had stayed up for a whole night or two!",
+     "start": 926.5,
+     "end": 934.75
+    }
+   ]
+  },
+  {
+   "index": 62,
+   "chapter": 8,
+   "scene": "S63",
+   "heading": false,
+   "text": "But here's the scary part. They thought they were fine! They felt a bit sleepy, and then they got used to it. But their scores kept getting worse, and worse, and worse.",
+   "start": 936.75,
+   "end": 949.712,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But here's the scary part.",
+     "start": 936.75,
+     "end": 938.625
+    },
+    {
+     "index": 1,
+     "text": "They thought they were fine!",
+     "start": 939.175,
+     "end": 941.175
+    },
+    {
+     "index": 2,
+     "text": "They felt a bit sleepy, and then they got used to it.",
+     "start": 941.725,
+     "end": 945.287
+    },
+    {
+     "index": 3,
+     "text": "But their scores kept getting worse, and worse, and worse.",
+     "start": 945.837,
+     "end": 949.712
+    }
+   ]
+  },
+  {
+   "index": 63,
+   "chapter": 8,
+   "scene": "S64",
+   "heading": false,
+   "text": "And that's the trap! You get used to feeling tired. But your brain doesn't get used to being tired.",
+   "start": 951.712,
+   "end": 959.625,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And that's the trap!",
+     "start": 951.712,
+     "end": 953.212
+    },
+    {
+     "index": 1,
+     "text": "You get used to feeling tired.",
+     "start": 953.762,
+     "end": 955.887
+    },
+    {
+     "index": 2,
+     "text": "But your brain doesn't get used to being tired.",
+     "start": 956.437,
+     "end": 959.625
+    }
+   ]
+  },
+  {
+   "index": 64,
+   "chapter": 8,
+   "scene": "S65",
+   "heading": false,
+   "text": "And it's not only your brain! In one study, people who slept less than six hours a night were about four times more likely to catch a cold, when they were given the virus!",
+   "start": 961.625,
+   "end": 973.3,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And it's not only your brain!",
+     "start": 961.625,
+     "end": 963.687
+    },
+    {
+     "index": 1,
+     "text": "In one study, people who slept less than six hours a night were about four times more likely to catch a cold, when they were given the virus!",
+     "start": 964.237,
+     "end": 973.3
+    }
+   ]
+  },
+  {
+   "index": 65,
+   "chapter": 8,
+   "scene": "S66",
+   "heading": false,
+   "text": "Even one lost hour can show up! In the American state of Michigan, hospitals saw about a quarter more heart attacks on the Monday after the clocks go forward. Those heart attacks were probably coming anyway. But still. One hour!",
+   "start": 975.3,
+   "end": 992.75,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Even one lost hour can show up!",
+     "start": 975.3,
+     "end": 977.487
+    },
+    {
+     "index": 1,
+     "text": "In the American state of Michigan, hospitals saw about a quarter more heart attacks on the Monday after the clocks go forward.",
+     "start": 978.037,
+     "end": 986.162
+    },
+    {
+     "index": 2,
+     "text": "Those heart attacks were probably coming anyway.",
+     "start": 986.712,
+     "end": 989.962
+    },
+    {
+     "index": 3,
+     "text": "But still.",
+     "start": 990.512,
+     "end": 991.387
+    },
+    {
+     "index": 4,
+     "text": "One hour!",
+     "start": 991.937,
+     "end": 992.75
+    }
+   ]
+  },
+  {
+   "index": 66,
+   "chapter": 8,
+   "scene": "S67",
+   "heading": false,
+   "text": "So how much do you need? Health experts say adults need at least seven hours. And in the United States, about three in ten adults don't get it!",
+   "start": 994.75,
+   "end": 1005.412,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So how much do you need?",
+     "start": 994.75,
+     "end": 996.5
+    },
+    {
+     "index": 1,
+     "text": "Health experts say adults need at least seven hours.",
+     "start": 997.05,
+     "end": 1000.55
+    },
+    {
+     "index": 2,
+     "text": "And in the United States, about three in ten adults don't get it!",
+     "start": 1001.1,
+     "end": 1005.412
+    }
+   ]
+  },
+  {
+   "index": 67,
+   "chapter": 9,
+   "scene": "S68",
+   "heading": false,
+   "text": "So, what happens if you stop sleeping? First, you think like you're drunk. Then, your brain starts taking naps without asking you! Your feelings lose their brakes, and you want all the snacks. And after a few days, even the walls start to move.",
+   "start": 1010.812,
+   "end": 1029.262,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So, what happens if you stop sleeping?",
+     "start": 1010.812,
+     "end": 1013.437
+    },
+    {
+     "index": 1,
+     "text": "First, you think like you're drunk.",
+     "start": 1013.987,
+     "end": 1016.425
+    },
+    {
+     "index": 2,
+     "text": "Then, your brain starts taking naps without asking you!",
+     "start": 1016.975,
+     "end": 1020.662
+    },
+    {
+     "index": 3,
+     "text": "Your feelings lose their brakes, and you want all the snacks.",
+     "start": 1021.212,
+     "end": 1025.275
+    },
+    {
+     "index": 4,
+     "text": "And after a few days, even the walls start to move.",
+     "start": 1025.825,
+     "end": 1029.262
+    }
+   ]
+  },
+  {
+   "index": 68,
+   "chapter": 9,
+   "scene": "S69",
+   "heading": false,
+   "text": "But there's good news, too! Randy slept for almost fifteen hours, and he bounced back. For most healthy people, a few bad nights seem to be something that sleep can fix.",
+   "start": 1031.262,
+   "end": 1043.55,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But there's good news, too!",
+     "start": 1031.262,
+     "end": 1033.2
+    },
+    {
+     "index": 1,
+     "text": "Randy slept for almost fifteen hours, and he bounced back.",
+     "start": 1033.75,
+     "end": 1037.625
+    },
+    {
+     "index": 2,
+     "text": "For most healthy people, a few bad nights seem to be something that sleep can fix.",
+     "start": 1038.175,
+     "end": 1043.55
+    }
+   ]
+  },
+  {
+   "index": 69,
+   "chapter": 9,
+   "scene": "S70",
+   "heading": false,
+   "text": "Because sleep isn't wasted time. It's when your body does its repairs! So, Ollie? You can go to bed now.",
+   "start": 1045.55,
+   "end": 1054.512,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Because sleep isn't wasted time.",
+     "start": 1045.55,
+     "end": 1047.8
+    },
+    {
+     "index": 1,
+     "text": "It's when your body does its repairs!",
+     "start": 1048.35,
+     "end": 1050.912
+    },
+    {
+     "index": 2,
+     "text": "So, Ollie?",
+     "start": 1051.462,
+     "end": 1052.337
+    },
+    {
+     "index": 3,
+     "text": "You can go to bed now.",
+     "start": 1052.887,
+     "end": 1054.512
+    }
+   ]
+  },
+  {
+   "index": 70,
+   "chapter": 9,
+   "scene": "S71",
+   "heading": false,
+   "text": "And if you're watching this at two in the morning. Go to sleep! Ollie will understand.",
+   "start": 1056.512,
+   "end": 1063.612,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And if you're watching this at two in the morning.",
+     "start": 1056.512,
+     "end": 1059.887
+    },
+    {
+     "index": 1,
+     "text": "Go to sleep!",
+     "start": 1060.437,
+     "end": 1061.437
+    },
+    {
+     "index": 2,
+     "text": "Ollie will understand.",
+     "start": 1061.987,
+     "end": 1063.612
+    }
+   ]
+  },
+  {
+   "index": 71,
+   "chapter": 9,
+   "scene": "S72",
+   "heading": false,
+   "text": "And tomorrow, there are more big questions waiting for you in the other videos on this channel. Subscribe so you don't miss the next one! And keep asking the big questions.",
+   "start": 1065.612,
+   "end": 1078.087,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And tomorrow, there are more big questions waiting for you in the other videos on this channel.",
+     "start": 1065.612,
+     "end": 1071.8
+    },
+    {
+     "index": 1,
+     "text": "Subscribe so you don't miss the next one!",
+     "start": 1072.35,
+     "end": 1075.162
+    },
+    {
+     "index": 2,
+     "text": "And keep asking the big questions.",
+     "start": 1075.712,
+     "end": 1078.087
+    }
+   ]
+  }
+ ]
+}

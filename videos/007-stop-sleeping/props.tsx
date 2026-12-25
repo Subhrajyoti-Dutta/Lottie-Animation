@@ -6,6 +6,8 @@ import { registerElement } from '../../shared/engine/registry';
 import { kf } from '../../shared/engine/kf';
 import { C, col } from '../../shared/brand/palette';
 import { S, c01, ez, rnd, label } from '../../shared/engine/props';
+import './places';
+import '../../shared/engine/skies';
 
 const K = (el: any, k: string, p: number, fb = 0) => kf(el[k], p, fb);
 const LIMB = '#2A3566';
@@ -406,7 +408,7 @@ registerElement('x007_chart', (el, p, t) => {
     for (let i = 0; i <= 96 * upto; i++) { const hr = i / 2; pts.push(`${X(hr).toFixed(1)},${f(hr).toFixed(1)}`); }
     return 'M' + pts.join(' L');
   };
-  const feltY = (hr: number) => -30 + clock(hr) * 1.1 + (hr / 48) * 160;
+  const feltY = (hr: number) => -30 + clock(hr) * 1.1 + (hr / 48) * 118;
   return S(
     <g>
       {!el.nobg && <rect x={-w / 2 - 40} y={-h / 2 - 30} width={w + 80} height={h + 90} rx={24} fill={C.grid} opacity={0.85} />}
@@ -415,9 +417,9 @@ registerElement('x007_chart', (el, p, t) => {
       {show !== 'clock' && <path d={path(pres, k)} fill="none" stroke={C.lemon} strokeWidth={10} strokeLinecap="round" opacity={1 - felt * 0.35} />}
       {show !== 'pressure' && <path d={path((hr) => -h * 0.05 + clock(hr), k)} fill="none" stroke={C.aqua} strokeWidth={10} strokeLinecap="round" opacity={1 - felt * 0.35} />}
       {show !== 'clock' && k > 0.98 && txt('Pressure', X(44), pres(44) - 30, 34, C.lemon, 1, 'end')}
-      {show !== 'pressure' && k > 0.98 && txt('Body Clock', X(4), -h * 0.05 + clock(4) - 30, 34, C.aqua, 1, 'start')}
+      {show !== 'pressure' && k > 0.98 && txt('Body Clock', X(9), -h * 0.05 + clock(9) - 26, 34, C.aqua)}
       {felt > 0.01 && <path d={path(feltY, felt)} fill="none" stroke={C.paper} strokeWidth={9} strokeLinecap="round" />}
-      {felt > 0.98 && txt('How Awake You Feel', X(34), feltY(34) + 54, 32, C.paper)}
+      {felt > 0.98 && txt('How Awake You Feel', X(21), feltY(21) + 48, 32, C.paper)}
       {dash > 0.01 && <path d={path(pres, 1)} fill="none" stroke={C.lemon} strokeWidth={8} strokeDasharray="18 14" opacity={dash} />}
       {now >= 0 && <g transform={`translate(${X(now)},0)`}>
         <line x1={0} y1={-h / 2} x2={0} y2={h / 2} stroke={C.flamingo} strokeWidth={5} strokeDasharray="12 10" />
@@ -505,9 +507,9 @@ registerElement('x007_cars100', (el, p, t) => {
         const r = gap * 0.36;
         return (
           <g key={i} transform={`translate(${cx},${cy})`}>
-            <rect x={-r} y={-r * 0.5} width={r * 2} height={r} rx={r * 0.35} fill={C.grid} stroke={C.paper} strokeOpacity={0.25} strokeWidth={2} />
+            <rect x={-r} y={-r * 0.5} width={r * 2} height={r} rx={r * 0.35} fill="#8C9CDC" />
             {kh > 0 && <rect x={-r} y={-r * 0.5} width={r * 2 * kh} height={r} rx={r * 0.35} fill={fill} />}
-            <rect x={-r * 0.5} y={-r * 0.85} width={r} height={r * 0.4} rx={r * 0.18} fill={kh > 0 ? fill : C.grid} />
+            <rect x={-r * 0.5} y={-r * 0.85} width={r} height={r * 0.4} rx={r * 0.18} fill={kh > 0 ? fill : '#8C9CDC'} />
             {ko > 0 && <rect x={-r - 6} y={-r - 2} width={r * 2 + 12} height={r * 1.6} rx={r * 0.4} fill="none" stroke={C.paper} strokeWidth={5} opacity={ko} />}
           </g>
         );
@@ -696,9 +698,8 @@ registerElement('x007_map', (el, p, t) => {
   const [cx, cy] = route(k);
   return S(
     <g transform={`scale(${s})`}>
-      <rect x={-300} y={-340} width={570} height={680} rx={30} fill={C.cobalt} opacity={0.35} />
+      <rect x={-300} y={-340} width={570} height={680} rx={30} fill="#3A66C4" />
       <path d={coast} fill="#3FB37F" />
-      <path d={coast} fill={C.deep} opacity={0.12} transform="translate(-10,10)" />
       {k > 0.01 && <polyline points={pts.map((q) => q.join(',')).join(' ')} fill="none" stroke={C.paper} strokeWidth={6} strokeDasharray="4 14" strokeLinecap="round" />}
       {k > 0.01 && k < 0.99 && <rect x={cx - 18} y={cy - 12} width={36} height={24} rx={8} fill={C.flamingo} />}
       {st > 0.01 && <g opacity={st}><circle cx={A[0]} cy={A[1]} r={14} fill={C.paper} />{txt('Stanford', A[0] + 30, A[1] + 12, 34, C.paper, 1, 'start')}</g>}
@@ -957,7 +958,6 @@ registerElement('x007_crowd', (el, p, t) => {
         return <g key={i} transform={`translate(${x},${y + bob}) rotate(${d * (i % 2 ? 8 : -8)})`} opacity={1 - d * 0.55}>
           <path d="M-24,0 Q-26,-40 0,-44 Q26,-40 24,0Z" fill={c} />
           <circle cy={-58 + d * 6} r={18} fill={c} />
-          <ellipse cx={0} cy={2} rx={28} ry={6} fill={C.deep} opacity={0.25} />
           {sn > 0 && <g opacity={sn * (0.6 + 0.4 * Math.sin(t * 6 + i))}>{[0, 1, 2, 3].map((j) => <circle key={j} cx={24 + j * 10} cy={-60 + (j - 1.5) * 9} r={4} fill={C.paper} />)}</g>}
         </g>;
       })}

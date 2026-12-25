@@ -1,25 +1,21 @@
 # Video 006 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
 # is loaded too; entries here win. Subtitles keep the real spelling.
-# Lowercase hyphen respellings only (capitals get spelled out as letters).
+# Joined, no hyphens (the voice pauses at a hyphen).
 reviewed = ["Ollie", "Reggie", "Kiki", "Tess", "Stella", "Bo", "Loftus", "Frankland", "Richards", "Palmer", "Tuesday", "hippocampus", "dopamine", "reconsolidation", "petabyte", "Irvine", "Toronto", "Yale", "Wisconsin", "Belgium", "Amsterdam", "Duke"]
 
 [words]
 # German: "EB-ing-house".
-"Ebbinghaus" = "ebbing-house"
+"Ebbinghaus" = "Ebbinghouse"
 # Flemish first name, hard "g" approximated.
-"Gert" = "gairt"
+"Gert" = "Gehrt"
 # Russian: "LOO-ree-uh".
-"Luria" = "loo-ree-uh"
+"Luria" = "Looria"
 # Usual English pronunciation "mo-LAY-son" (no recording of the family found;
 # flagged for the user to listen).
-"Molaison" = "mo-lay-son"
-"Radvansky" = "rad-van-skee"
+"Molaison" = "Molayson"
+"Radvansky" = "Radvansky"
 "Hardt" = "hart"
-# Initialisms said as letters or a word.
-"HSAM" = "aitch sam"
-"AJ" = "A J"
 # Nonsense syllables must sound like words, not letters.
 "dax" = "dacks"
 "bok" = "bock"
 "yat" = "yatt"
-"Salk" = "sawk"

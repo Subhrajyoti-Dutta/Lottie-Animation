@@ -6,11 +6,7 @@
 
 ## Files
 
-| What | Where (laptop, repo root `~/Code/Lottie-Animation`) |
-|---|---|
-| Video (1080p60) | `out/007/vK/`, the newest plain version folder (written by the queue's `final` job; check its report) |
-| Captions | the `.srt` in the same folder (upload as English captions; nothing is burned in) |
-| Thumbnails | `out/007/thumbs/` (from the `thumbs` job, made from `thumbs.json`) |
+The video, the captions (`.srt`) and the thumbnails come out of the final render, after the draft is approved.
 
 ## Title options
 
@@ -26,12 +22,10 @@ actually delivers. No number in it can go out of date.
 
 ## Description (paste as is)
 
-Chapter times below come from the draft narration. The final render uses
-the release narration, which can shift them by a second or two: copy the
-times from the `final` job's report if they differ.
+Chapter times come from the real narration (`python3 tools/qa/upload_chapters.py 007`).
 
 ```
-What really happens to your body and brain if you just stop sleeping? We follow Ollie, an imaginary volunteer, hour by hour on the Awake Clock, and check every step against real studies: from feeling "basically fine" at 19 hours (on some tests as bad as a blood alcohol level of 0.05 percent) to tiny naps inside the brain, hallucinations by day three, and the 1963 record of Randy Gardner, who stayed awake for 264 hours.
+What really happens to your body and brain if you just stop sleeping? We follow Ollie, an imaginary volunteer, hour by hour on the Awake Clock, and check every step against real studies: from feeling "basically fine" late on the first night (while already reacting as if you had been drinking) to tiny naps inside the brain, hallucinations by day three, and Randy Gardner, the teenager who stayed awake for 11 days in 1963.
 
 Then the twist: you don't need an all-nighter. Six hours a night for two weeks can impair you as much as two full nights without sleep, and you barely notice.
 
@@ -50,7 +44,7 @@ Chapters
 18:09 Sleep Is Maintenance
 19:04 Outro
 
-The Awake Clock hours are a teaching device: real people differ. Labelled estimates (like the 28 metres per second at 100 km/h) are our own calculations.
+The Awake Clock hours are a teaching device: real people differ. The driving distance is our own estimate.
 
 Sources
 - Randy Gardner's record: NPR (2024) https://www.npr.org/2024/01/28/1227217274/sleep-deprivation-record
@@ -72,14 +66,11 @@ Sources
 - Flies, gut and sleep loss: Vaccaro et al., Cell (2020) https://pubmed.ncbi.nlm.nih.gov/32502393
 - Fatal familial insomnia: MSD Manual https://www.msdmanuals.com/home/brain-spinal-cord-and-nerve-disorders/prion-diseases/fatal-insomnia
 - Six hours a night for two weeks: Van Dongen et al., Sleep (2003) https://academic.oup.com/sleep/article/26/2/117/2709164
-- Blood sugar after short sleep: Spiegel et al., The Lancet (1999) https://pubmed.ncbi.nlm.nih.gov/10543671/
 - Short sleep and colds: Prather et al., Sleep (2015) https://pmc.ncbi.nlm.nih.gov/articles/PMC4531398
 - Clock change and heart attacks: Sandhu et al., Open Heart (2014) https://pmc.ncbi.nlm.nih.gov/articles/PMC4189320
 - How much US adults sleep: CDC NCHS Data Brief 559 (2024 data) https://www.cdc.gov/nchs/products/databriefs/db559.htm
 
 Animation, music and sound effects: original, made for this channel.
-
-Next: mind-control parasites.
 
 #sleep #brain #science
 ```
@@ -89,8 +80,7 @@ Next: mind-control parasites.
 sleep deprivation, what happens if you stop sleeping, no sleep, all nighter,
 staying awake, Randy Gardner, 264 hours awake, microsleep, sleep and brain,
 sleep science, hallucinations from no sleep, drowsy driving, sleep and hunger,
-fatal familial insomnia, how much sleep do you need, animated science,
-Behind the Questions
+fatal familial insomnia, how much sleep do you need, animated science
 
 ## Credits
 
@@ -106,7 +96,7 @@ Behind the Questions
       monetised channel, re-voice with the paid Azure Speech service (same
       voice) or another licensed voice before monetising. This was flagged by
       the narration tool's report.
-- [ ] Watch the 1080p60 file once end to end.
+- [ ] Watch the final file once end to end.
 - [ ] Re-check the CDC short-sleep figure (30.5% of US adults, 2024 data) is
       still the latest.
 - [ ] Upload the `.srt` as English captions (subtitles are not burned in).
@@ -115,7 +105,6 @@ Behind the Questions
 - [ ] Altered or synthetic content: answer "No" (animation is clearly not
       realistic) unless YouTube's current rules say otherwise for AI voices.
 - [ ] Add to playlist: Big Questions (body and brain).
-- [ ] End screen: link the next video (008 mind-control parasites) once it is
-      live, and a subscribe element.
+- [ ] End screen: two video slots on the right, subscribe button on the left.
 - [ ] Paste the description above; check chapter times against the final
       report.

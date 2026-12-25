@@ -13,17 +13,18 @@
      "window",
      "frames",
      "plant"
-    ]
+    ],
+    "backdrop": true
    },
    {
     "t": "text",
     "s": "What Did You Do on a Tuesday,\n3 Years Ago?",
     "x": 960,
     "y": 170,
-    "size": 76,
+    "size": 58,
     "color": "lemon",
     "at": 0.1883,
-    "until": 0.5302
+    "until": 0.5633
    },
    {
     "t": "x006_card",
@@ -110,7 +111,7 @@
     "y": 120,
     "size": 76,
     "color": "lemon",
-    "at": 0.8556
+    "at": 0.7732
    }
   ],
   "floor": false
@@ -129,7 +130,8 @@
      "window",
      "frames",
      "plant"
-    ]
+    ],
+    "backdrop": true
    },
    {
     "t": "x006_card",
@@ -290,7 +292,8 @@
      "window",
      "frames",
      "plant"
-    ]
+    ],
+    "backdrop": true
    },
    {
     "t": "x006_card",
@@ -537,7 +540,7 @@
     "y": 120,
     "size": 90,
     "color": "flamingo",
-    "at": 0.9283
+    "at": 0.9202
    }
   ],
   "floor": false
@@ -557,7 +560,8 @@
      "frames",
      "plant"
     ],
-    "until": 0.1154
+    "until": 0.1154,
+    "backdrop": true
    },
    {
     "t": "x006_mind",
@@ -567,10 +571,11 @@
     "ident": "place-mind",
     "items": [],
     "from": [
-     210,
-     810
+     560,
+     790
     ],
-    "at": 0.0061
+    "at": 0.0061,
+    "backdrop": true
    },
    {
     "t": "x006_dots",
@@ -609,7 +614,7 @@
     "s": "A Life: Almost 30,000 Days",
     "x": 960,
     "y": 120,
-    "size": 68,
+    "size": 65,
     "color": "lemon",
     "at": 0.3222,
     "until": 0.6236
@@ -738,7 +743,8 @@
      "frames",
      "plant"
     ],
-    "until": 0.1743
+    "until": 0.1743,
+    "backdrop": true
    },
    {
     "t": "x006_mind",
@@ -747,7 +753,12 @@
     "enter": "iris",
     "ident": "place-mind",
     "items": [],
-    "at": 0.0092
+    "from": [
+     210,
+     810
+    ],
+    "at": 0.0092,
+    "backdrop": true
    },
    {
     "t": "rect",
@@ -759,7 +770,7 @@
     "fill": "grid",
     "stroke": "grape",
     "sw": 6,
-    "at": 0.1944
+    "at": 0
    },
    {
     "t": "rect",
@@ -810,7 +821,7 @@
     "y": 190,
     "size": 42,
     "color": "paper",
-    "at": 0.8039
+    "at": 0.7725
    },
    {
     "t": "char",
@@ -1018,7 +1029,8 @@
      "frames",
      "plant"
     ],
-    "until": 0.1027
+    "until": 0.1027,
+    "backdrop": true
    },
    {
     "t": "x006_mind",
@@ -1026,7 +1038,12 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-mind",
-    "at": 0.0054
+    "from": [
+     960,
+     705
+    ],
+    "at": 0.0054,
+    "backdrop": true
    },
    {
     "t": "x006_button",
@@ -1081,7 +1098,7 @@
     "y": 460,
     "enter": "fade",
     "s": 130,
-    "at": 0.1054,
+    "at": 0,
     "until": 0.4612
    },
    {
@@ -1109,7 +1126,7 @@
     "s": "No Forgetting? Life Would Be Worse!",
     "x": 960,
     "y": 120,
-    "size": 60,
+    "size": 48,
     "color": "lemon",
     "at": 0.6774
    },
@@ -1419,7 +1436,8 @@
     "x": 960,
     "y": 540,
     "enter": "iris",
-    "ident": "place-study"
+    "ident": "place-study",
+    "backdrop": true
    },
    {
     "t": "text",
@@ -1428,8 +1446,8 @@
     "y": 120,
     "size": 68,
     "color": "lemon",
-    "at": 0.023,
-    "until": 0.1709
+    "at": 0.0163,
+    "until": 0.2009
    },
    {
     "t": "text",
@@ -1446,7 +1464,7 @@
     "s": "His Only Test Subject: Himself!",
     "x": 960,
     "y": 120,
-    "size": 62,
+    "size": 55,
     "color": "lemon",
     "at": 0.7664
    },
@@ -1567,7 +1585,8 @@
     "x": 960,
     "y": 540,
     "enter": "iris",
-    "ident": "place-study"
+    "ident": "place-study",
+    "backdrop": true
    },
    {
     "t": "rect",
@@ -1744,7 +1763,7 @@
     "y": 120,
     "size": 68,
     "color": "lemon",
-    "at": 0.8711
+    "at": 0.81
    },
    {
     "t": "char",
@@ -1837,7 +1856,8 @@
     "x": 960,
     "y": 540,
     "enter": "iris",
-    "ident": "place-study"
+    "ident": "place-study",
+    "backdrop": true
    },
    {
     "t": "clock",
@@ -1912,7 +1932,7 @@
     "y": 120,
     "size": 68,
     "color": "lemon",
-    "at": 0.7701
+    "at": 0.7389
    },
    {
     "t": "char",
@@ -2000,7 +2020,8 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-study",
-    "items": []
+    "items": [],
+    "backdrop": true
    },
    {
     "t": "x006_curve",
@@ -2033,7 +2054,7 @@
       3
      ]
     ],
-    "at": 0.1329,
+    "at": 0,
     "pts": [
      [
       "1 hour",
@@ -2086,7 +2107,8 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-study",
-    "items": []
+    "items": [],
+    "backdrop": true
    },
    {
     "t": "x006_curve",
@@ -2261,7 +2283,8 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-study",
-    "items": []
+    "items": [],
+    "backdrop": true
    },
    {
     "t": "x006_curve",
@@ -2315,7 +2338,7 @@
     "s": "\"You Forget Half of Everything in an Hour\"",
     "x": 960,
     "y": 120,
-    "size": 52,
+    "size": 40,
     "color": "paper",
     "at": 0.3177,
     "until": 0.5691
@@ -2340,7 +2363,7 @@
     "size": 68,
     "color": "aqua",
     "at": 0.587,
-    "until": 0.8982
+    "until": 0.8435
    },
    {
     "t": "text",
@@ -2349,7 +2372,7 @@
     "y": 120,
     "size": 68,
     "color": "lemon",
-    "at": 0.9094
+    "at": 0.8495
    },
    {
     "t": "char",
@@ -2464,7 +2487,8 @@
     "enter": "iris",
     "ident": "place-study",
     "items": [],
-    "until": 0.09
+    "until": 0.09,
+    "backdrop": true
    },
    {
     "t": "x006_home",
@@ -2476,7 +2500,12 @@
      "window",
      "plant"
     ],
-    "at": 0.0047
+    "from": [
+     1670,
+     825
+    ],
+    "at": 0.0047,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -2668,7 +2697,8 @@
     "enter": "iris",
     "ident": "place-study",
     "items": [],
-    "until": 0.2336
+    "until": 0.2336,
+    "backdrop": true
    },
    {
     "t": "x006_home",
@@ -2683,7 +2713,8 @@
      640,
      790
     ],
-    "at": 0.0123
+    "at": 0.0123,
+    "backdrop": true
    },
    {
     "t": "x006_diary",
@@ -2999,9 +3030,9 @@
     "s": "Moments Worth Writing Down",
     "x": 960,
     "y": 120,
-    "size": 68,
+    "size": 65,
     "color": "lemon",
-    "at": 0.8156
+    "at": 0.6951
    },
    {
     "t": "char",
@@ -3069,7 +3100,8 @@
     "enter": "iris",
     "ident": "place-study",
     "items": [],
-    "until": 0.1759
+    "until": 0.1759,
+    "backdrop": true
    },
    {
     "t": "x006_home",
@@ -3082,9 +3114,10 @@
     ],
     "from": [
      640,
-     800
+     790
     ],
-    "at": 0.0093
+    "at": 0.0093,
+    "backdrop": true
    },
    {
     "t": "x006_diary",
@@ -3228,7 +3261,7 @@
     "size": 68,
     "color": "flamingo",
     "at": 0.2671,
-    "until": 0.4731
+    "until": 0.5467
    },
    {
     "t": "text",
@@ -3343,7 +3376,8 @@
     "enter": "iris",
     "ident": "place-study",
     "items": [],
-    "until": 0.1018
+    "until": 0.1018,
+    "backdrop": true
    },
    {
     "t": "x006_home",
@@ -3358,7 +3392,8 @@
      640,
      800
     ],
-    "at": 0.0054
+    "at": 0.0054,
+    "backdrop": true
    },
    {
     "t": "x006_diary",
@@ -3471,7 +3506,7 @@
     "size": 68,
     "color": "lemon",
     "at": 0.0965,
-    "until": 0.2185
+    "until": 0.2167
    },
    {
     "t": "text",
@@ -3480,7 +3515,7 @@
     "y": 120,
     "size": 68,
     "color": "paper",
-    "at": 0.2238,
+    "at": 0.2221,
     "until": 0.3549
    },
    {
@@ -3491,14 +3526,14 @@
     "size": 68,
     "color": "paper",
     "at": 0.3603,
-    "until": 0.4882
+    "until": 0.4932
    },
    {
     "t": "text",
     "s": "The Ones He Thought About Again",
     "x": 960,
     "y": 120,
-    "size": 60,
+    "size": 55,
     "color": "lemon",
     "at": 0.5518
    },
@@ -3644,7 +3679,8 @@
      "stars",
      "window",
      "mobile"
-    ]
+    ],
+    "backdrop": true
    },
    {
     "t": "x006_ages",
@@ -3816,7 +3852,7 @@
     "size": 56,
     "color": "lemon",
     "at": 0.1611,
-    "until": 0.3339
+    "until": 0.3432
    },
    {
     "t": "text",
@@ -3826,7 +3862,7 @@
     "size": 68,
     "color": "lemon",
     "at": 0.4921,
-    "until": 0.5948
+    "until": 0.6385
    },
    {
     "t": "text",
@@ -3835,7 +3871,7 @@
     "y": 120,
     "size": 84,
     "color": "lemon",
-    "at": 0.8997
+    "at": 0.8715
    }
   ],
   "floor": false
@@ -3868,7 +3904,8 @@
       0.0746,
       1
      ]
-    ]
+    ],
+    "backdrop": true
    },
    {
     "t": "bubble",
@@ -3876,7 +3913,7 @@
     "y": 390,
     "w": 440,
     "h": 230,
-    "at": 0.2247,
+    "at": 0,
     "until": 0.4385
    },
    {
@@ -3886,8 +3923,8 @@
     "y": 390,
     "size": 52,
     "color": "lemon",
-    "at": 0.2929,
-    "until": 0.4385
+    "at": 0.2661,
+    "until": 0.4716
    },
    {
     "t": "x006_dots",
@@ -3929,7 +3966,7 @@
     "size": 68,
     "color": "lemon",
     "at": 0.5459,
-    "until": 0.8529
+    "until": 0.7738
    },
    {
     "t": "text",
@@ -3938,7 +3975,7 @@
     "y": 120,
     "size": 68,
     "color": "lemon",
-    "at": 0.8612
+    "at": 0.7821
    },
    {
     "t": "char",
@@ -4048,7 +4085,8 @@
     "items": [
      "stars",
      "window"
-    ]
+    ],
+    "backdrop": true
    },
    {
     "t": "x006_card",
@@ -4261,7 +4299,7 @@
     "size": 68,
     "color": "lemon",
     "at": 0.4529,
-    "until": 0.5666
+    "until": 0.5721
    },
    {
     "t": "text",
@@ -4519,7 +4557,8 @@
       0.0922,
       1
      ]
-    ]
+    ],
+    "backdrop": true
    },
    {
     "t": "text",
@@ -4528,8 +4567,8 @@
     "y": 120,
     "size": 84,
     "color": "lemon",
-    "at": 0.2436,
-    "until": 0.4185
+    "at": 0.2025,
+    "until": 0.4288
    },
    {
     "t": "text",
@@ -4703,12 +4742,8 @@
     "items": [
      "stars"
     ],
-    "was": [
-     "stars",
-     "window"
-    ],
-    "swap": 1,
-    "until": 0.119
+    "until": 0.119,
+    "backdrop": true
    },
    {
     "t": "x006_lab",
@@ -4720,10 +4755,11 @@
      "window"
     ],
     "from": [
-     480,
-     697
+     960,
+     810
     ],
-    "at": 0.0063
+    "at": 0.0063,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -4740,7 +4776,7 @@
     "s": "Babies in a Brain Scanner!",
     "x": 960,
     "y": 120,
-    "size": 68,
+    "size": 65,
     "color": "lemon",
     "at": 0.4182,
     "until": 0.6705
@@ -5167,12 +5203,8 @@
     "items": [
      "stars"
     ],
-    "was": [
-     "stars",
-     "window"
-    ],
-    "swap": 1,
-    "until": 0.0958
+    "until": 0.0958,
+    "backdrop": true
    },
    {
     "t": "x006_lab",
@@ -5182,10 +5214,11 @@
     "ident": "place-lab",
     "items": [],
     "from": [
-     780,
-     825
+     1183,
+     697
     ],
-    "at": 0.005
+    "at": 0.005,
+    "backdrop": true
    },
    {
     "t": "x006_card",
@@ -5354,7 +5387,7 @@
     "size": 68,
     "color": "lemon",
     "at": 0.3502,
-    "until": 0.9185
+    "until": 0.8971
    },
    {
     "t": "text",
@@ -5363,7 +5396,7 @@
     "y": 120,
     "size": 84,
     "color": "aqua",
-    "at": 0.9244
+    "at": 0.9022
    }
   ],
   "floor": false
@@ -5381,12 +5414,8 @@
     "items": [
      "stars"
     ],
-    "was": [
-     "stars",
-     "window"
-    ],
-    "swap": 1,
-    "until": 0.1667
+    "until": 0.1667,
+    "backdrop": true
    },
    {
     "t": "x006_mind",
@@ -5395,10 +5424,11 @@
     "enter": "iris",
     "ident": "place-mind",
     "from": [
-     960,
-     810
+     780,
+     825
     ],
-    "at": 0.0088
+    "at": 0.0088,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -5408,7 +5438,7 @@
     "size": 68,
     "color": "lemon",
     "at": 0.1933,
-    "until": 0.3581
+    "until": 0.4108
    },
    {
     "t": "text",
@@ -5609,12 +5639,8 @@
     "items": [
      "stars"
     ],
-    "was": [
-     "stars",
-     "window"
-    ],
-    "swap": 1,
-    "until": 0.1293
+    "until": 0.1293,
+    "backdrop": true
    },
    {
     "t": "x006_lab",
@@ -5625,7 +5651,12 @@
     "items": [
      "window"
     ],
-    "at": 0.0068
+    "from": [
+     960,
+     810
+    ],
+    "at": 0.0068,
+    "backdrop": true
    },
    {
     "t": "x006_mouse",
@@ -5652,7 +5683,7 @@
       0
      ]
     ],
-    "at": 0.1783,
+    "at": 0,
     "ident": "babym"
    },
    {
@@ -5766,7 +5797,7 @@
     "size": 68,
     "color": "paper",
     "at": 0.5665,
-    "until": 0.8777
+    "until": 0.8245
    },
    {
     "t": "text",
@@ -5775,7 +5806,7 @@
     "y": 120,
     "size": 68,
     "color": "aqua",
-    "at": 0.8845
+    "at": 0.8313
    }
   ],
   "floor": false
@@ -5793,12 +5824,8 @@
     "items": [
      "stars"
     ],
-    "was": [
-     "stars",
-     "window"
-    ],
-    "swap": 1,
-    "until": 0.1078
+    "until": 0.1078,
+    "backdrop": true
    },
    {
     "t": "x006_lab",
@@ -5807,7 +5834,8 @@
     "enter": "iris",
     "ident": "place-lab",
     "items": [],
-    "at": 0.0057
+    "at": 0.0057,
+    "backdrop": true
    },
    {
     "t": "x006_mouse",
@@ -5909,7 +5937,7 @@
     "y": 405,
     "size": 50,
     "color": "flamingo",
-    "at": 0.8935
+    "at": 0.89
    },
    {
     "t": "x006_brain",
@@ -5938,7 +5966,7 @@
     "s": "Young Brains Grow Lots of New Cells",
     "x": 960,
     "y": 120,
-    "size": 58,
+    "size": 48,
     "color": "lemon",
     "at": 0.1687
    }
@@ -5958,12 +5986,8 @@
     "items": [
      "stars"
     ],
-    "was": [
-     "stars",
-     "window"
-    ],
-    "swap": 1,
-    "until": 0.14
+    "until": 0.14,
+    "backdrop": true
    },
    {
     "t": "x006_lab",
@@ -5972,7 +5996,8 @@
     "enter": "iris",
     "ident": "place-lab",
     "items": [],
-    "at": 0.0074
+    "at": 0.0074,
+    "backdrop": true
    },
    {
     "t": "x006_map",
@@ -5999,7 +6024,7 @@
       1
      ]
     ],
-    "at": 0.177,
+    "at": 0,
     "sfx": [
      [
       0.7215,
@@ -6018,7 +6043,7 @@
     "s": "New Cells Join Old Memories",
     "x": 960,
     "y": 120,
-    "size": 68,
+    "size": 63,
     "color": "lemon",
     "at": 0.2213,
     "until": 0.6668
@@ -6048,12 +6073,8 @@
     "items": [
      "stars"
     ],
-    "was": [
-     "stars",
-     "window"
-    ],
-    "swap": 1,
-    "until": 0.1387
+    "until": 0.1387,
+    "backdrop": true
    },
    {
     "t": "x006_lab",
@@ -6064,7 +6085,8 @@
     "items": [
      "screens"
     ],
-    "at": 0.0073
+    "at": 0.0073,
+    "backdrop": true
    },
    {
     "t": "sign",
@@ -6187,7 +6209,7 @@
     "s": "A Strong Idea, Not a Proven Fact",
     "x": 960,
     "y": 120,
-    "size": 62,
+    "size": 53,
     "color": "lemon",
     "at": 0.7317
    }
@@ -6223,7 +6245,8 @@
       1.0,
       1
      ]
-    ]
+    ],
+    "backdrop": true
    },
    {
     "t": "char",
@@ -6299,7 +6322,8 @@
     "ident": "place-beach",
     "n": 11,
     "wash": 1,
-    "until": 0.131
+    "until": 0.131,
+    "backdrop": true
    },
    {
     "t": "x006_mind",
@@ -6307,7 +6331,12 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-mind",
-    "at": 0.0069
+    "from": [
+     1690,
+     800
+    ],
+    "at": 0.0069,
+    "backdrop": true
    },
    {
     "t": "x006_sweeper",
@@ -6376,7 +6405,7 @@
       1
      ]
     ],
-    "at": 0.131
+    "at": 0
    },
    {
     "t": "x006_card",
@@ -6423,8 +6452,8 @@
     "y": 120,
     "size": 68,
     "color": "paper",
-    "at": 0.4425,
-    "until": 0.5629
+    "at": 0.4144,
+    "until": 0.6041
    },
    {
     "t": "text",
@@ -6450,7 +6479,8 @@
     "ident": "place-beach",
     "n": 11,
     "wash": 1,
-    "until": 0.1163
+    "until": 0.1163,
+    "backdrop": true
    },
    {
     "t": "x006_lab",
@@ -6461,7 +6491,8 @@
     "items": [
      "window"
     ],
-    "at": 0.0061
+    "at": 0.0061,
+    "backdrop": true
    },
    {
     "t": "x006_smell",
@@ -6584,7 +6615,7 @@
     "size": 68,
     "color": "lemon",
     "at": 0.2344,
-    "until": 0.3178
+    "until": 0.3862
    },
    {
     "t": "text",
@@ -6603,7 +6634,7 @@
     "y": 120,
     "size": 68,
     "color": "flamingo",
-    "at": 0.9082
+    "at": 0.8482
    }
   ],
   "floor": false
@@ -6620,7 +6651,8 @@
     "ident": "place-beach",
     "n": 11,
     "wash": 1,
-    "until": 0.1069
+    "until": 0.1069,
+    "backdrop": true
    },
    {
     "t": "x006_lab",
@@ -6629,7 +6661,8 @@
     "enter": "iris",
     "ident": "place-lab",
     "items": [],
-    "at": 0.0056
+    "at": 0.0056,
+    "backdrop": true
    },
    {
     "t": "x006_card",
@@ -6899,7 +6932,8 @@
     "ident": "place-beach",
     "n": 11,
     "wash": 1,
-    "until": 0.1228
+    "until": 0.1228,
+    "backdrop": true
    },
    {
     "t": "x006_mind",
@@ -6910,7 +6944,12 @@
     "items": [
      "cells"
     ],
-    "at": 0.0065
+    "from": [
+     1500,
+     830
+    ],
+    "at": 0.0065,
+    "backdrop": true
    },
    {
     "t": "x006_belt",
@@ -6932,7 +6971,7 @@
      2,
      6
     ],
-    "at": 0.1164
+    "at": 0
    },
    {
     "t": "text",
@@ -6941,8 +6980,8 @@
     "y": 120,
     "size": 84,
     "color": "lemon",
-    "at": 0.7931,
-    "until": 0.8632
+    "at": 0.7284,
+    "until": 0.8713
    },
    {
     "t": "text",
@@ -6951,7 +6990,7 @@
     "y": 120,
     "size": 68,
     "color": "lemon",
-    "at": 0.8761
+    "at": 0.8778
    },
    {
     "t": "char",
@@ -7062,7 +7101,8 @@
     "ident": "place-beach",
     "n": 11,
     "wash": 1,
-    "until": 0.3098
+    "until": 0.3098,
+    "backdrop": true
    },
    {
     "t": "x006_home",
@@ -7087,10 +7127,11 @@
      "plant"
     ],
     "from": [
-     760,
-     795
+     900,
+     880
     ],
-    "at": 0.0163
+    "at": 0.0163,
+    "backdrop": true
    },
    {
     "t": "char",
@@ -7140,7 +7181,7 @@
     "y": 120,
     "size": 110,
     "color": "lemon",
-    "at": 0.7554
+    "at": 0.7277
    }
   ],
   "floor": false
@@ -7157,7 +7198,8 @@
     "ident": "place-beach",
     "n": 11,
     "wash": 1,
-    "until": 0.1088
+    "until": 0.1088,
+    "backdrop": true
    },
    {
     "t": "x006_mind",
@@ -7178,7 +7220,12 @@
     "items": [
      "cells"
     ],
-    "at": 0.0057
+    "from": [
+     760,
+     795
+    ],
+    "at": 0.0057,
+    "backdrop": true
    },
    {
     "t": "x006_synapse",
@@ -7200,7 +7247,7 @@
       11
      ]
     ],
-    "at": 0.1476
+    "at": 0
    },
    {
     "t": "text",
@@ -7254,7 +7301,8 @@
     "ident": "place-beach",
     "n": 11,
     "wash": 1,
-    "until": 0.0899
+    "until": 0.0899,
+    "backdrop": true
    },
    {
     "t": "x006_mind",
@@ -7285,7 +7333,8 @@
      ]
     ],
     "items": [],
-    "at": 0.0047
+    "at": 0.0047,
+    "backdrop": true
    },
    {
     "t": "x006_sliders",
@@ -7331,7 +7380,7 @@
       1
      ]
     ],
-    "at": 0.0852
+    "at": 0
    },
    {
     "t": "text",
@@ -7351,16 +7400,16 @@
     "size": 68,
     "color": "aqua",
     "at": 0.5986,
-    "until": 0.8795
+    "until": 0.8524
    },
    {
     "t": "text",
     "s": "The Strong Ones Still Stand Out",
     "x": 960,
     "y": 120,
-    "size": 62,
+    "size": 55,
     "color": "lemon",
-    "at": 0.8889
+    "at": 0.8571
    },
    {
     "t": "char",
@@ -7485,7 +7534,8 @@
     "ident": "place-beach",
     "n": 11,
     "wash": 1,
-    "until": 0.0852
+    "until": 0.0852,
+    "backdrop": true
    },
    {
     "t": "x006_home",
@@ -7510,10 +7560,11 @@
      "plant"
     ],
     "from": [
-     1215,
-     727
+     1650,
+     815
     ],
-    "at": 0.0045
+    "at": 0.0045,
+    "backdrop": true
    },
    {
     "t": "char",
@@ -7661,7 +7712,8 @@
     "ident": "place-mind",
     "items": [
      "cells"
-    ]
+    ],
+    "backdrop": true
    },
    {
     "t": "x006_brain",
@@ -7813,7 +7865,8 @@
     "items": [
      "cells"
     ],
-    "until": 0.1234
+    "until": 0.1234,
+    "backdrop": true
    },
    {
     "t": "x006_lab",
@@ -7822,7 +7875,12 @@
     "enter": "iris",
     "ident": "place-lab",
     "items": [],
-    "at": 0.0065
+    "from": [
+     420,
+     805
+    ],
+    "at": 0.0065,
+    "backdrop": true
    },
    {
     "t": "x006_brain",
@@ -7830,7 +7888,7 @@
     "y": 470,
     "enter": "fade",
     "s": 150,
-    "at": 0.1234
+    "at": 0
    },
    {
     "t": "circle",
@@ -7876,7 +7934,7 @@
     "size": 68,
     "color": "lemon",
     "at": 0.2779,
-    "until": 0.43
+    "until": 0.4937
    },
    {
     "t": "text",
@@ -7885,17 +7943,17 @@
     "y": 120,
     "size": 68,
     "color": "lemon",
-    "at": 0.5651,
-    "until": 0.5924
+    "at": 0.5002,
+    "until": 0.6314
    },
    {
     "t": "text",
     "s": "More Sizes, More Information",
     "x": 960,
     "y": 120,
-    "size": 68,
+    "size": 60,
     "color": "lemon",
-    "at": 0.6054
+    "at": 0.6379
    }
   ],
   "floor": false
@@ -7923,7 +7981,8 @@
       0.0543,
       1
      ]
-    ]
+    ],
+    "backdrop": true
    },
    {
     "t": "x006_brain",
@@ -7932,7 +7991,7 @@
     "enter": "fade",
     "s": 165,
     "hip": 1,
-    "at": 0.1087
+    "at": 0
    },
    {
     "t": "x006_web",
@@ -7992,10 +8051,10 @@
     "s": "How Much Could a Brain Hold?",
     "x": 960,
     "y": 120,
-    "size": 68,
+    "size": 60,
     "color": "lemon",
     "at": 0.1024,
-    "until": 0.8905
+    "until": 0.8443
    },
    {
     "t": "text",
@@ -8004,7 +8063,7 @@
     "y": 120,
     "size": 88,
     "color": "lemon",
-    "at": 0.9095
+    "at": 0.8503
    }
   ],
   "floor": false
@@ -8020,11 +8079,8 @@
     "enter": "iris",
     "ident": "place-mind",
     "items": [],
-    "was": [
-     "cells"
-    ],
-    "swap": 1,
-    "until": 0.1011
+    "until": 0.1011,
+    "backdrop": true
    },
    {
     "t": "x006_lab",
@@ -8033,7 +8089,8 @@
     "enter": "iris",
     "ident": "place-lab",
     "items": [],
-    "at": 0.0053
+    "at": 0.0053,
+    "backdrop": true
    },
    {
     "t": "rect",
@@ -8045,7 +8102,7 @@
     "fill": "grid",
     "stroke": "paper",
     "sw": 8,
-    "at": 0.1011
+    "at": 0
    },
    {
     "t": "x006_card",
@@ -8263,7 +8320,7 @@
     "s": "3,000 Pictures, 3 Seconds Each",
     "x": 960,
     "y": 120,
-    "size": 60,
+    "size": 56,
     "color": "lemon",
     "at": 0.3343,
     "until": 0.646
@@ -8401,7 +8458,8 @@
     "x": 960,
     "y": 540,
     "enter": "iris",
-    "ident": "place-mind"
+    "ident": "place-mind",
+    "backdrop": true
    },
    {
     "t": "x006_card",
@@ -8436,7 +8494,7 @@
     "s": "Meet Some Very Special Memories",
     "x": 960,
     "y": 120,
-    "size": 62,
+    "size": 55,
     "color": "lemon",
     "at": 0.5779
    },
@@ -8608,7 +8666,8 @@
     "items": [
      "window",
      "shelf"
-    ]
+    ],
+    "backdrop": true
    },
    {
     "t": "text",
@@ -9099,9 +9158,9 @@
     "s": "15 Years Later: Still Perfect!",
     "x": 960,
     "y": 120,
-    "size": 62,
+    "size": 56,
     "color": "lemon",
-    "at": 0.8678
+    "at": 0.7948
    }
   ],
   "floor": false
@@ -9132,7 +9191,8 @@
       0.0568,
       1
      ]
-    ]
+    ],
+    "backdrop": true
    },
    {
     "t": "char",
@@ -9556,12 +9616,8 @@
     "items": [
      "window"
     ],
-    "was": [
-     "window",
-     "shelf"
-    ],
-    "swap": 1,
-    "until": 0.0991
+    "until": 0.0991,
+    "backdrop": true
    },
    {
     "t": "x006_home",
@@ -9573,7 +9629,12 @@
      "window",
      "plant"
     ],
-    "at": 0.0052
+    "from": [
+     1230,
+     790
+    ],
+    "at": 0.0052,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -9873,10 +9934,10 @@
     "s": "Nearly Every Day of Her Life",
     "x": 960,
     "y": 120,
-    "size": 68,
+    "size": 60,
     "color": "lemon",
     "at": 0.6238,
-    "until": 0.8963
+    "until": 0.8795
    },
    {
     "t": "text",
@@ -9885,7 +9946,7 @@
     "y": 120,
     "size": 84,
     "color": "flamingo",
-    "at": 0.9067
+    "at": 0.8847
    }
   ],
   "floor": false
@@ -9903,12 +9964,8 @@
     "items": [
      "window"
     ],
-    "was": [
-     "window",
-     "shelf"
-    ],
-    "swap": 1,
-    "until": 0.1429
+    "until": 0.1429,
+    "backdrop": true
    },
    {
     "t": "x006_home",
@@ -9924,7 +9981,8 @@
      640,
      795
     ],
-    "at": 0.0075
+    "at": 0.0075,
+    "backdrop": true
    },
    {
     "t": "char",
@@ -10093,9 +10151,9 @@
     "s": "And There Are More Like Her!",
     "x": 960,
     "y": 120,
-    "size": 68,
+    "size": 60,
     "color": "lemon",
-    "at": 0.8673
+    "at": 0.7921
    }
   ],
   "floor": false
@@ -10113,12 +10171,8 @@
     "items": [
      "window"
     ],
-    "was": [
-     "window",
-     "shelf"
-    ],
-    "swap": 1,
-    "until": 0.1056
+    "until": 0.1056,
+    "backdrop": true
    },
    {
     "t": "x006_lab",
@@ -10133,7 +10187,8 @@
      640,
      795
     ],
-    "at": 0.0056
+    "at": 0.0056,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -10142,7 +10197,7 @@
     "y": 120,
     "size": 84,
     "color": "lemon",
-    "at": 0.1318,
+    "at": 0.1277,
     "until": 0.2355
    },
    {
@@ -10172,7 +10227,7 @@
     "y": 120,
     "size": 68,
     "color": "lemon",
-    "at": 0.8557
+    "at": 0.8472
    },
    {
     "t": "x006_card",
@@ -10398,12 +10453,8 @@
     "items": [
      "window"
     ],
-    "was": [
-     "window",
-     "shelf"
-    ],
-    "swap": 1,
-    "until": 0.121
+    "until": 0.121,
+    "backdrop": true
    },
    {
     "t": "x006_lab",
@@ -10418,7 +10469,8 @@
      640,
      795
     ],
-    "at": 0.0064
+    "at": 0.0064,
+    "backdrop": true
    },
    {
     "t": "x006_card",
@@ -10533,7 +10585,7 @@
     "s": "Not Replayed. Rebuilt!",
     "x": 960,
     "y": 120,
-    "size": 78,
+    "size": 77,
     "color": "lemon",
     "at": 0.8056
    },
@@ -10633,12 +10685,8 @@
     "items": [
      "window"
     ],
-    "was": [
-     "window",
-     "shelf"
-    ],
-    "swap": 1,
-    "until": 0.1075
+    "until": 0.1075,
+    "backdrop": true
    },
    {
     "t": "x006_ward",
@@ -10646,7 +10694,12 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-ward",
-    "at": 0.0057
+    "from": [
+     640,
+     795
+    ],
+    "at": 0.0057,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -10836,12 +10889,8 @@
     "items": [
      "window"
     ],
-    "was": [
-     "window",
-     "shelf"
-    ],
-    "swap": 1,
-    "until": 0.1512
+    "until": 0.1512,
+    "backdrop": true
    },
    {
     "t": "x006_ward",
@@ -10871,7 +10920,8 @@
      640,
      785
     ],
-    "at": 0.008
+    "at": 0.008,
+    "backdrop": true
    },
    {
     "t": "char",
@@ -11134,12 +11184,8 @@
     "items": [
      "window"
     ],
-    "was": [
-     "window",
-     "shelf"
-    ],
-    "swap": 1,
-    "until": 0.1073
+    "until": 0.1073,
+    "backdrop": true
    },
    {
     "t": "x006_ward",
@@ -11154,7 +11200,8 @@
      640,
      785
     ],
-    "at": 0.0056
+    "at": 0.0056,
+    "backdrop": true
    },
    {
     "t": "x006_mirror",
@@ -11243,16 +11290,16 @@
     "size": 68,
     "color": "aqua",
     "at": 0.6584,
-    "until": 0.768
+    "until": 0.7833
    },
    {
     "t": "text",
     "s": "\"I've Never Done This Before\"",
     "x": 960,
     "y": 120,
-    "size": 62,
+    "size": 58,
     "color": "lemon",
-    "at": 0.8597
+    "at": 0.8446
    },
    {
     "t": "char",
@@ -11373,12 +11420,8 @@
     "items": [
      "window"
     ],
-    "was": [
-     "window",
-     "shelf"
-    ],
-    "swap": 1,
-    "until": 0.1284
+    "until": 0.1284,
+    "backdrop": true
    },
    {
     "t": "x006_mind",
@@ -11390,10 +11433,11 @@
      "cells"
     ],
     "from": [
-     400,
-     800
+     640,
+     785
     ],
-    "at": 0.0068
+    "at": 0.0068,
+    "backdrop": true
    },
    {
     "t": "x006_brain",
@@ -11450,7 +11494,7 @@
     "s": "Memory Isn't Just One Thing",
     "x": 960,
     "y": 120,
-    "size": 68,
+    "size": 63,
     "color": "lemon",
     "at": 0.1411
    },
@@ -11535,7 +11579,8 @@
     "x": 960,
     "y": 540,
     "enter": "iris",
-    "ident": "place-mind"
+    "ident": "place-mind",
+    "backdrop": true
    },
    {
     "t": "x006_card",
@@ -11617,9 +11662,9 @@
     "s": "The Ones You Keep Aren't Safe!",
     "x": 960,
     "y": 120,
-    "size": 62,
+    "size": 56,
     "color": "flamingo",
-    "at": 0.5887
+    "at": 0.5623
    },
    {
     "t": "char",
@@ -11718,7 +11763,8 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-mind",
-    "until": 0.1122
+    "until": 0.1122,
+    "backdrop": true
    },
    {
     "t": "x006_cinema",
@@ -11726,7 +11772,12 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-cinema",
-    "at": 0.0059
+    "from": [
+     960,
+     800
+    ],
+    "at": 0.0059,
+    "backdrop": true
    },
    {
     "t": "x006_car",
@@ -12009,7 +12060,7 @@
     "s": "How Fast Were the Cars Going?",
     "x": 960,
     "y": 120,
-    "size": 62,
+    "size": 58,
     "color": "lemon",
     "at": 0.7853
    }
@@ -12026,7 +12077,8 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-mind",
-    "until": 0.1284
+    "until": 0.1284,
+    "backdrop": true
    },
    {
     "t": "x006_cinema",
@@ -12038,7 +12090,8 @@
      420,
      830
     ],
-    "at": 0.0068
+    "at": 0.0068,
+    "backdrop": true
    },
    {
     "t": "x006_speedo",
@@ -12117,7 +12170,7 @@
     "y": 120,
     "size": 76,
     "color": "lemon",
-    "at": 0.8338
+    "at": 0.8324
    },
    {
     "t": "char",
@@ -12292,7 +12345,8 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-mind",
-    "until": 0.1034
+    "until": 0.1034,
+    "backdrop": true
    },
    {
     "t": "x006_cinema",
@@ -12304,7 +12358,8 @@
      420,
      830
     ],
-    "at": 0.0054
+    "at": 0.0054,
+    "backdrop": true
    },
    {
     "t": "x006_car",
@@ -12360,8 +12415,8 @@
     "y": 120,
     "size": 68,
     "color": "lemon",
-    "at": 0.2716,
-    "until": 0.4136
+    "at": 0.2692,
+    "until": 0.419
    },
    {
     "t": "text",
@@ -12378,7 +12433,7 @@
     "s": "\"Smashed\": Twice as Many Said Yes",
     "x": 960,
     "y": 120,
-    "size": 58,
+    "size": 51,
     "color": "flamingo",
     "at": 0.6847
    },
@@ -12547,7 +12602,8 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-mind",
-    "until": 0.0836
+    "until": 0.0836,
+    "backdrop": true
    },
    {
     "t": "x006_mall",
@@ -12555,7 +12611,12 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-mall",
-    "at": 0.0044
+    "from": [
+     1500,
+     830
+    ],
+    "at": 0.0044,
+    "backdrop": true
    },
    {
     "t": "char",
@@ -12661,10 +12722,10 @@
     "s": "Can You Plant a Fake Memory?",
     "x": 960,
     "y": 120,
-    "size": 62,
+    "size": 60,
     "color": "lemon",
-    "at": 0.1032,
-    "until": 0.2067
+    "at": 0.0783,
+    "until": 0.2111
    },
    {
     "t": "text",
@@ -12691,7 +12752,7 @@
     "s": "But Small Details Bend Easily",
     "x": 960,
     "y": 120,
-    "size": 62,
+    "size": 58,
     "color": "lemon",
     "at": 0.8528
    },
@@ -12738,7 +12799,8 @@
     "ident": "place-mind",
     "items": [
      "cells"
-    ]
+    ],
+    "backdrop": true
    },
    {
     "t": "x006_cabinet",
@@ -12889,10 +12951,10 @@
     "s": "Not a File You Open and Close",
     "x": 960,
     "y": 120,
-    "size": 62,
+    "size": 58,
     "color": "paper",
     "at": 0.1844,
-    "until": 0.3111
+    "until": 0.3386
    },
    {
     "t": "text",
@@ -12909,9 +12971,9 @@
     "s": "A Slightly New Copy, Every Time",
     "x": 960,
     "y": 120,
-    "size": 62,
+    "size": 55,
     "color": "lemon",
-    "at": 0.8808
+    "at": 0.8584
    },
    {
     "t": "char",
@@ -13008,7 +13070,8 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-flat",
-    "spoon": true
+    "spoon": true,
+    "backdrop": true
    },
    {
     "t": "char",
@@ -13106,7 +13169,7 @@
     "y": 200,
     "size": 54,
     "color": "lemon",
-    "at": 0.7843
+    "at": 0.668
    }
   ],
   "floor": false
@@ -13120,7 +13183,8 @@
     "x": 960,
     "y": 540,
     "enter": "iris",
-    "ident": "place-flat"
+    "ident": "place-flat",
+    "backdrop": true
    },
    {
     "t": "char",
@@ -13132,7 +13196,7 @@
      ],
      [
       0.1723,
-      1540
+      1500
      ]
     ],
     "y": 970,
@@ -13191,7 +13255,7 @@
    {
     "t": "text",
     "s": "Gabriel Radvansky",
-    "x": 1470,
+    "x": 1425,
     "y": 1030,
     "size": 34,
     "color": "ink",
@@ -13444,7 +13508,7 @@
     "y": 190,
     "size": 56,
     "color": "lemon",
-    "at": 0.9189
+    "at": 0.8805
    }
   ],
   "floor": false
@@ -13469,7 +13533,8 @@
       0.4997,
       1
      ]
-    ]
+    ],
+    "backdrop": true
    },
    {
     "t": "char",
@@ -13645,7 +13710,8 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-mind",
-    "items": []
+    "items": [],
+    "backdrop": true
    },
    {
     "t": "x006_brain",
@@ -13731,9 +13797,9 @@
     "s": "Why Build a Brain Like That?",
     "x": 960,
     "y": 120,
-    "size": 76,
+    "size": 60,
     "color": "lemon",
-    "at": 0.8045
+    "at": 0.7927
    },
    {
     "t": "char",
@@ -13841,7 +13907,8 @@
     "enter": "iris",
     "ident": "place-mind",
     "items": [],
-    "until": 0.1215
+    "until": 0.1215,
+    "backdrop": true
    },
    {
     "t": "x006_park",
@@ -13849,7 +13916,12 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-park",
-    "at": 0.0064
+    "from": [
+     960,
+     835
+    ],
+    "at": 0.0064,
+    "backdrop": true
    },
    {
     "t": "char",
@@ -14070,9 +14142,9 @@
     "s": "Memory Is for the Future!",
     "x": 960,
     "y": 120,
-    "size": 76,
+    "size": 68,
     "color": "lemon",
-    "at": 0.8264
+    "at": 0.8241
    }
   ],
   "floor": false
@@ -14088,7 +14160,8 @@
     "enter": "iris",
     "ident": "place-mind",
     "items": [],
-    "until": 0.0892
+    "until": 0.0892,
+    "backdrop": true
    },
    {
     "t": "x006_park",
@@ -14096,7 +14169,12 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-park",
-    "at": 0.0047
+    "from": [
+     1420,
+     805
+    ],
+    "at": 0.0047,
+    "backdrop": true
    },
    {
     "t": "char",
@@ -14403,7 +14481,7 @@
     "size": 68,
     "color": "lemon",
     "at": 0.6995,
-    "until": 0.9436
+    "until": 0.9042
    },
    {
     "t": "text",
@@ -14412,7 +14490,7 @@
     "y": 120,
     "size": 88,
     "color": "lemon",
-    "at": 0.9296
+    "at": 0.9089
    }
   ],
   "floor": false
@@ -14428,7 +14506,8 @@
     "enter": "iris",
     "ident": "place-mind",
     "items": [],
-    "until": 0.1131
+    "until": 0.1131,
+    "backdrop": true
    },
    {
     "t": "x006_lab",
@@ -14438,10 +14517,11 @@
     "ident": "place-lab",
     "items": [],
     "from": [
-     200,
-     835
+     560,
+     800
     ],
-    "at": 0.006
+    "at": 0.006,
+    "backdrop": true
    },
    {
     "t": "x006_fit",
@@ -14489,7 +14569,7 @@
       1
      ]
     ],
-    "at": 0.1131
+    "at": 0
    },
    {
     "t": "text",
@@ -14506,17 +14586,17 @@
     "s": "Learned by Heart: Misses the New Dot",
     "x": 960,
     "y": 120,
-    "size": 56,
+    "size": 47,
     "color": "flamingo",
     "at": 0.4455,
-    "until": 0.6111
+    "until": 0.6413
    },
    {
     "t": "text",
     "s": "Forget a Little, Learn Better",
     "x": 960,
     "y": 120,
-    "size": 68,
+    "size": 58,
     "color": "aqua",
     "at": 0.6894
    },
@@ -14613,7 +14693,8 @@
     "x": 960,
     "y": 540,
     "enter": "iris",
-    "ident": "place-mind"
+    "ident": "place-mind",
+    "backdrop": true
    },
    {
     "t": "char",
@@ -14710,7 +14791,7 @@
     "enter": "fade",
     "icon": "cake",
     "s": 140,
-    "at": 0.2048,
+    "at": 0,
     "until": 0.648
    },
    {
@@ -14740,7 +14821,7 @@
     "y": 350,
     "size": 72,
     "color": "lemon",
-    "at": 0.6377
+    "at": 0.6078
    }
   ],
   "floor": false
@@ -14755,7 +14836,8 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-mind",
-    "until": 0.1743
+    "until": 0.1743,
+    "backdrop": true
    },
    {
     "t": "x006_home",
@@ -14768,7 +14850,12 @@
      "frames",
      "plant"
     ],
-    "at": 0.0092
+    "from": [
+     960,
+     800
+    ],
+    "at": 0.0092,
+    "backdrop": true
    },
    {
     "t": "x006_card",
@@ -14800,7 +14887,7 @@
       1
      ]
     ],
-    "at": 0.1288
+    "at": 0
    },
    {
     "t": "char",
@@ -14905,8 +14992,8 @@
     "y": 120,
     "size": 68,
     "color": "lemon",
-    "at": 0.6271,
-    "until": 0.6938
+    "at": 0.5354,
+    "until": 0.7489
    },
    {
     "t": "text",
@@ -14915,7 +15002,7 @@
     "y": 120,
     "size": 68,
     "color": "lemon",
-    "at": 0.7122
+    "at": 0.7581
    }
   ],
   "floor": false
@@ -14933,7 +15020,8 @@
     "items": [
      "window",
      "plant"
-    ]
+    ],
+    "backdrop": true
    },
    {
     "t": "text",
@@ -15327,7 +15415,8 @@
     "items": [
      "window",
      "plant"
-    ]
+    ],
+    "backdrop": true
    },
    {
     "t": "text",
@@ -15353,7 +15442,7 @@
     "s": "3. Don't Trust Every Detail",
     "x": 960,
     "y": 120,
-    "size": 66,
+    "size": 63,
     "color": "lemon",
     "at": 0.5859699788583509,
     "until": 0.8131
@@ -15365,7 +15454,7 @@
     "y": 120,
     "size": 88,
     "color": "lemon",
-    "at": 0.9049
+    "at": 0.8598
    },
    {
     "t": "x006_card",
@@ -15517,7 +15606,8 @@
      "window",
      "plant"
     ],
-    "until": 0.1023
+    "until": 0.1023,
+    "backdrop": true
    },
    {
     "t": "x006_cinema",
@@ -15531,10 +15621,11 @@
     "sh": 420,
     "show": 0,
     "from": [
-     960,
-     835
+     700,
+     800
     ],
-    "at": 0.0054
+    "at": 0.0054,
+    "backdrop": true
    },
    {
     "t": "x006_film",
@@ -15567,7 +15658,7 @@
     "s": "Not a Camera. A Film Editor!",
     "x": 960,
     "y": 120,
-    "size": 66,
+    "size": 60,
     "color": "lemon",
     "at": 0.27,
     "until": 0.7724
@@ -15577,9 +15668,9 @@
     "s": "Think. Learn. Move Forward.",
     "x": 960,
     "y": 120,
-    "size": 72,
+    "size": 63,
     "color": "lemon",
-    "at": 0.8871
+    "at": 0.8664
    },
    {
     "t": "char",

@@ -137,7 +137,7 @@ export const sceneLens = (data: SceneData, p: number) => (data.lens ? kf(data.le
  * t0: the video clock (seconds) at the Sequence start, so motion and stars never jump.
  * ownBg / ownCamera: false when the video draws one continuous background and camera itself.
  */
-export const Scene: React.FC<{ data: SceneData; durationInFrames: number; len?: number; t0?: number; startAt?: number; carryIn?: boolean[]; carryOut?: boolean[]; morph?: (Morph | undefined)[]; ownBg?: boolean; ownCamera?: boolean; enterDelay?: number[]; exitDelay?: number[]; anchorIn?: number; anchorOut?: number; layer?: 'above' | 'below' }> = ({ data, durationInFrames: total, len, t0 = 0, startAt = 0, carryIn, carryOut, morph, ownBg = true, ownCamera = true, enterDelay, exitDelay, anchorIn = -1, anchorOut = -1, layer }) => {
+export const Scene: React.FC<{ data: SceneData; durationInFrames: number; len?: number; t0?: number; startAt?: number; carryIn?: boolean[]; carryOut?: boolean[]; morph?: (Morph | undefined)[]; ownBg?: boolean; ownCamera?: boolean; enterDelay?: number[]; exitDelay?: number[]; anchorIn?: number; anchorOut?: number; layer?: 'above' | 'below' | 'back' }> = ({ data, durationInFrames: total, len, t0 = 0, startAt = 0, carryIn, carryOut, morph, ownBg = true, ownCamera = true, enterDelay, exitDelay, anchorIn = -1, anchorOut = -1, layer }) => {
   // all frame numbers here are base (30 fps) frames, see time.ts
   const frame = useBaseFrame() - startAt;
   const durationInFrames = Math.max(1, (len ?? total) - startAt);
@@ -152,11 +152,16 @@ export const Scene: React.FC<{ data: SceneData; durationInFrames: number; len?: 
   const tail = overlap && frame >= durationInFrames;
   // a leaving piece goes below when more carried pieces sat above it than below it (011 QA: a title between
   // a carried veil and a carried character must stay above the veil)
-  const nCarried = carryOut ? carryOut.filter(Boolean).length : 0;
-  const carriedBelow = (i: number) => (carryOut ? carryOut.slice(0, i).filter(Boolean).length : 0);
-  const isBelow = (i: number) => !carryOut?.[i] && nCarried - carriedBelow(i) > carriedBelow(i);
+  // A full-frame place (el.backdrop) is drawn in its own 'back' copy, under the leaving pieces of the scene before,
+  // so a place that carries over never covers what is still fading out in front of it (003 QA).
+  const back = (i: number) => !!data.els[i].backdrop;
+  const carried = (i: number) => !!carryOut?.[i] && !back(i);
+  const nCarried = data.els.filter((_, i) => carried(i)).length;
+  const carriedBelow = (i: number) => data.els.slice(0, i).filter((_, j) => carried(j)).length;
+  const isBelow = (i: number) => !carryOut?.[i] && (back(i) || nCarried - carriedBelow(i) > carriedBelow(i));
   if (layer === 'below' && !tail) return null;
-  const shown = (i: number) => (!tail || !layer ? true : layer === 'below' ? isBelow(i) : !isBelow(i));
+  if (layer === 'back' && (tail || !data.els.some((e) => e.backdrop))) return null;
+  const shown = (i: number) => (!layer ? true : layer === 'back' ? back(i) : !tail ? !back(i) : layer === 'below' ? isBelow(i) : !isBelow(i));
   return (
     <div style={{ position: 'absolute', width: W, height: H, overflow: ownCamera ? 'hidden' : 'visible' }}>
      <div style={{ position: 'absolute', width: W, height: H, transform: ownCamera ? camera(t) : undefined, transformOrigin: '50% 45%' }}>

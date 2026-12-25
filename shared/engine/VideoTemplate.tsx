@@ -176,6 +176,14 @@ const Full: React.FC = () => {
                 carryIn={c.carryIn} carryOut={c.carryOut} morph={c.morph} ownBg={false} ownCamera={false}
                 enterDelay={enterDelay} exitDelay={exitDelay} anchorIn={pin.anchorIn} anchorOut={pout?.anchorOut ?? -1} layer="above" /></GroundContext.Provider>
             </Sequence>
+            {cur.els.some((e) => e.backdrop) && (
+              // its full-frame place, under everything that is still leaving from the scene before
+              <Sequence from={R(l.from)} durationInFrames={R(l.from + seqLen) - R(l.from)} name={l.id + ' (place)'} style={{ zIndex: 2 * (L.length - i) }}>
+                <GroundContext.Provider value={ground}><Scene data={cur} durationInFrames={seqLen} len={l.len} t0={l.from / FPS} startAt={startAtOf(l)}
+                  carryIn={c.carryIn} carryOut={c.carryOut} morph={c.morph} ownBg={false} ownCamera={false}
+                  enterDelay={enterDelay} exitDelay={exitDelay} layer="back" /></GroundContext.Provider>
+              </Sequence>
+            )}
             {nextInChapter && (
               // leaving pieces that sat under a carried piece go under the next scene (011 QA)
               <Sequence from={R(l.from)} durationInFrames={R(l.from + seqLen) - R(l.from)} name={l.id + ' (under next)'} style={{ zIndex: 2 * (L.length - i) - 1 }}>

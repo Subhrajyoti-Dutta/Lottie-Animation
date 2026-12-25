@@ -101,8 +101,10 @@ def look(sc):
         a = SK.at_of(e); u = e.get('until'); return a, (u if isinstance(u, (int, float)) else 1.01)
     T = [e for e in sc['els'] if e.get('t') in ('text', 'counter', 'cap', 'badge') and 's' in e or e.get('t') == 'counter']
     B = [(e, (e['x'] - 90, e['x'] + 90, e['y'] - 20, e['y'] + 20) if e['t'] == 'badge' and not _is_keys(e['x']) and not _is_keys(e['y']) else box(e) if e['t'] != 'badge' else None) for e in T]
+    lab = 96 + 12.7 * len(SK.TIMING['chapters'][int(SK.WIN[sc['id']]['chapter'])]['title']) if 'chapters' in SK.TIMING else 430
     for i, (a, ba) in enumerate(B):
         if not ba: continue
+        if ba[0] < lab + 8 and ba[2] < 112: print(f"chapter label {sc['id']}: {str(a.get('s', a['t']))[:34]!r} starts at x={ba[0]:.0f}, the label ends at {lab:.0f}")
         name = str(a.get('s', a['t']))[:34].replace('\n', ' / ')
         if sc.get('floor') is not False and a['t'] != 'badge' and not a.get('bg') and ba[2] < HORIZON[1] and ba[3] > HORIZON[0] and not (ba[2] > 905 or ba[3] < 890):
             print(f"horizon {sc['id']}: {name!r} y {ba[2]:.0f}..{ba[3]:.0f}")
@@ -116,7 +118,7 @@ def look(sc):
     cast = [e for e in sc['els'] if e.get('t') == 'char']
     for e in cast:
         h = max(_vals(e.get('h', 320))); y = _vals(e['y'])[-1]; x = _vals(e['x'])[-1]
-        if sc.get('floor') is not False and not e.get('on') and not e.get('helmet') and not 900 <= y <= 1080:
+        if sc.get('floor') is not False and not e.get('on') and not e.get('helmet') and not 900 <= y <= 2.80:
             print(f"feet {sc['id']}: {e['who']} at y={y}, the ground is 900 to 1080 (floor=False?)")
         for t, (b, bb) in enumerate(B):
             if not bb or b.get('bg'): continue
@@ -133,11 +135,48 @@ def look(sc):
                     print(f"walk {sc['id']}: {e['who']} walks through {o['who']}")
 
 
+KEYABLE = {'char', 'bh', 'circle', 'icon', 'sun', 'globe', 'stuff', 'photo', 'galaxy', 'tide', 'bigstar', 'clock', 'heartbeat', 'digital', 'bubble', 'rack', 'flip', 'rect', 'paper', 'ship'}
+HUD = {('flip', 'chip'), ('digital', 'tide'), ('x007_awake', 'awake')}   # small counters that stay in a corner
+
+
+def transitions():
+    """One shape leads from every scene to the next. Marks full-frame places as backdrops (the engine draws them under
+    what is still leaving) and small counters as hud; neither counts as a carry-over. When nothing else carries over,
+    the key shape of the old scene streams into the first shape of the new one, so that shape must be there early."""
+    first = {s['id'] for s in SK.S if SK.WIN[s['id']]['first']}
+    for sc in SK.S:
+        for e in sc['els']:
+            i = str(e.get('ident', ''))
+            if e['t'] == 'x000_sky' or i.startswith('place') or i in ('day', 'field', 'night', 'room', 'city') and e['t'].startswith('x0'): e['backdrop'] = True
+            if (e['t'], i) in HUD: e['hud'] = True
+
+    def same(a, b):
+        if a['t'] != b['t']: return False
+        if a.get('ident') or b.get('ident'): return a.get('ident') == b.get('ident')
+        if a['t'] == 'char': return a['who'] == b['who']
+        if a['t'] == 'icon': return a.get('k') == b.get('k')
+        return all(_vals(a.get(k))[-1] == _vals(b.get(k))[0] for k in ('x', 'y')) and a.get('s') == b.get('s')
+    for prev, cur in zip(SK.S, SK.S[1:]):
+        if cur['id'] in first: continue
+        P = [e for e in prev['els'] if (e.get('until') or 1) >= 1 and not e.get('backdrop') and not e.get('hud')]
+        N = [e for e in cur['els'] if SK.at_of(e) <= 0.01 and not e.get('backdrop') and not e.get('hud')]
+        if any(same(a, b) for a in P for b in N): continue
+        ok = lambda e: not e.get('nokey') and not e.get('backdrop') and not e.get('hud') and (e['t'] in KEYABLE or e['t'].startswith('x0'))
+        if not any(ok(e) for e in P): print(f"transition {prev['id']} to {cur['id']}: no shape left on screen to lead on")
+        if any(ok(e) for e in N): continue
+        L = SK.secs(cur['id'])
+        c = sorted((e for e in cur['els'] if ok(e) and isinstance(SK.at_of(e), (int, float)) and SK.at_of(e) * L <= 2.8 and not (e['t'] == 'char' and _is_keys(e['x']))), key=SK.at_of)
+        pl = [next((e.get('ident') for e in q['els'][::-1] if e.get('backdrop')), None) for q in (prev, cur)]
+        early = [e for e in cur['els'] if not e.get('backdrop') and not e.get('hud') and isinstance(SK.at_of(e), (int, float)) and SK.at_of(e) * L <= 2.8]
+        if c: c[0]['at'] = 0
+        elif not early and pl[0] == pl[1]: print(f"transition {prev['id']} to {cur['id']}: the new scene has no shape in its first 2.8 s")
+
+
 def finish_checked(no_floor=(), **k):
     """finish() with the channel's checks. no_floor: scenes without the drawn ground (also: scene(..., floor=False))."""
     for sc in SK.S:
         if sc['id'] in no_floor: sc['floor'] = False
-    order_keys(); SK.finish(**k); order_keys()
+    order_keys(); SK.finish(**k); order_keys(); transitions()
     for sc in SK.S:
         margins(sc); look(sc)
     json.dump(SK.S, open(os.path.join(SK.VDIR, 'scenes.json'), 'w'), indent=1)

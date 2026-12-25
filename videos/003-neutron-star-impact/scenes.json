@@ -12,7 +12,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_sun",
@@ -174,7 +175,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_ns",
@@ -342,7 +344,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -511,7 +514,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -732,7 +736,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -841,7 +846,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_big",
@@ -1191,7 +1197,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_big",
@@ -1804,7 +1811,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_big",
@@ -2098,7 +2106,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_ns",
@@ -2240,7 +2249,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_field",
@@ -2248,7 +2258,8 @@
     "y": 540,
     "ident": "field",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -2395,7 +2406,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_field",
@@ -2403,7 +2415,8 @@
     "y": 540,
     "ident": "field",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -2574,7 +2587,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_field",
@@ -2583,7 +2597,8 @@
     "ident": "field",
     "enter": "fade",
     "nokey": true,
-    "until": 0.3332
+    "until": 0.3332,
+    "backdrop": true
    },
    {
     "t": "x003_alien",
@@ -2795,7 +2810,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_ns",
@@ -2900,7 +2916,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_ns",
@@ -3131,7 +3148,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "rect",
@@ -3364,7 +3382,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -3531,7 +3550,8 @@
     ],
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "char",
@@ -3745,7 +3765,8 @@
     ],
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -3926,7 +3947,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -4076,7 +4098,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "line",
@@ -4373,7 +4396,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -4491,7 +4515,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_arrows",
@@ -4677,7 +4702,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_arrows",
@@ -4842,7 +4868,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "galaxy",
@@ -5018,7 +5045,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_sun",
@@ -5177,7 +5205,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -5450,7 +5479,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -5656,7 +5686,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_arrows",
@@ -5835,7 +5866,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -5978,7 +6010,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -6198,7 +6231,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -6225,7 +6259,8 @@
       "tick",
       3
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "text",
@@ -6356,7 +6391,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -6382,7 +6418,8 @@
       "card",
       3
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "x003_system",
@@ -6503,7 +6540,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -6518,7 +6556,8 @@
       0,
       "1 Year"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "text",
@@ -6936,7 +6975,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -6955,7 +6995,8 @@
       0.0991,
       "4 Months"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "x003_system",
@@ -7073,7 +7114,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -7092,7 +7134,8 @@
       0.0878,
       "3 Weeks"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "x003_system",
@@ -7295,7 +7338,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -7314,7 +7358,8 @@
       0.1196,
       "5 Days"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "x003_sun",
@@ -7459,7 +7504,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -7474,7 +7520,8 @@
       0,
       "5 Days"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "x003_system",
@@ -7673,7 +7720,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_day",
@@ -7682,7 +7730,8 @@
     "mood": 0,
     "ident": "day",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -7702,7 +7751,8 @@
       "3-4 Days"
      ]
     ],
-    "at": 0
+    "at": 0,
+    "hud": true
    },
    {
     "t": "x003_beach",
@@ -7811,7 +7861,8 @@
       "appear",
       3
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "text",
@@ -7846,7 +7897,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -7861,7 +7913,8 @@
       0,
       "3-4 Days"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "digital",
@@ -7876,7 +7929,8 @@
     "lsize": 30,
     "color": "aqua",
     "v": 1,
-    "ident": "tide"
+    "ident": "tide",
+    "hud": true
    },
    {
     "t": "circle",
@@ -8017,7 +8071,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -8032,7 +8087,8 @@
       0,
       "3-4 Days"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "digital",
@@ -8047,7 +8103,8 @@
     "lsize": 30,
     "color": "aqua",
     "v": 1,
-    "ident": "tide"
+    "ident": "tide",
+    "hud": true
    },
    {
     "t": "text",
@@ -8264,7 +8321,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_day",
@@ -8273,7 +8331,8 @@
     "mood": 0,
     "ident": "day",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -8292,7 +8351,8 @@
       0.0971,
       "2 Days"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "digital",
@@ -8323,7 +8383,8 @@
       "tick",
       2
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "x003_beach",
@@ -8533,7 +8594,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -8552,7 +8614,8 @@
       0.2644,
       "1-2 Days"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "digital",
@@ -8567,7 +8630,8 @@
     "lsize": 30,
     "color": "aqua",
     "v": 5,
-    "ident": "tide"
+    "ident": "tide",
+    "hud": true
    },
    {
     "t": "x003_moonorbit",
@@ -8659,7 +8723,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -8674,7 +8739,8 @@
       0,
       "1-2 Days"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "digital",
@@ -8689,7 +8755,8 @@
     "lsize": 30,
     "color": "aqua",
     "v": 5,
-    "ident": "tide"
+    "ident": "tide",
+    "hud": true
    },
    {
     "t": "x003_moonorbit",
@@ -8860,7 +8927,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -8880,7 +8948,8 @@
       "8 Hours"
      ]
     ],
-    "at": 0
+    "at": 0,
+    "hud": true
    },
    {
     "t": "digital",
@@ -8942,7 +9011,8 @@
       "rise",
       4
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "x003_earth",
@@ -9111,7 +9181,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_day",
@@ -9133,7 +9204,8 @@
     ],
     "ident": "day",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -9148,7 +9220,8 @@
       0,
       "8 Hours"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "digital",
@@ -9163,7 +9236,8 @@
     "lsize": 30,
     "color": "aqua",
     "v": 640,
-    "ident": "tide"
+    "ident": "tide",
+    "hud": true
    },
    {
     "t": "x003_ground",
@@ -9301,7 +9375,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_day",
@@ -9319,7 +9394,8 @@
     ],
     "ident": "day",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -9334,7 +9410,8 @@
       0,
       "8 Hours"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "digital",
@@ -9349,7 +9426,8 @@
     "lsize": 30,
     "color": "aqua",
     "v": 640,
-    "ident": "tide"
+    "ident": "tide",
+    "hud": true
    },
    {
     "t": "x003_ground",
@@ -9525,7 +9603,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -9540,7 +9619,8 @@
       0,
       "8 Hours"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "digital",
@@ -9555,7 +9635,8 @@
     "lsize": 30,
     "color": "aqua",
     "v": 640,
-    "ident": "tide"
+    "ident": "tide",
+    "hud": true
    },
    {
     "t": "x003_lens",
@@ -9705,7 +9786,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -9724,7 +9806,8 @@
       0.0938,
       "1 Hour"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "digital",
@@ -9755,7 +9838,8 @@
       "rise",
       3
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "x003_earth",
@@ -9973,7 +10057,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -9989,7 +10074,8 @@
       "1 Hour"
      ]
     ],
-    "at": 0
+    "at": 0,
+    "hud": true
    },
    {
     "t": "x003_ns",
@@ -10291,7 +10377,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -10306,7 +10393,8 @@
       0,
       "1 Hour"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "x003_ns",
@@ -10687,7 +10775,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -10713,7 +10802,8 @@
       "card",
       4
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "x003_ns",
@@ -10946,7 +11036,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -10961,7 +11052,8 @@
       0,
       "Zero Hour"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "x003_ns",
@@ -11403,7 +11495,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -11418,7 +11511,8 @@
       0,
       "Zero Hour"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "x003_ns",
@@ -11781,7 +11875,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -11796,7 +11891,8 @@
       0,
       "Zero Hour"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "x003_ns",
@@ -12075,7 +12171,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "flip",
@@ -12090,7 +12187,8 @@
       0,
       "Zero Hour"
      ]
-    ]
+    ],
+    "hud": true
    },
    {
     "t": "x003_ns",
@@ -12365,7 +12463,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -12704,7 +12803,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_sun",
@@ -13393,7 +13493,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_ns",
@@ -13610,7 +13711,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_system",
@@ -13701,7 +13803,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_sun",
@@ -14030,7 +14133,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "galaxy",
@@ -14179,7 +14283,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "galaxy",
@@ -14429,7 +14534,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_earth",
@@ -14610,7 +14716,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_ns",
@@ -14772,7 +14879,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -14907,7 +15015,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_cloud",
@@ -15000,7 +15109,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_goldring",
@@ -15266,7 +15376,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x003_earth",
@@ -15411,7 +15522,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -15667,7 +15779,8 @@
     "hot": 0,
     "ident": "place",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",

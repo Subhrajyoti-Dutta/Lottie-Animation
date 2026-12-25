@@ -10,6 +10,7 @@ import scenekit as SK
 
 def _first(v): return v[0][1] if isinstance(v, list) else v
 def _last(v): return v[-1][1] if isinstance(v, list) and v and isinstance(v[0], (list, tuple)) else v
+def e_last(e, k): v = _last(e.get(k)); return v if isinstance(v, (int, float)) else None
 def _place(sc): return next((e for e in sc['els'] if str(e.get('ident', '')).startswith('place-')), None)
 
 
@@ -27,9 +28,9 @@ def finish_places():
             if po.get('items') != pn.get('items') and 'items' in po and 'items' in pn:
                 pn['was'] = po['items']; pn['swap'] = [[0, 0], [round(0.9 / SK.secs(cur['id']), 4), 1]]
             continue
-        who = {e.get('who') for e in prev['els'] if e['t'] == 'char'}
-        m = next((e for e in cur['els'] if e['t'] == 'char' and e['who'] in who), None)
-        if m: pn['from'] = [round(_first(m['x'])), round(_first(m['y']) - _first(m['h']) * 0.5)]
+        m = next((e for e in prev['els'] if e['t'] == 'char' and e['who'] in {c.get('who') for c in cur['els']} and (e.get('until') or 1) >= 1), None)
+        if not m: m = next((e for e in prev['els'][::-1] if e['t'] == 'char' and (e.get('until') or 1) >= 1), None)
+        if m and e_last(m, 'x') is not None: pn['from'] = [round(e_last(m, 'x')), round(e_last(m, 'y') - e_last(m, 'h') * 0.5)]
         f = 1 / SK.secs(cur['id'])
         old = {k: (_last(v) if k != 'items' else v) for k, v in po.items() if k not in ('from', 'at', 'was', 'swap')}
         old['until'] = round(1.9 * f, 4); pn['at'] = round(0.1 * f, 4)

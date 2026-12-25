@@ -11,14 +11,16 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_room",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "room"
+    "ident": "room",
+    "backdrop": true
    },
    {
     "t": "x005_printout",
@@ -167,14 +169,16 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_room",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "room"
+    "ident": "room",
+    "backdrop": true
    },
    {
     "t": "x005_printout",
@@ -341,7 +345,8 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_room",
@@ -349,7 +354,8 @@
     "y": 540,
     "enter": "fade",
     "ident": "room",
-    "until": 0.1579
+    "until": 0.1579,
+    "backdrop": true
    },
    {
     "t": "x005_night",
@@ -357,7 +363,8 @@
     "y": 540,
     "enter": "fade",
     "ident": "night",
-    "at": 0.0902
+    "at": 0.0902,
+    "backdrop": true
    },
    {
     "t": "x005_bigear",
@@ -619,14 +626,16 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_night",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "night"
+    "ident": "night",
+    "backdrop": true
    },
    {
     "t": "x005_bigear",
@@ -891,14 +900,16 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_night",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "night"
+    "ident": "night",
+    "backdrop": true
    },
    {
     "t": "x005_bigear",
@@ -1248,14 +1259,16 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_night",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "night"
+    "ident": "night",
+    "backdrop": true
    },
    {
     "t": "x005_bigear",
@@ -1415,14 +1428,16 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_night",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "night"
+    "ident": "night",
+    "backdrop": true
    },
    {
     "t": "x005_bigear",
@@ -1665,14 +1680,16 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_night",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "night"
+    "ident": "night",
+    "backdrop": true
    },
    {
     "t": "x005_bigear",
@@ -1923,14 +1940,16 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_night",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "night"
+    "ident": "night",
+    "backdrop": true
    },
    {
     "t": "x005_bigear",
@@ -2124,14 +2143,16 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_night",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "night"
+    "ident": "night",
+    "backdrop": true
    },
    {
     "t": "x005_bigear",
@@ -2396,14 +2417,16 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_night",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "night"
+    "ident": "night",
+    "backdrop": true
    },
    {
     "t": "x005_bigear",
@@ -2508,7 +2531,8 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_night",
@@ -2516,7 +2540,8 @@
     "y": 540,
     "enter": "fade",
     "ident": "night",
-    "until": 0.1071
+    "until": 0.1071,
+    "backdrop": true
    },
    {
     "t": "x005_room",
@@ -2524,7 +2549,8 @@
     "y": 540,
     "enter": "fade",
     "ident": "room",
-    "at": 0.0067
+    "at": 0.0067,
+    "backdrop": true
    },
    {
     "t": "x005_printout",
@@ -2775,7 +2801,8 @@
     ],
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -3058,7 +3085,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -3332,7 +3360,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_chart",
@@ -3566,7 +3595,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_chart",
@@ -3788,7 +3818,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_chart",
@@ -3979,7 +4010,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -4213,7 +4245,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_city",
@@ -4221,7 +4254,8 @@
     "y": 540,
     "enter": "fade",
     "ident": "city",
-    "at": 0.3945
+    "at": 0.3945,
+    "backdrop": true
    },
    {
     "t": "x005_dial",
@@ -4472,7 +4506,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_dial",
@@ -4722,7 +4757,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_city",
@@ -4744,7 +4780,8 @@
       1
      ]
     ],
-    "at": 0
+    "at": 0,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -4986,7 +5023,8 @@
     ],
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_city",
@@ -4995,7 +5033,8 @@
     "enter": "fade",
     "ident": "city",
     "tower": 1,
-    "until": 0.1093
+    "until": 0.1093,
+    "backdrop": true
    },
    {
     "t": "x005_night",
@@ -5003,7 +5042,8 @@
     "y": 540,
     "enter": "fade",
     "ident": "night",
-    "at": 0.0068
+    "at": 0.0068,
+    "backdrop": true
    },
    {
     "t": "x005_dish",
@@ -5264,7 +5304,8 @@
     ],
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_dial",
@@ -5549,7 +5590,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_channels",
@@ -5862,7 +5904,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "chips",
@@ -6118,7 +6161,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_sky",
@@ -6329,7 +6373,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_sky",
@@ -6524,7 +6569,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_sky",
@@ -6715,7 +6761,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_starchart",
@@ -6912,14 +6959,16 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_night",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "night"
+    "ident": "night",
+    "backdrop": true
    },
    {
     "t": "x005_bigear",
@@ -7062,14 +7111,16 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_night",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "night"
+    "ident": "night",
+    "backdrop": true
    },
    {
     "t": "char",
@@ -7245,14 +7296,16 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_night",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "night"
+    "ident": "night",
+    "backdrop": true
    },
    {
     "t": "text",
@@ -7550,7 +7603,8 @@
     ],
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "globe",
@@ -7790,14 +7844,16 @@
     ],
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_night",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "night"
+    "ident": "night",
+    "backdrop": true
    },
    {
     "t": "x005_fish",
@@ -7969,7 +8025,8 @@
     ],
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_starchart",
@@ -8173,14 +8230,16 @@
     ],
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_night",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "night"
+    "ident": "night",
+    "backdrop": true
    },
    {
     "t": "x005_lighthouse",
@@ -8432,14 +8491,16 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_night",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "night"
+    "ident": "night",
+    "backdrop": true
    },
    {
     "t": "x005_lighthouse",
@@ -8634,7 +8695,8 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_lineup",
@@ -8966,7 +9028,8 @@
     ],
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_bounce",
@@ -9366,7 +9429,8 @@
     ],
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_lineup",
@@ -9676,7 +9740,8 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_lineup",
@@ -9995,7 +10060,8 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_lineup",
@@ -10276,7 +10342,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_box",
@@ -10451,7 +10518,8 @@
     ],
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_arecibo",
@@ -10647,7 +10715,8 @@
     ],
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_box",
@@ -10985,7 +11054,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_cloud",
@@ -11203,7 +11273,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_cloud",
@@ -11515,7 +11586,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_cloud",
@@ -12015,7 +12087,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "chips",
@@ -12242,7 +12315,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_box",
@@ -12438,7 +12512,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_starchart",
@@ -12588,7 +12663,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_box",
@@ -12798,7 +12874,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -13001,7 +13078,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -13020,7 +13098,7 @@
     "r": 125,
     "n": 26,
     "cid": 3,
-    "at": 0.0915
+    "at": 0
    },
    {
     "t": "x005_magnetar",
@@ -13265,7 +13343,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -13479,7 +13558,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -13761,7 +13841,8 @@
     "gr": 1,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",
@@ -14033,14 +14114,16 @@
     ],
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_night",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "night"
+    "ident": "night",
+    "backdrop": true
    },
    {
     "t": "x005_flag",
@@ -14088,7 +14171,7 @@
     "r": 44,
     "fill": "lemon",
     "o": 0.2,
-    "at": 0.0769,
+    "at": 0,
     "until": 0.3932
    },
    {
@@ -14399,14 +14482,16 @@
     "gr": 0,
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "x005_night",
     "x": 960,
     "y": 540,
     "enter": "fade",
-    "ident": "night"
+    "ident": "night",
+    "backdrop": true
    },
    {
     "t": "char",
@@ -14578,7 +14663,8 @@
     ],
     "ident": "sky",
     "enter": "fade",
-    "nokey": true
+    "nokey": true,
+    "backdrop": true
    },
    {
     "t": "text",

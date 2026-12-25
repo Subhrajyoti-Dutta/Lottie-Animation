@@ -9,6 +9,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'tools', 
 from scenekit import *
 import scenekit as sk
 from channel import end_screen, finish_checked
+from captions import fit_captions
+from places import finish_places
 init(__file__)
 sk.KEEP.update({'AI': 'AI', 'MIT': 'MIT', 'A.J.': 'A.J.'})
 
@@ -62,7 +64,7 @@ def place(name, *items, **k):
     return X(name, 960, 540, ident='place-' + name, enter='iris', **k)
 def card(x, y, ic='tuesday', s=100, **k): return X('card', x, y, icon=ic, s=s, **k)
 def small(s, x, y, at=0, size=42, color='paper', **k): return tx(s, x, y, size, color, at=at, **k)
-def head(s, at=0, color='lemon', size=68, y=120, **k): return tx(s, k.pop('x', 960), y, size, color, at=at, **k)
+def head(s, at=0, color='lemon', size=68, y=120, **k): return tx(s, k.pop('x', 960), y, min(size, int(905 / (0.53 * max(map(len, s.split('\n')))))), color, at=at, **k)
 def ramp(p, q, v0=0, v1=1): return [[p, v0], [q, v1]]
 def quote(s, x, y, at, size=50, **k): return dict(t='text', s='"' + s + '"', x=x, y=y, size=size, color='lemon', at=at, **k)
 def sn(*q): return [list(x) for x in q]
@@ -566,7 +568,7 @@ a = A('S59')
 WK = (a('People carried', 0.3), a('through real', 0.6))
 scene('S59', [
     place('flat'),
-    ch('bo', 1540, G + 10, 250, [[0, 'neutral'], [a('forgot more'), 'amazed']], at=a('Gabriel', -0.2)), name_tag('Gabriel Radvansky', 1470, 1030, at=a('Gabriel')),
+    ch('bo', 1500, G + 10, 250, [[0, 'neutral'], [a('forgot more'), 'amazed']], at=a('Gabriel', -0.2)), name_tag('Gabriel Radvansky', 1425, 1030, at=a('Gabriel')),
     ch('ollie', [[WK[0], 720], [WK[1], 1235]], G - 20, 280, [[0, 'happy'], [a('forgot more', -0.2), 'confused']], pose=[[0, None], [WK[0], 'reach'], [a('forgot more', -0.2), 'shrug']], at=0, entrance='none'),
     ch('kiki', [[WK[0], 180], [WK[1], 640]], G + 40, 280, [[0, 'happy'], [a('just as far'), 'proud']], pose=[[0, None], [WK[0], 'reach']], at=a('tested exactly', -0.3), entrance='none'),
     card([[WK[0], 720], [WK[1], 1235]], 540, 'bowl', 110, crumble=ramp(a('forgot more', -0.6), a('forgot more', 0.8)), at=a('People carried', -0.4)), card([[WK[0], 180], [WK[1], 640]], 600, 'bowl', 110, at=a('People carried', -0.3), glow=ramp(a('just as far', -0.2), a('just as far', 0.4))),
@@ -654,29 +656,10 @@ scene('S69', [
 end_screen('S70')
 
 # ---------------------------------------------------------------- finishing
-for i, s in enumerate(sk.S):
-    s['els'] = [e for e in s['els'] if e]
-    for e in s['els']:
-        for k in ('sfx', 'from_', 'x_'):
-            if k in e and not e[k]: e.pop(k)
-FIRST = {s['id'] for s in sk.S if sk.WIN[s['id']]['first']}
-for prev, cur in zip(sk.S, sk.S[1:]):                # a new place opens like an iris, on top of the old one, out of whoever carries over
-    if cur['id'] in FIRST: continue
-    po = next((e for e in prev['els'] if e.get('ident', '').startswith('place-')), None); pn = next((e for e in cur['els'] if e.get('ident', '').startswith('place-')), None)
-    if not po or not pn: continue
-    if po['ident'] == pn['ident']:
-        if po.get('items') != pn.get('items') and 'items' in po and 'items' in pn: pn['was'] = po['items']; pn['swap'] = [[0, 0], [round(0.9 / sk.secs(cur['id']), 4), 1]]
-        continue
-    c = A(cur['id']).c
-    who = {e.get('who') for e in prev['els'] if e['t'] == 'char'}
-    m = next((e for e in cur['els'] if e['t'] == 'char' and e['who'] in who), None)
-    if m: pn['from'] = [round(keys(m['x'])[0][1]), round(keys(m['y'])[0][1] - keys(m['h'])[0][1] * 0.5)]
-    f = 1 / sk.secs(cur['id'])
-    old = {k: (v[-1][1] if isinstance(v, list) and v and isinstance(v[0], list) and k != 'items' else v) for k, v in po.items() if k not in ('from', 'at')}
-    old['until'] = round(1.9 * f, 4); pn['at'] = round(0.1 * f, 4)
-    cur['els'].insert(0, old)
+finish_places()
 for s in sk.S:                                        # nothing may arrive on the last word, where nobody can see it
     last = 1 - 1.5 / sk.secs(s['id'])
     for e in s['els']:
         if e['t'] == 'text' and isinstance(e.get('at'), (int, float)) and e['at'] > last > 0.3: e['at'] = round(last, 4)
+fit_captions()
 finish_checked(expect=[f'S{i:02d}' for i in range(1, 71)])

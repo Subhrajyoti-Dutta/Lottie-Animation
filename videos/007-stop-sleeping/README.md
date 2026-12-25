@@ -1,6 +1,6 @@
 # 007: What happens to your body if you stop sleeping?
 
-Status: script and screenplay ready for review. No animation yet (Phase 2+).
+Status: see `STATUS.md`. The narration is `narration/script.md`; the script and screenplay below are the older texts.
 
 | File | What it is |
 |---|---|
