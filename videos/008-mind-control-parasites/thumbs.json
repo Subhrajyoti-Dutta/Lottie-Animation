@@ -1,5 +1,5 @@
 [
- {"scene": "S35", "p": 0.93, "title": "Who's Driving?", "sub": "Mind Control in Nature", "color": "lemon", "titleY": 830},
- {"scene": "S03", "p": 0.62, "title": "Why Is He Walking In?", "color": "flamingo", "titleY": 830},
- {"scene": "S67", "p": 0.5, "title": "In You Too?", "color": "lemon", "titleY": 830}
+ {"scene": "S35", "p": 0.75, "title": "Who's Driving?", "sub": "Mind Control in Nature", "color": "lemon", "titleY": 860},
+ {"scene": "S03", "p": 0.9, "title": "Why Is He Walking In?", "color": "flamingo", "titleY": 860},
+ {"scene": "S64", "p": 0.95, "title": "In You Too?", "color": "lemon", "titleY": 860}
 ]

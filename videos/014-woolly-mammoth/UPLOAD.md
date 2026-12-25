@@ -72,7 +72,7 @@ Animation, music and sound effects are original. Voice: Microsoft Edge TTS (en-U
 
 ## Tags
 
-woolly mammoth, de-extinction, bring back the mammoth, Colossal Biosciences, woolly mice, dire wolf, mammoth DNA, cloning, CRISPR, gene editing, Asian elephant, permafrost, Pleistocene Park, Wrangel Island, extinct animals, science explained, pop science, Behind the Questions
+woolly mammoth, de-extinction, bring back the mammoth, Colossal Biosciences, woolly mice, dire wolf, mammoth DNA, cloning, CRISPR, gene editing, Asian elephant, permafrost, Pleistocene Park, Wrangel Island, extinct animals, science explained, pop science, Edge of Why
 
 ## YouTube settings checklist
 

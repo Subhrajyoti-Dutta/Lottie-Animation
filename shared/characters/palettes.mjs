@@ -1,4 +1,4 @@
-// Phase 1 palette proposals for "Behind the Questions".
+// Phase 1 palette proposals for "Edge of Why".
 // Design-only data used by the static preview renderer. The chosen palette
 // will later move to shared/brand/palette.ts (Phase 2).
 

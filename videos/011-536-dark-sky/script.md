@@ -1,6 +1,6 @@
 # The Year the Sun Went Dim: the 536 AD Mystery
 
-Video 011, Behind the Questions. Narration script, version 3 (after three review passes, see `review-notes.md`).
+Video 011, Edge of Why. Narration script, version 3 (after three review passes, see `review-notes.md`).
 
 - Working title only. Final titles and thumbnails come later.
 - Narration: about **2,650 words**. At 150 to 160 words per minute that is **16.5 to 17.7 minutes**, plus about 30 seconds of music beats and pauses = **about 17 to 18 minutes** total. Inside the 15 to 20 minute target, with room on both sides: it stays above 15 minutes even if the voice reads as fast as 175 words per minute.
@@ -28,7 +28,7 @@ A Harvard historian, Michael McCormick, put it like this: "It was the beginning 
 For most of the last fifteen centuries, nobody could explain it. Even today, part of the case is still open.
 So let us follow the clues: old letters, ancient trees, and ice that has been keeping a secret for almost 1,500 years.
 
-This is Behind the Questions.
+This is Edge of Why.
 
 ## 1. What the witnesses saw (1:18 to 3:32)
 
@@ -214,4 +214,4 @@ Here is my question for you: if you lived in 536 and the Sun went dim for a whol
 
 Tell us in the comments. And if you like mysteries where every clue is real, stick around for the next one.
 
-This has been Behind the Questions. Keep asking.
+This has been Edge of Why. Keep asking.

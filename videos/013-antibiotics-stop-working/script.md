@@ -372,4 +372,4 @@ I'm going to leave you with one question. What is the smallest injury you
 have ever had, that would have been dangerous a hundred years ago? Tell me
 in the comments.
 
-Thanks for watching Behind the Questions.
+Thanks for watching Edge of Why.

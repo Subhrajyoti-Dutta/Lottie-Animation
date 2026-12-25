@@ -201,4 +201,4 @@ The Dead Sea has nearly disappeared once before, long before any of us were here
 
 If you had to choose between more drinking water for a dry region and saving a famous lake, what would you pick? Tell me in the comments.
 
-This was Behind the Questions. See you in the next one.
+This was Edge of Why. See you in the next one.

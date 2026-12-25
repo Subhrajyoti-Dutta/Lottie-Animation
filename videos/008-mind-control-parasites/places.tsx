@@ -37,7 +37,7 @@ const Round: React.FC<{ x: number; y: number; s: number; c: string; t: number }>
 
 // ------------------------------------------------------------------ the pond in the forest at night. ripple 0..1 at (ripX, ripY), glint 0..1.5
 regPlace('x008_pondside', (el, p, t, lt) => {
-  const rip = kf(el.ripple, p, 0) as number, gl = kf(el.glint, p, 1) as number, rx = el.ripX ?? 1000, ry = el.ripY ?? 850; const mx = el.mx ?? 1430;
+  const rip = kf(el.ripple, p, 0) as number, gl = kf(el.glint, p, 1) as number, rx = el.ripX ?? 1000, ry = el.ripY ?? 850; const mx = el.mx ?? 1660;
   return P(el, lt, <g>
     <Grad id="p8s" c={['#1B1F5E', '#33398A', '#5E62B4']} h={900} /><Stars t={t} /><Moon x={mx} y={210} t={t} />
     <path d="M-120,650 Q200,560 520,640 T1100,610 T1700,630 T2040,600 V900 H-120Z" fill="#37509A" />
@@ -70,7 +70,7 @@ regPlace('x008_hall', (el, p, t, lt) => {
 });
 
 // ------------------------------------------------------------------ the cow pasture. day 0 night, 0.5 dusk, 1 full day; sx sun x
-const skyAt = (d: number) => (d < 0.5 ? [mix('#1A2160', '#5A4596', d * 2), mix('#3D4794', '#F29A6A', d * 2)] : [mix('#5A4596', '#5AAEE4', d * 2 - 1), mix('#F29A6A', '#CBEBF7', d * 2 - 1)]);
+const skyAt = (d: number) => (d < 0.5 ? [mix('#1A2160', '#5A4596', d * 2), mix('#3D4794', '#F29A6A', d * 2)] : [mix('#5A4596', '#2A78C6', d * 2 - 1), mix('#F29A6A', '#BFE4F4', d * 2 - 1)]);
 regPlace('x008_meadow', (el, p, t, lt) => {
   const d = c01(kf(el.day, p, 1) as number); const [a, b] = skyAt(d); const h = has(el, ['fence', 'barn']); const g = (n: string, m: string) => mix(n, m, d);
   const sy = 780 - 560 * d;
@@ -78,7 +78,7 @@ regPlace('x008_meadow', (el, p, t, lt) => {
     <defs><linearGradient id="m8s" x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor={a} /><stop offset={1} stopColor={b} /></linearGradient></defs>
     <rect x={-120} y={-120} width={2160} height={960} fill="url(#m8s)" /><Stars t={t} o={c01(1 - d * 2)} />
     <g opacity={c01(1 - d * 2)}><Moon x={el.sx ?? 300} y={230} t={t} r={60} /></g><g opacity={c01(d * 5)}><Sun x={el.sx ?? 300} y={sy} t={t} /></g>
-    {[0, 1, 2].map((i) => <Cloud key={i} x={drift(t, i)} y={150 + i * 80} s={0.9 + 0.25 * i} o={0.25 + 0.6 * d} />)}
+    {[0, 1, 2].map((i) => <Cloud key={i} x={drift(t, i)} y={270 + i * 70} s={0.9 + 0.25 * i} o={0.25 + 0.6 * d} />)}
     {h('peaks') && <g><path d="M-120,720 L160,470 L330,600 L560,380 L820,650 L1090,430 L1330,620 L1600,400 L2040,700 V900 H-120Z" fill={g('#3F4F96', '#8CB4D0')} /><path d="M560,380 L498,452 L540,470 L572,446 L604,478 L636,460Z M1090,430 L1026,488 L1080,500 L1120,478 L1160,498Z M1600,400 L1528,478 L1580,492 L1620,468 L1680,486Z" fill={C.paper} opacity={0.9} /></g>}
     <path d="M-120,690 Q240,570 640,670 T1400,640 T2040,660 V900 H-120Z" fill={g('#355A8C', '#8CCB8A')} /><path d="M-120,760 Q400,680 960,740 T2040,720 V920 H-120Z" fill={g('#316E86', '#6FBE74')} />
     {[[90, 742, 0.8], [1240, 716, 0.55], [1830, 736, 0.95]].map(([x, y, s], i) => <Round key={i} x={x} y={y} s={s} c={g('#2E6A80', '#4FA765')} t={t} />)}
@@ -95,7 +95,7 @@ regPlace('x008_marsh', (el, p, t, lt) => {
   const sf = (x: number, k = 0) => 470 + 7 * Math.sin(x * 0.011 + t * 1.6 + k) + 4 * Math.sin(x * 0.023 - t * 1.1);
   const surf = Array.from({ length: 55 }, (_, i) => `${i ? 'L' : 'M'}${-120 + i * 40},${sf(-120 + i * 40).toFixed(1)}`).join(' ');
   return P(el, lt, <g>
-    <Grad id="r8s" c={['#5CB4E6', '#BFE8F2', '#FFE9C4']} h={620} /><Sun x={el.sx ?? 1660} y={170} t={t} />{[0, 1].map((i) => <Cloud key={i} x={drift(t, i, 11)} y={130 + 90 * i} s={0.9} />)}
+    <Grad id="r8s" c={['#2474BE', '#6FBEE4', '#FFE9C4']} h={620} /><Sun x={el.sx ?? 1660} y={170} t={t} />{[0, 1].map((i) => <Cloud key={i} x={drift(t, i, 11)} y={260 + 60 * i} s={0.9} />)}
     <path d="M-120,410 Q300,370 760,402 T1500,388 T2040,404 V520 H-120Z" fill="#8FBF7A" />{Array.from({ length: 40 }, (_, i) => { const x = -110 + i * 55, H = 50 + 60 * rnd(i, 3); return <path key={i} d={`M${x},470 Q${x + 4 * Math.sin(t + i)},${470 - H * 0.6} ${x + 9 * Math.sin(t * 0.9 + i)},${470 - H}`} stroke={i % 2 ? '#6FA85E' : '#A3CC74'} strokeWidth={8} strokeLinecap="round" fill="none" />; })}
     <defs><linearGradient id="r8w" x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor="#4FC4C8" /><stop offset={1} stopColor="#2A7FA8" /></linearGradient></defs>
     <path d={`${surf} V1210 H-120Z`} fill="url(#r8w)" /><path d={surf} fill="none" stroke="#E6FBFF" strokeWidth={8} opacity={0.9} />
@@ -142,7 +142,7 @@ regPlace('x008_rainforest', (el, p, t, lt) => {
 regPlace('x008_garden', (el, p, t, lt) => {
   const h = has(el, ['pots']);
   return P(el, lt, <g>
-    <Grad id="g8s" c={['#F6A45C', '#FBC98A', '#FFE6B8']} h={820} /><Sun x={300} y={210} t={t} r={64} />
+    <Grad id="g8s" c={['#2A72B4', '#86C4E0', '#FFE6B8']} h={820} /><Sun x={1690} y={200} t={t} r={64} />
     <path d="M-120,560 Q300,470 760,540 T1500,500 T2040,540 V760 H-120Z" fill="#D98A64" />{[[180, 640, 0.9], [980, 620, 0.66], [1500, 640, 0.8]].map(([x, y, s], i) => <Round key={i} x={x} y={y} s={s} c="#8FA85A" t={t} />)}
     <rect x={-120} y={600} width={2160} height={280} fill="#C2705A" />{Array.from({ length: 5 }, (_, r) => Array.from({ length: 15 }, (_, i) => <rect key={r + '-' + i} x={-170 + i * 156 + (r % 2) * 78} y={612 + r * 52} width={146} height={44} rx={6} fill={mix('#D4826A', '#B8604E', rnd(r * 20 + i, 3))} />))}<rect x={-120} y={584} width={2160} height={24} rx={6} fill="#F0B890" />
     {Array.from({ length: 11 }, (_, i) => <path key={i} d={`M${i * 190 + 30},590 q${-24 + 5 * Math.sin(t + i)},70 ${10 * rnd(i, 5)},${90 + 90 * rnd(i, 6)}`} fill="none" stroke="#7FA85A" strokeWidth={8} strokeLinecap="round" />)}
@@ -155,7 +155,7 @@ regPlace('x008_garden', (el, p, t, lt) => {
 
 // ------------------------------------------------------------------ high in an oak: the trunk on the right (x 1180), sky, crown
 regPlace('x008_oak', (el, p, t, lt) => P(el, lt, <g>
-  <Grad id="o8s" c={['#4FA8E0', '#A8DCF0', '#E8F6D8']} /><Sun x={260} y={190} t={t} />{[0, 1, 2].map((i) => <Cloud key={i} x={drift(t, i, 10)} y={260 + i * 130} s={1} />)}
+  <Grad id="o8s" c={['#2A78C6', '#7CC2EA', '#E8F6D8']} /><Sun x={1690} y={250} t={t} />{[0, 1, 2].map((i) => <Cloud key={i} x={drift(t, i, 10)} y={260 + i * 130} s={1} />)}
   <path d="M-120,900 Q300,800 760,870 T1500,850 T2040,880 V1210 H-120Z" fill="#8CCB8A" />{[[60, 900, 0.7], [330, 880, 0.55], [600, 890, 0.62], [1760, 890, 0.7]].map(([x, y, s], i) => <Round key={i} x={x} y={y} s={s} c="#5FB070" t={t} />)}
   <path d="M1040,1210 Q1090,760 1100,420 Q1104,200 1090,-120 H1290 Q1270,200 1280,420 Q1300,780 1370,1210Z" fill="#8A5E48" />{Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${1130 + (i % 4) * 40},${60 + i * 120} q${10 - 20 * (i % 2)},44 0,86`} stroke="#6E4838" strokeWidth={8} fill="none" strokeLinecap="round" />)}
   <path d="M1110,560 Q940,520 760,560 L758,584 Q940,560 1108,620Z" fill="#8A5E48" /><path d="M1270,420 Q1460,360 1640,410 L1640,432 Q1460,404 1280,480Z" fill="#8A5E48" /><path d="M1100,300 Q960,210 820,236 L820,254 Q960,250 1098,350Z" fill="#8A5E48" />
@@ -198,7 +198,7 @@ regPlace('x008_savanna', (el, p, t, lt) => P(el, lt, <g>
 
 // ------------------------------------------------------------------ Yellowstone in winter: pines, snow, a steaming spring
 regPlace('x008_snow', (el, p, t, lt) => P(el, lt, <g>
-  <Grad id="n8s" c={['#6FA6DC', '#BFDDF2', '#F2F0F6']} h={900} /><path d="M-120,640 L220,360 L430,540 L700,300 L1010,600 L1330,340 L1640,560 L2040,380 V820 H-120Z" fill="#8FB0D4" /><path d="M700,300 L610,400 L668,424 L712,392 L760,430 L800,398Z M1330,340 L1240,418 L1306,440 L1350,404 L1410,434Z M220,360 L130,434 L200,452 L246,424 L300,450Z" fill={C.paper} />
+  <Grad id="n8s" c={['#2F6CB4', '#8FBFE6', '#F2F0F6']} h={900} /><path d="M-120,640 L220,360 L430,540 L700,300 L1010,600 L1330,340 L1640,560 L2040,380 V820 H-120Z" fill="#8FB0D4" /><path d="M700,300 L610,400 L668,424 L712,392 L760,430 L800,398Z M1330,340 L1240,418 L1306,440 L1350,404 L1410,434Z M220,360 L130,434 L200,452 L246,424 L300,450Z" fill={C.paper} />
   {Array.from({ length: 13 }, (_, i) => <Pine key={i} x={-60 + i * 172 + 60 * rnd(i, 3)} y={800 + 20 * rnd(i, 4)} s={0.7 + 0.45 * rnd(i, 5)} c="#4A8C8A" snow="#F6FAFF" t={t} />)}
   <path d="M-120,810 Q400,770 960,806 T2040,790 V1210 H-120Z" fill="#E6EFFA" /><path d="M-120,810 Q400,770 960,806 T2040,790" fill="none" stroke="#FFFFFF" strokeWidth={8} /><path d="M-120,1010 Q500,970 1100,1010 T2040,996 V1210 H-120Z" fill="#CFE0F4" />
   {Array.from({ length: 60 }, (_, i) => { const u = (t * (0.05 + 0.05 * rnd(i, 6)) + rnd(i, 7)) % 1; return <circle key={i} cx={-100 + 2120 * rnd(i, 8) + 30 * Math.sin(t * 0.7 + i)} cy={-100 + 1200 * u} r={4 + 5 * rnd(i, 9)} fill="#FFFFFF" opacity={0.85} />; })}
@@ -218,7 +218,7 @@ regPlace('x008_kitchen', (el, p, t, lt) => {
 
 // ------------------------------------------------------------------ a sunny town square
 regPlace('x008_town', (el, p, t, lt) => P(el, lt, <g>
-  <Grad id="w8s" c={['#59B0E8', '#BCE6F6', '#FFF0D0']} h={900} /><Sun x={el.sx ?? 1680} y={170} t={t} />{[0, 1, 2].map((i) => <Cloud key={i} x={drift(t, i, 10)} y={130 + 74 * i} s={0.85 + 0.2 * i} />)}
+  <Grad id="w8s" c={['#2A78C6', '#86CAEE', '#FFF0D0']} h={900} /><Sun x={el.sx ?? 1680} y={170} t={t} />{[0, 1, 2].map((i) => <Cloud key={i} x={drift(t, i, 10)} y={260 + 64 * i} s={0.85 + 0.2 * i} />)}
   <path d="M-120,700 Q300,610 800,680 T2040,650 V900 H-120Z" fill="#9AD0A0" />
   {Array.from({ length: 8 }, (_, i) => { const x = 60 + i * 258, H = 210 + 90 * rnd(i, 3), c = ['#F28A8A', '#7FC8C0', '#F6B86A', '#A89CE8', '#F0A0C0', '#8CB8F0', '#F2C878', '#90CC90'][i]; return <g key={i} transform={`translate(${x},878)`}><rect x={-122} y={-H} width={244} height={H} fill={c} /><path d={`M-134,${-H} L0,${-H - 80} L134,${-H}Z`} fill={sh(c, 0.28)} />{[-62, 0, 62].map((w, j) => [0, 1].map((r) => (r === 1 && j === 1 ? null : <g key={j + '-' + r}><rect x={w - 21} y={-H + 26 + r * 84} width={42} height={54} rx={6} fill="#FFF6DC" /><path d={`M${w},${-H + 26 + r * 84} v54`} stroke={sh(c, 0.28)} strokeWidth={4} /></g>)))}<rect x={-24} y={-76} width={48} height={76} rx={8} fill={sh(c, 0.4)} /></g>; })}
   <rect x={-120} y={874} width={2160} height={340} fill="#E6CFA8" /><rect x={-120} y={874} width={2160} height={14} fill="#FFF3DC" />{Array.from({ length: 5 }, (_, r) => Array.from({ length: 14 }, (_, i) => <rect key={r + '-' + i} x={-150 + i * 160 + (r % 2) * 80} y={904 + r * 48} width={146} height={38} rx={10} fill={rnd(r * 20 + i, 4) > 0.5 ? '#DDC298' : '#EEDAB6'} />))}

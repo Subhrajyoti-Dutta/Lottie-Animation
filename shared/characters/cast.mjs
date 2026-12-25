@@ -1,4 +1,4 @@
-// FINAL (locked 2026-12-18): the "Behind the Questions" cast.
+// FINAL (locked 2026-12-18): the "Edge of Why" cast.
 // One place that defines the look. Phase 2 ports these values to
 // shared/brand/palette.ts and shared/characters/ as typed Remotion props.
 import { character } from './character.mjs';

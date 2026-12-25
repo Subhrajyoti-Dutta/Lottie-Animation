@@ -283,4 +283,4 @@ Just maybe not the mammoth we lost.
 
 So here's my question for you. If scientists offered to bring back one extinct animal, would you want it to be the mammoth? Or something else? Tell me in the comments.
 
-I'm going to read them. This has been Behind the Questions. See you in the next one.
+I'm going to read them. This has been Edge of Why. See you in the next one.

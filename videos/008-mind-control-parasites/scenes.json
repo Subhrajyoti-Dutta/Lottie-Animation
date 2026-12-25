@@ -850,7 +850,7 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-town",
-    "sx": 300,
+    "sx": 1720,
     "from": [
      960,
      835
@@ -1541,7 +1541,7 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-meadow",
-    "sx": 960,
+    "sx": 1660,
     "items": [
      "fence"
     ],
@@ -1768,8 +1768,8 @@
     "y": 560,
     "dx": 360,
     "dy": 0,
-    "color": "lemon",
-    "w": 12,
+    "color": "flamingo",
+    "w": 14,
     "at": 0.8677
    },
    {
@@ -1788,7 +1788,7 @@
     "x": 560,
     "y": 480,
     "size": 60,
-    "color": "paper",
+    "color": "ink",
     "at": 0.4953
    },
    {
@@ -1797,7 +1797,7 @@
     "x": 1380,
     "y": 480,
     "size": 60,
-    "color": "lemon",
+    "color": "ink",
     "at": 0.7518
    },
    {
@@ -1822,7 +1822,7 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-meadow",
-    "sx": 960,
+    "sx": 1660,
     "items": [
      "fence"
     ],
@@ -1996,7 +1996,7 @@
     "x": 560,
     "y": 480,
     "size": 60,
-    "color": "paper",
+    "color": "ink",
     "at": 0.0529
    },
    {
@@ -2005,7 +2005,7 @@
     "x": 1380,
     "y": 480,
     "size": 60,
-    "color": "lemon",
+    "color": "ink",
     "at": 0.0529
    },
    {
@@ -2097,7 +2097,7 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-meadow",
-    "sx": 960,
+    "sx": 1660,
     "items": [
      "fence"
     ],
@@ -2340,7 +2340,7 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-meadow",
-    "sx": 960,
+    "sx": 1660,
     "items": [
      "fence"
     ],
@@ -2643,7 +2643,7 @@
     "x": 980,
     "y": 120,
     "size": 65,
-    "color": "ink",
+    "color": "paper",
     "at": 0.0159,
     "until": 0.4895
    },
@@ -2653,7 +2653,7 @@
     "x": 980,
     "y": 120,
     "size": 88,
-    "color": "ink",
+    "color": "paper",
     "at": 0.5637
    }
   ],
@@ -2834,7 +2834,7 @@
     "x": 980,
     "y": 120,
     "size": 80,
-    "color": "ink",
+    "color": "paper",
     "at": 0.1918,
     "until": 0.3428
    },
@@ -2844,7 +2844,7 @@
     "x": 980,
     "y": 120,
     "size": 49,
-    "color": "ink",
+    "color": "paper",
     "at": 0.3497,
     "until": 0.5983
    },
@@ -2854,7 +2854,7 @@
     "x": 980,
     "y": 120,
     "size": 80,
-    "color": "ink",
+    "color": "paper",
     "at": 0.7234,
     "until": 0.8744
    },
@@ -2864,7 +2864,7 @@
     "x": 980,
     "y": 120,
     "size": 100,
-    "color": "ink",
+    "color": "paper",
     "at": 0.8859
    }
   ],
@@ -3046,7 +3046,7 @@
     "x": 980,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.4026,
     "until": 0.5451
    },
@@ -3056,7 +3056,7 @@
     "x": 980,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.5501,
     "until": 0.7139
    },
@@ -3066,7 +3066,7 @@
     "x": 980,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.7189,
     "until": 0.8983
    },
@@ -3076,12 +3076,12 @@
     "x": 980,
     "y": 120,
     "size": 110,
-    "color": "ink",
+    "color": "paper",
     "at": 0.904
    },
    {
     "t": "cap",
-    "s": "Source: Source: Lafferty & Morris, Ecology (1996)",
+    "s": "Source: Lafferty & Morris, Ecology (1996)",
     "x": 110,
     "y": 1000,
     "at": 0.177,
@@ -3321,7 +3321,7 @@
     "x": 980,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.1077,
     "until": 0.5593
    },
@@ -3331,7 +3331,7 @@
     "x": 980,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.6508,
     "until": 0.8325
    },
@@ -3341,12 +3341,12 @@
     "x": 980,
     "y": 120,
     "size": 62,
-    "color": "ink",
+    "color": "paper",
     "at": 0.843
    },
    {
     "t": "cap",
-    "s": "Source: Source: Lafferty & Morris, Ecology (1996)",
+    "s": "Source: Lafferty & Morris, Ecology (1996)",
     "x": 110,
     "y": 1000,
     "at": 0.1183,
@@ -3573,7 +3573,7 @@
     "x": 980,
     "y": 120,
     "size": 60,
-    "color": "ink",
+    "color": "paper",
     "at": 0.276,
     "until": 0.6958
    },
@@ -3583,7 +3583,7 @@
     "x": 980,
     "y": 120,
     "size": 100,
-    "color": "ink",
+    "color": "paper",
     "at": 0.7097
    }
   ],
@@ -4688,7 +4688,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: Source: Natural History Museum, London",
+    "s": "Source: Natural History Museum, London",
     "x": 110,
     "y": 1000,
     "at": 0.2188,
@@ -5307,7 +5307,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: Source: University of Copenhagen (2023)",
+    "s": "Source: University of Copenhagen (2023)",
     "x": 110,
     "y": 1000,
     "at": 0.605,
@@ -5926,15 +5926,15 @@
     "who": "kiki",
     "x": [
      [
-      0.0192,
+      0.0038,
       2124
      ],
      [
       0.22,
-      1080
+      1000
      ]
     ],
-    "y": 960,
+    "y": 1040,
     "h": 340,
     "expr": [
      [
@@ -5972,7 +5972,7 @@
       "shrug"
      ]
     ],
-    "at": 0.0192,
+    "at": 0.0038,
     "wear": [
      {
       "t": "x008_xray",
@@ -6015,7 +6015,7 @@
       "idle"
      ],
      [
-      0.0192,
+      0.0038,
       "walk"
      ],
      [
@@ -6904,7 +6904,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: Source: Ponton et al., Behavioral Ecology (2011)",
+    "s": "Source: Ponton et al., Behavioral Ecology (2011)",
     "x": 110,
     "y": 1000,
     "at": 0.4105,
@@ -8089,7 +8089,7 @@
      ],
      [
       0.6535,
-      660
+      605
      ]
     ],
     "h": [
@@ -8266,7 +8266,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: Source: Hughes et al., BMC Ecology (2011)",
+    "s": "Source: Hughes et al., BMC Ecology (2011)",
     "x": 110,
     "y": 1000,
     "at": 0.3511,
@@ -8310,7 +8310,7 @@
     "t": "char",
     "who": "ollie",
     "x": 1090,
-    "y": 660,
+    "y": 605,
     "h": 240,
     "expr": "asleep",
     "wear": [
@@ -8505,21 +8505,20 @@
     "ident": "leaf"
    },
    {
-    "t": "x008_stem",
-    "x": 1085,
-    "y": 450,
+    "t": "x008_stalk",
+    "x": 1070,
+    "y": 415,
     "enter": "fade",
-    "h": [
+    "k": [
      [
       0.33,
-      1
+      0
      ],
      [
-      0.4678,
-      260
+      0.489,
+      1
      ]
     ],
-    "rot": -62,
     "at": 0.33,
     "sfx": [
      [
@@ -8530,29 +8529,10 @@
     ]
    },
    {
-    "t": "circle",
-    "x": 855,
-    "y": 328,
-    "r": [
-     [
-      0.4254,
-      2
-     ],
-     [
-      0.4996,
-      34
-     ]
-    ],
-    "fill": "tangerine",
-    "w": 0,
-    "stroke": "tangerine",
-    "at": 0.4254
-   },
-   {
     "t": "char",
     "who": "ollie",
     "x": 1090,
-    "y": 660,
+    "y": 605,
     "h": 240,
     "expr": "asleep",
     "wear": [
@@ -8593,8 +8573,8 @@
    },
    {
     "t": "x008_spores",
-    "x": 850,
-    "y": 360,
+    "x": 810,
+    "y": 335,
     "enter": "fade",
     "w": 620,
     "h": 640,
@@ -8795,7 +8775,7 @@
     ],
     "from": [
      1090,
-     540
+     485
     ],
     "at": 0.0082,
     "backdrop": true
@@ -9139,7 +9119,7 @@
        ]
       ],
       "snap": 0.0,
-      "len": 430
+      "len": 175
      }
     ],
     "at": 0.183,
@@ -9261,37 +9241,32 @@
     "backdrop": true
    },
    {
-    "t": "x008_slices",
-    "x": 960,
-    "y": 520,
-    "enter": "fade",
-    "k": [
-     [
-      0.1872,
-      0
-     ],
-     [
-      0.4971,
-      1
-     ]
-    ],
-    "rot": 0,
-    "at": 0.1755,
-    "until": 0.5787,
-    "scale": 1.8,
-    "sfx": [
-     [
-      0.1931,
-      "step",
-      3
-     ]
-    ]
-   },
-   {
     "t": "x008_antinside",
     "x": 960,
     "y": 500,
     "enter": "fade",
+    "split": [
+     [
+      0,
+      0
+     ],
+     [
+      0.1931,
+      0
+     ],
+     [
+      0.3808,
+      1
+     ],
+     [
+      0.4503,
+      1
+     ],
+     [
+      0.5287,
+      0
+     ]
+    ],
     "fungus": [
      [
       0.5787,
@@ -9302,8 +9277,13 @@
       1
      ]
     ],
-    "at": 0.5687,
+    "at": 0,
     "sfx": [
+     [
+      0.1931,
+      "step",
+      3
+     ],
      [
       0.5787,
       "reveal",
@@ -9370,7 +9350,7 @@
      ],
      [
       0.351,
-      "hop"
+      "excite"
      ],
      [
       0.4563,
@@ -9394,7 +9374,7 @@
      ],
      [
       0.7337,
-      "nod"
+      "hop"
      ],
      [
       0.839,
@@ -9444,7 +9424,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: Source: Fredericksen et al., PNAS (2017)",
+    "s": "Source: Fredericksen et al., PNAS (2017)",
     "x": 110,
     "y": 1000,
     "at": 0.1174,
@@ -9796,7 +9776,7 @@
     "x": 980,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.4735,
     "until": 0.6802
    },
@@ -9806,7 +9786,7 @@
     "x": 980,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.6885,
     "until": 0.8727
    },
@@ -10083,7 +10063,7 @@
     "x": 980,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.1817,
     "until": 0.389
    },
@@ -10093,7 +10073,7 @@
     "x": 980,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.3965,
     "until": 0.6507
    },
@@ -10103,7 +10083,7 @@
     "x": 980,
     "y": 120,
     "size": 84,
-    "color": "ink",
+    "color": "paper",
     "at": 0.6582,
     "until": 0.8263
    },
@@ -10287,7 +10267,7 @@
     "x": 980,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.2602,
     "until": 0.5081
    },
@@ -10297,7 +10277,7 @@
     "x": 980,
     "y": 120,
     "size": 84,
-    "color": "ink",
+    "color": "paper",
     "at": 0.5183,
     "until": 0.7111
    },
@@ -10495,7 +10475,7 @@
     "x": 980,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.1694,
     "until": 0.3425
    },
@@ -10505,7 +10485,7 @@
     "x": 980,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.3503,
     "until": 0.5036
    },
@@ -10515,7 +10495,7 @@
     "x": 980,
     "y": 120,
     "size": 77,
-    "color": "ink",
+    "color": "paper",
     "at": 0.5115,
     "until": 0.7979
    },
@@ -10850,7 +10830,7 @@
     "x": 980,
     "y": 120,
     "size": 80,
-    "color": "ink",
+    "color": "paper",
     "at": 0.2095,
     "until": 0.3234
    },
@@ -10860,7 +10840,7 @@
     "x": 980,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.3284,
     "until": 0.4731
    },
@@ -10870,7 +10850,7 @@
     "x": 980,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.479,
     "until": 0.6421
    },
@@ -11022,7 +11002,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: Source: Gal & Libersat, Current Biology (2008)",
+    "s": "Source: Gal & Libersat, Current Biology (2008)",
     "x": 110,
     "y": 1000,
     "at": 0.1992,
@@ -11118,8 +11098,8 @@
       60
      ],
      [
-      1,
-      170
+      0.8456654320987654,
+      300
      ]
     ],
     "at": 0.7469,
@@ -11355,20 +11335,20 @@
    {
     "t": "text",
     "s": "Over 100 Years Ago...",
-    "x": 800,
+    "x": 790,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.1084,
     "until": 0.3807
    },
    {
     "t": "text",
     "s": "Up to the Very Top",
-    "x": 800,
+    "x": 733,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.4429,
     "until": 0.6977
    },
@@ -11378,17 +11358,17 @@
     "x": 837,
     "y": 120,
     "size": 84,
-    "color": "flamingo",
+    "color": "lemon",
     "at": 0.7035,
     "until": 0.8305
    },
    {
     "t": "text",
     "s": "Drip, Drip, Drip",
-    "x": 800,
+    "x": 749,
     "y": 120,
     "size": 80,
-    "color": "ink",
+    "color": "paper",
     "at": 0.8355
    }
   ],
@@ -11468,13 +11448,39 @@
    },
    {
     "t": "x008_icon",
-    "x": 960,
+    "x": [
+     [
+      0,
+      960
+     ],
+     [
+      0.3343,
+      960
+     ],
+     [
+      0.3774,
+      620
+     ]
+    ],
     "y": 480,
     "enter": "fade",
     "k": "virus",
-    "s": 330,
+    "s": [
+     [
+      0,
+      330
+     ],
+     [
+      0.3343,
+      330
+     ],
+     [
+      0.3774,
+      260
+     ]
+    ],
     "at": 0,
-    "until": 0.2252
+    "until": 0.673
    },
    {
     "t": "x008_switch",
@@ -11557,7 +11563,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: Source: Hoover et al., Science (2011)",
+    "s": "Source: Hoover et al., Science (2011)",
     "x": 110,
     "y": 1000,
     "at": 0.1965,
@@ -11594,11 +11600,11 @@
     "y": [
      [
       0,
-      760
+      600
      ],
      [
       1,
-      740
+      580
      ]
     ],
     "enter": "fade",
@@ -11733,20 +11739,20 @@
    {
     "t": "text",
     "s": "Without That Gene?",
-    "x": 800,
+    "x": 794,
     "y": 120,
     "size": 80,
-    "color": "ink",
+    "color": "paper",
     "at": 0.2186,
     "until": 0.4958
    },
    {
     "t": "text",
     "s": "They Still Died...",
-    "x": 800,
+    "x": 733,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.5058,
     "until": 0.7458
    },
@@ -11756,12 +11762,12 @@
     "x": 861,
     "y": 120,
     "size": 80,
-    "color": "flamingo",
+    "color": "lemon",
     "at": 0.7508
    },
    {
     "t": "cap",
-    "s": "Source: Source: Hoover et al., Science (2011)",
+    "s": "Source: Hoover et al., Science (2011)",
     "x": 110,
     "y": 1000,
     "at": 0.2186,
@@ -12054,7 +12060,7 @@
     "x": 837,
     "y": 120,
     "size": 84,
-    "color": "flamingo",
+    "color": "lemon",
     "at": 0.2996,
     "until": 0.4725
    },
@@ -12064,17 +12070,17 @@
     "x": 864,
     "y": 120,
     "size": 65,
-    "color": "ink",
+    "color": "paper",
     "at": 0.4775,
     "until": 0.7203
    },
    {
     "t": "text",
     "s": "1 Gene Is Enough",
-    "x": 800,
+    "x": 785,
     "y": 120,
     "size": 88,
-    "color": "ink",
+    "color": "paper",
     "at": 0.7261
    }
   ],
@@ -12133,9 +12139,9 @@
    {
     "t": "x008_brain",
     "x": 420,
-    "y": 500,
+    "y": 510,
     "enter": "fade",
-    "s": 52,
+    "s": 88,
     "at": 0.2607,
     "sfx": [
      [
@@ -12148,25 +12154,25 @@
    {
     "t": "x008_brain",
     "x": 690,
-    "y": 500,
+    "y": 510,
     "enter": "fade",
-    "s": 52,
+    "s": 88,
     "at": 0.2698
    },
    {
     "t": "x008_brain",
     "x": 960,
-    "y": 500,
+    "y": 510,
     "enter": "fade",
-    "s": 52,
+    "s": 88,
     "at": 0.279
    },
    {
     "t": "x008_brain",
     "x": 1230,
-    "y": 500,
+    "y": 510,
     "enter": "fade",
-    "s": 52,
+    "s": 88,
     "at": 0.2881
    },
    {
@@ -12346,7 +12352,7 @@
     "enter": "iris",
     "ident": "place-micro",
     "warm": 0.3,
-    "until": 1.0537,
+    "until": 0.9588,
     "items": [
      "cells"
     ],
@@ -12363,8 +12369,8 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-meadow",
-    "sx": 960,
-    "at": 0.9537,
+    "sx": 1660,
+    "at": 0.8388,
     "items": [
      "fence"
     ],
@@ -12392,11 +12398,11 @@
       520
      ],
      [
-      0.9537,
+      0.8388,
       520
      ],
      [
-      1.0,
+      0.9061,
       330
      ]
     ],
@@ -12407,11 +12413,11 @@
       420
      ],
      [
-      0.9537,
+      0.8388,
       420
      ],
      [
-      1.0,
+      0.9061,
       210
      ]
     ],
@@ -12425,7 +12431,7 @@
     "k": "rat",
     "s": 170,
     "at": 0.5514,
-    "until": 0.9537,
+    "until": 0.8188,
     "sfx": [
      [
       0.5514,
@@ -12442,7 +12448,7 @@
     "k": "cow",
     "s": 170,
     "at": 0.5682,
-    "until": 0.9537
+    "until": 0.8188
    },
    {
     "t": "x008_icon",
@@ -12452,7 +12458,7 @@
     "k": "bird",
     "s": 170,
     "at": 0.585,
-    "until": 0.9537
+    "until": 0.8188
    },
    {
     "t": "x008_icon",
@@ -12462,13 +12468,22 @@
     "k": "human",
     "s": 170,
     "at": 0.6019,
-    "until": 0.9537
+    "until": 0.8188
    },
    {
     "t": "char",
     "who": "bo",
     "x": 960,
-    "y": 960,
+    "y": [
+     [
+      0.8797,
+      1137.0
+     ],
+     [
+      0.9537,
+      960
+     ]
+    ],
     "h": 380,
     "expr": [
      [
@@ -12498,7 +12513,7 @@
      }
     ],
     "hat": false,
-    "at": 0.9737,
+    "at": 0.8797,
     "pose": [
      [
       0,
@@ -12515,6 +12530,14 @@
     "motion": [
      [
       0,
+      "idle"
+     ],
+     [
+      0.8797,
+      "hop"
+     ],
+     [
+      0.9335,
       "idle"
      ],
      [
@@ -12590,7 +12613,7 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-meadow",
-    "sx": 960,
+    "sx": 1660,
     "items": [
      "fence"
     ],
@@ -12774,7 +12797,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: Source: US CDC, Toxoplasmosis",
+    "s": "Source: US CDC, Toxoplasmosis",
     "x": 110,
     "y": 1000,
     "at": 0.5774,
@@ -13228,7 +13251,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: Source: Berdoy et al., Proceedings B (2000)",
+    "s": "Source: Berdoy et al., Proceedings B (2000)",
     "x": 110,
     "y": 1000,
     "at": 0.3678,
@@ -13479,7 +13502,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: Source: Poirotte et al., Current Biology (2016)",
+    "s": "Source: Poirotte et al., Current Biology (2016)",
     "x": 110,
     "y": 1000,
     "at": 0.3177,
@@ -13837,7 +13860,7 @@
     "x": 980,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.4852,
     "until": 0.6522
    },
@@ -13847,7 +13870,7 @@
     "x": 980,
     "y": 120,
     "size": 60,
-    "color": "ink",
+    "color": "paper",
     "at": 0.6597,
     "until": 0.8676
    },
@@ -13857,12 +13880,12 @@
     "x": 980,
     "y": 120,
     "size": 73,
-    "color": "ink",
+    "color": "paper",
     "at": 0.8751
    },
    {
     "t": "cap",
-    "s": "Source: Source: Gering et al. (2021), Meyer et al. (2022)",
+    "s": "Source: Gering et al. (2021), Meyer et al. (2022)",
     "x": 110,
     "y": 1000,
     "at": 0.2025,
@@ -14008,7 +14031,7 @@
    },
    {
     "t": "x008_brain",
-    "x": 1080,
+    "x": 1030,
     "y": 470,
     "enter": "fade",
     "s": 70,
@@ -14023,7 +14046,7 @@
    },
    {
     "t": "x008_brain",
-    "x": 1330,
+    "x": 1230,
     "y": 470,
     "enter": "fade",
     "s": 130,
@@ -14344,7 +14367,7 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-town",
-    "sx": 1700,
+    "sx": 1720,
     "from": [
      960,
      805
@@ -14668,9 +14691,31 @@
     ]
    },
    {
+    "t": "rect",
+    "x": 520,
+    "y": 620,
+    "w": 720,
+    "h": 680,
+    "rx": 36,
+    "fill": "paper",
+    "stroke": "lemon",
+    "at": 0.6464
+   },
+   {
+    "t": "rect",
+    "x": 1400,
+    "y": 620,
+    "w": 720,
+    "h": 680,
+    "rx": 36,
+    "fill": "paper",
+    "stroke": "lemon",
+    "at": 0.8623
+   },
+   {
     "t": "x008_dots",
     "x": 520,
-    "y": 640,
+    "y": 660,
     "enter": "fade",
     "n": 30,
     "cols": 6,
@@ -14696,7 +14741,7 @@
    {
     "t": "x008_dots",
     "x": 1400,
-    "y": 640,
+    "y": 660,
     "enter": "fade",
     "n": 30,
     "cols": 6,
@@ -14730,7 +14775,7 @@
     "t": "text",
     "s": "Almost Nobody",
     "x": 520,
-    "y": 270,
+    "y": 345,
     "size": 54,
     "color": "ink",
     "at": 0.6664
@@ -14739,7 +14784,7 @@
     "t": "text",
     "s": "Most People",
     "x": 1400,
-    "y": 270,
+    "y": 345,
     "size": 54,
     "color": "ink",
     "at": 0.8351
@@ -14750,7 +14795,7 @@
     "x": 980,
     "y": 120,
     "size": 84,
-    "color": "ink",
+    "color": "paper",
     "at": 0.2623,
     "until": 0.6414
    },
@@ -14768,12 +14813,12 @@
     "x": 980,
     "y": 120,
     "size": 60,
-    "color": "ink",
+    "color": "paper",
     "at": 0.6664
    },
    {
     "t": "cap",
-    "s": "Source: Source: Molan et al. (2019)",
+    "s": "Source: Molan et al. (2019)",
     "x": 110,
     "y": 1000,
     "at": 0.2623,
@@ -14792,7 +14837,7 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-town",
-    "sx": 1700,
+    "sx": 1720,
     "until": 0.1166,
     "backdrop": true
    },
@@ -14922,21 +14967,30 @@
     "nokey": true
    },
    {
+    "t": "x008_toxo",
+    "x": 1130,
+    "y": 440,
+    "enter": "fade",
+    "s": 230,
+    "at": 0,
+    "until": 0.4029
+   },
+   {
     "t": "x008_icon",
     "x": [
      [
       0.3967,
-      800
+      820
      ],
      [
-      0.4642,
-      1460
+      0.4704,
+      1130
      ]
     ],
-    "y": 430,
+    "y": 440,
     "enter": "fade",
     "k": "car",
-    "s": 330,
+    "s": 360,
     "at": 0.3967,
     "until": 0.6902,
     "sfx": [
@@ -14950,7 +15004,7 @@
    {
     "t": "x008_bars",
     "x": 1130,
-    "y": 600,
+    "y": 575,
     "enter": "fade",
     "vals": [
      1,
@@ -14991,7 +15045,7 @@
     "t": "text",
     "s": "Not Infected",
     "x": 970,
-    "y": 630,
+    "y": 608,
     "size": 34,
     "color": "ink",
     "at": 0.6963
@@ -15000,7 +15054,7 @@
     "t": "text",
     "s": "Infected",
     "x": 1290,
-    "y": 630,
+    "y": 608,
     "size": 34,
     "color": "ink",
     "at": 0.6963
@@ -15055,7 +15109,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: Source: Johnson et al., Proceedings B (2018)",
+    "s": "Source: Johnson et al., Proceedings B (2018)",
     "x": 110,
     "y": 1000,
     "at": 0.6963,
@@ -15333,8 +15387,19 @@
     "backdrop": true
    },
    {
+    "t": "rect",
+    "x": 1110,
+    "y": 560,
+    "w": 1240,
+    "h": 440,
+    "rx": 36,
+    "fill": "paper",
+    "stroke": "lemon",
+    "at": 0.2434
+   },
+   {
     "t": "x008_dots",
-    "x": 1060,
+    "x": 1110,
     "y": 560,
     "enter": "fade",
     "n": 80,
@@ -15460,7 +15525,7 @@
     "x": 980,
     "y": 120,
     "size": 88,
-    "color": "ink",
+    "color": "paper",
     "at": 0.1233,
     "until": 0.2333
    },
@@ -15470,7 +15535,7 @@
     "x": 980,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.239,
     "until": 0.3796
    },
@@ -15480,7 +15545,7 @@
     "x": 980,
     "y": 120,
     "size": 68,
-    "color": "ink",
+    "color": "paper",
     "at": 0.3852,
     "until": 0.5902
    },
@@ -15495,7 +15560,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: Source: Sugden et al., PLOS ONE (2016)",
+    "s": "Source: Sugden et al., PLOS ONE (2016)",
     "x": 110,
     "y": 1000,
     "at": 0.2295,
@@ -15672,8 +15737,8 @@
    {
     "t": "text",
     "s": "Pregnancy",
-    "x": 760,
-    "y": 350,
+    "x": 960,
+    "y": 370,
     "size": 60,
     "color": "ink",
     "at": 0.4393,
@@ -15775,7 +15840,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: Source: US CDC, Toxoplasmosis",
+    "s": "Source: US CDC, Toxoplasmosis",
     "x": 110,
     "y": 1000,
     "at": 0.2416,
@@ -15806,7 +15871,7 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-town",
-    "sx": 1700,
+    "sx": 1720,
     "from": [
      250,
      795
@@ -15918,7 +15983,7 @@
     "x": 980,
     "y": 120,
     "size": 96,
-    "color": "ink",
+    "color": "paper",
     "at": 0.1862,
     "until": 0.3818
    },
@@ -15928,7 +15993,7 @@
     "x": 980,
     "y": 120,
     "size": 58,
-    "color": "ink",
+    "color": "paper",
     "at": 0.3936,
     "until": 0.7489
    },
@@ -16245,29 +16310,69 @@
     "backdrop": true
    },
    {
+    "t": "x008_squiggle",
+    "x": 960,
+    "y": 700,
+    "enter": "fade",
+    "len": 720,
+    "sw": 42,
+    "color": "#FFE6B8",
+    "at": 0,
+    "until": 0.7413
+   },
+   {
+    "t": "x008_icon",
+    "x": 760,
+    "y": 480,
+    "enter": "fade",
+    "k": "map",
+    "s": 190,
+    "at": 0.272,
+    "until": 0.5314
+   },
+   {
+    "t": "strike",
+    "x": 760,
+    "y": 480,
+    "s": 210,
+    "at": 0.3775,
+    "until": 0.5314
+   },
+   {
+    "t": "x008_icon",
+    "x": 1160,
+    "y": 480,
+    "enter": "fade",
+    "k": "lamp",
+    "s": 190,
+    "at": 0.4265,
+    "until": 0.5314
+   },
+   {
+    "t": "strike",
+    "x": 1160,
+    "y": 480,
+    "s": 210,
+    "at": 0.4532,
+    "until": 0.5314
+   },
+   {
     "t": "x008_evolve",
     "x": 960,
     "y": 560,
     "enter": "fade",
+    "at": 0.5367,
     "k": [
      [
       0,
-      0
-     ],
-     [
-      0.272,
-      0
-     ],
-     [
-      0.4372,
-      1
-     ],
-     [
-      0.5314,
       1
      ],
      [
       0.7413,
+      1
+     ],
+     [
+      0.7895,
       2
      ],
      [
@@ -16279,7 +16384,6 @@
       5
      ]
     ],
-    "at": 0.0,
     "sfx": [
      [
       0.7413,
@@ -16351,7 +16455,7 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-meadow",
-    "sx": 300,
+    "sx": 1690,
     "day": [
      [
       0,
@@ -16573,8 +16677,8 @@
    },
    {
     "t": "x008_toxo",
-    "x": 1540,
-    "y": 440,
+    "x": 1370,
+    "y": 520,
     "enter": "fade",
     "s": 170,
     "at": 0.8466
@@ -16670,7 +16774,7 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-meadow",
-    "sx": 300,
+    "sx": 1690,
     "day": 0.62,
     "items": [],
     "was": [
@@ -16904,9 +17008,9 @@
    {
     "t": "text",
     "s": "...or Not in Charge!",
-    "x": 950,
+    "x": 882,
     "y": 120,
-    "size": 84,
+    "size": 72,
     "color": "flamingo",
     "at": 0.8445
    }
@@ -16935,7 +17039,7 @@
     "y": 190,
     "size": 66,
     "color": "lemon",
-    "at": 0.0277,
+    "at": 0,
     "until": 0.4134
    },
    {

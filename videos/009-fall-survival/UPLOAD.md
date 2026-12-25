@@ -59,13 +59,13 @@ Sources
 - Background on Alan Magee, Juliane Koepcke, Vesna Vulović and the parachute landing fall: Wikipedia articles and the sources they cite (full list in sources.md)
 
 Credits
-Animation, characters and all artwork: Behind the Questions (drawn, no stock footage or photos).
+Animation, characters and all artwork: Edge of Why (drawn, no stock footage or photos).
 Music and sound effects: made from code for this channel (shared/audio/LICENSES.md).
 Narration voice: Microsoft Edge text to speech (en-US Brian).
 
 ## Tags
 
-falls, physics of falling, terminal velocity, Vesna Vulovic, Juliane Koepcke, Nicholas Alkemade, Alan Magee, survived fall without parachute, why falls are dangerous for elderly, fall prevention, hip fracture, epidural hematoma, talk and die, John Paul Stapp, it's not the fall it's the stop, science explained, animated science, pop science, Behind the Questions
+falls, physics of falling, terminal velocity, Vesna Vulovic, Juliane Koepcke, Nicholas Alkemade, Alan Magee, survived fall without parachute, why falls are dangerous for elderly, fall prevention, hip fracture, epidural hematoma, talk and die, John Paul Stapp, it's not the fall it's the stop, science explained, animated science, pop science, Edge of Why
 
 ## Files
 

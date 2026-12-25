@@ -107,7 +107,7 @@ c, a = W('S01')
 scene('S01', [
     dict(t='x003_sun', ident='sun', x=330, y=560, r=130, enter='fade'),
     dict(t='circle', x=330, y=560, r=676, stroke='paper', w=3, dashed=True, o=0.35, opacity=[[0, 1], [a('stop belonging'), 1], [a('stop belonging', 1.0), 0.15]], enter='fade'),
-    dict(t='x003_earth', ident='earth', x=1000, y=650, r=130, enter='fade'),
+    dict(t='x003_moonorbit', ident='moonorbit', x=1000, y=650, R=330, r=130, enter='fade'),
     ch('ollie', 1000, 528, 170, on=dict(cx=1000, cy=650, r=130), expr= [[0, 'happy'], [a('Nobody'), 'confused'], [a('Nobody', 1.2), 'happy']], pose=[[0, 'wave'], [a('Nobody'), None]], entrance='none'),
     NS(1640, 230, 16, rim=[[0, 0], [a('stop belonging'), 0], [a('stop belonging', 1.2), 1]], at=a('stop belonging', -0.2), enter='fade',
        sfx=[[a('stop belonging'), 'fear', 4]]),
@@ -306,7 +306,7 @@ scene('S14', [
     tx('Neutron Star', 480, 660, 44, 'paper', at=a('more stuff', -0.3)),
     tx('The Sun', 1280, 930, 44, 'paper', at=a('more stuff', -0.3)),
     tx('A Million Earths Fit Inside the Sun', 960, 120, 60, 'paper', at=a('a million Earths', -0.3)),
-    cap('C1 our calculation; NASA Sun Facts', a('more stuff')),
+    cap('Our calculation; NASA Sun Facts', a('more stuff')),
 ], bg='space', floor=False)
 
 # S15: a sugar cube of neutron star weighs a billion tonnes, like a mountain. Bo tries to lift it.
@@ -351,7 +351,7 @@ scene('S17', [
     tx('Than a Rifle Bullet', 1300, 510, 56, 'paper', at=a('rifle bullet', -0.2)),
     badge(1300, 600, a('rifle bullet')),
     cap('Hessels et al. 2006; C2 our calculation', a('a thousand times')),
-])
+], morph=True)
 
 # S18: they spin. Stella pulls her arms in like a skater; 716 turns a second, faster than a blender.
 c, a = W('S18')
@@ -607,7 +607,7 @@ scene('S35', [
     tx('Nothing at All', 1240, 820, 50, 'paper', at=a('nothing at all', -0.2), until=a('Only big', -0.2)),
     dict(t='x003_lens', x=1240, y=440, R=300, mask='scope', k=[[a('tiny bending', -0.3), 0], [a('empty point'), 0.25]], at=a('Only big', -0.2)),
     tx('Big Telescopes: a Tiny Bend', 1240, 820, 50, 'lemon', at=a('Only big')),
-    cap('C4, C5 our calculations', a('Three weeks')),
+    cap('Our calculations', a('Three weeks')),
 ], bg='space')
 
 # S36: five days out. Earth between the Sun and the neutron star: the neutron star's pull grows past the Sun's.
@@ -625,7 +625,7 @@ scene('S36', [
     tx('Almost as Close as the Sun', 960, 880, 48, 'paper', at=a('almost as close', -0.2), until=a('from this moment', -0.3)),
     tx('Now It Pulls Harder Than the Sun', 960, 880, 56, 'flamingo', at=a('from this moment', -0.2)),
     badge(960, 960, a('almost as close')),
-    cap('C6 our calculation', a('almost as close')),
+    cap('Our calculation', a('almost as close')),
 ], bg='space', floor=False)
 
 # S37: Earth's orbit peels away from the Sun towards the neutron star. We now belong to it.
@@ -649,7 +649,7 @@ scene('S38', [
     ch('ollie', 480, 900, 300, [[0, 'happy'], [a('as the Moon'), 'thinking']], at=a('oceans', -1.0)),
     TIDE([[0, 0], [a('as strongly', 0), 0], [a('the Moon does', 0.3), 1]], at=a('pulls on our oceans', -0.2), sfx=[[a('the Moon does'), 'appear', 3]]),
     tx('As Strong as the Moon\'s Pull', 900, 330, 56, 'paper', at=a('as strongly', -0.2)),
-    dict(cap('C7 our calculation', a('the Moon')), x=1270, y=1000),
+    dict(cap('Our calculation', a('the Moon')), x=1270, y=1000),
 ], bg='space', floor=False)
 
 # S39: why tides happen: the near side is pulled harder than the far side, the oceans follow the stretch.
@@ -686,7 +686,7 @@ scene('S40', [
 
 # S41: two days out: five times the Moon's tide. Each high tide reaches further; Ollie pulls his towel back.
 c, a = W('S41')
-L41 = [[0, 0.3], [a('high tides would'), 0.3], [a('higher than normal'), 0.55], [a('higher again', -0.6), 0.4], [a('every cycle', -0.2), 0.75], [a('every cycle', 1.2), 0.6], [1, 0.9]]
+L41 = [[0, 0.3], [a('high tides would'), 0.3], [a('higher than normal'), 0.55], [a('higher again', -0.6), 0.4], [a('every cycle', -0.2), 0.75], [a('every cycle', 1.2), 0.62]]
 scene('S41', [
     CHIP([[0, '3-4 Days'], [a('Two days', -0.1), '2 Days']]),
     TIDE([[a('five times', -0.3), 1], [a("Moon's", 0.2), 5]], sfx=[[a('five times'), 'tick', 2]]),
@@ -696,7 +696,7 @@ scene('S41', [
        [[0, 'thinking'], [a('high tides would'), 'worried'], [a('every cycle'), 'scared']]),
     tx('Higher Every Cycle', 860, 330, 56, 'paper', at=a('higher again', -0.3)),
     badge(860, 405, a('higher again', -0.3)),
-    dict(cap('C7 our calculation', a('five times')), x=1270, y=1000),
+    dict(cap('Our calculation', a('five times')), x=1270, y=1000),
 ], bg='space', floor=False)
 
 # S42: somewhere between two days and one day out, Earth can no longer hold on to the Moon.
@@ -708,7 +708,7 @@ scene('S42', [
     NS(1640, 570, 40, at=0),
     tx('We Lose the Moon', 960, 120, 76, 'paper', at=a('lose the Moon', -0.3), sfx=[[a("can't hold"), 'stretch', 3]]),
     badge(960, 205, a('lose the Moon')),
-    cap('C8 our calculation', a('between two days')),
+    cap('Our calculation', a('between two days')),
 ], bg='space', floor=False)
 
 # S43: the Moon may be flung away, swallowed, or sent into Earth. Tess waves goodbye.
@@ -738,7 +738,7 @@ scene('S44', [
     tx('Hundreds of Times the Moon\'s Pull', 860, 410, 52, 'lemon', at=a('hundreds of times', -0.2)),
     tx('Not Just Water Anymore', 860, 860, 56, 'paper', at=a('no longer', -0.3)),
     ch('bo', 1640, 960, 320, [[0, 'worried'], [a('hundreds of times'), 'shocked']], at=a('Eight hours', 0.3)),
-    cap('C7 our calculation', a('hundreds of times')),
+    cap('Our calculation', a('hundreds of times')),
 ])
 
 # S45: even solid ground rises and falls a little with the Moon; six hundred times that and the rock flexes.
@@ -780,7 +780,7 @@ scene('S47', [
     tx('Stars Smear Into Little Arcs', 960, 120, 64, 'lemon', at=a('smearing', -0.3)),
     ch('stella', 1560, 960, 320, [[0, 'thinking'], [a('too dark'), 'worried'], [a('little arcs'), 'amazed']], at=a('telescope', -0.6)),
     icon('telescope', 1390, 890, 130, at=a('telescope', -0.6)),
-    cap('C5 our calculation', a('little arcs')),
+    cap('Our calculation', a('little arcs')),
 ], bg='space')
 
 # S48: just over an hour out. Earth stretches into an egg. The cast moves into the safe studio to watch.
@@ -794,7 +794,7 @@ scene('S48', [
     tx('Earth Stretches Into an Egg', 960, 120, 66, 'lemon', at=a('into an egg', -0.4)),
     STUDIO(at=a('near side', -0.4)),
     *studio_cast({'ollie': 'worried', 'tess': 'worried', 'bo': 'worried', 'stella': 'worried'}, at=a('near side', -0.4)),
-    cap('C7 our calculation', a('tens of thousands')),
+    cap('Our calculation', a('tens of thousands')),
 ], bg='space', floor=False)
 
 # ================================================================ 8. Zero Hour
@@ -831,7 +831,7 @@ scene('S50', [
     tx('Runny', 190, 870, 42, 'aqua', at=a('runny', -0.3)),
     tx('How Does a Planet Behave?', 960, 120, 58, 'paper', at=a('stiff', -0.5)),
     *STUD({'ollie': 'worried', 'tess': 'worried', 'bo': 'thinking', 'stella': 'thinking'}, {'bo': [[0, None], [a('that line'), 'point'], [a('Moon used to be', 1.0), None]]}),
-    cap('C9 our calculation', a('that line')),
+    cap('Our calculation', a('that line')),
 ], bg='space', floor=False)
 
 # S51: Earth crosses the line. Zero hour.
@@ -874,7 +874,7 @@ scene('S53', [
     tx('Half an Hour, or Less', 960, 120, 72, 'lemon', at=a('half an hour', -0.4)),
     badge(960, 200, a('half an hour')),
     *STUD({'ollie': 'shocked', 'tess': 'scared', 'bo': [[0, 'shocked'], [a('In our scenario'), 'thinking']], 'stella': 'amazed'}),
-    cap('C10 our calculation', a('half an hour')),
+    cap('Our calculation', a('half an hour')),
 ], bg='space', floor=False)
 
 # S54: the stream pours onto the neutron star at more than half the speed of light.
@@ -903,7 +903,7 @@ scene('S55', [
     badge(700, 890, a('forty zeros')),
     tx(ZEROS, [[a('so long', -0.2), 2400], [1, -900]], 430, 64, 'paper', at=a('so long', -0.2)),
     *STUD({'ollie': 'amazed', 'tess': 'shocked', 'bo': [[0, 'thinking'], [a('so long', 0.2), 'confused']], 'stella': 'amazed'}),
-    cap('C11 our calculation', a('work out')),
+    cap('Our calculation', a('work out')),
 ], bg='space', floor=False)
 
 # S56: the dinosaur asteroid against Earth falling onto a neutron star, on a log bar chart.
@@ -919,7 +919,7 @@ scene('S56', [
     badge(1590, 640, a('billion times more')),
     *STUD({'ollie': 'amazed', 'tess': 'shocked', 'bo': 'thinking', 'stella': 'amazed'}),
     cap('Pope et al. 1997 via Wikipedia; C11', a('dinosaurs')),
-], bg='space', floor=False)
+], bg='space', floor=False, morph=True)
 
 # S57: as much energy as the Sun gives out in about seven million years; mostly X-rays and gamma rays;
 # from another star system, a sudden flash from a dark spot.
@@ -943,7 +943,7 @@ scene('S57', [
     tx('A Sudden Flash From a Dark Spot', 960, 120, 58, 'lemon', at=a('sudden flash', -0.2)),
     *STUD({'ollie': 'amazed', 'tess': [[0, 'shocked'], [a('sudden flash'), 'scared']], 'bo': 'amazed', 'stella': [[0, 'thinking'], [a('sudden flash'), 'amazed']]}),
     cap('NASA Sun Fact Sheet; C11 our calculation', a('millions of years')),
-], bg='space', floor=False)
+], bg='space', floor=False, morph=True)
 
 # S58: the neutron star barely notices: two millionths heavier. Earth at its density: a ball 300 m across.
 c, a = W('S58')
@@ -957,7 +957,7 @@ scene('S58', [
     tx('About 3 Football Pitches Wide', 960, 800, 48, 'paper', at=a('football pitches', -0.4)),
     badge(960, 870, a('fit in a ball', 0.4)),
     ch('reggie', 1600, 960, 300, [[0, 'neutral'], [a('Squeeze'), 'thinking'], [a('fit in a ball'), 'amazed']], at=a('Squeeze', -0.3)),
-    cap('C12, C13 our calculations', a('barely')),
+    cap('Our calculations', a('barely')),
 ], bg='space')
 
 # ================================================================ 9. It Doesn't Even Need to Hit
@@ -992,7 +992,7 @@ scene('S60', [
     tx('Too Hot or Too Cold', 1440, 510, 44, 'paper', at=a('too hot', -0.2)),
     tx('Survive the Fly-By, Not the New Orbit', 960, 120, 50, 'lemon', at=a('We might survive', -0.2)),
     ch('ollie', 1720, 960, 290, [[0, 'neutral'], [a('too hot'), 'worried'], [a('too cold'), 'scared']], at=a('big enough', -0.5)),
-    cap('C6 our calculation', a('near miss')),
+    cap('Our calculation', a('near miss')),
 ], bg='space')
 
 # S61: a young magnetar can hurt us from much further: SGR 1806-20, 27 December 2004, halfway across the galaxy.
@@ -1109,7 +1109,7 @@ scene('S68', [
     tx('Tear It Apart, or Help Build It', 960, 120, 66, 'lemon', at=a('tear', -0.4)),
     ch('kiki', 300, 960, 320, [[0, 'love'], [a('helped'), 'happy']]),
     ch('bo', 1640, 960, 280, [[0, 'thinking'], [a('helped'), 'happy']]),
-], bg='space')
+], bg='space', morph=True)
 
 # ================================================================ 11. The Whole Story
 # S69: the recap rewinds the countdown: orbit, Moon, oceans, planet. No neutron star is heading our way.

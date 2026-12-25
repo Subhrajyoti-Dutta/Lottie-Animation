@@ -49,10 +49,11 @@
     "enter": "fade"
    },
    {
-    "t": "x003_earth",
-    "ident": "earth",
+    "t": "x003_moonorbit",
+    "ident": "moonorbit",
     "x": 1000,
     "y": 650,
+    "R": 330,
     "r": 130,
     "enter": "fade"
    },
@@ -3117,7 +3118,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: C1 our calculation; NASA Sun Facts",
+    "s": "Source: Our calculation; NASA Sun Facts",
     "x": 110,
     "y": 1000,
     "at": 0.4815,
@@ -3741,6 +3742,7 @@
     "until": 1.0
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -7308,7 +7310,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: C4, C5 our calculations",
+    "s": "Source: Our calculations",
     "x": 110,
     "y": 1000,
     "at": 0.0957,
@@ -7474,7 +7476,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: C6 our calculation",
+    "s": "Source: Our calculation",
     "x": 110,
     "y": 1000,
     "at": 0.3958,
@@ -7876,7 +7878,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: C7 our calculation",
+    "s": "Source: Our calculation",
     "x": 1270,
     "y": 1000,
     "at": 0.7515,
@@ -8414,11 +8416,7 @@
      ],
      [
       0.9833,
-      0.6
-     ],
-     [
-      1,
-      0.9
+      0.62
      ]
     ],
     "ident": "beach",
@@ -8573,7 +8571,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: C7 our calculation",
+    "s": "Source: Our calculation",
     "x": 1270,
     "y": 1000,
     "at": 0.3543,
@@ -8693,7 +8691,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: C8 our calculation",
+    "s": "Source: Our calculation",
     "x": 110,
     "y": 1000,
     "at": 0.1745,
@@ -9151,7 +9149,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: C7 our calculation",
+    "s": "Source: Our calculation",
     "x": 110,
     "y": 1000,
     "at": 0.5541,
@@ -9756,7 +9754,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: C5 our calculation",
+    "s": "Source: Our calculation",
     "x": 110,
     "y": 1000,
     "at": 0.7572,
@@ -10036,7 +10034,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: C7 our calculation",
+    "s": "Source: Our calculation",
     "x": 110,
     "y": 1000,
     "at": 0.3106,
@@ -10754,7 +10752,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: C9 our calculation",
+    "s": "Source: Our calculation",
     "x": 110,
     "y": 1000,
     "at": 0.2489,
@@ -11854,7 +11852,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: C10 our calculation",
+    "s": "Source: Our calculation",
     "x": 110,
     "y": 1000,
     "at": 0.792,
@@ -12442,7 +12440,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: C11 our calculation",
+    "s": "Source: Our calculation",
     "x": 110,
     "y": 1000,
     "at": 0.2363,
@@ -12789,7 +12787,8 @@
     "until": 0.8388
    }
   ],
-  "floor": false
+  "floor": false,
+  "morph": true
  },
  {
   "id": "S57",
@@ -13470,7 +13469,8 @@
     "until": 0.8993
    }
   ],
-  "floor": false
+  "floor": false,
+  "morph": true
  },
  {
   "id": "S58",
@@ -13690,7 +13690,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: C12, C13 our calculations",
+    "s": "Source: Our calculations",
     "x": 110,
     "y": 1000,
     "at": 0.2282,
@@ -14103,7 +14103,7 @@
    },
    {
     "t": "cap",
-    "s": "Source: C6 our calculation",
+    "s": "Source: Our calculation",
     "x": 110,
     "y": 1000,
     "at": 0.3144,
@@ -15508,6 +15508,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {

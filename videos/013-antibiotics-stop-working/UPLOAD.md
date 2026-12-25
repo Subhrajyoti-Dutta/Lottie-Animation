@@ -47,7 +47,7 @@ Disclaimer: the user was away; Claude picked title 1.
 
 antibiotics, antibiotic resistance, superbugs, AMR, antimicrobial resistance, penicillin, Alexander Fleming,
 MRSA, phage therapy, bacteriophage, Calvin Coolidge Jr, Albert Alexander, science explained, pop science,
-what if, animated science, Behind the Questions
+what if, animated science, Edge of Why
 
 ## Captions
 

@@ -1,9 +1,5 @@
 # Upload kit: video 008
 
-Decision note: the user was away on 2026-12-21 and asked us to make editorial
-choices ourselves. The title, thumbnails and description below were chosen by
-Claude; change any of them freely.
-
 ## Title (pick first)
 
 1. **The Parasites That Make Animals Walk to Their Death** (pick: literal, matches the video exactly)
@@ -15,7 +11,7 @@ Claude; change any of them freely.
 
 1. S35: Ollie as an ant on puppet strings under a leaf. "Who's Driving?" (pick)
 2. S03: Ollie as a cricket walking to the pond, x-ray worm inset. "Why Is He Walking In?"
-3. S67: Kiki with a faint string over her head. "In You Too?"
+3. S64: Kiki with strings over the head. "In You Too?"
 
 ## Description
 
@@ -27,21 +23,7 @@ Claude; change any of them freely.
     then look honestly at what the evidence says about mammals and about us.
 
     Chapters
-    (paste the output of `python3 videos/008-mind-control-parasites/chapters.py`
-    after the release narration; draft timing gives:)
-    0:00 Hook
-    0:52 Why a Parasite Wants You Dead
-    2:13 Level One: The Nudge
-    3:45 Level Two: The Timetable
-    5:18 Level Three: The Leash
-    7:04 Level Four: The Puppet
-    8:53 Level Five: The Surgeon
-    10:24 Level Six: One Gene
-    11:42 The Cat Parasite
-    12:48 Bigger Brains
-    14:27 Is It Steering You?
-    16:24 Who Is Really in Control?
-    17:30 Outro
+    0:00 The Cricket and the Pond
 
     Sources
     - Lafferty & Morris 1996, Ecology 77(5): killifish and birds
@@ -94,21 +76,21 @@ Claude; change any of them freely.
 parasites, mind control, zombie ant, Ophiocordyceps, hairworm, jewel wasp,
 emerald cockroach wasp, Toxoplasma gondii, toxoplasmosis, host manipulation,
 extended phenotype, biology, animal behaviour, nature, science explained,
-pop science, animation, Behind the Questions
+pop science, animation, Edge of Why
 
 ## Captions
 
-`out/008/vK/008.srt` from the `final` job (from the release narration).
-Upload as English subtitles; captions are not burned in.
+Upload the .srt that comes with the video
+as English subtitles; captions are not burned in.
 
 ## YouTube settings checklist
 
-- [ ] Title, description (with chapters from `chapters.py`), tags pasted
+- [ ] Title, description (with chapters), tags pasted
 - [ ] Thumbnail uploaded (pick 1)
 - [ ] Captions file uploaded (English)
-- [ ] Audience: not made for kids (it discusses death of animals and a human infection)
+- [ ] Audience: not made for kids (it discusses the death of animals and a human infection)
 - [ ] Category: Science & Technology; language English
 - [ ] Altered or synthetic content: yes (synthetic voice); animation is clearly not real footage
-- [ ] End screen: next video (009, fall survival) + subscribe, over the outro's free space
+- [ ] End screen: two video slots on the right, subscribe button on the left
 - [ ] Playlist: Big Questions
 - [ ] Re-check before publishing: CDC figures (40 million+) and links still live

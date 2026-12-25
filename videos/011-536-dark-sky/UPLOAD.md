@@ -51,7 +51,7 @@ Sources:
 Credits: map outlines from Natural Earth (public domain). Music and sound effects are original, made in code for this channel. Narration voice: Microsoft Edge TTS (Brian). Real historical people and scientists are played by our cartoon cast with name tags.
 
 ## Tags
-536 AD, volcanic winter, year 536, worst year to be alive, Late Antique Little Ice Age, Procopius, ice cores, tree rings, volcano, Plague of Justinian, Yersinia pestis, Tambora, year without a summer, history mystery, science explained, pop science, animated history, Behind the Questions
+536 AD, volcanic winter, year 536, worst year to be alive, Late Antique Little Ice Age, Procopius, ice cores, tree rings, volcano, Plague of Justinian, Yersinia pestis, Tambora, year without a summer, history mystery, science explained, pop science, animated history, Edge of Why
 
 ## Captions
 Upload the .srt that the final job copies next to the video in `out/011/vN/` (made from the release narration). Burned-in subtitles are off, per the channel rules.

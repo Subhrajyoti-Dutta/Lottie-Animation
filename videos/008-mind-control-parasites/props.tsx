@@ -34,6 +34,22 @@ const squigglePts = (len: number, coil: number, t: number, speed = 3): [number, 
   }
   return out;
 };
+/** A four-legged animal in profile (icon units, about -50 to 50): spots, mane, long tail, bushy tail or a long snout. */
+const beast = (c: string, belly: string, t: number, o: { spots?: string; mane?: string; long?: number; bushy?: number; snout?: number } = {}) => {
+  const w = 4 * Math.sin(t * 1.8), leg = (x: number, d: number, back: boolean) => <path key={`${x}${back}`} d={`M${x},8 L${x + d},38`} stroke={back ? mix(c, C.ink, 0.28) : c} strokeWidth={9} strokeLinecap="round" />;
+  return <g>
+    {o.long ? <path d={`M-38,-6 Q-58,${-10 + w} -56,${-32 + w} Q-54,${-42 + w} -46,${-40 + w}`} fill="none" stroke={c} strokeWidth={6} strokeLinecap="round" /> : <path d={`M-34,-8 Q-58,${-6 + w} -62,${16 + w} Q-46,${14 + w} -32,4Z`} fill={o.bushy ? mix(c, C.ink, 0.15) : c} />}
+    {leg(-24, -3, true)}{leg(24, 3, true)}
+    <path d="M-42,2 Q-42,-18 -20,-18 L20,-20 Q36,-20 34,2 Q30,16 8,14 L-24,16 Q-40,16 -42,2Z" fill={c} /><path d="M-26,14 Q0,4 24,12 L8,15 L-24,16Z" fill={belly} />
+    {leg(-32, -1, false)}{leg(17, 1, false)}
+    {o.spots && [[-32, -4], [-22, -11], [-14, 0], [-4, -11], [4, -1], [12, -13], [22, -4], [-26, 5]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3} fill={o.spots} />)}
+    {o.mane && <circle cx={38} cy={-24} r={24} fill={o.mane} />}
+    <path d="M28,-36 L30,-50 L39,-40Z M42,-40 L51,-49 L52,-35Z" fill={mix(c, C.ink, o.mane ? 0 : 0.18)} />
+    <circle cx={39} cy={-26} r={16} fill={c} />{o.snout ? <path d="M44,-34 L66,-23 Q68,-16 60,-15 L42,-13Z" fill={belly} /> : <ellipse cx={51} cy={-20} rx={9} ry={7} fill={belly} />}
+    <circle cx={o.snout ? 65 : 57} cy={o.snout ? -21 : -23} r={3.4} fill={C.ink} /><circle cx={44} cy={-30} r={2.8} fill={C.ink} />
+  </g>;
+};
+
 registerElement('x008_squiggle', (el, p, t, lt) => {
   const len = kf(el.len, p, 160); const coil = kf(el.coil, p, 0); const sw = el.sw ?? 7; const g = kf(el.glow, p, 0);
   const pts = squigglePts(len, coil, t + (el.seed ?? 0), el.speed ?? 3);
@@ -246,7 +262,7 @@ registerElement('x008_xray', (el, p, t) => {
   </g>;
   let inner: React.ReactNode = null;
   if (mode === 'worm') {
-    inner = <path d={pathOf(squigglePts(420, 1, t * 0.6))} fill="none" stroke={C.paper} strokeWidth={6} strokeLinecap="round" transform={`scale(${0.25 + 0.75 * k})`} />;
+    inner = <path d={pathOf(squigglePts(420, 1, t * 0.6))} fill="none" stroke="#FFE6B8" strokeWidth={9} strokeLinecap="round" transform={`scale(${(0.3 + 0.7 * k) * r / 48})`} />;
   } else if (mode === 'brain') {
     inner = <g>{brain(0, -10, 1.3)}{Array.from({ length: 40 }, (_, i) => {
       const a = rnd(i, 2) * Math.PI * 2, rr = 50 * Math.sqrt(rnd(i, 5)); const on = c01(k * 1.3 - rnd(i, 9) * 0.3);
@@ -263,7 +279,7 @@ registerElement('x008_xray', (el, p, t) => {
       const a0 = rnd(i, 1) * Math.PI * 2, a1 = a0 + (rnd(i, 4) - 0.5) * 2; const r0 = 40 + 50 * rnd(i, 3), r1 = 30 + 55 * rnd(i, 8);
       const on = c01(k * 1.5 - rnd(i, 6) * 0.5);
       return <line key={i} x1={Math.cos(a0) * r0} y1={Math.sin(a0) * r0} x2={Math.cos(a1) * r1} y2={Math.sin(a1) * r1} stroke={C.paper} strokeWidth={3} opacity={0.85 * on} />;
-    })}<circle r={36} fill={mix(C.navy, C.lemon, 0.25 * clear)} />{brain(0, 0, 0.62, clear)}</g>;
+    })}<circle r={36} fill={mix('#2F6FB4', C.lemon, 0.25 * clear)} />{brain(0, 0, 0.62, clear)}</g>;
   } else if (mode === 'chair') {
     inner = <g transform="translate(0,20)">
       <rect x={-30} y={-6} width={60} height={10} rx={4} fill={C.tangerine} /><rect x={-30} y={-56} width={10} height={56} rx={4} fill={C.tangerine} />
@@ -274,10 +290,10 @@ registerElement('x008_xray', (el, p, t) => {
   // inset: a pointer from the window back to the spot on the body it shows (px, py in window units)
   const px = el.px, py = el.py; const pl = px !== undefined ? Math.hypot(px, py) : 0;
   return S(<g opacity={o}>
-    {pl > r && <g><line x1={(px / pl) * r} y1={(py / pl) * r} x2={px} y2={py} stroke={C.aqua} strokeWidth={4} strokeDasharray="8 8" opacity={0.8} />
-      <circle cx={px} cy={py} r={9} fill={C.aqua} /></g>}
-    <circle r={r} fill={C.navy} opacity={0.88} /><circle r={r} fill="none" stroke={C.aqua} strokeWidth={5} opacity={0.8} />
-    <g>{inner}</g>
+    {pl > r && <g><line x1={(px / pl) * r} y1={(py / pl) * r} x2={px} y2={py} stroke={C.lemon} strokeWidth={5} strokeDasharray="8 8" opacity={0.9} />
+      <circle cx={px} cy={py} r={9} fill={C.lemon} /></g>}
+    <circle r={r} fill="#2F6FB4" /><circle r={r} fill="none" stroke={C.lemon} strokeWidth={8} />
+    <g transform={mode === 'worm' ? undefined : `scale(${r / 100})`}>{inner}</g>
   </g>);
 });
 
@@ -297,15 +313,15 @@ const icon = (k: string, t: number): React.ReactNode => {
     case 'slime': return <g><path d="M-30,20 Q-40,-10 -14,-20 Q0,-36 16,-20 Q40,-12 30,20Z" fill={C.aqua} opacity={0.85} /><circle cx={-8} cy={-6} r={5} fill={C.paper} opacity={0.8} /></g>;
     case 'cat': return <g><ellipse cx={0} cy={10} rx={36} ry={30} fill={C.grape} /><path d="M-30,-6 L-24,-40 L-6,-16Z M30,-6 L24,-40 L6,-16Z" fill={C.grape} /><path d="M-40,10 L-60,4 M-40,18 L-60,20 M40,10 L60,4 M40,18 L60,20" stroke={C.paper} strokeWidth={3} /></g>;
     case 'rat': return <g><ellipse cx={0} cy={6} rx={36} ry={22} fill={mix(C.paper, C.ink, 0.4)} /><circle cx={-26} cy={-14} r={10} fill={C.flamingo} /><path d="M34,10 Q60,20 66,-6" stroke={C.flamingo} strokeWidth={4} fill="none" /></g>;
-    case 'steak': return <g><path d="M-40,-10 Q-30,-36 10,-30 Q46,-26 40,6 Q34,34 -6,30 Q-44,26 -40,-10Z" fill={C.flamingo} /><path d="M-30,-4 Q-6,-20 24,-8" stroke={C.paper} strokeWidth={5} fill="none" opacity={0.7} /></g>;
+    case 'steak': return <g><path d="M-44,-8 Q-36,-38 8,-34 Q50,-30 46,6 Q40,38 -4,32 Q-30,30 -34,16 Q-50,10 -44,-8Z" fill="#F6D9C4" /><path d="M-34,-7 Q-28,-28 8,-25 Q40,-22 37,4 Q32,28 -3,23 Q-22,21 -26,10 Q-38,6 -34,-7Z" fill="#D9364B" /><path d="M-22,-6 Q-6,-18 10,-10 M-10,10 Q8,2 26,8" stroke="#F6B9B4" strokeWidth={4} fill="none" strokeLinecap="round" /><ellipse cx={18} cy={-8} rx={8} ry={6} fill="#F6E9DC" /></g>;
     case 'litter': return <g><path d="M-46,-6 L46,-6 L38,30 L-38,30Z" fill={C.aqua} /><rect x={-50} y={-14} width={100} height={10} rx={5} fill={lighten('aqua', 0.3)} />{[-20, 0, 18].map((x, i) => <circle key={i} cx={x} cy={-18} r={6} fill={C.paper} opacity={0.7} />)}</g>;
     case 'soil': return <g><path d="M-50,20 Q-30,-20 0,-16 Q30,-26 50,20Z" fill={mix(C.tangerine, C.deep, 0.55)} />{[-20, 4, 22].map((x, i) => <circle key={i} cx={x} cy={4 + i * 3} r={4} fill={C.paper} opacity={0.4} />)}</g>;
     case 'glass': return <g><path d="M-26,-40 L26,-40 L20,40 L-20,40Z" fill={C.paper} opacity={0.35} /><path d="M-23,-6 L23,-6 L20,40 L-20,40Z" fill={C.cobalt} opacity={0.8} /><path d="M-26,-40 L26,-40 L20,40 L-20,40Z" fill="none" stroke={C.paper} strokeWidth={4} /></g>;
     case 'lamp': return <g><path d="M-30,-10 L30,-10 L18,-46 L-18,-46Z" fill={C.lemon} /><line x1={0} y1={-10} x2={0} y2={40} stroke={C.paper} strokeWidth={6} /><rect x={-24} y={36} width={48} height={10} rx={5} fill={C.paper} />{[0, 1, 2].map((i) => <circle key={i} r={60 + i * 26} cy={-10} fill={C.lemon} opacity={0.08} />)}</g>;
-    case 'leopard': return <g><ellipse cx={0} cy={0} rx={44} ry={28} fill={C.lemon} />{[[-20, -8], [4, -14], [20, 6], [-6, 10], [-28, 12]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={5} fill={C.ink} opacity={0.7} />)}</g>;
-    case 'lion': return <g><circle r={34} fill={C.tangerine} /><circle r={22} fill={C.lemon} /></g>;
+    case 'leopard': return beast('#F2B53C', '#FCE3A6', t, { spots: '#4A2E14', long: 1 });
+    case 'lion': return beast('#E9A63E', '#F8DDA0', t, { mane: '#B5541C', long: 1 });
     case 'tiger': return <g><ellipse cx={0} cy={0} rx={44} ry={28} fill={C.tangerine} />{[-24, -8, 8, 24].map((x) => <path key={x} d={`M${x},-26 L${x + 4},-4`} stroke={C.ink} strokeWidth={5} />)}</g>;
-    case 'human': return <g><circle cx={0} cy={-26} r={16} fill={C.paper} /><rect x={-20} y={-8} width={40} height={44} rx={14} fill={C.paper} /></g>;
+    case 'human': return <g><path d="M-26,44 Q-28,0 0,0 Q28,0 26,44Z" fill={C.tangerine} /><circle cx={0} cy={-22} r={20} fill="#C98B5E" /><path d="M-20,-22 Q-20,-46 2,-44 Q22,-42 20,-24 Q8,-26 2,-34 Q-6,-24 -20,-22Z" fill={C.ink} /></g>;
     case 'smell': return <g>{[-14, 0, 14].map((x, i) => <path key={i} d={`M${x},30 Q${x - 10 + 4 * Math.sin(t * 3 + i)},10 ${x},-6 T${x},-40`} stroke={C.paper} strokeWidth={4} fill="none" opacity={0.75} />)}</g>;
     case 'virus': return <g transform={`rotate(${-20 + 8 * Math.sin(t * 0.8)})`}><rect x={-46} y={-16} width={92} height={32} rx={16} fill={C.lemon} /><rect x={-34} y={-7} width={68} height={14} rx={7} fill={mix(C.lemon, C.tangerine, 0.5)} />{[-24, 0, 24].map((x) => <line key={x} x1={x} y1={-16} x2={x} y2={16} stroke={mix(C.lemon, C.deep, 0.35)} strokeWidth={3} />)}</g>;
     case 'crescent': return <path d="M-6,-34 A34,34 0 1,0 30,14 A26,26 0 1,1 -6,-34Z" fill={C.flamingo} />;
@@ -313,14 +329,14 @@ const icon = (k: string, t: number): React.ReactNode => {
     case 'exit': return <g><rect x={-60} y={-26} width={120} height={52} rx={8} fill={mix(C.aqua, C.deep, 0.3)} /><text x={0} y={12} textAnchor="middle" fontFamily={F} fontWeight={600} fontSize={32} fill={C.paper}>EXIT</text></g>;
     case 'insect': return <g fill={LIMB}><ellipse rx={30} ry={14} /><circle cx={-32} r={10} /><path d="M-38,-6 L-50,-24 M-34,-8 L-40,-28" stroke={LIMB} strokeWidth={4} /></g>;
     case 'chimp': return <g><circle r={30} fill={mix(C.tangerine, C.deep, 0.55)} /><circle cx={-30} r={10} fill={mix(C.tangerine, C.deep, 0.55)} /><circle cx={30} r={10} fill={mix(C.tangerine, C.deep, 0.55)} /><ellipse cy={10} rx={18} ry={14} fill={mix(C.tangerine, C.paper, 0.5)} /></g>;
-    case 'wolf': return <g><ellipse rx={40} ry={24} fill={mix(C.paper, C.ink, 0.45)} /><path d="M-40,-10 L-30,-40 L-18,-14Z" fill={mix(C.paper, C.ink, 0.45)} /><path d="M40,0 Q66,-10 70,-30" stroke={mix(C.paper, C.ink, 0.45)} strokeWidth={12} strokeLinecap="round" fill="none" /></g>;
+    case 'wolf': return beast('#7E8A9E', '#D5DCE6', t, { bushy: 1, snout: 1 });
     case 'gene': return <g>{Array.from({ length: 5 }, (_, i) => <rect key={i} x={-6} y={-40 + i * 16} width={12} height={12} rx={3} fill={[C.flamingo, C.aqua, C.lemon, C.grape, C.cobalt][i]} />)}</g>;
     case 'tree': return <g><rect x={-8} y={0} width={16} height={50} fill={mix(C.tangerine, C.deep, 0.5)} /><circle cy={-10} r={36} fill={mix(C.aqua, C.deep, 0.35)} /></g>;
     case 'leaf': return <g><path d="M-44,0 Q0,-36 44,0 Q0,36 -44,0Z" fill={mix(C.aqua, C.deep, 0.3)} /><line x1={-40} y1={0} x2={40} y2={0} stroke={C.paper} strokeWidth={3} opacity={0.5} /></g>;
     case 'roach': return <g><ellipse rx={36} ry={22} fill={mix(C.tangerine, C.deep, 0.45)} /><path d="M-30,-10 Q-50,-40 -70,-34 M-30,-6 Q-56,-20 -74,-8" stroke={LIMB} strokeWidth={3} fill="none" /></g>;
     case 'caterpillar': return <g>{[0, 1, 2, 3].map((i) => <circle key={i} cx={-30 + i * 20} cy={2 * Math.sin(t * 4 + i)} r={13} fill={i % 2 ? C.lemon : C.cobalt} />)}</g>;
     case 'cricket': return <g fill={LIMB}><ellipse rx={30} ry={14} fill={C.cobalt} /><path d="M-24,-8 Q-40,-40 -54,-44 M-20,-10 Q-30,-44 -40,-52" stroke={LIMB} strokeWidth={3} fill="none" /><path d="M10,6 L30,-20 L40,16" stroke={LIMB} strokeWidth={5} fill="none" /></g>;
-    case 'hyena': return <g><ellipse rx={40} ry={24} fill={mix(C.lemon, C.deep, 0.35)} />{[[-14, -6], [8, 4], [22, -8]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={5} fill={C.ink} opacity={0.6} />)}</g>;
+    case 'hyena': return beast('#B08A54', '#E2C99A', t, { spots: '#5A4020', snout: 1 });
     default: return <circle r={30} fill={C.paper} />;
   }
 };
@@ -644,10 +660,10 @@ registerElement('x008_arena', (el, p, t, lt) => {
     return [wx, wy];
   });
   return S(<g>
-    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={26} fill={C.grid} stroke={C.paper} strokeWidth={4} strokeOpacity={0.4} />
+    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={26} fill="#2C5590" stroke="#E8F2F8" strokeWidth={12} />
     <g transform={`translate(${w / 2 - 60},0)`} opacity={0.4 + 0.6 * lamp}>{[0, 1, 2].map((i) => <circle key={i} r={50 + i * 30} fill={C.lemon} opacity={0.1 * lamp} />)}<circle r={26} fill={C.lemon} /></g>
-    {bugs.map(([x, y], i) => <g key={i} transform={`translate(${x},${y}) rotate(${mode === 'light' && !el.blind ? 0 : 40 * Math.sin(t + i)})`}>
-      <ellipse rx={24} ry={13} fill={C.cobalt} /><path d="M18,-6 Q34,-20 44,-22 M18,4 Q34,12 44,10" stroke={LIMB} strokeWidth={3} fill="none" />
+    {bugs.map(([x, y], i) => <g key={i} transform={`translate(${x},${y}) rotate(${mode === 'light' && !el.blind ? 0 : 40 * Math.sin(t + i)}) scale(1.6)`}>
+      <ellipse rx={24} ry={13} fill="#7FB2FF" /><path d="M18,-6 Q34,-20 44,-22 M18,4 Q34,12 44,10" stroke={LIMB} strokeWidth={3} fill="none" />
       {el.blind && i === 1 && <rect x={6} y={-8} width={18} height={16} rx={4} fill={C.grape} />}
     </g>)}
     {el.label && lbl(el.label, 0, h / 2 + 52, 34)}
@@ -692,7 +708,7 @@ registerElement('x008_antinside', (el, p, t) => {
   const way: [number, number][] = [[430, 40], [300, 20], [170, 24], [60, 10], [-60, 20], [-190, 40], [-250, 62]];
   const u = c01(fl) * (way.length - 1), i0 = Math.min(way.length - 2, Math.floor(u)), f = u - i0; const fx = way[i0][0] + (way[i0 + 1][0] - way[i0][0]) * f, fy = way[i0][1] + (way[i0 + 1][1] - way[i0][1]) * f;
   const blobs: [number, number, number, number][] = [[-190, -10, 190, 160], [120, 10, 130, 84], [420, 30, 200, 130]];
-  return S(<g>
+  const sp = c01(N8(el.split, p, 0)), ant = (<g>
     {[-1, 0, 1].map((i) => <path key={i} d={`M${120 + i * 60},70 L${130 + i * 110},190 L${120 + i * 150 + 4 * Math.sin(t * 2 + i)},270`} fill="none" stroke={body} strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" />)}
     <path d={`M-270,-130 Q-330,-250 -${420 + 6 * Math.sin(t * 1.6)},-250 M-200,-160 Q-230,-290 -${310 + 6 * Math.sin(t * 1.4)},-320`} fill="none" stroke={body} strokeWidth={18} strokeLinecap="round" />
     <g transform={`rotate(${-j} -330 60)`}><path d="M-330,40 Q-440,40 -466,120 Q-410,96 -330,96Z" fill={rim} /></g><g transform={`rotate(${j} -310 100)`}><path d="M-310,90 Q-400,130 -448,132 Q-400,176 -290,150Z" fill={mix(rim, C.deep, 0.15)} /></g>
@@ -708,6 +724,9 @@ registerElement('x008_antinside', (el, p, t) => {
     })}
     {fl >= 0 && <g transform={`translate(${fx},${fy})`}><circle r={44} fill={C.aqua} opacity={0.25 + 0.1 * Math.sin(t * 4)} /><path d={pathOf(squigglePts(76, 0, t, 6))} stroke="#168F8A" strokeWidth={17} fill="none" strokeLinecap="round" /></g>}
   </g>);
+  if (sp < 0.002) return S(ant);
+  const n = 11, x0 = -520, w = 1160 / n; // cut into slices that slide apart and come back together
+  return S(<g>{Array.from({ length: n }, (_, i) => <g key={i} transform={`translate(${(i - (n - 1) / 2) * 34 * sp},${(i % 2 ? 1 : -1) * 34 * sp + 8 * sp * Math.sin(t * 1.4 + i)}) scale(${1 - 0.08 * sp})`}><clipPath id={`x008cut${i}`}><rect x={x0 + i * w} y={-360} width={w + 0.6} height={700} /></clipPath><g clipPath={`url(#x008cut${i})`}>{ant}</g></g>)}</g>);
 });
 
 /** A caterpillar (no face) on a trunk, drawn upright. melt 0..1: it sags and drips away; walk 0..1 wriggles it. */
@@ -753,3 +772,6 @@ registerElement('x008_blade', (el, p, t) => { const h = N8(el.h, p, 560), s = 6 
 
 /** A long rope held by a cast member: k 0..1 pays it out in loops on the ground. */
 registerElement('x008_longrope', (el, p, t) => { const k = c01(N8(el.k, p, 1)), w = el.w ?? 900; const d = Array.from({ length: 121 }, (_, i) => { const u = i / 120; return `${i ? 'L' : 'M'}${(-w / 2 + w * u).toFixed(1)},${(46 * Math.sin(u * 25 + 0.4 * Math.sin(t))).toFixed(1)}`; }).join(' '); return S(<g><path d={d} stroke="#C58A5C" strokeWidth={26} fill="none" strokeLinecap="round" pathLength={1} strokeDasharray={`${k} 2`} opacity={k > 0.01 ? 1 : 0} /><path d={d} stroke="#F0C894" strokeWidth={8} fill="none" pathLength={100} strokeDasharray="0.7 0.9" opacity={k >= 0.99 ? 0.9 : 0} /></g>); });
+
+/** The stalk of the fungus growing out of the ant's head, with its ball of spores. k 0..1. */
+registerElement('x008_stalk', (el, p, t) => { const k = c01(N8(el.k, p, 1)), b = c01(k * 2.4 - 1.4), s = 6 * Math.sin(t * 1.1); return S(<g><path d={`M0,0 Q-120,-110 ${-260 + s},-90`} fill="none" stroke="#F2D9A0" strokeWidth={22} strokeLinecap="round" pathLength={1} strokeDasharray={`${ez(k)} 2`} opacity={k > 0.01 ? 1 : 0} />{b > 0 && <g transform={`translate(${-262 + s},-90) scale(${b})`}><ellipse rx={50} ry={42} fill={C.tangerine} />{Array.from({ length: 9 }, (_, i) => <circle key={i} cx={34 * Math.cos(i * 2.4) * (i / 9)} cy={30 * Math.sin(i * 2.4) * (i / 9)} r={5} fill="#FFE2B0" />)}</g>}</g>); });

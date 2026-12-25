@@ -2,7 +2,7 @@
 
 # Script: The supervolcano under Yellowstone
 
-Video 010 · Behind the Questions · Draft 3 (after three review passes)
+Video 010 · Edge of Why · Draft 3 (after three review passes)
 
 - Narration only. Visuals are in `screenplay.md`.
 - `[S#]` markers point to `sources.md`. Strip them before voiceover.

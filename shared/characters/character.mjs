@@ -1,4 +1,4 @@
-// Static SVG prototype of the "Behind the Questions" shape characters.
+// Static SVG prototype of the "Edge of Why" shape characters.
 // Design-only: this is a plain string generator for Phase 1 previews.
 // The real, prop-driven Remotion component is built in Phase 2 and will
 // follow the same geometry and rules.

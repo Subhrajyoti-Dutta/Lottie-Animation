@@ -1,6 +1,6 @@
 # Screenplay: The Year the Sun Went Dim (536 AD)
 
-Video 011, Behind the Questions. Version 3 (after three review passes, see `review-notes.md`).
+Video 011, Edge of Why. Version 3 (after three review passes, see `review-notes.md`).
 Goes with `script.md`. Times match the script's section timestamps (17:39 total).
 
 ## Ground rules for this video
@@ -51,7 +51,7 @@ Sun disc (normal and dim), scroll, magnifying glass, rubber stamp, lab coat, ice
 | 0.8 | 0:48 | "failure of bread" | Pin on Ireland. The three words type out in Fredoka over an empty bread basket | none | "FAILURE OF BREAD" |
 | 0.9 | 0:54 | "Michael McCormick..." | Quote card in Inter, Paper on navy, quote marks in Flamingo | none | Full quote + "Michael McCormick, Harvard historian" |
 | 0.10 | 1:02 | "nobody could explain it... part of the case is still open" | Evidence Board slides in, empty, with a big Flamingo question mark | Ollie with magnifying glass: thinking | "CASE: 536" |
-| 0.11 | 1:12 | "This is Behind the Questions." | Channel logo sting (to be built in Phase 4) | All six pop in, waving | Channel logo |
+| 0.11 | 1:12 | "This is Edge of Why." | Channel logo sting (to be built in Phase 4) | All six pop in, waving | Channel logo |
 
 ## Section 1. What the witnesses saw (1:18 to 3:32)
 

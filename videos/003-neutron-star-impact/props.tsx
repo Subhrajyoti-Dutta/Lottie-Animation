@@ -548,6 +548,7 @@ registerElement('x003_pair', (el, p, t) => {
           {S(<NSBody r={r} t={t} />)}
         </div>
       ))}
+      {k >= 0.99 && S(<NSBody r={r * 1.25} t={t} />)}
       {S(<circle r={r * (1 + 9 * ez(flash))} fill={C.paper} opacity={flash > 0 ? (1 - flash) * 0.9 : 0} />)}
     </>
   );
