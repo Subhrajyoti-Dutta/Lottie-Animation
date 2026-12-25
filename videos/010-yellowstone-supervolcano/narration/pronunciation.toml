@@ -1,21 +1,8 @@
-# Video 010 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
-# is loaded too; entries here win. Subtitles keep the real spelling.
-# Lowercase only: Brian spells capital syllables out as letters.
-reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Yellowstone", "Wyoming", "Montana", "Idaho", "Nebraska", "Dakotas", "Connecticut", "Delaware", "Minneapolis", "Billings", "Seattle", "Portland", "Wilcox", "McGraw", "Columbia"]
+# Video 010 respellings. The shared dictionary (tools/narrate/pronunciation.toml) is loaded too; entries here win.
+# Subtitles keep the real spelling. One joined word each: hyphens make the voice stop inside the name.
+reviewed = ["Kiki", "Yellowstone", "Idaho", "America", "Seattle", "Philippines", "Indonesia", "NASA", "Quake Lake", "Saint Helens", "Tambora"]
 
 [words]
-# "St." can be read as "street".
-"St. Helens" = "Saint Helens"
-# People: American names, said the way they say them.
-"Schmandt" = "shmant"
-"Mastin" = "mass-tin"
-"Zachary" = "zack-uh-ree"
 # Places (local pronunciation).
-"Toba" = "toe-buh"
-"Tambora" = "tam-bor-uh"
-"Pinatubo" = "pin-uh-too-boh"
-"Des Moines" = "duh moyn"
-# Geology words that text-to-speech often stumbles on.
-"caldera" = "kal-dair-uh"
-"pyroclastic" = "pie-roh-klass-tick"
-"hydrothermal" = "hy-dro-ther-mul"
+"Toba" = "Tohbah"
+"Pinatubo" = "Peenahtoobo"

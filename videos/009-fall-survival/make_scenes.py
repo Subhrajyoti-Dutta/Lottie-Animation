@@ -1,1064 +1,692 @@
-"""Writes scenes.json for video 009 "Why You Could Survive the Worst Fall, but Die From a Tiny One".
+"""Writes scenes.json for video 009 (surviving the worst fall, dying from a tiny one). Times are fractions of each scene.
 
 Run: python3 videos/009-fall-survival/make_scenes.py
-Scenes follow screenplay.md (S01..S69). Every beat is timed to a word of the narration with at(sid)('word'),
-which reads the sentence times in narration/timing.json, so a new narration keeps the beats on their words.
+Every action is timed to the narrator's word with a('phrase') (from narration/timing.json, so a re-recorded narration
+re-times everything). Every scene happens in a drawn place (places.tsx). The cast plays the survivors, with name tags.
 """
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'tools', 'scenekit'))
 from scenekit import *
-import scenekit as SK
-
+import scenekit as sk
+from channel import end_screen, finish_checked
+from captions import fit_captions
+from places import finish_places
 init(__file__)
-PAR = {p['scene']: p for p in SK.TIMING['paragraphs']}
 
 
-def W(sid, phrase, n=0):
-    """Seconds after the scene's narration starts at which `phrase` (its n-th use) is spoken.
-    Sentence start and end come from timing.json; inside a sentence the time goes by character position."""
-    p = PAR[sid]; low = phrase.lower(); hits = []
-    for s in p['sentences']:
-        txt = s['text'].lower(); i = txt.find(low)
+# ---------------------------------------------------------------- word timing
+def _para(sid):
+    return next(p for p in sk.TIMING['paragraphs'] if p['scene'] == sid)
+
+
+def wsec(sid, phrase, occ=0):
+    """Seconds after the scene's speech start at which `phrase` is spoken (by its place in the sentence)."""
+    w = sk.WIN[sid]; base = (w['frm'] + w['speech']) / FPS
+    n = 0
+    for s in _para(sid)['sentences']:
+        txt = s['text'].lower(); ph = phrase.lower(); i = txt.find(ph)
         while i >= 0:
-            hits.append((s, i)); i = txt.find(low, i + 1)
-    if len(hits) <= n:
-        raise KeyError(f'{sid}: "{phrase}" not in the narration: {p["text"]}')
-    s, i = hits[n]
-    return s['start'] + (s['end'] - s['start']) * i / max(1, len(s['text'])) - p['start']
+            if n == occ:
+                return s['start'] + (s['end'] - s['start']) * (i / max(1, len(txt))) - base
+            n += 1; i = txt.find(ph, i + 1)
+    raise KeyError(f'{sid}: "{phrase}" (#{occ}) not in the narration')
 
 
-def at(sid):
-    """a('word', d=0.0, n=0): scene fraction when `word` is spoken (plus d seconds)."""
+def A(sid):
+    """a = A('S01'); a('phrase', d) = scene fraction when the phrase is spoken (+ d seconds); a(2.0) = 2 s in."""
     c = cue(sid)
-    def f(phrase, d=0.0, n=0):
-        return c(W(sid, phrase, n) + d)
-    f.c = c
-    f.end = c(PAR[sid]['end'] - PAR[sid]['start'])
-    return f
+    w = sk.WIN[sid]; base = (w['frm'] + w['speech']) / FPS
+    last = _para(sid)['sentences'][-1]['end'] - base
+
+    def a(phrase=0.0, d=0.0, occ=0):
+        if isinstance(phrase, (int, float)): return c(phrase + d)
+        return c(wsec(sid, phrase, occ) + d)
+    a.end = c(last)
+    a.sec = secs(sid)
+    return a
 
 
+# ---------------------------------------------------------------- costumes (in the character's own units, tuned per cast member)
 def wear(k, at_='head', **kw): return dict(t='x009_wear', k=k, at=at_, **kw)
-def ico(k, x, y, s=100, **kw): return dict(t='x009_ico', k=k, x=x, y=y, s=s, **kw)
-def gauge(x, y, v, s=100, **kw): return dict(t='x009_gauge', x=x, y=y, v=v, s=s, ident='gauge', **kw)
-
-
-# Costumes, in the character's own units (view box 260 x 338). Tuned per cast member.
 HEAD = {'stella': (0, -6), 'bo': (0, 6), 'reggie': (0, 0), 'ollie': (0, 10), 'kiki': (0, -6), 'tess': (0, -10)}
 EYES = {'stella': (0, 62), 'bo': (0, 62), 'reggie': (0, 52), 'ollie': (0, 60), 'kiki': (0, 58), 'tess': (0, 72)}
 def hat(who, k, dx=0, dy=0, **kw):
     hx, hy = HEAD[who]; return wear(k, 'head', dx=hx + dx, dy=hy + dy, **kw)
-def specs(who):
-    dx, dy = EYES[who]; return wear('glasses', 'head', dx=dx, dy=dy, scale=0.9)
+def specs(who, **kw):
+    dx, dy = EYES[who]; return wear('glasses', 'head', dx=dx, dy=dy, scale=0.9, **kw)
+VESNA = dict(hat=False, wear=[hat('stella', 'flightcap', scale=0.8, dy=-2)])
+NICK = dict(hat=False, wear=[hat('bo', 'aviator')])
+ALAN = dict(hat=False, wear=[hat('reggie', 'softcap')])
+JULI = dict(wear=[specs('kiki')])
+GRANDPA = dict(wear=[hat('ollie', 'beanie'), specs('ollie'), wear('cane', 'body', dx=86, dy=20, behind=False)])
+DOC = lambda who: dict(wear=[wear('stetho', 'body', dx=0, dy=0)] if who != 'stella' else [wear('stetho', 'body', dx=0, dy=0)])
 
-STELLA_CAP = lambda: [hat('stella', 'flightcap', scale=0.8, dy=-2)]
-BO_AVIATOR = lambda: [hat('bo', 'aviator')]
-REGGIE_CAP = lambda: [hat('reggie', 'softcap')]
-KIKI_SPECS = lambda: [specs('kiki')]
-GRANDPA = lambda: [hat('ollie', 'beanie'), specs('ollie'), wear('cane', 'body', dx=86, dy=20, behind=False)]
+# ---------------------------------------------------------------- helpers
+OUT = dict(floor=False)     # every place brings its own ground
+G = 960                     # where the cast stands
 
-FLOOR = 900   # feet line in studio scenes
 
-# =====================================================================================================
-# 1. Hook
-# =====================================================================================================
+def X(name, x, y, **k): return dict(t='x009_' + name, x=x, y=y, enter=k.pop('enter', 'fade'), **k)
+def place(name, *items, **k):
+    """A full-frame place; items: the furniture to draw (none given = the place's usual furniture, '-' = none)."""
+    if items: k['items'] = [i for i in items if i != '-']
+    lib = k.pop('lib', 'x009_'); return dict(t=lib + name, x=960, y=540, ident='place-' + name, enter='iris', **k)
+def sky(a, *items, **k): return place('air2', *items, sec=round(a.sec, 2), **k)
+def small(s, x, y, at=0, size=46, color='paper', **k): return tx(s, x, y, size, color, at=at, **k)
+def head(s, at=0, color='lemon', size=72, y=120, **k):
+    """Heading, kept clear of the chapter label on the left."""
+    if color == 'flamingo': color = 'lemon'      # pink is hard to read on skies and walls
+    return tx(s, k.pop('x', 980), y, min(size, int(900 / (0.53 * max(map(len, s.split('\n')))))), color, at=at, **k)
+def ramp(p, q, v0=0, v1=1): return [[p, v0], [q, v1]]
+def ico(k, x, y, s=100, **kw): return X('ico', x, y, k=k, s=s, **kw)
+def source(s, at, **k): return dict(cap(s, at=at), **k)
+def tag(s, x, at, y=1012): return name_tag(s, x, y, at=at)
+FALL = dict(motion='tumble', entrance='none')
+def gauge(v, a, x=1600, y=660, s=130, **k): return X('gauge', x, y, v=v, s=s, ident='gauge', **k)
+CREW = [('ollie', 380), ('bo', 760), ('tess', 1160), ('kiki', 1540)]
 
-a = at('S01')
+# ================================================================ 1. The Woman Who Fell From the Sky
+a = A('S01')
+EV, NP = a("She's higher", -0.1), a('And she has', -0.1)
 scene('S01', [
-    dict(t='x009_clouds', x=960, y=540, v=900, ident='clouds', nokey=True, at=0, enter='fade'),
-    dict(t='x009_mountain', x=1580, y=[[0, 1400], [a('higher', -0.2), 1400], [a('Everest', 0.2), 1080]], w=640, h=360, at=0, nokey=True),
-    tx('Mount Everest: 8,849 m', 1580, 1010, 40, 'paper', at=a('Everest', -0.2)),
-    ch('stella', 840, [[0, -260], [a('falls', -0.2), -260], [a('falls', 1.4), 560]], 300, [[0, 'amazed'], [a('No parachute'), 'scared']],
-       motion='tumble', hat=False, wear=STELLA_CAP(), entrance='none'),
-    tx('Altitude', 260, 130, 44, 'paper', at=a('falls', 0.4)),
-    dict(t='counter', **{'from': 10160}, to=9200, x=260, y=210, suffix=' m', size=90, at=a('falls', 0.4), secs=7, color='lemon', ident='alt'),
-    ico('pack', 1250, 330, 110, at=a('No parachute'), until=a('higher', 0.2)),
-    dict(t='strike', x=1250, y=330, s=130, at=a('No parachute', 0.3), until=a('higher', 0.2), sfx=[[a('No parachute', 0.3), 'tick', 2]]),
-    dict(t='line', x=420, y=210, dx=980, dy=0, dashed=True, color='lemon', w=4, at=a('higher')),
-], bg='space')
-
-a = at('S02')
+    sky(a, 'sun', 'mountain', v=520, peak=[[0, 0], [EV, 0], [a('Mount Everest', 0.5), 1]], px=1540, sx=1690),
+    X('air', 760, 560, w=340, at=0),
+    ch('stella', 760, [[0, -240], [a('falls', -0.3), -240], [a('falls', 1.0), 700], [1, 730]], 340, [[0, 'shocked'], [EV, 'amazed'], [NP, 'scared']], pose=[[0, 'wide'], [NP, 'armsUp']], sfx=[[a('falls', -0.2), 'fall', 3]], **FALL, **VESNA),
+    ico('pack', 1240, 480, 150, at=NP + 0.01), dict(t='strike', x=1240, y=480, s=190, at=a('no parachute', 0.3), sfx=[[a('no parachute', 0.3), 'tick', 3]]),
+    head('Falling Out of the Sky', a('A woman', -0.1), 'paper', 84, until=EV - 0.005), head('Higher Than Mount Everest!', EV, 'paper', until=NP - 0.005), head('No Parachute!', NP, 'flamingo', 96),
+], **OUT)
+a = A('S02')
 scene('S02', [
-    dict(t='x009_clouds', x=960, y=540, v=900, m=[[0, 1], [0.7, 0]], o=[[0.3, 1], [0.95, 0]], ident='clouds', nokey=True),
-    dict(t='x009_ground', x=960, y=[[0, 1500], [0.65, 880]], w=2200, h=320, kind='snow', puff=[[0.62, 0], [0.95, 1]], at=0, ident='snow'),
-    ch('stella', 840, [[0, 560], [0.62, 880]], 300, [[0, 'scared'], [0.62, 'shocked'], [0.85, 'happy']],
-       motion=[[0, 'tumble'], [0.55, 'still'], [0.7, 'idle']], hat=False, wear=STELLA_CAP()),
-], bg='space')
-
-a = at('S03')
+    place('wood', '-', day=1, sx=1660),
+    ch('stella', 960, [[0, -200], [a('she lives', -0.7), G], [1, G]], 360, [[0, 'scared'], [a('she lives', -0.7), 'shocked'], [a('she lives', 0.3), 'happy']], pose=[[0, 'armsUp'], [a('she lives', 0.2), 'armsUp']], motion=[[0, 'tumble'], [a('she lives', -0.7), 'still'], [a('she lives', -0.2), 'idle']], entrance='none', sfx=[[a('she lives', -0.7), 'impact', 3]], **VESNA),
+    head('And She Lives!', a('she lives', -0.1), 'paper', 112),
+], **OUT)
+a = A('S03')
+PL, RC = a('And in 1972', -0.1), a("It's still", -0.1)
 scene('S03', [
-    dict(t='x009_ground', x=960, y=[[0, 880], [a('Her name', 0.2), 880], [a('Vesna', 0.6), 1500]], w=2200, h=320, kind='snow', ident='snow', nokey=True),
-    ch('stella', [[0, 840], [a('Her name', 0.2), 840], [a('Vesna', 0.4), 420]], [[0, 880], [a('Her name', 0.2), 880], [a('Vesna', 0.4), 900]], 330,
-       [[0, 'happy'], [a('torn apart'), 'worried'], [a('Guinness'), 'proud']], pose=[[0, None], [a('Guinness'), 'wave'], [a('Guinness', 2.5), None]],
-       hat=False, wear=STELLA_CAP()),
-    name_tag('Vesna Vulović', 420, 960, at=a('Vesna')),
-    dict(t='x009_map', kind='czech', x=1260, y=660, w=760, h=420, draw=[[a('January'), 0], [a('Czechoslovakia', 0.5), 1]], fill=[[a('Czechoslovakia'), 0], [a('Czechoslovakia', 1.2), 1]],
-         pin=[14.35, 50.82], pinAt=a('Czechoslovakia', 0.8), at=a('January', -0.2), until=a('Guinness', -0.2)),
-    tx('Flight Attendant', 1260, 170, 64, 'paper', at=a('flight attendant'), until=a('January', -0.1)),
-    tx('January 1972', 1260, 170, 64, 'lemon', at=a('January'), until=a('Guinness', -0.2)),
-    tx('Czechoslovakia', 1260, 900, 44, 'paper', at=a('Czechoslovakia', 0.6), until=a('Guinness', -0.2)),
-    dict(t='x009_plane', x=[[a('her plane', -0.4), 900], [a('explosion', 0.6), 1240]], y=340, s=60, split=[[a('explosion'), 0], [a('explosion', 1.0), 1]],
-         glow=[[a('torn apart'), 0], [a('explosion'), 1], [a('Czechoslovakia', 1), 0]], at=a('her plane', -0.4), until=a('Czechoslovakia', 1.4),
-         sfx=[[a('explosion'), 'impact', 2]]),
-    ico('ribbon', 1260, 470, 190, at=a('Guinness')),
-    tx('Highest Fall Survived\nWithout a Parachute', 1260, 720, 62, 'paper', at=a('highest', -0.2)),
-    cap('Guinness World Records', at=a('Guinness')),
-])
-
-a = at('S04')
-SOFA_X = 960 - 594
+    place('wood', '-', day=1, sx=1660),
+    ch('stella', [[0, 960], [a('Her name'), 960], [a('Vesna', 0.5), 480]], G, 360, [[0, 'happy'], [a('her plane broke'), 'worried'], [RC, 'proud']], pose=[[0, None], [a('She was a flight', -0.1), 'wave'], [PL, None], [RC, 'armsUp']], entrance='none', **VESNA), dict(tag('Vesna Vulović', 480, a('Vesna', 0.4)), until=RC - 0.005),
+    X('plane', [[PL, 1000], [a('her plane broke'), 1200], [a('high in the air', 0.5), 1260]], 420, s=110, split=ramp(a('her plane broke', 0.1), a('her plane broke', 1.2)), glow=[[a('her plane broke'), 0], [a('her plane broke', 0.3), 1], [a('high in the air', 0.3), 0]], at=PL, until=RC, sfx=[[a('her plane broke', 0.1), 'impact', 3]]),
+    ico('ribbon', 1260, 480, 240, at=RC + 0.01, sfx=[[RC, 'reveal', 3]]),
+    head('Vesna, a Flight Attendant', a('She was a flight', -0.1), 'paper', until=PL - 0.005), head('Her Plane Broke Apart', PL, 'paper', until=RC - 0.005), head('Still the World Record!', RC, 'paper', 80), source('Guinness World Records', RC, color='ink'),
+], **OUT)
+a = A('S04')
+UP, TR, DN = a('Ollie gets up', -0.1), a('He trips', -0.1), a('And down he goes', -0.1)
+RUG = 1180
 scene('S04', [
-    dict(t='x009_room', x=960, y=FLOOR, w=1800, at=0),
-    dict(t='x009_rug', x=1110, y=FLOOR, w=460, lift=[[a('catches', -0.5), 0], [a('catches'), 1]], at=0),
-    ch('ollie', [[0, SOFA_X], [a('gets up'), SOFA_X], [a('gets up', 0.6), SOFA_X + 140], [a('catches'), 880]],
-       [[0, FLOOR - 120], [a('gets up'), FLOOR - 120], [a('gets up', 0.6), FLOOR]], 300,
-       [[0, 'happy'], [a('catches'), 'shocked'], [a('goes down'), 'scared']],
-       motion=[[0, 'idle'], [a('Now meet', 0.3), 'nod'], [a('gets up', 0.4), 'walk'], [a('catches'), 'still']],
-       rot=[[a('catches'), 0], [a('goes down'), 24], [a('goes down', 0.6), 30]], pose=[[0, 'wave'], [a('gets up'), None], [a('goes down'), 'armsUp']],
-       entrance='none'),
-    dict(t='x009_height', x=720, y=FLOOR, h=300, label='About 1.7 m', at=a('no taller')),
-    tx('A Fall No Taller Than He Is', 960, 140, 70, 'lemon', at=a('no taller', -0.2)),
-])
-
-a = at('S05')
+    place('home', 'sofa', 'window', 'lamp', 'picture', sx=330, wx=330),
+    X('rug', RUG, 975, w=520, lift=ramp(TR - 0.03, a('over the rug'))),
+    ch('ollie', [[0, 330], [UP, 330], [a('Ollie gets up', 0.6), 640], [TR, 940], [DN, 980], [a('down he goes', 0.8), 1120]], [[0, 800], [UP, 800], [a('Ollie gets up', 0.6), G], [1, G]], 330, [[0, 'happy'], [TR, 'shocked'], [DN, 'scared']], pose=[[0, 'wave'], [UP, None], [TR, 'armsUp']], entrance='none',
+       rot=[[0, 0], [TR + 0.01, 0], [DN, 24], [a('down he goes', 0.7), 86]], sfx=[[a('over the rug'), 'jump', 2], [a('down he goes', 0.7), 'step', 4]]),
+    head('Meet Ollie', a('meet Ollie', -0.1), 'paper', 88, until=TR - 0.005), head('Oops...', TR, 'lemon', 96, until=DN - 0.005), head('Down He Goes!', DN, 'lemon', 96),
+], **OUT)
+a = A('S05')
+NB, FL, KW = a('almost none', -0.1), a('Many of them', -0.1), a('Every year', -0.1)
 scene('S05', [
-    ch('ollie', 1760, 1010, 200, [[0, 'scared'], [0.15, 'worried']], rot=[[0, 30], [0.12, 0]], pose=[[0, 'armsUp'], [0.12, None]], motion='idle'),
-    dict(t='counter', **{'from': 0}, to=842000, x=960, y=150, size=120, at=a('Every year'), secs=3.2, color='lemon'),
-    tx('Fall Deaths a Year, Worldwide', 960, 255, 52, 'paper', at=a('falls kill')),
-    dict(t='x009_dots', x=960, y=620, cols=30, rows=8, gap=46, hats=[[a('older people'), 0], [a('older people', 1.2), 0.7]],
-         tilt=[[a('flat ground', -0.3), 0], [a('flat ground', 0.6), 1]], lit=[[a('plane'), 0], [a('plane', 0.4), 0.034]], dim=[[a('plane'), 0], [a('plane', 0.4), 0.6], [a('older people'), 0]],
-         at=a('kill', -0.2)),
-    dict(t='x009_plane', x=150, y=470, s=22, at=a('plane', -0.3), until=a('older people', 0.4), nokey=True),
-    tx('Almost None', 150, 540, 34, 'lemon', at=a('plane', 0.4), until=a('older people', 0.4)),
-    tx('Mostly Older People', 960, 940, 50, 'paper', at=a('older people', 0.3), until=a('flat ground', -0.2)),
-    tx('Tripped or Slipped on Flat Ground', 960, 940, 50, 'lemon', at=a('flat ground', 0.2)),
-    cap('WHO, falls fact sheet (2023 data)', at=a('kill')),
-])
-
-a = at('S06')
+    place('home', 'window', 'lamp', wx=330),
+    ch('ollie', 330, G, 280, [[0, 'confused'], [KW, 'worried'], [NB, 'amazed'], [FL, 'worried']], pose=[[0, 'shrug'], [KW, None], [NB, 'point'], [FL, 'hug']], at=a(0.1)),
+    dict(t='rect', x=1130, y=560, w=1180, h=520, rx=36, fill='paper', stroke='lemon', at=KW), X('dots', 1130, 560, cols=20, rows=8, gap=54, tilt=ramp(FL, a('on flat ground', 0.4)), lit=ramp(NB, a('fell out of a plane', 0.2), 0, 0.012), dim=[[0, 0], [NB, 0], [a('fell out of a plane'), 0.55], [FL - 0.02, 0.55], [FL, 0]], at=KW + 0.01, sfx=[[KW, 'rise', 3]]),
+    head('Which Fall Is More Dangerous?', a('which fall', -0.2), 'paper', until=KW - 0.005), head('More Than 800,000 Deaths a Year', KW, 'paper', until=NB - 0.005), head('Almost None From a Plane!', NB, 'lemon', until=FL - 0.005), head('Many Just Tripped on Flat Ground', FL, 'lemon'), source('WHO, Falls (2023 data)', KW),
+], **OUT)
+a = A('S06')
+LR, LK, RG = a('in your own living', -0.2), a("It isn't only", -0.1), a("you'll never", -0.1)
 scene('S06', [
-    dict(t='rect', x=500, y=520, w=780, h=640, rx=36, fill='grid', stroke='paper', sw=4, at=0),
-    dict(t='rect', x=1420, y=520, w=780, h=640, rx=36, fill='grid', stroke='paper', sw=4, at=a('living room', -0.3)),
-    dict(t='rect', x=1420, y=520, w=800, h=660, rx=40, fill='none', stroke='red', sw=10, at=a('most dangerous'), enter='fade'),
-    dict(t='x009_air', x=500, y=660, w=300, at=0, nokey=True),
-    ch('stella', 500, [[0, -220], [0.1, 600], [1, 640]], 230, [[0, 'amazed'], [a('jet', 0.3), 'happy']], motion='tumble', hat=False, wear=STELLA_CAP(), entrance='none', at=0.0),
-    tx('Jet Height', 500, 270, 50, 'paper', at=a('height of a jet')),
-    dict(t='x009_rug', x=1460, y=760, w=360, lift=1, at=a('living room', -0.3)),
-    ch('ollie', 1340, 760, 230, [[0, 'worried'], [a('tripping'), 'shocked']], rot=[[a('tripping'), 0], [a('tripping', 0.8), 26]], motion='idle'),
-    tx('Living Room', 1420, 270, 50, 'paper', at=a('living room')),
-    tx('?', 960, 540, 220, 'lemon', at=a('survive', -0.2), until=a("It's physics"), enter='stamp'),
-    tx('Physics', 960, 540, 90, 'lemon', at=a('physics'), enter='stamp', sfx=[[a('physics'), 'reveal', 2]]),
-    tx('The Most Dangerous Fall?', 960, 925, 60, 'paper', at=a('most dangerous')),
-], bg='grid')
+    place('home', 'window', 'lamp', wx=330),
+    X('plane', [[0, 330], [LR, 620]], 470, s=80, at=0, until=RG), X('rug', 1240, 975, w=520, lift=[[0, 0], [RG, 0], [a('look at a rug'), 1]], at=LR, ident='rug'),
+    ch('ollie', [[0, 330], [LR, 330], [a('living room', 0.4), 860]], G, 330, [[0, 'confused'], [LR, 'worried'], [a("It's physics"), 'excited'], [RG, 'shocked']], pose=[[0, 'chin'], [LR, 'shrug'], [a("It's physics"), 'armsUp'], [RG, 'pointL']], entrance='none'),
+    head('How Can That Be?', a('how can you', -0.1), 'paper', 84, until=LK - 0.005), head("It Isn't Only Luck...", LK, 'paper', until=a("It's physics", -0.1)), head("It's Physics!", a("It's physics"), 'lemon', 104, until=RG - 0.005), head('You Will Never Trust a Rug Again', RG, 'lemon'),
+], **OUT)
 
-# =====================================================================================================
-# 2. Falling Has a Speed Limit
-# =====================================================================================================
-TESS = lambda: [specs('tess')]
-CLOUDS = lambda v=900, **k: dict(dict(t='x009_clouds', x=960, y=540, v=v, ident='clouds', nokey=True, at=0, enter='fade'), **k)
-
-a = at('S07')
+# ================================================================ 2. Falling Has a Speed Limit
+a = A('S07')
+ST_ = a('Step off', -0.1)
 scene('S07', [
-    ch('tess', 360, FLOOR, 330, [[0, 'happy'], [a('ledge'), 'neutral']], pose=[[0, None], [a('Ollie'), 'point']], wear=TESS()),
-    dict(t='x009_cliff', x=[[0, 2400], [a('scary', 0.2), 1440]], y=560, w=620, h=700, at=0, ident='cliff'),
-    ch('ollie', [[0, 2360], [a('scary', 0.2), 1400], [a('please', -0.4), 1400], [1, 1500]], 560, 300,
-       [[0, 'worried'], [a('step off'), 'scared']], motion=[[0, 'idle'], [a('Ollie', 0.2), 'shake'], [a('please', -0.4), 'walk']], entrance='none'),
-    tx('Step Off the Ledge', 760, 200, 64, 'paper', at=a('step off')),
-])
-
-a = at('S08')
+    sky(a, 'sun', kind='valley', land=0.55, v=0, n=7), X('cliff', 330, 760, w=760, h=640),
+    ch('ollie', [[0, 330], [a('Ollie?', -0.1), 430], [ST_, 430], [a('the ledge', 0.5), 760]], [[0, 760], [a('the ledge', 0.1), 760], [a('the ledge', 0.6), 700], [min(1, a('please', 1.0)), 1400]], 320, [[0, 'happy'], [a('scary part'), 'scared'], [a('Ollie?'), 'shocked'], [ST_, 'scared']], pose=[[0, 'wave'], [a('scary part'), 'hug'], [a('Ollie?'), None], [ST_, 'armsUp']], entrance='none', sfx=[[a('the ledge', 0.6), 'fall', 3]]),
+    head('The Scary Part', a('the scary part', -0.2), 'paper', 84, until=a('Ollie?', -0.1)), head('Step Off, Please!', a('Ollie?', 0.2), 'lemon', 92),
+], **OUT)
+a = A('S08')
+T1, T2, T3 = a('After one second', -0.1), a('After two', -0.1), a('And after three', -0.1)
 scene('S08', [
-    CLOUDS(o=[[0, 0], [0.1, 1]]),
-    dict(t='x009_cliff', x=1440, y=[[0, 560], [0.03, 560], [a('Gravity', 0.4), -1000]], w=620, h=700, at=0, ident='cliff', nokey=True),
-    ch('ollie', [[0, 1500], [0.03, 1560], [a('Gravity', 0.4), 760]], [[0, 560], [0.03, 520], [a('Gravity', 0.4), 620]], 300, [[0, 'scared'], [a('three', 1.0), 'shocked']],
-       motion=[[0, 'walk'], [0.03, 'tumble']]),
-    gauge(1560, 370, [[a('one second'), 0], [a('one second', 1.0), 35], [a('After two'), 35], [a('After two', 1.0), 70], [a('After three'), 70], [a('After three', 1.0), 106]], at=a('Gravity', -0.4)),
-    tx('+35 km/h Every Second', 1560, 110, 54, 'lemon', at=a('every second', -0.3)),
-    ico('bike', 1240, 700, 110, color='aqua', at=a('racing cyclist', -0.2)),
-    tx('Racing Cyclist', 1240, 800, 38, 'paper', at=a('racing cyclist', -0.2)),
-    ico('carsmall', 1480, 700, 110, color='lemon', at=a('country road', -0.3)),
-    tx('Country Road', 1480, 800, 38, 'paper', at=a('country road', -0.3)),
-    ico('carsmall', 1720, 700, 110, color='flamingo', at=a('motorway', -0.3)),
-    tx('Motorway', 1720, 800, 38, 'paper', at=a('motorway', -0.3)),
-], bg='space')
-
-a = at('S09')
+    sky(a, 'sun', v=520, m=[[0, 0.15], [T1, 0.4], [T2, 0.8], [1, 1.5]]), X('air', 560, 560, w=340, o=[[0, 0.1], [1, 1]], at=0),
+    ch('ollie', 560, [[0, 620], [1, 720]], 340, [[0, 'worried'], [T1, 'shocked'], [T3, 'scared']], pose='wide', **FALL),
+    gauge([[0, 0], [T1, 20], [a('racing bike'), 35], [T2, 50], [a('fast as a car'), 70], [T3, 90], [1, 106]], a, at=0, sfx=[[T1, 'tick', 2], [T2, 'tick', 2], [T3, 'tick', 3]]),
+    ico('bike', 1120, 560, 190, at=T1, until=T2, color='lemon', sfx=[[T1, 'appear', 2]]), ico('carsmall', 1120, 560, 190, at=T2 + 0.005, until=T3, color='aqua', sfx=[[T2, 'jump', 2]]), ico('carsmall', [[T3, 1060], [1, 1180]], 560, 210, at=T3 + 0.005, color='flamingo', sfx=[[T3, 'fast', 3]]),
+    head('Faster and Faster!', a('Gravity', -0.1), 'paper', until=T1 - 0.005), head('1 Second: a Racing Bike', T1, 'paper', until=T2 - 0.005), head('2 Seconds: a Car', T2, 'paper', until=T3 - 0.005), head('3 Seconds: a Car on the Motorway!', T3, 'lemon'),
+], **OUT)
+a = A('S09')
+SS = a('faster than the speed', -0.2)
 scene('S09', [
-    CLOUDS(),
-    ch('ollie', 300, 600, 220, 'scared', motion='tumble'),
-    gauge(1660, 210, [[0, 106], [a('fifteen hundred', -1.0), 106], [a('fifteen hundred', 0.6), 240]], s=60),
-    dict(t='x009_curve', x=1060, y=560, w=860, h=440, kind='line', draw=[[a('kept going', -0.6), 0], [a('fifteen hundred', 0.4), 1]], ident='curve', at=a('kept going', -0.8)),
-    tx('No Air: Over 1,500 km/h', 1000, 150, 62, 'lemon', at=a('fifteen hundred')),
-    ico('sound', 1500, 880, 90, color='aqua', at=a('Faster than sound')),
-    tx('Faster Than Sound', 1210, 885, 44, 'aqua', at=a('Faster than sound')),
-    badge(700, 885, at=a('fifteen hundred', 0.8)),
-], bg='space')
-
-a = at('S10')
+    sky(a, 'sun', v=520, m=[[0, 1.5], [SS, 3.2], [1, 3.8]]), X('air', 560, 560, w=340, at=0),
+    ch('ollie', 560, 720, 340, [[0, 'scared'], [SS, 'shocked']], pose='wide', **FALL),
+    gauge([[0, 106], [SS, 236], [1, 240]], a), *[dict(t='circle', x=560, y=560, r=[[SS + 0.02 * i, 60], [min(1, SS + 0.02 * i + 0.16), 620]], stroke='paper', w=8, at=SS + 0.02 * i, until=min(1, SS + 0.02 * i + 0.16), opacity=[[SS + 0.02 * i, 0.9], [min(1, SS + 0.02 * i + 0.15), 0]], nokey=True, **({'sfx': [[SS, 'big', 4]]} if not i else {})) for i in (0, 2, 4)],
+    head('If That Just Kept Going...', a('And if that', -0.1), 'paper', until=SS - 0.005), head('Faster Than Sound!', SS, 'flamingo', 96),
+], **OUT)
+a = A('S10')
+AIR = a("He's falling through air", -0.1)
 scene('S10', [
-    CLOUDS(),
-    ch('ollie', 300, 600, 220, [[0, 'scared'], [a('air'), 'amazed']], motion='tumble'),
-    dict(t='x009_air', x=300, y=560, w=300, o=[[a('air', -0.4), 0], [a('air', 0.4), 1]], at=a('air', -0.4), nokey=True),
-    gauge(1660, 210, [[0, 240], [a("doesn't"), 240], [a("doesn't", 1.2), 200]], s=60),
-    dict(t='x009_curve', x=1060, y=560, w=860, h=440, kind='curve', bend=[[a("doesn't", -0.2), 0], [a("doesn't", 1.4), 1]], ident='curve'),
-    tx('Not Empty Space', 1060, 200, 62, 'paper', at=a('empty space'), until=a('through air', -0.3)),
-    tx('Air!', 1060, 200, 80, 'aqua', at=a('through air', 0.1), enter='stamp'),
-], bg='space')
-
-a = at('S11')
-CX = [[0, -700], [a('Kiki', 0.6), 900], [0.9, 980], [1, 2400]]
+    sky(a, 'sun', v=520, m=[[0, 2.6], [0.3, 1.2], [1, 1.2]]), X('air', 560, 560, w=[[0, 340], [AIR, 340], [1, 420]], o=[[0, 0], [AIR, 0], [a('through air', 0.3), 1]], at=0),
+    ch('ollie', 560, 720, 340, [[0, 'shocked'], [a('Because Ollie'), 'confused'], [AIR, 'amazed']], pose='wide', **FALL),
+    *[dict(t='arrow', x=1080 + 160 * i, y=[[AIR, 820], [1, 760]], dx=0, dy=-300, color='aqua', w=18, at=AIR + 0.02 * i, sfx=[[AIR, 'glide_up', 3]] if not i else []) for i in range(4)],
+    head("But That Doesn't Happen", a('But that', -0.1), 'paper', until=a('Because Ollie', -0.1)), head("He Isn't Falling Through Nothing", a('Because Ollie'), 'paper', until=AIR - 0.005), head("He's Falling Through Air!", AIR, size=84),
+], **OUT)
+a = A('S11')
+HND, FS = a('Put your hand', -0.2), a('And the faster', -0.1)
 scene('S11', [
-    dict(t='line', x=0, y=890, dx=1920, dy=0, color='paper', w=4, at=0),
-    dict(t='x009_pines', x=[[0, 1500], [1, -900]], y=888, n=7, gap=520, s=70, at=0, opacity=0.55),
-    tx('Hand Out of the Window', 1500, 560, 44, 'lemon', at=a('hand out', -0.2), until=a('pushes it back', -0.2)),
-    ch('bo', [[k, v + 70] for k, v in CX], 815, 170, 'happy', motion='idle', hat=False, entrance='none'),
-    ch('kiki', [[k, v - 150] for k, v in CX], 815, 170, [[0, 'happy'], [a('pushes it back'), 'amazed'], [a('four times'), 'excited']],
-       pose=[[0, None], [a('hand out'), 'wave']], motion='idle', hat=False, entrance='none'),
-    dict(t='x009_car', x=CX, y=820, s=100, color='aqua', at=0, sfx=[[0.02, 'move', 2]]),
-    dict(t='arrow', x=1500, y=640, dx=-300, dy=0, color='paper', w=10, at=a('pushes it back', -0.3)),
-    dict(t='arrow', x=1540, y=700, dx=-300, dy=0, color='paper', w=10, at=a('pushes it back', -0.1)),
-    tx('Air Pushes Back', 1500, 560, 48, 'paper', at=a('pushes it back')),
-    dict(t='bar', x=560, y=180, w=800, h=40, f=[[a('twice', -0.2), 0.25], [a('twice', 0.6), 0.5]], label='Speed', val=[[0, '1x'], [a('twice', 0.6), '2x']], color='aqua', at=a('Go twice', -0.3)),
-    dict(t='bar', x=560, y=320, w=800, h=40, f=[[a('four times', -0.2), 0.2], [a('four times', 0.8), 0.8]], label='Air Push', val=[[0, '1x'], [a('four times', 0.8), 'About 4x']], color='flamingo', at=a('Go twice', 0.1)),
-])
-
-a = at('S12')
+    place('road', v=700, m=[[0, 0.6], [FS, 0.6], [a('the harder it'), 1.7]], sec=round(a.sec, 2)),
+    X('car', 880, 780, s=175, color='lemon', at=0, ident='car'), ch('kiki', 880, 850, 280, [[0, 'happy'], [HND, 'excited'], [FS, 'shocked']], pose=[[0, None], [HND, 'reach']], entrance='none', rot=[[0, 0], [FS, 0], [a('the harder it', 0.3), -9]], at=0.0), X('cardoor', 880, 780, s=175, color='lemon', at=0),
+    *[dict(t='arrow', x=[[HND, 1640 + 40 * i], [1, 1600 + 40 * i]], y=560 + 80 * i, dx=[[HND, -160], [FS, -160], [a('the harder it', 0.2), -330]], dy=0, color='paper', w=14, at=a('the air pushes', 0.12 * i), sfx=[[a('the air pushes'), 'move', 3]] if not i else []) for i in range(3)],
+    head('You Know This Feeling', a('You know', -0.1), 'paper', until=HND - 0.005), head('The Air Pushes Back', a('the air pushes', -0.1), 'paper', until=FS - 0.005), head('Faster = Harder Push!', FS, size=80),
+], **OUT)
+a = A('S12')
+EQ, SP = a('Until the push', -0.1), a('And then, he stops', -0.1)
 scene('S12', [
-    CLOUDS(),
-    ch('ollie', 700, [[0, -320], [0.16, 600]], 280, [[0, 'scared'], [a('matches'), 'amazed'], [a('stops speeding up'), 'happy']], motion='tumble', entrance='none'),
-    dict(t='arrow', x=1000, y=520, dx=0, dy=260, color='lemon', w=14, at=a('pull of gravity', -2.8)),
-    tx('Gravity', 1120, 720, 44, 'lemon', at=a('pull of gravity', -2.8)),
-    dict(t='arrow', x=1000, y=480, dx=0, dy=[[a('faster'), -60], [a('harder'), -140], [a('matches'), -260]], color='aqua', w=14, at=a('the harder', -0.3)),
-    tx('Air', 1120, 300, 44, 'aqua', at=a('the harder', -0.3)),
-    tx('Balanced', 1320, 520, 56, 'paper', at=a('cancel out'), enter='stamp'),
-    gauge(1600, 260, [[0, 120], [a('faster'), 140], [a('harder'), 175], [a('matches'), 196], [a('stops speeding up'), 200]], s=80),
-], bg='space')
-
-a = at('S13')
+    sky(a, 'sun', v=520, m=1.3), X('air', 760, 560, w=420, at=0),
+    ch('ollie', 760, 720, 340, [[0, 'worried'], [EQ, 'confused'], [SP, 'happy']], pose='wide', **FALL),
+    dict(t='arrow', x=360, y=430, dx=0, dy=330, color='flamingo', w=26, at=a('pull of gravity', -4.0) if a('pull of gravity') * a.sec > 5 else 0.02, sfx=[[0.03, 'glide_down', 2]]), small('Gravity', 360, 860, 0.04, 54),
+    dict(t='arrow', x=1160, y=760, dx=0, dy=[[0, -60], [EQ, -230], [a('just as strong'), -330]], color='aqua', w=26, at=a('the harder the air', -0.1), sfx=[[a('the harder the air'), 'glide_up', 3]]), small('Air', 1160, 860, a('the harder the air'), 54),
+    gauge([[0, 110], [EQ, 185], [SP, 200]], a, y=660),
+    head('The Air Pushes Harder...', a('the harder the air', -0.1), 'paper', until=EQ - 0.005), head('...Until It Is a Draw!', EQ, 'paper', 80, until=SP - 0.005), head('He Stops Getting Faster!', SP, size=80),
+], **OUT)
+a = A('S13')
+LM, KM = a("It's the speed limit", -0.1), a('about two hundred', -0.1)
 scene('S13', [
-    CLOUDS(m=0.6),
-    ch('ollie', 560, 640, 300, [[0, 'happy'], [a('belly first'), 'excited']], pose=[[0, None], [a('belly first'), 'armsUp']], motion=[[0, 'tumble'], [a('top speed'), 'float']]),
-    gauge(1360, 480, 200, s=140),
-    tx('Terminal Velocity', 1360, 120, 84, 'lemon', at=a('terminal velocity', -0.2)),
-    tx('About 200 km/h, Belly First', 1360, 830, 50, 'paper', at=a('two hundred', -0.3)),
-], bg='space')
-
-a = at('S14')
+    sky(a, 'sun', v=520, m=1.3), X('air', 760, 560, w=420, at=0),
+    ch('ollie', 760, 720, 340, [[0, 'happy'], [LM, 'proud'], [KM, 'excited']], pose='wide', **FALL),
+    gauge(200, a, y=660, lock=ramp(LM, a("It's the speed limit", 0.5))),
+    dict(t='circle', x=280, y=560, r=140, fill='paper', stroke='red', w=30, at=LM, sfx=[[LM, 'reveal', 4]]), small('200', 280, 562, KM, 104, 'ink'),
+    head('Terminal Velocity', a('terminal velocity', -0.1), size=92, until=LM - 0.005), head('The Speed Limit for Falling!', LM, 'paper', until=KM - 0.005), head('About 200 km/h', KM, size=96), source('University of Illinois Physics Van', KM),
+], **OUT)
+a = A('S14')
+MT, TH = a('So it hardly', -0.1), a('Ten just gives', -0.1)
 scene('S14', [
-    dict(t='x009_curve', x=1080, y=520, w=1080, h=500, kind='curve', draw=[[0.02, 0], [a('almost at the limit'), 1]], ident='curve', xlabel='Time',
-         marks=[dict(f=0.37, label='5-6 s: 3/4 Speed', at=a('three quarters', -0.3), dy=70, dx=150),
-                dict(f=0.8, label='12 s, 450 m: Nearly Full', at=a('twelve seconds'), dy=-46)],
-         until=a('So from one', -0.2)),
-    badge(1500, 870, at=a('twelve seconds', 0.5)) | dict(until=a('So from one', -0.2)),
-    ch('ollie', [[0, 300], [a('So from one', -0.2), 300], [a('So from one', 0.6), 560]], [[0, 640], [a('So from one', 0.6), 560]], 220, [[0, 'happy'], [a('more time to think'), 'thinking']],
-       motion='float', pose=[[0, 'armsUp'], [a('So from one'), None]]),
-    tx('1 km Up', 560, 200, 54, 'paper', at=a('one kilometre')),
-    gauge(560, 880, 200, s=50, at=a('one kilometre', 0.4)),
-    ch('ollie', 1360, [[0, -320], [a('or from ten', -1.0), -320], [a('or from ten', 0.6), 560]], 220, [[0, 'happy'], [a('more time to think'), 'thinking']], motion='float', ident='ollie_ten', entrance='none', at=a('or from ten', -1.0)),
-    tx('10 km Up', 1360, 200, 54, 'paper', at=a('or from ten')),
-    dict(t='x009_gauge', x=1360, y=880, v=200, s=50, at=a('or from ten', 0.4), ident='gauge2'),
-    tx('Same Speed', 960, 470, 64, 'lemon', at=a('same speed'), enter='stamp'),
-    dict(t='bubble', x=1620, y=300, w=230, h=170, tail=-1, at=a('more time to think')),
-    dict(t='clock', x=1620, y=300, r=58, color='paper', speed=6, at=a('more time to think', 0.2)),
-], bg='space')
-
-a = at('S15')
+    sky(a, 'sun', kind='fields', land=0.45, v=120, n=8),
+    ch('bo', 620, [[0, 420], [MT, 420], [a('from ten', 0.2), 480], [1, 640]], 230, [[0, 'worried'], [a('from ten'), 'scared']], at=a('one kilometre', -0.3), pose='wide', **FALL), small('From 1 km', 620, 860, a('one kilometre'), 50, 'ink'),
+    ch('ollie', 1240, [[0, 420], [a('from ten', 0.2), 480], [1, 640]], 230, [[0, 'scared'], [TH, 'thinking']], pose=[[0, 'wide'], [TH, 'chin']], **FALL), small('From 10 km', 1240, 860, a('from ten'), 50, 'ink'),
+    ico('question', 1470, 400, 120, at=TH, sfx=[[TH, 'tick', 3]]),
+    head('Only About 12 Seconds', a('only about twelve', -0.2), 'paper', until=MT - 0.005), dict(badge(980, 205, at=a('only about twelve')), until=MT - 0.005), head('Same Speed at the Ground!', a('You hit', -0.1), 'paper', until=TH - 0.005), head('More Time to Think About It', TH), source('Our estimate', a('only about twelve')),
+], **OUT)
+a = A('S15')
+NOT, LAST = a('So the real', -0.1), a("It's what happens", -0.1)
 scene('S15', [
-    ch('ollie', 960, [[0, 380], [a('almost always fatal', 0.3), 600]], 260, [[0, 'scared']], motion='tumble',
-       opacity=[[a('almost always fatal', 0.3), 1], [a('almost always fatal', 0.8), 0]]),
-    dict(t='x009_floor', x=960, y=[[0, 1200], [a('almost always fatal', -1.2), 900]], w=1700, at=0),
-    gauge(1640, 230, 200, s=60, at=0, until=a('real question')),
-    ico('puff', 960, 880, 120, at=a('almost always fatal', 0.8)),
-    tx('How High?', 960, 260, 90, 'paper', at=a('real question', -0.2), until=a('last split second', -0.2)),
-    dict(t='strike', x=960, y=260, s=200, at=a("isn't how high"), until=a('last split second', -0.2), sfx=[[a("isn't how high"), 'tick', 2]]),
-    tx('The Last Split Second', 960, 480, 100, 'lemon', at=a('last split second'), enter='stamp', sfx=[[a('last split second'), 'reveal', 3]]),
-])
-
-a = at('S16')
-def drop(t0, x, y_end=905):
-    return [[t0, 230], [min(1, t0 + 0.05), y_end]]
+    sky(a, 'sun', kind='fields', land=[[0, 0.45], [LAST, 0.5], [1, 1]], v=520, m=[[0, 1.2], [1, 1.2]], n=8), X('air', 760, 480, w=400, at=0),
+    ch('ollie', 760, 640, 320, [[0, 'worried'], [a('Almost nobody'), 'scared'], [NOT, 'confused'], [LAST, 'shocked']], pose='wide', **FALL),
+    gauge(200, a, y=660),
+    head('Still Terrible!', a('is still terrible', -0.3), 'flamingo', 88, until=a('Almost nobody', -0.1)), head('Almost Nobody Survives That', a('Almost nobody'), 'paper', until=NOT - 0.005), head('Not "How High?"', NOT, 'paper', 84, until=LAST - 0.005), head('The Very Last Moment', LAST, size=88),
+], **OUT)
+a = A('S16')
+DR, WK = a('you could drop a mouse', -0.1), a('it just walks', -0.1)
+HX = 1240
 scene('S16', [
-    dict(t='x009_shaft', x=960, y=300, w=460, d=640, at=0),
-    tx('Size Matters', 960, 120, 72, 'lemon', at=0),
-    ch('tess', 330, 300, 220, [[0, 'thinking'], [a('mouse'), 'amazed'], [a('splashes'), 'shocked']], wear=TESS(), pose=[[0, 'point']]),
-    name_tag('J. B. S. Haldane, 1926', 1500, 220, at=a('1926')),
-    dict(t='x009_animal', kind='mouse', x=[[a('mouse', 0.9), 900], [a('walks away', 1.0), 1140]], y=drop(a('mouse'), 900, 900), s=80, at=a('mouse'),
-         until=a('A rat', 0.3), sfx=[[a('mouse'), 'glide_down', 2]]),
-    tx('Walks Away', 1460, 520, 50, 'aqua', at=a('walks away'), until=a('A rat', 0.3)),
-    dict(t='x009_animal', kind='rat', x=900, y=drop(a('rat', -0.2), 900, 890), s=80, at=a('rat', -0.2), until=a('A man', 0.4)),
-    tx('Killed', 1460, 520, 50, 'paper', at=a('is killed'), until=a('A man', 0.4)),
-    dict(t='rect', x=980, y=[[a('man', -0.2), 230], [a('man', 0.8), 860]], w=90, h=110, rx=30, fill='#C9CCDA', at=a('man', -0.2), until=a('horse', 0.2)),
-    ico('bandage', 990, 860, 60, at=a('broken'), until=a('horse', 0.2)),
-    tx('Broken', 1460, 520, 50, 'paper', at=a('broken'), until=a('horse', 0.2)),
-    dict(t='x009_animal', kind='horse', x=960, y=[[a('horse', -0.2), 230], [a('horse', 0.8), 860]], s=55, at=a('horse', -0.2)),
-    tx('Splashes', 1460, 520, 64, 'flamingo', at=a('splashes'), enter='stamp'),
-])
-
-a = at('S17')
+    place('deep', hx=HX),
+    X('animal', [[0, 980], [DR, 980], [a('drop a mouse', 0.6), HX], [WK, HX], [1, HX + 90]], [[0, 300], [a('drop a mouse', 0.3), 290], [a('drop a mouse', 0.7), 320], [a('something soft', 0.2), 935], [WK, 925], [1, 928]], kind='mouse', s=150, at=a('Size matters', 0.4), rot=[[a('drop a mouse', 0.6), 0], [a('something soft', 0.1), 360]], ident='mouse', sfx=[[a('drop a mouse', 0.6), 'fall', 3], [WK, 'step', 3]]),
+    ch('tess', 420, 336, 250, [[0, 'happy'], [a('a scientist'), 'thinking'], [DR, 'shocked'], [WK, 'amazed']], pose=[[0, None], [DR, 'point'], [WK, 'armsUp']], at=a(0.1), wear=[wear('stetho', 'body', dx=0, dy=0)]),
+    small('A Very Deep Hole', 560, 640, a('a very deep hole'), 64), small('...and It Walks Away!', 560, 760, WK, 64, 'lemon'),
+    head('Size Matters, Too!', a('Size matters', -0.1), 'paper', 80, x=1000), source('J. B. S. Haldane (1926)', a('a scientist wrote')),
+], **OUT)
+a = A('S17')
+BG = a("But we're big", -0.1)
 scene('S17', [
-    dict(t='x009_cube', x=560, y=[[0, 520], [a('air brake', 0.2), 520], [a('air brake', 1.2), 860]], s=300, color='aqua', at=0),
-    dict(t='x009_cube', x=1160, y=[[0, 600], [a('air brake', 0.2), 600], [a('We are big', 0.5), 860]], s=30, color='lemon', rot=[[a('air brake'), 0], [a('We are big', 0.5), 160]], at=a('ten times smaller')),
-    tx('10x Smaller', 1160, 470, 46, 'paper', at=a('ten times smaller', 0.3)),
-    tx('Weight: 1,000x Less', 960, 130, 60, 'lemon', at=a('thousand times')),
-    tx('Surface: Only 100x Less', 960, 220, 60, 'aqua', at=a('hundred times')),
-    tx('More Air Brake per Kilo', 1160, 990, 44, 'paper', at=a('air brake')),
-    ch('ollie', 1660, FLOOR, 320, [[0, 'thinking'], [a('big, heavy'), 'worried']], pose=[[0, None], [a('big, heavy'), 'point']], hat=True),
-])
-
-a = at('S18')
+    sky(a, 'sun', v=200, n=9),
+    X('animal', 620, [[0, 560], [1, 600]], kind='mouse', s=330, at=0, until=BG, ident='mouse'), X('chute', 620, 520, s=100, open=ramp(a('almost like a parachute', -0.2), a('almost like a parachute', 0.5)), at=a('almost like a parachute', -0.2), until=BG, sfx=[[a('almost like a parachute'), 'stretch', 3]]),
+    *[dict(t='arrow', x=430 + 125 * i, y=830, dx=0, dy=-130, color='aqua', w=16, at=a('the air can hold', 0.1 * i), until=BG) for i in range(4)],
+    ch('ollie', 1240, [[0, 700], [BG, 700], [a("and we're heavy"), 700], [1, 1010]], 420, [[0, 'neutral'], [BG, 'worried'], [a("and we're heavy"), 'scared'], [a('So we need'), 'thinking']], pose=[[0, None], [BG, 'wide'], [a('So we need'), 'chin']], motion='float', at=BG + 0.01, entrance='none', sfx=[[BG, 'fast', 3]]), dict(t='arrow', x=1560, y=420, dx=0, dy=330, color='flamingo', w=30, at=a("and we're heavy")),
+    head('Lots of Skin, Little Weight', a('a small animal', -0.1), 'paper', until=a('So the air', -0.1)), head('Almost Its Own Parachute!', a('So the air'), 'paper', until=BG - 0.005), head('We Are Big and Heavy', BG, 'flamingo', 80, until=a('So we need', -0.1)), head('We Need Something Else!', a('So we need'), size=80),
+], **OUT)
+a = A('S18')
+WT = a('And watch', -0.1)
+SV = [('bo', 'Nicholas', NICK), ('reggie', 'Alan', ALAN), ('kiki', 'Juliane', JULI), ('stella', 'Vesna', VESNA)]
 scene('S18', [
-    dict(t='line', x=200, y=905, dx=1520, dy=0, color='lemon', w=6, at=a('lands', -0.2)),
-    ch('bo', 420, FLOOR, 300, 'happy', wear=BO_AVIATOR(), hat=False, at=a('four people', -0.2)),
-    ch('reggie', 780, FLOOR, 330, 'happy', wear=REGGIE_CAP(), hat=False, at=a('four people', 0.4)),
-    ch('kiki', 1140, FLOOR, 290, 'happy', wear=KIKI_SPECS(), hat=False, at=a('found it', -0.2)),
-    ch('stella', 1500, FLOOR, 300, 'happy', wear=STELLA_CAP(), hat=False, at=a('found it', 0.3)),
-    ch('ollie', 1760, FLOOR, 260, [[0, 'thinking'], [a('living room'), 'amazed']], hat=True),
-    tx('Watch How They Land', 960, 160, 80, 'lemon', at=a('Watch how')),
-])
+    sky(a, 'sun', v=420),
+    *[ch(w, 330 + 420 * i, 700 + 40 * (i % 2), 280, [[0, 'happy'], [WT, 'excited'], [a("That's the clue"), 'thinking']], pose='wide', at=a('four people', 0.22 * i), sfx=[[a('four people', 0.22 * i), ['appear', 'jump', 'tick', 'step'][i], 2]], **{**FALL, 'entrance': 'float'}, **k) for i, (w, n, k) in enumerate(SV)],
+    head('4 People Who Did It!', a('four people', -0.2), 'paper', 80, until=WT - 0.005), head('Watch How They Land...', WT, 'paper', 80, until=a("That's the clue", -0.1)), head("That's the Clue!", a("That's the clue"), size=96),
+], **OUT)
 
-# =====================================================================================================
-# 3. The People Who Fell From the Sky
-# =====================================================================================================
-a = at('S19')
-PX = [[0, -700], [a('bomber', 0.8), 1100], [1, 1180]]
+# ================================================================ 3. The Trees and the Snow
+a = A('S19')
+FR, NI, PB = a('A plane is on fire', -0.1), a('In the back', -0.1), a('And his parachute', -0.1)
 scene('S19', [
-    dict(t='x009_plane', kind='bomber', x=PX, y=440, s=170, turret=True, glow=[[a('on fire', -0.3), 0], [a('on fire', 0.5), 1]], at=0, nokey=True),
-    ch('bo', [[k, v - 445] for k, v in PX], 470, 80, [[0, 'neutral'], [a('on fire'), 'worried'], [a('out of reach'), 'scared']], wear=BO_AVIATOR(), hat=False, entrance='none', motion='still'),
-    tx('March 1944, Night', 960, 120, 64, 'lemon', at=a('March')),
-    tx('Over Germany', 960, 200, 48, 'paper', at=a('over Germany')),
-    name_tag('Nicholas Alkemade', [[k, v - 445] for k, v in PX], 560, at=a('Nicholas')),
-    ico('pack', [[k, v + 100] for k, v in PX], 400, 70, at=a('parachute'), color='paper'),
-    dict(t='circle', x=[[k, v + 100] for k, v in PX], y=400, r=70, fill='none', stroke='red', w=8, at=a('out of reach'), enter='fade'),
-    tx('Parachute: Out of Reach', 1180, 800, 50, 'flamingo', at=a('out of reach')),
-], bg='space')
-
-a = at('S20')
+    sky(a, 'moon', day=0, v=0, n=8, sx=1690),
+    X('plane', [[0, 500], [1, 900]], [[0, 470], [1, 500]], s=[[0, 150], [NI, 150], [a('In the back', 0.9), 250]], kind='bomber', glow=ramp(FR, a('on fire', 0.4)), at=0.0, sfx=[[FR, 'rumble', 3]], ident='bomber'),
+    ch('bo', 1400, 940, 330, [[0, 'worried'], [PB, 'shocked']], pose=[[0, None], [PB, 'hug']], at=NI + 0.01, motion='float', entrance='float', **NICK), tag('Nicholas Alkemade', 1400, a('Nicholas'), 1000),
+    ico('pack', 1660, 560, 150, at=PB, sfx=[[PB, 'fear', 3]]), dict(t='x009_flames', x=1660, y=600, s=150, at=a('is burning', -0.1)),
+    head('1944, the Middle of the Night', a("It's 1944", -0.1), 'paper', until=FR - 0.005), head('A Plane on Fire!', FR, 'flamingo', 88, until=NI - 0.005), head('His Parachute Is Burning!', PB, 'flamingo', 80), source('RAF Museum', a('Nicholas')),
+], **OUT)
+a = A('S20')
+JP = a('He jumps!', -0.15)
 scene('S20', [
-    dict(t='sign', x=520, y=[[0, -300], [a('Burn', -0.2), 640]], s='Burn', color='red', w=300, h=120, pole=320, at=a('Burn', -0.6), until=a('He jumps', 0.6)),
-    dict(t='sign', x=1400, y=[[0, -300], [a('jump', -0.2), 640]], s='Jump', color='cobalt', w=300, h=120, pole=320, at=a('or jump', -0.6), until=a('He jumps', 0.6)),
-    CLOUDS(o=[[a('He jumps'), 0], [a('He jumps', 1.0), 1]], at=a('He jumps')),
-    ch('bo', 960, [[0, 760], [a('He jumps'), 760], [a('He jumps', 0.4), 560], [a('He jumps', 1.2), 620]], 300,
-       [[0, 'scared'], [a('He jumps'), 'shocked']], wear=BO_AVIATOR(), hat=False,
-       motion=[[0, 'shake'], [a('He jumps', 0.2), 'tumble']]),
-    tx('About 18,000 ft', 960, 140, 80, 'lemon', at=a('eighteen thousand')),
-    tx('5.5 km', 960, 240, 60, 'paper', at=a('five and a half')),
-], bg='space')
-
-a = at('S21')
+    sky(a, 'moon', day=0, v=0, m=1, n=8, sx=1690),
+    X('plane', [[0, 760], [JP, 800], [1, 1500]], [[0, 460], [JP, 460], [1, 280]], s=[[0, 250], [JP, 250], [1, 130]], kind='bomber', glow=1, ident='bomber'),
+    ch('bo', [[0, 480], [JP, 480], [a('He jumps!', 0.7), 760]], [[0, 640], [JP, 640], [a('He jumps!', 0.4), 600], [1, 860]], 280, [[0, 'scared'], [JP, 'shocked']], pose=[[0, 'hug'], [JP, 'armsUp']], motion=[[0, 'float'], [JP, 'float'], [a('He jumps!', 0.5), 'tumble']], entrance='none', sfx=[[JP, 'jump', 3]], **NICK),
+    head('Stay in the Fire... or Jump?', a('He can stay', -0.1), 'paper', until=JP - 0.005), head('He Jumps!', JP, size=108, until=a('From more', -0.05)), head('From More Than 5 km Up', a('From more', 0.1), 'paper', 76),
+], **OUT)
+a = A('S21')
+CR_, SN = a('he crashes', -0.15), a('and lands', -0.1)
 scene('S21', [
-    CLOUDS(m=[[0, 1], [a('crashes'), 1], [a('crashes', 1.2), 0]], o=[[a('crashes'), 1], [a('crashes', 1.2), 0]]),
-    gauge(1640, 230, 200, s=60, at=0),
-    tx('Full Speed', 1400, 230, 44, 'lemon', at=a('full speed')),
-    dict(t='x009_ground', x=960, y=[[0, 1500], [a('branches', -0.6), 1500], [a('branches', 0.4), 930]], w=2200, h=260, kind='snow', puff=[[a('deep snow'), 0], [a('deep snow', 1.0), 1]], at=0, ident='snow'),
-    dict(t='x009_pines', x=960, y=[[0, 1600], [a('branches', -0.6), 1600], [a('branches', 0.2), 960]], n=7, gap=280, s=110, bend=[[a('branches'), 0], [a('lands', 0.3), 1]], at=0),
-    ch('bo', 960, [[0, 620], [a('branches', -0.6), 560], [a('branches'), 620], [a('deep snow', 0.2), 930]], 280,
-       [[0, 'scared'], [a('deep snow', 0.3), 'shocked']], motion=[[0, 'tumble'], [a('deep snow', 0.2), 'still']], wear=BO_AVIATOR(), hat=False,
-       sfx=[[a('branches', 0.4), 'impact', 3]]),
-], bg='space')
-
-a = at('S22')
+    sky(a, 'moon', day=0, v=560, kind='snow', land=[[0, 0], [CR_ - 0.12, 0.1], [CR_, 1]], sx=1690, until=a('he crashes', 0.5)), place('wood', '-', day=0.05, at=CR_, sx=1690),
+    ch('bo', 960, [[0, 640], [CR_, 660], [a('he crashes', 0.5), 300], [a('the branches'), 480], [a('a pine forest'), 700], [SN, 820], [a('deep snow'), 1000], [1, 1000]], 320, [[0, 'scared'], [CR_, 'shocked'], [a('deep snow'), 'asleep']], pose=[[0, 'wide'], [a('deep snow'), 'relaxed']], motion=[[0, 'tumble'], [a('deep snow'), 'still']], entrance='none', rot=[[0, 0], [SN, 0], [a('deep snow'), -78]], sfx=[[a('the branches'), 'tick', 4], [a('a pine forest'), 'jump', 3], [a('deep snow'), 'impact', 3]], **NICK),
+    X('pines', 960, 1010, n=5, w=360, s=205, bend=[[0, 0], [a('he crashes', 0.5), 0], [a('the branches'), 0.4], [a('a pine forest', 0.3), 1], [1, 0.9]], snow=1, at=a('he crashes', 0.1), nokey=True), dict(t='x009_drift', x=960, y=1010, w=900, k=ramp(a('deep snow', -0.1), a('deep snow', 0.5)), at=a('he crashes', 0.1), nokey=True),
+    head('Full Speed!', a('at full speed', -0.2), 'paper', 96, until=CR_ - 0.005), head('Through the Branches...', a('the branches', -0.3), 'paper', until=SN - 0.005), head('...Into Deep Snow!', SN, size=84),
+], **OUT)
+a = A('S22')
+KN, BN, BT = a('He has a hurt', -0.1), a('But not a single', -0.1), a('He did lose', -0.1)
 scene('S22', [
-    dict(t='x009_ground', x=960, y=930, w=2200, h=260, kind='snow', at=0, ident='snow', nokey=True),
-    ch('bo', 620, 930, 300, [[0, 'confused'], [a('injuries'), 'thinking'], [a('No broken bones'), 'happy'], [a('lose both'), 'shocked']],
-       motion=[[0, 'still'], [a('wakes up'), 'idle']], wear=BO_AVIATOR(), hat=False),
-    ico('boot', [[a('lose both'), 600], [a('lose both', 1.2), 260]], [[a('lose both'), 900], [a('lose both', 1.2), 920]], 70, rot=[[a('lose both'), 0], [a('lose both', 1.2), -50]], at=a('lose both')),
-    ico('boot', [[a('lose both'), 650], [a('lose both', 1.2), 960]], [[a('lose both'), 900], [a('lose both', 1.2), 925]], 70, rot=[[a('lose both'), 0], [a('lose both', 1.2), 40]], at=a('lose both')),
-    tx('Twisted Knee', 1300, 330, 54, 'paper', at=a('twisted knee')),
-    tx('Some Bruises', 1300, 430, 54, 'paper', at=a('bruises')),
-    tx('Broken Bones: None', 1300, 540, 54, 'aqua', at=a('No broken bones')),
-    ico('tick', 1690, 540, 60, at=a('No broken bones', 0.4)),
-    tx('Boots: Gone', 1300, 650, 54, 'lemon', at=a('lose both', 0.4)),
-])
-
-a = at('S23')
+    place('wood', '-', day=[[0, 0.05], [a('wakes up', 0.8), 0.6]], sx=1690),
+    ch('bo', 760, [[0, 1000], [a('wakes up'), 1000], [a('wakes up', 0.7), G]], 340, [[0, 'asleep'], [a('wakes up'), 'shocked'], [KN, 'worried'], [BN, 'excited'], [BT, 'confused']], pose=[[0, None], [KN, 'hug'], [BN, 'armsUp'], [BT, 'shrug']], rot=[[0, -78], [a('wakes up'), -78], [a('wakes up', 0.7), 0]], motion=[[0, 'still'], [a('wakes up', 0.7), 'idle']], entrance='none', sfx=[[a('wakes up'), 'reveal', 3]], **NICK),
+    ico('bandage', 1260, 480, 190, at=KN, until=BN, sfx=[[KN, 'tick', 2]]), X('xray', 1260, 500, kind='leg', s=220, crack=0, at=BN + 0.005, until=BT, sfx=[[BN, 'reveal', 3]]), *[ico('boot', x, 560, 170, at=a('both of his boots', 0.2 * i), sfx=[[a('both of his boots', 0.2 * i), 'step', 3]]) for i, x in enumerate((1180, 1420))],
+    head('He Wakes Up!', a('he wakes', -0.1), size=92, until=KN - 0.005), head('A Hurt Knee, Some Bruises', KN, 'paper', until=BN - 0.005), head('Not 1 Broken Bone!', BN, size=92, until=BT - 0.005), head('He Lost Both Boots, Though', BT, 'paper'), source('RAF Museum', KN, color='ink'),
+], **OUT)
+a = A('S23')
+HD, CK = a('They thought', -0.1), a('So they checked', -0.1)
 scene('S23', [
-    dict(t='x009_ground', x=960, y=930, w=2200, h=260, kind='snow', at=0, ident='snow', nokey=True, until=a('So they checked', 0.3)),
-    ch('bo', 360, FLOOR, 300, [[0, 'worried'], [a('certificate'), 'proud']], wear=BO_AVIATOR(), hat=False, motion='idle'),
-    dict(t='x009_official', x=[[0, 2200], [a("didn't believe", -0.4), 1380], [a('So they checked', 0.4), 1380], [a('harness'), 2300]], y=FLOOR, s=110, shake=[[a("didn't believe"), 0], [a("didn't believe", 0.3), 1], [a('So they checked'), 0]], at=0),
-    dict(t='x009_official', x=[[0, 2400], [a("didn't believe", -0.2), 1600], [a('So they checked', 0.4), 1600], [a('harness'), 2500]], y=FLOOR, s=110, shake=[[a("didn't believe"), 0], [a("didn't believe", 0.3), 1], [a('So they checked'), 0]], at=0),
-    tx('"Where Is Your Parachute?"', 1480, 300, 50, 'paper', at=a('hidden a parachute', -0.6), until=a('So they checked', 0.2)),
-    ico('harness', 900, 560, 110, at=a('harness', -0.3)),
-    tx('Harness', 900, 700, 40, 'paper', at=a('harness')),
-    ico('pack', 1180, 560, 110, at=a('burnt remains', -0.3)),
-    tx('Burnt Parachute,\nRipcord Packed', 1180, 720, 40, 'paper', at=a('ripcord', -0.4)),
-    ico('magnifier', [[a('So they checked'), 700], [a('harness'), 900], [a('burnt remains'), 1180]], [[a('So they checked'), 480], [a('harness'), 540], [a('burnt remains'), 540]], 110, at=a('So they checked')),
-    dict(t='paper', x=[[a('signed', -0.6), 2300], [a('certificate'), 1600]], y=520, w=380, h=480, title='Certificate', lines=5, doodle=True, at=a('signed', -0.6), sfx=[[a('certificate'), 'reveal', 2]]),
-    tx('Story Confirmed', 1600, 830, 48, 'lemon', at=a('confirmed his story'), enter='stamp'),
-])
+    place('wood', '-', day=0.8, sx=1690),
+    ch('bo', 420, G, 320, [[0, 'worried'], [HD, 'confused'], [CK, 'thinking'], [a('And there it was'), 'proud']], pose=[[0, 'armsUp'], [HD, 'shrug'], [CK, None], [a('And there it was'), 'hips']], entrance='none', **NICK),
+    *[X('official', x, 965, s=150, shake=[[0, 0], [a("they didn't believe"), 1], [CK, 1], [CK + 0.03, 0]], at=a('When the Germans', 0.15 * i)) for i, x in enumerate((820, 1040))],
+    ico('pack', 1480, 640, 220, at=a('And there it was', -0.1), sfx=[[a('And there it was'), 'reveal', 3]]), dict(t='x009_flames', x=1480, y=690, s=90, k=0.5, at=a('burnt', -0.1), until=a('burnt', 1.0)),
+    head('"We Don\'t Believe You!"', a("they didn't believe", -0.2), 'paper', 80, until=HD - 0.005), head('Did He Hide His Parachute?', HD, 'paper', until=CK - 0.005), head('They Checked the Wreck...', CK, 'paper', until=a('And there it was', -0.1)), head('Burnt, and Never Opened!', a('And there it was'), size=80), source('RAF Museum', HD, color='ink'),
+], **OUT)
 
-a = at('S24')
+# ================================================================ 4. The Glass Roof and the Jungle
+a = A('S24')
+FA, NO = a('In 1943', -0.1), a('And he had no', -0.1)
 scene('S24', [
-    dict(t='x009_map', kind='france', x=1240, y=560, w=640, h=640, draw=[[a('Saint-Nazaire', -0.8), 0], [a('Saint-Nazaire', 0.6), 1]], fill=[[a('Saint-Nazaire'), 0], [a('Saint-Nazaire', 1.2), 1]],
-         pin=[-2.2, 47.27], pinAt=a('Saint-Nazaire', 0.7), at=a('His bomber', -0.4)),
-    tx('Saint-Nazaire, France', 1240, 925, 44, 'paper', at=a('Saint-Nazaire', 0.6)),
-    tx('January 1943', 960, 110, 64, 'lemon', at=0),
-    ch('reggie', 420, FLOOR, 340, [[0, 'happy'], [a('stranger'), 'amazed'], [a('was hit'), 'worried'], [a('no parachute'), 'scared']], wear=REGGIE_CAP(), hat=False, at=a('Fourteen months', 0.3)),
-    name_tag('Alan Magee', 420, 960, at=a('Alan Magee')),
-    dict(t='x009_plane', kind='bomber', x=[[a('His bomber', -0.4), 700], [a('was hit', 0.4), 1240]], y=230, s=50, split=[[a('was hit'), 0], [a('was hit', 1), 0.5]],
-         glow=[[a('was hit'), 0], [a('was hit', 0.4), 1]], at=a('His bomber', -0.4), sfx=[[a('was hit'), 'impact', 2]]),
-    tx('About 22,000 ft\nNo Parachute', 420, 300, 50, 'paper', at=a('twenty two thousand')),
-])
-
-a = at('S25')
+    sky(a, 'sun', v=420, m=[[0, 0.2], [FA, 0.2], [a('he fell', 0.4), 1]], n=11),
+    X('plane', [[0, 300], [1, 1700]], [[0, 360], [1, 300]], s=130, kind='bomber', at=0.0, ident='bomber'),
+    ch('reggie', 960, [[0, 560], [a('he fell'), 560], [1, 740]], 340, [[0, 'happy'], [a('he fell'), 'scared'], [NO, 'shocked']], pose=[[0, 'wave'], [a('he fell'), 'wide']], at=a('Alan Magee', -0.3), motion=[[0, 'float'], [a('he fell'), 'tumble']], entrance='float', **ALAN), dict(tag('Alan Magee', 960, a('Alan Magee'), 640), until=a('he fell', -0.2)),
+    ico('pack', 1440, 560, 150, at=NO), dict(t='strike', x=1440, y=560, s=190, at=a('no parachute', 0.3), sfx=[[a('no parachute', 0.3), 'tick', 3]]),
+    head('Number 2: Alan', a('Number two', -0.1), 'paper', 84, until=FA - 0.005), head('Falling Over France, 1943', FA, 'paper', until=NO - 0.005), head('No Parachute, Either!', NO, 'flamingo', 84),
+], **OUT)
+a = A('S25')
+SX_, GL, SL = a('There was a railway', -0.1), a('He crashed right', -0.1), a('And the glass broke', -0.1)
 scene('S25', [
-    dict(t='x009_station', x=960, y=560, crack=[[a('crashed'), 0], [a('shattered', 0.6), 1]], at=0),
-    ch('reggie', 960, [[0, -340], [a('crashed', -0.6), -340], [a('crashed', 0.3), 330], [a('slowed him down'), 700]], 230,
-       [[0, 'scared'], [a('slowed'), 'shocked']], motion='tumble', wear=REGGIE_CAP(), hat=False, entrance='none', ident='reggie_fall',
-       opacity=[[a('slowed him down'), 1], [a('slowed him down', 0.5), 0]], sfx=[[a('crashed', 0.3), 'impact', 3]]),
-    gauge(1680, 230, [[0, 200], [a('shattered'), 200], [a('shattered', 0.6), 150], [a('slowed'), 150], [a('slowed', 0.8), 110]], s=60),
-    tx('Glass Roof', 960, 110, 64, 'lemon', at=a('glass roof', -0.1)),
-    tx("Didn't Land in a Forest", 960, 110, 56, 'paper', at=0, until=a('glass roof', -0.3)),
-])
-
-a = at('S26')
+    place('gare', 'clock', 'train', cx=960, crack=[[0, 0], [a('its glass roof', -0.2), 0], [min(1, a('its glass roof', 1.8)), 1]]),
+    ch('reggie', 960, [[0, -260], [GL, -260], [a('its glass roof', -0.2), 420], [a('slowed him down', -0.4), 700], [a('slowed him down', 0.1), G]], 320, [[0, 'scared'], [a('its glass roof'), 'shocked'], [a('slowed him down'), 'worried']], pose='wide', motion=[[0, 'tumble'], [a('slowed him down', -0.2), 'idle']], entrance='none', at=GL, sfx=[[a('its glass roof', -0.2), 'impact', 4]], **ALAN),
+    head('No Forest. No Snow.', a('There was no forest', -0.1), 'paper', 80, until=SX_ - 0.005), head('A Railway Station!', SX_, 'paper', 88, until=GL - 0.005), head('Through the Glass Roof!', a('its glass roof', 0.3), 'paper', 80, until=SL - 0.005), head('The Glass Slowed Him Down', SL, 'paper'),
+], **OUT)
+a = A('S26')
+LV = a('But he lived', -0.1)
 scene('S26', [
-    ch('reggie', 540, FLOOR, 340, [[0, 'sad'], [a('But he survived'), 'happy'], [a('eighty four'), 'proud']], wear=REGGIE_CAP(), hat=False, at=0, entrance='peek'),
-    ico('sling', 560, 800, 55, at=a('nearly severed')),
-    ico('bandage', 470, 620, 60, at=a('broken bones')),
-    tx('Very Badly Hurt', 1260, 260, 58, 'paper', at=a('very badly hurt')),
-    dict(t='chips', x=1300, y=500, items=['1943: The Fall', '1945: Free Again', 'Lived to 84'], vertical=True, gap=110, size=48,
-         on=[[a('survived the war', -0.3), 0], [a('survived the war', 0.3), 2], [a('eighty four', -0.2), 2], [a('eighty four', 0.4), 3]], at=a('survived', -0.4)),
-])
-
-a = at('S27')
+    place('clinic', 'window', 'bed', 'plant', wx=380, dx=1150),
+    ch('reggie', [[0, 700], [LV, 700], [a('he went on', 0.6), 560]], G, 320, [[0, 'worried'], [LV, 'happy'], [a('he went on'), 'proud']], pose=[[0, 'hug'], [LV, 'armsUp'], [a('eighty-four'), 'wave']], entrance='none', **ALAN),
+    ico('bandage', 960, 420, 170, at=a('very badly hurt', -0.1), until=LV), ico('heartframe', 1500, 420, 170, at=a('he went on')),
+    head('Very Badly Hurt', a('very badly hurt', -0.3), 'paper', 84, until=LV - 0.005), head('But He Lived!', LV, 'paper', 100, until=a('And he went', -0.1)), head('Until He Was 84!', a('And he went'), size=92),
+], **OUT)
+a = A('S27')
+CE, LG = a('On Christmas Eve', -0.1), a('And then, lightning', -0.1)
 scene('S27', [
-    dict(t='x009_map', kind='peru', x=1180, y=560, w=520, h=700, draw=[[a('Peruvian', -0.5), 0], [a('rainforest', 0.3), 1]], forest=[[a('rainforest'), 0], [a('rainforest', 1.5), 1]],
-         pin=[-74.9, -9.4], pinAt=a('broke apart', 0.4), at=a('Christmas Eve')),
-    tx('Christmas Eve 1971', 440, 160, 60, 'lemon', at=a('Christmas Eve')),
-    tx('Peru', 1520, 900, 50, 'paper', at=a('Peruvian')),
-    dict(t='x009_plane', kind='jet', x=[[a('flying over', -0.2), 800], [a('broke apart', 0.6), 1240]], y=290, s=45, split=[[a('broke apart'), 0], [a('broke apart', 1), 1]],
-         glow=[[a('lightning'), 0], [a('lightning', 0.3), 1], [a('Kiki'), 0]], at=a('flying over', -0.2), until=a('Kiki', 0.6)),
-    ico('lightning', 1100, 170, 110, at=a('lightning'), until=a('broke apart', 1.2), sfx=[[a('lightning'), 'zap', 3]]),
-    ch('kiki', 420, FLOOR, 300, [[0, 'happy'], [a('lightning'), 'scared'], [a('Kiki'), 'neutral']], wear=KIKI_SPECS(), hat=False, at=a('seventeen', -0.4)),
-    tx('Age 17', 440, 250, 44, 'paper', at=a('seventeen')),
-    name_tag('Juliane Koepcke', 420, 960, at=a('Juliane')),
-])
-
-a = at('S28')
-SX = 960
+    sky(a, '-', day=[[0, 0.95], [LG, 0.9], [a('lightning', 0.4), 0.5]], kind='jungle', land=0.5, v=0, n=9),
+    X('plane', [[0, 380], [1, 800]], [[0, 600], [1, 580]], s=170, split=ramp(a('hit the plane', 0.2), 1), glow=ramp(a('hit the plane'), a('hit the plane', 0.3)), at=0.0, ident='jet'),
+    ico('lightning', 800, 360, 170, at=a('lightning', 0.2), sfx=[[a('lightning', 0.2), 'zap', 4]]),
+    ch('kiki', 1580, 900, 330, [[0, 'happy'], [LG, 'shocked']], pose=[[0, 'wave'], [CE, None], [LG, 'hug']], motion='float', at=a('only seventeen', -0.3), entrance='float', **JULI), tag('Juliane Koepcke', 1580, a('Juliane'), 960),
+    head('Number 3: Only 17 Years Old', a('Number three', -0.1), 'paper', until=CE - 0.005), head('Christmas Eve, 1971', CE, 'paper', 80, until=LG - 0.005), head('Lightning!', LG, size=108),
+], **OUT)
+a = A('S28')
+SPN, CAT = a('It spun', -0.1), a('And then, the thick', -0.1)
 scene('S28', [
-    CLOUDS(v=600, m=[[0, 1], [a('canopy'), 1], [a('caught her'), 0]], o=[[a('canopy'), 1], [a('caught her'), 0]]),
-    dict(t='x009_canopy', x=960, y=[[0, 1500], [a('canopy', -0.8), 1500], [a('caught her'), 860]], sink=[[a('caught her'), 0], [a('caught her', 0.8), 1]], at=0),
-    ch('kiki', SX, [[0, -80], [a('fell'), 680], [a('canopy'), 720], [a('caught her', 0.3), 940]], 200, [[0, 'scared'], [a('maple seed'), 'amazed'], [a('caught her', 0.4), 'shocked']],
-       motion='float', wear=KIKI_SPECS(), hat=False, entrance='none', ident='kiki_fall'),
-    dict(t='x009_seats', x=SX, y=[[0, -100], [a('fell'), 660], [a('canopy'), 700], [a('caught her', 0.3), 920]], s=110, ident='seats', rot=[[0, -10], [a('spun'), 10], [a('maple seed'), -10], [a('experts'), 10], [a('canopy'), -6], [a('caught her'), 0]], at=0),
-    dict(t='x009_seed', x=1500, y=[[a('maple seed', -0.4), -100], [a('slowed', 0.5), 700]], s=110, at=a('maple seed', -0.4), until=a('canopy', 0.5)),
-    tx('About 3,000 m', 480, 200, 60, 'lemon', at=a('three thousand')),
-    tx('Spins Like a Maple Seed', 1500, 120, 46, 'paper', at=a('maple seed'), until=a('canopy', 0.5)),
-], bg='space')
-
-a = at('S29')
+    sky(a, '-', day=[[0, 0.5], [SPN, 0.9]], kind='jungle', land=[[0, 0.12], [CAT, 0.25], [a('the thick roof', 0.5), 1]], v=420, m=[[0, 1], [CAT, 1], [1, 0.15]], n=11),
+    X('seats', 860, [[0, 560], [CAT, 560], [1, 640]], s=170, rot=[[0, 0], [SPN, 14], [CAT, 734], [1, 720]], at=0, ident='seats', sfx=[[SPN, 'fast', 3]]), ch('kiki', 860, [[0, 650], [CAT, 650], [1, 730]], 250, [[0, 'scared'], [SPN, 'shocked'], [CAT, 'worried']], pose='hug', motion='still', rot=[[0, 0], [SPN, 14], [CAT, 734], [1, 720]], entrance='none', **JULI),
+    X('seed', 1500, [[SPN, 260], [CAT, 640]], s=230, rot=[[SPN, 0], [CAT, 720]], at=a('like the seed', -0.2), until=CAT),
+    head('Still Strapped to Her Seat!', a('still strapped', -0.2), 'paper', until=SPN - 0.005), head('Like the Seed of a Maple Tree', SPN, 'paper', until=CAT - 0.005), head('Caught by the Jungle!', CAT, size=84),
+], **OUT)
+a = A('S29')
+AL = a('And she was all alone', -0.1)
 scene('S29', [
-    dict(t='x009_canopy', x=960, y=[[0, 860], [a('alone', -0.2), 860], [a('alone', 1.0), 760]], sink=1, at=0, nokey=True),
-    dict(t='rect', x=960, y=1100, w=1920, h=400, fill='#1B8A55', at=0, nokey=True),
-    ch('kiki', 960, [[0, 900], [a('alone', 1.0), 760]], [[0, 300], [a('alone', -0.2), 300], [a('alone', 1.0), 140]], [[0, 'confused'], [a('glasses'), 'worried'], [a('alone'), 'sad']], ident='kiki_fall',
-       wear=[specs('kiki') | dict(o=[[a('glasses'), 1], [a('glasses', 0.8), 0]], drop=[[a('glasses'), 0], [a('glasses', 0.8), 160]])], hat=False, motion='idle'),
-    dict(t='x009_seats', x=960, y=[[0, 920], [0.12, 1150]], s=110, ident='seats', opacity=[[0, 1], [0.12, 0]], nokey=True),
-    ico('bandage', 900, 760, 50, at=a('collarbone'), until=a('alone', -0.2)),
-    ico('bandage', 1050, 800, 50, at=a('cut on her arm'), until=a('alone', -0.2)),
-    tx('Broken Collarbone', 1480, 300, 46, 'paper', at=a('collarbone'), until=a('alone', -0.2)),
-    tx('Deep Cut', 1480, 380, 46, 'paper', at=a('cut on her arm'), until=a('alone', -0.2)),
-    tx('Concussion', 1480, 460, 46, 'paper', at=a('concussion'), until=a('alone', -0.2)),
-    tx('Alone', 960, 260, 90, 'lemon', at=a('alone')),
-])
-
-a = at('S30')
+    place('jungle', '-'),
+    ch('kiki', 860, [[0, 1000], [a('She woke up'), 1000], [a('on the ground'), G]], 340, [[0, 'asleep'], [a('She woke up'), 'confused'], [a('She had a broken'), 'worried'], [AL, 'scared']], pose=[[0, None], [a('She had a broken'), 'hug'], [AL, 'shrug']], rot=[[0, 80], [a('She woke up'), 80], [a('on the ground'), 0]], motion=[[0, 'still'], [a('on the ground', 0.2), 'idle']], entrance='none', wear=[specs('kiki', o=[[0, 1], [a("she'd lost"), 1], [a("lost her glasses", 0.5), 0]], drop=[[0, 0], [a("she'd lost"), 0], [a("lost her glasses", 0.5), 190]])]),
+    ico('bandage', 1300, 470, 180, at=a('a broken bone', -0.1), until=AL, sfx=[[a('a broken bone'), 'tick', 2]]),
+    head('She Woke Up!', a('She woke up', -0.1), 'paper', 92, until=a('She had', -0.1)), head('A Broken Bone, No Glasses', a('She had'), 'paper', until=AL - 0.005), head('All Alone in a Huge Forest', AL),
+], **OUT)
+a = A('S30')
+FW, EL = a('follow the water', -0.2), a('And after eleven', -0.1)
 scene('S30', [
-    dict(t='x009_river', x=1080, y=560, f1=[[a('a creek'), 0], [a('a creek', 0.7), 1]], f2=[[a('a stream'), 0], [a('a stream', 0.7), 1]], f3=[[a('then a river', 0.4), 0], [a('then a river', 1.3), 1]],
-         walk=[[a('a creek'), 0], [a('forest workers'), 1]], hut=[[a('camp'), 0], [a('camp', 0.6), 1]], at=a('one rule', -0.3), scale=0.82),
-    ch('kiki', 220, FLOOR, 280, [[0, 'thinking'], [a('one rule'), 'happy'], [a('safety'), 'excited']], pose=[[0, 'chin'], [a('one rule'), None], [a('follow it downstream'), 'point'], [a('So she followed'), None]], hat=False),
-    tx('Her Parents: Biologists', 300, 300, 40, 'paper', at=a('both biologists', -0.2), until=a('find moving water', -0.3)),
-    ico('magnifier', 300, 400, 60, at=a('both biologists'), until=a('find moving water', -0.3)),
-    dict(t='sign', x=260, y=520, s='Lost? Follow Water\nDownstream', color='cobalt', w=420, h=150, size=36, pole=0, at=a('find moving water', -0.2)),
-    tx('Creek', 640, 270, 40, 'aqua', at=a('a creek')),
-    tx('Stream', 980, 430, 40, 'aqua', at=a('a stream')),
-    tx('River', 1420, 560, 40, 'aqua', at=a('then a river', 0.4)),
-    tx('Day', 1660, 100, 44, 'paper', at=a('Eleven days', -0.2)),
-    dict(t='counter', **{'from': 1}, to=11, x=1780, y=100, size=70, at=a('Eleven days', -0.2), secs=1.6, color='lemon'),
-    tx('Forest Workers', 1520, 860, 44, 'lemon', at=a('forest workers')),
-])
-
-a = at('S31')
+    place('jungle', 'river'),
+    ch('kiki', [[0, 700], [FW, 700], [a('Because sooner'), 960], [EL, 1040]], G, 330, [[0, 'thinking'], [FW, 'excited'], [EL, 'amazed'], [a('it did'), 'love']], pose=[[0, 'chin'], [FW, 'point'], [EL, 'armsUp']], entrance='none', sfx=[[FW, 'reveal', 3]]),
+    X('hutlight', 1500, 846, at=EL, sfx=[[EL, 'appear', 3]]), ch('bo', 1620, 900, 260, [[0, 'shocked'], [a('it did'), 'happy']], pose=[[0, 'wave']], at=EL + 0.02),
+    head('1 Simple Rule', a('one simple rule', -0.2), 'paper', 88, until=FW - 0.005), head('Follow the Water!', FW, size=96, until=a('Because sooner', -0.1)), head('Water Leads You to People', a('Because sooner'), 'paper', until=EL - 0.005), head('11 Days Later: Safe!', EL, size=84),
+], **OUT)
+a = A('S31')
+SLD = a('And that piece', -0.1)
 scene('S31', [
-    ch('kiki', 820, FLOOR, 320, [[0, 'sad'], [a('Juliane grew up'), 'neutral'], [a('bats'), 'happy']], hat=False,
-       wear=[specs('kiki'), wear('coat', 'body', scale=0.75, dy=34, o=[[a('biologist', -0.4), 0], [a('biologist', 0.4), 1]])], motion='idle'),
-    ico('heartframe', 1120, 620, 110, at=0, until=a('Juliane grew up', 0.2)),
-    tx('Biologist', 1260, 380, 60, 'aqua', at=a('biologist')),
-    ico('bat', [[a('biologist', 0.2), 2100], [1, 1250]], [[a('biologist', 0.2), 300], [1, 500]], 150, at=a('bats', -0.4)),
-])
-
-a = at('S32')
-TUBE = [[0, 640], [a('at an angle', -0.4), 640], [a('at an angle', 2.0), 1240]]
-TUBEY = [[0, 470], [a('at an angle', -0.4), 470], [a('at an angle', 2.0), 640]]
+    place('wood', '-', day=1, slope=1, sx=1690),
+    X('tube', [[0, 420], [SLD, 420], [1, 1290]], [[0, 690], [SLD, 690], [1, 864]], s=170, rot=[[0, 4], [1, 12]], at=0.0, ident='tube', sfx=[[SLD, 'move', 4]]),
+    ch('stella', [[0, 420], [SLD, 420], [1, 1290]], [[0, 770], [SLD, 770], [1, 944]], 250, [[0, 'worried'], [a('trapped inside'), 'scared'], [SLD, 'shocked']], pose=[[0, None], [SLD, 'armsUp']], rot=[[0, 4], [1, 12]], motion='idle', entrance='none', **VESNA), dict(tag('Vesna Vulović', 420, a('Vesna'), 1000), until=SLD),
+    X('trolley', [[0, 590], [SLD, 590], [1, 1460]], [[0, 740], [SLD, 740], [1, 934]], s=100, rot=[[0, 4], [1, 12]], at=a('trapped inside', -0.1)),
+    head('Number 4: Vesna', a('And number four', -0.1), 'paper', 88, until=a('She was trapped', -0.1)), head('Trapped Inside a Piece', a('She was trapped'), 'paper', until=SLD - 0.005), head('It Slid Down a Snowy Mountain!', SLD),
+], **OUT)
+a = A('S32')
+NP2, HM = a('Nobody could', -0.1), a('It hardly matters', -0.1)
 scene('S32', [
-    dict(t='x009_ground', x=960, y=760, w=2600, h=600, kind='snow', tilt=12, at=0),
-    dict(t='x009_pines', x=1500, y=760, n=3, gap=200, s=60, at=0),
-    dict(t='x009_pines', x=300, y=560, n=2, gap=200, s=60, at=0),
-    dict(t='x009_tube', x=TUBE, y=TUBEY, s=100, rot=15, at=0),
-    ch('stella', [[k, v - 40] for k, v in TUBE], [[k, v + 100] for k, v in TUBEY], 170, [[0, 'scared'], [a('snowy'), 'shocked']], wear=STELLA_CAP(), hat=False, rot=15, entrance='none',
-       at=0),
-    dict(t='x009_trolley', x=[[k, v + 60] for k, v in TUBE], y=[[k, v + 120] for k, v in TUBEY], s=80, rot=15, at=a('catering trolley', -0.3), enter='fade'),
-    name_tag('Vesna Vulović', 640, 140, at=a('Vesna')),
-    tx('Pinned by a Trolley', 1300, 140, 50, 'paper', at=a('catering trolley')),
-    tx('Snowy, Wooded Slope', 1300, 230, 50, 'aqua', at=a('wooded')),
-], bg='grid')
-
-a = at('S33')
-XR = lambda k, x, w: dict(t='x009_xray', kind=k, x=x, y=300, s=90, crack=[[a(w, 0.2), 0], [a(w, 0.9), 1]], at=a(w, -0.3))
+    sky(a, 'sun', kind='snow', land=0.5, v=0, n=8, sx=1690),
+    X('plane', 430, [[0, 330], [a('much lower', -0.2), 330], [a('much lower', 0.7), 560]], s=120, at=0.0), small('Higher?', 930, 330, a('some reporters say'), 52), small('Lower?', 930, 560, a('much lower', 0.3), 52),
+    ch('tess', 1200, 940, 320, [[0, 'confused'], [NP2, 'neutral'], [HM, 'excited']], pose=[[0, 'chin'], [NP2, 'shrug'], [HM, 'armsUp']], at=a(0.1)),
+    gauge([[a('Even from there', -0.2), 0], [a('almost full speed', 0.5), 190]], a, y=660, at=a('Even from there', -0.2), sfx=[[a('Even from there'), 'rise', 2]]),
+    head('Was She Really That High?', a('some reporters', -0.1), 'paper', until=NP2 - 0.005), head('Nobody Could Prove It', NP2, 'paper', until=HM - 0.005), head('It Hardly Matters!', HM, size=88, until=a('Even from there', -0.1)), head('Almost Full Speed Anyway', a('Even from there'), 'paper'), source('Radio Prague International (2009)', NP2, color='ink'),
+], **OUT)
+a = A('S33')
+NH, GW = a('Nobody hit', -0.1), a('Every time', -0.1)
+C4 = [('Trees and snow', 'pine', 'Trees and Snow', 'bo', NICK), ('A glass roof', 'glass', 'A Glass Roof', 'reggie', ALAN), ('A thick jungle', 'leaf', 'A Thick Jungle', 'kiki', JULI), ('And a snowy slope', 'slope', 'A Snowy Slope', 'stella', VESNA)]
 scene('S33', [
-    XR('skull', 420, 'fractured skull'), XR('leg', 780, 'two broken legs'), XR('spine', 1140, 'three broken vertebrae'), XR('pelvis', 1500, 'broken pelvis'),
-    tx('Skull', 420, 430, 38, 'paper', at=a('fractured skull')), tx('2 Legs', 780, 430, 38, 'paper', at=a('two broken legs')),
-    tx('3 Vertebrae', 1140, 430, 38, 'paper', at=a('three broken vertebrae')), tx('Pelvis', 1500, 430, 38, 'paper', at=a('broken pelvis')),
-    ico('wheelchair', 680, 800, 120, at=a('paralysed'), until=a('walked again', 0.6)),
-    ch('stella', [[0, 960], [a('walked again'), 960], [a('walked again', 2.2), 1300]], FLOOR, 300, [[0, 'sad'], [a('recovered'), 'happy'], [a('walked again'), 'excited']],
-       wear=STELLA_CAP(), hat=False, motion=[[0, 'idle'], [a('walked again'), 'walk'], [a('walked again', 2.2), 'idle']]),
-    tx('Walked Again', 1300, 600, 60, 'lemon', at=a('walked again', 0.3)),
-])
+    sky(a, '-', v=60, n=9),
+    *[X('card', 330 + 420 * i, 470, k=k, s=170, give=[[0, 0], [GW, 0], [a('or gave way', 0.3), 1]], at=a(p, -0.1), sfx=[[a(p), ['appear', 'reveal', 'tick', 'jump'][i], 3]]) for i, (p, k, s, w, kk) in enumerate(C4)], *[small(s, 330 + 420 * i, 660, a(p), 44) for i, (p, k, s, w, kk) in enumerate(C4)],
+    *[ch(w, 330 + 420 * i, 990, 250, [[0, 'happy'], [NH, 'thinking'], [GW, 'excited']], at=a(p, 0.1), motion='float', entrance='float', **kk) for i, (p, k, s, w, kk) in enumerate(C4)],
+    head('Did You Spot the Clue?', a('did you spot', -0.2), 'paper', 80, until=NH - 0.005), head('Nobody Hit Hard, Flat Ground!', NH, 'paper', until=GW - 0.005), head('Something Always Gave Way!', GW, size=80),
+], **OUT)
 
-a = at('S34')
+# ================================================================ 5. It's the Stop, Not the Fall
+a = A('S34')
+ND, RT = a("It's the sudden", -0.1), a("And it's exactly", -0.1)
 scene('S34', [
-    ch('tess', 260, FLOOR, 320, [[0, 'thinking'], [a('Guinness still'), 'happy']], wear=TESS(), pose=[[0, 'chin'], [a('Guinness still'), 'point']], at=a('fact check', -0.4)),
-    ico('magnifier', 430, 600, 90, at=a('fact check')),
-    stamp('Fact Check', 960, 140, at=a('fact check'), color='lemon', size=90),
-    dict(t='bar', x=620, y=330, w=1100, h=44, f=1, label='Official: 10,160 m', color='flamingo', at=a('In 2009', -0.3)),
-    dict(t='bar', x=620, y=470, w=1100, h=44, f=[[a('eight hundred'), 0], [a('eight hundred', 0.6), 0.08]], label='2009 Claim: About 800 m', color='aqua', at=a('In 2009')),
-    tx('Shot Down Lower?', 1500, 560, 42, 'aqua', at=a('shot down')),
-    tx('Czech Aviation Authority:\n"Conspiracy Theory"', 1180, 640, 42, 'paper', at=a('conspiracy theory', -0.6)),
-    tx('Evidence: Only Circumstantial', 1180, 770, 42, 'paper', at=a('circumstantial', -0.3)),
-    tx('Vesna: No Memory of the Fall', 1180, 850, 42, 'paper', at=a('no memory', -0.3)),
-    ico('ribbon', 1720, 760, 110, at=a('Guinness still')),
-    tx('Record Still Listed', 1720, 900, 42, 'lemon', at=a('still lists')),
-])
-
-a = at('S35')
+    sky(a, 'sun', kind='fields', land=[[0, 0.3], [ND, 0.4], [a('at the end', 0.2), 1], [1, 1]], v=420, m=[[0, 1], [a('at the end'), 1], [a('at the end', 0.2), 0]], n=10),
+    ch('ollie', 960, [[0, 640], [ND, 660], [a('at the end', 0.2), 940], [1, 940]], 330, [[0, 'happy'], [ND, 'shocked'], [RT, 'thinking']], pose=[[0, 'wave'], [ND, 'armsUp'], [RT, 'chin']], motion=[[0, 'float'], [ND, 'tumble'], [a('at the end', 0.2), 'idle']], entrance='none', sfx=[[a('at the end', 0.2), 'impact', 4]]),
+    head("It's Not the Fall...", a("It's not the fall", -0.1), 'paper', 84, until=ND - 0.005), head("...It's the Sudden Stop!", ND, size=84, until=RT - 0.005), head('Exactly Right!', RT, 'lemon', 92),
+], **OUT)
+a = A('S35')
+WH = a('What hurts', -0.1)
 scene('S35', [
-    dict(t='x009_curve', x=960, y=540, w=1080, h=480, kind='curve', xlabel='Distance Fallen', draw=[[0, 0], [a('plenty', 0.6), 1]], ident='curve',
-         marks=[dict(f=0.45, label='450 m: Nearly Full Speed', at=a('Even eight'), dy=-50)], vline=dict(f=0.8, label='800 m', at=a('eight hundred', 0.2))),
-    tx('Either Way: Full Speed', 960, 110, 72, 'lemon', at=a('Either way')),
-    ch('stella', 1700, FLOOR, 260, [[0, 'thinking'], [a('and lived'), 'happy']], wear=STELLA_CAP(), hat=False, at=a('and lived', -1.0)),
-])
-
-a = at('S36')
-PAN = [(480, 330), (1440, 330), (480, 765), (1440, 765)]
-def panel(i, w_):
-    x, y = PAN[i]
-    return dict(t='rect', x=x, y=y, w=760, h=330, rx=30, fill='grid', stroke='paper', sw=3, at=a('side by side', -0.3 + 0.2 * i), until=a('secret', -0.2))
-def spring_at(i):
-    x, y = PAN[i]
-    return dict(t='x009_spring', x=[[a('gave way'), x + 250], [a('secret', -0.2), 960]], y=[[a('gave way'), y + 150], [a('secret', -0.2), 820]], s=[[a('gave way'), 40]],
-                scale=[[a('gave way'), 0.45], [a('secret', -0.2), 1.0]], squash=[[a('gave way'), 0], [a('gave way', 0.5), 0.6], [a('gave way', 1.0), 0.1]], at=a('gave way', -0.1 + 0.15 * i),
-                **({'until': a('secret', -0.1)} if i else {}))
+    sky(a, 'sun', kind='fields', land=[[0, 0.3], [WH, 0.45], [a('not moving', -0.1), 0.6], [a('not moving', 0.2), 1], [1, 1]], v=300, m=[[0, 0.6], [WH, 2], [a('not moving'), 2], [a('not moving', 0.2), 0]], n=11),
+    *[ch(w, x, [[0, 660 + d], [WH, 660 + d], [a('not moving', 0.2), 950]], 280, [[0, 'happy'], [a('Skydivers'), 'excited'], [WH, 'shocked']], pose=[[0, 'wide'], [a('Skydivers'), 'armsUp'], [WH, 'wide'], [a('not moving', 0.2), 'hug']], motion=[[0, 'float'], [a('not moving', 0.2), 'still']], entrance='none', at=a(0.02), rot=[[0, -10 + d / 6], [WH, 10], [a('not moving', 0.2), 0]]) for w, x, d in (('bo', 420, 0), ('tess', 800, 60), ('kiki', 1180, 20))],
+    gauge([[0, 200], [a('not moving', -0.1), 200], [a('not moving', 0.2), 0]], a, y=660, sfx=[[a('not moving', 0.1), 'impact', 4]]),
+    head("Falling Doesn't Hurt", a('Falling', -0.1), 'paper', 80, until=a('Skydivers', -0.1)), head('Some Do It for Fun!', a('Skydivers'), 'paper', 80, until=WH - 0.005), head('Very Fast... to Nothing', WH, size=84),
+], **OUT)
+a = A('S36')
+HM_ = a('How much room', -0.1)
 scene('S36', [
-    panel(0, 'Pine trees'), dict(t='x009_pines', x=440, y=480, n=3, gap=150, s=50, at=a('Pine trees', -0.3), until=a('secret', -0.2)),
-    dict(t='x009_ground', x=480, y=480, w=700, h=40, at=a('deep snow', -0.3), until=a('secret', -0.2)),
-    panel(1, 'glass roof'), dict(t='x009_station', x=1440, y=380, scale=0.5, crack=[[a('glass roof'), 0], [a('glass roof', 0.8), 1]], at=a('glass roof', -0.3), until=a('secret', -0.2)),
-    panel(2, 'canopy'), dict(t='x009_canopy', x=480, y=840, w=740, n=5, scale=0.55, base=False, at=a('canopy', -0.3), until=a('secret', -0.2)),
-    panel(3, 'wooded slope'), dict(t='x009_ground', x=1440, y=830, w=700, h=120, tilt=12, at=a('wooded slope', -0.3), until=a('secret', -0.2)),
-    tx('Nobody Stopped on Hard Ground in an Instant', 960, 545, 46, 'lemon', at=a('Nobody stopped'), until=a('secret', -0.2)),
-    spring_at(0), spring_at(1), spring_at(2), spring_at(3),
-    tx('The Secret', 960, 330, 110, 'lemon', at=a('secret'), enter='stamp', sfx=[[a('secret'), 'reveal', 3]]),
-    tx('Something Gave Way', 960, 470, 60, 'paper', at=a('secret', 0.4)),
-])
-
-# =====================================================================================================
-# 4. It's Not the Fall, It's the Stop
-# =====================================================================================================
-a = at('S37')
+    place('test', 'ruler', rx=1800),
+    ch('stella', 480, G, 360, [[0, 'happy'], [HM_, 'thinking']], pose=[[0, None], [HM_, 'point']], at=a(0.1)),
+    X('spring', 1180, 880, s=230, squash=[[0, 0], [HM_, 0], [a('to stop', -0.1), 0.9], [a('to stop', 0.5), 0.15], [1, 0.3]], at=a('the big question', 0.2), sfx=[[HM_, 'stretch', 3]]), dict(t='arrow', x=1480, y=[[HM_, 420], [1, 470]], dx=0, dy=[[HM_, 60], [a('to stop'), 380]], color='lemon', w=24, at=HM_),
+    head('The Big Question', a('the big question', -0.2), 'paper', 84, until=HM_ - 0.005), head('How Much Room to Stop?', HM_, size=84),
+], **OUT)
+a = A('S37')
+O1, O2, ST, BB = a('One lands on stone', -0.1), a('And one lands', -0.1), a('The stone stops', -0.1), a('But the pillow', -0.1)
+XA, XB = 620, 1300
 scene('S37', [
-    ch('tess', 360, FLOOR, 330, [[0, 'happy'], [a('sudden stop'), 'excited'], [a('exactly right'), 'proud']], wear=TESS(), pose=[[0, None], [a('old joke'), 'point'], [a('exactly right'), None]]),
-    dict(t='sign', x=760, y=820, s="It's Not the Fall\nThat Kills You...", color='grape', w=520, h=170, size=40, pole=260, at=a('not the fall', -0.3)),
-    tx("...It's the Sudden Stop", 1400, 200, 66, 'lemon', at=a('sudden stop', -0.3)),
-    dict(t='circle', x=1400, y=[[a('sudden stop'), 300], [a('at the end', 0.2), 700]], r=36, fill='paper', at=a('sudden stop'),
-         opacity=[[a('at the end', 0.1), 1], [a('at the end', 0.3), 0]]),
-    dict(t='x009_floor', x=1400, y=[[a('sudden stop'), 1200], [a('at the end', 0.2), 760]], w=700, at=a('sudden stop'), sfx=[[a('at the end', 0.2), 'impact', 2]]),
-    tx('Exactly Right', 1400, 900, 60, 'aqua', at=a('exactly right'), enter='stamp'),
-])
-
-a = at('S38')
+    place('test', 'ruler', rx=130),
+    X('stone', XA, 900, w=420, at=0), X('pillow', XB, 860, w=520, sink=[[0, 0], [BB, 0], [a('bit by bit', 0.3), 1]], at=0),
+    X('egg', XA, [[0, 230], [ST, 420], [a('at once'), 740]], s=125, crack=[[0, 0], [a('at once'), 0], [a('at once', 0.2), 1]], at=a('two eggs', -0.2), sfx=[[a('at once'), 'impact', 3]]), X('yolk', XA, 850, k=ramp(a('at once'), a('at once', 0.6)), at=a('at once')),
+    X('egg', XB, [[0, 230], [ST, 420], [BB, 590], [a('bit by bit', 0.3), 720]], s=125, at=a('two eggs', 0.1), sfx=[[a('two eggs'), 'fall', 2], [BB, 'glide_down', 2]]),
+    small('Stone', XA, 1010, O1, 54), small('Pillow', XB, 1010, O2, 54),
+    head('2 Eggs, the Same Speed', a('two eggs', -0.2), 'paper', 80, until=ST - 0.005), head('Stopped at Once!', ST, 'flamingo', 84, until=BB - 0.005), head('Slowed Down, Bit by Bit', BB, size=80),
+], **OUT)
+a = A('S38')
+HF, DB = a('Half the room', -0.1), a('means twice', -0.1)
 scene('S38', [
-    CLOUDS(),
-    ch('bo', [[0, 600], [1, 640]], [[0, -300], [a('Skydivers', 0.4), 480]], 260, [[0, 'happy'], [a('feel fine'), 'excited'], [a('What hurts'), 'worried']],
-       pose=[[0, 'armsUp']], motion='float', wear=[hat('bo', 'roundhelmet')], hat=False, entrance='none'),
-    ch('ollie', [[0, 940], [1, 900]], [[0, -400], [a('Skydivers', 0.8), 500]], 260, [[0, 'happy'], [a('feel fine'), 'excited'], [a('What hurts'), 'worried']],
-       pose=[[0, 'armsUp']], motion='float', entrance='none'),
-    tx("Falling Doesn't Hurt", 760, 120, 66, 'paper', at=a('Falling itself')),
-    tx('Up to a Minute at Full Speed', 760, 880, 50, 'lemon', at=a('a minute', -0.5)),
-    gauge(1560, 330, [[0, 200], [a('to zero', -0.1), 200], [a('to zero', 0.2), 0]], s=90, at=a('What hurts', -0.4)),
-    dict(t='x009_floor', x=1560, y=[[a('to zero', -0.4), 1250], [a('to zero', 0.1), 640]], w=520, at=a('to zero', -0.4), ident='floor'),
-    tx('200 to 0', 1560, 760, 50, 'flamingo', at=a('to zero')),
-], bg='space')
-
-a = at('S39')
+    place('test', 'ruler', rx=130),
+    ch('stella', 380, G, 320, [[0, 'happy'], [HF, 'thinking'], [DB, 'excited']], pose=[[0, None], [HF, 'point'], [DB, 'armsUp']], at=a(0.1)),
+    X('barrow', 820, 880, h=[[0, 460], [HF, 460], [a('to stop', 0.0), 230]], color='aqua', at=a('very simple', -0.3)), small('Room to Stop', 820, 960, a('very simple', -0.3), 48),
+    X('barrow', 1380, 880, h=[[0, 230], [DB, 230], [a('twice the force', 0.4), 460]], color='flamingo', at=a('very simple', -0.1), sfx=[[DB, 'rise', 4]]), small('Force', 1380, 960, a('very simple', -0.1), 48),
+    head('A Very Simple Rule', a('And the rule', -0.1), 'paper', 80, until=HF - 0.005), head('Half the Room = Twice the Force!', HF),
+], **OUT)
+a = A('S39')
+TK, FZ = a('But a body', -0.1), a('The same fall', -0.1)
 scene('S39', [
-    ch('bo', 260, FLOOR, 300, 'thinking', wear=[hat('bo', 'roundhelmet')], hat=False, pose=[[0, 'chin']]),
-    ch('ollie', 1680, FLOOR, 280, [[0, 'thinking'], [a('distance'), 'amazed']]),
-    tx('Not Speed.', 960, 220, 90, 'paper', at=a('not your speed')),
-    tx('Distance.', 960, 340, 100, 'lemon', at=a("It's distance"), enter='stamp'),
-    dict(t='x009_floor', x=960, y=760, w=900, at=0, ident='floor', opacity=0.5),
-    dict(t='ruler', x=960, y=620, w=[[a('How far', -0.2), 40], [a('stopping', 0.3), 760]], label='Stopping Distance', color='aqua', at=a('How far', -0.2)),
-])
-
-a = at('S40')
-EGG_Y = [[0, 160], [a('falling'), 160], [a('stone floor', -0.2), 650]]
+    place('wood', '-', day=1, sx=1690),
+    ch('bo', 560, [[0, 700], [a('That\'s a terrible', 0.2), 1000], [TK, 1000], [a('can sometimes', 0.4), G]], 330, [[0, 'scared'], [a("That's a terrible"), 'shocked'], [TK, 'happy'], [FZ, 'worried']], pose=[[0, 'wide'], [TK, 'armsUp'], [FZ, None]], entrance='none', motion=[[0, 'float'], [a('That\'s a terrible', 0.2), 'idle']], **NICK),
+    dict(t='x009_drift', x=560, y=1010, w=620, k=ramp(a("That's a terrible", 0.1), a("That's a terrible", 0.7)), at=0, nokey=True), small('Branches and Snow', 560, 340, a('A few metres') if 'a few metres' in _para('S39')['sentences'][0]['text'].lower() else a(0.4), 52),
+    X('iceblock', 1360, 960, w=560, at=FZ, sfx=[[FZ, 'zap', 2]]), small('Frozen Ground', 1360, 340, FZ, 52), X('impact', 1360, 830, k=ramp(a('many, many times'), 1), at=a('many, many times', -0.1), sfx=[[a('many, many times'), 'impact', 4]]),
+    head('A Terrible Hit...', a("That's a terrible", -0.1), 'paper', 84, until=TK - 0.005), head('...a Body Can Sometimes Take', TK, 'paper', until=FZ - 0.005), head('Many, Many Times Harder!', FZ, 'flamingo', 80), dict(badge(980, 205, at=FZ)), source('Our estimate', FZ, color='ink'),
+], **OUT)
+a = A('S40')
+FT, STP = a('He raced along', -0.1), a('And then, he stopped', -0.1)
 scene('S40', [
-    tx('Same Speed', 960, 110, 60, 'paper', at=a('same speed')),
-    dict(t='x009_egg', x=560, y=EGG_Y, s=100, crack=[[a('stone floor'), 0], [a('stone floor', 0.6), 1]], at=a('two eggs', -0.2), sfx=[[a('stone floor'), 'impact', 2]]),
-    dict(t='x009_floor', x=560, y=740, w=520, at=a('stone floor', -0.6)),
-    tx('Stone Floor', 560, 860, 46, 'paper', at=a('stone floor')),
-    dict(t='rect', x=560, y=930, w=8, h=30, rx=4, fill='red', at=a('fraction of a millimetre', -0.3)),
-    tx('Stop: Under 1 mm', 560, 985, 38, 'flamingo', at=a('fraction of a millimetre', -0.3)),
-    dict(t='x009_egg', x=1360, y=[[0, 160], [a('falling'), 160], [a('stone floor', -0.2), 610], [a('sinks', 0.6), 690]], s=100, at=a('two eggs')),
-    dict(t='x009_pillow', x=1360, y=780, w=420, sink=[[a('sinks'), 0], [a('sinks', 0.8), 1]], at=a('The other', -0.6)),
-    tx('Pillow', 1360, 860, 46, 'paper', at=a('pillow')),
-    dict(t='rect', x=1360, y=930, w=[[a('few centimetres', -0.2), 8], [a('few centimetres', 0.6), 300]], h=30, rx=8, fill='aqua', at=a('few centimetres', -0.3)),
-    tx('Stop: A Few cm', 1360, 985, 38, 'aqua', at=a('few centimetres')),
-    ico('tick', 1590, 600, 70, at=a('survives')),
-    tx('Spread Out', 960, 470, 70, 'lemon', at=a('spread out'), enter='stamp'),
-])
-
-a = at('S41')
+    place('desert', v=1500, m=[[0, 0], [FT, 0], [a('on a rocket sled', 0.5), 1], [STP, 1.5], [a('he stopped', 0.9), 0]], sec=round(a.sec, 2)),
+    X('sled', [[0, 760], [STP, 860], [1, 960]], 850, s=230, fire=[[0, 0], [FT, 0], [a('He raced along', 0.3), 1], [STP, 1], [STP + 0.01, 0]], brake=[[0, 0], [STP, 0], [STP + 0.02, 1], [a('two seconds'), 0.2]], at=0, sfx=[[FT, 'rumble', 4], [STP, 'fast', 4]]),
+    ch('reggie', [[0, 700], [STP, 800], [1, 900]], 845, 250, [[0, 'worried'], [FT, 'scared'], [STP, 'shocked']], pose=[[0, None], [FT, 'hug'], [STP, 'wide']], entrance='none', motion=[[0, 'idle'], [FT, 'shake'], [a('he stopped', 0.9), 'idle']], hat=False, wear=[wear('sledhelmet', 'head', dy=0)], rot=[[0, 0], [FT, -8], [STP, -8], [a('he stopped', 0.4), 16], [1, 0]]), tag('Dr John Stapp', 1500, a('an air force doctor', -0.1), 420),
+    head('He Tried It on Himself!', a('In 1954', 0.2), 'paper', 80, until=FT - 0.005), head('Faster Than a Jet Airliner!', a('faster than a jet', -0.2), 'paper', until=STP - 0.005), head('Stopped in Under 2 Seconds!', STP), source('US Air Force', a('In 1954')),
+], **OUT)
+a = A('S41')
+BE, SB = a('But he got', -0.1), a('And his work', -0.1)
 scene('S41', [
-    dict(t='bar', x=460, y=380, w=1000, h=56, f=[[a('Halve'), 0.8], [a('Halve', 0.7), 0.4]], label='Stopping Distance', val=[[0, '1x'], [a('Halve', 0.7), '1/2']], color='aqua', at=0),
-    dict(t='bar', x=460, y=600, w=1000, h=56, f=[[a('double'), 0.3], [a('double', 0.7), 0.6]], label='Force', val=[[0, '1x'], [a('double', 0.7), '2x']], color='flamingo', at=a('Halve', -0.2)),
-    tx('Halve the Distance, Double the Force', 960, 860, 60, 'lemon', at=a('double', 0.3)),
-])
-
-a = at('S42')
+    place('desert', v=0),
+    ch('reggie', 620, G, 350, [[0, 'worried'], [a("he couldn't see"), 'confused'], [BE, 'excited'], [SB, 'proud']], pose=[[0, 'hug'], [a("he couldn't see", -0.2), 'shrug'], [BE, 'armsUp'], [SB, 'point']], lid=[[0, 0], [a("he couldn't see", -0.2), 0], [a("he couldn't see", 0.1), 1], [BE, 1], [BE + 0.02, 0]], hat=False, wear=[wear('sledhelmet', 'head', dy=0, o=[[0, 1], [BE, 1], [BE + 0.04, 0]])], entrance='none'),
+    ico('bandage', 1240, 480, 190, at=a('He had bruises', 0.1), until=BE), ico('seatbelt', 1240, 520, 270, at=SB, sfx=[[SB, 'tick', 4]]),
+    head('Bruises, and He Could Not See', a('He had bruises', -0.1), 'paper', until=BE - 0.005), head('But He Got Better!', BE, 'paper', 84, until=SB - 0.005), head('Hello, Seat Belts!', SB, size=92), source('US Air Force', SB),
+], **OUT)
+a = A('S42')
+SM = a('They all do', -0.1); MK = a('They make the stop', -0.1)
+F4 = [('A seat belt', 'belt', 'Seat Belt'), ('a pile of snow', 'pine', 'Snow'), ('a glass roof', 'glass', 'Glass'), ('a slope', 'slope', 'Slope')]
 scene('S42', [
-    ch('bo', 250, FLOOR, 300, [[0, 'thinking'], [a('fifty times'), 'happy'], [a("it's thousands"), 'shocked']], wear=BO_AVIATOR(), hat=False, pose=[[0, 'point']]),
-    dict(t='x009_pines', x=250, y=480, n=2, gap=130, s=45, at=a('Alkemade', 0.2)),
-    dict(t='x009_ground', x=250, y=470, w=320, h=40, at=a('Alkemade', 0.3)),
-    name_tag('Nicholas Alkemade', 250, 960, at=a('Alkemade')),
-    badge(1640, 110, at=a('own estimates')),
-    tx('Our Rough Numbers', 960, 110, 60, 'paper', at=a('rough numbers')),
-    dict(t='bar', x=560, y=320, w=1100, h=48, f=[[a('three metres'), 0], [a('fifty times', 0.5), 0.05]], label='Stopped Over 3 m (Branches, Snow)', val=[[0, ''], [a('fifty times'), 'About 50 g']], color='aqua', at=a('rough numbers', 0.3)),
-    dict(t='bar', x=560, y=500, w=1100, h=48, f=[[a('one metre'), 0], [a('hundred and fifty', 0.5), 0.15]], label='Stopped Over 1 m', val=[[0, ''], [a('hundred and fifty'), 'About 150 g']], color='lemon', at=a('rough numbers', 0.6)),
-    dict(t='bar', x=560, y=680, w=1100, h=48, f=[[a('frozen ground'), 0], [a("it's thousands", 0.6), 1]], more=True, label='Frozen Ground, a Few cm', val=[[0, ''], [a("it's thousands"), 'Thousands of g']], color='red', at=a('rough numbers', 0.9)),
-    tx('g = Times the Force of Gravity', 1110, 880, 42, 'paper', at=a('force of gravity')),
-])
-
-a = at('S43')
-SLED = [[0, 420], [a('rocket sled', -0.2), 420], [a('thousand kilometres', 0.4), 1240], [a('stopped', 0.5), 1300]]
+    place('test', '-'),
+    *[X('card', 330 + 420 * i, 440, k=k, s=175, give=[[0, 0], [MK, 0], [a('the stop longer', 0.4), 1]], at=a(p, -0.1), sfx=[[a(p), ['appear', 'tick', 'jump', 'reveal'][i], 3]]) for i, (p, k, s) in enumerate(F4)], *[small(s, 330 + 420 * i, 640, a(p), 50) for i, (p, k, s) in enumerate(F4)],
+    X('stretchbar', 960, 860, k=[[0, 0], [MK, 0], [a('the stop longer', 0.6), 1]], at=SM, sfx=[[MK, 'stretch', 4]]),
+    head('All the Same Job', SM, 'paper', 84, until=MK - 0.005), head('They Make the Stop Longer!', MK),
+], **OUT)
+a = A('S43')
+ND_, RL, FV = a("They don't land", -0.1), a('They roll!', -0.1), a('One hard hit', -0.1)
+PLF = [('Feet', -0.1, 'aqua', 'Feet'), ('leg,', -0.1, 'cobalt', 'Calf'), ('leg,', 0.12, 'flamingo', 'Thigh'), ('hip,', -0.1, 'grape', 'Hip'), ('back.', -0.1, 'tangerine', 'Back')]
 scene('S43', [
-    dict(t='line', x=0, y=860, dx=1920, dy=0, color='tangerine', w=8, at=0),
-    tx('Survive 50 g?', 960, 140, 70, 'paper', at=0, until=a('1954', -0.2)),
-    tx('1954', 960, 110, 60, 'lemon', at=a('1954')),
-    ch('reggie', [[k, v + 60] for k, v in SLED], 820, 200, [[0, 'happy'], [a('rocket sled'), 'excited'], [a('stopped'), 'shocked'], [a('walked away'), 'happy']],
-       wear=[hat('reggie', 'sledhelmet')], hat=False, entrance='none', motion=[[0, 'idle'], [a('stopped'), 'shake'], [a('walked away'), 'cheer']], at=0),
-    dict(t='x009_sled', x=SLED, y=850, s=90, fire=[[0, 0], [a('rocket sled', -0.2), 0], [a('rocket sled'), 1], [a('stopped', -0.3), 1], [a('stopped'), 0]],
-         brake=[[a('stopped', -0.2), 0], [a('stopped', 1.2), 1]], at=0, sfx=[[a('rocket sled'), 'fast', 2]]),
-    name_tag('John Paul Stapp', 480, 960, at=a('John Paul')) | dict(until=a('rocket sled', 0.2)),
-    dict(t='counter', **{'from': 0}, to=1017, x=960, y=230, suffix=' km/h', size=100, at=a('rocket sled'), secs=2.5, color='lemon'),
-    tx('Stopped in About 1.4 s', 960, 340, 50, 'paper', at=a('stopped in')),
-    tx('More Than 40 g', 960, 430, 60, 'flamingo', at=a('forty times'), enter='stamp'),
-    tx('Walked Away (Bruised)', 1500, 560, 46, 'aqua', at=a('walked away')),
-    ico('seatbelt', 420, 520, 110, at=a('seat belts', -0.2)),
-    tx('Seat Belts', 420, 660, 44, 'paper', at=a('seat belts')),
-    cap('US Air Force', at=a('John Paul')),
-])
+    place('meadow', 'peaks', lib='x008_', day=1, sx=1690),
+    ch('bo', [[0, 520], [RL, 520], [a('back.', 0.2), 1180]], [[0, 560], [ND_, 760], [a('like a stick'), G], [1, G]], 320, [[0, 'happy'], [ND_, 'worried'], [RL, 'excited'], [FV, 'proud']], pose=[[0, 'armsUp'], [a('like a stick'), None], [RL, 'hug'], [FV, 'armsUp']], rot=[[0, 0], [RL, 0], [a('back.', 0.3), 360]], motion=[[0, 'float'], [a('like a stick'), 'idle']], entrance='none', hat=False, wear=[hat('bo', 'roundhelmet')], sfx=[[a('like a stick'), 'step', 3], [RL, 'jump', 3]]),
+    X('chute', 520, [[0, 330], [ND_, 530], [a('like a stick'), 720]], s=100, open=[[0, 1], [a('like a stick'), 1], [RL, 0.1]], at=0, until=RL),
+    *[dict(t='circle', x=420 + 150 * i, y=520, r=54, fill=c_, stroke='paper', w=7, at=a(p, d), sfx=[[a(p, d), 'tick', 2]]) for i, (p, d, c_, n_) in enumerate(PLF)], *[small(n_, 420 + 150 * i, 620, a(p, d), 44, 'ink') for i, (p, d, c_, n_) in enumerate(PLF)],
+    head('Soldiers Train This Trick', a('Soldiers', -0.1), 'paper', until=ND_ - 0.005), head('Not Stiff Like a Stick...', ND_, 'paper', until=RL - 0.005), head('...They Roll!', RL, size=100, until=FV - 0.005), head('1 Hard Hit Becomes 5 Small Ones', FV),
+], **OUT)
+a = A('S44')
+SH = a('But what happens', -0.1)
+scene('S44', [
+    sky(a, 'sun', v=[0][0], n=9, kind='snow', land=0.6, until=SH + 0.12), place('home', 'sofa', 'window', 'lamp', 'picture', sx=330, wx=330, at=SH),
+    ch('ollie', [[0, 960], [1, 960]], [[0, 700], [a('can save you', -0.2), 930], [SH, 930], [SH + 0.05, G]], 330, [[0, 'worried'], [a('can save you'), 'happy'], [SH, 'thinking'], [a('very, very short'), 'scared']], pose=[[0, 'wide'], [a('can save you'), 'armsUp'], [SH, 'chin'], [a('very, very short'), 'hug']], motion=[[0, 'float'], [SH, 'idle']], entrance='none'),
+    X('rug', RUG, 975, w=520, lift=0, at=SH + 0.05, ident='rug'),
+    head('A Long, Soft Stop Can Save You', a('a long, soft', -0.1), 'paper', until=SH - 0.005), head('And a Very, Very Short One?', SH),
+], **OUT)
 
-a = at('S44')
-ITEMS = [('trees', 'trees'), ('snow', 'snow'), ('glass', 'glass'), ('seats', 'spinning row'), ('slope', 'a slope')]
-els = []
-for i, (k, w_) in enumerate(ITEMS):
-    x = 300 + i * 330
-    if k == 'trees': els.append(dict(t='x009_pines', x=x, y=400, n=1, s=70, at=a(w_, -0.2)))
-    if k == 'snow': els.append(dict(t='x009_ground', x=x, y=370, w=240, h=60, at=a(w_, -0.2)))
-    if k == 'glass': els.append(dict(t='x009_station', x=x, y=390, scale=0.22, at=a(w_, -0.2)))
-    if k == 'seats': els.append(dict(t='x009_seats', x=x, y=350, s=60, at=a(w_, -0.2)))
-    if k == 'slope': els.append(dict(t='x009_ground', x=x, y=370, w=240, h=80, tilt=15, at=a(w_, -0.2), ident='slope1'))
-    els.append(dict(t='x009_spring', x=x, y=500, s=40, squash=[[a('making the stop longer'), 0], [a('making the stop longer', 0.6), 0.6], [a('making the stop longer', 1.2), 0]], at=a('ways of making', 0.1 * i)))
-scene('S44', els + [
-    tx('All Ways to Make the Stop Longer', 960, 120, 62, 'lemon', at=a('ways of making')),
-    dict(t='x009_ground', x=760, y=720, w=1400, h=200, tilt=12, at=a('A slope is', -0.3)),
-    dict(t='circle', x=[[a('at an angle'), 260], [a('slide'), 600], [a('many metres'), 1300]], y=[[a('at an angle'), 560], [a('slide'), 676], [a('many metres'), 820]], r=40, fill='flamingo', at=a('You hit', -0.2)),
-    gauge(1620, 760, [[a('slide'), 200], [a('many metres', 0.6), 20]], s=70, at=a('You hit')),
-    tx('Speed Bleeds Away', 1620, 1000, 44, 'paper', at=a('bleeds away')),
-])
-
-a = at('S45')
-PLF = ['balls of the feet', 'calf', 'thigh', 'hip', 'the back']
+# ================================================================ 6. The Tiny Fall
+def trip(a, t0, t1, x0=640, x1=960, x2=1120):
+    """Ollie walks to the rug, catches a foot and tips over like a tree: keys for x and rot."""
+    return dict(x=[[0, x0], [max(0.01, t0 - 0.06), x0], [t0, x1], [t1, x2]], rot=[[0, 0], [t0, 0], [t1, 86]])
+a = A('S45')
+T0, T1 = a('And Ollie trips', -0.1), a('trips again', 0.8)
+k = trip(a, T0, T1, x0=560)
 scene('S45', [
-    ch('bo', [[0, 520], [a('Soldiers'), 520], [a('balls of the feet'), 560], [a('the back'), 760]], [[0, -200], [a('balls of the feet', -0.4), FLOOR]], 300,
-       [[0, 'happy'], [a('calf'), 'excited'], [a('five places'), 'proud']], wear=[hat('bo', 'roundhelmet')], hat=False, entrance='none',
-       rot=[[a('calf'), 0], [a('hip'), -40], [a('the back'), -70], [a('Instead of one', 0.6), 0]], motion=[[0, 'float'], [a('balls of the feet'), 'idle']]),
-    dict(t='x009_chute', x=[[0, 520], [a('Soldiers'), 520], [a('balls of the feet'), 560]], y=[[0, -200], [a('balls of the feet', -0.4), FLOOR - 220]], s=80,
-         open=[[a('balls of the feet', -0.4), 1], [a('balls of the feet', 0.6), 0.1]], opacity=[[a('balls of the feet'), 1], [a('calf'), 0]], at=0),
-    dict(t='line', x=200, y=FLOOR + 4, dx=1000, dy=0, color='paper', w=4, at=0),
-    tx('Parachute Landing Roll', 960, 120, 64, 'lemon', at=a('Soldiers')),
-    dict(t='chips', x=1520, y=300, items=['1. Feet', '2. Calf', '3. Thigh', '4. Hip', '5. Back'], vertical=True, gap=110, size=46,
-         on=[[a(w_, -0.1), i] for i, w_ in enumerate(PLF)] + [[a(PLF[-1], 0.3), 5]], at=a(PLF[0], -0.2)),
-    tx('One Stop, Spread Over Five', 960, 980, 50, 'aqua', at=a('five places')),
-])
-
-a = at('S46')
+    place('home', 'sofa', 'window', 'lamp', 'picture', sx=330, wx=330), X('rug', RUG, 975, w=520, lift=ramp(T0 - 0.05, T0), ident='rug'),
+    ch('ollie', [[0, 560], [T0, 930], [T1, 1120]], G, 330, [[0, 'happy'], [T0, 'shocked'], [T1, 'scared']], pose=[[0, None], [T0, 'armsUp']], rot=k['rot'], entrance='none', sfx=[[T0, 'jump', 2], [T1, 'step', 4]]),
+    head('Back to the Living Room', a('Back to', -0.1), 'paper', 80, until=T0 - 0.005), head('Not Again!', T0, size=104),
+], **OUT)
+a = A('S46')
+TP, TT = a('But when you tip', -0.1), a('And the top moves', -0.1)
 scene('S46', [
-    tx('What If the Stop Is Very Short?', 960, 200, 80, 'lemon', at=a('flip it', -0.4)),
-    dict(t='x009_spring', x=960, y=760, s=160, squash=[[a('long, soft'), 0], [a('long, soft', 0.6), 0.2], [a('what happens', -0.4), 0.2], [a('what happens', 0.5), 1]],
-         flat=[[a('what happens', 0.5), 0], [a('very, very short', 0.2), 1]], at=0, sfx=[[a('very, very short'), 'impact', 3]]),
-    tx('Long, Soft Stop', 960, 400, 54, 'aqua', at=a('long, soft'), until=a('what happens', 0.2)),
-    tx('Very Short Stop', 960, 400, 60, 'red', at=a('what happens', 0.6), enter='stamp'),
-])
-
-# =====================================================================================================
-# 5. The Tiny Fall
-# =====================================================================================================
-a = at('S47')
+    place('home', 'window', 'lamp', wx=330),
+    X('tree', 1360, 960, h=560, rot=0, at=TP, tilt=[[0, 0], [a('tip over', 0.1), 0], [a('like a tree', 0.9), 20], [TT, 30], [a('the fastest', 0.3), 84]], sfx=[[a('like a tree'), 'stretch', 2], [a('the fastest', 0.3), 'impact', 3]], nokey=True),
+    ch('ollie', 600, G, 340, [[0, 'happy'], [TP, 'shocked'], [TT, 'scared']], pose=[[0, 'shrug'], [TP, 'armsUp']], rot=[[0, 0], [a('tip over', 0.1), 0], [a('like a tree', 0.9), 20], [TT, 30], [a('the fastest', 0.3), 84]], motion=[[0, 'idle'], [TP, 'still']], entrance='none'),
+    head('It Looks Like Nothing', a('It looks like', -0.1), 'paper', 80, until=TP - 0.005), head('You Tip Over Like a Tree', TP, 'paper', until=TT - 0.005), head('The Top Moves the Fastest!', TT),
+], **OUT)
+a = A('S47')
+BI, NS, TS = a('at about the speed', -0.2), a("That's nothing", -0.1), a('But now, think', -0.1)
 scene('S47', [
-    dict(t='x009_room', x=960, y=FLOOR, w=1800, at=0),
-    dict(t='x009_rug', x=1110, y=FLOOR, w=460, lift=[[0, 0], [a('trips again', -0.4), 1]], at=0),
-    ch('ollie', [[0, 560], [a('trips again', -0.2), 880]], FLOOR, 300, [[0, 'happy'], [a('trips'), 'shocked']],
-       motion=[[0, 'walk'], [a('trips again', -0.2), 'still']], rot=[[a('trips', -0.1), 0], [a('trips', 1.0), 22]], pose=[[0, None], [a('trips'), 'armsUp']]),
-    tx('Back to the Living Room', 960, 140, 66, 'lemon', at=a('Back to')),
-])
-
-a = at('S48')
+    place('home', 'window', wx=330),
+    ch('ollie', [[0, 460], [1, 460]], G, 320, [[0, 'worried'], [NS, 'happy'], [TS, 'shocked']], pose=[[0, 'hug'], [NS, 'shrug'], [TS, 'point']], rot=[[0, 84], [0.0, 84], [a('his head', 0.6), 0]], entrance='none'),
+    ico('bike', [[BI, 860], [1, 980]], 560, 240, at=BI, color='lemon', sfx=[[BI, 'move', 3]]), gauge([[BI, 0], [a('a bicycle', 0.3), 25]], a, y=660, at=BI),
+    head('About the Speed of a Bicycle', BI, 'paper', until=NS - 0.005), dict(badge(980, 205, at=BI), until=NS - 0.005), head('Nothing, Next to the Sky!', NS, 'paper', until=TS - 0.005), head('But Think About the Stop!', TS), source('Our estimate', BI),
+], **OUT)
+a = A('S48')
+FN, HU = a('So the head stops', -0.1), a('And that means', -0.1)
 scene('S48', [
-    dict(t='line', x=100, y=FLOOR + 4, dx=1720, dy=0, color='paper', w=5, at=0),
-    tx('About 1.5 m', 300, 560, 44, 'lemon', at=a('one and a half')),
-    dict(t='x009_height', x=420, y=FLOOR, h=340, at=a('one and a half', -0.3)),
-    ch('ollie', 560, FLOOR, 300, [[0, 'worried'], [a('small fall'), 'thinking']], rot=[[0, 22], [0.08, 0]]),
-    ch('reggie', [[0, 2200], [a('Reggie shows', -0.3), 1000]], FLOOR, 330, [[0, 'happy'], [a('topples'), 'shocked']], hat=False,
-       rot=[[a('topples'), 0], [a('like a tree', 0.6), 80]], entrance='none', opacity=[[a('falling tree', -0.3), 1], [a('falling tree'), 0]]),
-    dict(t='rect', x=1500, y=[[0, 760]], w=26, h=280, rx=8, fill='#8F95B2', at=a('stone', -0.4)),
-    icon('rock', 1500, [[a('topples'), 590], [a('like a tree', 0.7), 880]], 80, at=a('stone', -0.3), opacity=[[a('falling tree', -0.3), 1], [a('falling tree'), 0]]),
-    tx('Head: About 25 km/h', 900, 420, 46, 'flamingo', at=a('moves faster')),
-    tx('Stone: About 20 km/h', 1560, 340, 46, 'paper', at=a('a stone dropped')),
-    tx('Topples Like a Tree', 1260, 160, 66, 'lemon', at=a('topples')),
-    badge(1260, 520, at=a('moves faster', 0.5)),
-])
-
-a = at('S49')
+    place('test', '-', warm=1),
+    X('stone', 960, 900, w=1100, at=0, hard=[[0, 0], [a('A hard floor'), 1]]), X('head', 960, [[0, 430], [a("It doesn't break"), 440], [FN, 470], [a('the head stops', 0.3), 706]], s=92, at=0.0, sfx=[[a('the head stops', 0.3), 'impact', 4]], ident='headx'),
+    dict(t='line', x=1240, y=846, dx=0, dy=44, color='lemon', w=12, at=a('the width of a fingertip', -0.1)), small('A Fingertip!', 1430, 800, a('the width of a fingertip'), 58, 'lemon'), X('impact', 960, 860, k=ramp(HU, a('a huge force', 0.6)), at=HU, sfx=[[HU, 'big', 4]]),
+    head("It Doesn't Bend or Break", a('A hard floor', -0.1), 'paper', until=FN - 0.005), head('It Stops in a Fingertip!', FN, 'paper', 80, until=HU - 0.005), head('A Huge Force, a Tiny Moment', HU), dict(badge(980, 205, at=HU)), source('Our estimate', FN),
+], **OUT)
+a = A('S49')
+FO = a('than a whole forest', -0.2)
 scene('S49', [
-    gauge(700, 520, [[0, 0], [a('twenty five', -0.3), 0], [a('twenty five', 0.5), 25]], s=160, at=0),
-    tx('About 25 km/h', 700, 150, 72, 'lemon', at=a('twenty five')),
-    badge(700, 910, at=a('simple model')),
-    tx('Real Falls Vary a Lot', 700, 975, 40, 'paper', at=a('vary a lot')),
-    dict(t='x009_gauge', x=1350, y=520, v=200, s=110, at=a('nowhere near', -0.2), ident='gauge_ghost', opacity=0.5),
-    tx('Nowhere Near 200', 1350, 860, 52, 'paper', at=a('nowhere near')),
-    tx('But Think About the Stop...', 1350, 980, 46, 'aqua', at=a('think about the stop')),
-])
-
-a = at('S50')
+    place('home', 'window', 'lamp', wx=330, until=FO + 0.12), place('wood', '-', day=0.9, sx=1690, at=FO),
+    ch('ollie', [[0, 560], [1, 560]], G, 320, [[0, 'worried'], [a('a harder stop'), 'shocked']], pose=[[0, 'hug'], [a('a harder stop'), 'wide']], entrance='none'), ch('bo', 1340, G, 330, [[0, 'happy'], [a('for Nicholas'), 'proud']], pose=[[0, 'wave']], at=FO + 0.03, **NICK),
+    X('barrow', 860, 880, h=[[0, 0], [a('a harder stop', -0.2), 0], [a('a harder stop', 0.6), 440]], color='flamingo', at=a('a harder stop', -0.2), w=120, sfx=[[a('a harder stop'), 'rise', 4]]), X('barrow', 1060, 880, h=[[0, 0], [FO, 0], [a('a whole forest', 0.5), 150]], color='aqua', at=FO, w=120),
+    head('A Harder Stop...', a('a harder stop', -0.2), 'paper', 88, until=FO - 0.005), head('...Than a Whole Forest!', FO, 'paper', 80), dict(badge(980, 205, at=a('a harder stop'))), source('Our estimate', a('a harder stop'), color='ink'),
+], **OUT)
+a = A('S50')
+LS, SU = a('But the lesson', -0.1), a("It's how suddenly", -0.1)
 scene('S50', [
-    dict(t='x009_head', x=560, y=[[0, 300], [a("doesn't give", -0.3), 300], [a("doesn't give", 0.3), 490]], s=100, floor=True, at=0),
-    tx("A Hard Floor Doesn't Give", 560, 100, 56, 'paper', at=a('hard floor')),
-    dict(t='rect', x=560, y=760, w=12, h=40, rx=4, fill='red', at=a('about a centimetre', -0.3)),
-    tx('Stop: About 1 cm', 560, 840, 44, 'flamingo', at=a('about a centimetre')),
-    dict(t='bar', x=1060, y=420, w=760, h=52, f=[[a('few hundred'), 0], [a('few hundred', 0.6), 1]], more=True, label='Peak Force on the Head', val=[[0, ''], [a('few hundred'), 'A Few Hundred g']], color='red', at=a('peak', -0.3)),
-    tx('For a Few Thousandths of a Second', 1440, 600, 44, 'paper', at=a('thousandths')),
-    badge(1440, 700, at=a('same rough physics')),
-])
-
-a = at('S51')
+    place('test', 'ruler', rx=1800),
+    ch('stella', 480, G, 350, [[0, 'thinking'], [LS, 'happy'], [SU, 'excited']], pose=[[0, 'shrug'], [LS, None], [SU, 'armsUp']], at=a(0.1)),
+    X('head', 960, 480, s=80, at=a('A head is not', -0.1), until=LS), ico('question', 1400, 480, 150, at=a('and a tiny moment', -0.1), until=LS),
+    X('spring', 1240, 880, s=240, squash=[[0, 0], [SU, 0], [a('suddenly you stop', 0.2), 1]], at=LS + 0.01, flat=[[0, 0], [a('suddenly you stop', 0.2), 0], [a('suddenly you stop', 0.35), 1]], sfx=[[a('suddenly you stop', 0.3), 'impact', 4]]),
+    head("It Isn't Quite the Same", a('Of course', -0.1), 'paper', until=LS - 0.005), head('Not How Far You Fall...', a("It's not how far", -0.1), 'paper', 80, until=SU - 0.005), head('...How Suddenly You Stop!', SU, size=80),
+], **OUT)
+a = A('S51')
+BK, SX = a('falls are the biggest', -0.1), a('And about seven', -0.1)
 scene('S51', [
-    dict(t='x009_ground', x=480, y=820, w=760, h=200, kind='snow', at=0),
-    ch('bo', 480, 820, 260, [[0, 'happy']], wear=BO_AVIATOR(), hat=False, at=0),
-    tx('Whole Body, Trees + Snow', 480, 190, 46, 'paper', at=a('whole body')),
-    dict(t='bar', x=120, y=300, w=720, h=48, f=[[a('around fifty', -0.2), 0], [a('around fifty', 0.5), 0.1]], label='', val=[[a('around fifty'), 'About 50 g']], color='aqua', at=a('whole body')),
-    dict(t='x009_head', x=1440, y=640, s=70, floor=True, at=0),
-    tx('Head on a Hard Floor', 1440, 190, 46, 'paper', at=a('a head hitting')),
-    dict(t='bar', x=1080, y=300, w=720, h=48, f=[[a('harsher stop', -0.6), 0], [a('harsher stop', 0.3), 0.9]], label='', val=[[a('harsher stop'), 'A Few Hundred g']], color='red', at=a('a head hitting')),
-    tx('Harsher Stop', 1440, 940, 60, 'lemon', at=a('harsher stop'), enter='stamp'),
-    badge(960, 110, at=a('rough picture')),
-])
+    place('town', lib='x008_', sx=1720),
+    X('barrow', 760, 900, h=[[0, 0], [a('After road'), 0], [a('After road', 0.8), 400]], color='cobalt', at=a('After road', -0.1), until=SX, w=220), small('Road Accidents', 760, 970, a('After road'), 46, 'ink', until=SX), X('barrow', 1200, 900, h=[[0, 0], [BK, 0], [a('the biggest', 0.8), 300]], color='flamingo', at=BK, until=SX, w=220, sfx=[[BK, 'rise', 3]]), small('Falls', 1200, 970, BK, 46, 'ink', until=SX),
+    *[ch(['ollie', 'bo', 'tess', 'kiki', 'reggie', 'stella', 'ollie', 'bo', 'tess', 'kiki'][i], 240 + 160 * i, G, 210, [[0, 'happy'], [a('sixty or older'), 'thinking' if i < 7 else 'happy']], at=SX + 0.012 * i, **(dict(wear=[hat(['ollie', 'bo', 'tess', 'kiki', 'reggie', 'stella', 'ollie'][i], 'beanie', o=[[0, 0], [a('sixty or older', -0.2), 0], [a('sixty or older', 0.2), 1]]), wear('cane', 'body', dx=70, dy=20, o=[[0, 0], [a('sixty or older', -0.2), 0], [a('sixty or older', 0.2), 1]])]) if i < 7 else {})) for i in range(0)],
+    X('elders', 960, 620, k=ramp(a('sixty or older', -0.6), a('sixty or older', 0.6)), at=SX, sfx=[[SX, 'appear', 3]]),
+    head('You Can See It in the Numbers', a('you can see it', -0.1), 'paper', until=a('After road', -0.1)), head('No. 2 of All Deadly Accidents', BK, 'paper', until=SX - 0.005), head('7 in 10 Were 60 or Older', SX, 'paper', 80), source('WHO, Falls', BK),
+], **OUT)
 
-a = at('S52')
+# ================================================================ 7. Three Reasons
+a = A('S52')
+W3, HG = a('There are three', -0.1), a('And Ollie is going', -0.1)
 scene('S52', [
-    ch('tess', 1620, FLOOR, 330, [[0, 'thinking'], [a('lesson holds'), 'happy'], [a('how suddenly'), 'excited']], wear=TESS(), pose=[[0, 'chin'], [a('lesson holds'), 'point']]),
-    dict(t='sign', x=1200, y=700, s='To Be Fair', color='grape', w=320, h=110, pole=200, at=a('To be fair', -0.2), until=a('how far you fall', -0.5)),
-    tx('A Short Hit Is Not a Long One', 640, 260, 48, 'paper', at=a('very short hit')),
-    tx('A Head Is Not a Whole Body', 640, 360, 48, 'paper', at=a('head is not')),
-    tx('Not How Far You Fall...', 760, 560, 64, 'paper', at=a('how far you fall')),
-    tx("It's How Suddenly You Stop", 760, 680, 76, 'lemon', at=a('how suddenly'), enter='stamp', sfx=[[a('how suddenly'), 'reveal', 3]]),
-])
-
-a = at('S53')
+    place('home', 'sofa', 'window', 'lamp', sx=330, wx=330),
+    ch('ollie', 700, G, 340, [[0, 'confused'], [W3, 'thinking'], [HG, 'shocked'], [a('Hello, Grandpa'), 'happy']], pose=[[0, 'shrug'], [W3, 'chin'], [HG, None], [a('Hello, Grandpa'), 'wave']], at=a(0.05),
+       wear=[hat('ollie', 'beanie', o=[[0, 0], [HG + 0.03, 0], [HG + 0.07, 1]]), specs('ollie', o=[[0, 0], [HG + 0.08, 0], [HG + 0.12, 1]]), wear('cane', 'body', dx=86, dy=20, behind=False, o=[[0, 0], [HG + 0.13, 0], [HG + 0.17, 1]])], sfx=[[HG + 0.04, 'jump', 2], [HG + 0.1, 'tick', 2], [HG + 0.15, 'step', 2]]),
+    *[X('num', 1140 + 240 * i, 560, n=i + 1, s=130, at=a('There are three', 0.3 * i), sfx=[[a('There are three', 0.3 * i), ['appear', 'tick', 'reveal'][i], 3]]) for i in range(3)],
+    head('Why Are They So Dangerous?', a('But why', -0.1), 'paper', until=W3 - 0.005), head('3 Reasons', W3, 'paper', 92, until=a('Hello, Grandpa', -0.1)), head('Hello, Grandpa Ollie!', a('Hello, Grandpa'), size=88),
+], **OUT)
+a = A('S53')
+TV, SC, FI = a('A hard knock', -0.1), a("And here's the scary", -0.1), a('At first, you can', -0.1)
 scene('S53', [
-    dict(t='counter', **{'from': 0}, to=842000, x=960, y=140, size=110, at=a('Worldwide'), secs=2.5, color='lemon'),
-    tx('Deaths From Falls a Year', 960, 240, 48, 'paper', at=a('falls kill')),
-    dict(t='bar', x=360, y=420, w=1200, h=48, f=[[a('second biggest'), 0], [a('road traffic', 0.4), 1]], label='1. Road Injuries', color='paper', at=a('falls kill', 0.5)),
-    dict(t='bar', x=360, y=540, w=1200, h=48, f=[[a('second biggest'), 0], [a('second biggest', 0.6), 0.6]], label='2. Falls', color='flamingo', at=a('falls kill', 0.8)),
-    tx('Accidental Injury Deaths, Worldwide', 960, 640, 38, 'paper', at=a('accidental')),
-    dict(t='x009_dots', x=960, y=850, cols=20, rows=4, gap=40, hats=[[a('seven in ten'), 0], [a('sixty or older'), 0.7]], at=a('seven in ten', -0.4)),
-    tx('7 in 10: Aged 60+', 1640, 850, 46, 'lemon', at=a('sixty or older')),
-    cap('WHO, falls fact sheet (2023 data)', at=a('Worldwide')),
-])
-
-a = at('S54')
+    place('clinic', '-'),
+    X('head', 640, 580, s=150, bleed=[[0, 0], [a('tear a tiny'), 0], [a('inside the skull'), 0.12], [1, 0.25]], rot=[[0, 0], [TV, 0], [a('A hard knock', 0.15), 10], [a('A hard knock', 0.4), -7], [a('A hard knock', 0.8), 0]], at=a('is the head', -0.3), sfx=[[a('A hard knock', 0.1), 'step', 4], [a('tear a tiny'), 'tick', 2]]),
+    X('num', 1720, 300, n=1, s=80, at=a(0.1), sfx=[[a(0.1), 'appear', 2]]),
+    ch('ollie', [[0, 1300], [a('You talk'), 1300], [a('you walk'), 1240], [a('and you make'), 1400], [1, 1400]], G, 330, [[0, 'worried'], [FI, 'happy'], [a('and you make'), 'excited']], pose=[[0, 'hug'], [FI, 'shrug'], [a('You talk'), 'wave'], [a('and you make'), 'armsUp']], at=a(0.2), **GRANDPA),
+    head('1: The Head', a('Reason one', -0.1), 'paper', 88, until=TV - 0.005), head('A Tiny Blood Vessel Tears', TV, 'paper', until=SC - 0.005), head('The Scary Part...', SC, 'flamingo', 84, until=FI - 0.005), head('At First, You Feel Fine!', FI, size=80), source('NHS', TV),
+], **OUT)
+a = A('S54')
+HL = a('And hours later', -0.1)
 scene('S54', [
-    dict(t='x009_map', kind='usa', x=620, y=520, w=860, h=520, draw=[[0, 0], [a('United States', 0.8), 1]], at=0, until=a('Australian', -0.2)),
-    tx('USA, 2023', 620, 140, 60, 'lemon', at=a('United States'), until=a('Australian', -0.2)),
-    tx('About 41,400 Older Adults\nDied From Falls', 620, 880, 48, 'paper', at=a('forty one thousand'), until=a('Australian', -0.2)),
-    tx('Leading Cause of\nInjury Death, 65+', 1460, 260, 50, 'paper', at=a('leading cause'), until=a('Australian', -0.2)),
-    dict(t='x009_curve', x=1460, y=600, w=520, h=300, kind='line', bend=0, draw=[[a('keeps rising', -0.3), 0], [a('keeps rising', 1.0), 0.6]], termLabel=False,
-         xlabel='Years', ylabel='Death Rate', at=a('keeps rising', -0.4), until=a('Australian', -0.2)),
-    cap('CDC (2023 data)', at=a('United States')),
-    dict(t='x009_map', kind='australia', x=620, y=520, w=700, h=560, draw=[[a('Australian'), 0], [a('Australian', 1.2), 1]], at=a('Australian', -0.2)),
-    tx('Australia', 620, 140, 60, 'lemon', at=a('Australian')),
-    dict(t='x009_dots', x=1340, y=560, cols=3, rows=1, gap=150, hats=1, tilt=[[a('A trip'), 0], [a('a stumble', 0.4), 1]], fill=[[a('three in five', -0.5), 0], [a('three in five', 1.4), 1]], at=a('three in five', -0.3)),
-    dict(t='x009_dots', x=1715, y=560, cols=2, rows=1, gap=150, hats=1, dim=1, fill=[[a('three in five', -0.5), 0], [a('three in five', 1.4), 1]], at=a('three in five', -0.3)),
-    tx('3 in 5 Fell on Flat Ground', 1450, 760, 50, 'paper', at=a('flat ground')),
-    tx('Trip, Slip, Stumble', 1450, 860, 50, 'lemon', at=a('A trip')),
-    cap('AIHW, Falls in older Australians 2019-20', at=a('Australian')),
-])
-
-a = at('S55')
+    place('clinic', '-'),
+    X('head', 640, 580, s=150, bleed=[[0, 0.25], [1, 1]], at=0.0, sfx=[[0.1, 'rumble', 2]]),
+    ch('ollie', 1400, G, 330, [[0, 'happy'], [a('and pressing'), 'worried'], [HL, 'tired'], [a('you collapse'), 'asleep']], pose=[[0, None], [a('and pressing'), 'hug']], rot=[[0, 0], [HL, 0], [a('you collapse'), 6], [min(1, a('you collapse', 0.7)), 84]], entrance='none', motion=[[0, 'idle'], [HL, 'still']], sfx=[[min(1, a('you collapse', 0.6)), 'step', 4]], **GRANDPA),
+    head('Blood Presses on the Brain', a('blood is slowly', -0.2), 'paper', until=HL - 0.005), head('Hours Later: Collapse', HL, 'flamingo', 80), source('NHS', a('blood is slowly')),
+], **OUT)
+a = A('S55')
+AF, GH = a('So after a knock', -0.1), a('Get help', -0.1); S5 = [('a bad headache', 'headache', 'Bad Headache'), ('or confusion', 'question', 'Confusion'), ('or feeling very', 'zzz', 'Very Sleepy')]
 scene('S55', [
-    tx('57,000+ Falls From Standing', 960, 140, 64, 'paper', at=a('fifty seven')),
-    dict(t='bar', x=520, y=420, w=900, h=56, f=[[a('Those aged', -0.2), 0], [a('three times', -0.6), 0.33]], label='Under 70', val=[[0, ''], [a('three times', -0.6), '1.5% Died']], color='aqua', at=a('One big study', 0.2)),
-    dict(t='bar', x=520, y=600, w=900, h=56, f=[[a('three times', -0.3), 0], [a('three times', 0.5), 1]], label='70 or Older', val=[[0, ''], [a('three times', 0.5), '4.5% Died']], color='flamingo', at=a('One big study', 0.5)),
-    tx('About 3x', 960, 820, 100, 'lemon', at=a('three times'), enter='stamp'),
-    cap('Cheng et al., Journal of Trauma (2010), via URMC', at=a('One big study')),
-])
-
-# =====================================================================================================
-# 6. Why Tiny Falls Are So Dangerous
-# =====================================================================================================
-def grandpa(fade_at=None):
-    if fade_at is None: return GRANDPA()
-    a0 = fade_at
-    return [hat('ollie', 'beanie', o=[[a0, 0], [a0 + 0.04, 1]], drop=[[a0, -160], [a0 + 0.04, 0]]),
-            dict(specs('ollie'), o=[[a0 + 0.03, 0], [a0 + 0.07, 1]], drop=[[a0 + 0.03, -120], [a0 + 0.07, 0]]),
-            wear('cane', 'body', dx=86, dy=20, o=[[a0 + 0.06, 0], [a0 + 0.1, 1]], drop=[[a0 + 0.06, -120], [a0 + 0.1, 0]])]
-
-a = at('S56')
-CARDS = [('1. Head', 'Three reasons'), ('2. Bones', 'Three reasons'), ('3. Falling\nMore', 'Three reasons')]
+    place('clinic', '-'),
+    ch('tess', 360, G, 320, [[0, 'happy'], [AF, 'thinking'], [GH, 'excited']], pose=[[0, 'armsUp'], [AF, None], [a('a bad headache'), 'point'], [GH, 'armsUp']], at=a(0.05), wear=[wear('stetho', 'body', dx=0, dy=0)]),
+    ch('ollie', 1240, G, 320, [[0, 'happy']], pose=[[0, 'wave']], at=a('most people get', -0.3), until=AF, **GRANDPA), ico('heartframe', 1540, 480, 150, at=a('most people get'), until=AF, sfx=[[a('most people get'), 'reveal', 3]]),
+    *[ico(k, 780 + 380 * i, 440, 170, at=a(p, -0.1), sfx=[[a(p), ['step', 'jump', 'appear'][i], 3]]) for i, (p, k, s) in enumerate(S5)], *[small(s, 780 + 380 * i, 620, a(p), 48) for i, (p, k, s) in enumerate(S5)],
+    ico('phone', 1160, 820, 170, at=GH, rot=[[GH, 0], [a('Get help', 0.2), 14], [a('Get help', 0.45), -12], [a('Get help', 0.7), 12], [min(1, a('Get help', 0.95)), 0]], sfx=[[GH, 'tick', 4]]),
+    head('Found Quickly? Most Get Better!', a('But if doctors', -0.1), 'paper', until=AF - 0.005), head('After a Knock on the Head...', AF, 'paper', until=GH - 0.005), head('Get Help, Right Away!', GH, size=88), source('NHS, Head injury', AF),
+], **OUT)
+a = A('S56')
+RM, MD = a("So there's more room", -0.1), a('And many older', -0.1)
 scene('S56', [
-    ch('ollie', 420, FLOOR, 320, [[0, 'happy'], [a('Grandpa Ollie'), 'proud']], hat=False, wear=grandpa(a('Grandpa Ollie', -0.3))),
-    name_tag('Grandpa Ollie', 420, 960, at=a('Grandpa Ollie', 0.4)),
-    tx('Why Are Tiny Falls So Dangerous?', 960, 130, 70, 'lemon', at=a('Why are')),
-    *[dict(t='rect', x=900 + i * 330, y=480, w=290, h=200, rx=26, fill='grid', stroke='paper', sw=4, at=a('Three reasons', 0.3 * i)) for i in range(3)],
-    *[tx(n, 900 + i * 330, 480, 44, 'paper', at=a('Three reasons', 0.3 * i + 0.1)) for i, (n, _) in enumerate(CARDS)],
-])
-
-a = at('S57')
+    place('clinic', '-'),
+    X('head', 640, 580, s=150, gap=[[0, 0], [a('the brain shrinks', -0.1), 0], [RM, 1]], bleed=[[0, 0], [a('and for blood'), 0], [1, 0.7]], rot=[[0, 0], [RM, 0], [a('for it to move', 0.1), 9], [a('for it to move', 0.4), -8], [a('for it to move', 0.8), 0]], at=0.02, sfx=[[a('the brain shrinks'), 'glide_down', 3], [a('for it to move', 0.1), 'move', 2]]),
+    ch('ollie', 1300, G, 330, [[0, 'neutral'], [RM, 'worried'], [MD, 'confused']], pose=[[0, None], [RM, 'hug'], [MD, 'reach']], at=a(0.1), **GRANDPA), ico('pill', 1560, 480, 160, at=a('take medicine', -0.1), sfx=[[a('take medicine'), 'tick', 3]]),
+    head('The Brain Shrinks a Little', a('the brain shrinks', -0.3), 'paper', until=RM - 0.005), head('More Room to Move and Bleed', RM, 'paper', until=MD - 0.005), head('Some Pills Make You Bleed More', MD), source('NHS', RM),
+], **OUT)
+a = A('S57')
+BR = a('And then, a fall', -0.1)
 scene('S57', [
-    ch('ollie', [[0, 420], [a('they walk'), 420], [a('say they', 0.4), 560]], FLOOR, 320,
-       [[0, 'neutral'], [a('seems fine'), 'happy'], [a('Minutes or hours'), 'worried'], [a('they collapse'), 'sad']], hat=False, wear=GRANDPA(),
-       pose=[[0, None], [a('seems fine'), 'wave'], [a('Meanwhile'), None]], motion=[[0, 'idle'], [a('they walk'), 'walk'], [a('say they', 0.4), 'idle'], [a('they collapse'), 'still']],
-       rot=[[a('they collapse'), 0], [a('they collapse', 0.8), -10]]),
-    dict(t='bubble', x=700, y=420, w=300, h=150, tail=-1, at=a('seems fine'), until=a('Meanwhile')),
-    tx("I'm Okay!", 700, 420, 46, 'paper', at=a('seems fine', 0.2), until=a('Meanwhile')),
-    tx('Reason 1: The Head', 1340, 110, 62, 'lemon', at=0),
-    dict(t='x009_head', x=1340, y=520, s=120, bleed=[[a('collecting'), 0], [a('Minutes or hours', 0.5), 0.9]], at=a('tear a blood vessel', -0.4)),
-    tx('Epidural Haematoma', 1340, 830, 50, 'paper', at=a('epidural')),
-    tx('"Talk and Die"', 1340, 910, 56, 'flamingo', at=a('talk and die')),
-    dict(t='clock', x=1720, y=260, r=70, color='paper', speed=8, at=a('Minutes or hours', -0.2)),
-])
-
-a = at('S58')
-KX = [[0, 700], [a('walked back'), 700], [a('walked back', 2.2), 1350]]
+    place('clinic', '-'),
+    X('honey', 620, 540, s=170, sparse=[[0, 0], [a('Over the years', 0.3), 0], [a('thin and weak', 0.3), 1]], at=a('is the bones', -0.2), until=BR, sfx=[[a('Over the years', 0.3), 'glide_down', 3]]), small('Inside a Bone', 620, 800, a('is the bones'), 52, until=BR),
+    X('xray', 620, 520, kind='hip', s=250, crack=[[0, 0], [a('can break a hip', -0.1), 0], [a('can break a hip', 0.5), 1]], at=BR, sfx=[[a('can break a hip'), 'impact', 3]]),
+    X('num', 1720, 300, n=2, s=80, at=a(0.1), sfx=[[a(0.1), 'appear', 2]]),
+    ch('ollie', 1300, G, 330, [[0, 'worried'], [BR, 'scared']], pose=[[0, 'shrug'], [BR, 'hug']], at=a(0.2), **GRANDPA), ch('bo', 1590, G, 230, [[0, 'happy'], [a('would laugh'), 'excited']], pose=[[0, 'armsUp']], at=BR + 0.02),
+    head('2: The Bones', a('Reason two', -0.1), 'paper', 88, until=a('Over the years', -0.1)), head('Bones Can Become Thin and Weak', a('Over the years'), 'paper', until=BR - 0.005), head('A Small Fall, a Broken Hip', BR, 'flamingo'), source('NIH, Osteoporosis', a('Over the years')),
+], **OUT)
+a = A('S58')
+O5, OP = a('About one in five', -0.1), a("It's the operation", -0.1)
 scene('S58', [
-    dict(t='x009_ground', x=960, y=860, w=2400, h=400, kind='snow', tilt=-4, at=0),
-    dict(t='sign', x=300, y=820, s='Beginners', color='aqua', w=300, h=100, pole=220, at=0),
-    ico('hut', 1560, 800, 140, at=a('her hotel', -0.6)),
-    tx('Hotel', 1560, 640, 40, 'paper', at=a('her hotel', -0.4)),
-    ch('kiki', KX, [[0, 860], [a('fell', 0.1), 860], [a('fell', 0.7), 900], [a('joked'), 900], [a('joked', 0.6), 860]], 300,
-       [[0, 'happy'], [a('fell'), 'confused'], [a('joked'), 'happy'], [a('ambulance'), 'worried']], hat=False, wear=[hat('kiki', 'skihat')],
-       rot=[[a('fell'), 0], [a('fell', 0.6), -8], [a('joked', 0.4), 0]], motion=[[0, 'idle'], [a('walked back'), 'walk'], [a('walked back', 2.2), 'idle']]),
-    name_tag('Natasha Richardson', 700, 960, at=a('Natasha'), until=a('walked back')),
-    tx('2009, Ski Lesson', 960, 120, 60, 'lemon', at=a('In 2009')),
-    tx('About 2 Hours Later: Ambulance', 960, 230, 52, 'paper', at=a('About two hours'), until=a('Two days later', -0.2)),
-    tx('2 Days Later: Epidural Haematoma', 960, 230, 52, 'paper', at=a('Two days later')),
-    tx('She Was 45', 960, 330, 52, 'paper', at=a('forty five', -0.3)),
-    cap('ABC News; Scientific American (2009)', at=a('In 2009')),
-])
-
-a = at('S59')
+    place('clinic', 'bed', dx=1360),
+    ch('ollie', 1240, [[0, 806], [1, 806]], 270, [[0, 'worried'], [O5, 'sad'], [OP, 'tired']], pose=[[0, 'hug'], [OP, None]], at=0.02, wear=[hat('ollie', 'beanie'), specs('ollie')]),
+    X('fivepeople', 520, 620, k=ramp(a('who break a hip'), a('die within', 0.4)), s=100, at=O5, until=a('Often', -0.1), sfx=[[O5, 'appear', 3]]),
+    ico('hospital', 420, 520, 160, at=OP, sfx=[[OP, 'tick', 3]]), X('calendar', 780, 520, s=140, n=[[0, 1], [a('the long weeks'), 1], [min(1, a('the long weeks', 1.6)), 30]], at=a('the long weeks', -0.1), sfx=[[a('the long weeks'), 'move', 3]]), small('The Operation', 420, 690, OP, 46), small('Weeks in Bed', 780, 690, a('the long weeks'), 46),
+    head('Worse Than It Sounds', a('And a broken hip', -0.1), 'paper', 80, until=O5 - 0.005), head('About 1 in 5 Die Within a Year', O5, 'paper', until=a('Often', -0.1)), head("Often, It Isn't the Bone", a('Often'), 'paper'), source('Published hip fracture studies', O5),
+], **OUT)
+a = A('S59')
+P4 = [('Weaker legs', 'legweak', 'Weaker Legs'), ('worse eyes', 'eyechart', 'Worse Eyes'), ('and pills', 'pill', 'Dizzy Pills')]
+MF = a('And more falls', -0.1)
 scene('S59', [
-    ico('hospital', 480, 460, 170, at=a('fast surgery', -0.3)),
-    ico('tick', 620, 360, 70, at=a('recover well')),
-    tx('Fast Surgery: Most Recover Well', 480, 720, 46, 'aqua', at=a('recover well')),
-    ico('headache', 1100, 380, 90, at=a('bad headache')), tx('Bad Headache', 1450, 380, 46, 'paper', at=a('bad headache')),
-    ico('zzz', 1100, 540, 90, at=a('sleepiness')), tx('Sleepiness', 1450, 540, 46, 'paper', at=a('sleepiness')),
-    ico('question', 1100, 700, 90, at=a('confusion')), tx('Confusion', 1450, 700, 46, 'paper', at=a('confusion')),
-    stamp('Emergency', 1300, 900, at=a('knock to the head'), color='red', size=90),
-    cap('UChicago Medicine', at=a('fast surgery')),
-])
-
-a = at('S60')
+    place('clinic', '-'),
+    ch('ollie', 380, G, 320, [[0, 'worried'], [a('and pills'), 'confused'], [MF, 'scared']], pose=[[0, 'shrug'], [a('and pills'), 'hug'], [MF, 'armsUp']], rot=[[0, 0], [a('make you dizzy', -0.2), 0], [a('make you dizzy', 0.2), 9], [MF, -9], [a('And more falls', 0.6), 7], [1, 0]], at=a(0.1), **GRANDPA),
+    *[ico(k, 800 + 380 * i, 480, 180, at=a(p, -0.1), sfx=[[a(p), ['step', 'tick', 'jump'][i], 3]]) for i, (p, k, s) in enumerate(P4)], *[small(s, 800 + 380 * i, 680, a(p), 48) for i, (p, k, s) in enumerate(P4)], X('num', 1720, 300, n=3, s=80, at=a(0.1), sfx=[[a(0.1), 'appear', 2]]),
+    head('3: Falling Gets Easier', a('And reason three', -0.1), 'paper', 80, until=MF - 0.005), head('More Falls, More Bad Landings', MF), source('WHO', a('Weaker legs')),
+], **OUT)
+a = A('S60')
+SKY, GP = a('The people who fell', -0.1), a('And Grandpa Ollie', -0.1)
 scene('S60', [
-    dict(t='x009_head', x=480, y=480, s=100, gap=1, bleed=[[a('subdural'), 0], [a('over weeks', 1.0), 0.6]], at=0, until=a('With age', 0.2)),
-    tx('Subdural Haematoma', 480, 120, 54, 'paper', at=a('subdural'), until=a('With age', 0.2)),
-    icon('calendar', 980, 480, 140, at=a('over weeks', -0.3), until=a('With age', 0.2)),
-    tx('Builds Over Weeks', 980, 640, 44, 'lemon', at=a('over weeks'), until=a('With age', 0.2)),
-    dict(t='x009_head', x=420, y=480, s=75, gap=0, at=a('With age', 0.2), until=a('blood thinners', -0.3)),
-    tx('Younger', 420, 720, 44, 'paper', at=a('With age', 0.3), until=a('blood thinners', -0.3)),
-    dict(t='x009_head', x=[[a('blood thinners', -0.4), 960], [a('blood thinners', 0.8), 640]], y=480, s=75, gap=[[a('smaller'), 0], [a('extra space'), 1]], bleed=[[a('forty times', -0.2), 0], [a('forty times', 1.4), 0.8]], at=a('With age', 0.4)),
-    tx('Older: Extra Space', 960, 720, 44, 'lemon', at=a('extra space'), until=a('blood thinners', -0.3)),
-    ico('bottle', 1500, 420, 130, at=a('blood thinners', -0.2)),
-    tx('Blood Thinners', 1500, 600, 46, 'paper', at=a('blood thinners')),
-    tx('About 40x the Risk\n(Warfarin)', 1500, 740, 50, 'lemon', at=a('forty times')),
-    cap('Uno et al., Neurologia medico-chirurgica (2017)', at=a('forty times')),
-    tx('Falls: No. 1 Cause of Brain Injury\nin Older Adults', 760, 900, 52, 'flamingo', at=a('most common cause')),
-])
+    place('test', '-'),
+    small('From the Sky', 420, 400, SKY, 54), X('stopbar', 640, 480, k=ramp(a('a long stop', -0.3), a('a long stop', 0.6)), w=1100, color='aqua', at=SKY, sfx=[[a('a long stop'), 'stretch', 4]]),
+    small('In the Living Room', 420, 640, GP, 54), X('stopbar', 640, 720, k=ramp(a('a very short', -0.1), a('a very short', 0.15)), w=26, color='flamingo', at=GP, sfx=[[a('a very short'), 'step', 4]]),
+    ch('ollie', 1500, G, 320, [[0, 'excited'], [GP, 'worried']], pose=[[0, 'armsUp'], [GP, 'shrug']], at=0.03, **GRANDPA), ch('stella', 1180, G, 320, [[0, 'happy'], [SKY, 'proud']], pose=[[0, None], [SKY, 'armsUp']], at=SKY, **VESNA),
+    head('Mystery Solved!', a('mystery solved', -0.3), 'paper', 96, until=SKY - 0.005), head('A Long Stop...', SKY, 'paper', 88, until=GP - 0.005), head('...and a Very Short One', GP, size=80),
+], **OUT)
 
-a = at('S61')
+# ================================================================ 8. The Falls We Don't Fear
+a = A('S61')
+PL_, BT_, FE = a('A fall from a plane', -0.1), a('A fall in the bath', -0.1), a('So we fear', -0.1)
 scene('S61', [
-    tx('Reason 2: Bones', 960, 110, 62, 'lemon', at=0),
-    dict(t='x009_honey', x=480, y=440, s=90, sparse=0, at=a('bones', -0.3)),
-    tx('Healthy', 480, 640, 44, 'paper', at=a('bones')),
-    dict(t='x009_honey', x=1000, y=440, s=90, sparse=[[a('lose their strength'), 0], [a('lose their strength', 1.0), 1]], at=a('With age')),
-    tx('Osteoporosis', 1000, 640, 50, 'flamingo', at=a('osteoporosis')),
-    dict(t='arrow', x=1500, y=260, dx=0, dy=[[a('standing height'), 0], [a('standing height', 0.6), 300]], color='lemon', w=12, at=a('standing height', -0.2)),
-    dict(t='x009_xray', kind='hip', x=1500, y=700, s=110, crack=[[a('break in a fall', 0.2), 0], [a('break in a fall', 0.8), 1]], at=a('break in a fall', -0.3)),
-    tx('Breaks From Standing Height', 1500, 920, 44, 'paper', at=a('standing height')),
-    cap('NIAMS, osteoporosis', at=a('osteoporosis')),
-])
-
-a = at('S62')
+    place('home', 'window', 'tv', wx=330, tx=1240),
+    ch('ollie', 520, G, 320, [[0, 'worried'], [PL_, 'scared'], [BT_, 'confused'], [FE, 'thinking']], pose=[[0, 'hug'], [PL_, 'point'], [BT_, 'shrug'], [FE, 'chin']], at=a(0.05)),
+    X('plane', [[PL_, 1130], [1, 1320]], 580, s=44, at=PL_, until=BT_, sfx=[[PL_, 'zap', 2]]), small('Breaking News!', 1240, 700, PL_, 36, 'ink', bg='lemon', until=BT_, hold=True), ico('bath', 1240, 604, 120, at=BT_, until=FE), dict(t='strike', x=1240, y=604, s=130, at=a("isn't.", -0.05), until=FE, sfx=[[a("isn't."), 'tick', 3]]), X('plane', 1240, 590, s=44, at=FE + 0.005),
+    head('Scared of the Wrong Falls!', a("we're scared", -0.3), 'paper', 76, until=PL_ - 0.005), head('On Every News Channel', PL_, 'paper', 80, until=BT_ - 0.005), head('Never on the News', BT_, 'paper', 80, until=FE - 0.005), head('We Fear the Sky, Trust the Floor', FE),
+], **OUT)
+a = A('S62')
+BO_ = a('And the tricks', -0.1)
 scene('S62', [
-    tx('A Broken Hip', 960, 110, 62, 'lemon', at=0),
-    dict(t='x009_dots', x=600, y=360, cols=5, rows=1, gap=130, hats=1, lit=[[a('one in five'), 1], [a('die within a year'), 0.8]], dim=[[a('die within a year'), 0], [a('die within a year', 0.5), 1]],
-         fill=[[a('one in five', -0.3), 0], [a('one in five', 0.5), 1]], at=a('one in five', -0.4)),
-    tx('About 1 in 5 Die Within a Year', 600, 520, 50, 'paper', at=a('die within a year')),
-    cap('Downey et al., World J Orthop (2019)', at=a('die within a year')),
-    dict(t='x009_bed', x=1340, y=FLOOR, w=600, at=0),
-    ch('ollie', 1300, [[0, FLOOR], [a('the surgery', -0.4), FLOOR], [a('the surgery', 0.4), FLOOR - 90]], 260, [[0, 'worried'], [a('time in bed'), 'sad']], hat=False, wear=GRANDPA()[:2],
-       rot=[[a('the surgery', -0.4), 0], [a('the surgery', 0.4), -80]], motion=[[0, 'idle'], [a('the surgery', 0.4), 'still']]),
-    icon('heart', 1020, 720, 80, at=a('other health problems')),
-    ico('hospital', 1160, 640, 70, at=a('the surgery')),
-    icon('calendar', 1540, 640, 80, at=a('time in bed')),
-    ico('pill', 1680, 720, 70, at=a('complications')),
-    tx('Not the Bone Itself', 600, 680, 46, 'aqua', at=a('Often not')),
-    tx('Tips the Balance', 1340, 960, 46, 'lemon', at=a('tip the balance')),
-])
-
-a = at('S63')
-RISK = [('legweak', 'Weaker muscles', 'Weaker Muscles'), ('balance', 'balance problems', 'Balance'), ('eyechart', 'poorer eyesight', 'Eyesight'), ('pill', 'medicines', 'Dizzy Medicines')]
-els = []
-for i, (k, w_, lab) in enumerate(RISK):
-    x = 1080 + (i % 2) * 460; y = 330 + (i // 2) * 330
-    els += [ico(k, x, y, 90, at=a(w_, -0.2)), tx(lab, x, y + 110, 40, 'paper', at=a(w_))]
-scene('S63', [dict(t='x009_bed', x=1340, y=FLOOR, w=600, opacity=[[0, 1], [0.1, 0]], at=0, nokey=True)] + els + [
-    tx('Reason 3: Falling Gets More Likely', 960, 110, 62, 'lemon', at=0),
-    ch('ollie', 440, FLOOR, 320, [[0, 'sad'], [a('Weaker'), 'worried'], [a('More falls'), 'scared']], hat=False, wear=GRANDPA(), rot=[[0, -80], [0.12, 0]], motion='idle'),
-    tx('More Falls', 1310, 960, 50, 'flamingo', at=a('More falls')),
-    dict(t='counter', **{'from': 1}, to=5, x=1600, y=960, size=60, at=a('More falls'), secs=2.4, color='flamingo'),
-    cap('CDC STEADI', at=a('Weaker')),
-])
-
-a = at('S64')
+    place('home', 'sofa', 'window', 'lamp', sx=330, wx=330),
+    ch('ollie', 760, G, 340, [[0, 'worried'], [a('good news'), 'excited'], [BO_, 'tired'], [a('wonderfully boring', 0.4), 'happy']], pose=[[0, None], [a('good news'), 'armsUp'], [BO_, 'shrug']], entrance='none', **GRANDPA),
+    *[X('num', 1140 + 240 * i, 560, n=i + 1, s=110, at=a('Many of those', 0.2 * i), until=a('never have', 0.12 * i), nokey=True) for i in range(0)], ico('tick', 1340, 540, 220, at=a('never have to', -0.1), sfx=[[a('never have to'), 'reveal', 4]]),
+    head('The Good News!', a("But here's", -0.1), 'paper', 92, until=a('Many of those', -0.1)), head('Many Falls Never Have to Happen', a('Many of those'), 'paper', until=BO_ - 0.005), head('Wonderfully Boring Tricks', BO_), source('US National Institute on Aging', a('Many of those')),
+], **OUT)
+a = A('S63')
+TC, EY, PI_ = a('Tai chi', -0.1), a('Get your eyes', -0.1), a('Ask a doctor', -0.1)
+scene('S63', [
+    place('meadow', 'peaks', lib='x008_', day=1, sx=1690),
+    *[ch(w, x, G, 310, [[0, 'happy'], [TC, 'proud'], [EY, 'happy']], pose=[[0, 'armsUp'], [TC, 'reach'], [a('Tai chi', 0.8), 'wide'], [EY, 'point'], [PI_, 'reach']], at=0.02 + 0.03 * i, rot=[[0, 0], [TC, -5], [a('Tai chi', 0.8), 6], [EY, 0]], **k) for i, (w, x, k) in enumerate((('ollie', 380, dict(wear=[hat('ollie', 'beanie'), specs('ollie')])), ('stella', 720, dict(hat=False, wear=[specs('stella')])), ('reggie', 1060, dict(hat=False, wear=[hat('reggie', 'softcap')]))))],
+    ico('taichi', 1440, 470, 180, at=TC, until=EY, sfx=[[TC, 'glide_up', 3]]), ico('eyechart', 1440, 470, 190, at=EY, until=PI_, sfx=[[EY, 'tick', 3]]), ico('pill', 1440, 470, 190, at=PI_, sfx=[[PI_, 'jump', 3]]),
+    head('Train Your Legs and Balance', a('Train your legs', -0.1), 'paper', until=TC - 0.005), head('Tai Chi!', TC, size=92, until=EY - 0.005), head('Get Your Eyes Checked', EY, 'paper', 80, until=PI_ - 0.005), head('Ask About Dizzy Pills', PI_, 'paper', 80), source('US National Institute on Aging', a('Train your legs')),
+], **OUT)
+a = A('S64')
+HN, RL_, LG_ = a('Put a handle', -0.1), a('Put rails', -0.1), a('And turn on', -0.1)
 scene('S64', [
-    dict(t='rect', x=500, y=520, w=780, h=640, rx=36, fill='grid', stroke='paper', sw=4, at=0),
-    dict(t='rect', x=1420, y=520, w=780, h=640, rx=36, fill='grid', stroke='paper', sw=4, at=0),
-    ch('stella', 420, 720, 230, [[0, 'happy']], hat=False, wear=STELLA_CAP(), at=a('survivors', -0.2)),
-    dict(t='x009_spring', x=610, y=720, s=60, squash=[[a('stop was long'), 0], [a('stop was long', 0.5), 0.6], [a('stop was long', 1.0), 0]], at=a('survivors')),
-    tx('Long Stop', 500, 300, 56, 'aqua', at=a('stop was long')),
-    ch('ollie', 1320, 720, 230, [[0, 'worried']], hat=False, wear=GRANDPA()),
-    dict(t='x009_floor', x=1440, y=740, w=640, at=a('living room fall')),
-    tx('Short Stop', 1420, 300, 56, 'red', at=a('stop is short')),
-    tx('+ Fragile Body', 1420, 380, 50, 'flamingo', at=a('fragile')),
-    tx('?', 960, 540, 200, 'lemon', at=0, until=a('solved', -0.1), enter='stamp'),
-    ico('tick', 960, 540, 110, at=a('solved'), sfx=[[a('solved'), 'reveal', 3]]),
-    tx('Paradox Solved', 960, 890, 60, 'lemon', at=a('solved', 0.2)),
-])
-
-# =====================================================================================================
-# 7. The Danger We Don't See
-# =====================================================================================================
-a = at('S65')
+    place('home', 'window', 'lamp', 'sofa', sx=330, wx=330, until=HN + 0.1), X('rug', 1180, 975, w=520, roll=[[0, 0], [a('get rid of', 0.1), 0], [a('loose rugs', 0.5), 1]], at=0.0, until=HN, ident='rug', sfx=[[a('get rid of', 0.2), 'move', 3]]),
+    place('bath', 'tub', bar=ramp(a('a handle', -0.1), a('a handle', 0.4)), shine=[[0, 0], [a('a handle', 0.2), 1], [1, 0.4]], tx=1460, bx=1200, at=HN, until=RL_ + 0.1),
+    place('stairway', rails=ramp(a('Put rails', 0.3), a('on the stairs', 0.5)), light=ramp(a('turn on', 0.1), a('turn on', 0.4)), lx=560, at=RL_),
+    ch('ollie', [[0, 700], [a('loose rugs'), 760], [HN, 820], [RL_, 820], [a('Put rails', 0.5), 760]], G, 330, [[0, 'worried'], [HN, 'amazed'], [RL_, 'happy'], [LG_, 'proud']], pose=[[0, 'point'], [HN, 'reach'], [LG_, 'armsUp']], entrance='none', sfx=[[a('a handle', 0.2), 'reveal', 3], [a('Put rails', 0.3), 'stretch', 3], [a('turn on', 0.1), 'tick', 4]], **GRANDPA),
+    head('Bye-Bye, Loose Rugs!', a('get rid of', -0.2), 'paper', 84, until=HN - 0.005), head('A Handle in the Shower', HN, 'paper', 80, until=RL_ - 0.005), head('Rails on the Stairs', RL_, 'paper', 84, until=LG_ - 0.005), head('Lights On!', LG_, size=100), source('US National Institute on Aging', a('get rid of')),
+], **OUT)
+a = A('S65')
+MV = a('But we think', -0.1)
 scene('S65', [
-    dict(t='x009_news', x=520, y=500, s=80, title='Plane Crash!', at=a('plane makes the news', -0.4), until=a('So our brains', -0.2)),
-    dict(t='x009_dots', x=520, y=900, cols=14, rows=3, gap=38, fill=[[a('news'), 0], [a('news', 1.0), 1]], at=a('news')),
-    ico('bath', 1440, 560, 110, at=a('in a bathroom', -0.2), until=a('So our brains', -0.2)),
-    tx('Nobody Looks', 1440, 700, 44, 'paper', at=a("doesn't"), until=a('So our brains', -0.2)),
-    dict(t='x009_balance', x=1440, y=380, tilt=[[a('heights are dangerous'), 0], [a('heights are dangerous', 0.6), -1], [a('ordinary ones', -0.3), -1], [a('ordinary ones', 0.6), 1]],
-         L='Heights', Rt='Floors', at=a('So our brains', -0.2), sfx=[[a('ordinary ones', 0.3), 'impact', 2]]),
-    tx('Scared of the Wrong Falls', 960, 110, 66, 'lemon', at=a('wrong falls')),
-    tx('Ordinary Falls Kill the Most', 1440, 990, 46, 'lemon', at=a('ordinary ones')),
-])
+    place('bath', 'tub', 'mirror', bar=1, shine=[[0, 0.2], [MV, 0.2], [a('have saved', 0.2), 1]], tx=1460, bx=1200),
+    ch('ollie', 820, G, 340, [[0, 'happy'], [a('a movie'), 'thinking'], [MV, 'proud'], [a('have saved'), 'love']], pose=[[0, 'reach'], [a('a movie'), 'shrug'], [MV, 'reach']], entrance='none', **GRANDPA),
+    X('clapper', 1200, 340, s=110, at=a('a movie', -0.1), until=MV, sfx=[[a('a movie'), 'tick', 4]]), ico('ribbon', 1200, 330, 120, at=a('have saved', -0.1), sfx=[[a('have saved'), 'reveal', 4]]),
+    head('"The Shower Handle": the Movie?', a('a movie', -0.4), 'paper', until=MV - 0.005), head('The Quiet Hero!', MV, size=96),
+], **OUT)
 
-a = at('S66')
-TOP = [('taichi', 'tai chi', 'Strength + Balance'), ('bottle', 'checking medicines', 'Medicine Check'), ('eyechart', 'eye test', 'Eye Test'), ('scan', 'weak bones', 'Bone Check')]
-els = []
-for i, (k, w_, lab) in enumerate(TOP):
-    x = 300 + i * 440
-    els += [ico(k, x, 230, 80, at=a(w_, -0.3)), tx(lab, x, 350, 38, 'paper', at=a(w_, -0.1))]
-scene('S66', els + [
-    ch('ollie', 760, FLOOR, 300, [[0, 'happy'], [a('tai chi'), 'proud'], [a('brighter lights'), 'excited']], hat=False, wear=GRANDPA()[:2],
-       pose=[[0, None], [a('tai chi'), 'armsUp'], [a('A doctor'), None]], motion=[[0, 'idle'], [a('tai chi'), 'slow'], [a('A doctor'), 'idle']]),
-    dict(t='x009_rug', x=[[a('rails'), 1060], [a('rails', 2.0), 1960]], y=FLOOR, w=420, roll=[[a('loose rugs'), 0], [a('loose rugs', 1.0), 1]], at=0),
-    ch('kiki', [[0, 2200], [a('safer home', -1.2), 2200], [a('loose rugs', -0.2), 1340], [a('rails'), 1340], [a('rails', 2.0), 2240]], FLOOR, 280,
-       [[0, 'happy'], [a('loose rugs'), 'proud']], hat=True, entrance='none',
-       motion=[[0, 'idle'], [a('safer home', -1.2), 'walk'], [a('loose rugs', -0.2), 'idle'], [a('rails'), 'walk']]),
-    dict(t='x009_grab', x=1500, y=560, w=260, at=a('grab bars', -0.2)),
-    tx('Grab Bars', 1500, 480, 38, 'paper', at=a('grab bars')),
-    dict(t='x009_stairs', x=340, y=FLOOR, scale=0.7, rails=[[a('rails'), 0], [a('both sides', 0.6), 1]], at=a('rails', -0.3)),
-    ico('bulb', 1760, 640, 80, at=a('brighter lights')),
-    tx('Many Home Falls Can Be Prevented', 960, 100, 56, 'lemon', at=a('good news')),
-    cap('CDC, falls prevention', at=a('tai chi')),
-])
-
-a = at('S67')
+# ================================================================ 9. The Long Stop and the Short Stop
+a = A('S66')
+SO = a('If something gives', -0.1)
+scene('S66', [
+    sky(a, '-', v=80, n=9),
+    *[ch(w, 330 + 420 * i, 850 + 20 * (i % 2), 300, [[0, 'happy'], [a('yes!', -0.1), 'excited'], [SO, 'proud']], pose=[[0, 'wide'], [a('yes!', -0.1), 'armsUp'], [SO, 'wave']], at=0.02 + 0.02 * i, motion='float', entrance='float', **k) for i, (w, n, k) in enumerate(SV)],
+    *[X('card', 330 + 420 * i, 420, k=['pine', 'glass', 'leaf', 'slope'][i], s=150, give=ramp(SO, min(1, a('If something gives', 1.2))), at=a('Very, very', 0.18 * i), sfx=[[a('Very, very', 0.18 * i), ['appear', 'reveal', 'tick', 'jump'][i], 3]]) for i in range(4)],
+    head('Survive the Worst Fall?', a('can you survive', -0.2), 'paper', 80, until=a('Very, very', -0.1)), head('Very Rarely, Yes!', a('Very, very'), size=88, until=SO - 0.005), head('With a Long, Soft Stop', SO, 'paper', 80),
+], **OUT)
+a = A('S67')
+NOR = a('Because the floor', -0.1)
 scene('S67', [
-    dict(t='x009_grab', x=960, y=560, w=520, medal=[[a('grab bar'), 0], [a('grab bar', 1.0), 1]], at=0, scale=1.4),
-    ch('ollie', 1520, FLOOR, 300, [[0, 'neutral'], [a('grab bar'), 'proud']], hat=False, wear=GRANDPA()[:2], pose=[[0, None], [a('grab bar'), 'point']]),
-    tx('Not a Dramatic Video', 960, 130, 56, 'paper', at=a('dramatic video'), until=a('our opinion', -0.2)),
-    badge(960, 130, at=a('our opinion'), s='our opinion'),
-    tx('Probably Saved More Lives Than\nEvery Miracle Landing', 960, 850, 52, 'lemon', at=a('saved more lives')),
-])
-
-# =====================================================================================================
-# 8. Outro
-# =====================================================================================================
-a = at('S68')
+    place('home', 'window', 'lamp', 'sofa', sx=330, wx=330),
+    ch('ollie', [[0, 760], [a('a tiny fall'), 900], [1, 960]], G, 330, [[0, 'happy'], [a('a tiny fall', -0.1), 'shocked'], [a('Sadly'), 'sad']], pose=[[0, None], [a('a tiny fall', -0.1), 'armsUp'], [NOR, 'shrug']], rot=[[0, 0], [a('a tiny fall', -0.1), 0], [a('a tiny fall', 0.3), 16], [a('Sadly'), 0]], entrance='none', **GRANDPA),
+    X('rug', RUG, 975, w=520, lift=[[0, 0], [a('a tiny fall', -0.2), 0], [a('a tiny fall', 0.2), 1], [1, 0.8]], at=0, ident='rug'),
+    head('And a Tiny Fall?', a('And can', -0.1), 'paper', 88, until=a('Sadly', -0.1)), head('Sadly, Yes', a('Sadly'), 'flamingo', 92, until=NOR - 0.005), head('The Floor Gives No Room', NOR, 'paper', 80),
+], **OUT)
+a = A('S68')
+LV, RGQ = a('Tell them you love', -0.1), a('And then, ask', -0.1)
 scene('S68', [
-    CLOUDS(m=[[0, 1], [a('sky stops', 0.6), 1], [a('Very rarely', -0.2), 1]], o=[[0, 1], [a('can a tiny fall', -0.6), 1], [a('can a tiny fall'), 0]]),
-    ch('stella', 480, [[0, -260], [0.06, 460]], 240, [[0, 'scared'], [a('Very rarely'), 'happy']], hat=False, wear=STELLA_CAP(), motion='tumble', entrance='none',
-       opacity=[[a('can a tiny fall', -0.4), 1], [a('can a tiny fall'), 0]]),
-    gauge(840, 300, 200, s=60, at=a('few hundred metres', -0.4), until=a('can a tiny fall')),
-    tx('The Worst Fall: Very Rarely Survived', 960, 100, 52, 'lemon', at=a('worst fall'), until=a('can a tiny fall')),
-    tx('Past a Few Hundred Metres,\nthe Sky Stops Making It Worse', 1300, 520, 48, 'lemon', at=a('few hundred metres'), until=a('can a tiny fall')),
-    ch('ollie', 1300, FLOOR, 280, [[0, 'worried'], [a('call your grandparents'), 'happy']], hat=False, wear=GRANDPA()[:2], at=a('can a tiny fall', -0.2), ident='grandpa',
-       pose=[[0, None], [a('that rug'), 'point']]),
-    dict(t='x009_floor', x=1300, y=FLOOR + 10, w=700, at=a('can a tiny fall', -0.5)),
-    tx('Can a Tiny Fall Kill You? Yes.', 960, 100, 52, 'paper', at=a('can a tiny fall', 0.2), until=a('the stop is short', -0.8)),
-    tx('A Tiny Fall: The Stop Is Short', 960, 100, 52, 'paper', at=a('the stop is short', -0.6)),
-    ch('bo', 520, FLOOR, 260, [[0, 'happy']], at=a('call your grandparents', -0.4), wear=[wear('phone', 'body', dx=60, dy=-40)]),
-    ico('phone', 1450, 560, 60, at=a('call your grandparents')),
-    dict(t='x009_rug', x=1660, y=FLOOR, w=300, lift=1, at=a('that rug', -0.2)),
-    tx('Call Your Grandparents', 960, 230, 60, 'lemon', at=a('call your grandparents')),
-])
+    place('home', 'window', 'lamp', wx=330),
+    ch('bo', 520, G, 330, [[0, 'happy'], [LV, 'love'], [RGQ, 'thinking']], pose=[[0, 'wave'], [LV, 'hug'], [RGQ, 'point']], at=a(0.05)), ico('phone', 760, 600, 150, at=a('call your', -0.1), rot=[[a('call your'), 0], [a('call your', 0.25), 14], [a('call your', 0.5), -12], [a('call your', 0.8), 0]], sfx=[[a('call your'), 'tick', 4]]),
+    ch('ollie', 1420, G, 330, [[0, 'happy'], [LV, 'love'], [RGQ, 'shocked'], [1, 'happy']], pose=[[0, 'wave'], [LV, 'armsUp'], [RGQ, 'shrug']], at=a('your grandparents'), **GRANDPA), X('hearts', 960, 640, at=LV, until=RGQ, sfx=[[LV, 'reveal', 3]]), X('rug', 1080, 975, w=420, lift=[[RGQ, 0], [a('about that rug'), 1]], at=RGQ, ident='rug', sfx=[[a('about that rug'), 'jump', 3]]),
+    head('Call Your Grandparents!', a('call your', -0.2), 'paper', 84, until=LV - 0.005), head('Tell Them You Love Them', LV, 'paper', 80, until=RGQ - 0.005), head('...and Ask About That Rug', RGQ, size=80),
+], **OUT)
+end_screen('S69', who=('stella', 'ollie', 'bo'))
+sk.S[-1]['els'].insert(0, dict(t='x000_sky', x=960, y=540, tint='violet', gr=1, ident='sky', enter='fade', nokey=True)); sk.S[-1]['floor'] = False
 
-a = at('S69')
-scene('S69', [
-    tx('Next Time: The Supervolcano Under Yellowstone', 960, 110, 60, 'lemon', at=a('next time', -0.2)),
-    dict(t='rect', x=960, y=400, w=620, h=340, rx=24, fill='grid', stroke='paper', at=a('next time')),
-    ico('volcano', 960, 420, 160, at=a('supervolcano', -0.2)),
-    tx('Next Video', 960, 270, 40, 'paper', at=a('next time')),
-    dict(t='circle', x=960, y=740, r=96, fill='grid', stroke='lemon', w=6, at=a('Subscribe', -0.2)), tx('Subscribe', 960, 740, 36, 'lemon', at=a('Subscribe', -0.1)),
-    dict(t='ring', x=960, y=740, r=112, n=20, secs=0.8, color='lemon', pulse=[[a('Subscribe'), 0], [a('Subscribe', 0.6), 1], [1, 0.4]], at=a('Subscribe')),
-    ch('tess', 220, FLOOR, 260, 'happy', wear=TESS(), pose=[[0, 'wave']], at=a('Subscribe', -0.8)),
-    ch('bo', 420, FLOOR, 250, 'happy', pose=[[0, 'waveL']], at=0, wear=[wear('phone', 'body', dx=60, dy=-40, o=[[0.05, 1], [0.12, 0]])]),
-    ch('kiki', 620, FLOOR, 250, 'happy', at=a('Subscribe')),
-    ch('reggie', 1300, FLOOR, 280, 'happy', at=a('Subscribe', -0.4)),
-    ch('stella', 1500, FLOOR, 250, 'happy', pose=[[0, 'wave']], at=a('Subscribe', -0.2)),
-    ch('ollie', 1700, FLOOR, 250, [[0, 'happy'], [a('big questions'), 'excited']], pose=[[0, 'wave']], at=0, ident='grandpa', hat=False, wear=GRANDPA()[:2]),
-    tx('Keep Asking the Big Questions', 960, 1000, 50, 'lemon', at=a('big questions', -0.3)),
-])
-
-
-NOT_KF = {'sfx', 'marks', 'items', 'pts', 'wear', 'pin', 'vline', 'look'}
-def strict(v):
-    """Keyframe fractions must rise strictly (Remotion's interpolate); words late in a scene can clamp to 1.0."""
-    if not (isinstance(v, list) and v and all(isinstance(k, list) and len(k) == 2 and isinstance(k[0], (int, float)) for k in v)):
-        return v
-    out = []
-    for f, val in v:
-        if out and f <= out[-1][0]: f = out[-1][0] + 1e-4
-        out.append([round(f, 5), val])
-    return out
-def clean(e):
-    for k in list(e):
-        if k in NOT_KF:
-            if k == 'wear': e[k] = [clean(dict(w)) for w in e[k]]
-            continue
-        e[k] = strict(e[k])
-    return e
-
-finish()
-import json
-for sc in SK.S:
-    sc['els'] = [clean(e) for e in sc['els']]
-json.dump(SK.S, open(os.path.join(SK.VDIR, 'scenes.json'), 'w'), indent=1)
+# ---------------------------------------------------------------- write
+finish_places()
+fit_captions()
+finish_checked(expect=[f'S{i:02d}' for i in range(1, 70)])

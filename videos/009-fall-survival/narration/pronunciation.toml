@@ -1,20 +1,16 @@
-# Video 009 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
-# is loaded too; entries here win. Subtitles keep the real spelling.
-# Lowercase, hyphens, never capital syllables. Names in their own language.
-reviewed = ["Ollie", "Kiki", "Tess", "Stella", "Reggie", "Bo", "supervolcano", "ripcord", "Skydivers", "Stapp", "Halve", "Yellowstone", "Czechoslovakia", "Peruvian", "Everest", "Natasha", "Guinness", "Prague"]
+# Video 009 respellings. The shared dictionary (tools/narrate/pronunciation.toml) is loaded too; entries here win.
+# Subtitles keep the real spelling. One joined word each: hyphens make the voice stop inside the name.
+reviewed = ["Ollie", "Grandpa", "Skydivers", "Everest", "Peru", "Christmas"]
 
 [words]
 # Serbian: VU-lo-vich, soft "ch".
-"Vulović" = "voo-lo-vich"
-"Vesna" = "ves-na"
-# German Köpcke: "kerp-kuh".
-"Koepcke" = "kerp-kuh"
-"Juliane" = "yoo-lee-ah-nuh"
+"Vulović" = "Voolohvitch"
+"Vesna" = "Vessna"
+# German: Juliane "yoo-lee-AH-nuh", Köpcke "KERP-kuh".
+"Juliane" = "Yooliahna"
+"Koepcke" = "Kerpkuh"
 # Nicholas Alkemade was English: AL-kuh-mayd.
-"Alkemade" = "al-kuh-made"
-"Magee" = "muh-gee"
-# French town.
-"Saint-Nazaire" = "san nah-zair"
-"Haldane" = "hall-dane"
-"haematoma" = "hee-muh-toe-muh"
+"Alkemade" = "Alkamade"
+"Magee" = "McGhee"
+"Tai chi" = "Tie chee"
 "tai chi" = "tie chee"

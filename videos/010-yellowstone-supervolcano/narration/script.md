@@ -2,215 +2,233 @@
 
 ---
 
-## 1. Hook
+## 1. The Thing Under Her Feet
 
 [scene S01]
-Kiki is on holiday. She's standing on a wooden boardwalk in Yellowstone National Park, taking a photo of a steaming blue pool. She has no idea what's under her feet.
+Kiki is on holiday! She's in Yellowstone, the famous park in America, taking a photo of a beautiful blue pool. And the pool is steaming.
 
 [scene S02]
-Let's look. Four kilometres down, under the rock, there's a giant sponge of hot rock. Some of it is melted. And it's breathing. [S7]
+But look what's under her feet. A few kilometres down, there's a giant sponge of hot rock. Some of it is melted. And it breathes! [S7]
 
 [scene S03]
-The last time this thing fully woke up, it threw out about a thousand cubic kilometres of rock and ash. [S3] Spread out evenly, that would bury the whole US state of Connecticut seventy metres deep (estimate). That's a twenty storey building, from border to border. [S22]
+The last time this thing really woke up, it threw out enough rock and ash to bury a whole American state. As deep as a twenty storey building! [S3] [S22]
 
 [scene S04]
-Every year or two, the internet decides it's about to happen again. The animals are fleeing. The ground is bulging. It's overdue. [S9]
+And every year or two, the internet says it's about to happen again. The animals are running away! The ground is swelling! It's overdue! [S9]
 
 [scene S05]
-So today, two honest questions. Is Yellowstone really about to blow? And if it did, how bad would it really be? For the people next door, for your city, and for the whole planet. Let's go behind the question.
+So, is Yellowstone really about to blow? And if it did, would it be the end of us? Let's find out!
 
-## 2. A Volcano You Can Drive Through
+## 2. The Volcano You Can't See
 
 [scene S06]
-First, a surprise. You can't climb the Yellowstone volcano. There's no cone. No peak with smoke coming out of the top.
+Here's the first surprise. You can't climb this volcano! There's no mountain, and no smoking top.
 
 [scene S07]
-Instead, there's a hole. A huge, worn down bowl called a caldera, about 85 kilometres long and 45 kilometres wide. [S2] Millions of people drive across it every year without noticing. In 2025, the park counted about 4.8 million visits. [S20]
+Instead, there's a hole. A huge, old bowl in the ground, so wide that a car needs about an hour to drive across it. Millions of people visit every year, and most of them never notice! [S2] [S20]
 
 [scene S08]
-A caldera forms when a volcano empties so much, so fast, that the ground above it falls into the hole. It's less like a mountain, and more like a cave-in.
+How do you get a hole that big? A volcano empties itself so fast that the ground above it falls in. It's less like a mountain, and more like a cake that sinks in the middle!
 
 [scene S09]
-So why is there a volcano here at all? Deep under Yellowstone sits a hotspot: a patch of unusually hot rock, rising from inside the Earth. The hotspot more or less stays put. [S5]
+But why is there a volcano here at all? Because deep below, there's a hot spot. A patch of extra hot rock, rising from inside the Earth. And it hardly moves. [S5]
 
 [scene S10]
-But the ground above it doesn't. North America slides southwest a few centimetres every year, about as fast as your fingernails grow. [S5] [S26] So the hotspot has burned a trail across the continent, like a candle under a sheet of paper that someone keeps sliding.
+But the ground above it does! America slides along, about as fast as your fingernails grow. So the hot spot burns a trail, like a candle under a sheet of paper that someone keeps pulling. [S5] [S26]
 
 [scene S11]
-You can still see the scorch marks. A line of old volcanoes runs more than 750 kilometres across Idaho, and goes back about seventeen million years. [S2] Yellowstone is just where the paper is sitting today.
+And you can still see the burn marks! A long line of old volcanoes, all the way across Idaho. Yellowstone is just where the candle is burning today. [S2]
 
-## 3. The Three Giant Eruptions
+## 3. Three Giant Eruptions
 
 [scene S12]
-In the last two million years, Yellowstone has had three eruptions big enough to make a caldera. [S2]
+In the last two million years, Yellowstone has had three giant eruptions. And the first one was a monster! [S2]
 
 [scene S13]
-The first, about 2.1 million years ago, was the monster. It threw out about 2,450 cubic kilometres of rock and ash. [S2]
+How big? Well, meet Mount Saint Helens. In 1980, it blew the side off a whole mountain! It was a terrible day, and fifty-seven people died. [S23]
 
 [scene S14]
-To feel that number, meet Mount St. Helens. In 1980, it blew the side off a mountain and killed 57 people. [S23] It produced about 1.3 cubic kilometres of ash. [S17] The first Yellowstone eruption was close to two thousand times bigger (estimate).
+Now, let that blast be one small box. Yellowstone's first eruption was about two thousand of those boxes! [S2] [S17]
 
 [scene S15]
-Its scorching flows of gas and ash buried about 15,500 square kilometres. [S2] That's more than all of Connecticut. [S22]
+The second one was smaller. And the third one, about 630,000 years ago, made the bowl that people drive through today. [S2] [S3]
 
 [scene S16]
-The second, 1.3 million years ago, was smaller: around 280 cubic kilometres. The third, about 631,000 years ago, made the caldera you can drive through today. Around a thousand cubic kilometres. [S2] [S3]
+Scientists have a name for the very biggest ones. Super eruptions! Yellowstone has had two. [S1]
 
 [scene S17]
-Scientists call any eruption bigger than a thousand cubic kilometres a super eruption. [S1] So Yellowstone has crossed that line twice.
+But it isn't even the champion. About 74,000 years ago, a volcano called Toba, in Indonesia, was about five times bigger than Yellowstone's last one! So remember Toba. It comes back later, and it brings good news. [S16]
+
+## 4. What Is Really Down There
 
 [scene S18]
-But it's not even the biggest. About 74,000 years ago, a volcano called Toba, in Indonesia, had a super eruption about five times bigger than Yellowstone's last. [S16] Remember Toba. It comes back later, and it brings good news.
-
-## 4. What's Really Down There
+So what does it look like inside? Most people picture a giant lake of glowing lava. And that picture is wrong!
 
 [scene S19]
-Ask people to picture the inside of Yellowstone, and they imagine a huge underground lake of glowing lava. That picture is wrong.
+Scientists can look inside, a bit like a doctor scans a body. They send waves through the ground. And in melted rock, the waves slow down. [S6]
 
 [scene S20]
-Scientists scan the inside of Yellowstone a bit like doctors scan a body. They send waves through the ground and watch where they slow down. Melted rock slows them, so the slow zones show where the magma is.
+And what did they find? It's mostly solid! It's like a wet sponge. Hot rock, with a little bit of liquid in the holes. Even in the richest spot, only about a fifth of it is melted. [S6]
 
 [scene S21]
-What they found is mostly solid. It's a hot, crystal-packed mush, like a sponge with a little liquid in its holes. In 2022, a study found that even at its richest spot, only about 16 to 20 percent of it is melted. The authors said it shows no sign of getting ready to erupt. [S6]
+And to erupt, a volcano usually needs a lot more liquid than that. So it shows no sign of getting ready! [S6]
 
 [scene S22]
-Then, in 2025, a team of scientists drove a 53,000 pound shaking truck around the park at night. More than 600 sensors listened to the echoes. [S7]
+Then, scientists drove a giant shaking truck through the park, at night! Boom, boom, boom. And hundreds of little sensors listened to the echoes. [S7]
 
 [scene S23]
-They found the top of the magma system, a kind of lid, about 3.8 kilometres down. Gas seems to be leaking out of it slowly, through cracks. Brandon Schmandt, one of the scientists, called it "steady breathing." [S7] Not a bomb with a lit fuse. A big animal, asleep under a blanket of rock.
+And they found the lid. It sits a few kilometres down, and gas is slowly leaking out through the cracks. So the pressure doesn't build up. One scientist called it steady breathing! [S7]
+
+[scene S24]
+So it's not a bomb with a burning fuse. It's more like a big animal, asleep under a blanket of rock.
 
 ## 5. Three Myths
 
-[scene S24]
-Now, the rumours. Myth number one: Yellowstone is overdue.
-
 [scene S25]
-Here's the maths behind it. The three big eruptions were 2.1 million, 1.3 million, and 631,000 years ago. The gaps are about 800,000 and 670,000 years. And it's been about 631,000 years since the last one. So, any day now?
+Now, the rumours! Myth number one. Yellowstone is overdue.
 
 [scene S26]
-No. Two gaps aren't a pattern. If your phone rang on Monday, Wednesday and Friday, you wouldn't bet your life it'll ring on Sunday. The US Geological Survey says it plainly: you can't work out a repeat time from just two values. [S8]
+People look at the three big eruptions, and they see a clock. And they say, time's up! But volcanoes don't have a clock. And three eruptions are far too few to see a pattern. [S8]
 
 [scene S27]
-Their rough estimate for another super eruption is about one chance in 730,000, each year. That's about the same as the yearly chance of a one kilometre asteroid hitting the Earth. [S1]
+Imagine your phone rings on Monday, on Wednesday, and on Friday. Would you bet your house that it rings on Sunday?
 
 [scene S28]
-Myth number two: the animals are fleeing. In 2014, someone filmed bison running down a road in the park. It went viral as bison escaping an eruption. In fact, they were running deeper into the park. [S9]
+The real chance of a super eruption is tiny. Every year, it's about the same as the chance of a giant asteroid hitting the Earth! [S1]
 
 [scene S29]
-In 2025, videos of hundreds of mountain lions leaving Yellowstone spread online. The park has about 40 mountain lions. And the video showed them walking on snow. In July. [S9]
+Myth number two. The animals are running away! In 2014, a video of running bison went around the whole world. But the bison were running deeper into the park! [S9]
 
 [scene S30]
-Myth number three: the ground is rising fast. The ground does move. Between 2004 and 2010, parts of the caldera rose by about 7 to 12 centimetres a year. [S8] But Yellowstone does this all the time. It rises, it sinks, it rises again. It's breathing, not bulging.
+And in 2025, there were videos of hundreds of mountain lions, leaving Yellowstone. But the park only has about forty! And in the video, they walked through snow. In July! [S9]
 
 [scene S31]
-And the earthquakes? Yellowstone has between one and three thousand every year. [S1] Almost all of them are rocks cracking under stress, not magma on the move. [S8] And right now, the official alert level is Normal. [S29]
+Myth number three. The ground is swelling! And that one is true. But it goes up, and it goes down, and it goes up again. It has always done that. It's breathing! [S8]
+
+[scene S32]
+And the earthquakes? There are around two thousand of them in a normal year, and most are so small that nobody feels them. That's completely normal here! [S1] [S8]
 
 ## 6. What If It Woke Up?
 
-[scene S32]
-So, not overdue. No fleeing animals. No runaway bulge. But let's do the thought experiment properly. Let's pretend the odds come up, and Yellowstone wakes up for real.
-
 [scene S33]
-The first thing to know: it wouldn't be a surprise. Scientists expect weeks, months, maybe even years of warning: strong earthquake swarms and fast ground movement. [S1] Yellowstone is one of the most watched volcanoes on Earth. People would have time to leave.
+So, it's not overdue. The animals are fine. And the ground is just breathing. But let's play the game anyway! Let's say that Yellowstone wakes up.
 
 [scene S34]
-The second thing is stranger. It might not be one giant bang. In the layers of the biggest eruption, scientists found signs of rain, snow and hail falling between layers of ash. [S4]
+First, it wouldn't be a surprise. There would be strong earthquakes, and the ground would move fast, for weeks, or months, or maybe even years before. And hundreds of instruments are watching! So people would have time to leave. [S1]
 
 [scene S35]
-That eruption started and stopped for probably several weeks. Then came huge blasts, each one over in days, with breaks of weeks or months between them. And then a break of years, maybe decades, before the last one. [S4] The youngest super eruption came in separate blasts too, years to decades apart. [S3] So a super eruption might be less like one explosion, and more like a terrible season. Or a terrible generation.
-
-## 7. The Flows and the Ash
+And second, it might not be one big bang! In the old ash, scientists found signs of rain, snow and hail, in between the layers. So there were breaks. [S4]
 
 [scene S36]
-When the big blasts come, the deadliest thing isn't lava. It's a pyroclastic flow: a cloud of ash, gas and rock so hot and heavy that it doesn't rise. It pours along the ground like an avalanche, usually faster than 80 kilometres an hour, and hundreds of degrees hot. [S24]
+A blast. Then a break of weeks or months. Then another blast. And then, maybe, a break of many years! [S4]
 
 [scene S37]
-In the last super eruption, those flows covered about 7,500 square kilometres. [S2] That's bigger than the state of Delaware. [S22] Anyone still inside that zone wouldn't survive. That's why the warning matters so much. But this part is still local. The real story is the ash.
+So a super eruption might be less like one explosion, and more like a terrible season. Or even a terrible lifetime.
+
+## 7. The Ash
 
 [scene S38]
-Normally, a volcano's ash drifts with the wind in a long fan. But a super eruption is so big that it makes its own weather. Its plume spreads out high in the sky as a giant umbrella cloud, pushing outward in every direction, even against the wind. [S10]
+And the deadliest part isn't the lava. It's a cloud of hot gas, ash and rock. It's so heavy that it can't rise. So it races along the ground, faster than a car in the city! [S24]
 
 [scene S39]
-In 2014, a team led by Larry Mastin at the US Geological Survey simulated where the ash would go. Their model pushed ash more than 1,500 kilometres upwind. Instead of a fan, you get a bull's-eye, centred on Wyoming. [S10]
+Nobody inside that zone would survive. That's why the warning matters so much. But this part stays close to the park. The big story is the ash. [S2]
 
 [scene S40]
-City by city, here's what the model showed. In Billings, Montana, and Casper, Wyoming: from a few centimetres to more than a metre of ash. In Minneapolis and Des Moines: centimetres. In Seattle and Portland: up to a few centimetres. In California: millimetres to centimetres. And in New York and Washington: millimetres, or less. [S10]
+Normally, the wind blows the ash away in one long fan. But a super eruption is so big that it makes its own wind! The cloud opens up like a giant umbrella, in every direction. [S10]
 
 [scene S41]
-That might not sound like much. But volcanic ash isn't soft like campfire ash. It's tiny, hard, scratchy bits of rock and glass, and it conducts electricity when it's wet. [S27] Wet ash can weigh twice as much as dry ash, and ten centimetres or more can bring down weak roofs. [S11] Ash can cut the power and close the roads. [S28]
+So scientists let a computer work out where the ash would fall. And it looks like a target, with Yellowstone in the middle! [S10]
 
 [scene S42]
-Now picture the middle of that bull's-eye: Montana, Wyoming, Idaho, the Dakotas, Nebraska, Colorado. Some of America's most important farm and ranch land, under a grey blanket. The US Geological Survey says a super eruption would hit human activity, especially farming, for many years. [S12]
+Close to the park, it could be more than a metre deep. In Seattle, maybe a few centimetres. And in New York, just a thin layer of dust. [S10]
+
+[scene S43]
+And that doesn't sound so bad, does it? But volcanic ash isn't soft! It's made of tiny pieces of rock and glass. And when it gets wet, it gets really heavy. [S27] [S11]
+
+[scene S44]
+It can break roofs. It can cut the power. And it can close roads and airports. [S11] [S28]
+
+[scene S45]
+And right in the middle of that target are some of America's most important farms. Under a grey blanket, maybe for years! [S12]
 
 ## 8. The Cold Years
 
-[scene S43]
-And then the disaster leaves North America. Big eruptions throw sulfur gas high into the sky. It turns into a haze of tiny droplets that bounce sunlight back into space. The whole planet cools.
-
-[scene S44]
-We've seen it happen. In 1991, Mount Pinatubo in the Philippines erupted. It was about a thousand times smaller than Yellowstone's biggest eruption. And still, the world cooled by about 0.7 degrees Celsius, for around three years. [S12]
-
-[scene S45]
-Go back to 1815. Mount Tambora, in Indonesia, had the largest eruption in recorded history. [S25] Its haze cooled the Earth by about half a degree. And 1816 became the year without a summer. Frost wrecked crops in New England. Famine and cholera hit India. Rice harvests failed in China. [S13]
-
 [scene S46]
-So what would a Yellowstone super eruption do? Here, we have to be honest about what we don't know. One older study suggested Toba might have cooled the planet by as much as 8 degrees Celsius (estimate). [S15]
+And then, the disaster leaves America. High up in the sky, gas from the volcano turns into a thin, bright haze. It throws some of the sunlight back into space. And the whole world gets colder! [S12]
 
 [scene S47]
-But in 2024, a team led by Zachary McGraw at NASA and Columbia University ran new simulations. In a super eruption, the tiny sulfur droplets clump together into bigger ones, which are worse at blocking sunlight. Their result: probably no more than about one and a half degrees of cooling, even for the biggest blasts (estimate). [S14]
+We've seen this before. In 1991, a volcano called Pinatubo erupted in the Philippines. It was tiny, next to Yellowstone! And still, the whole world cooled down for a few years. [S12]
 
 [scene S48]
-That's the latest estimate, not the final word. And one and a half degrees, for a few years, is about three times the chill that caused the year without a summer (estimate). Expect failed harvests, higher food prices, and real hunger in places that already struggle. Scientists say clearly that they can't predict exactly what would happen, or for how long. [S12]
-
-## 9. Is It the End of Humanity?
+And in 1815, there was a bigger one. Tambora, in Indonesia. The next year became the year without a summer! There was frost in June. And harvests failed, from America to China. [S13] [S25]
 
 [scene S49]
-So, is this the end of the world? Remember Toba, the super eruption five times bigger than Yellowstone's last? For years, some scientists thought it nearly wiped out our species. [S16]
+So what would Yellowstone do? Honestly, nobody knows for sure! Some old studies said it could be terribly cold. [S15]
 
 [scene S50]
-Then, in 2018, researchers digging at Pinnacle Point, on the coast of South Africa, found tiny shards of volcanic glass that matched Toba, about nine thousand kilometres away (estimate). Around them were more than 400,000 stone tools and other finds. Below the ash, in it, and above it. [S15]
+But a new one, from 2024, says something different. In a giant eruption, the tiny drops in the haze stick together. And big drops are bad at blocking the Sun! So maybe it would only be two or three times worse than that year without a summer. [S14]
 
 [scene S51]
-The people living there didn't die out. They kept going for thousands of years, and even came up with new tools. [S15] And Yellowstone's own super eruptions didn't cause any extinctions. [S8]
+And that's still really bad. There would be failed harvests, expensive food, and real hunger. For the whole world, those would be some very hard years. [S12]
+
+## 9. Is It the End of Us?
 
 [scene S52]
-So, how bad would it really be? For the land around the park: catastrophic. For the American heartland: a disaster lasting years. For the world: some very hard, hungry years. But not the end of humanity. Not even close.
-
-## 10. What's Actually Coming
+But would it be the end of us? Remember Toba! The giant one. For years, some scientists thought that it almost wiped out all humans. [S16]
 
 [scene S53]
-So if a super eruption is so unlikely, what should you actually expect from Yellowstone? Smaller things. Much more often.
+Then, in South Africa, researchers dug into the ground beside the sea. And they found tiny pieces of glass from Toba. From a volcano on the other side of an ocean! [S15]
 
 [scene S54]
-Since the last super eruption, Yellowstone has had about 80 smaller eruptions. Most were slow lava flows that ooze rather than explode. The most recent was about 70,000 years ago. [S1] If Yellowstone ever erupts again in our lifetimes, which is still very unlikely, it would probably look like that. [S8]
+And all around that glass, there were stone tools. Below it. Inside it. And above it! [S15]
 
 [scene S55]
-Then there are earthquakes. In 1959, a magnitude 7.3 earthquake hit just west of the park, in the middle of the night. The side of a mountain slid onto a campground. At least 26 people died there, and the rubble dammed a river into a brand new lake. It's still called Earthquake Lake. [S19]
+So the people there didn't die out. They kept going! They even invented new tools. [S15]
 
 [scene S56]
-And the danger that's closest of all? Steam. On the morning of July 23rd, 2024, a pool in Biscuit Basin, not far from Old Faithful, suddenly exploded. Hot water, mud and rocks shot 120 to 180 metres into the air, in front of tourists. The boardwalk was smashed. Nobody was hurt. And the instruments saw nothing coming. [S18]
+So, how bad would it be? For the land around the park, a catastrophe. For America, a disaster for years. For the world, some very hard years. But the end of humanity? No!
+
+## 10. What Is Really Coming
 
 [scene S57]
-That's a hydrothermal explosion: underground water flashing into steam, like a pressure cooker losing its lid. Small ones happen somewhere in the park a few times every year. [S18] Biscuit Basin did it again in 2026, in June and in September. [S30] [S29] They're by far the most likely explosive event at Yellowstone. [S8] So the real advice is boring, and very useful: stay on the boardwalk.
-
-## 11. Could We Switch It Off?
+So what should you really expect from Yellowstone? Smaller things. And much more often!
 
 [scene S58]
-One last question. If the heat is down there, could we just turn it off? In 2017, a NASA engineer, Brian Wilcox, sketched an idea. Drill wells into the hot rock from outside the park, pump water through, and pull the heat out. Maybe even make electricity. Rough cost: about 3.46 billion dollars. [S21]
+Since the last giant eruption, there have been dozens of smaller ones. And most of them were slow, thick lava that just crawls along. The last one was about 70,000 years ago! [S1]
 
 [scene S59]
-The catch? It would take thousands of years. And drilling in the wrong place might, in theory, trigger the very thing you're trying to stop. [S21] The US Geological Survey also doubts drilling would help much, because holes that deep tend to seal up. [S1]
+Then there are earthquakes. In 1959, a strong one hit right next to the park, in the middle of the night. The side of a mountain slid down, and it blocked a river. And that made a brand new lake! It's still there. They call it Quake Lake. [S19]
 
 [scene S60]
-So for now, our best tool is the one we already have: watching. Seismometers, GPS stations, satellites, and scientists checking the data every single day.
-
-## 12. Outro
+And the closest danger of all? Steam! In July 2024, a quiet pool suddenly exploded, right in front of the tourists! Rocks and hot water flew higher than a thirty storey building. And luckily, nobody was hurt! [S18]
 
 [scene S61]
-So, is Yellowstone about to blow? No. It's not overdue. The magma is mostly solid, and the system is slowly breathing out. If it ever did go, it would be awful for the American West, and hard years for the whole planet. But we'd see it coming, and people have lived through bigger ones before.
+It works like a pot with a tight lid. Hot water gets trapped under the ground. And then, suddenly, it all turns into steam. Boom! Small ones happen every year. [S18]
 
 [scene S62]
-The most dangerous thing at Yellowstone today isn't the supervolcano. It's the boiling water, a few steps off the boardwalk.
+So the best advice is really boring. Stay on the boardwalk! [S8]
+
+## 11. Can We Switch It Off?
 
 [scene S63]
-If you enjoyed this, next time we go back to the year 536, when the Sun went dim, and some say it was the worst year to be alive. [S31] Subscribe so you don't miss it. And keep asking the big questions.
+One last question. If the heat is the problem, can we just cool it down? A NASA engineer really thought about it! Drill deep holes, pump in cold water, and take the heat out. You could even make electricity! [S21]
+
+[scene S64]
+But there's a catch. It would take thousands of years! And if you drill in the wrong place, you might start the very thing that you want to stop. [S21]
+
+[scene S65]
+So for now, we do the smartest thing. We watch it! Every single day.
+
+## 12. Asleep, and Breathing
+
+[scene S66]
+So, is Yellowstone about to blow? No! It isn't overdue. It's mostly solid. And it's slowly breathing out.
+
+[scene S67]
+And if it ever did wake up, it would be awful. But we would see it coming. And people have lived through an even bigger one before!
+
+[scene S68]
+So the most dangerous thing at Yellowstone today isn't the super volcano. It's the boiling water, one step off the boardwalk. Kiki, stay on the path!
+
+[scene S69]
+There are more big questions waiting for you in the other videos on this channel. Subscribe so you don't miss the next one! And keep asking the big questions.
