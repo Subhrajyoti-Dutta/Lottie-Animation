@@ -8,6 +8,7 @@ Run (numpy only):  python3 tools/sound/make_sounds.py [--out public]
 Writes public/sfx/*.wav (48 kHz mono) and public/music/*.wav (48 kHz stereo).
 """
 import argparse
+import json
 import os
 import wave
 
@@ -271,6 +272,16 @@ def swell(sec=2.8):
     return fade(reverb(x, 1.8, 0.35)[:n], 0.01, 0.2)
 
 
+def card_air(sec=2.8):
+    """The chapter card arriving: one slow breath of air with no notes in it, so it can never sound like a
+    second piece of music on top of the bed (creator's review, 25 Dec 2026)."""
+    tt = t_axis(sec)
+    u = tt / sec
+    e = np.where(u < 0.5, np.sin(np.pi * u) ** 2, np.sin(np.pi * u) ** 1.5)
+    x = svf(noise(sec), 500 + 900 * np.sin(np.pi * u), q=0.8, mode='bp') + 0.5 * svf(noise(sec), 260, q=0.7)
+    return fade(x * e, 0.02, 0.2)
+
+
 def click(sec=0.06, f=1800):
     n = int(sec * SR)
     return fade(osc(f, n=n) * env_ad(n, 0.0005, 12) + svf(noise(sec), 3000) * env_ad(n, 0.0002, 40) * 0.4)
@@ -313,6 +324,10 @@ SFX = {
     'swell': swell,
     'click': lambda: click(),
     'click_lo': lambda: click(0.07, 1100),
+    'card_air': card_air,
+    # one file per note of the scale (0 = C ... 11 = B): SoundLayer picks a note of the chord the music is playing
+    **{f'mallet_n{i}': (lambda i=i: marimba(440 * 2 ** ((72 + i - 69) / 12))) for i in range(12)},
+    **{f'chime_n{i}': (lambda i=i: ding(1.7, 440 * 2 ** ((79 + (i - 7) % 12 - 69) / 12))) for i in range(12)},
 }
 
 
@@ -431,20 +446,152 @@ def journey():
     ])
 
 
-MUSIC = {
+# ---- clean beds (25 Dec 2026). The creator heard "multiple parts of the music one over each other": in the beds
+# above each chord rings 1.2 s into the next one, under a long reverb, and jumps to a new position every time.
+# Here four voices move by the smallest steps, a note shared by two chords is simply held, a changed note hands
+# over in 0.5 s, plucks stop at the chord change, and the chords have no clashing neighbour notes.
+QUAL = {'': (0, 4, 7), 'm': (0, 3, 7), 'm7': (0, 3, 7, 10), 'add9': (0, 2, 4, 7), 'sus2': (0, 2, 7), 'sus4': (0, 5, 7)}
+
+
+def parse(name):
+    root = name[:2] if name[1:2] == '#' else name[:1]
+    return NOTE[root], QUAL[name[len(root):]]
+
+
+def pcs(name):
+    r, q = parse(name)
+    return [(r + i) % 12 for i in q]
+
+
+def voicings(prog, lo=50, hi=70):
+    """Four voices per chord, each chord as close as possible to the one before (and the last close to the first)."""
+    from itertools import combinations
+    opts = []
+    for c in prog:
+        need = set(pcs(c))
+        notes = [m for m in range(lo, hi + 1) if m % 12 in need]
+        opts.append([v for v in combinations(notes, 4)
+                     if {m % 12 for m in v} == need and min(b - a for a, b in zip(v, v[1:])) >= 2])
+    dist = lambda a, b: sum(abs(x - y) for x, y in zip(a, b))
+    best = None
+    for first in opts[0]:
+        cost = {first: (0, [first])}
+        for o in opts[1:]:
+            cost = {v: min(((c + dist(u, v), path + [v]) for u, (c, path) in cost.items()), key=lambda t: t[0]) for v in o}
+        c, path = min(((c + dist(v, first), path) for v, (c, path) in cost.items()), key=lambda t: t[0])
+        if best is None or c < best[0]: best = (c, path)
+    return best[1]
+
+
+JOIN = 0.5  # seconds in which one chord hands over to the next
+
+
+def clean_bed(prog, bpm, beats=8, bright=1300, arp=(0, 2, 1, 3), arp_oct=5, arp_gain=0.08, pulse=0.0, beat=0.0):
+    """A looping bed. arp_gain and pulse may be lists (one value per phrase of four chords); they glide from
+    phrase to phrase, so no layer ever starts or stops at once."""
+    beat_s = 60 / bpm
+    seg = beats * beat_s
+    k = len(prog)
+    n = int(round(seg * k * SR))
+    out = np.zeros((2, n))
+
+    def add(x, at, gl, gr):
+        idx = (int(round(at * SR)) + np.arange(len(x))) % n
+        out[0][idx] += x * gl
+        out[1][idx] += x * gr
+
+    def level(v, at):
+        if np.isscalar(v): return v
+        ph = at / (4 * seg) - 0.5
+        i = int(np.floor(ph)); u = ph - i
+        u = (1 - np.cos(np.pi * u)) / 2
+        return v[i % len(v)] * (1 - u) + v[(i + 1) % len(v)] * u
+
+    def held(track, make, gl, gr):
+        """One voice: neighbouring chords with the same note become one long held note."""
+        start = next((i for i in range(k) if track[i] != track[i - 1]), 0)
+        i = 0
+        while i < k:
+            j = i
+            while j < k and track[(start + j) % k] == track[(start + i) % k]: j += 1
+            m = int(((j - i) * seg + JOIN) * SR)
+            e = np.ones(m); q = int(JOIN * SR); ramp = np.sin(np.linspace(0, np.pi / 2, q))
+            e[:q] = ramp; e[-q:] = ramp[::-1]
+            for g, d in ((gl, 0.9993), (gr, 1.0007)):
+                x = make(440 * 2 ** ((track[(start + i) % k] - 69) / 12) * d, m) * e
+                add(x, (start + i) * seg - JOIN / 2, g if g is gl else 0, g if g is gr else 0)
+            i = j
+
+    V = voicings(prog)
+    for v in range(4):
+        pan = (-0.3, 0.2, -0.1, 0.3)[v]
+        gl, gr = [0.2 * (1 - pan)], [0.2 * (1 + pan)]
+        held([c[v] for c in V], lambda f, m: fft_lowpass(osc(f, n=m, shape='soft_saw', phase=v), bright), gl[0], gr[0] + 1e-12)
+    bass = [36 + (parse(c)[0] - 36 % 12) % 12 for c in prog]
+    bass = [b if b >= 38 else b + 12 for b in bass]
+    held(bass, lambda f, m: osc(f, n=m), 0.17, 0.17 + 1e-12)
+
+    for ci, name in enumerate(prog):
+        t0 = ci * seg
+        tones = sorted((12 * (arp_oct + 1) + p for p in {*pcs(name)}))
+        for s in range(beats * 2):
+            at = t0 + s * beat_s / 2
+            o = arp[s % len(arp)]
+            f = 440 * 2 ** ((tones[o % len(tones)] + 12 * (o // len(tones)) - 69) / 12)
+            x = pluck(f, beat_s * 2)
+            # stop ringing when the chord changes
+            end = int((t0 + seg + 0.12 - at) * SR)
+            if end < len(x):
+                x = x[:end]; q = min(end, int(0.2 * SR)); x[-q:] *= np.linspace(1, 0, q)
+            pan = 0.35 * np.sin(s * np.pi / 4)
+            g = level(arp_gain, at)
+            add(x, at, g * (1 - pan), g * (1 + pan))
+        for b in range(beats):
+            at = t0 + b * beat_s
+            g = level(pulse, at)
+            if g > 0.002:
+                m = int(0.3 * SR)
+                x = fft_lowpass(osc(440 * 2 ** ((bass[ci] - 69) / 12), n=m, shape='soft_saw') * env_ad(m, 0.008, 3), 450)
+                add(x, at, g, g)
+            if beat:
+                add(kick(), at, beat, beat)
+                h = noise(0.06); hat = (h - fft_lowpass(h, 6000)) * env_ad(len(h), 0.002, 5)  # a soft shaker
+                add(hat, at + beat_s / 2, beat * 0.05, beat * 0.06)
+    # a small, light room, computed around the loop so the end flows into the start
+    wet = [reverb(np.concatenate([c, c]), 1.1, 0.07)[n:2 * n] for c in out]
+    x = np.stack(wet)
+    # every bed equally loud (about -15 LUFS)
+    x *= 10 ** (-17 / 20) / x.std()
+    return x * min(1, 0.85 / np.abs(x).max())
+
+
+BEDS = {
     # calm curiosity: hook, explainer chapters
-    'wonder': lambda: bed([('F', 'lyd'), ('C', 'add9'), ('A', 'min7'), ('G', 'sus2'), ('D', 'min7'), ('A#', 'maj7'), ('F', 'add9'), ('C', 'sus2')], 84),
-    # building unease: the approach, Bo and Stella's stories
-    'tension': lambda: bed([('D', 'min9'), ('A#', 'maj7'), ('D', 'min9'), ('A', 'sus4'), ('G', 'min9'), ('A#', 'lyd'), ('D', 'sus2'), ('A', 'sus4')], 92, arp_oct=4, pulse=True, bright=900,
-                           arp_pattern=(0, 2, 1, 3, 0, 2, 1, 2)),
-    # open questions: physics breaks, unsolved mystery
-    'mystery': lambda: bed([('E', 'sus2'), ('C', 'lyd'), ('A', 'min9'), ('B', 'sus4'), ('C', 'maj7'), ('G', 'sus2'), ('A', 'min7'), ('B', 'sus4')], 70, arp=True, bright=1100,
-                           arp_pattern=(3, 1, 2, 0, 2, 1)),
-    # bright ending: both true, outro
-    'outro': lambda: bed([('G', 'add9'), ('D', 'sus2'), ('E', 'min7'), ('C', 'maj7')], 100, beat=True, bright=1800, bars_per_chord=2),
-    # one long seamless bed for a whole video (001 uses it for every chapter)
-    'journey': journey,
+    'wonder': dict(prog='C G Am F C G F G Am F C G F C Dm G'.split(), bpm=84),
+    # building unease: the approach, danger
+    'tension': dict(prog='Am F Dm E Am C Dm E Am F C G Dm Am E E'.split(), bpm=92, arp_oct=4, pulse=0.13, bright=950, arp_gain=0.09),
+    # open questions, unsolved mystery
+    'mystery': dict(prog='Em C Am Bm Em G Am Bm C G Am Em C G D D'.split(), bpm=70, bright=1100, arp=(3, 1, 2, 0)),
+    # bright ending
+    'outro': dict(prog='G D Em C G D C D'.split(), bpm=100, beat=0.3, bright=1700),
+    # one long bed (3 min 36 s) for a whole video: sparse, fuller, deeper, thoughtful, brighter, back to sparse
+    'voyage': dict(prog=('C G Am F C G F G Am F C G F C Dm G Am Em F C Dm Am F G '
+                         'Am C F G C Em F G C G Am F').split(), bpm=80,
+                   arp_gain=[0.04, 0.06, 0.08, 0.06, 0.05, 0.075, 0.09, 0.08, 0.05], pulse=[0, 0, 0, 0.07, 0.09, 0.04, 0, 0, 0]),
 }
+
+# the first long bed, kept unchanged because video 001 uses it
+MUSIC = {'journey': journey, **{name: (lambda kw=kw: clean_bed(**kw)) for name, kw in BEDS.items()}}
+JOURNEY = ('F:lyd C:add9 A:min7 G:sus2 D:min7 A#:maj7 F:add9 C:sus2 F:lyd C:add9 A:min7 G:sus2 D:min9 A#:maj7 G:min9 A:sus4 '
+           'A:min9 F:maj7 C:add9 G:sus4 D:min7 A#:maj7 F:add9 C:sus2 A#:lyd F:add9 G:sus2 C:sus2').split()
+
+
+def chord_table():
+    """Which notes (0 = C ... 11 = B) every bed plays and when, so SoundLayer can tune chimes to the music."""
+    t = {'journey': {'seg': 6.0, 'chords': [[round(12 * np.log2(f / hz('C', 3))) % 12 for f in chord(*c.split(':'))] for c in JOURNEY]}}
+    for name, kw in BEDS.items():
+        t[name] = {'seg': kw.get('beats', 8) * 60 / kw['bpm'], 'chords': [pcs(c) for c in kw['prog']]}
+    return t
 
 
 def main():
@@ -455,6 +602,7 @@ def main():
     if os.path.islink(os.path.normpath(a.out)) and not os.path.isdir(a.out):
         raise SystemExit('STOPPED: the secondary drive is not connected (public/ lives there). Nothing was written.')
     only = set(a.only.split(',')) - {''}
+    json.dump(chord_table(), open(os.path.join(os.path.dirname(__file__), '..', '..', 'shared', 'audio', 'chords.json'), 'w'), default=int)
     for name, fn in SFX.items():
         if only and name not in only: continue
         write(os.path.join(a.out, 'sfx', name + '.wav'), norm(fn()))

@@ -82,7 +82,10 @@ video 001. Each rule is a standing rule for every video. Where a rule says
 21. Sound effects are attention-grabbing but VARIED and sparse: sound
     families rotate, never the same sound twice in a row, at least 1.2 s
     between effects, at most 3 effects per scene, no swish on every scene
-    change (user: "whoosh everywhere is weird"). Chapter card = soft pad swell.
+    change (user: "whoosh everywhere is weird"). Chapter card = a soft breath of air with no notes (a chord there sounds
+    like a second piece of music over the bed; user, 25 Dec 2026). Sounds that
+    are clear notes (mallet, chime) take a note of the chord the bed is playing;
+    two beds never play at once: the old one fades out before the next fades in.
 22. All sounds are made by tools/sound/make_sounds.py (original, commercially
     safe, logged in shared/audio/LICENSES.md). Add new sound families there
     if a topic needs one; never download unlicensed audio.

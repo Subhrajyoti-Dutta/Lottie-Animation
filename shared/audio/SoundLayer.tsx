@@ -7,21 +7,23 @@
 import React from 'react';
 import { Audio, Easing, Sequence, interpolate, staticFile } from 'remotion';
 import type { SceneData, El } from '../engine/Engine';
+import CHORDS from './chords.json';
 
 export type SfxName =
   | 'whoosh' | 'whoosh_b' | 'whoosh_long' | 'swish' | 'pop' | 'pop_soft' | 'boing' | 'boing_small' | 'thud' | 'boom'
   | 'rumble_loop' | 'riser' | 'sparkle' | 'ding' | 'tick' | 'slide' | 'slide_down' | 'wobble' | 'step' | 'stretch' | 'zap'
-  | 'air_1' | 'air_2' | 'air_3' | 'mallet_c' | 'mallet_e' | 'mallet_g' | 'mallet_a' | 'mallet_d'
-  | 'bloop' | 'bloop_low' | 'chime_hi' | 'chime_lo' | 'swell' | 'click' | 'click_lo';
-export type MusicName = 'wonder' | 'tension' | 'mystery' | 'outro' | 'journey';
+  | 'air_1' | 'air_2' | 'air_3' | 'mallet' | 'chime'
+  | 'bloop' | 'bloop_low' | 'card_air' | 'click' | 'click_lo';
+/** 'voyage' is one long bed for a whole video; 'journey' is the older one, kept for video 001. */
+export type MusicName = 'wonder' | 'tension' | 'mystery' | 'outro' | 'journey' | 'voyage';
 
 /** Level of each effect relative to the narrator (1.0). Pure tones sit lower. */
 export const SFX_GAIN: Record<SfxName, number> = {
   whoosh: 0.24, whoosh_b: 0.24, whoosh_long: 0.3, swish: 0.15, pop: 0.2, pop_soft: 0.16, boing: 0.16, boing_small: 0.13,
   thud: 0.34, boom: 0.45, rumble_loop: 0.2, riser: 0.2, sparkle: 0.17, ding: 0.13, tick: 0.07,
   slide: 0.06, slide_down: 0.06, wobble: 0.06, step: 0.12, stretch: 0.22, zap: 0.16,
-  air_1: 0.22, air_2: 0.2, air_3: 0.18, mallet_c: 0.13, mallet_e: 0.13, mallet_g: 0.13, mallet_a: 0.12, mallet_d: 0.11,
-  bloop: 0.12, bloop_low: 0.14, chime_hi: 0.1, chime_lo: 0.12, swell: 0.3, click: 0.1, click_lo: 0.1,
+  air_1: 0.22, air_2: 0.2, air_3: 0.18, mallet: 0.12, chime: 0.11,
+  bloop: 0.12, bloop_low: 0.14, card_air: 0.26, click: 0.1, click_lo: 0.1,
 };
 
 /**
@@ -29,10 +31,10 @@ export const SFX_GAIN: Record<SfxName, number> = {
  * sound never plays twice in a row and each family rotates through its variety.
  */
 const FAMILY = {
-  appear: ['mallet_c', 'bloop', 'mallet_g', 'pop_soft', 'mallet_e', 'bloop_low', 'mallet_a', 'mallet_d', 'pop'],
+  appear: ['mallet', 'bloop', 'pop_soft', 'mallet', 'bloop_low', 'pop'],
   move: ['air_1', 'air_2', 'air_3'],
   fast: ['whoosh', 'whoosh_b'],
-  reveal: ['chime_lo', 'sparkle', 'chime_hi'],
+  reveal: ['chime'],
   impact: ['thud'],
   big: ['boom'],
   jump: ['boing', 'boing_small'],
@@ -44,7 +46,7 @@ const FAMILY = {
   stretch: ['stretch'],
   zap: ['zap'],
   rise: ['riser'],
-  card: ['swell'],
+  card: ['card_air'],
   rumble: ['rumble_loop'],
 } as const satisfies Record<string, readonly SfxName[]>;
 type Family = keyof typeof FAMILY;
@@ -55,11 +57,32 @@ const RHYTHM: Family[] = ['step', 'tick'];
 const MIN_GAP_SEC = 1.2;
 const SCENE_BUDGET = 3;
 
+/**
+ * Sounds that are a clear note play in the key of the music (creator's review, 25 Dec 2026: "multiple parts of the
+ * music one over each other"): one file per note of the scale, and the mixer picks a note of the chord the bed is
+ * playing at that moment. chords.json is written by tools/sound/make_sounds.py together with the beds.
+ */
+const TUNED: SfxName[] = ['mallet', 'chime'];
+const chordNote = (bed: MusicName | undefined, sec: number, turn: number): number => {
+  const b = bed && (CHORDS as unknown as Record<string, { seg: number; chords: number[][] }>)[bed];
+  if (!b) return 0;
+  const n = b.chords.length;
+  const at = (sec / b.seg) % n;
+  const i = Math.floor(at);
+  const now = b.chords[i];
+  const next = b.chords[(i + 1) % n];
+  // the note rings for about a second: near a chord change take a note that both chords share
+  const left = (1 - (at - i)) * b.seg;
+  const both = now.filter((p) => next.includes(p));
+  const pool = left > 1.2 ? now : both.length ? both : next;
+  return pool[turn % pool.length];
+};
+
 /** Music level while the narrator talks, and in pauses. */
 const MUSIC_UNDER_VOICE = 0.11;
 const MUSIC_IN_GAPS = 0.27;
-/** Seconds of the equal-power crossfade when the bed changes, and of the whole-video fade in / fade out. */
-export const MUSIC_CROSSFADE_SEC = 6;
+/** Seconds for a change of bed (first half: the old one fades out, second half: the new one fades in), and of the whole-video fade in / fade out. */
+export const MUSIC_CHANGE_SEC = 6;
 export const MUSIC_FADE_IN_SEC = 4;
 export const MUSIC_FADE_OUT_SEC = 9;
 
@@ -247,7 +270,8 @@ export const SoundLayer: React.FC<{
   const cues = mix([...slots.flatMap((sl) => (byId[sl.id] ? sceneCues(byId[sl.id], sl, fps) : [])), ...cardCues], fps);
   const talk = speechCurve(timing, fps);
   // music (creator's rule, 24 Dec 2026: never an abrupt end or restart): chapters that share a bed are one
-  // unbroken run; a change of bed is a slow equal-power crossfade centred on the chapter change; every bed
+  // unbroken run; at a change of bed the old one fades out completely before the new one
+  // fades in, around the chapter card, so two beds never play over each other (25 Dec 2026); every bed
   // plays on the video's own clock (so a chapter render starts mid-bed, exactly as in the full video);
   // the music fades in at the very start and fades out over the last seconds of the video
   const chapters = [...new Set(slots.map((s) => s.chapter))];
@@ -261,14 +285,15 @@ export const SoundLayer: React.FC<{
     if (last) last.to = from;
     runs.push({ name, from, to: total });
   }
-  const XF = Math.round(MUSIC_CROSSFADE_SEC * fps);
+  const XF = Math.round(MUSIC_CHANGE_SEC * fps);
+  const bedAt = (f: number) => [...runs].reverse().find((r) => f >= r.from)?.name;
   const fadeIn = Math.round(MUSIC_FADE_IN_SEC * fps);
   const fadeOut = Math.round(MUSIC_FADE_OUT_SEC * fps);
   return (
     <>
       {runs.map((run, i) => {
-        const from = i === 0 ? 0 : Math.max(0, run.from - XF / 2);
-        const to = i === runs.length - 1 ? total : Math.min(total, run.to + XF / 2);
+        const from = i === 0 ? 0 : run.from;
+        const to = i === runs.length - 1 ? total : run.to;
         if (to <= from) return null;
         return (
           // loopVolumeCurveBehavior="extend": the volume curve keeps counting frames across loops (Remotion's
@@ -280,9 +305,9 @@ export const SoundLayer: React.FC<{
               const f = fr / k; // video frame
               if (f < from) return 0;
               const cl = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
-              // equal-power crossfades with the neighbouring beds
-              const xin = i === 0 ? 1 : Math.sin((Math.PI / 2) * interpolate(f, [from, from + XF], [0, 1], cl));
-              const xout = i === runs.length - 1 ? 1 : Math.cos((Math.PI / 2) * interpolate(f, [to - XF, to], [0, 1], cl));
+              // out before the change, in after it: never two beds at once
+              const xin = i === 0 ? 1 : Easing.inOut(Easing.sin)(interpolate(f, [from, from + XF / 2], [0, 1], cl));
+              const xout = i === runs.length - 1 ? 1 : Easing.inOut(Easing.sin)(interpolate(f, [to - XF / 2, to], [1, 0], cl));
               // whole-video fade in and fade out (eased)
               const edge = Easing.inOut(Easing.sin)(interpolate(f, [0, fadeIn], [0, 1], cl)) * Easing.inOut(Easing.sin)(interpolate(f, [total - fadeOut, total], [1, 0], cl));
               const v = talk(f);
@@ -295,9 +320,10 @@ export const SoundLayer: React.FC<{
       {cues.map((c, i) => {
         const g = c.gain;
         const len = c.len ?? Math.round(4.5 * fps);
+        const file = TUNED.includes(c.sfx) ? `${c.sfx}_n${chordNote(bedAt(c.frame), c.frame / fps, i)}` : c.sfx;
         return (
           <Sequence key={'s' + i} from={R(c.frame)} durationInFrames={R(len)} name={c.sfx}>
-            <Audio src={staticFile(`sfx/${c.sfx}.wav`)} loop={c.sfx === 'rumble_loop'} loopVolumeCurveBehavior="extend" volume={(fr) => {
+            <Audio src={staticFile(`sfx/${file}.wav`)} loop={c.sfx === 'rumble_loop'} loopVolumeCurveBehavior="extend" volume={(fr) => {
               const f = fr / k;
               const duck = 1 - 0.35 * talk(c.frame + f);
               const edge = c.sfx === 'rumble_loop' ? interpolate(f, [0, 20, len - 20, len], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1;
