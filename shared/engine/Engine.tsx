@@ -158,7 +158,7 @@ export const Scene: React.FC<{ data: SceneData; durationInFrames: number; len?: 
   if (layer === 'below' && !tail) return null;
   const shown = (i: number) => (!tail || !layer ? true : layer === 'below' ? isBelow(i) : !isBelow(i));
   return (
-    <div style={{ position: 'absolute', width: W, height: H, overflow: 'hidden' }}>
+    <div style={{ position: 'absolute', width: W, height: H, overflow: ownCamera ? 'hidden' : 'visible' }}>
      <div style={{ position: 'absolute', width: W, height: H, transform: ownCamera ? camera(t) : undefined, transformOrigin: '50% 45%' }}>
       {ownBg && <Background t={t} stars={data.bg === 'space'} lens={lens} lensX={data.lensAt?.[0]} lensY={data.lensAt?.[1]} />}
       {frame >= 0 && data.els.map((el, i) => !shown(i) ? null : (
