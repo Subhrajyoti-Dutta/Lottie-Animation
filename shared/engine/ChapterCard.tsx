@@ -17,7 +17,8 @@ const split = (t: string) => {
   return m ? [`Chapter ${m[1]}`, m[2]] : ['', t];
 };
 
-export const ChapterCard: React.FC<{ title: string; cardFrames: number }> = ({ title, cardFrames }) => {
+/** leaveAt: frame at which the chapter ends; the corner label drifts up and fades just before it, never in one frame. */
+export const ChapterCard: React.FC<{ title: string; cardFrames: number; leaveAt?: number }> = ({ title, cardFrames, leaveAt }) => {
   const f = useBaseFrame();
   const [num, name] = split(title);
   // 0 = full card, 1 = corner label
@@ -25,6 +26,7 @@ export const ChapterCard: React.FC<{ title: string; cardFrames: number }> = ({ t
   const inK = cardFrames === 0 ? 1 : interpolate(f, [0, 24], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   const push = cardFrames === 0 ? 0 : interpolate(f, [0, cardFrames], [0, 1], clamp);
   const line = cardFrames === 0 ? 0 : interpolate(f, [12, 50], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const out = leaveAt === undefined ? 0 : interpolate(f, [leaveAt - 26, leaveAt - 3], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   // the corner label sits inside the title-safe margin (never at the very edge)
   const x = interpolate(m, [0, 1], [960, CORNER_X]);
   const y = interpolate(m, [0, 1], [500, CORNER_Y]);
@@ -33,10 +35,10 @@ export const ChapterCard: React.FC<{ title: string; cardFrames: number }> = ({ t
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
       <div style={{
-        position: 'absolute', left: x, top: y, transformOrigin: '0 0',
+        position: 'absolute', left: x, top: y - 14 * out, transformOrigin: '0 0',
         // a slow push-in while the card is up, so the title is never perfectly still
         transform: m < 1 ? `scale(${1 + 0.035 * push * (1 - m)}) translate(${-50 * (1 - m)}%, ${-50 * (1 - m)}%)` : undefined,
-        opacity: inK * interpolate(m, [0, 1], [1, 0.75]),
+        opacity: inK * interpolate(m, [0, 1], [1, 0.75]) * (1 - out),
         fontFamily: 'Fredoka', fontWeight: 600, color: C.paper, whiteSpace: 'nowrap',
         // no panel behind the card (creator's rule): only the words travel; a soft shadow keeps them readable
         textShadow: '0 4px 18px rgba(7,11,28,0.85), 0 0 3px rgba(7,11,28,0.6)',

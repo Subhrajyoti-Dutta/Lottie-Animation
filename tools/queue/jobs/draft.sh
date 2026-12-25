@@ -120,8 +120,7 @@ prog "Done: full video $(basename "$FV") is ready to watch."
 # local commit of the video's text files (never pushed)
 git add "$VDIR" >/dev/null 2>&1 && git -c user.useConfigOnly=false commit -q -m "Video $VID: draft $(basename "$FV") (draft narration, scenes)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_012JBoepYxusAsPTfoq4V8k3" && result commit="$(git rev-parse --short HEAD)" || log "nothing to commit"
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" && result commit="$(git rev-parse --short HEAD)" || log "nothing to commit"
 # thumbnails come right after (they need the timing and scenes)
 if [ -f "$VDIR/thumbs.json" ] && [ "$(python3 -c "import json;print(len(json.load(open('$VDIR/thumbs.json'))))")" != 0 ]; then
   echo "{\"job\":\"thumbs\",\"video\":\"$VID\",\"by\":\"final $VID\",\"priority\":1}" > ".queue/inbox/$(date +%s)-$VID-thumbs.json"

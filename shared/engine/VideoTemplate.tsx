@@ -198,7 +198,7 @@ const Full: React.FC = () => {
         const end = i + 1 < T.chapters.length ? L.find((l) => l.chapter === i + 1)!.from : totalFrames();
         return (
           <Sequence key={'c' + i} from={R(first.from)} durationInFrames={R(end) - R(first.from)} name={'chapter ' + (i + 1)}>
-            <ChapterCard title={c.title} cardFrames={i === 0 ? 0 : Math.max(45, first.speechAt)} />
+            <ChapterCard title={c.title} cardFrames={i === 0 ? 0 : Math.max(45, first.speechAt)} leaveAt={i + 1 < T.chapters.length ? end - first.from : undefined} />
           </Sequence>
         );
       })}
