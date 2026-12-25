@@ -110,3 +110,9 @@ cast, anything in the bottom-right corner (the logo watermark goes there), "Outr
 - S29, S48: Apophis is a small cratered rock (was a hexagon, shared `flyer`). S60: the second lone cone replaced too.
 - S40: the date moved so nobody walks through it. S54: caption clear of the dotted path.
 - Shared: walk direction, no cast shadows, slow music rise, pause before chapter cards, orbits in two halves.
+
+### After watching the v2 render from start to end
+- The "Thought Experiment: This Will Not Happen" tag no longer sits over Chelyabinsk, which really happened.
+- "Earth Is Outside" is under Earth, clear of the pink band.
+- Long dates fit inside the calendar page.
+- The Subaru Telescope is the observatory with its telescope showing, and the small telescope on a tripod is redrawn.

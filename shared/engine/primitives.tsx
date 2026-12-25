@@ -203,8 +203,26 @@ export const Icon: React.FC<{ k: string; s: number; t: number; color?: string }>
       return g(<>{[0, 1, 2, 3].map((i) => (<g key={i}><rect x={-60} y={-60 + i * 30} width={120} height={26} rx={4} fill={C.grid} />{[0, 1, 2].map((j) => <circle key={j} cx={30 + j * 10} cy={-47 + i * 30} r={3} fill={Math.floor(t * 4 + i + j) % 2 ? C.aqua : C.lemon} />)}</g>))}</>);
     case 'laptop':
       return g(<><rect x={-40} y={-34} width={80} height={52} rx={4} fill={C.paper} /><rect x={-34} y={-28} width={68} height={40} fill={C.cobalt} /><path d="M-52,22 L52,22 L44,30 L-44,30Z" fill={C.paper} /></>);
-    case 'telescope':
-      return g(<><rect x={-50} y={-14} width={90} height={26} rx={6} fill={C.paper} transform="rotate(-20)" /><path d="M0,10 L-20,50 M0,10 L20,50" stroke={C.paper} strokeWidth={5} /></>);
+    case 'telescope': { // a small telescope on a tripod that slowly follows the sky
+      const a = -24 + 4 * Math.sin(t * 0.6);
+      return g(<>
+        <path d="M0,8 L-26,52 M0,8 L26,52 M0,8 L2,50" stroke="#8A8FA8" strokeWidth={5} strokeLinecap="round" />
+        <g transform={`rotate(${a})`}>
+          <path d="M-40,-32 L-14,-32" stroke="#C9CCDA" strokeWidth={5} strokeLinecap="round" />
+          <path d="M-32,-24 L-32,-16 M-20,-24 L-20,-16" stroke="#8A8FA8" strokeWidth={3} transform="translate(0,-6)" />
+          <rect x={-60} y={-7} width={16} height={14} rx={3} fill="#8A8FA8" />
+          <rect x={-46} y={-14} width={84} height={28} rx={5} fill={C.paper} />
+          <rect x={-46} y={2} width={84} height={12} rx={5} fill="#C9CCDA" />
+          <rect x={-28} y={-15} width={7} height={30} rx={2} fill="#F28C38" />
+          <rect x={8} y={-15} width={7} height={30} rx={2} fill="#F28C38" />
+          <rect x={34} y={-19} width={20} height={38} rx={5} fill={C.paper} />
+          <rect x={34} y={2} width={20} height={17} rx={5} fill="#C9CCDA" />
+          <ellipse cx={54} cy={0} rx={5} ry={17} fill={C.cobalt} />
+          <ellipse cx={55} cy={-5} rx={2} ry={7} fill={C.paper} opacity={0.6 + 0.3 * Math.sin(t * 2)} />
+        </g>
+        <circle cy={8} r={7} fill="#6B7090" />
+      </>);
+    }
     case 'puzzleA':
       return g(<path d="M-50,-40 L10,-40 L10,-14 A12,12 0 1 1 10,10 L10,40 L-50,40Z" fill={C.cobalt} />);
     case 'puzzleB':

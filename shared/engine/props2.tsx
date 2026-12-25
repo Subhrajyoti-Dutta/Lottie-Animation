@@ -165,7 +165,7 @@ export function drawProp2(el: El, p: number, t: number, lt: number, sceneSec: nu
       const page = (txt: string, sy = 1, o = 1) => (
         <g transform={`translate(0,-66) scale(1,${sy}) translate(0,66)`} opacity={o}>
           <rect x={-120} y={-66} width={240} height={190} rx={14} fill={C.paper} />
-          <text x={0} y={52} textAnchor="middle" fontFamily="Fredoka" fontWeight={600} fontSize={txt.length > 6 ? 42 : 60} fill={C.ink}>{txt}</text>
+          <text x={0} y={52} textAnchor="middle" fontFamily="Fredoka" fontWeight={600} fontSize={txt.length > 9 ? 36 : txt.length > 6 ? 42 : 60} fill={C.ink}>{txt}</text>
         </g>
       );
       return S(

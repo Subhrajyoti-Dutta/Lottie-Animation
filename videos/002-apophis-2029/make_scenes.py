@@ -421,7 +421,7 @@ scene('S26', [
     dict(t='x002_tube', x=240, y=560, L=1380, w=[[0, 280], [T('tube shrank', -0.2), 280], [T('tube shrank', 1.2), 140]],
          off=[[0, 0], [T('Earth fell', -0.4), 0], [T('Earth fell', 1.4), -240]], at=0, enter='fade'),
     earth(1340, 560, 70, at=0, enter='fade'),
-    tx('Earth Is Outside', 1340, 440, 56, 'aqua', at=T('Earth fell', 1.4)),
+    tx('Earth Is Outside', 1340, 680, 56, 'aqua', at=T('Earth fell', 1.4)),
     ch('stella', 1560, 940, 240, [[0, 'happy'], [T('Earth fell'), 'excited']]),
     ch('bo', 160, 940, 240, [[0, 'happy'], [T('sharper'), 'thinking'], [T('Earth fell'), 'excited']]),
 ], bg='space')
@@ -429,7 +429,7 @@ scene('S26', [
 T = words('S27')
 scene('S27', [
     earth([[T('close pass', -0.8), 1340], [T('close pass', 0.4), 1480]], 560, 70),
-    tx('Earth Is Outside', 1340, 440, 56, 'aqua', until=T('Moon', -0.5)),
+    tx('Earth Is Outside', 1340, 680, 56, 'aqua', until=T('Moon', -0.5)),
     stamp('2029 Hit: Ruled Out', 960, 220, at=T('A hit in 2029', 0.8), color='aqua', size=72),
     stamp('Moon Hit: Ruled Out', 960, 380, at=T('Moon'), color='aqua', size=64),
     tx('The Close Pass Stayed', 960, 560, 56, 'lemon', at=T('close pass')),
@@ -549,8 +549,8 @@ T = words('S36')
 scene('S36', [
     rock(1350, 330, [[0, 170], [T('In 2020'), 90]], tumble=5),
     dict(t='x002_heat', x=1350, y=330, r=[[0, 180], [T('In 2020'), 100]], dir=200, warm=1, waves=1, push=1),
-    icon('telescope', 720, 780, 300, at=T('Subaru', -1.0)),
-    label('Subaru Telescope, Hawaii', 720, 985, 36, at=T('Subaru'), until=T('170', -0.3)),
+    dict(t='x002_dome', x=690, y=783, s=125, at=T('Subaru', -1.0), enter='rise'),
+    label('Subaru Telescope, Hawaii', 690, 985, 36, at=T('Subaru'), until=T('170', -0.3)),
     ch('reggie', 340, 940, 270, [[0, 'happy'], [T('measured'), 'thinking'], [T('170'), 'amazed']], at=T('David', -0.4)),
     name_tag('David Tholen', 340, 600, at=T('David')),
     counter(0, 170, x=1350, y=640, size=110, at=T('170', -0.3), secs=2, suffix=' m a Year', color='lemon'),
@@ -644,7 +644,6 @@ scene('S42', [
 T = words('S43')
 BOOM = T('exploded')
 scene('S43', [
-    {**TAG},
     dict(t='x002_town', x=700, y=934, bx=60, by=-545, boom=BOOM, shock=[T('shockwave', -0.3), T('shockwave', 1.5)], at=0, enter='fade',
          sfx=[[BOOM - T.d(1.4), 'fast', 2], [BOOM, 'big', 1], [T('shockwave', 0.6), 'rumble', 3], [T('shockwave', 1.0), 'reveal', 4]]),
     label('Chelyabinsk, Russia, February 2013', 700, 170, 44, 'paper', at=T('February')),

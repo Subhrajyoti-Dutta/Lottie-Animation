@@ -5780,7 +5780,7 @@
     "t": "text",
     "s": "Earth Is Outside",
     "x": 1340,
-    "y": 440,
+    "y": 680,
     "size": 56,
     "color": "aqua",
     "at": 1.0
@@ -5958,7 +5958,7 @@
     "t": "text",
     "s": "Earth Is Outside",
     "x": 1340,
-    "y": 440,
+    "y": 680,
     "size": 56,
     "color": "aqua",
     "until": 0.4684
@@ -7777,17 +7777,17 @@
     "push": 1
    },
    {
-    "t": "icon",
-    "k": "telescope",
-    "x": 720,
-    "y": 780,
-    "s": 300,
-    "at": 0.4875
+    "t": "x002_dome",
+    "x": 690,
+    "y": 783,
+    "s": 125,
+    "at": 0.4875,
+    "enter": "rise"
    },
    {
     "t": "text",
     "s": "Subaru Telescope, Hawaii",
-    "x": 720,
+    "x": 690,
     "y": 985,
     "size": 36,
     "color": "paper",
@@ -9149,17 +9149,6 @@
   "id": "S43",
   "bg": "space",
   "els": [
-   {
-    "t": "text",
-    "s": "Thought Experiment: This Will Not Happen",
-    "x": 960,
-    "y": 60,
-    "size": 30,
-    "color": "ink",
-    "bg": "lemon",
-    "font": "body",
-    "w": 760
-   },
    {
     "t": "x002_town",
     "x": 700,
