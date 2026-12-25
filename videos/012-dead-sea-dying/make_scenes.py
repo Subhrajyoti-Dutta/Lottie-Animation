@@ -97,7 +97,7 @@ a = A('S03')
 SW = a('Some of the holes', -0.1)
 scene('S03', [
     place('shore', '-', low=0.6, holes=ramp(a('the ground is', -0.1), a('opening up', 0.5)), sfx=[[a('the ground is'), 'rumble', 5]]),
-    ic('house', 1370, [[0, 850], [SW, 850], [a('swallow a', 0.1), 850], [min(1, a('whole house', 0.7)), 930]], [[0, 330], [a('swallow a', 0.1), 330], [min(1, a('whole house', 0.7)), 0]], at=SW, sfx=[[SW, 'appear', 3], [a('swallow a'), 'fall', 4]]),
+    ic('house', 1370, [[0, 740], [a('swallow a', 0.1), 740], [min(1, a('whole house', 0.7)), 930]], [[0, 330], [a('swallow a', 0.1), 330], [min(1, a('whole house', 0.7)), 0]], at=a(0.15), sfx=[[a(0.15), 'appear', 3], [a('swallow a'), 'fall', 4]]),
     ch('ollie', [[0, 640], [SW, 640], [1, 560]], G, 330, [[0, 'happy'], [a('the ground is'), 'shocked'], [SW, 'scared']], pose=[[0, None], [a('the ground is'), 'armsUp'], [SW, 'hug']], at=a(0.05)),
     head('The Ground Is Opening Up', a('the ground is', -0.1), 'paper', 88, until=SW - 0.005), head('Big Enough for a House!', SW, size=88),
 ], **OUT)
@@ -345,9 +345,9 @@ scene('S34', [
 a = A('S35')
 TG, KM = a('Today, guests', -0.1), a('The sea is about', -0.1)
 scene('S35', [
-    place('shore', 'spa', 'palms', low=ramp(TG, a('a really long'), 0, 1), ident='place-spa', sfx=[[TG, 'move', 4]]),
-    X('way', 1010, 790, w=760, arc=3, k=ramp(a('a really long', -0.2), KM), at=a('a really long', -0.2), sfx=[[a('a really long', -0.2), 'step', 4]]),
-    ch('bo', [[0, 640], [a('a really long'), 640], [1, 980]], G, 320, [[0, 'happy'], [TG, 'confused'], [KM, 'shocked']], pose=[[0, 'wave'], [TG, 'shrug'], [KM, 'armsUp']], motion=[[0, 'idle'], [a('a really long'), 'walk']], at=a(0.1)),
+    place('shore', 'spa', low=ramp(TG, a('a really long'), 0, 1), ident='place-spa', sfx=[[TG, 'move', 4]]),
+    X('way', 1330, 770, w=820, arc=3, k=ramp(a('a really long', -0.2), KM), at=a('a really long', -0.2), sfx=[[a('a really long', -0.2), 'step', 4]]),
+    ch('bo', [[0, 640], [a('a really long'), 640], [1, 740]], G, 320, [[0, 'happy'], [TG, 'confused'], [KM, 'shocked']], pose=[[0, 'wave'], [TG, 'shrug'], [KM, 'armsUp']], motion=[[0, 'idle'], [a('a really long'), 'walk']], at=a(0.1)),
     head('A Spa Next to the Water', a('There was a spa', -0.1), 'paper', 88, until=KM - 0.005), head('Now It\'s 3 km Away!', KM, size=100), source('Ein Gedi spa, AFP (2021)', KM),
 ], **OUT)
 a = A('S36')
@@ -399,7 +399,7 @@ a = A('S42')
 PI_, CU = a('For a while', -0.1), a('crunch', -0.1)
 scene('S42', [
     place('ground', lake=0, fresh=ramp(0, a('eats the salt'), 0.85, 1), cave=ramp(a('It eats', -0.05), PI_), fall=ramp(CU, min(1, a('crunch', 0.8))), sfx=[[a('It eats'), 'stretch', 4], [CU, 'big', 6]]),
-    thing('pie', 1560, 330, 120, at=a('like the crust', -0.1), c=ramp(CU, min(1, a('crunch', 0.4))), sfx=[[a('like the crust'), 'appear', 4]]),
+    thing('pie', 1500, 310, 140, at=PI_, c=ramp(CU, min(1, a('crunch', 0.4))), sfx=[[PI_, 'appear', 4]]),
     ch('tess', 380, 468, 200, [[0, 'worried'], [PI_, 'neutral'], [CU, 'shocked']], pose=[[0, 'point'], [PI_, 'shrug'], [CU, 'armsUp']], entrance='none', **DOC),
     head('It Leaves an Empty Cave', a('and leaves', -0.1), 'paper', 88, until=PI_ - 0.005), head('Like an Empty Pie...', PI_, 'paper', 92, until=CU - 0.005), head('Crunch!', CU, 'flamingo', 130),
 ], **OUT)
@@ -580,7 +580,7 @@ scene('S65', [
 a = A('S66')
 NC, NB_, MS = a("It isn't a curse", -0.1), a("It isn't one bad", -0.1), a("It's a million", -0.1)
 scene('S66', [
-    place('river', on=3, low=0.8), X('sips', 1160, 520, n=[[0, 0], [MS, 0], [1, 1]], at=MS, sfx=[[MS, 'tick', 5]]),
+    place('river', on=3, low=0.8), X('sips', 1160, 640, scale=0.78, n=[[0, 0], [MS, 0], [min(1, MS + 0.75 * (1 - MS)), 1]], at=MS, sfx=[[MS, 'tick', 5]]),
     ch('ollie', 560, 980, 300, [[0, 'thinking'], [NC, 'neutral'], [MS, 'sad']], pose=[[0, 'chin'], [NC, 'shrug'], [MS, 'point']], entrance='none'),
     head('Not a Curse...', NC, 'paper', 100, until=NB_ - 0.005), head('...Not 1 Bad Guy', NB_, 'paper', 100, until=MS - 0.005), head('A Million Little Sips', MS, size=96),
 ], **OUT)
