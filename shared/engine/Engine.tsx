@@ -342,6 +342,8 @@ export function charRig(el: El, p: number, t: number, sceneSec: number, entry?: 
   for (let j = first + 1; j < keys.length; j++) {
     r = blendMotion(r, rigMotion(keys[j][1], now - keys[j][0], t, seed, base, go), easeK((now - keys[j][0]) / MOTION_BLEND));
   }
+  // el.turn (degrees or keyframes): leans or lies down around the feet, e.g. -75 = floating on the back
+  if (el.turn !== undefined) r = { ...r, rot: (r.rot ?? 0) + kf(el.turn, p, 0) };
   let Ef = E;
   if (entry?.src && inScene < ENTRY_BLEND) {
     // carry on exactly from the last scene (its body keeps doing what it was doing), then ease into this scene's

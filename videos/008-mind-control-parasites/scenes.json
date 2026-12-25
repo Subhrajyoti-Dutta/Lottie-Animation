@@ -6865,6 +6865,16 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-pondside",
+    "glint": [
+     [
+      0,
+      1.5
+     ],
+     [
+      0.12,
+      0.6
+     ]
+    ],
     "backdrop": true
    },
    {
@@ -7117,6 +7127,7 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-pondside",
+    "glint": 0.6,
     "until": 0.205,
     "backdrop": true
    },
@@ -12360,6 +12371,7 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-cellar",
+    "wx": 700,
     "items": [
      "crates"
     ],
@@ -12798,6 +12810,7 @@
     "y": 540,
     "enter": "iris",
     "ident": "place-cellar",
+    "wx": 700,
     "items": [
      "crates"
     ],
@@ -16169,7 +16182,16 @@
     "enter": "iris",
     "ident": "place-meadow",
     "sx": 1690,
-    "day": 0.62,
+    "day": [
+     [
+      0,
+      0.55
+     ],
+     [
+      0.2,
+      0.62
+     ]
+    ],
     "items": [],
     "was": [
      "fence"

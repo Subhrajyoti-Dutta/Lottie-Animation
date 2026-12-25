@@ -364,7 +364,7 @@ scene('S29', [
 a = A('S30')
 FD = a('the spell fades', -0.1)
 scene('S30', [
-    place('pondside'),
+    place('pondside', glint=[[0, 1.5], [0.12, 0.6]]),
     ollie([[0, 640], [a('climb back out', -0.3), 640], [a('climb back out', 0.8), 470]], [[0, 'confused'], [a('climb back out'), 'worried'], [FD, 'happy'], [a('live on'), 'excited']], 'cricket', h=350,
           extra=[dict(t='x008_wet', at='body', o2=[[0, 1], [FD, 1], [min(1, FD + 0.1), 0]]), strings(s=[[0, 0], [a(0.9), 0.9], [1, 0.9]], snap=[[0, 0], [FD, 0], [a('the spell fades', 0.8), 1]])], pose=[[0, None], [a('live on'), 'armsUp']], sfx=[[FD, 'stretch', 3]]),
     X('tl', 1230, 500, w=820, k=[[0, 0], [a('about a day', -0.3), 0.02], [a('about a day', 0.3), 0.16], [a('for months', -0.2), 0.16], [a('for months', 0.8), 1]], marks=[dict(x=0.14, label='1 Day'), dict(x=0.96, label='Months')], size=52, at=a('about a day', -0.3)),
@@ -588,7 +588,7 @@ scene('S53', [
 a = A('S54')
 RUN, ODD, LIK = a('runs away', -0.1), a("weren't scared", -0.2), a('A few even', -0.1)
 scene('S54', [
-    place('cellar', 'crates'),
+    place('cellar', 'crates', wx=700),
     bo(1500, [[0, 'happy'], [LIK, 'love']], 'cat', h=360, at=a('the smell of cat', -0.8), pose=[[0, None], [LIK, 'reach']]),
     *[ic('smell', 1300 - 130 * i, 680 - 20 * i, 130, at=a('the smell of cat', 0.15 * i)) for i in range(3)],
     ollie([[0, 760], [RUN, 760], [a('runs away', 1.0), -220]], [[0, 'happy'], [RUN, 'scared']], 'rat', h=320, until=a('runs away', 1.1), sfx=[[RUN, 'move', 3]]),
@@ -714,7 +714,7 @@ scene('S67', [
 a = A('S68')
 LK = a('take a second look', -0.2)
 scene('S68', [
-    place('meadow', '-', sx=1690, day=0.62),
+    place('meadow', '-', sx=1690, day=[[0, 0.55], [0.2, 0.62]]),
     X('blade', 1260, GB, h=600, at=0, ident='blade'), ic('ant', 1262, 362, [[0, 150], [LK, 150], [a('take a second look', 0.5), 210]], at=0.0),
     ch('kiki', [[0, 560], [LK, 560], [a('take a second look', 0.8), 860]], G, 360, [[0, 'happy'], [LK, 'thinking'], [a('just be an ant'), 'happy'], [a('Or it might'), 'shocked']], pose=[[0, None], [LK, 'point'], [a('just be an ant'), 'relaxed'], [a('Or it might'), 'hug']], wear=[dict(t='x008_glass', at='body', dx=125, dy=-20)], entrance='none'),
     *[dict(t='line', x=1262 + d, y=-20, dx=0, dy=330, color='paper', w=5, secs=0.7, at=a('Or it might', 0.2)) for d in (-40, 0, 40)],
