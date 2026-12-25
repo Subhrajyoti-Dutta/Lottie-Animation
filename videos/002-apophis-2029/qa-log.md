@@ -116,3 +116,10 @@ cast, anything in the bottom-right corner (the logo watermark goes there), "Outr
 - "Earth Is Outside" is under Earth, clear of the pink band.
 - Long dates fit inside the calendar page.
 - The Subaru Telescope is the observatory with its telescope showing, and the small telescope on a tripod is redrawn.
+
+## v6 (25 Dec 2026): music
+- User: "multiple parts of the music one over each other". Measured in v5: the bed itself played once (no doubled loop or
+  stitch). What did overlap: a full F chord pad on each of the 14 chapter cards over another chord of the bed; chimes and
+  mallets outside the chord; inside the bed each chord rang 1.2 s into the next, plus a heavy reverb.
+- Now: new bed 'voyage' (216 s loop, voices move by small steps, 0.5 s hand-over), card sound without notes, chimes and
+  mallets tuned to the current chord (shared/audio/chords.json).
