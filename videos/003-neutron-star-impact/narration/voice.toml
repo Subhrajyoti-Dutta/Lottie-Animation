@@ -6,4 +6,4 @@ rate = "-15%"
 [pauses]
 sentence = 0.75
 paragraph = 2.2
-chapter = 4.5
+chapter = 5.4     # the last picture holds and fades (1.2 s), then room for the chapter title card

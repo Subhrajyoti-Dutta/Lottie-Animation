@@ -14,7 +14,7 @@ import { clamp, ease, kf, step } from './kf';
 import { drawProp } from './props';
 import { drawProp2, lin } from './props2';
 import { drawRegistered } from './registry';
-import { EDGE_SLACK, GroundContext, GroundShadow, floorEdge, onRound } from './ground';
+import { GroundContext, onRound } from './ground';
 import { EXIT_FRAMES_EACH, T_ANCHOR_IN, T_ANCHOR_OUT } from './transitions';
 
 export type El = Record<string, any> & { t: string };
@@ -232,6 +232,9 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
   // a cast member on a round surface: feet on the curve wherever they are, leaning with it (ground.tsx)
   const round = el.t === 'char' && el.on ? onRound(x, el.on) : null;
   const gliding = !!morph && frame < MORPH_FRAMES;
+  // px per second of that glide (the derivative of the in-out cubic above), so the legs can step along
+  const gu = gliding ? Math.max(0, frame) / MORPH_FRAMES : 0;
+  const glide = gliding && el.t === 'char' ? ((kf(el0.x, p, W / 2) - morph!.x) * 12 * Math.min(gu, 1 - gu) ** 2 * fps) / MORPH_FRAMES : 0;
   let y = (round && !gliding ? round.y : kf(el.y, p, H / 2)) + dy;
   let rot = kf(el.rot, p, 0) + (round ? round.tilt : 0);
   let sx = kf(el.scale, p, 1);
@@ -272,7 +275,7 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
     position: 'absolute', left: x, top: y, width: 0, height: 0, opacity: op,
     transform: `rotate(${rot}deg) scale(${sx * sc}, ${sy * sc})`, transformOrigin: '0 0', filter: filter || undefined,
   };
-  return <div style={style}>{el.t === 'char' ? drawChar(el, p, t, dur / fps, idx, morph, Math.max(0, frame) / fps, ground ? (round || el.shadow === true || (ground.floor && y >= floorEdge(x) - EDGE_SLACK) ? 'on' : 'off') : 'old') : draw(el, p, t, carryIn ? lt + 60 : lt, dur / fps)}</div>;
+  return <div style={style}>{el.t === 'char' ? drawChar(el, p, t, dur / fps, idx, morph, Math.max(0, frame) / fps, glide) : draw(el, p, t, carryIn ? lt + 60 : lt, dur / fps)}</div>;
 };
 
 /** Keyframed value with the previous value and the seconds since it changed (for smooth blends). */
@@ -295,7 +298,16 @@ const MOTION_BLEND = 0.7;
 const ENTRY_BLEND = 0.9; // a carried-over cast member eases from how they stood at the end of the last scene
 
 /** The rig state of a cast member at one moment (exported for frame-by-frame checks). */
-export function charRig(el: El, p: number, t: number, sceneSec: number, entry?: Morph, inScene = 99) {
+/** Travel of a cast member for the walk cycle: speed along x as -1..1 (sign = direction, 1 = a full stride). */
+const goOf = (pxPerSec: number, h: number) => Math.max(-1, Math.min(1, pxPerSec / Math.max(1, h * 1.1)));
+const speedX = (el: El, p: number, sceneSec: number) => {
+  if (!Array.isArray(el.x) || !Array.isArray(el.x[0])) return 0;
+  const d = 1 / 60 / Math.max(0.1, sceneSec);
+  return (kf(el.x, p + d, 0) - kf(el.x, p - d, 0)) * 30;
+};
+
+export function charRig(el: El, p: number, t: number, sceneSec: number, entry?: Morph, inScene = 99, glide = 0) {
+  const go = goOf(speedX(el, p, sceneSec), kf(el.h, p, 300));
   const seed = [...String(el.who)].reduce((a, c) => a + c.charCodeAt(0), 0) % 97;
   const defPose = (e: string) => (EXPRESSIONS as any)[e]?.pose ?? 'relaxed';
   const ex = stepWithPrev(el.expr, p, sceneSec, 'neutral');
@@ -321,9 +333,9 @@ export function charRig(el: El, p: number, t: number, sceneSec: number, entry?: 
   if (!keys.length) keys.push([0, 'idle']);
   let first = 0;
   for (let j = keys.length - 1; j > 0; j--) if (now - keys[j][0] >= MOTION_BLEND) { first = j; break; }
-  let r = rigMotion(keys[first][1], now - keys[first][0], t, seed, base);
+  let r = rigMotion(keys[first][1], now - keys[first][0], t, seed, base, go);
   for (let j = first + 1; j < keys.length; j++) {
-    r = blendMotion(r, rigMotion(keys[j][1], now - keys[j][0], t, seed, base), easeK((now - keys[j][0]) / MOTION_BLEND));
+    r = blendMotion(r, rigMotion(keys[j][1], now - keys[j][0], t, seed, base, go), easeK((now - keys[j][0]) / MOTION_BLEND));
   }
   let Ef = E;
   if (entry?.src && inScene < ENTRY_BLEND) {
@@ -334,11 +346,14 @@ export function charRig(el: El, p: number, t: number, sceneSec: number, entry?: 
     r = blendMotion(A.r, r, k);
     Ef = blendExprState(A.E, E, k);
   }
+  // gliding to a new place between two scenes: they step there instead of sliding on still legs
+  const step = goOf(glide, kf(el.h, p, 300));
+  if (step && !el.helmet && !['float', 'swim', 'drift'].includes(keys[keys.length - 1][1])) r = blendMotion(r, rigMotion('walk', t, t, seed, base, step), Math.min(1, Math.abs(step) * 2));
   return { r, E: Ef, seed };
 }
 
-function drawChar(el: El, p: number, t: number, sceneSec: number, idx: number, entry?: Morph, inScene = 99, shade: 'on' | 'off' | 'old' = 'old') {
-  const { r, E, seed } = charRig(el, p, t, sceneSec, entry, inScene);
+function drawChar(el: El, p: number, t: number, sceneSec: number, idx: number, entry?: Morph, inScene = 99, glide = 0) {
+  const { r, E, seed } = charRig(el, p, t, sceneSec, entry, inScene, glide);
   // el.lid (number or keyframes, 0..1): closes both upper lids that fraction of the way
   // (0 = the face's own lids, 1 = fully shut), so tiredness can creep up slowly without changing faces
   const extraLid = el.lid === undefined ? 0 : Math.max(0, Math.min(1, kf(el.lid, p, 0)));
@@ -364,14 +379,12 @@ function drawChar(el: El, p: number, t: number, sceneSec: number, idx: number, e
       </div>
     );
   });
-  const wantShadow = Array.isArray(el.shadow) ? !!step<boolean>(el.shadow, p, true) : el.shadow !== false;
   return (
     <>
-      {shade === 'on' && wantShadow && <GroundShadow h={hh} dx={r.dx ?? 0} lift={-(r.dy ?? 0)} />}
       {wearLayer(true)}
       <Character who={el.who} height={hh} hat={el.hat ?? true} E={Ef} arms={r.arms} feet={r.feet ?? [[0, 0], [0, 0]]}
         gaze={gaze} blink={el.blink === false ? 0 : blinkAt(t, seed)} mouth={r.mouth}
-        dx={r.dx} dy={r.dy} rot={r.rot} sx={r.sx} sy={r.sy} shadow={shade === 'old' && wantShadow} />
+        dx={r.dx} dy={r.dy} rot={r.rot} sx={r.sx} sy={r.sy} shadow={false} />
       {el.helmet && svgLayer(
         <circle cx={0} cy={-hh * 0.6 + (r.dy ?? 0) * (hh / 338)} r={hh * 0.5} fill={C.paper} fillOpacity={0.12} stroke={C.paper} strokeWidth={4} strokeOpacity={0.8} />,
       )}
@@ -421,6 +434,37 @@ const words = (s: string, o: { size?: number; color?: string; font?: 'head' | 'b
   );
 };
 
+/** A number whose digits roll like a mileage counter, so a small change (1.6 to 2.7) glides instead of jumping. */
+const RollingNumber: React.FC<{ v: number; dec: number; prefix?: string; suffix?: string; size: number; color: string }> = ({ v, dec, prefix = '', suffix = '', size, color }) => {
+  const q = Math.max(0, v) * 10 ** dec; // in units of the last digit
+  const cols = Math.max(dec + 1, Math.floor(Math.log10(Math.max(1, q + 1e-6))) + 1);
+  const H = size * 1.16;
+  const digit = (pos: number) => {
+    // the last digit rolls all the time; the others turn over while the digit after them goes from 9 to 0
+    const x = q / 10 ** pos;
+    const low = pos === 0 ? 0 : (q / 10 ** (pos - 1)) % 10;
+    const val = pos === 0 ? x : Math.floor(x + 1e-9) + Math.max(0, low - 9);
+    const near = Math.round(val);
+    const s = val - near; // rest on whole digits a little: soft at both ends of each turn
+    const y = near + Math.sign(s) * 0.5 * (2 * Math.abs(s)) ** 2;
+    const b = Math.floor(y);
+    return (
+      <span key={pos} style={{ display: 'inline-block', position: 'relative', width: '0.62em', height: H, overflow: 'hidden', verticalAlign: 'top',
+        WebkitMaskImage: 'linear-gradient(transparent, #000 14%, #000 86%, transparent)', maskImage: 'linear-gradient(transparent, #000 14%, #000 86%, transparent)' }}>
+        {[b, b + 1].map((n) => <span key={n} style={{ position: 'absolute', left: 0, width: '100%', textAlign: 'center', top: (n - y) * H }}>{((n % 10) + 10) % 10}</span>)}
+      </span>
+    );
+  };
+  return (
+    <div style={{ position: 'absolute', left: -800, top: 0, width: 1600, transform: 'translateY(-50%)', textAlign: 'center', whiteSpace: 'pre',
+      fontFamily: 'Fredoka', fontWeight: 600, fontSize: size, color, lineHeight: `${H}px`, height: H }}>
+      {prefix}{Array.from({ length: cols }, (_, i) => cols - 1 - i).map((pos) => (
+        <React.Fragment key={pos}>{digit(pos)}{pos === dec && dec > 0 && '.'}</React.Fragment>
+      ))}{suffix}
+    </div>
+  );
+};
+
 const svgLayer = (children: React.ReactNode) => (
   <svg style={{ position: 'absolute', overflow: 'visible', left: 0, top: 0 }} width={1} height={1}>{children}</svg>
 );
@@ -458,7 +502,10 @@ function draw(el: El, p: number, t: number, lt: number, sceneSec = 10): React.Re
     case 'badge':
       return text(el.s ?? 'estimate', { size: 28, font: 'body', color: 'ink', bg: 'lemon', weight: 600, w: 400 });
     case 'counter': {
-      const v = kf([[0, el.from], [1, el.to]], Math.min(1, lt / (el.secs ?? 2)));
+      // v: keyframes over the scene. Use it when the number carries over from the last scene: a carried element is
+      // already "old", so from/to would start at its end value and the number would jump.
+      const v = el.v !== undefined ? kf(el.v, p, 0) : kf([[0, el.from], [1, el.to]], Math.min(1, lt / (el.secs ?? 2)));
+      if (el.roll) return <RollingNumber v={v} dec={el.dec ?? 0} prefix={el.prefix} suffix={el.suffix} size={kf(el.size, p, 110)} color={col(el.color ?? 'lemon')} />;
       const n = v.toLocaleString('en-GB', { minimumFractionDigits: el.dec ?? 0, maximumFractionDigits: el.dec ?? 0 });
       return text(`${el.prefix ?? ''}${n}${el.suffix ?? ''}`, { size: el.size ?? 110, color: el.color ?? 'lemon' });
     }
@@ -480,9 +527,10 @@ function draw(el: El, p: number, t: number, lt: number, sceneSec = 10): React.Re
       const a = (Math.atan2(dy, dx) * 180) / Math.PI;
       const g = Math.min(1, lt / 0.5);
       return svgLayer(
-        <g transform={`rotate(${a})`} stroke={col(el.color ?? 'paper')} fill={col(el.color ?? 'paper')}>
-          <line x1={0} y1={0} x2={len * g - 18} y2={0} strokeWidth={el.w ?? 10} strokeLinecap="round" />
-          <path d={`M${len * g},0 L${len * g - 30},-18 L${len * g - 30},18Z`} stroke="none" />
+        // a short arrow shrinks as a whole (shaft and head together), so it is never a lone head
+        <g transform={`rotate(${a}) scale(${Math.min(1, (len * g) / 60)})`} stroke={col(el.color ?? 'paper')} fill={col(el.color ?? 'paper')}>
+          <line x1={0} y1={0} x2={Math.max(60, len * g) - 24} y2={0} strokeWidth={el.w ?? 10} strokeLinecap="round" />
+          <path d={`M${Math.max(60, len * g)},0 l-32,-20 l0,40Z`} stroke="none" />
         </g>,
       );
     }

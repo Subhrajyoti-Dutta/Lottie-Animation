@@ -21,7 +21,7 @@ video 001. Each rule is a standing rule for every video. Where a rule says
    rights. If in doubt, draw it.
 5. **Calm, unhurried pacing.** Narration: Edge TTS en-US-BrianNeural. Video 001
    uses rate -15%, sentence pause 0.75 s, paragraph pause 2.2 s, chapter pause
-   4.5 s. Use the same for every video (shared default), so all videos feel the
+   5.4 s (4.5 s in 001; see 34). Use the same for every video (shared default), so all videos feel the
    same. Target 15 to 20 minutes.
 6. **Script format for narration**: `narration/script.md`, one paragraph per
    scene, `[scene Sxx]` before each paragraph, `## N. Title` chapter headings
@@ -78,7 +78,7 @@ video 001. Each rule is a standing rule for every video. Where a rule says
 ## Sound (user, 2026-12-20 22:10 to 23:32)
 
 20. Background music in every version, ducked under the voice. Music swells
-    ONLY in pauses longer than 2.5 s.
+    ONLY in pauses longer than 2.5 s, and gently (see 33).
 21. Sound effects are attention-grabbing but VARIED and sparse: sound
     families rotate, never the same sound twice in a row, at least 1.2 s
     between effects, at most 3 effects per scene, no swish on every scene
@@ -108,14 +108,41 @@ video 001. Each rule is a standing rule for every video. Where a rule says
 30. Before any render: frame-by-frame QA (at least one frame per second, plus
     every transition and every cast entrance frame by frame).
 31. Subtitles are never burned in; the .srt from narrate is uploaded.
-32. **Feet on the ground, shadows on the ground** (user, 2026-12-25, video 002).
+32. **Feet on the ground, no character shadows** (user, 2026-12-25, video 002).
     The engine draws one solid ground from about y 902 down; stand the cast at
     y 900 to 1000. On a round surface give the character `on={cx, cy, r}` and
     mark the surface `isGround` (it then leaves the scene after the cast).
     Scenes in the air or in space, or with their own landscape: `floor=False`.
-    On a table or a roof: `shadow=True`. Signs, telescopes, houses and dishes
+    The cast casts no shadows at all (user: "we can remove that"). Signs, telescopes, houses and dishes
     stand on the same ground; keep text clear of the horizon line (y 870 to
     940). Details: shared/engine/ground.tsx. Videos 003 to 015 were laid out
     before this: check every scene in stills before their first draft (seen so
     far: 009 needs `floor=False` in the falling scenes, 012 S17 has cast in the
     air).
+
+## After the full video 002 draft (user, 2026-12-25). All of this is in the shared code
+
+33. **Music waits, then rises slowly.** When the narrator stops, the music holds
+    0.7 s, takes 2.4 s to come up, and is back down before the voice returns
+    (SoundLayer.tsx).
+34. **A breath before each chapter heading.** A chapter's last picture stays
+    1.2 s after its last word (0.6 s still, 0.6 s leaving). Needs the 5.4 s
+    chapter pause in voice.toml (`CHAPTER_TAIL_SEC`, same value in
+    VideoTemplate.tsx and scenekit.py).
+35. **Walking**: the lifted foot moves the way the body travels; the engine reads
+    the direction from the `x` keyframes. A character that moves between two
+    scenes steps there, it never slides.
+36. **Orbits go round things**: use `orbit([bodies], x=, y=, r=, flat=)` from
+    scenekit. It draws the far half behind and the near half in front. In a
+    drawing: `OrbitRing` and `onHalf` in shared/engine/curve.tsx.
+37. **Graphs are smooth curves**: a formula drawn with `GraphLine` / `curvePath`
+    (curve.tsx), never points joined by straight lines.
+38. **Numbers that stay on screen across scenes** use `v` keyframes (from/to
+    starts at its end value in the second scene) and `roll=True`, so digits
+    roll instead of jumping. `size` can be keyframed too.
+39. A cross goes beside the words, never over them.
+40. **An abstract shape needs its story.** A cone alone in space says nothing:
+    show the thing itself (a cloud of possible rocks), what it is near (Earth)
+    and a line that names it.
+41. Real things look like themselves: an asteroid has craters and a shaded side,
+    a tower has its lattice, a dish sends curved waves and echoes come back.

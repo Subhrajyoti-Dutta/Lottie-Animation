@@ -4,7 +4,7 @@
   "mode": "draft",
   "time_unit": "seconds",
   "note": "Times are on the final audio timeline (same for every output file).",
-  "duration": 1171.195,
+  "duration": 1183.795,
   "sample_rate": 48000,
   "audio": {
     "narration": "narration.wav",
@@ -20,86 +20,86 @@
     {
       "index": 1,
       "title": "2. Meet the Rock",
-      "start": 74.155,
-      "end": 200.42
+      "start": 75.055,
+      "end": 201.32
     },
     {
       "index": 2,
       "title": "3. The Dot That Got Away",
-      "start": 204.92,
-      "end": 253.33
+      "start": 206.72,
+      "end": 255.13
     },
     {
       "index": 3,
       "title": "4. Why the Odds Went Up",
-      "start": 257.83,
-      "end": 368.8
+      "start": 260.53,
+      "end": 371.5
     },
     {
       "index": 4,
       "title": "5. The Photo That Changed Everything",
-      "start": 373.3,
-      "end": 426.57
+      "start": 376.9,
+      "end": 430.17
     },
     {
       "index": 5,
       "title": "6. The Keyhole Problem",
-      "start": 431.07,
-      "end": 518.83
+      "start": 435.57,
+      "end": 523.33
     },
     {
       "index": 6,
       "title": "7. Sunlight Pushes Asteroids",
-      "start": 523.33,
-      "end": 597.575
+      "start": 528.73,
+      "end": 602.975
     },
     {
       "index": 7,
       "title": "8. The All Clear",
-      "start": 602.075,
-      "end": 655.205
+      "start": 608.375,
+      "end": 661.505
     },
     {
       "index": 8,
       "title": "9. What If It Had Hit?",
-      "start": 659.705,
-      "end": 752.46
+      "start": 666.905,
+      "end": 759.66
     },
     {
       "index": 9,
       "title": "10. The Night of the Flyby",
-      "start": 756.96,
-      "end": 853.295
+      "start": 765.06,
+      "end": 861.395
     },
     {
       "index": 10,
       "title": "11. What Earth Does to Apophis",
-      "start": 857.795,
-      "end": 920.485
+      "start": 866.795,
+      "end": 929.485
     },
     {
       "index": 11,
       "title": "12. Two Spacecraft, One Appointment",
-      "start": 924.985,
-      "end": 1001.465
+      "start": 934.885,
+      "end": 1011.365
     },
     {
       "index": 12,
       "title": "13. Could Anything Still Go Wrong?",
-      "start": 1005.965,
-      "end": 1042.43
+      "start": 1016.765,
+      "end": 1053.23
     },
     {
       "index": 13,
       "title": "14. The Real Lesson",
-      "start": 1046.93,
-      "end": 1121.45
+      "start": 1058.63,
+      "end": 1133.15
     },
     {
       "index": 14,
       "title": "15. Look Up",
-      "start": 1125.95,
-      "end": 1157.695
+      "start": 1138.55,
+      "end": 1170.295
     }
   ],
   "paragraphs": [
@@ -254,26 +254,26 @@
       "scene": "S06",
       "heading": false,
       "text": "First, let's get a feel for the thing itself. Apophis is about 340 metres wide on average, and at least 450 metres along its longest side. Stand it on its end, and it would be about as tall as the Eiffel Tower.",
-      "start": 74.155,
-      "end": 89.625,
+      "start": 75.055,
+      "end": 90.525,
       "sentences": [
         {
           "index": 0,
           "text": "First, let's get a feel for the thing itself.",
-          "start": 74.155,
-          "end": 76.337
+          "start": 75.055,
+          "end": 77.237
         },
         {
           "index": 1,
           "text": "Apophis is about 340 metres wide on average, and at least 450 metres along its longest side.",
-          "start": 76.913,
-          "end": 85.251
+          "start": 77.813,
+          "end": 86.151
         },
         {
           "index": 2,
           "text": "Stand it on its end, and it would be about as tall as the Eiffel Tower.",
-          "start": 85.867,
-          "end": 89.595
+          "start": 86.767,
+          "end": 90.495
         }
       ]
     },
@@ -283,26 +283,26 @@
       "scene": "S07",
       "heading": false,
       "text": "It's a stony asteroid: rock, with bits of nickel and iron mixed in. It formed about four and a half billion years ago, in the asteroid belt between Mars and Jupiter. Today, its path brings it close to Earth again and again.",
-      "start": 91.825,
-      "end": 107.0,
+      "start": 92.725,
+      "end": 107.9,
       "sentences": [
         {
           "index": 0,
           "text": "It's a stony asteroid: rock, with bits of nickel and iron mixed in.",
-          "start": 91.825,
-          "end": 96.351
+          "start": 92.725,
+          "end": 97.251
         },
         {
           "index": 1,
           "text": "It formed about four and a half billion years ago, in the asteroid belt between Mars and Jupiter.",
-          "start": 96.992,
-          "end": 103.021
+          "start": 97.892,
+          "end": 103.921
         },
         {
           "index": 2,
           "text": "Today, its path brings it close to Earth again and again.",
-          "start": 103.638,
-          "end": 106.97
+          "start": 104.538,
+          "end": 107.87
         }
       ]
     },
@@ -312,32 +312,32 @@
       "scene": "S08",
       "heading": false,
       "text": "And it moves in a strange way. Apophis tumbles. It turns end over end about once every 31 hours, and wobbles on a slower cycle of about 264 hours. Like a badly thrown rugby ball that never lands.",
-      "start": 109.2,
-      "end": 125.22,
+      "start": 110.1,
+      "end": 126.12,
       "sentences": [
         {
           "index": 0,
           "text": "And it moves in a strange way.",
-          "start": 109.2,
-          "end": 110.638
+          "start": 110.1,
+          "end": 111.538
         },
         {
           "index": 1,
           "text": "Apophis tumbles.",
-          "start": 111.279,
-          "end": 112.617
+          "start": 112.179,
+          "end": 113.517
         },
         {
           "index": 2,
           "text": "It turns end over end about once every 31 hours, and wobbles on a slower cycle of about 264 hours.",
-          "start": 113.198,
-          "end": 121.448
+          "start": 114.098,
+          "end": 122.348
         },
         {
           "index": 3,
           "text": "Like a badly thrown rugby ball that never lands.",
-          "start": 122.055,
-          "end": 125.19
+          "start": 122.955,
+          "end": 126.09
         }
       ]
     },
@@ -347,32 +347,32 @@
       "scene": "S09",
       "heading": false,
       "text": "Right now, it goes around the Sun in about 0.9 years, a little faster than Earth. So every seven or eight years, our paths come close. Most of those passes are far away and boring. The one in 2029 is neither.",
-      "start": 127.42,
-      "end": 143.58,
+      "start": 128.32,
+      "end": 144.48,
       "sentences": [
         {
           "index": 0,
           "text": "Right now, it goes around the Sun in about 0.9 years, a little faster than Earth.",
-          "start": 127.42,
-          "end": 132.814
+          "start": 128.32,
+          "end": 133.714
         },
         {
           "index": 1,
           "text": "So every seven or eight years, our paths come close.",
-          "start": 133.419,
-          "end": 137.008
+          "start": 134.319,
+          "end": 137.908
         },
         {
           "index": 2,
           "text": "Most of those passes are far away and boring.",
-          "start": 137.609,
-          "end": 140.506
+          "start": 138.509,
+          "end": 141.406
         },
         {
           "index": 3,
           "text": "The one in 2029 is neither.",
-          "start": 141.148,
-          "end": 143.55
+          "start": 142.048,
+          "end": 144.45
         }
       ]
     },
@@ -382,32 +382,32 @@
       "scene": "S10",
       "heading": false,
       "text": "To see why, we need a sense of distance. Ollie is going to ride an elevator straight up from the ground. The International Space Station flies about 400 kilometres up. Weather and TV satellites in geostationary orbit sit much higher, at about 35,800 kilometres.",
-      "start": 145.78,
-      "end": 166.39,
+      "start": 146.68,
+      "end": 167.29,
       "sentences": [
         {
           "index": 0,
           "text": "To see why, we need a sense of distance.",
-          "start": 145.78,
-          "end": 148.071
+          "start": 146.68,
+          "end": 148.971
         },
         {
           "index": 1,
           "text": "Ollie is going to ride an elevator straight up from the ground.",
-          "start": 148.671,
-          "end": 152.201
+          "start": 149.571,
+          "end": 153.101
         },
         {
           "index": 2,
           "text": "The International Space Station flies about 400 kilometres up.",
-          "start": 152.807,
-          "end": 157.322
+          "start": 153.707,
+          "end": 158.222
         },
         {
           "index": 3,
           "text": "Weather and TV satellites in geostationary orbit sit much higher, at about 35,800 kilometres.",
-          "start": 157.944,
-          "end": 166.36
+          "start": 158.844,
+          "end": 167.26
         }
       ]
     },
@@ -417,26 +417,26 @@
       "scene": "S11",
       "heading": false,
       "text": "The Moon is about 384,000 kilometres away. And on April 13th, 2029, Apophis will pass about 32,000 kilometres above Earth's surface. That's about twelve times closer than the Moon, and closer than those satellites.",
-      "start": 168.59,
-      "end": 186.015,
+      "start": 169.49,
+      "end": 186.915,
       "sentences": [
         {
           "index": 0,
           "text": "The Moon is about 384,000 kilometres away.",
-          "start": 168.59,
-          "end": 172.646
+          "start": 169.49,
+          "end": 173.546
         },
         {
           "index": 1,
           "text": "And on April 13th, 2029, Apophis will pass about 32,000 kilometres above Earth's surface.",
-          "start": 173.291,
-          "end": 180.938
+          "start": 174.191,
+          "end": 181.838
         },
         {
           "index": 2,
           "text": "That's about twelve times closer than the Moon, and closer than those satellites.",
-          "start": 181.53,
-          "end": 185.985
+          "start": 182.43,
+          "end": 186.885
         }
       ]
     },
@@ -446,26 +446,26 @@
       "scene": "S12",
       "heading": false,
       "text": "NASA estimates that an asteroid this big passes this close only about once every few thousand years. So this isn't a once in a lifetime event. It's more like once in a civilisation.",
-      "start": 188.215,
-      "end": 200.42,
+      "start": 189.115,
+      "end": 201.32,
       "sentences": [
         {
           "index": 0,
           "text": "NASA estimates that an asteroid this big passes this close only about once every few thousand years.",
-          "start": 188.215,
-          "end": 194.771
+          "start": 189.115,
+          "end": 195.671
         },
         {
           "index": 1,
           "text": "So this isn't a once in a lifetime event.",
-          "start": 195.371,
-          "end": 197.709
+          "start": 196.271,
+          "end": 198.609
         },
         {
           "index": 2,
           "text": "It's more like once in a civilisation.",
-          "start": 198.296,
-          "end": 200.39
+          "start": 199.196,
+          "end": 201.29
         }
       ]
     },
@@ -475,20 +475,20 @@
       "scene": "S13",
       "heading": false,
       "text": "The story starts on June 19th, 2004, at Kitt Peak National Observatory in Arizona. Three astronomers, Roy Tucker, David Tholen and Fabrizio Bernardi, are searching the sky for asteroids.",
-      "start": 204.92,
-      "end": 219.255,
+      "start": 206.72,
+      "end": 221.055,
       "sentences": [
         {
           "index": 0,
           "text": "The story starts on June 19th, 2004, at Kitt Peak National Observatory in Arizona.",
-          "start": 204.92,
-          "end": 211.721
+          "start": 206.72,
+          "end": 213.521
         },
         {
           "index": 1,
           "text": "Three astronomers, Roy Tucker, David Tholen and Fabrizio Bernardi, are searching the sky for asteroids.",
-          "start": 212.361,
-          "end": 219.225
+          "start": 214.161,
+          "end": 221.025
         }
       ]
     },
@@ -498,38 +498,38 @@
       "scene": "S14",
       "heading": false,
       "text": "They spot a faint dot moving against the stars. They follow it for two nights. Then they lose it. That's normal for a new asteroid. With only two nights of positions, nobody can say where it goes next.",
-      "start": 221.455,
-      "end": 235.24,
+      "start": 223.255,
+      "end": 237.04,
       "sentences": [
         {
           "index": 0,
           "text": "They spot a faint dot moving against the stars.",
-          "start": 221.455,
-          "end": 224.011
+          "start": 223.255,
+          "end": 225.811
         },
         {
           "index": 1,
           "text": "They follow it for two nights.",
-          "start": 224.616,
-          "end": 226.249
+          "start": 226.416,
+          "end": 228.049
         },
         {
           "index": 2,
           "text": "Then they lose it.",
-          "start": 226.855,
-          "end": 227.723
+          "start": 228.655,
+          "end": 229.523
         },
         {
           "index": 3,
           "text": "That's normal for a new asteroid.",
-          "start": 228.314,
-          "end": 230.402
+          "start": 230.114,
+          "end": 232.202
         },
         {
           "index": 4,
           "text": "With only two nights of positions, nobody can say where it goes next.",
-          "start": 231.039,
-          "end": 235.21
+          "start": 232.839,
+          "end": 237.01
         }
       ]
     },
@@ -539,26 +539,26 @@
       "scene": "S15",
       "heading": false,
       "text": "Six months later, in December 2004, a telescope at Siding Spring Observatory in Australia picks up the same dot again. Now there are enough positions to start working out its orbit. And that's when the numbers start to look strange.",
-      "start": 237.44,
-      "end": 253.33,
+      "start": 239.24,
+      "end": 255.13,
       "sentences": [
         {
           "index": 0,
           "text": "Six months later, in December 2004, a telescope at Siding Spring Observatory in Australia picks up the same dot again.",
-          "start": 237.44,
-          "end": 246.295
+          "start": 239.24,
+          "end": 248.095
         },
         {
           "index": 1,
           "text": "Now there are enough positions to start working out its orbit.",
-          "start": 246.94,
-          "end": 250.205
+          "start": 248.74,
+          "end": 252.005
         },
         {
           "index": 2,
           "text": "And that's when the numbers start to look strange.",
-          "start": 250.791,
-          "end": 253.3
+          "start": 252.591,
+          "end": 255.1
         }
       ]
     },
@@ -568,38 +568,38 @@
       "scene": "S16",
       "heading": false,
       "text": "Here's the part almost everyone gets wrong about asteroid danger. When you first find an asteroid, you don't know its exact path. You know a range of possible paths. Picture a long, blurry tube through space. The real asteroid is somewhere inside it.",
-      "start": 257.83,
-      "end": 275.3,
+      "start": 260.53,
+      "end": 278.0,
       "sentences": [
         {
           "index": 0,
           "text": "Here's the part almost everyone gets wrong about asteroid danger.",
-          "start": 257.83,
-          "end": 261.783
+          "start": 260.53,
+          "end": 264.483
         },
         {
           "index": 1,
           "text": "When you first find an asteroid, you don't know its exact path.",
-          "start": 262.408,
-          "end": 265.996
+          "start": 265.108,
+          "end": 268.696
         },
         {
           "index": 2,
           "text": "You know a range of possible paths.",
-          "start": 266.598,
-          "end": 268.774
+          "start": 269.298,
+          "end": 271.474
         },
         {
           "index": 3,
           "text": "Picture a long, blurry tube through space.",
-          "start": 269.366,
-          "end": 272.175
+          "start": 272.066,
+          "end": 274.875
         },
         {
           "index": 4,
           "text": "The real asteroid is somewhere inside it.",
-          "start": 272.771,
-          "end": 275.27
+          "start": 275.471,
+          "end": 277.97
         }
       ]
     },
@@ -609,20 +609,20 @@
       "scene": "S17",
       "heading": false,
       "text": "It's a bit like a hurricane forecast. Not one line, but a cone that says: somewhere in here.",
-      "start": 277.5,
-      "end": 283.46,
+      "start": 280.2,
+      "end": 286.16,
       "sentences": [
         {
           "index": 0,
           "text": "It's a bit like a hurricane forecast.",
-          "start": 277.5,
-          "end": 279.482
+          "start": 280.2,
+          "end": 282.182
         },
         {
           "index": 1,
           "text": "Not one line, but a cone that says: somewhere in here.",
-          "start": 280.078,
-          "end": 283.43
+          "start": 282.778,
+          "end": 286.13
         }
       ]
     },
@@ -632,20 +632,20 @@
       "scene": "S18",
       "heading": false,
       "text": "If Earth sits inside the asteroid's tube on a future date, there's a chance of impact. And that chance is simply how much of the tube Earth fills.",
-      "start": 285.66,
-      "end": 294.385,
+      "start": 288.36,
+      "end": 297.085,
       "sentences": [
         {
           "index": 0,
           "text": "If Earth sits inside the asteroid's tube on a future date, there's a chance of impact.",
-          "start": 285.66,
-          "end": 290.662
+          "start": 288.36,
+          "end": 293.362
         },
         {
           "index": 1,
           "text": "And that chance is simply how much of the tube Earth fills.",
-          "start": 291.262,
-          "end": 294.355
+          "start": 293.962,
+          "end": 297.055
         }
       ]
     },
@@ -655,20 +655,20 @@
       "scene": "S19",
       "heading": false,
       "text": "As new observations come in, the tube gets thinner. Most of the time, it shrinks away from Earth, and the danger drops to zero.",
-      "start": 296.585,
-      "end": 304.47,
+      "start": 299.285,
+      "end": 307.17,
       "sentences": [
         {
           "index": 0,
           "text": "As new observations come in, the tube gets thinner.",
-          "start": 296.585,
-          "end": 299.454
+          "start": 299.285,
+          "end": 302.154
         },
         {
           "index": 1,
           "text": "Most of the time, it shrinks away from Earth, and the danger drops to zero.",
-          "start": 300.085,
-          "end": 304.44
+          "start": 302.785,
+          "end": 307.14
         }
       ]
     },
@@ -678,44 +678,44 @@
       "scene": "S20",
       "heading": false,
       "text": "But sometimes, the tube shrinks around Earth. Earth stays inside while the tube gets smaller, so Earth fills more of it. The odds go up. Not because the asteroid moved closer. Only because our uncertainty got smaller. That's exactly what happened with Apophis.",
-      "start": 306.67,
-      "end": 324.74,
+      "start": 309.37,
+      "end": 327.44,
       "sentences": [
         {
           "index": 0,
           "text": "But sometimes, the tube shrinks around Earth.",
-          "start": 306.67,
-          "end": 309.128
+          "start": 309.37,
+          "end": 311.828
         },
         {
           "index": 1,
           "text": "Earth stays inside while the tube gets smaller, so Earth fills more of it.",
-          "start": 309.738,
-          "end": 314.003
+          "start": 312.438,
+          "end": 316.703
         },
         {
           "index": 2,
           "text": "The odds go up.",
-          "start": 314.589,
-          "end": 315.574
+          "start": 317.289,
+          "end": 318.274
         },
         {
           "index": 3,
           "text": "Not because the asteroid moved closer.",
-          "start": 316.196,
-          "end": 318.622
+          "start": 318.896,
+          "end": 321.322
         },
         {
           "index": 4,
           "text": "Only because our uncertainty got smaller.",
-          "start": 319.254,
-          "end": 321.621
+          "start": 321.954,
+          "end": 324.321
         },
         {
           "index": 5,
           "text": "That's exactly what happened with Apophis.",
-          "start": 322.243,
-          "end": 324.71
+          "start": 324.943,
+          "end": 327.41
         }
       ]
     },
@@ -725,32 +725,32 @@
       "scene": "S21",
       "heading": false,
       "text": "On Christmas Eve 2004, NASA's team announced a chance of about 1.6 percent. About one in sixty. That put Apophis at level 4 on the Torino scale, a zero to ten danger scale for asteroids. Nothing had ever reached level 4 before, and nothing has since.",
-      "start": 326.94,
-      "end": 346.2,
+      "start": 329.64,
+      "end": 348.9,
       "sentences": [
         {
           "index": 0,
           "text": "On Christmas Eve 2004, NASA's team announced a chance of about 1.6 percent.",
-          "start": 326.94,
-          "end": 332.908
+          "start": 329.64,
+          "end": 335.608
         },
         {
           "index": 1,
           "text": "About one in sixty.",
-          "start": 333.503,
-          "end": 334.9
+          "start": 336.203,
+          "end": 337.6
         },
         {
           "index": 2,
           "text": "That put Apophis at level 4 on the Torino scale, a zero to ten danger scale for asteroids.",
-          "start": 335.511,
-          "end": 341.938
+          "start": 338.211,
+          "end": 344.638
         },
         {
           "index": 3,
           "text": "Nothing had ever reached level 4 before, and nothing has since.",
-          "start": 342.529,
-          "end": 346.17
+          "start": 345.229,
+          "end": 348.87
         }
       ]
     },
@@ -760,26 +760,26 @@
       "scene": "S22",
       "heading": false,
       "text": "Over the next few days, the odds kept rising. By December 27th, they reached 2.7 percent. One in thirty seven.",
-      "start": 348.4,
-      "end": 357.595,
+      "start": 351.1,
+      "end": 360.295,
       "sentences": [
         {
           "index": 0,
           "text": "Over the next few days, the odds kept rising.",
-          "start": 348.4,
-          "end": 351.176
+          "start": 351.1,
+          "end": 353.876
         },
         {
           "index": 1,
           "text": "By December 27th, they reached 2.7 percent.",
-          "start": 351.782,
-          "end": 355.591
+          "start": 354.482,
+          "end": 358.291
         },
         {
           "index": 2,
           "text": "One in thirty seven.",
-          "start": 356.172,
-          "end": 357.565
+          "start": 358.872,
+          "end": 360.265
         }
       ]
     },
@@ -789,20 +789,20 @@
       "scene": "S23",
       "heading": false,
       "text": "That still meant a 97 percent chance of a miss. But if someone told you a plane had a one in thirty seven chance of crashing, would you get on it?",
-      "start": 359.795,
-      "end": 368.8,
+      "start": 362.495,
+      "end": 371.5,
       "sentences": [
         {
           "index": 0,
           "text": "That still meant a 97 percent chance of a miss.",
-          "start": 359.795,
-          "end": 362.679
+          "start": 362.495,
+          "end": 365.379
         },
         {
           "index": 1,
           "text": "But if someone told you a plane had a one in thirty seven chance of crashing, would you get on it?",
-          "start": 363.289,
-          "end": 368.77
+          "start": 365.989,
+          "end": 371.47
         }
       ]
     },
@@ -812,20 +812,20 @@
       "scene": "S24",
       "heading": false,
       "text": "And then, on the very day the odds peaked, came the twist. At Spacewatch, an observatory near Tucson, Arizona, two astronomers, Jeff Larsen and Anne Descour, went digging through old photos.",
-      "start": 373.3,
-      "end": 386.38,
+      "start": 376.9,
+      "end": 389.98,
       "sentences": [
         {
           "index": 0,
           "text": "And then, on the very day the odds peaked, came the twist.",
-          "start": 373.3,
-          "end": 376.665
+          "start": 376.9,
+          "end": 380.265
         },
         {
           "index": 1,
           "text": "At Spacewatch, an observatory near Tucson, Arizona, two astronomers, Jeff Larsen and Anne Descour, went digging through old photos.",
-          "start": 377.26,
-          "end": 386.35
+          "start": 380.86,
+          "end": 389.95
         }
       ]
     },
@@ -835,26 +835,26 @@
       "scene": "S25",
       "heading": false,
       "text": "On pictures taken on March 15th, 2004, they found it. Three months before anyone had discovered it, Apophis had already been caught on camera. Nobody had noticed the faint dot.",
-      "start": 388.58,
-      "end": 401.63,
+      "start": 392.18,
+      "end": 405.23,
       "sentences": [
         {
           "index": 0,
           "text": "On pictures taken on March 15th, 2004, they found it.",
-          "start": 388.58,
-          "end": 393.048
+          "start": 392.18,
+          "end": 396.648
         },
         {
           "index": 1,
           "text": "Three months before anyone had discovered it, Apophis had already been caught on camera.",
-          "start": 393.648,
-          "end": 399.045
+          "start": 397.248,
+          "end": 402.645
         },
         {
           "index": 2,
           "text": "Nobody had noticed the faint dot.",
-          "start": 399.676,
-          "end": 401.6
+          "start": 403.276,
+          "end": 405.2
         }
       ]
     },
@@ -864,32 +864,32 @@
       "scene": "S26",
       "heading": false,
       "text": "Those old photos stretched the record of where Apophis had been by three months. A longer record means a sharper orbit. The tube shrank again. And this time, Earth fell outside it.",
-      "start": 403.83,
-      "end": 416.045,
+      "start": 407.43,
+      "end": 419.645,
       "sentences": [
         {
           "index": 0,
           "text": "Those old photos stretched the record of where Apophis had been by three months.",
-          "start": 403.83,
-          "end": 408.356
+          "start": 407.43,
+          "end": 411.956
         },
         {
           "index": 1,
           "text": "A longer record means a sharper orbit.",
-          "start": 408.962,
-          "end": 411.388
+          "start": 412.562,
+          "end": 414.988
         },
         {
           "index": 2,
           "text": "The tube shrank again.",
-          "start": 411.97,
-          "end": 413.367
+          "start": 415.57,
+          "end": 416.967
         },
         {
           "index": 3,
           "text": "And this time, Earth fell outside it.",
-          "start": 413.983,
-          "end": 416.015
+          "start": 417.583,
+          "end": 419.615
         }
       ]
     },
@@ -899,32 +899,32 @@
       "scene": "S27",
       "heading": false,
       "text": "A hit in 2029 was ruled out. A hit on the Moon too. The close pass stayed. The collision was gone.",
-      "start": 418.245,
-      "end": 426.57,
+      "start": 421.845,
+      "end": 430.17,
       "sentences": [
         {
           "index": 0,
           "text": "A hit in 2029 was ruled out.",
-          "start": 418.245,
-          "end": 420.59
+          "start": 421.845,
+          "end": 424.19
         },
         {
           "index": 1,
           "text": "A hit on the Moon too.",
-          "start": 421.18,
-          "end": 422.636
+          "start": 424.78,
+          "end": 426.236
         },
         {
           "index": 2,
           "text": "The close pass stayed.",
-          "start": 423.252,
-          "end": 424.532
+          "start": 426.852,
+          "end": 428.132
         },
         {
           "index": 3,
           "text": "The collision was gone.",
-          "start": 425.138,
-          "end": 426.54
+          "start": 428.738,
+          "end": 430.14
         }
       ]
     },
@@ -934,26 +934,26 @@
       "scene": "S28",
       "heading": false,
       "text": "But Apophis wasn't finished with us. When a rock passes this close to a planet, the planet's gravity bends its path. Change the path, and you change where it will be years later.",
-      "start": 431.07,
-      "end": 442.19,
+      "start": 435.57,
+      "end": 446.69,
       "sentences": [
         {
           "index": 0,
           "text": "But Apophis wasn't finished with us.",
-          "start": 431.07,
-          "end": 432.91
+          "start": 435.57,
+          "end": 437.41
         },
         {
           "index": 1,
           "text": "When a rock passes this close to a planet, the planet's gravity bends its path.",
-          "start": 433.515,
-          "end": 438.339
+          "start": 438.015,
+          "end": 442.839
         },
         {
           "index": 2,
           "text": "Change the path, and you change where it will be years later.",
-          "start": 438.915,
-          "end": 442.16
+          "start": 443.415,
+          "end": 446.66
         }
       ]
     },
@@ -963,26 +963,26 @@
       "scene": "S29",
       "heading": false,
       "text": "So scientists went looking for gravitational keyholes. A keyhole is a tiny window in space near Earth. If Apophis flew through one in 2029, Earth's gravity would bend its orbit just enough to bring it back for a direct hit, years later.",
-      "start": 444.39,
-      "end": 461.1,
+      "start": 448.89,
+      "end": 465.6,
       "sentences": [
         {
           "index": 0,
           "text": "So scientists went looking for gravitational keyholes.",
-          "start": 444.39,
-          "end": 447.662
+          "start": 448.89,
+          "end": 452.162
         },
         {
           "index": 1,
           "text": "A keyhole is a tiny window in space near Earth.",
-          "start": 448.247,
-          "end": 451.585
+          "start": 452.747,
+          "end": 456.085
         },
         {
           "index": 2,
           "text": "If Apophis flew through one in 2029, Earth's gravity would bend its orbit just enough to bring it back for a direct hit, years later.",
-          "start": 452.182,
-          "end": 461.07
+          "start": 456.682,
+          "end": 465.57
         }
       ]
     },
@@ -992,26 +992,26 @@
       "scene": "S30",
       "heading": false,
       "text": "Think of a golf putt on a sloping green. The ball misses the hole today. But if it rolls over one exact patch of grass, the slope curls it back toward the hole.",
-      "start": 463.3,
-      "end": 473.795,
+      "start": 467.8,
+      "end": 478.295,
       "sentences": [
         {
           "index": 0,
           "text": "Think of a golf putt on a sloping green.",
-          "start": 463.3,
-          "end": 465.346
+          "start": 467.8,
+          "end": 469.846
         },
         {
           "index": 1,
           "text": "The ball misses the hole today.",
-          "start": 465.986,
-          "end": 467.677
+          "start": 470.486,
+          "end": 472.177
         },
         {
           "index": 2,
           "text": "But if it rolls over one exact patch of grass, the slope curls it back toward the hole.",
-          "start": 468.314,
-          "end": 473.765
+          "start": 472.814,
+          "end": 478.265
         }
       ]
     },
@@ -1021,26 +1021,26 @@
       "scene": "S31",
       "heading": false,
       "text": "For Apophis, one keyhole led to a hit in 2036. And that keyhole was less than a kilometre wide. A rock hundreds of metres across, passing at about seven kilometres per second, and everything came down to a window smaller than a village.",
-      "start": 475.995,
-      "end": 492.55,
+      "start": 480.495,
+      "end": 497.05,
       "sentences": [
         {
           "index": 0,
           "text": "For Apophis, one keyhole led to a hit in 2036.",
-          "start": 475.995,
-          "end": 480.085
+          "start": 480.495,
+          "end": 484.585
         },
         {
           "index": 1,
           "text": "And that keyhole was less than a kilometre wide.",
-          "start": 480.68,
-          "end": 483.327
+          "start": 485.18,
+          "end": 487.827
         },
         {
           "index": 2,
           "text": "A rock hundreds of metres across, passing at about seven kilometres per second, and everything came down to a window smaller than a village.",
-          "start": 483.939,
-          "end": 492.52
+          "start": 488.439,
+          "end": 497.02
         }
       ]
     },
@@ -1050,20 +1050,20 @@
       "scene": "S32",
       "heading": false,
       "text": "Each new observation pushed the 2036 chance lower. In January 2013, radar from NASA's Goldstone antenna in California cut it to about seven in a billion.",
-      "start": 494.75,
-      "end": 507.25,
+      "start": 499.25,
+      "end": 511.75,
       "sentences": [
         {
           "index": 0,
           "text": "Each new observation pushed the 2036 chance lower.",
-          "start": 494.75,
-          "end": 498.365
+          "start": 499.25,
+          "end": 502.865
         },
         {
           "index": 1,
           "text": "In January 2013, radar from NASA's Goldstone antenna in California cut it to about seven in a billion.",
-          "start": 498.99,
-          "end": 507.22
+          "start": 503.49,
+          "end": 511.72
         }
       ]
     },
@@ -1073,26 +1073,26 @@
       "scene": "S33",
       "heading": false,
       "text": "But one date stayed on the list: 2068. The chance was tiny, about one in 150,000. But it just wouldn't go away.",
-      "start": 509.45,
-      "end": 518.83,
+      "start": 513.95,
+      "end": 523.33,
       "sentences": [
         {
           "index": 0,
           "text": "But one date stayed on the list: 2068.",
-          "start": 509.45,
-          "end": 512.393
+          "start": 513.95,
+          "end": 516.893
         },
         {
           "index": 1,
           "text": "The chance was tiny, about one in 150,000.",
-          "start": 512.988,
-          "end": 516.782
+          "start": 517.488,
+          "end": 521.282
         },
         {
           "index": 2,
           "text": "But it just wouldn't go away.",
-          "start": 517.399,
-          "end": 518.8
+          "start": 521.899,
+          "end": 523.3
         }
       ]
     },
@@ -1102,26 +1102,26 @@
       "scene": "S34",
       "heading": false,
       "text": "Why was 2068 so stubborn? Because of an effect that sounds made up. Sunlight pushes asteroids around.",
-      "start": 523.33,
-      "end": 531.145,
+      "start": 528.73,
+      "end": 536.545,
       "sentences": [
         {
           "index": 0,
           "text": "Why was 2068 so stubborn?",
-          "start": 523.33,
-          "end": 525.459
+          "start": 528.73,
+          "end": 530.859
         },
         {
           "index": 1,
           "text": "Because of an effect that sounds made up.",
-          "start": 526.1,
-          "end": 528.159
+          "start": 531.5,
+          "end": 533.559
         },
         {
           "index": 2,
           "text": "Sunlight pushes asteroids around.",
-          "start": 528.755,
-          "end": 531.115
+          "start": 534.155,
+          "end": 536.515
         }
       ]
     },
@@ -1131,44 +1131,44 @@
       "scene": "S35",
       "heading": false,
       "text": "Not by blowing on them like wind. By warming them. The Sun heats one side of the rock. As it spins, that warm side turns away, and the heat escapes into space as invisible infrared light. That escaping heat gives the rock a tiny push, like a very weak rocket engine that never switches off. It's called the Yarkovsky effect.",
-      "start": 533.345,
-      "end": 555.66,
+      "start": 538.745,
+      "end": 561.06,
       "sentences": [
         {
           "index": 0,
           "text": "Not by blowing on them like wind.",
-          "start": 533.345,
-          "end": 535.063
+          "start": 538.745,
+          "end": 540.463
         },
         {
           "index": 1,
           "text": "By warming them.",
-          "start": 535.688,
-          "end": 536.541
+          "start": 541.088,
+          "end": 541.941
         },
         {
           "index": 2,
           "text": "The Sun heats one side of the rock.",
-          "start": 537.157,
-          "end": 539.304
+          "start": 542.557,
+          "end": 544.704
         },
         {
           "index": 3,
           "text": "As it spins, that warm side turns away, and the heat escapes into space as invisible infrared light.",
-          "start": 539.926,
-          "end": 546.294
+          "start": 545.326,
+          "end": 551.694
         },
         {
           "index": 4,
           "text": "That escaping heat gives the rock a tiny push, like a very weak rocket engine that never switches off.",
-          "start": 546.875,
-          "end": 553.184
+          "start": 552.275,
+          "end": 558.584
         },
         {
           "index": 5,
           "text": "It's called the Yarkovsky effect.",
-          "start": 553.785,
-          "end": 555.63
+          "start": 559.185,
+          "end": 561.03
         }
       ]
     },
@@ -1178,20 +1178,20 @@
       "scene": "S36",
       "heading": false,
       "text": "In 2020, David Tholen, one of the three astronomers who discovered Apophis, measured this push on Apophis for the first time, with the Subaru telescope in Hawaii. Sunlight was moving the asteroid about 170 metres a year away from where gravity alone would put it.",
-      "start": 557.86,
-      "end": 576.205,
+      "start": 563.26,
+      "end": 581.605,
       "sentences": [
         {
           "index": 0,
           "text": "In 2020, David Tholen, one of the three astronomers who discovered Apophis, measured this push on Apophis for the first time, with the Subaru telescope in Hawaii.",
-          "start": 557.86,
-          "end": 568.431
+          "start": 563.26,
+          "end": 573.831
         },
         {
           "index": 1,
           "text": "Sunlight was moving the asteroid about 170 metres a year away from where gravity alone would put it.",
-          "start": 569.051,
-          "end": 576.175
+          "start": 574.451,
+          "end": 581.575
         }
       ]
     },
@@ -1201,32 +1201,32 @@
       "scene": "S37",
       "heading": false,
       "text": "170 metres a year. It sounds like nothing. But when the keyhole is less than a kilometre wide, 170 metres a year, added up over decades, matters a lot. In October 2020, Tholen put it plainly: the 2068 scenario was still in play.",
-      "start": 578.405,
-      "end": 597.575,
+      "start": 583.805,
+      "end": 602.975,
       "sentences": [
         {
           "index": 0,
           "text": "170 metres a year.",
-          "start": 578.405,
-          "end": 580.328
+          "start": 583.805,
+          "end": 585.728
         },
         {
           "index": 1,
           "text": "It sounds like nothing.",
-          "start": 580.954,
-          "end": 582.057
+          "start": 586.354,
+          "end": 587.457
         },
         {
           "index": 2,
           "text": "But when the keyhole is less than a kilometre wide, 170 metres a year, added up over decades, matters a lot.",
-          "start": 582.678,
-          "end": 590.502
+          "start": 588.078,
+          "end": 595.902
         },
         {
           "index": 3,
           "text": "In October 2020, Tholen put it plainly: the 2068 scenario was still in play.",
-          "start": 591.093,
-          "end": 597.545
+          "start": 596.493,
+          "end": 602.945
         }
       ]
     },
@@ -1236,26 +1236,26 @@
       "scene": "S38",
       "heading": false,
       "text": "Five months later, in March 2021, Apophis passed Earth at about 17 million kilometres. That's 44 times farther than the Moon. Far, but close enough for radar.",
-      "start": 602.075,
-      "end": 614.755,
+      "start": 608.375,
+      "end": 621.055,
       "sentences": [
         {
           "index": 0,
           "text": "Five months later, in March 2021, Apophis passed Earth at about 17 million kilometres.",
-          "start": 602.075,
-          "end": 608.856
+          "start": 608.375,
+          "end": 615.156
         },
         {
           "index": 1,
           "text": "That's 44 times farther than the Moon.",
-          "start": 609.456,
-          "end": 611.868
+          "start": 615.756,
+          "end": 618.168
         },
         {
           "index": 2,
           "text": "Far, but close enough for radar.",
-          "start": 612.509,
-          "end": 614.725
+          "start": 618.809,
+          "end": 621.025
         }
       ]
     },
@@ -1265,20 +1265,20 @@
       "scene": "S39",
       "heading": false,
       "text": "Two giant radio dishes, Goldstone in California and Green Bank in West Virginia, bounced radio waves off the asteroid. Time the echo precisely, and you know the distance precisely.",
-      "start": 616.955,
-      "end": 629.2,
+      "start": 623.255,
+      "end": 635.5,
       "sentences": [
         {
           "index": 0,
           "text": "Two giant radio dishes, Goldstone in California and Green Bank in West Virginia, bounced radio waves off the asteroid.",
-          "start": 616.955,
-          "end": 624.927
+          "start": 623.255,
+          "end": 631.227
         },
         {
           "index": 1,
           "text": "Time the echo precisely, and you know the distance precisely.",
-          "start": 625.568,
-          "end": 629.17
+          "start": 631.868,
+          "end": 635.47
         }
       ]
     },
@@ -1288,32 +1288,32 @@
       "scene": "S40",
       "heading": false,
       "text": "The fuzzy cloud of where Apophis will be in 2029 collapsed, from hundreds of kilometres to just a handful. NASA and ESA ruled out any impact for at least the next hundred years. That includes 2068. On March 26th, 2021, after almost 17 years, Apophis came off Europe's asteroid risk list.",
-      "start": 631.4,
-      "end": 655.205,
+      "start": 637.7,
+      "end": 661.505,
       "sentences": [
         {
           "index": 0,
           "text": "The fuzzy cloud of where Apophis will be in 2029 collapsed, from hundreds of kilometres to just a handful.",
-          "start": 631.4,
-          "end": 638.574
+          "start": 637.7,
+          "end": 644.874
         },
         {
           "index": 1,
           "text": "NASA and ESA ruled out any impact for at least the next hundred years.",
-          "start": 639.199,
-          "end": 643.89
+          "start": 645.499,
+          "end": 650.19
         },
         {
           "index": 2,
           "text": "That includes 2068.",
-          "start": 644.486,
-          "end": 646.457
+          "start": 650.786,
+          "end": 652.757
         },
         {
           "index": 3,
           "text": "On March 26th, 2021, after almost 17 years, Apophis came off Europe's asteroid risk list.",
-          "start": 647.049,
-          "end": 655.175
+          "start": 653.349,
+          "end": 661.475
         }
       ]
     },
@@ -1323,38 +1323,38 @@
       "scene": "S41",
       "heading": false,
       "text": "So what were scientists actually worried about? This is only a thought experiment. Apophis will not hit us. In 2021, NASA's impact monitoring system estimated that a hit would release around 1,200 megatons of energy. The real number would depend on its exact speed and angle.",
-      "start": 659.705,
-      "end": 680.42,
+      "start": 666.905,
+      "end": 687.62,
       "sentences": [
         {
           "index": 0,
           "text": "So what were scientists actually worried about?",
-          "start": 659.705,
-          "end": 662.079
+          "start": 666.905,
+          "end": 669.279
         },
         {
           "index": 1,
           "text": "This is only a thought experiment.",
-          "start": 662.679,
-          "end": 664.518
+          "start": 669.879,
+          "end": 671.718
         },
         {
           "index": 2,
           "text": "Apophis will not hit us.",
-          "start": 665.104,
-          "end": 666.781
+          "start": 672.304,
+          "end": 673.981
         },
         {
           "index": 3,
           "text": "In 2021, NASA's impact monitoring system estimated that a hit would release around 1,200 megatons of energy.",
-          "start": 667.382,
-          "end": 676.191
+          "start": 674.582,
+          "end": 683.391
         },
         {
           "index": 4,
           "text": "The real number would depend on its exact speed and angle.",
-          "start": 676.812,
-          "end": 680.39
+          "start": 684.012,
+          "end": 687.59
         }
       ]
     },
@@ -1364,20 +1364,20 @@
       "scene": "S42",
       "heading": false,
       "text": "For scale: the most powerful nuclear bomb ever tested, in 1961, released about 50 megatons. Apophis would carry roughly 24 times that.",
-      "start": 682.62,
-      "end": 693.635,
+      "start": 689.82,
+      "end": 700.835,
       "sentences": [
         {
           "index": 0,
           "text": "For scale: the most powerful nuclear bomb ever tested, in 1961, released about 50 megatons.",
-          "start": 682.62,
-          "end": 689.881
+          "start": 689.82,
+          "end": 697.081
         },
         {
           "index": 1,
           "text": "Apophis would carry roughly 24 times that.",
-          "start": 690.471,
-          "end": 693.605
+          "start": 697.671,
+          "end": 700.805
         }
       ]
     },
@@ -1387,32 +1387,32 @@
       "scene": "S43",
       "heading": false,
       "text": "Or compare it with something that really happened. In February 2013, a rock about 20 metres wide exploded in the sky over Chelyabinsk, in Russia. Its shockwave damaged about 7,200 buildings, and around 1,500 people needed medical help, mostly from flying glass. Apophis would release more than two thousand times that energy.",
-      "start": 695.835,
-      "end": 721.04,
+      "start": 703.035,
+      "end": 728.24,
       "sentences": [
         {
           "index": 0,
           "text": "Or compare it with something that really happened.",
-          "start": 695.835,
-          "end": 698.067
+          "start": 703.035,
+          "end": 705.267
         },
         {
           "index": 1,
           "text": "In February 2013, a rock about 20 metres wide exploded in the sky over Chelyabinsk, in Russia.",
-          "start": 698.683,
-          "end": 706.668
+          "start": 705.883,
+          "end": 713.868
         },
         {
           "index": 2,
           "text": "Its shockwave damaged about 7,200 buildings, and around 1,500 people needed medical help, mostly from flying glass.",
-          "start": 707.294,
-          "end": 716.765
+          "start": 714.494,
+          "end": 723.965
         },
         {
           "index": 3,
           "text": "Apophis would release more than two thousand times that energy.",
-          "start": 717.356,
-          "end": 721.01
+          "start": 724.556,
+          "end": 728.21
         }
       ]
     },
@@ -1422,50 +1422,50 @@
       "scene": "S44",
       "heading": false,
       "text": "So would it end the world? No. That's a myth. NASA treats asteroids bigger than 140 metres as able to cause major damage to a whole region. Apophis is in that group. But the asteroid that wiped out the dinosaurs was nearly 10 kilometres across, about 30 times wider. Regional devastation is still terrible. And that's exactly why people spend their careers tracking these rocks.",
-      "start": 723.24,
-      "end": 752.46,
+      "start": 730.44,
+      "end": 759.66,
       "sentences": [
         {
           "index": 0,
           "text": "So would it end the world?",
-          "start": 723.24,
-          "end": 724.462
+          "start": 730.44,
+          "end": 731.662
         },
         {
           "index": 1,
           "text": "No. That's a myth.",
-          "start": 725.083,
-          "end": 726.774
+          "start": 732.283,
+          "end": 733.974
         },
         {
           "index": 2,
           "text": "NASA treats asteroids bigger than 140 metres as able to cause major damage to a whole region.",
-          "start": 727.37,
-          "end": 734.782
+          "start": 734.57,
+          "end": 741.982
         },
         {
           "index": 3,
           "text": "Apophis is in that group.",
-          "start": 735.414,
-          "end": 737.046
+          "start": 742.614,
+          "end": 744.246
         },
         {
           "index": 4,
           "text": "But the asteroid that wiped out the dinosaurs was nearly 10 kilometres across, about 30 times wider.",
-          "start": 737.672,
-          "end": 744.599
+          "start": 744.872,
+          "end": 751.799
         },
         {
           "index": 5,
           "text": "Regional devastation is still terrible.",
-          "start": 745.21,
-          "end": 747.74
+          "start": 752.41,
+          "end": 754.94
         },
         {
           "index": 6,
           "text": "And that's exactly why people spend their careers tracking these rocks.",
-          "start": 748.361,
-          "end": 752.43
+          "start": 755.561,
+          "end": 759.63
         }
       ]
     },
@@ -1475,32 +1475,32 @@
       "scene": "S45",
       "heading": false,
       "text": "So let's go back to the good news, and to Friday, April 13th, 2029. The closest moment comes at about 21:46 Universal Time. At its best, Apophis will be about as bright as the stars of the Big Dipper. Easy to spot from a dark place, if the sky is clear.",
-      "start": 756.96,
-      "end": 777.125,
+      "start": 765.06,
+      "end": 785.225,
       "sentences": [
         {
           "index": 0,
           "text": "So let's go back to the good news, and to Friday, April 13th, 2029.",
-          "start": 756.96,
-          "end": 762.339
+          "start": 765.06,
+          "end": 770.439
         },
         {
           "index": 1,
           "text": "The closest moment comes at about 21:46 Universal Time.",
-          "start": 763.0,
-          "end": 767.941
+          "start": 771.1,
+          "end": 776.041
         },
         {
           "index": 2,
           "text": "At its best, Apophis will be about as bright as the stars of the Big Dipper.",
-          "start": 768.572,
-          "end": 773.131
+          "start": 776.672,
+          "end": 781.231
         },
         {
           "index": 3,
           "text": "Easy to spot from a dark place, if the sky is clear.",
-          "start": 773.733,
-          "end": 777.095
+          "start": 781.833,
+          "end": 785.195
         }
       ]
     },
@@ -1510,26 +1510,26 @@
       "scene": "S46",
       "heading": false,
       "text": "It won't streak like a shooting star. For hours, it'll look like a modest star drifting across the sky. But near its closest point, it speeds up, to more than the width of the full Moon every minute.",
-      "start": 779.325,
-      "end": 790.95,
+      "start": 787.425,
+      "end": 799.05,
       "sentences": [
         {
           "index": 0,
           "text": "It won't streak like a shooting star.",
-          "start": 779.325,
-          "end": 780.906
+          "start": 787.425,
+          "end": 789.006
         },
         {
           "index": 1,
           "text": "For hours, it'll look like a modest star drifting across the sky.",
-          "start": 781.511,
-          "end": 785.231
+          "start": 789.611,
+          "end": 793.331
         },
         {
           "index": 2,
           "text": "But near its closest point, it speeds up, to more than the width of the full Moon every minute.",
-          "start": 785.863,
-          "end": 790.92
+          "start": 793.963,
+          "end": 799.02
         }
       ]
     },
@@ -1539,38 +1539,38 @@
       "scene": "S47",
       "heading": false,
       "text": "Where you are matters. Early in the pass, Australia and much of Asia get a view. Around the middle, eastern Africa, southern Europe, Asia and the Middle East. Near the closest point, eastern South America, northern Africa and parts of Europe. North America gets no clear view this time.",
-      "start": 793.15,
-      "end": 812.995,
+      "start": 801.25,
+      "end": 821.095,
       "sentences": [
         {
           "index": 0,
           "text": "Where you are matters.",
-          "start": 793.15,
-          "end": 794.074
+          "start": 801.25,
+          "end": 802.174
         },
         {
           "index": 1,
           "text": "Early in the pass, Australia and much of Asia get a view.",
-          "start": 794.684,
-          "end": 798.169
+          "start": 802.784,
+          "end": 806.269
         },
         {
           "index": 2,
           "text": "Around the middle, eastern Africa, southern Europe, Asia and the Middle East.",
-          "start": 798.786,
-          "end": 803.756
+          "start": 806.886,
+          "end": 811.856
         },
         {
           "index": 3,
           "text": "Near the closest point, eastern South America, northern Africa and parts of Europe.",
-          "start": 804.348,
-          "end": 809.583
+          "start": 812.448,
+          "end": 817.683
         },
         {
           "index": 4,
           "text": "North America gets no clear view this time.",
-          "start": 810.184,
-          "end": 812.965
+          "start": 818.284,
+          "end": 821.065
         }
       ]
     },
@@ -1580,38 +1580,38 @@
       "scene": "S48",
       "heading": false,
       "text": "And our satellites? Here's another myth: that Apophis will smash into them. It does pass inside the geostationary ring. But it comes in at an angle that keeps it clear of the busy belt above the equator. No collision is expected.",
-      "start": 815.195,
-      "end": 830.86,
+      "start": 823.295,
+      "end": 838.96,
       "sentences": [
         {
           "index": 0,
           "text": "And our satellites?",
-          "start": 815.195,
-          "end": 816.221
+          "start": 823.295,
+          "end": 824.321
         },
         {
           "index": 1,
           "text": "Here's another myth: that Apophis will smash into them.",
-          "start": 816.822,
-          "end": 819.925
+          "start": 824.922,
+          "end": 828.025
         },
         {
           "index": 2,
           "text": "It does pass inside the geostationary ring.",
-          "start": 820.566,
-          "end": 823.375
+          "start": 828.666,
+          "end": 831.475
         },
         {
           "index": 3,
           "text": "But it comes in at an angle that keeps it clear of the busy belt above the equator.",
-          "start": 824.006,
-          "end": 828.492
+          "start": 832.106,
+          "end": 836.592
         },
         {
           "index": 4,
           "text": "No collision is expected.",
-          "start": 829.108,
-          "end": 830.83
+          "start": 837.208,
+          "end": 838.93
         }
       ]
     },
@@ -1621,32 +1621,32 @@
       "scene": "S49",
       "heading": false,
       "text": "Richard Binzel, a planetary scientist at MIT, helped map who can see it. He estimates up to two billion people could see it near its closest approach, and up to 90 percent of humanity might be in a position to see it at some point. That's a prediction, not a promise. Clouds and city lights get a vote too.",
-      "start": 833.06,
-      "end": 853.295,
+      "start": 841.16,
+      "end": 861.395,
       "sentences": [
         {
           "index": 0,
           "text": "Richard Binzel, a planetary scientist at MIT, helped map who can see it.",
-          "start": 833.06,
-          "end": 838.116
+          "start": 841.16,
+          "end": 846.216
         },
         {
           "index": 1,
           "text": "He estimates up to two billion people could see it near its closest approach, and up to 90 percent of humanity might be in a position to see it at some point.",
-          "start": 838.721,
-          "end": 847.824
+          "start": 846.821,
+          "end": 855.924
         },
         {
           "index": 2,
           "text": "That's a prediction, not a promise.",
-          "start": 848.406,
-          "end": 850.42
+          "start": 856.506,
+          "end": 858.52
         },
         {
           "index": 3,
           "text": "Clouds and city lights get a vote too.",
-          "start": 851.027,
-          "end": 853.265
+          "start": 859.127,
+          "end": 861.365
         }
       ]
     },
@@ -1656,38 +1656,38 @@
       "scene": "S50",
       "heading": false,
       "text": "Here's what excites scientists most. In 2029, Earth isn't the one in danger. Apophis is. As it passes, Earth's gravity pulls harder on the near end of the rock than on the far end. That stretching pull is a tidal force, the same kind of force that gives us ocean tides.",
-      "start": 857.795,
-      "end": 877.135,
+      "start": 866.795,
+      "end": 886.135,
       "sentences": [
         {
           "index": 0,
           "text": "Here's what excites scientists most.",
-          "start": 857.795,
-          "end": 859.669
+          "start": 866.795,
+          "end": 868.669
         },
         {
           "index": 1,
           "text": "In 2029, Earth isn't the one in danger.",
-          "start": 860.274,
-          "end": 863.26
+          "start": 869.274,
+          "end": 872.26
         },
         {
           "index": 2,
           "text": "Apophis is.",
-          "start": 863.866,
-          "end": 864.954
+          "start": 872.866,
+          "end": 873.954
         },
         {
           "index": 3,
           "text": "As it passes, Earth's gravity pulls harder on the near end of the rock than on the far end.",
-          "start": 865.546,
-          "end": 870.972
+          "start": 874.546,
+          "end": 879.972
         },
         {
           "index": 4,
           "text": "That stretching pull is a tidal force, the same kind of force that gives us ocean tides.",
-          "start": 871.584,
-          "end": 877.105
+          "start": 880.584,
+          "end": 886.105
         }
       ]
     },
@@ -1697,32 +1697,32 @@
       "scene": "S51",
       "heading": false,
       "text": "ESA says it may set off small quakes and landslides on Apophis, and change the way it spins. Fresh rock may be uncovered on its surface. But it won't break apart. It doesn't come close enough for that.",
-      "start": 879.335,
-      "end": 892.865,
+      "start": 888.335,
+      "end": 901.865,
       "sentences": [
         {
           "index": 0,
           "text": "ESA says it may set off small quakes and landslides on Apophis, and change the way it spins.",
-          "start": 879.335,
-          "end": 885.567
+          "start": 888.335,
+          "end": 894.567
         },
         {
           "index": 1,
           "text": "Fresh rock may be uncovered on its surface.",
-          "start": 886.133,
-          "end": 888.721
+          "start": 895.133,
+          "end": 897.721
         },
         {
           "index": 2,
           "text": "But it won't break apart.",
-          "start": 889.322,
-          "end": 890.572
+          "start": 898.322,
+          "end": 899.572
         },
         {
           "index": 3,
           "text": "It doesn't come close enough for that.",
-          "start": 891.154,
-          "end": 892.835
+          "start": 900.154,
+          "end": 901.835
         }
       ]
     },
@@ -1732,44 +1732,44 @@
       "scene": "S52",
       "heading": false,
       "text": "Earth will also change its orbit. Before 2029, Apophis takes about 0.9 years to go around the Sun. Afterwards, about 1.2 years. In one evening, Earth will reshape the path, the spin and maybe the surface of a four and a half billion year old mountain. No lab on Earth could run that experiment. Nature is running it for us.",
-      "start": 895.065,
-      "end": 920.485,
+      "start": 904.065,
+      "end": 929.485,
       "sentences": [
         {
           "index": 0,
           "text": "Earth will also change its orbit.",
-          "start": 895.065,
-          "end": 896.959
+          "start": 904.065,
+          "end": 905.959
         },
         {
           "index": 1,
           "text": "Before 2029, Apophis takes about 0.9 years to go around the Sun.",
-          "start": 897.559,
-          "end": 903.383
+          "start": 906.559,
+          "end": 912.383
         },
         {
           "index": 2,
           "text": "Afterwards, about 1.2 years.",
-          "start": 904.014,
-          "end": 906.809
+          "start": 913.014,
+          "end": 915.809
         },
         {
           "index": 3,
           "text": "In one evening, Earth will reshape the path, the spin and maybe the surface of a four and a half billion year old mountain.",
-          "start": 907.4,
-          "end": 914.65
+          "start": 916.4,
+          "end": 923.65
         },
         {
           "index": 4,
           "text": "No lab on Earth could run that experiment.",
-          "start": 915.276,
-          "end": 917.923
+          "start": 924.276,
+          "end": 926.923
         },
         {
           "index": 5,
           "text": "Nature is running it for us.",
-          "start": 918.505,
-          "end": 920.455
+          "start": 927.505,
+          "end": 929.455
         }
       ]
     },
@@ -1779,44 +1779,44 @@
       "scene": "S53",
       "heading": false,
       "text": "And this time, we won't just watch from the ground. Europe's space agency, with help from Japan, is building a spacecraft called Ramses. It's due to launch in spring 2028, reach Apophis before the flyby, and ride alongside it through the whole encounter, with two tiny CubeSats. In September 2026, its main computer was switched on for the first time. The schedule is tight. There's no room to be late.",
-      "start": 924.985,
-      "end": 953.32,
+      "start": 934.885,
+      "end": 963.22,
       "sentences": [
         {
           "index": 0,
           "text": "And this time, we won't just watch from the ground.",
-          "start": 924.985,
-          "end": 927.413
+          "start": 934.885,
+          "end": 937.313
         },
         {
           "index": 1,
           "text": "Europe's space agency, with help from Japan, is building a spacecraft called Ramses.",
-          "start": 928.039,
-          "end": 933.656
+          "start": 937.939,
+          "end": 943.556
         },
         {
           "index": 2,
           "text": "It's due to launch in spring 2028, reach Apophis before the flyby, and ride alongside it through the whole encounter, with two tiny CubeSats.",
-          "start": 934.248,
-          "end": 943.439
+          "start": 944.148,
+          "end": 953.339
         },
         {
           "index": 3,
           "text": "In September 2026, its main computer was switched on for the first time.",
-          "start": 944.04,
-          "end": 949.349
+          "start": 953.94,
+          "end": 959.249
         },
         {
           "index": 4,
           "text": "The schedule is tight.",
-          "start": 949.961,
-          "end": 951.269
+          "start": 959.861,
+          "end": 961.169
         },
         {
           "index": 5,
           "text": "There's no room to be late.",
-          "start": 951.846,
-          "end": 953.29
+          "start": 961.746,
+          "end": 963.19
         }
       ]
     },
@@ -1826,32 +1826,32 @@
       "scene": "S54",
       "heading": false,
       "text": "NASA is sending a spacecraft you might know. OSIRIS-REx brought a sample of asteroid Bennu back to Earth in 2023. Then it got a new name, OSIRIS-APEX, and a new target. In September 2025, it swung past Earth to steer toward Apophis.",
-      "start": 955.52,
-      "end": 974.52,
+      "start": 965.42,
+      "end": 984.42,
       "sentences": [
         {
           "index": 0,
           "text": "NASA is sending a spacecraft you might know.",
-          "start": 955.52,
-          "end": 958.105
+          "start": 965.42,
+          "end": 968.005
         },
         {
           "index": 1,
           "text": "OSIRIS-REx brought a sample of asteroid Bennu back to Earth in 2023.",
-          "start": 958.726,
-          "end": 964.181
+          "start": 968.626,
+          "end": 974.081
         },
         {
           "index": 2,
           "text": "Then it got a new name, OSIRIS-APEX, and a new target.",
-          "start": 964.783,
-          "end": 968.636
+          "start": 974.683,
+          "end": 978.536
         },
         {
           "index": 3,
           "text": "In September 2025, it swung past Earth to steer toward Apophis.",
-          "start": 969.232,
-          "end": 974.49
+          "start": 979.132,
+          "end": 984.39
         }
       ]
     },
@@ -1861,26 +1861,26 @@
       "scene": "S55",
       "heading": false,
       "text": "It should arrive shortly after the flyby and study the asteroid for 18 months. At one point, it'll dip to about five metres above the surface and fire its thrusters downward, blowing away dust and pebbles, so we can see what lies underneath. The United Nations has even named 2029 the International Year of Asteroid Awareness and Planetary Defence.",
-      "start": 976.72,
-      "end": 1001.465,
+      "start": 986.62,
+      "end": 1011.365,
       "sentences": [
         {
           "index": 0,
           "text": "It should arrive shortly after the flyby and study the asteroid for 18 months.",
-          "start": 976.72,
-          "end": 981.791
+          "start": 986.62,
+          "end": 991.691
         },
         {
           "index": 1,
           "text": "At one point, it'll dip to about five metres above the surface and fire its thrusters downward, blowing away dust and pebbles, so we can see what lies underneath.",
-          "start": 982.401,
-          "end": 992.916
+          "start": 992.301,
+          "end": 1002.816
         },
         {
           "index": 2,
           "text": "The United Nations has even named 2029 the International Year of Asteroid Awareness and Planetary Defence.",
-          "start": 993.492,
-          "end": 1001.435
+          "start": 1003.392,
+          "end": 1011.335
         }
       ]
     },
@@ -1890,38 +1890,38 @@
       "scene": "S56",
       "heading": false,
       "text": "Fair question. What if a small asteroid crashed into Apophis before 2029, and knocked it off course? In 2024, astronomer Paul Wiegert worked it out. The chance of a hit strong enough to push Apophis toward a keyhole is less than one in a million. The chance of one that really changes its 2029 path is less than one in a billion.",
-      "start": 1005.965,
-      "end": 1030.295,
+      "start": 1016.765,
+      "end": 1041.095,
       "sentences": [
         {
           "index": 0,
           "text": "Fair question.",
-          "start": 1005.965,
-          "end": 1006.692
+          "start": 1016.765,
+          "end": 1017.492
         },
         {
           "index": 1,
           "text": "What if a small asteroid crashed into Apophis before 2029, and knocked it off course?",
-          "start": 1007.327,
-          "end": 1013.636
+          "start": 1018.127,
+          "end": 1024.436
         },
         {
           "index": 2,
           "text": "In 2024, astronomer Paul Wiegert worked it out.",
-          "start": 1014.228,
-          "end": 1017.978
+          "start": 1025.028,
+          "end": 1028.778
         },
         {
           "index": 3,
           "text": "The chance of a hit strong enough to push Apophis toward a keyhole is less than one in a million.",
-          "start": 1018.564,
-          "end": 1024.005
+          "start": 1029.364,
+          "end": 1034.805
         },
         {
           "index": 4,
           "text": "The chance of one that really changes its 2029 path is less than one in a billion.",
-          "start": 1024.637,
-          "end": 1030.265
+          "start": 1035.437,
+          "end": 1041.065
         }
       ]
     },
@@ -1931,20 +1931,20 @@
       "scene": "S57",
       "heading": false,
       "text": "And even then, we'd very likely notice. His study found that a single check on Apophis in 2027 could rule out most of that leftover risk.",
-      "start": 1032.495,
-      "end": 1042.43,
+      "start": 1043.295,
+      "end": 1053.23,
       "sentences": [
         {
           "index": 0,
           "text": "And even then, we'd very likely notice.",
-          "start": 1032.495,
-          "end": 1034.786
+          "start": 1043.295,
+          "end": 1045.586
         },
         {
           "index": 1,
           "text": "His study found that a single check on Apophis in 2027 could rule out most of that leftover risk.",
-          "start": 1035.396,
-          "end": 1042.4
+          "start": 1046.196,
+          "end": 1053.2
         }
       ]
     },
@@ -1954,38 +1954,38 @@
       "scene": "S58",
       "heading": false,
       "text": "Apophis isn't a one off. In February 2025, a smaller asteroid called 2024 YR4, about 60 metres wide, briefly reached a 3.1 percent chance of hitting Earth in 2032. The highest NASA had ever recorded for a rock that size or larger. Within days, new observations brought it close to zero. The same pattern as Apophis: the odds rise while the uncertainty shrinks, then they fall.",
-      "start": 1046.93,
-      "end": 1078.985,
+      "start": 1058.63,
+      "end": 1090.685,
       "sentences": [
         {
           "index": 0,
           "text": "Apophis isn't a one off.",
-          "start": 1046.93,
-          "end": 1048.539
+          "start": 1058.63,
+          "end": 1060.239
         },
         {
           "index": 1,
           "text": "In February 2025, a smaller asteroid called 2024 YR4, about 60 metres wide, briefly reached a 3.1 percent chance of hitting Earth in 2032.",
-          "start": 1049.14,
-          "end": 1063.375
+          "start": 1060.84,
+          "end": 1075.075
         },
         {
           "index": 2,
           "text": "The highest NASA had ever recorded for a rock that size or larger.",
-          "start": 1063.991,
-          "end": 1068.418
+          "start": 1075.691,
+          "end": 1080.118
         },
         {
           "index": 3,
           "text": "Within days, new observations brought it close to zero.",
-          "start": 1069.034,
-          "end": 1072.667
+          "start": 1080.734,
+          "end": 1084.367
         },
         {
           "index": 4,
           "text": "The same pattern as Apophis: the odds rise while the uncertainty shrinks, then they fall.",
-          "start": 1073.283,
-          "end": 1078.955
+          "start": 1084.983,
+          "end": 1090.655
         }
       ]
     },
@@ -1995,26 +1995,26 @@
       "scene": "S59",
       "heading": false,
       "text": "And if a rock ever does stay on course, we're not helpless. In 2022, NASA crashed its DART spacecraft into a small asteroid moon called Dimorphos, and shortened its orbit by about 32 minutes. For the first time, humans moved an object in space on purpose.",
-      "start": 1081.185,
-      "end": 1099.8,
+      "start": 1092.885,
+      "end": 1111.5,
       "sentences": [
         {
           "index": 0,
           "text": "And if a rock ever does stay on course, we're not helpless.",
-          "start": 1081.185,
-          "end": 1084.231
+          "start": 1092.885,
+          "end": 1095.931
         },
         {
           "index": 1,
           "text": "In 2022, NASA crashed its DART spacecraft into a small asteroid moon called Dimorphos, and shortened its orbit by about 32 minutes.",
-          "start": 1084.841,
-          "end": 1094.856
+          "start": 1096.541,
+          "end": 1106.556
         },
         {
           "index": 2,
           "text": "For the first time, humans moved an object in space on purpose.",
-          "start": 1095.442,
-          "end": 1099.77
+          "start": 1107.142,
+          "end": 1111.47
         }
       ]
     },
@@ -2024,44 +2024,44 @@
       "scene": "S60",
       "heading": false,
       "text": "So here's the takeaway. The fear around Apophis never came from the rock. It came from not knowing. Every observation, every old photo, every radar echo turned a threat into a known path. Knowledge didn't move the asteroid one metre. It moved us, from panic to a front row seat.",
-      "start": 1102.0,
-      "end": 1121.45,
+      "start": 1113.7,
+      "end": 1133.15,
       "sentences": [
         {
           "index": 0,
           "text": "So here's the takeaway.",
-          "start": 1102.0,
-          "end": 1103.184
+          "start": 1113.7,
+          "end": 1114.884
         },
         {
           "index": 1,
           "text": "The fear around Apophis never came from the rock.",
-          "start": 1103.834,
-          "end": 1106.628
+          "start": 1115.534,
+          "end": 1118.328
         },
         {
           "index": 2,
           "text": "It came from not knowing.",
-          "start": 1107.244,
-          "end": 1108.524
+          "start": 1118.944,
+          "end": 1120.224
         },
         {
           "index": 3,
           "text": "Every observation, every old photo, every radar echo turned a threat into a known path.",
-          "start": 1109.155,
-          "end": 1114.817
+          "start": 1120.855,
+          "end": 1126.517
         },
         {
           "index": 4,
           "text": "Knowledge didn't move the asteroid one metre.",
-          "start": 1115.424,
-          "end": 1118.188
+          "start": 1127.124,
+          "end": 1129.888
         },
         {
           "index": 5,
           "text": "It moved us, from panic to a front row seat.",
-          "start": 1118.805,
-          "end": 1121.42
+          "start": 1130.505,
+          "end": 1133.12
         }
       ]
     },
@@ -2071,26 +2071,26 @@
       "scene": "S61",
       "heading": false,
       "text": "So on Friday the 13th of April, 2029, if you're in the right part of the world, go outside after dark, and look for a small star that's moving. That's a mountain from the birth of the solar system, passing closer than our satellites. And for once, the only thing it will hit us with is wonder.",
-      "start": 1125.95,
-      "end": 1144.575,
+      "start": 1138.55,
+      "end": 1157.175,
       "sentences": [
         {
           "index": 0,
           "text": "So on Friday the 13th of April, 2029, if you're in the right part of the world, go outside after dark, and look for a small star that's moving.",
-          "start": 1125.95,
-          "end": 1135.378
+          "start": 1138.55,
+          "end": 1147.978
         },
         {
           "index": 1,
           "text": "That's a mountain from the birth of the solar system, passing closer than our satellites.",
-          "start": 1136.009,
-          "end": 1140.861
+          "start": 1148.609,
+          "end": 1153.461
         },
         {
           "index": 2,
           "text": "And for once, the only thing it will hit us with is wonder.",
-          "start": 1141.468,
-          "end": 1144.545
+          "start": 1154.068,
+          "end": 1157.145
         }
       ]
     },
@@ -2100,26 +2100,26 @@
       "scene": "S62",
       "heading": false,
       "text": "If you enjoyed this, there are more big questions waiting for you in the other videos on this channel. Subscribe so you don't miss the next one. And keep asking the big questions.",
-      "start": 1146.775,
-      "end": 1157.695,
+      "start": 1159.375,
+      "end": 1170.295,
       "sentences": [
         {
           "index": 0,
           "text": "If you enjoyed this, there are more big questions waiting for you in the other videos on this channel.",
-          "start": 1146.775,
-          "end": 1152.022
+          "start": 1159.375,
+          "end": 1164.622
         },
         {
           "index": 1,
           "text": "Subscribe so you don't miss the next one.",
-          "start": 1152.642,
-          "end": 1154.966
+          "start": 1165.242,
+          "end": 1167.566
         },
         {
           "index": 2,
           "text": "And keep asking the big questions.",
-          "start": 1155.597,
-          "end": 1157.665
+          "start": 1168.197,
+          "end": 1170.265
         }
       ]
     }

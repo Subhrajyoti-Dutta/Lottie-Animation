@@ -114,12 +114,14 @@ export type MotionName =
 /**
  * Body + limb motion layered over a base arm pose.
  * t = seconds since the motion started, T = absolute seconds (for idle layers).
+ * go = travel for 'walk': +1 to the right, -1 to the left, smaller when slower, 0 standing (the lifted foot always
+ * swings the way the body travels; before 25 Dec 2026 it always swung right, so walking left looked backwards).
  */
 /** Smooth 0..1..0 pulse with the same rhythm as |sin(w t)| but no hard corner at the bottom. */
 const pulse = (x: number) => (1 - Math.cos(2 * x)) / 2;
 /** Eases a motion in over its first `d` seconds so limbs never start at full speed. */
 const ramp = (t: number, d = 0.5) => ease(t / d);
-export const motion = (name: string, t: number, T: number, seed: number, base: [Arm, Arm]): Partial<RigState> & { arms: [Arm, Arm] } => {
+export const motion = (name: string, t: number, T: number, seed: number, base: [Arm, Arm], go = 1): Partial<RigState> & { arms: [Arm, Arm] } => {
   const arms = base.map((a) => ({ ...a, c: [...a.c] as V, h: [...a.h] as V })) as [Arm, Arm];
   const breathe = Math.sin(T * 2.2 + seed);
   const out: Partial<RigState> & { arms: [Arm, Arm] } = { arms, dx: 0, dy: 0, rot: 0, sx: 1, sy: 1 + breathe * 0.012, feet: [[0, 0], [0, 0]] };
@@ -197,13 +199,23 @@ export const motion = (name: string, t: number, T: number, seed: number, base: [
       }
       break;
     }
-    case 'walk':
+    case 'walk': {
+      // the foot in the air swings forward, the foot on the ground slides back under the body; 8 rad/s matches the footstep sounds
+      const ph = t * 8;
+      const amt = Math.min(1, Math.abs(go)) * ramp(t, 0.3);
+      const st = Math.sin(ph) * go * ramp(t, 0.3);
+      out.feet = [[st * 20, -Math.max(0, Math.cos(ph)) * 14 * amt], [-st * 20, -Math.max(0, -Math.cos(ph)) * 14 * amt]];
+      out.dy = -pulse(ph + Math.PI / 2) * 8 * amt;
+      arms[0].h[0] -= st * 12; arms[1].h[0] += st * 12;
+      out.rot = go * 3 * ramp(t, 0.3) + Math.sin(ph) * 1.2 * amt;
+      break;
+    }
     case 'hop': {
-      // walk-hop: legs alternate, body bobs, arms swing opposite
-      const ph = t * (name === 'hop' ? 6 : 6.5);
+      // legs alternate on the spot, body bobs, arms swing
+      const ph = t * 6;
       const st = Math.sin(ph) * ramp(t, 0.3);
       out.feet = [[st * 14, -Math.max(0, Math.cos(ph)) * 12], [-st * 14, -Math.max(0, -Math.cos(ph)) * 12]];
-      out.dy = -pulse(ph + Math.PI / 2) * (name === 'hop' ? 22 : 8) * ramp(t, 0.3);
+      out.dy = -pulse(ph + Math.PI / 2) * 22 * ramp(t, 0.3);
       arms[0].h[0] -= st * 10; arms[1].h[0] -= st * 10;
       out.rot = st * 2;
       break;

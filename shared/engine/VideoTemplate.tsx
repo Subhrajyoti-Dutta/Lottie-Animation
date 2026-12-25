@@ -14,6 +14,8 @@ import { SoundLayer, MusicName, Cue } from '../audio/SoundLayer';
 
 export const FPS = BASE_FPS;
 export const FINAL_FPS = 60;
+/** Seconds a chapter's last picture stays after its last word (0.6 s still there + 0.6 s fading out). */
+export const CHAPTER_TAIL_SEC = 1.2;
 
 type Para = { scene: string; start: number; end: number; chapter: number };
 type Chap = { title: string; start: number; end: number };
@@ -31,7 +33,7 @@ export type VideoConfig = {
   /** narration file under public/, default '<id>/narration.wav' */
   narration?: string;
   thumbs?: Thumb[];
-  /** false: no drawn ground and the old painted-on shadows (default: real ground, see ground.tsx) */
+  /** false: no drawn ground (default: real ground, see ground.tsx) */
   ground?: boolean;
 };
 
@@ -59,13 +61,20 @@ const NARRATION = cfg.narration ?? `${cfg.id}/narration.wav`;
  * Scene k runs from the end of paragraph k-1's speech to the end of its own,
  * so the pause before a chapter sits at the start of that chapter's first
  * scene, where the chapter card plays.
+ * The last scene of a chapter stays a little longer than its words (chapterTail): the picture holds for about half a
+ * second, fades, and only then does the next heading appear (creator's review, 25 Dec 2026).
+ * tools/scenekit/scenekit.py (chapter_tail) computes the same number: keep the two the same.
  */
+const chapterTail = (P: Para[], i: number) => {
+  if (i < 0 || i >= P.length - 1 || P[i + 1].chapter === P[i].chapter) return 0;
+  return Math.max(0, Math.min(CHAPTER_TAIL_SEC, P[i + 1].start - P[i].end - 2.5)); // never at the cost of the card itself
+};
 const layout = () => {
   const P = T.paragraphs;
   const f = (s: number) => Math.round(s * FPS);
   return P.map((p, i) => {
-    const from = i === 0 ? 0 : f(P[i - 1].end);
-    const to = i === P.length - 1 ? f(T.duration) : f(p.end);
+    const from = i === 0 ? 0 : f(P[i - 1].end + chapterTail(P, i - 1));
+    const to = i === P.length - 1 ? f(T.duration) : f(p.end + chapterTail(P, i));
     const first = i === 0 || P[i - 1].chapter !== p.chapter;
     return { id: p.scene, from, len: to - from, chapter: p.chapter, firstOfChapter: first, speechAt: f(p.start) - from };
   });

@@ -54,11 +54,12 @@ def rock(x, y, r, **k): return dict(t='x002_rock', ident='rock', x=x, y=y, r=r, 
 def label(s, x, y, size=36, color='paper', **k): return tx(s, x, y, size, color, font='body', **k)
 def card(x, y, w, h, **k): return dict(t='rect', x=x, y=y, w=w, h=h, **{'rx': 24, 'fill': 'grid', 'stroke': 'paper', **k})
 # The giant Earth the cast stands on: wide enough that everyone fits on a gentle curve. The engine keeps the feet on it
-# (on=ON_EARTH, also while walking), leans them with it and lays the shadow on it (shared/engine/ground.tsx).
+# (on=ON_EARTH, also while walking), leans them with it (shared/engine/ground.tsx).
 ON_EARTH = dict(cx=960, cy=4100, r=3200)
 def horizon(**k): return earth(960, 4100, 3200, **{'spin': 0.2, 'nokey': True, 'isGround': True, **k})
 def hill(x): return round(4108 - (3200 ** 2 - (x - 960) ** 2) ** 0.5)  # feet height on it at x
-NO_FLOOR = {'S01', 'S02', 'S03', 'S45', 'S46', 'S61'}  # space views and the giant Earth; everyone else stands on the shared ground
+NO_FLOOR = {'S01', 'S02', 'S03', 'S45', 'S46', 'S61'}  # space views and the giant Earth (the cast stands on its curve)
+OWN_GROUND = {'S10', 'S11', 'S12', 'S30'}  # scenes that draw their own ground (the lift, the golf course)
 def mk(shape, colour, w, h=None, **k): return dict(shape=shape, colour=colour, w=w, h=h or w, **k)  # key shape for morphs
 ROCK_KEY = '#8A8A94'
 
@@ -109,9 +110,9 @@ scene('S03', [
 ], bg='space')
 
 T = words('S04')
-SERP = dict(t='x002_serpent', x=960, y=560, ident='serpent')
+SERP = dict(t='x002_serpent', x=960, y=598, ident='serpent')
 scene('S04', [
-    dict(**SERP, k=[[T('Apep', -0.4), 0], [T('swallow', -0.2), 1]], bite=[[T('swallow', -0.2), 0], [T('Sun god', 0.3), 1]],
+    dict(**SERP, k=[[0, 0.02], [T('swallow', -0.5), 1]], bite=[[T('swallow', -0.3), 0], [T('Sun god', 0.4), 1]],
          egypt=[[T('Egypt', -0.4), 0], [T('Egypt', 0.8), 1]], at=0, sfx=[[T('Apep'), 'move', 2], [T('swallow'), 'fear', 2]]),
     tx('Apophis', 960, 130, 110, 'lemon', at=0),
     label('After Apep, the Serpent of Chaos', 960, 245, 40, at=T('Apep')),
@@ -123,13 +124,13 @@ scene('S05', [
     card(420, 400, 470, 360, at=T('So how')),
     # the serpent from S04 shrinks into the centre in the pause, and the asteroid named after it appears there
     dict(**SERP, k=1, bite=1, egypt=[[0, 1], [T(None, -1.4), 0]], straighten=[[T(None, -2.0), 0], [T(None, -0.9), 1]], until=T(None, -0.8)),
-    rock([[0, 960], [T(None, -0.3), 960], [T('So how', 0.6), 420]], [[0, 560], [T(None, -0.3), 560], [T('So how', 0.6), 360]],
-         [[0, 150], [T(None, -0.3), 150], [T('So how', 0.6), 60]], tumble=3, at=T(None, -1.6), enter='fade',
-         opacity=[[T(None, -1.6), 0], [T(None, -0.6), 1]]),
-    dict(t='sats', x=420, y=360, r=110, flat=0.3, n=4, at=T('free show')),
+    *orbit([rock([[0, 960], [T(None, -0.3), 960], [T('So how', 0.6), 420]], [[0, 560], [T(None, -0.3), 560], [T('So how', 0.6), 360]],
+                 [[0, 150], [T(None, -0.3), 150], [T('So how', 0.6), 66]], tumble=3, at=T(None, -1.6), enter='fade',
+                 opacity=[[T(None, -1.6), 0], [T(None, -0.6), 1]])],
+           x=420, y=360, r=165, flat=0.34, n=4, speed=0.5, at=T('free show')),
     label('Disaster or Free Show?', 420, 520, 34, at=T('free show')),
     card(960, 400, 470, 360, at=T('Why did')),
-    dict(t='arrow', x=960, y=440, dx=0, dy=[[T('Why did'), -20], [T('went down', -0.6), -150], [T('went down'), -150], [T('went down', 0.8), 20]], color='flamingo', w=12, at=T('Why did')),
+    dict(t='x002_updown', x=960, y=365, w=310, h=180, k=[[T('Why did', 0.2), 0.02], [T('before', 0.1), 0.6], [T('went down', 0.9), 1]], at=T('Why did')),
     label('Up Before Down?', 960, 520, 34, at=T('Why did')),
     card(1500, 400, 470, 360, at=T('And what')),
     earth(1500, 360, 80, at=T('And what')),
@@ -143,23 +144,23 @@ T = words('S06')
 STAND = T('Stand it on', 0.2)
 scene('S06', [
     dict(t='line', x=200, y=940, dx=1520, dy=0, color='paper', w=4, at=0),
-    rock(760, [[0, 640], [STAND, 640], [STAND + T.d(1.6), 760]], [[0, 180], [STAND, 180]],
+    rock(760, [[0, 640], [STAND, 640], [STAND + T.d(1.6), 688]], [[0, 180], [STAND, 180], [STAND + T.d(1.6), 254]],
          rot=[[STAND, 0], [STAND + T.d(1.6), -90]], tumble=0, wobble=2, sfx=[[STAND, 'rise', 2]]),
     dict(t='ruler', x=760, y=862, w=360, label='At Least 450 m Long', at=T('at least'), until=STAND),
     label('About 340 m Wide on Average', 760, 425, 38, 'lemon', at=T('340'), until=STAND),
-    dict(t='x002_tower', x=1260, y=940, h=340, at=T('Eiffel', -0.8)),
-    label("About the Eiffel Tower's Height", 1300, 540, 36, at=T('Eiffel')),
+    dict(t='x002_tower', x=1230, y=938, h=490, at=T('it would be', -0.1), enter='fade', sfx=[[T('it would be'), 'glide_up', 2]]),
+    label("About as Tall as the Eiffel Tower", 1000, 360, 40, 'lemon', at=T('Eiffel', -0.4)),
     ch('reggie', 1560, 940, 120, [[0, 'happy'], [T('Eiffel'), 'amazed']], at=T('First', 0.6), look=[-0.6, -1]),
 ])
 
 T = words('S07')
 SHRINK = T('formed', -0.3)
 scene('S07', [
-    rock([[0, 760], [SHRINK, 760], [SHRINK + T.d(1.6), 960 - 2.4 * 140 * 0.77]], [[0, 760], [SHRINK, 760], [SHRINK + T.d(1.6), 540 + 2.4 * 140 * 0.64]],
-         [[0, 180], [SHRINK, 180], [SHRINK + T.d(1.6), 10]], rot=[[0, -90], [T('stony'), -90], [T('rock,'), -20]],
+    rock([[0, 760], [SHRINK, 760], [SHRINK + T.d(1.6), 960 - 2.4 * 140 * 0.77]], [[0, 688], [SHRINK, 688], [SHRINK + T.d(1.6), 540 + 2.4 * 140 * 0.64]],
+         [[0, 254], [SHRINK, 254], [SHRINK + T.d(1.6), 10]], rot=[[0, -90], [T('stony'), -90], [T('rock,'), -20]],
          cut=[[T('rock,'), 0], [T('nickel'), 1], [SHRINK - T.d(0.2), 1], [SHRINK, 0]], until=SHRINK + T.d(1.8), sfx=[[T('nickel'), 'reveal', 2]]),
     label('Stone, With Nickel and Iron', 760, 330, 40, 'lemon', at=T('nickel'), until=SHRINK),
-    dict(t='x002_tower', x=1260, y=940, h=340, grow=1, until=T('stony')),
+    dict(t='x002_tower', x=1230, y=938, h=490, grow=1, until=T('stony')),
     dict(t='x002_system', x=960, y=540, s=140, belt=[[SHRINK, 0], [T('asteroid belt'), 1]], jupiter=True, jr=3.3, labels=True,
          show=[[T('Today', -0.3), 0], [T('Today', 0.8), 1]], go=[[T('Today'), 0], [T('Today', 1.6), 1]], at=SHRINK, enter='fade', morphKey=mk('circle', 'lemon', 440)),
     label('4.5 Billion Years Ago', 1560, 120, 40, 'lemon', at=T('four and a half'), until=T('Today')),
@@ -195,44 +196,54 @@ scene('S09', [
 
 T = words('S10')
 BASE = 980
+RING = dict(x=760, y=BASE - 480, r=170, flat=0.2, n=5, speed=0.35)  # satellites round the lift: far half behind it, near half in front
 def plat(h): return BASE - h - 10  # Ollie's feet on the platform
 UP1 = T('400', -1.0); UP2 = T('35,800', -1.6)
 scene('S10', [
+    dict(t='x002_ground', x=760, y=BASE - 8, isGround=True, nokey=True, enter='fade'),
+    label('Atmosphere', 1650, 862, 30, 'aqua', at=T('ground')),
+    dict(t='sats', half='back', **RING, at=T('35,800')),
     dict(t='x002_elevator', x=760, y=BASE, H=860, h=[[0, 0], [UP1, 0], [T('400'), 130], [UP2, 130], [T('35,800'), 480]],
          rungs=[dict(y=0, label='Ground', at=0), dict(y=130, label='Space Station: 400 km', at=T('400', -0.3)),
                 dict(y=480, label='Weather and TV Satellites: 35,800 km', at=T('35,800', -0.3), color='aqua')], at=T('To see why'), morphKey=mk('tall', 'paper', 60, 860, dy=-430)),
-    dict(t='sats', x=760, y=BASE - 480, r=170, flat=0.18, n=5, speed=0.2, at=T('35,800')),
     ch('ollie', [[T('Ollie', -1.6), -200], [T('Ollie', 0.4), 760]], [[0, plat(0)], [UP1, plat(0)], [T('400'), plat(130)], [UP2, plat(130)], [T('35,800'), plat(480)]],
-       210, [[0, 'happy'], [T('400'), 'excited'], [T('35,800'), 'amazed']], at=T('Ollie', -1.6), shadow=[[0, True], [T('Ollie', 0.1), False]], sfx=[[UP1, 'rise', 2]]),
+       210, [[0, 'happy'], [T('400'), 'excited'], [T('35,800'), 'amazed']], at=T('Ollie', -1.6), sfx=[[UP1, 'rise', 2]]),
+    dict(t='sats', half='front', **RING, at=T('35,800')),
     tx('How Far Is Close?', 1420, 140, 64, 'paper', at=T('distance')),
-    label('Not to Scale', 1540, 1010, 30, at=T('elevator')),
+    label('Not to Scale', 1540, 1042, 28, at=T('elevator')),
 ], bg='space')
 
 T = words('S11')
 scene('S11', [
-    dict(t='x002_elevator', x=760, y=BASE, H=860, broken=True, h=[[0, 480], [T('Moon', -1.0), 480], [T('384,000'), 720], [T('And on'), 720], [T('32,000', -0.6), 420]],
-         rungs=[dict(y=0, label='Ground'), dict(y=130, label='Space Station: 400 km'), dict(y=480, label='Satellites: 35,800 km', color='aqua'),
+    dict(t='x002_ground', x=760, y=BASE - 8, isGround=True, nokey=True, enter='fade'),
+    label('Atmosphere', 1650, 862, 30, 'aqua', at=0),
+    dict(t='sats', half='back', **RING),
+    dict(t='x002_elevator', x=760, y=BASE, H=860, broken=T('Moon', -1.0), h=[[0, 480], [T('Moon', -1.0), 480], [T('384,000'), 720], [T('And on'), 720], [T('32,000', -0.6), 420]],
+         rungs=[dict(y=0, label='Ground'), dict(y=130, label='Space Station: 400 km'), dict(y=480, label='Weather and TV Satellites: 35,800 km', color='aqua'),
                 dict(y=720, label='Moon: 384,000 km', at=T('384,000', -0.6)), dict(y=420, label='Apophis: 32,000 km', at=T('32,000'), color='flamingo')]),
-    dict(t='sats', x=760, y=BASE - 480, r=170, flat=0.18, n=5, speed=0.2),
     moon(560, BASE - 720, 80, at=T('Moon')),
     rock([[T('32,000', -0.4), -80], [T('32,000', 0.8), 580]], BASE - 420, 34, tumble=10, at=T('32,000', -0.4), sfx=[[T('32,000'), 'move', 2]]),
     ch('ollie', 760, [[0, plat(480)], [T('Moon', -1.0), plat(480)], [T('384,000'), plat(720)], [T('And on'), plat(720)], [T('32,000', -0.6), plat(420)]], 210,
-       [[0, 'amazed'], [T('Moon'), 'happy'], [T('32,000'), 'worried'], [T('closer than those'), 'shocked']], look=[-1, 0.5], shadow=False),
+       [[0, 'amazed'], [T('Moon'), 'happy'], [T('32,000'), 'worried'], [T('closer than those'), 'shocked']], look=[-1, 0.5]),
+    dict(t='sats', half='front', **RING),
     tx('12 Times Closer Than the Moon', 1480, 740, 52, 'lemon', at=T('twelve')),
-    label('Not to Scale', 1540, 1010, 30),
+    label('Not to Scale', 1540, 1042, 28),
 ], bg='space')
 
 T = words('S12')
 scene('S12', [
+    dict(t='x002_ground', x=760, y=BASE - 8, isGround=True, nokey=True, enter='fade'),
+    label('Atmosphere', 1650, 862, 30, 'aqua', at=0),
+    dict(t='sats', half='back', **RING, until=T('civilisation', -0.4)),
     dict(t='x002_elevator', x=760, y=BASE, H=860, broken=True, h=[[0, 420], [T('few thousand', -1.0), 420], [T('few thousand', 1.4), 0]],
-         rungs=[dict(y=0, label='Ground'), dict(y=130, label='Space Station: 400 km'), dict(y=480, label='Satellites: 35,800 km', color='aqua'),
+         rungs=[dict(y=0, label='Ground'), dict(y=130, label='Space Station: 400 km'), dict(y=480, label='Weather and TV Satellites: 35,800 km', color='aqua'),
                 dict(y=720, label='Moon: 384,000 km'), dict(y=420, label='Apophis: 32,000 km', color='flamingo')], until=T('civilisation', -0.4)),
-    dict(t='sats', x=760, y=BASE - 480, r=170, flat=0.18, n=5, speed=0.2, until=T('civilisation', -0.4)),
     moon(560, BASE - 720, 80, until=T('civilisation', -0.4)),
     rock(580, BASE - 420, 34, tumble=10, until=T('civilisation', -0.4)),
     ch('ollie', [[0, 760], [T('few thousand', 1.5), 760], [T('few thousand', 3.0), 420]],
        [[0, plat(420)], [T('few thousand', -1.0), plat(420)], [T('few thousand', 1.4), plat(0)]], 210,
-       [[0, 'worried'], [T('once in a lifetime'), 'thinking'], [T('civilisation'), 'amazed']], shadow=[[0, False], [T('few thousand', 1.9), True]]),
+       [[0, 'worried'], [T('once in a lifetime'), 'thinking'], [T('civilisation'), 'amazed']]),
+    dict(t='sats', half='front', **RING, until=T('civilisation', -0.4)),
     stamp('Once Every Few Thousand Years', 1340, 360, at=T('few thousand'), color='lemon', size=62),
     tx('Once in a Civilisation', 1340, 560, 72, 'flamingo', at=T('civilisation')),
     cap('NASA', at=T('NASA')),
@@ -242,7 +253,7 @@ scene('S12', [
 # =================================================================== 3. The Dot That Got Away
 T = words('S13')
 scene('S13', [
-    dict(t='x002_dome', x=420, y=812, s=110, open=[[T('searching', -0.5), 0], [T('searching', 0.6), 1]]),
+    dict(t='x002_dome', x=400, y=758, s=145, open=[[T('searching', -1.4), 0], [T('searching', 0.8), 1]], sfx=[[T('searching', -1.2), 'move', 3]]),
     tx('Kitt Peak, Arizona', 1200, 140, 64, 'paper', at=T('Kitt Peak')),
     label('19 June 2004', 1200, 230, 40, 'lemon', at=T('June')),
     ch('bo', 960, 940, 250, [[0, 'happy']], at=T('Roy'), look=[-0.6, -0.8]),
@@ -255,7 +266,7 @@ scene('S13', [
 
 T = words('S14')
 scene('S14', [
-    dict(t='x002_dome', x=420, y=812, s=110),
+    dict(t='x002_dome', x=400, y=758, s=145, view=[[T('spot', -0.6), 0], [T('spot', 0.6), 1]], to=[545, -620, 545, -300]),
     dict(t='x002_field', x=1260, y=300, w=640, h=330, dot=[[T('spot'), 0.05], [T('two nights', -0.3), 0.25], [T('two nights', 0.8), 0.5]],
          lost=[[T('lose it', -0.2), 0], [T('lose it', 1.0), 1]], at=T('spot', -0.4)),
     label('Night 1', 1050, 520, 32, 'lemon', at=T('two nights', -0.3), until=T('lose it')),
@@ -349,7 +360,7 @@ T = words('S21')
 scene('S21', [
     dict(t='flip', x=300, y=250, s=220, pages=[[0, '24 Dec']], at=0),
     label('Christmas Eve 2004', 960, 120, 44, 'lemon', at=0),
-    counter(0, 1.6, x=960, y=240, dec=1, suffix='%', size=110, at=T('1.6', -0.4), secs=1.4, color='flamingo'),
+    {**counter(0, 1.6, x=960, y=240, dec=1, suffix='%', size=110, at=T('1.6', -0.4), color='flamingo'), 'v': [[T('1.6', -0.2), 0], [T('1.6', 1.4), 1.6]], 'roll': True},
     label('About 1 in 60', 960, 340, 40, at=T('one in sixty')),
     dict(t='x002_torino', x=960, y=560, w=1300, h=80, v=[[T('level 4', -0.6), 0], [T('level 4', 1.0), 4]], at=T('level 4', -1.4),
          sfx=[[T('level 4'), 'glide_up', 2]]),
@@ -363,8 +374,8 @@ T = words('S22')
 scene('S22', [
     dict(t='flip', x=300, y=250, s=220, pages=[[0, '24 Dec'], [T('next few days'), '25 Dec'], [T('kept rising'), '26 Dec'], [T('December 27th'), '27 Dec']],
          sfx=[[T('December 27th'), 'card', 2]]),
-    {**counter(1.6, 2.7, x=960, y=240, dec=1, suffix='%', size=110, at=0, secs=round(T('December 27th') * secs('S22'), 2), color='flamingo'), 'ident': 'odds22'},
-    tx('1 in 37', 960, 400, 90, 'lemon', at=T('One in thirty'), enter='stamp'),
+    {**counter(1.6, 2.7, x=960, y=240, dec=1, suffix='%', size=110, at=0, color='flamingo'), 'y': [[0, 240], [T('odds', -0.6), 240], [T('odds', 0.8), 470]], 'size': [[0, 110], [T('odds', -0.6), 110], [T('odds', 0.8), 220]], 'v': [[T('odds', 0.6), 1.6], [T('2.7', 0.3), 2.7]], 'roll': True, 'ident': 'odds22'},
+    tx('1 in 37', 960, 690, 90, 'lemon', at=T('One in thirty'), enter='stamp'),
     ch('kiki', 1560, 940, 240, [[0, 'shocked'], [T('2.7'), 'scared']]),
 ], bg='space')
 
@@ -457,11 +468,13 @@ scene('S29', [
 
 T = words('S30')
 scene('S30', [
-    dict(t='x002_golf', x=1060, y=600, morphKey=mk('pill', 'aqua', 900, 200), ball=[[T('misses', -1.0), 0], [T('misses', 0.3), 0.5], [T('rolls over', 0), 0.5], [T('curls'), 0.75], [T('toward the hole', 0.6), 1]],
-         sfx=[[T('misses', -1.0), 'impact', 3], [T('curls'), 'glide_down', 2]]),
+    dict(t='x002_golf', x=1130, y=690, isGround=True, nokey=True, swing=[[T('golf putt', -0.3), 0], [T('golf putt', 1.7), 1]],
+         hit=[T('golf putt', 0.78), T('misses', 0.9)], ball=[[T('one exact', -0.9), 0.56], [T('one exact', 0.7), 0.72], [T('slope curls', -0.1), 0.76], [T('back toward', 1.1), 1]],
+         patch=[[T('one exact', -0.7), 0], [T('one exact', 0.1), 1]],
+         sfx=[[T('golf putt', 0.9), 'tick', 4], [T('slope curls'), 'glide_down', 2], [T('back toward', 1.0), 'impact', 3]]),
     tx('A Golf Putt on a Slope', 960, 130, 64, 'paper', at=T('golf')),
-    label('One Exact Patch', 1400, 340, 34, 'lemon', at=T('one exact patch')),
-    ch('bo', 360, 940, 250, [[0, 'happy'], [T('misses'), 'confused'], [T('curls'), 'amazed']], pose=[[0, 'point'], [T('misses', 0.2), None]], at=T('Think')),
+    label('One Exact Patch', 1532, 500, 34, 'lemon', at=T('one exact patch')),
+    ch('bo', 300, 948, 250, [[0, 'happy'], [T('misses'), 'confused'], [T('curls'), 'amazed']], pose=[[0, None], [T('one exact'), 'point'], [T('one exact', 2.2), None]], at=T('Think')),
 ])
 
 T = words('S31')
@@ -481,7 +494,8 @@ T = words('S32')
 scene('S32', [
     dict(t='x002_keyhole', x=600, y=470, r=[[0, 90], [T('seven in a billion'), 40]], glow=[[0, 1], [T('seven in a billion'), 0.2]]),
     label('2036', 600, 300, 64, 'lemon', opacity=[[0, 1], [T('seven in a billion'), 0.3]]),
-    dict(t='x002_dish', x=1200, y=870, dx=-560, dy=-420, ping=[T('radar'), T('Goldstone'), T('cut it')], dur=0.1, at=T('In January', -0.3),
+    rock(960, 330, 34, tumble=10, at=T('In January', -0.3), enter='fade'),
+    dict(t='x002_dish', x=1240, y=872, dx=-280, dy=-542, wave=[[T('radar', -0.2), T('radar', 1.4)], [T('cut it', -0.4), T('cut it', 1.0)]], trip=0.9, beam=9, at=T('In January', -0.3),
          sfx=[[T('radar'), 'zap', 2]]),
     label('Goldstone, California, January 2013', 1260, 1000, 34, at=T('Goldstone')),
     label('Each Observation: Lower', 1300, 200, 40, 'paper', at=T('pushed'), until=T('seven in a billion', -0.3)),
@@ -518,11 +532,11 @@ T = words('S35')
 scene('S35', [
     dict(t='sun', x=1640, y=220, r=150),
     rock(760, 600, 170, tumble=5),
-    dict(t='x002_heat', x=760, y=600, r=180, dir=200, warm=[[T('heats', -0.2), 0], [T('heats', 1.0), 1]], waves=[[T('heat escapes'), 0], [T('invisible'), 1]],
+    dict(t='x002_heat', x=760, y=600, r=180, dir=[[0, -30], [T('turns away', -0.2), -30], [T('turns away', 2.4), 200]], warm=[[T('heats', -0.2), 0], [T('heats', 1.0), 1]], waves=[[T('heat escapes'), 0], [T('invisible'), 1]],
          push=[[T('tiny push'), 0], [T('tiny push', 1.2), 1]], at=T('warming', -0.4)),
     dict(t='line', x=1540, y=280, dx=-560, dy=220, color='lemon', w=6, dashed=True, at=T('heats'), until=T('heat escapes')),
     tx('Not Wind', 760, 200, 60, 'paper', at=T('Not by blowing'), until=T('warming', 0.6)),
-    dict(t='strike', x=760, y=200, s=160, at=T('By warming'), until=T('warming', 0.6)),
+    dict(t='strike', x=950, y=200, s=76, at=T('Not by blowing', 0.9), until=T('warming', 0.6)),
     label('Warm Side Turns Away', 760, 200, 44, 'tangerine', at=T('turns away'), until=T('Yarkovsky', -0.4)),
     ch('reggie', 260, 940, 260, [[0, 'amazed'], [T('warming'), 'thinking'], [T('tiny push'), 'amazed'], [T('Yarkovsky'), 'happy']],
        pose=[[0, None], [T('turns away'), 'point'], [T('turns away', 2.5), None]]),
@@ -572,10 +586,11 @@ scene('S39', [
     earth(260, 560, 60),
     moon(390, 500, 34),
     rock(1660, 520, 26, tumble=10),
-    dict(t='x002_dish', x=300, y=[[T('Goldstone', -0.8), 1250], [T('Goldstone', 0.4), 880]], dx=1360, dy=-360, ping=[T('bounced'), T('Time the echo')], dur=0.18, at=T('Goldstone', -0.8),
-         sfx=[[T('bounced'), 'zap', 2]]),
+    # Goldstone sends, and both dishes hear the echo come back (that is how the two worked together in March 2021)
+    dict(t='x002_dish', x=300, y=[[T('Goldstone', -0.8), 1250], [T('Goldstone', 0.4), 872]], dx=1360, dy=-352, wave=[[T('bounced', -0.2), T('bounced', 1.9)], [T('Time the echo', -0.4), T('Time the echo', 0.9)]],
+         trip=1.25, step=0.11, beam=5.5, spread=9, turn=-2.5, at=T('Goldstone', -0.8), sfx=[[T('bounced'), 'zap', 2]]),
     label('Goldstone, California', 300, 1010, 30, at=T('Goldstone')),
-    dict(t='x002_dish', x=700, y=[[T('Green Bank', -0.8), 1250], [T('Green Bank', 0.4), 880]], dx=960, dy=-360, ping=[T('bounced', 0.6), T('distance precisely')], dur=0.18, at=T('Green Bank', -0.8)),
+    dict(t='x002_dish', x=720, y=[[T('Green Bank', -0.8), 1250], [T('Green Bank', 0.4), 872]], dx=940, dy=-352, listen=True, wave=[[T('bounced', -0.2), T('bounced', 1.9)], [T('Time the echo', -0.4), T('Time the echo', 0.9)]], trip=1.25, at=T('Green Bank', -0.8)),
     label('Green Bank, West Virginia', 760, 1010, 30, at=T('Green Bank')),
     tx('Echo Time = Distance', 1200, 200, 60, 'lemon', at=T('Time the echo')),
     ch('stella', 1540, 940, 240, [[0, 'excited'], [T('bounced'), 'amazed'], [T('Time the echo'), 'thinking']], look=[0.2, -1]),
@@ -583,14 +598,18 @@ scene('S39', [
 
 T = words('S40')
 scene('S40', [
-    dict(t='x002_tube', x=420, y=380, L=1080, w0=20, w=[[0, 300], [T('collapsed', -0.2), 300], [T('handful'), 16]], copies=0, at=0, morphKey=mk('pill', 'flamingo', 1080, 300, dx=540), enter='fade', until=T('NASA and ESA', 2.0)),
-    label('Hundreds of km', 960, 170, 40, at=T('hundreds'), until=T('handful')),
-    label('A Few km', 960, 300, 40, 'aqua', at=T('handful'), until=T('NASA and ESA', 2.0)),
-    tx('No Impact for 100+ Years', 960, 200, 72, 'aqua', at=T('ruled out', 0.2)),
+    # where will it be on 13 April 2029? A cloud of possible places on its way past Earth, shrinking round the real one
+    earth([[0, 260], [T('fuzzy', 0.6), 400]], [[0, 560], [T('fuzzy', 0.6), 620]], [[0, 60], [T('fuzzy', 0.6), 96]], until=T('NASA and ESA', 0.8)),
+    dict(t='x002_swarm', x=960, y=400, f=[[0, 1], [T('collapsed', -0.4), 1], [T('just a', 0.2), 0]], path=[-840, 840], at=T('fuzzy', -0.5), enter='fade', until=T('NASA and ESA', 0.8), sfx=[[T('collapsed'), 'glide_down', 3]]),
+    rock([[0, 1660], [T('fuzzy', 0.4), 960]], [[0, 520], [T('fuzzy', 0.4), 400]], [[0, 26], [T('fuzzy', 0.4), 30], [T('collapsed'), 30], [T('just a', 0.2), 44]], tumble=10, until=T('NASA and ESA', 0.8)),
+    label('Where Will Apophis Be in 2029?', 960, 140, 44, 'lemon', at=T('fuzzy', -0.3), until=T('NASA and ESA', 0.6)),
+    label('Somewhere Within Hundreds of km', 960, 570, 38, at=T('collapsed', 0.2), until=T('just a', -0.6)),
+    label('Within a Few km', 960, 500, 38, 'aqua', at=T('just a', 0.0), until=T('NASA and ESA', 0.8)),
+    tx('No Impact for 100+ Years', 960, 200, 72, 'aqua', at=T('ruled out', 1.1)),
     label('Including 2068', 960, 310, 44, 'lemon', at=T('includes 2068')),
     dict(t='x002_list', x=1500, y=620, w=440, title='Risk List', rows=['...', 'Apophis', '...'], strike=1, at2=T('came off', 0.2), at=T('risk list', -1.6)),
-    label('26 March 2021', 1500, 860, 32, at=T('March 26th')),
-    ch('kiki', 340, 940, 240, [[0, 'worried'], [T('ruled out'), 'excited']], at=T('NASA and ESA', 0.4)),
+    label('26 March 2021', 1500, 440, 36, at=T('March 26th')),
+    ch('kiki', 340, 940, 240, [[0, 'worried'], [T('ruled out'), 'excited']], at=T('NASA and ESA', 1.5)),
     ch('bo', walk(2080, 620, T('includes 2068', -2.2), T.d(2.8)), 940, 240, [[0, 'happy'], [T('includes 2068'), 'excited']], at=T('includes 2068', -2.2)),
     ch('ollie', walk(2080, 900, T('After almost', -1.4), T.d(2.4)), 940, 240, [[0, 'happy'], [T('came off'), 'excited']], pose=[[0, None], [T('came off', 0.3), 'armsUp']], at=T('After almost', -1.4)),
     cap('ESA Planetary Defence Office; NASA JPL', at=T('NASA and ESA')),
@@ -626,17 +645,15 @@ T = words('S43')
 BOOM = T('exploded')
 scene('S43', [
     {**TAG},
-    dict(t='city', x=760, y=940, w=1100, fill='grid', at=0, until=T('more than two thousand', 0.4)),
-    dict(t='flyer', kind='photon', x=0, y=0, s=80, pts=[(1700, 80), (1350, 300), (1000, 520)], f=[[BOOM - T.d(1.4), 0], [BOOM, 1]], at=BOOM - T.d(1.4),
-         fadeEnd=True, enter='fade', until=BOOM + T.d(0.3), sfx=[[BOOM - T.d(1.2), 'fast', 2]]),
-    dict(t='burst', x=1000, y=540, r=220, color='lemon', at=BOOM, secs=1.4, sfx=[[BOOM, 'big', 1]]),
-    label('Chelyabinsk, Russia, February 2013', 760, 190, 44, 'paper', at=T('February'), until=T('more than two thousand', 0.4)),
-    label('About 20 m Wide', 900, 260, 36, 'lemon', at=T('20 metres'), until=T('shockwave')),
+    dict(t='x002_town', x=700, y=934, bx=60, by=-545, boom=BOOM, shock=[T('shockwave', -0.3), T('shockwave', 1.5)], at=0, enter='fade',
+         sfx=[[BOOM - T.d(1.4), 'fast', 2], [BOOM, 'big', 1], [T('shockwave', 0.6), 'rumble', 3], [T('shockwave', 1.0), 'reveal', 4]]),
+    label('Chelyabinsk, Russia, February 2013', 700, 170, 44, 'paper', at=T('February')),
+    label('A Rock About 20 m Wide', 700, 236, 36, 'lemon', at=T('20 metres'), until=T('shockwave')),
     {**counter(0, 7200, x=1500, y=400, size=96, suffix='', at=T('7,200', -1.0), secs=1.8, color='lemon'), 'until': T('Apophis would', -0.4)},
     label('Buildings Damaged', 1500, 490, 34, at=T('7,200'), until=T('Apophis would', -0.4)),
     {**counter(0, 1500, x=1500, y=640, size=96, at=T('1,500', -1.0), secs=1.8, color='flamingo'), 'until': T('Apophis would', -0.4)},
     label('People Needed Medical Help', 1500, 730, 34, at=T('1,500'), until=T('Apophis would', -0.4)),
-    stamp('More Than 2,000 Times the Energy', 960, 520, at=T('more than two thousand'), color='red', size=62),
+    stamp('Over 2,000 Times the Energy', 1490, 520, at=T('more than two thousand'), color='red', size=46),
     cap('NASA JPL CNEOS; The Planetary Society', at=T('shockwave')),
 ], bg='space')
 
@@ -644,14 +661,14 @@ T = words('S44')
 scene('S44', [
     {**TAG, 'until': T('terrible', 0.6)},
     {**stamp('Myth: It Would End the World', 760, 200, at=T('end the world', -0.6), color='red', size=64), 'until': T('exactly why', -0.5)},
-    dict(t='strike', x=760, y=200, s=130, at=T('No.'), until=T('exactly why', -0.5), sfx=[[T('No.'), 'impact', 2]]),
+    dict(t='strike', x=1262, y=130, s=92, at=T('No.'), until=T('exactly why', -0.5), sfx=[[T('No.'), 'impact', 2]]),  # beside the words, not on them
     earth(600, 560, 220, at=0),
-    dict(t='circle', x=520, y=500, r=[[T('whole region', -0.6), 0], [T('whole region', 0.4), 90]], fill='flamingo', o=0.55, at=T('whole region', -0.6)),
+    dict(t='circle', x=540, y=510, r=[[T('whole region', -0.6), 0], [T('whole region', 0.4), 62]], fill='flamingo', o=0.55, at=T('whole region', -0.6)),
     label('Regional Damage (140 m and Up)', 640, 860, 36, 'flamingo', at=T('whole region')),
-    dict(t='circle', x=1420, y=620, r=[[T('dinosaurs', -0.2), 0], [T('30 times'), 360]], fill='grid', stroke='tangerine', w=6, at=T('dinosaurs', -0.2), until=0.99),
-    rock(1240, 560, 12, tumble=10, at=T('Apophis is in'), enter='fade'),
-    label('Apophis', 1240, 520, 30, at=T('Apophis is in')),
-    label('Dinosaur Asteroid\nAbout 10 km', 1420, 800, 36, 'tangerine', at=T('nearly 10')),
+    dict(t='x002_giant', x=[[T('dinosaurs', -0.9), 2350], [T('nearly 10', 0.2), 1480]], y=[[T('dinosaurs', -0.9), 330], [T('nearly 10', 0.2), 590]], r=335, at=T('dinosaurs', -0.9), sfx=[[T('dinosaurs', -0.6), 'rumble', 3]]),
+    rock(985, 590, 12, tumble=10, at=T('Apophis is in'), enter='fade'),
+    label('Apophis', 985, 548, 30, at=T('Apophis is in')),
+    label('Dinosaur Asteroid: About 10 km', 1500, 246, 38, 'tangerine', at=T('nearly 10')),
     tx('Tracking Them Matters', 960, 120, 64, 'lemon', at=T('exactly why')),
     ch('reggie', 220, 940, 240, [[0, 'thinking'], [T('No.'), 'proud'], [T('terrible'), 'sad'], [T('exactly why'), 'proud']], pose=[[0, None], [T('140'), 'point'], [T('140', 2.4), None]], at=0),
     cap('NASA Planetary Defense', at=T('NASA')),
@@ -704,8 +721,7 @@ scene('S47', [
 T = words('S48')
 scene('S48', [
     stamp('Myth: It Will Hit Our Satellites', 960, 130, at=T('Here', 0.4), color='red', size=56),
-    earth(960, 600, 110, at=T('smash', -0.4), enter='fade'),
-    dict(t='sats', x=960, y=600, r=420, flat=0.06, n=10, speed=0.1, at=T('geostationary', -0.8)),
+    *orbit([earth(960, 600, 110, at=T('smash', -0.4), enter='fade')], x=960, y=600, r=420, flat=0.12, n=10, speed=0.1, at=T('geostationary', -0.8)),
     label('The Busy Belt Above the Equator', 860, 775, 30, 'aqua', at=T('busy belt')),
     dict(t='flyer', kind='rock', x=0, y=0, s=110, color='flamingo', pts=[(1700, -40), (1300, 300), (1150, 440), (1190, 640), (1280, 850)],
          f=[[T('pass inside', -0.4), 0], [T('No collision'), 1]], at=T('pass inside', -0.4), fadeEnd=True, enter='fade', sfx=[[T('angle'), 'move', 3]]),
@@ -792,24 +808,28 @@ scene('S53', [
 ], bg='space')
 
 T = words('S54')
+EX, EY, RP = 960, 560, 200       # Earth, and the closest point of the swing below it (x002_swing: a true hyperbola)
+CX, CY = EX - 649, EY - 158      # where the craft waits: the start of that path
+FLY = T('In September', -0.1)
 scene('S54', [
-    earth(560, 640, 160),
-    dict(t='x002_craft', kind='apex', x=[[0, 1500], [T('swung past', -0.6), 1500], [T('swung past', 0.8), 860], [T('steer toward', 0.6), 1900]],
-         y=[[0, 300], [T('swung past', -0.6), 300], [T('swung past', 0.8), 640], [T('steer toward', 0.6), 220]], s=0.9, at=T('NASA', -0.2),
-         thrust=[[T('swung past'), 0], [T('swung past', 0.4), 1], [T('steer toward', 0.6), 1]], sfx=[[T('swung past'), 'glide_down', 2]]),
-    label('OSIRIS-REx', 1500, 160, 44, 'lemon', at=T('OSIRIS-REx'), until=T('new name', 0.3)),
-    label('OSIRIS-APEX', 1500, 160, 52, 'lemon', at=T('new name', 0.6)),
-    dict(t='circle', x=[[T('brought'), 1500], [T('Bennu', 0.6), 640]], y=[[T('brought'), 360], [T('Bennu', 0.6), 520]], r=16, fill='paper', at=T('brought'),
-         until=T('Bennu', 1.4)),
-    label('Bennu Sample, Back in 2023', 610, 850, 36, at=T('2023')),
+    earth(EX, EY, 125),
+    dict(t='x002_swing', x=EX, y=EY, rp=RP, s=0.6, f=[[FLY, 0], [1, 1]], ghost=[[FLY, 0], [T('swung past', 0.4), 1]], at=T('NASA', -0.2), sfx=[[T('swung past'), 'glide_up', 2]]),
+    label('OSIRIS-REx', CX + 20, CY - 130, 44, 'lemon', at=T('OSIRIS-REx'), until=T('new name', 0.3)),
+    label('OSIRIS-APEX', CX + 20, CY - 130, 48, 'lemon', at=T('new name', 0.6)),
+    dict(t='circle', x=[[T('brought'), CX + 30], [T('2023', 0.2), EX - 70]], y=[[T('brought'), CY + 20], [T('2023', 0.2), EY - 60]], r=15, fill='tangerine', stroke='paper', w=4, at=T('brought'), until=T('2023', 0.9)),
+    label('Bennu Sample, Back in 2023', EX, 780, 34, at=T('2023'), until=FLY),
+    label('Without Earth, It Would Fly Straight On', 1420, 850, 30, at=T('swung past', 0.2)),
+    rock(1742, 236, 52, tumble=6, at=T('new target', -0.3), enter='fade'),
+    label('Apophis', 1742, 156, 34, 'flamingo', at=T('new target')),
     ch('tess', 220, 940, 240, [[0, 'happy'], [T('Bennu'), 'excited'], [T('new target'), 'amazed']], at=T('NASA', -0.4)),
-    label('Swung Past Earth: September 2025', 1300, 980, 32, at=T('September 2025')),
+    tx('Swung Past Earth: September 2025', 960, 130, 52, 'paper', at=T('September 2025')),
     cap('NASA', at=T('NASA')),
 ], bg='space')
 
 T = words('S55')
+SPIN = round((6 * SK.WIN['S55']['frm'] / 30 + 180) % 360 - 180, 1)  # how far the tumbling rock of S54 has turned by now: it eases to a stop
 scene('S55', [
-    rock(960, 760, 300, tumble=0, rot=0, wobble=1, slide=[[T('blowing away', -0.4), 0], [T('pebbles', 1.0), 1]], fresh=[[T('underneath', -0.4), 0], [T('underneath', 0.6), 1]]),
+    rock(960, 760, [[0, 52], [T.d(1.6), 300]], tumble=0, rot=[[0, SPIN], [T.d(2.6), 0]], wobble=1, slide=[[T('blowing away', -0.4), 0], [T('pebbles', 1.0), 1]], fresh=[[T('underneath', -0.4), 0], [T('underneath', 0.6), 1]]),
     dict(t='x002_craft', kind='apex', x=960, y=[[0, -120], [T('arrive', 0.6), 220], [T('dip to', -0.2), 220], [T('five metres', 0.4), 420]], s=0.9,
          thrust=[[T('fire its thrusters', 0.2), 0], [T('downward'), 1], [T('underneath'), 0]], at=0, sfx=[[T('downward'), 'rumble', 2]]),
     label('18 Months of Study', 1500, 160, 40, 'lemon', at=T('18 months'), until=T('United Nations', -0.4)),
@@ -852,8 +872,8 @@ scene('S57', [
 T = words('S58')
 scene('S58', [
     tx('2024 YR4', 960, 110, 72, 'lemon', at=T('2024 YR4', -0.3)),
-    dict(t='x002_odds', x=760, y=520, w=1000, h=420, morphKey=mk('triangle', 'flamingo', 700, 380), k=[[T('briefly', -0.4), 0], [T('3.1', 0.6), 0.62], [T('Within days'), 0.62], [T('close to zero', 0.4), 1]],
-         ghost=[[T('same pattern', -0.4), 0], [T('same pattern', 0.8), 1]], at=T('February')),
+    dict(t='x002_odds', x=760, y=520, w=1000, h=420, morphKey=mk('triangle', 'flamingo', 700, 380), k=[[T('briefly', -0.8), 0], [T('3.1', 0.4), 0.62], [T('Within days', -0.1), 0.62], [T('close to zero', 0.6), 1]],
+         ghost=[[T('same pattern', -0.2), 0], [T('odds rise', 2.6), 1]], at=T('February')),
     label('February 2025', 760, 960, 34, at=T('February')),
     label('About 60 m', 1640, 700, 34, at=T('60 metres')),
     dict(t='x002_rock', ident='yr4', x=1640, y=600, r=[[T('60 metres', -0.4), 0], [T('60 metres', 0.4), 18]], seed=5, tumble=12, at=T('60 metres', -0.4)),
@@ -865,9 +885,9 @@ scene('S58', [
 T = words('S59')
 HIT = T('crashed', 0.4)
 scene('S59', [
-    dict(t='x002_moonlet', x=1060, y=470, s=130, hitAt=HIT, at=0, morphKey=mk('circle', ROCK_KEY, 320), enter='fade', sfx=[[HIT, 'impact', 1]]),
+    dict(t='x002_moonlet', x=1060, y=455, s=145, hitAt=HIT, at=0, morphKey=mk('circle', ROCK_KEY, 320), enter='fade', sfx=[[HIT, 'impact', 1]]),
     dict(t='text', s='DART, 2022', x=1060, y=110, size=64, color='lemon', at=T('In 2022')),
-    label('Dimorphos', 1450, 330, 34, at=T('Dimorphos')),
+    label('Dimorphos', 1440, 500, 34, at=T('Dimorphos'), until=T('shortened')),
     dict(t='digital', x=1060, y=815, v=[[0, 715], [T('shortened', -0.2), 715], [T('32 minutes', 0.4), 683]], fmt='hm', w=420, h=110, size=54, label='One Orbit Takes', at=T('orbit', -0.4)),
     tx('Humans Moved an Object in Space on Purpose', 1060, 970, 40, 'aqua', at=T('For the first time')),
     ch('tess', 250, 940, 250, [[0, 'thinking'], [T('crashed', 0.6), 'amazed'], [T('32 minutes'), 'excited']], pose=[[0, None], [T('For the first time'), 'armsUp']], at=0),
@@ -876,9 +896,11 @@ scene('S59', [
 
 T = words('S60')
 scene('S60', [
-    dict(t='x002_plates', x=[[T('old photo', -0.6), -300], [T('old photo', 2.2), 2300]], y=380, n=2, scale=0.6, at=T('old photo', -0.6), until=T('old photo', 2.2)),
-    dict(t='x002_dish', x=[[T('radar echo', -0.6), -300], [T('radar echo', 2.4), 2300]], y=420, dx=300, dy=-300, at=T('radar echo', -0.6), until=T('radar echo', 2.4)),
-    dict(t='x002_tube', x=180, y=420, L=1560, w=[[T('known path', -0.6), 280], [T('known path', 0.6), 10]], at=T('Every observation', -0.3), enter='fade', until=T('Knowledge', 0.2)),
+    dict(t='x002_plates', x=[[T('old photo', -0.8), -300], [T('old photo', 0.5), 300]], y=690, n=2, scale=0.6, at=T('old photo', -0.8), until=T('Knowledge', -0.1)),
+    dict(t='x002_dish', x=1560, y=[[T('old photo', 0.4), 1250], [T('old photo', 1.4), 872]], dx=-600, dy=-432, wave=[[T('radar echo', -0.4), T('radar echo', 0.8)]], trip=0.8, beam=8, at=T('old photo', 0.4), until=T('Knowledge', -0.1)),
+    # the same cloud of possible places as in chapter 8, shrinking round the rock as each observation comes in
+    dict(t='x002_swarm', x=960, y=440, rx=520, ry=170, n=150, f=[[T('Every observation'), 1], [T('radar echo', 1.6), 0.45], [T('known path', -0.6), 0.45], [T('known path', 0.6), 0]], path=[-780, 780], at=T('Every observation', -0.6), enter='fade', until=T('Knowledge', 0.4)),
+    rock(960, 440, 44, tumble=10, at=T('Every observation', -0.3), enter='fade', until=T('Knowledge', 0.4)),
     rock(960, 420, 120, tumble=5, at=0, morphKey=mk('circle', ROCK_KEY, 260), until=T('not knowing', -0.2)),
     dict(t='strike', x=960, y=420, s=220, at=T('from the rock'), until=T('not knowing', -0.2)),
     tx('Fear Came From Not Knowing', 960, 140, 72, 'lemon', at=T('not knowing', -0.6)),
@@ -970,6 +992,7 @@ def text_w(e):
         size = e.get('size', 26 if e['t'] == 'cap' else 72)
         k = 0.62 if e.get('font') == 'body' or e['t'] == 'cap' else 0.56
         pad = 60 if e.get('bg') else 0
+    if isinstance(size, list): size = max(q[1] for q in size)
     w = max(len(l) for l in s.split('\n')) * size * k + pad
     return min(w, e.get('w', 1600))
 
@@ -978,6 +1001,7 @@ def xs(v): return [q[1] for q in v] if isinstance(v, list) else [v]
 
 
 for sc in SK.S:
+    if sc['id'] in OWN_GROUND: sc['floor'] = False
     if sc['id'] in NO_FLOOR:
         sc['floor'] = False
         for e in sc['els']:
@@ -1000,6 +1024,7 @@ for sc in SK.S:
                     e['x'] = round(x)
             right = (max(xs(e['x'])) + (w if t == 'cap' else w / 2))
             size = e.get('size', 26 if t == 'cap' else 72)
+            if isinstance(size, list): size = max(q[1] for q in size)
             if right > WM[0] and max(xs(e['y'])) + size * 0.6 > WM[1]:
                 print(f"watermark WARNING {sc['id']}: {str(e.get('s', ''))[:30]!r} reaches the bottom-right corner")
         elif t == 'char':

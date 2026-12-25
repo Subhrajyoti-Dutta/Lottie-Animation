@@ -348,7 +348,16 @@ export function drawProp(el: El, p: number, t: number, lt: number, sceneSec: num
               <circle r={22 + Math.sin(t * 10) * 3} fill={C.lemon} opacity={0.3} />
               <circle r={12} fill={C.lemon} />
             </>}
-            {el.kind === 'rock' && <path d="M-22,-6 L-10,-22 L12,-20 L24,-2 L16,18 L-14,20Z" fill="#8A8FA8" />}
+            {el.kind === 'rock' && (
+              // a small tumbling asteroid: the shadow side stays put while the rock and its craters turn
+              <g transform={`rotate(${-(ang + 90)})`}>
+                <g transform={`rotate(${t * 40})`}>
+                  <path d="M-25,-4 C-24,-15 -15,-18 -7,-17 C1,-20 13,-18 19,-11 C26,-5 25,5 19,10 C13,17 4,14 -3,17 C-13,19 -22,14 -23,6 C-27,3 -26,0 -25,-4Z" fill={mix(C.paper, C.deep, 0.5)} />
+                  {[[-10, -5, 5.5], [8, 4, 6.5], [6, -9, 3], [-6, 9, 3.2], [17, -3, 2.4]].map(([cx, cy, r], k) => <g key={k}><circle cx={cx} cy={cy} r={r} fill={mix(C.paper, C.deep, 0.68)} /><path d={`M${cx - r},${cy} A${r},${r} 0 0 0 ${cx + r},${cy}`} fill="none" stroke={mix(C.paper, C.deep, 0.32)} strokeWidth={1.4} /></g>)}
+                </g>
+                <ellipse cx={-5} cy={5} rx={19} ry={13} fill={C.deep} opacity={0.18} />
+              </g>
+            )}
           </g>
         </g>,
       );

@@ -107,11 +107,27 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 IMAGES = {}
 
 
+CHAPTER_TAIL_SEC = 1.2
+
+
+def chapter_tail(P, i):
+    """Seconds the last scene of a chapter stays after its last word, before the next heading appears.
+    Same number as chapterTail in shared/engine/VideoTemplate.tsx: keep the two the same."""
+    if i < 0 or i >= len(P) - 1 or P[i + 1]['chapter'] == P[i]['chapter']: return 0.0
+    return max(0.0, min(CHAPTER_TAIL_SEC, P[i + 1]['start'] - P[i]['end'] - 2.5))
+
+
+def orbit(bodies, **sats):
+    """[*orbit([rock(...)], x=.., y=.., r=110, flat=0.3, n=4)]: satellites circling the bodies. The far half of the
+    orbit is drawn before (behind) the bodies, the near half after (in front of) them."""
+    return [dict(t='sats', half='back', **sats), *bodies, dict(t='sats', half='front', **sats)]
+
+
 def scene_windows(timing):
     P = timing['paragraphs']; out = {}
     for i, p in enumerate(P):
-        frm = 0 if i == 0 else round(P[i - 1]['end'] * FPS)
-        to = round((timing['duration'] if i == len(P) - 1 else p['end']) * FPS)
+        frm = 0 if i == 0 else round((P[i - 1]['end'] + chapter_tail(P, i - 1)) * FPS)
+        to = round((timing['duration'] if i == len(P) - 1 else p['end'] + chapter_tail(P, i)) * FPS)
         first = i == 0 or P[i - 1]['chapter'] != p['chapter']
         speech = round(p['start'] * FPS) - frm
         start_at = max(45, speech) + 4 if first and p['chapter'] > 0 else 0
@@ -164,7 +180,11 @@ def real(id):
 
 def scene(id, els, bg='grid', **k):
     """bg: 'grid' (navy studio) or 'space'. Extra keys: morph=True, lensAt=(x, y)."""
-    S.append(dict(id=id, bg=bg, els=[e for e in els if e], **k))
+    els = [e for e in els if e]
+    for e in els:
+        if e.get('t') == 'sats' and e.get('flat', 0.32) < 0.9 and not e.get('half'):
+            print(f'WARNING {id}: satellites drawn on one side of their planet; use orbit([...bodies], ...)')
+    S.append(dict(id=id, bg=bg, els=els, **k))
 
 
 # ---------------------------------------------------------------- motion director
@@ -294,6 +314,39 @@ def entrances(prev, cur, win):
 LEAD_SKIP = {'char', 'cap', 'line', 'arrow', 'burst'}
 
 
+_SIZE = dict(ship='s', icon='s', sun='r', globe='r', photo='s', bh='r')  # sizes the engine carries over by itself
+_NOT_LOOK = {'x', 'y', 't', 'at', 'until', 'enter', 'sfx', 'ident', 'morphKey', 'nokey', 'isGround', 'secs', 'fadeEnd', 'swapType', 'exit', 'on', 'idx'}
+
+
+def _edge(v, last):
+    if isinstance(v, list) and v and isinstance(v[0], list) and len(v[0]) == 2 and isinstance(v[0][0], (int, float)): return v[-1 if last else 0][1]
+    return v
+
+
+def carry_jumps(a, b):
+    """What stays on screen from scene a into scene b must look the same on both sides, or it jumps in one frame."""
+    def key(e, last):
+        r = lambda v: round(_edge(v, last)) if isinstance(_edge(v, last), (int, float)) else _edge(v, last)
+        return (e['t'], e.get('who') or e.get('k') or e.get('s') or '', r(e.get('x', 0)), r(e.get('y', 0)))
+    out, used = [], set()
+    for eb in b['els']:
+        if eb['t'] in ('char', 'text', 'rect') or at_of(eb) > 0.01: continue
+        for i, ea in enumerate(a['els']):
+            if i in used or ea['t'] != eb['t'] or (ea.get('until') or 1) < 1: continue
+            if key(ea, True) != key(eb, False) and not (eb.get('ident') and ea.get('ident') == eb['ident']): continue
+            used.add(i)
+            for k in sorted((set(ea) | set(eb)) - _NOT_LOOK - {_SIZE.get(eb['t'])}):
+                va, vb = _edge(ea.get(k), True), _edge(eb.get(k), False)
+                if k == 'rungs':  # marks with their own `at` appear later on purpose
+                    va, vb = [(r['y'], r['label']) for r in va], [(r['y'], r['label']) for r in vb if 'at' not in r]
+                    if sorted(va) == sorted(vb): continue
+                if k in ('from', 'to') and 'v' in eb: continue
+                if vb is True and va not in (None, False): continue  # a cue that has happened by now
+                if va != vb and va is not None and vb is not None: out.append(f"carry JUMP {a['id']} -> {b['id']}: {eb['t']} {k}: {str(va)[:40]} then {str(vb)[:40]}")
+            break
+    return out
+
+
 def finish(expect=None, out_name='scenes.json'):
     """Apply the automatic direction and write scenes.json next to make_scenes.py."""
     ids = [s['id'] for s in S]
@@ -326,6 +379,9 @@ def finish(expect=None, out_name='scenes.json'):
         pick = [e for e in lead if e.get('enter') != 'stamp' and not isinstance(e.get('at'), list) and at_of(e) <= f0 + 4.5 * FPS / n]
         if pick:
             min(pick, key=at_of)['at'] = 0
+    for a, b in zip(S, S[1:]):
+        if a['id'] in WIN and b['id'] in WIN and not WIN[b['id']]['first']:
+            for m in carry_jumps(a, b): print(m)
     out = os.path.join(VDIR, out_name)
     json.dump(S, open(out, 'w'), indent=1)
     print('wrote', len(S), 'scenes to', out)

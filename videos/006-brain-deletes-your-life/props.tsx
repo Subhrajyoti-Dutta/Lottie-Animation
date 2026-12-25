@@ -7,6 +7,7 @@ import React from 'react';
 import { C, col } from '../../shared/brand/palette';
 import type { El } from '../../shared/engine/Engine';
 import { kf, step } from '../../shared/engine/kf';
+import { GraphLine } from '../../shared/engine/curve';
 import { registerElement } from '../../shared/engine/registry';
 import { S, c01, ez, rnd, mix, label } from '../../shared/engine/props';
 
@@ -240,13 +241,17 @@ export function draw006(el: El, p: number, t: number, lt: number, sceneSec: numb
         const g = 1 - Math.pow(1 - f, 1.8);
         curve.push([xx, a[1] + (b[1] - a[1]) * g]);
       }
-      const shown = curve.slice(0, Math.max(2, Math.round(draw * curve.length)));
+      const at = (u: number): [number, number] => {
+        const q = c01(u) * (curve.length - 1);
+        const j = Math.min(curve.length - 2, Math.floor(q));
+        return [curve[j][0] + (curve[j + 1][0] - curve[j][0]) * (q - j), curve[j][1] + (curve[j + 1][1] - curve[j][1]) * (q - j)];
+      };
       return S(
         <g>
           <path d={`M${-w / 2},${-h / 2 - 20} L${-w / 2},${h / 2} L${w / 2 + 20},${h / 2}`} stroke={C.paper} strokeWidth={5} fill="none" opacity={0.7} strokeLinecap="round" />
           <text x={-w / 2 - 20} y={-h / 2} textAnchor="end" fontFamily="Inter" fontWeight={600} fontSize={22} fill={C.paper} opacity={0.7}>{el.yLabel ?? '100%'}</text>
           <text x={w / 2} y={h / 2 + 70} textAnchor="end" fontFamily="Inter" fontWeight={600} fontSize={22} fill={C.paper} opacity={0.7}>{el.xLabel ?? 'time'}</text>
-          {draw > 0 && <polyline points={shown.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')} fill="none" stroke={C.aqua} strokeWidth={10 + 6 * glow} strokeLinecap="round" strokeLinejoin="round" opacity={0.9} />}
+          {draw > 0 && <GraphLine f={at} k={draw} color={C.aqua} width={10 + 6 * glow} opacity={0.9} tip={draw < 1} />}
           {P.map(([x, y], i) => {
             const k = ez(n - i);
             if (k <= 0) return null;

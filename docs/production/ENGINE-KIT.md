@@ -112,7 +112,8 @@ automatically from entrances and moves.
 - `flip` (props2.tsx): color, head, pages, s
 - `letters` (props2.tsx): R, alt, color, gap, k, rise, s, size
 - `pancake` (props2.tsx): s
-- `sats` (props2.tsx): flat, n, r, speed
+- `sats` (props2.tsx): flat, n, r, speed, half ('back' / 'front'). Round a body use `orbit()` from scenekit, which
+  layers the two halves
 - `compass` (props2.tsx): L, bend, n, r0, to
 - `rack` (props2.tsx): busy, n, s
 - `heartbeat` (props2.tsx): bpm, s

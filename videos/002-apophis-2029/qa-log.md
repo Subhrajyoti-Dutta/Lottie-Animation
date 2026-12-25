@@ -100,3 +100,13 @@ cast, anything in the bottom-right corner (the logo watermark goes there), "Outr
 - Shadows: drawn on the ground under the feet, not on the body. None on the elevator (S10 to S12).
 - Signs, telescopes, town, observatory, dishes and the scale line stand on the ground too; text moved off the horizon line.
 - S40: Bo and Ollie walk in (they used to pop up through the ground). The Earth leaves a scene after the cast.
+
+## Round 7 (25 Dec 2026, user watched all of v1; fixes are in v2)
+- Redrawn (drawings.tsx, rock.tsx, land.ts): serpent, three cards, Eiffel Tower, ground and atmosphere, observatory, world map,
+  golf green, drift graph, radar dishes, position cloud (was a bare cone), Chelyabinsk, dinosaur asteroid, swing-by (a real
+  hyperbola), YR4 graph, DART moonlet. No photo of the dinosaur asteroid exists; it is drawn.
+- S22: the percentage jumped because a counter carried over from S21 started at its end value. Now keyframed, digits roll.
+- S35, S44: crosses moved beside the words. S35: the warm patch starts on the sunlit side, then turns away.
+- S29, S48: Apophis is a small cratered rock (was a hexagon, shared `flyer`). S60: the second lone cone replaced too.
+- S40: the date moved so nobody walks through it. S54: caption clear of the dotted path.
+- Shared: walk direction, no cast shadows, slow music rise, pause before chapter cards, orbits in two halves.

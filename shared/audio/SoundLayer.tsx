@@ -57,7 +57,7 @@ const SCENE_BUDGET = 3;
 
 /** Music level while the narrator talks, and in pauses. */
 const MUSIC_UNDER_VOICE = 0.11;
-const MUSIC_IN_GAPS = 0.3;
+const MUSIC_IN_GAPS = 0.27;
 /** Seconds of the equal-power crossfade when the bed changes, and of the whole-video fade in / fade out. */
 export const MUSIC_CROSSFADE_SEC = 6;
 export const MUSIC_FADE_IN_SEC = 4;
@@ -202,8 +202,13 @@ export const mix = (cues: Cue[], fps: number): Played[] => {
  * (between sentences and paragraphs) keep it ducked under the voice.
  */
 export const MUSIC_SWELL_MIN_GAP_SEC = 2.5;
-/** Seconds the music takes to rise into a long pause and to settle back before the voice. */
-const SWELL_RAMP_SEC = 0.8;
+/**
+ * Creator's review (25 Dec 2026): the music must not jump up the moment the narrator stops. It stays low for a
+ * breath, rises slowly, and is already back down when the voice returns.
+ */
+const SWELL_HOLD_SEC = 0.7;
+const SWELL_RISE_SEC = 2.4;
+const SWELL_SETTLE_SEC = 1.3;
 
 /** 0..1 for each frame: 1 while the narrator talks or pauses briefly, 0 only inside long pauses. */
 const speechCurve = (timing: Timing, fps: number) => {
@@ -216,14 +221,18 @@ const speechCurve = (timing: Timing, fps: number) => {
     if (last && sp[0] - last[1] < MUSIC_SWELL_MIN_GAP_SEC * fps) last[1] = Math.max(last[1], sp[1]);
     else spans.push([...sp]);
   }
-  const ramp = SWELL_RAMP_SEC * fps;
+  const hold = SWELL_HOLD_SEC * fps;
+  const rise = SWELL_RISE_SEC * fps;
+  const settle = SWELL_SETTLE_SEC * fps;
+  const soft = (x: number) => { const c = Math.max(0, Math.min(1, x)); return (1 - Math.cos(Math.PI * c)) / 2; };
   return (frame: number) => {
-    let v = 0;
+    // open = how far the music may rise at this moment; the pause before and after each stretch of speech limits it
+    let open = 1;
     for (const [a, b] of spans) {
-      if (frame < a - ramp || frame > b + ramp) continue;
-      v = Math.max(v, Math.min(1, (frame - (a - ramp)) / ramp, ((b + ramp) - frame) / ramp));
+      if (frame >= a && frame <= b) return 1;
+      open *= frame > b ? soft((frame - b - hold) / rise) : soft((a - frame) / settle);
     }
-    return v;
+    return 1 - open;
   };
 };
 
@@ -277,7 +286,8 @@ export const SoundLayer: React.FC<{
               // whole-video fade in and fade out (eased)
               const edge = Easing.inOut(Easing.sin)(interpolate(f, [0, fadeIn], [0, 1], cl)) * Easing.inOut(Easing.sin)(interpolate(f, [total - fadeOut, total], [1, 0], cl));
               const v = talk(f);
-              return xin * xout * edge * (MUSIC_IN_GAPS + (MUSIC_UNDER_VOICE - MUSIC_IN_GAPS) * v);
+              // moves evenly in loudness (decibels), not in amplitude, so the start of the rise isn't a jump
+              return xin * xout * edge * MUSIC_IN_GAPS * (MUSIC_UNDER_VOICE / MUSIC_IN_GAPS) ** v;
             }} />
           </Sequence>
         );

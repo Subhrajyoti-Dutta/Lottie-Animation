@@ -8,33 +8,12 @@ import { C, col } from '../../shared/brand/palette';
 import type { El } from '../../shared/engine/Engine';
 import { kf, step } from '../../shared/engine/kf';
 import { registerElement } from '../../shared/engine/registry';
-import { S, c01, ez, rnd, mix, label } from '../../shared/engine/props';
+import { S, c01, ez, rnd, mix } from '../../shared/engine/props';
+import { Asteroid, ROCK, lumpy } from './rock';
+import './drawings';
 
-/** Warm grey for the asteroid: Paper mixed 55% toward Deep (derived, no new palette entry). */
-export const ROCK = mix(C.paper, C.deep, 0.55);
 const ROCK_SHADE = mix(ROCK, C.deep, 0.3);
 const ROCK_LIT = mix(ROCK, C.paper, 0.18);
-
-/** Lumpy outline: an ellipse with seeded bumps (same seed = same rock every frame). */
-const lumpy = (rx: number, ry: number, seed = 2, n = 22, bump = 0.09) => {
-  const pts = Array.from({ length: n }, (_, i) => {
-    const a = (i / n) * Math.PI * 2;
-    const k = 1 + bump * (rnd(i, seed) - 0.5) * 2;
-    return [Math.cos(a) * rx * k, Math.sin(a) * ry * k] as [number, number];
-  });
-  // closed smooth path through the points (quadratic midpoints)
-  const mid = (a: [number, number], b: [number, number]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-  let d = '';
-  for (let i = 0; i < n; i++) {
-    const p0 = pts[i];
-    const p1 = pts[(i + 1) % n];
-    const m = mid(p0, p1);
-    d += i === 0 ? `M${m[0].toFixed(1)},${m[1].toFixed(1)}` : '';
-    const m2 = mid(p1, pts[(i + 2) % n]);
-    d += ` Q${p1[0].toFixed(1)},${p1[1].toFixed(1)} ${m2[0].toFixed(1)},${m2[1].toFixed(1)}`;
-  }
-  return d + 'Z';
-};
 
 export function drawX002(el: El, p: number, t: number, lt: number, sceneSec: number): React.ReactNode | undefined {
   const K = (v: any, fb = 0) => kf(v, p, fb);
@@ -53,25 +32,12 @@ export function drawX002(el: El, p: number, t: number, lt: number, sceneSec: num
       const st = c01(K(el.tidal, 0));
       const sx = 1 + 0.08 * st;
       const sy = 1 - 0.05 * st;
-      const body = lumpy(r, ry, el.seed ?? 2);
-      const shade = lumpy(r * 0.97, ry * 0.95, el.seed ?? 2);
       const cut = c01(K(el.cut, 0));
       const fresh = c01(K(el.fresh, 0));
       const slide = c01(K(el.slide, 0));
-      const craters = Array.from({ length: 7 }, (_, i) => ({
-        x: (rnd(i, 7) - 0.5) * r * 1.3, y: (rnd(i, 9) - 0.5) * ry * 1.1, rr: r * (0.05 + 0.06 * rnd(i, 11)),
-      }));
       return S(
         <g transform={`rotate(${rot}) scale(${sx},${sy})`}>
-          <path d={shade} fill={ROCK_SHADE} transform={`translate(${-r * 0.06},${ry * 0.08})`} />
-          <path d={body} fill={ROCK} transform={`translate(${r * 0.03},${-ry * 0.04})`} />
-          <path d={lumpy(r * 0.7, ry * 0.55, (el.seed ?? 2) + 5)} fill={ROCK_LIT} opacity={0.35} transform={`translate(${r * 0.22},${-ry * 0.22})`} />
-          {craters.map((c, i) => (
-            <g key={i}>
-              <circle cx={c.x} cy={c.y} r={c.rr} fill={ROCK_SHADE} />
-              <circle cx={c.x + c.rr * 0.25} cy={c.y - c.rr * 0.25} r={c.rr * 0.6} fill={ROCK} />
-            </g>
-          ))}
+          <Asteroid r={r} seed={el.seed ?? 2} turn={rot + K(el.rot, 0)} />
           {fresh > 0 && [0, 1, 2].map((i) => (
             <ellipse key={i} cx={(rnd(i, 21) - 0.5) * r} cy={(rnd(i, 23) - 0.5) * ry} rx={r * 0.16 * fresh} ry={ry * 0.12 * fresh} fill={ROCK_LIT} opacity={0.8} />
           ))}
@@ -184,7 +150,7 @@ export function drawX002(el: El, p: number, t: number, lt: number, sceneSec: num
           <rect x={-10} y={-H} width={20} height={H} rx={10} fill={C.grid} />
           <rect x={-6} y={-H} width={12} height={H} rx={6} fill={mix(C.grid, C.paper, 0.15)} />
           {rungs.map((r: any, i: number) => {
-            const o = ez((p - (r.at ?? 0)) / 0.04);
+            const o = r.at === undefined ? 1 : ez((p - r.at) / 0.04); // no `at` = already there when the scene starts
             if (o <= 0) return null;
             return (
               <g key={i} opacity={o} transform={`translate(0,${-r.y})`}>
@@ -195,39 +161,11 @@ export function drawX002(el: El, p: number, t: number, lt: number, sceneSec: num
               </g>
             );
           })}
-          {el.broken && <path d={`M-24,${-H * 0.62} l48,-14 M-24,${-H * 0.62 + 16} l48,-14`} stroke={C.navy} strokeWidth={10} />}
+          {el.broken !== undefined && <path opacity={el.broken === true ? 1 : ez((p - el.broken) / 0.04)} d={`M-24,${-H * 0.62} l48,-14 M-24,${-H * 0.62 + 16} l48,-14`} stroke={C.navy} strokeWidth={10} />}
           <g transform={`translate(0,${-ph})`}>
             <rect x={-80} y={-10} width={160} height={20} rx={10} fill={C.paper} />
             <rect x={-80} y={4} width={160} height={6} rx={3} fill={mix(C.paper, C.deep, 0.3)} />
           </g>
-        </g>,
-      );
-    }
-
-    /** Radar dish on a stand. ping: list of start progress values; each sends a ring to (dx,dy) and back. */
-    case 'x002_dish': {
-      const dx = el.dx ?? 600;
-      const dy = el.dy ?? -500;
-      const pings: number[] = el.ping ?? [];
-      const dur = el.dur ?? 0.12; // progress units per round trip
-      const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
-      return S(
-        <g>
-          <path d="M-30,60 L0,0 L30,60Z" fill={mix(C.paper, C.deep, 0.35)} />
-          <g transform={`rotate(${ang + 90})`}>
-            <path d="M-80,-6 A80,46 0 0 0 80,-6Z" fill={C.paper} />
-            <path d="M-80,-6 A80,46 0 0 0 80,-6 L70,-6 A70,34 0 0 1 -70,-6Z" fill={mix(C.paper, C.deep, 0.3)} transform="translate(-4,4)" />
-            <line x1={-40} y1={-6} x2={0} y2={-58} stroke={C.paper} strokeWidth={4} />
-            <line x1={40} y1={-6} x2={0} y2={-58} stroke={C.paper} strokeWidth={4} />
-            <circle cy={-60} r={8} fill={C.lemon} />
-          </g>
-          {pings.map((s, i) => {
-            const k = (p - s) / dur;
-            if (k <= 0 || k >= 1) return null;
-            const out = k < 0.5;
-            const u = out ? k * 2 : 2 - k * 2;
-            return <circle key={i} cx={dx * u} cy={dy * u} r={18 + 10 * Math.sin(k * Math.PI)} fill="none" stroke={out ? C.paper : C.lemon} strokeWidth={5} opacity={0.9} />;
-          })}
         </g>,
       );
     }
@@ -265,30 +203,6 @@ export function drawX002(el: El, p: number, t: number, lt: number, sceneSec: num
       );
     }
 
-    /** Putting green with one sloping patch. ball 0..1 = position along the putt path (miss, then curl back). */
-    case 'x002_golf': {
-      const b = c01(K(el.ball, 0));
-      // path: start (-420,60) -> past the hole (300,-10) -> over the patch (330,-110) -> curls toward hole (240,-40)
-      const P: [number, number][] = [[-420, 60], [0, 20], [300, -10], [360, -90], [280, -70]];
-      const seg = b * (P.length - 1);
-      const i = Math.min(P.length - 2, Math.floor(seg));
-      const u = ez(seg - i);
-      const bx = P[i][0] + (P[i + 1][0] - P[i][0]) * u;
-      const by = P[i][1] + (P[i + 1][1] - P[i][1]) * u;
-      return S(
-        <g>
-          <ellipse rx={620} ry={210} fill={mix(C.aqua, C.deep, 0.45)} />
-          <ellipse rx={600} ry={196} fill={mix(C.aqua, C.deep, 0.3)} />
-          <ellipse cx={340} cy={-90} rx={120} ry={50} fill={mix(C.aqua, C.deep, 0.15)} />
-          {[0, 1, 2].map((k) => <path key={k} d={`M${300 + k * 24},-120 q20,20 -10,48`} stroke={C.paper} strokeWidth={3} fill="none" opacity={0.35} />)}
-          <ellipse cx={230} cy={-50} rx={22} ry={10} fill={C.deep} />
-          <line x1={230} y1={-50} x2={230} y2={-170} stroke={C.paper} strokeWidth={5} />
-          <path d="M230,-170 l60,16 l-60,16Z" fill={C.flamingo} />
-          <circle cx={bx} cy={by} r={13} fill={C.paper} />
-        </g>,
-      );
-    }
-
     /** Spacecraft. kind 'ramses' (box, two cubes riding along) or 'apex' (box with arm). thrust 0..1. */
     case 'x002_craft': {
       const s = el.s ?? 1;
@@ -305,79 +219,6 @@ export function drawX002(el: El, p: number, t: number, lt: number, sceneSec: num
           {el.kind === 'apex' && <path d="M30,40 L70,90 L60,98" stroke={C.paper} strokeWidth={8} fill="none" strokeLinecap="round" />}
           {thrust > 0 && [0, 1, 2, 3].map((i) => <circle key={i} cx={(i - 1.5) * 16} cy={60 + ((t * 120 + i * 17) % 50)} r={(10 - i) * thrust} fill={C.paper} opacity={0.6 * thrust} />)}
           {cubes > 0 && [0, 1].map((i) => <rect key={i} x={-170 + i * 340 - 14 + Math.sin(t + i) * 6} y={70 + Math.cos(t * 0.8 + i) * 6} width={28} height={28} rx={4} fill={C.aqua} opacity={cubes} />)}
-        </g>,
-      );
-    }
-
-    /** Apep the serpent: flat Ink curve that coils (k 0..1) around a small Sun; straighten 0..1. */
-    case 'x002_serpent': {
-      // Apep, the serpent of chaos, and the Sun god (S04). k 0..1: the serpent slithers in from the left along a wavy path
-      // and coils round the Sun (follow-the-leader: every body point follows the head's path, so it really slithers).
-      // bite 0..1: the head turns to the Sun, the jaws open and the Sun dims. st 0..1: serpent and Sun shrink into the
-      // centre and fade (the asteroid named after Apep appears there). egypt 0..1: two pyramids fade in at the bottom left.
-      // No eyes or face: props never get faces.
-      const k = ez(c01(K(el.k, 1)));
-      const bite = ez(c01(K(el.bite, 0)));
-      const st = ez(c01(K(el.straighten, 0)));
-      const eg = ez(c01(K(el.egypt, 0)));
-      const R = 190, TILT = 0.62, A = 900, L = 1150;
-      const SEND = A + Math.PI * 2 * R * 1.12;
-      const P = (q: number): [number, number] => {
-        if (q < A) {
-          const f = q / A;
-          return [-1100 + 1100 * f, R * TILT + 55 * Math.sin(q / 70 + t * 2.2) * (1 - f ** 3)];
-        }
-        const th = Math.PI / 2 - (q - A) / R;
-        const rr = R - 18 * c01((q - A) / 1100);
-        return [Math.cos(th) * rr, Math.sin(th) * rr * TILT];
-      };
-      const head = k * SEND;
-      const N = 70;
-      const pts = Array.from({ length: N + 1 }, (_, i) => P(head - L * (1 - i / N))).map(([x, y]) => [x * (1 - st), y * (1 - st)] as [number, number]);
-      const [hx, hy] = pts[N];
-      const [px, py] = pts[N - 2];
-      let ang = Math.atan2(hy - py, hx - px);
-      const toSun = Math.atan2(-hy, -hx);
-      let dA = toSun - ang; while (dA > Math.PI) dA -= 2 * Math.PI; while (dA < -Math.PI) dA += 2 * Math.PI;
-      ang += dA * bite;
-      const jaw = 0.5 * bite + 0.06 * Math.sin(t * 5) * (1 - bite);
-      const tongue = (Math.sin(t * 7) > 0.3 ? 1 : 0) * (1 - bite);
-      const sunR = 70 * (1 - 0.22 * bite) * (1 - st);
-      const sunO = (1 - 0.5 * bite) * (1 - st);
-      const fade = 1 - st;
-      const segs: React.ReactNode[] = [];
-      for (let i = 0; i < N; i++) {
-        const w = (10 + 34 * (i / N) ** 0.7) * (1 - 0.5 * st);
-        const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
-        segs.push(<line key={'o' + i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={C.ink} strokeWidth={w + 8} strokeLinecap="round" />);
-      }
-      for (let i = 0; i < N; i++) {
-        const w = (10 + 34 * (i / N) ** 0.7) * (1 - 0.5 * st);
-        const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
-        const band = i % 6 === 0;
-        segs.push(<line key={'b' + i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={band ? C.tangerine : mix(C.grape, C.paper, 0.12 * (i / N))} strokeWidth={w} strokeLinecap="round" />);
-      }
-      const rays = Array.from({ length: 12 }, (_, i) => {
-        const a = (i / 12) * Math.PI * 2 + t * 0.15;
-        return <line key={i} x1={Math.cos(a) * sunR * 1.25} y1={Math.sin(a) * sunR * 1.25} x2={Math.cos(a) * sunR * 1.6} y2={Math.sin(a) * sunR * 1.6}
-          stroke={C.lemon} strokeWidth={8} strokeLinecap="round" opacity={0.8 * sunO} />;
-      });
-      const pyr = (x: number, h: number) => <path d={`M${x - h},360 L${x},${360 - h} L${x + h},360 Z`} fill={mix(C.tangerine, C.deep, 0.55)} opacity={0.85 * eg} />;
-      return S(
-        <g>
-          {pyr(-640, 120)}{pyr(-470, 80)}
-          <defs><radialGradient id="x002sunglow"><stop offset="0.35" stopColor={C.lemon} stopOpacity={0.35} /><stop offset="1" stopColor={C.lemon} stopOpacity={0} /></radialGradient></defs>
-          <circle r={sunR * 2.4} fill="url(#x002sunglow)" opacity={sunO} />
-          {rays}
-          <circle r={sunR} fill={mix(C.lemon, C.tangerine, 0.4 * bite)} opacity={Math.min(1, sunO + 0.25 * (1 - st))} />
-          <g opacity={fade}>
-            {segs}
-            <g transform={`translate(${hx},${hy}) rotate(${(ang * 180) / Math.PI}) scale(${1 - 0.5 * st})`}>
-              {tongue > 0 && <path d="M40,0 L70,0 L80,-8 M70,0 L80,8" stroke={C.red} strokeWidth={4} fill="none" strokeLinecap="round" />}
-              <g transform={`rotate(${-jaw * 40})`}><path d="M-22,-4 Q10,-30 46,-6 L46,0 L-22,0 Z" fill={C.grape} stroke={C.ink} strokeWidth={5} strokeLinejoin="round" /></g>
-              <g transform={`rotate(${jaw * 40})`}><path d="M-22,4 Q10,26 42,6 L42,0 L-22,0 Z" fill={mix(C.grape, C.deep, 0.25)} stroke={C.ink} strokeWidth={5} strokeLinejoin="round" /></g>
-            </g>
-          </g>
         </g>,
       );
     }
@@ -406,7 +247,7 @@ export function drawX002(el: El, p: number, t: number, lt: number, sceneSec: num
 
 export default drawX002;
 
-for (const type of ["x002_rock", "x002_tube", "x002_keyhole", "x002_torino", "x002_elevator", "x002_dish", "x002_plates", "x002_golf", "x002_craft", "x002_serpent", "x002_dots"])
+for (const type of ["x002_rock", "x002_tube", "x002_keyhole", "x002_torino", "x002_elevator", "x002_plates", "x002_craft", "x002_dots"])
   registerElement(type, drawX002);
 
 // ---------------------------------------------------------------- more video 002 props (draft 4 scenes)
@@ -415,19 +256,6 @@ const deg = (a: number) => (a * Math.PI) / 180;
 const txt = (s: string, x: number, y: number, size = 34, fill: string = C.paper, anchor: 'middle' | 'start' | 'end' = 'middle', o = 1) => (
   <text x={x} y={y} textAnchor={anchor} fontFamily="Inter" fontWeight={600} fontSize={size} fill={fill} opacity={o}>{s}</text>
 );
-
-/** Rough flat world map (equirectangular). Continents are simplified on purpose ("approximate" caption in the scene). */
-const LAND: [number, number][][] = [
-  [[-168, 66], [-140, 70], [-95, 72], [-80, 63], [-60, 55], [-52, 47], [-66, 44], [-75, 35], [-81, 25], [-97, 26], [-97, 18], [-87, 15], [-83, 9], [-79, 8], [-92, 15], [-105, 20], [-117, 32], [-124, 40], [-125, 49], [-135, 58], [-150, 60], [-165, 60]],
-  [[-55, 60], [-45, 60], [-20, 70], [-25, 82], [-60, 82], [-72, 77]],
-  [[-80, 9], [-72, 12], [-60, 10], [-50, 0], [-35, -6], [-39, -14], [-48, -26], [-58, -38], [-66, -55], [-74, -50], [-72, -30], [-71, -18], [-81, -5]],
-  [[-10, 36], [-9, 43], [-2, 44], [-5, 48], [2, 51], [8, 54], [10, 58], [5, 62], [15, 69], [28, 71], [40, 66], [30, 60], [30, 46], [40, 42], [28, 41], [23, 36], [15, 40], [12, 44], [8, 44], [3, 42], [-5, 36]],
-  [[-17, 21], [-16, 12], [-8, 4], [5, 5], [9, 3], [12, -6], [13, -17], [18, -34], [26, -34], [33, -26], [40, -15], [40, -5], [51, 11], [43, 12], [32, 30], [20, 32], [10, 37], [-5, 36], [-10, 30]],
-  [[28, 41], [36, 36], [35, 30], [43, 13], [55, 17], [58, 23], [50, 30], [57, 26], [67, 24], [73, 20], [77, 8], [80, 15], [88, 22], [94, 16], [98, 8], [104, 1], [103, 10], [109, 12], [108, 21], [118, 24], [122, 31], [120, 40], [129, 35], [130, 43], [142, 47], [141, 53], [156, 51], [163, 60], [180, 66], [180, 72], [140, 73], [110, 77], [80, 73], [68, 69], [60, 68], [50, 68], [40, 66], [30, 60], [30, 46], [40, 42]],
-  [[114, -22], [122, -18], [130, -12], [137, -12], [142, -11], [146, -19], [153, -27], [150, -37], [140, -38], [131, -31], [115, -34]],
-  [[95, 5], [106, -6], [120, -9], [141, -3], [150, -6], [140, -8], [118, -4], [104, 2]],
-  [[130, 31], [136, 34], [141, 41], [140, 36], [133, 33]],
-];
 
 /** Elongated Earth-orbit-style ellipse with the Sun at one focus. a, e in px / ratio; returns point at true anomaly v. */
 const conic = (a: number, e: number, v: number) => {
@@ -438,29 +266,6 @@ const conic = (a: number, e: number, v: number) => {
 export function drawX002b(el: El, p: number, t: number, lt: number, sceneSec: number): React.ReactNode | undefined {
   const K = (v: any, fb = 0) => kf(v, p, fb);
   switch (el.t) {
-    /** Generic lattice tower (no logo, no real building): h = height in px, base at (0,0). grow 0..1 draws it up. */
-    case 'x002_tower': {
-      const h = el.h ?? 330;
-      const g = el.grow === undefined ? ez(lt / 0.9) : c01(K(el.grow, 1));
-      const b = h * 0.36;
-      const leg = (sx: number) => `M${sx * b / 2},0 Q${sx * b * 0.16},${-h * 0.45} ${sx * 6},${-h}`;
-      const braces = Array.from({ length: 7 }, (_, i) => {
-        const y = -h * (0.1 + i * 0.12);
-        const u = -y / h;
-        const half = (b / 2) * Math.pow(1 - u, 1.6) + 6;
-        return <line key={i} x1={-half} y1={y} x2={half} y2={y} stroke={C.paper} strokeWidth={3} opacity={0.7} />;
-      });
-      return S(
-        <g transform={`scale(1,${g})`} opacity={0.4 + 0.6 * g}>
-          <path d={leg(-1)} fill="none" stroke={C.paper} strokeWidth={7} strokeLinecap="round" />
-          <path d={leg(1)} fill="none" stroke={C.paper} strokeWidth={7} strokeLinecap="round" />
-          <path d={`M${-b * 0.36},${-h * 0.1} Q0,${-h * 0.2} ${b * 0.36},${-h * 0.1}`} fill="none" stroke={C.paper} strokeWidth={5} />
-          {braces}
-          <line x1={0} y1={-h} x2={0} y2={-h - 24} stroke={C.paper} strokeWidth={4} />
-        </g>,
-      );
-    }
-
     /**
      * Mini solar system. s = px per AU. Planet orbits: Earth (1), Mars (1.52), Jupiter (5.2, drawn at `jr` px if set).
      * belt 0..1: asteroid belt dots. a, e: Apophis orbit (AU, keyframed a); show 0..1. dot: 'belt' 0 -> orbit 1 (keyframed).
@@ -529,23 +334,6 @@ export function drawX002b(el: El, p: number, t: number, lt: number, sceneSec: nu
       );
     }
 
-    /** Observatory on a hill: dome with a slit (opens with `open` 0..1), base, hill. */
-    case 'x002_dome': {
-      const s = (el.s ?? 100) / 100;
-      const op = c01(K(el.open, 1));
-      return S(
-        <g transform={`scale(${s})`}>
-          {/* stands on the shared ground (y + 110 = its foot), no hill of its own */}
-          <rect x={-110} y={-10} width={220} height={120} fill={C.paper} />
-          <rect x={-110} y={60} width={220} height={50} fill={mix(C.paper, C.deep, 0.25)} />
-          <path d="M-120,-10 A120,120 0 0 1 120,-10Z" fill={C.paper} />
-          <path d="M-120,-10 A120,120 0 0 1 -20,-128 L-20,-10Z" fill={mix(C.paper, C.deep, 0.15)} />
-          <rect x={-14} y={-128} width={28 * op + 2} height={118} fill={C.navy} />
-          <rect x={-40} y={40} width={30} height={70} rx={4} fill={C.grid} />
-        </g>,
-      );
-    }
-
     /** Star-field panel. dot 0..1: the moving dot along its track; lost 0..1: glare swallows it; nights: labels. */
     case 'x002_field': {
       const w = el.w ?? 620;
@@ -609,7 +397,7 @@ export function drawX002b(el: El, p: number, t: number, lt: number, sceneSec: nu
       const warm = c01(K(el.warm, 0));
       const waves = c01(K(el.waves, 0));
       const push = ez(c01(K(el.push, 0)));
-      const a = el.dir ?? 200;
+      const a = K(el.dir, 200);
       const ca = Math.cos(deg(a));
       const sa = Math.sin(deg(a));
       return S(
@@ -631,35 +419,6 @@ export function drawX002b(el: El, p: number, t: number, lt: number, sceneSec: nu
       );
     }
 
-    /**
-     * Drift chart: how far sunlight moves the rock, year by year (2020 -> 2068), against the keyhole width.
-     * k 0..1 draws the curve; the dashed line marks "keyhole: less than 1 km". w, h: plot size.
-     */
-    case 'x002_drift': {
-      const w = el.w ?? 900;
-      const h = el.h ?? 460;
-      const k = c01(K(el.k, 0));
-      const g = ez(lt / 0.7);
-      const yKey = -h * 0.42;
-      const pts: string[] = [];
-      for (let i = 0; i <= 60 * k; i++) {
-        const u = i / 60;
-        pts.push(`${(-w / 2 + u * w).toFixed(1)},${(h / 2 - u * u * h * 0.95).toFixed(1)}`);
-      }
-      return S(
-        <g opacity={g}>
-          <line x1={-w / 2} y1={h / 2} x2={w / 2} y2={h / 2} stroke={C.paper} strokeWidth={4} />
-          <line x1={-w / 2} y1={h / 2} x2={-w / 2} y2={-h / 2} stroke={C.paper} strokeWidth={4} />
-          <line x1={-w / 2} y1={yKey} x2={w / 2} y2={yKey} stroke={C.lemon} strokeWidth={4} strokeDasharray="14 12" />
-          {txt('Keyhole: Less Than 1 km', w / 2, yKey - 16, 30, C.lemon, 'end')}
-          {txt('2020', -w / 2, h / 2 + 42, 30)}
-          {txt('2068', w / 2, h / 2 + 42, 30)}
-          {txt('Drift', -w / 2 - 20, -h / 2 + 10, 30, C.paper, 'end')}
-          {pts.length > 1 && <polyline points={pts.join(' ')} fill="none" stroke={C.flamingo} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />}
-        </g>,
-      );
-    }
-
     /** Seven-star dipper shape (a common star pattern) with faint joining lines; on 0..1. */
     case 'x002_dipper': {
       const on = c01(K(el.on, 1));
@@ -674,124 +433,6 @@ export function drawX002b(el: El, p: number, t: number, lt: number, sceneSec: nu
               <circle cx={x} cy={y} r={7} fill={C.paper} />
             </g>
           ))}
-        </g>,
-      );
-    }
-
-    /**
-     * Flat world map, w px wide. zones: [{lon, lat, rx, ry, color, on}] glowing patches, `on` = keyframes 0..1.
-     * marks: [{lon, lat, label, on}] pins. dim: [{lon, lat, rx, ry, on}] darkened areas.
-     */
-    case 'x002_map': {
-      const w = el.w ?? 1200;
-      const sx = w / 360;
-      const P = (lon: number, lat: number) => [lon * sx, -lat * sx] as [number, number];
-      const g = ez(lt / 0.8);
-      const zone = (z: any, i: number, dark = false) => {
-        const o = c01(kf(z.on ?? 1, p, 1));
-        if (o <= 0) return null;
-        const [x, y] = P(z.lon, z.lat);
-        return <ellipse key={(dark ? 'd' : 'z') + i} cx={x} cy={y} rx={z.rx * sx} ry={z.ry * sx} fill={dark ? C.deep : col(z.color ?? 'lemon')} opacity={(dark ? 0.6 : 0.42 + 0.06 * Math.sin(t * 2 + i)) * o} />;
-      };
-      return S(
-        <g opacity={g}>
-          <rect x={-w / 2} y={-w / 4} width={w} height={w / 2} rx={24} fill={mix(C.cobalt, C.deep, 0.55)} />
-          {LAND.map((poly, i) => <polygon key={i} points={poly.map(([lo, la]) => P(lo, la).map((v) => v.toFixed(1)).join(',')).join(' ')} fill={mix(C.aqua, C.deep, 0.2)} />)}
-          {(el.zones ?? []).map((z: any, i: number) => zone(z, i))}
-          {(el.dim ?? []).map((z: any, i: number) => zone(z, i, true))}
-          {(el.marks ?? []).map((m: any, i: number) => {
-            const o = c01(kf(m.on ?? 1, p, 1));
-            if (o <= 0) return null;
-            const [x, y] = P(m.lon, m.lat);
-            return (
-              <g key={'m' + i} opacity={o} transform={`translate(${x},${y - (1 - ez(o)) * 30})`}>
-                <circle r={11} fill={C.flamingo} stroke={C.paper} strokeWidth={4} />
-                {m.label && txt(m.label, m.dx ?? 0, m.dy ?? -26, 30, C.paper)}
-              </g>
-            );
-          })}
-        </g>,
-      );
-    }
-
-    /**
-     * Odds chart (S58): the 2024 YR4 impact odds rising to 3.1% then falling near 0; ghost = the Apophis 2004 curve shape.
-     * k 0..1 draws the YR4 line; ghost 0..1.
-     */
-    case 'x002_odds': {
-      const w = el.w ?? 900;
-      const h = el.h ?? 420;
-      const k = c01(K(el.k, 0));
-      const ghost = c01(K(el.ghost, 0));
-      const g = ez(lt / 0.7);
-      const curve = (peak: number, n: number) => {
-        const out: string[] = [];
-        for (let i = 0; i <= 60 * n; i++) {
-          const u = i / 60;
-          const v = u < 0.62 ? Math.pow(u / 0.62, 1.8) : Math.max(0.02, 1 - Math.pow((u - 0.62) / 0.2, 0.8));
-          out.push(`${(-w / 2 + u * w).toFixed(1)},${(h / 2 - v * peak * h).toFixed(1)}`);
-        }
-        return out.join(' ');
-      };
-      const yPeak = h / 2 - 0.9 * h;
-      return S(
-        <g opacity={g}>
-          <line x1={-w / 2} y1={h / 2} x2={w / 2} y2={h / 2} stroke={C.paper} strokeWidth={4} />
-          <line x1={-w / 2} y1={h / 2} x2={-w / 2} y2={-h / 2} stroke={C.paper} strokeWidth={4} />
-          {txt('Chance of Impact', -w / 2, -h / 2 - 22, 30, C.paper, 'start')}
-          {txt('Time', w / 2, h / 2 + 42, 30, C.paper, 'end')}
-          {ghost > 0 && <polyline points={curve(0.75, 1)} fill="none" stroke={C.paper} strokeWidth={6} strokeDasharray="10 12" opacity={0.45 * ghost} />}
-          {ghost > 0 && txt('Apophis, 2004', w * 0.19, h / 2 - 0.75 * h + 6, 28, C.paper, 'start', 0.7 * ghost)}
-          {k > 0 && <polyline points={curve(0.9, k)} fill="none" stroke={C.flamingo} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />}
-          {k > 0.58 && txt('3.1%', -w / 2 + 0.62 * w, yPeak - 20, 40, C.flamingo, 'middle', ez((k - 0.58) / 0.04))}
-        </g>,
-      );
-    }
-
-    /**
-     * Asteroid with a small moon (S59): the moon circles at R; hit (progress) sends a craft into it,
-     * after which the orbit is drawn a little smaller. s = scale.
-     */
-    case 'x002_moonlet': {
-      const s = (el.s ?? 100) / 100;
-      const hitAt = el.hitAt ?? 0.5;
-      const hit = p >= hitAt;
-      const R0 = 230;
-      const R1 = 205;
-      const shrink = ez((p - hitAt) / 0.08);
-      const R = R0 + (R1 - R0) * (hit ? shrink : 0);
-      const a = t * 0.9;
-      const mx = Math.cos(a) * R;
-      const my = Math.sin(a) * R * 0.4;
-      // craft flies in from the right during the 0.1 before hitAt, aimed at where the moon will be
-      const fa = hitAt * sceneSec;
-      const tHit = (t - (p * sceneSec - fa));
-      const hx = Math.cos(tHit * 0.9) * R0;
-      const hy = Math.sin(tHit * 0.9) * R0 * 0.4;
-      const u = c01((p - (hitAt - 0.1)) / 0.1);
-      const cx = hx + (1 - u) * 900;
-      const cy = hy - (1 - u) * 380;
-      const flash = hit ? 1 - c01((p - hitAt) / 0.05) : 0;
-      const body = (
-        <g key="body">
-          <path d={lumpy(120, 100, 8)} fill={ROCK_SHADE} transform="translate(-6,6)" />
-          <path d={lumpy(118, 98, 8)} fill={ROCK} />
-        </g>
-      );
-      const moon = <circle key="moon" cx={mx} cy={my} r={32} fill={ROCK_LIT} />;
-      return S(
-        <g transform={`scale(${s})`}>
-          <ellipse rx={R0} ry={R0 * 0.4} fill="none" stroke={C.paper} strokeWidth={3} strokeDasharray="8 10" opacity={hit ? 0.25 * (1 - shrink) : 0.4} />
-          {hit && <ellipse rx={R1} ry={R1 * 0.4} fill="none" stroke={C.aqua} strokeWidth={4} strokeDasharray="8 10" opacity={0.7 * shrink} />}
-          {my < 0 ? [moon, body] : [body, moon]}
-          {u > 0 && u < 1 && (
-            <g transform={`translate(${cx},${cy})`}>
-              <rect x={-14} y={-10} width={28} height={20} fill={C.paper} />
-              <rect x={-44} y={-5} width={28} height={10} fill={C.cobalt} />
-              <rect x={16} y={-5} width={28} height={10} fill={C.cobalt} />
-            </g>
-          )}
-          {flash > 0 && <circle cx={hx} cy={hy} r={30 + 90 * (1 - flash)} fill={C.lemon} opacity={flash} />}
         </g>,
       );
     }
@@ -911,5 +552,5 @@ export function drawX002b(el: El, p: number, t: number, lt: number, sceneSec: nu
   return undefined;
 }
 
-for (const type of ['x002_tower', 'x002_system', 'x002_ball', 'x002_dome', 'x002_field', 'x002_fan', 'x002_plane', 'x002_heat', 'x002_drift', 'x002_dipper', 'x002_map', 'x002_odds', 'x002_moonlet', 'x002_list', 'x002_star', 'x002_meter', 'x002_hurricane', 'x002_cloud'])
+for (const type of ['x002_system', 'x002_ball', 'x002_field', 'x002_fan', 'x002_plane', 'x002_heat', 'x002_dipper', 'x002_list', 'x002_star', 'x002_meter', 'x002_hurricane', 'x002_cloud'])
   registerElement(type, drawX002b);

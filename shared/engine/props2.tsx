@@ -5,6 +5,7 @@ import { C, col } from '../brand/palette';
 import type { El } from './Engine';
 import { kf, step } from './kf';
 import { S, c01, ez, rnd, mix, label, Globe } from './props';
+import { OrbitRing, curvePath, onHalf } from './curve';
 
 /** Keyframes read in straight lines (no easing): for clocks and countdowns that must run evenly. */
 export const lin = (v: any, p: number, fb = 0): number => {
@@ -230,11 +231,13 @@ export function drawProp2(el: El, p: number, t: number, lt: number, sceneSec: nu
       const g = ez(lt / 0.8);
       return S(
         <g opacity={g}>
-          <ellipse rx={r} ry={r * flat} fill="none" stroke={C.aqua} strokeWidth={3} strokeDasharray="5 13" opacity={0.5} />
+          <OrbitRing rx={r} ry={r * flat} half={el.half} stroke={C.aqua} dash="5 13" opacity={el.half === 'back' ? 0.4 : 0.6} />
           {Array.from({ length: n }, (_, i) => {
             const a = (i / n) * Math.PI * 2 + t * (el.speed ?? 0.25);
+            if (!onHalf(a, el.half)) return null; // the scene draws the far half behind the body, the near half in front
+            const near = flat < 0.9 ? 1 + 0.16 * Math.sin(a) : 1; // a touch bigger when nearer
             return (
-              <g key={i} transform={`translate(${Math.cos(a) * r},${Math.sin(a) * r * flat}) rotate(${-18})`}>
+              <g key={i} transform={`translate(${Math.cos(a) * r},${Math.sin(a) * r * flat}) rotate(${-18}) scale(${near})`}>
                 <rect x={-22} y={-5} width={14} height={10} fill={C.cobalt} /><rect x={8} y={-5} width={14} height={10} fill={C.cobalt} />
                 <rect x={-8} y={-8} width={16} height={16} rx={3} fill={C.paper} />
               </g>
@@ -465,11 +468,7 @@ export function drawProp2(el: El, p: number, t: number, lt: number, sceneSec: nu
         const env = Math.sin(Math.PI * Math.min(1, u / L)) ** 0.5;
         return Math.sin(((u - t * speed) / wl) * Math.PI * 2) * amp * env;
       };
-      let d = '';
-      for (let i = 0; i <= N * g; i++) {
-        const u = (i / N) * L;
-        d += `${i ? 'L' : 'M'}${u.toFixed(1)},${yAt(u).toFixed(1)}`;
-      }
+      const d = curvePath((q) => [q * L, yAt(q * L)], g, 0, N);
       // bright packets riding the wave, slowing as it stretches
       const packets = [0, 1, 2].map((k) => {
         const u = (((t * speed * 2.2) / L + k / 3) % 1) * L * g;
@@ -539,8 +538,7 @@ export function drawProp2(el: El, p: number, t: number, lt: number, sceneSec: nu
       const pt = (q: number): [number, number] => [Math.cos(ang(q)) * rad(q), Math.sin(ang(q)) * rad(q) * tilt];
       const g = ez(lt / 1.4);
       // faint full path (dashed), drawn on at the start
-      let path = '';
-      for (let i = 0; i <= 240 * g; i++) { const [x, y] = pt(i / 240); path += `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`; }
+      const path = curvePath(pt, g);
       // trail: the last part of the path behind the traveller, in segments that fade
       const segs: React.ReactNode[] = [];
       const TR = 0.28;
