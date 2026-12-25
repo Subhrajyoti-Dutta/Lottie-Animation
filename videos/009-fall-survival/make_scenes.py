@@ -228,7 +228,7 @@ a = A('S17')
 BG = a("But we're big", -0.1)
 scene('S17', [
     sky(a, 'sun', v=200, n=9),
-    X('animal', [[0, HX + 90], [a(1.3), 620]], [[0, 928], [a(1.3), 560], [1, 600]], kind='mouse', s=330, scale=[[0, 0.455], [a(1.3), 1]], at=0, until=BG, ident='mouse'), X('chute', 620, 520, s=100, open=ramp(a('almost like a parachute', -0.2), a('almost like a parachute', 0.5)), at=a('almost like a parachute', -0.2), until=BG, sfx=[[a('almost like a parachute'), 'stretch', 3]]),
+    X('animal', [[0, HX + 90], [a(1.3), 620]], [[0, 928], [a(1.3), 560], [1, 600]], kind='mouse', s=330, scale=[[0, 0.455], [a(1.3), 1]], at=0, until=BG, ident='mouse'), X('chute', 620, 520, s=60, open=ramp(a('almost like a parachute', -0.2), a('almost like a parachute', 0.5)), at=a('almost like a parachute', -0.2), until=BG, sfx=[[a('almost like a parachute'), 'stretch', 3]]),
     *[dict(t='arrow', x=430 + 125 * i, y=830, dx=0, dy=-130, color='aqua', w=16, at=a('the air can hold', 0.1 * i), until=BG) for i in range(4)],
     ch('ollie', 1240, [[0, 700], [BG, 700], [a("and we're heavy"), 700], [1, 1010]], 420, [[0, 'neutral'], [BG, 'worried'], [a("and we're heavy"), 'scared'], [a('So we need'), 'thinking']], pose=[[0, None], [BG, 'wide'], [a('So we need'), 'chin']], motion='float', at=BG + 0.01, entrance='none', sfx=[[BG, 'fast', 3]]), dict(t='arrow', x=1560, y=420, dx=0, dy=330, color='flamingo', w=30, at=a("and we're heavy")),
     head('Lots of Skin, Little Weight', a('a small animal', -0.1), 'paper', until=a('So the air', -0.1)), head('Almost Its Own Parachute!', a('So the air'), 'paper', until=BG - 0.005), head('We Are Big and Heavy', BG, 'flamingo', 80, until=a('So we need', -0.1)), head('We Need Something Else!', a('So we need'), size=80),
@@ -279,7 +279,7 @@ scene('S22', [
 a = A('S23')
 HD, CK = a('They thought', -0.1), a('So they checked', -0.1)
 scene('S23', [
-    place('wood', '-', day=0.8, sx=1690),
+    place('wood', '-', day=[[0, 0.6], [round(1.6 / a.sec, 4), 0.8]], sx=1690),
     ch('bo', 420, G, 320, [[0, 'worried'], [HD, 'confused'], [CK, 'thinking'], [a('And there it was'), 'proud']], pose=[[0, 'armsUp'], [HD, 'shrug'], [CK, None], [a('And there it was'), 'hips']], entrance='none', **NICK),
     *[X('official', x, 965, s=150, shake=[[0, 0], [a("they didn't believe"), 1], [CK, 1], [CK + 0.03, 0]], at=a('When the Germans', 0.15 * i)) for i, x in enumerate((820, 1040))],
     ico('pack', 1480, 640, 220, at=a('And there it was', -0.1), sfx=[[a('And there it was'), 'reveal', 3]]), dict(t='x009_flames', x=1480, y=690, s=90, k=0.5, at=a('burnt', -0.1), until=a('burnt', 1.0)),
@@ -455,8 +455,8 @@ ND_, RL, FV = a("They don't land", -0.1), a('They roll!', -0.1), a('One hard hit
 PLF = [('Feet', -0.1, 'aqua', 'Feet'), ('leg,', -0.1, 'cobalt', 'Calf'), ('leg,', 0.12, 'flamingo', 'Thigh'), ('hip,', -0.1, 'grape', 'Hip'), ('back.', -0.1, 'tangerine', 'Back')]
 scene('S43', [
     place('meadow', 'peaks', lib='x008_', day=1, sx=1690),
-    ch('bo', [[0, 520], [RL, 520], [a('back.', 0.2), 1180]], [[0, 560], [ND_, 760], [a('like a stick'), G], [1, G]], 320, [[0, 'happy'], [ND_, 'worried'], [RL, 'excited'], [FV, 'proud']], pose=[[0, 'armsUp'], [a('like a stick'), None], [RL, 'hug'], [FV, 'armsUp']], rot=[[0, 0], [RL, 0], [a('back.', 0.3), 360]], motion=[[0, 'float'], [a('like a stick'), 'idle']], entrance='none', hat=False, wear=[hat('bo', 'roundhelmet')], sfx=[[a('like a stick'), 'step', 3], [RL, 'jump', 3]]),
-    X('chute', 520, [[0, 330], [ND_, 530], [a('like a stick'), 720]], s=100, open=[[0, 1], [a('like a stick'), 1], [RL, 0.1]], at=0, until=RL),
+    ch('bo', [[0, 520], [RL, 520], [a('back.', 0.2), 1180]], [[0, 740], [ND_, 830], [a('like a stick'), G], [1, G]], 320, [[0, 'happy'], [ND_, 'worried'], [RL, 'excited'], [FV, 'proud']], pose=[[0, 'armsUp'], [a('like a stick'), None], [RL, 'hug'], [FV, 'armsUp']], rot=[[0, 0], [RL, 0], [a('back.', 0.3), 360]], motion=[[0, 'float'], [a('like a stick'), 'idle']], entrance='none', hat=False, wear=[hat('bo', 'roundhelmet')], sfx=[[a('like a stick'), 'step', 3], [RL, 'jump', 3]]),
+    X('chute', 520, [[0, 510], [ND_, 600], [a('like a stick'), 730]], s=60, open=[[0, 1], [a('like a stick'), 1], [RL, 0.1]], at=0, until=RL),
     *[dict(t='circle', x=420 + 150 * i, y=520, r=54, fill=c_, stroke='paper', w=7, at=a(p, d), sfx=[[a(p, d), 'tick', 2]]) for i, (p, d, c_, n_) in enumerate(PLF)], *[small(n_, 420 + 150 * i, 620, a(p, d), 44, 'ink') for i, (p, d, c_, n_) in enumerate(PLF)],
     head('Soldiers Train This Trick', a('Soldiers', -0.1), 'paper', until=ND_ - 0.005), head('Not Stiff Like a Stick...', ND_, 'paper', until=RL - 0.005), head('...They Roll!', RL, size=100, until=FV - 0.005), head('1 Hard Hit Becomes 5 Small Ones', FV),
 ], **OUT)
@@ -720,6 +720,9 @@ def sky_flows():
 
 sky_flows()
 finish_places()
+for sc in sk.S:                                          # a start at or under 0.01 gets the engine's entrance delay, and the land would jump at the next scene
+    for e in sc['els']:
+        if e['t'] in ('x009_air2', 'x009_desert', 'x009_road') and 0 < (e.get('at') or 0) <= 0.01: e['at'] = 0.0101
 for prev, cur in zip(sk.S, sk.S[1:]):                    # the old sky under an opening circle goes on from where it was
     o, q = cur['els'][0], ENDS.get(prev['id'])
     if q and o.get('ident') == q['ident'] and o.get('until'): o.update(o0=q['o0'], t0=q['t0'], m=q['m'])
