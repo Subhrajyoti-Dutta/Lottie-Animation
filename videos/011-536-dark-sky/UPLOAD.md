@@ -1,6 +1,7 @@
 # Upload kit: video 011 (536 AD: The Year the Sun Went Dim)
 
-> **Disclaimer:** the user was away for a day and asked me to make the editorial choices myself. Every choice I made on their behalf is listed under "Decisions I made for you" at the end. Change any of them freely.
+Status: script, voice and scenes of the simpler version (December 2026). The chapter times are written by
+`tools/qa/upload_chapters.py 011` from the recorded narration.
 
 ## Titles (pick first)
 1. **536 AD: The Year the Sun Went Dim (and We Still Don't Know Why)** (my pick: honest, mysterious, matches the "cold case" story)
@@ -15,20 +16,19 @@ In the year 536, the Sun rose... and looked wrong. For about a year it shone pal
 
 We follow the clues like detectives: eyewitness letters, tree rings, and ice cores from Greenland and the Alps. We meet the suspects (an Icelandic volcano, Ilopango in El Salvador, even a comet), see how the verdict changed in 2023, and find out why the case is still open. Then we follow what came next: a second eruption, a long cold spell, the first plague pandemic, and the question everyone asks: could it happen again?
 
-Chapters (from the draft narration; recheck against the release timing.json after the final render):
-0:00 Hook
-1:20 The Witnesses
-3:56 Dimmed, Not Dark
-4:58 A Summer Without Heat
-6:28 The Trees Remember
-7:35 The Ice Remembers
-10:16 The Suspects
-12:30 The Second Punch
-13:27 Then Came the Plague
-15:07 Ripples Across the World
-16:45 Could It Happen Again?
-18:01 The Case So Far
-18:32 Outro
+Chapters
+0:00 The Broken Sun
+1:00 The Witnesses
+2:00 Dim, Not Dark
+3:00 A Summer Without Heat
+4:00 The Trees Remember
+5:00 The Ice Remembers
+6:00 The Suspects
+7:00 The Second Punch
+8:00 Then Came the Plague
+9:00 Three Winters in a Row
+10:00 Could It Happen Again?
+11:00 The Case So Far
 
 Sources:
 - Procopius, History of the Wars IV.14 and II.22-23: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Procopius/Wars/4D*.html
@@ -54,10 +54,10 @@ Credits: map outlines from Natural Earth (public domain). Music and sound effect
 536 AD, volcanic winter, year 536, worst year to be alive, Late Antique Little Ice Age, Procopius, ice cores, tree rings, volcano, Plague of Justinian, Yersinia pestis, Tambora, year without a summer, history mystery, science explained, pop science, animated history, Edge of Why
 
 ## Captions
-Upload the .srt that the final job copies next to the video in `out/011/vN/` (made from the release narration). Burned-in subtitles are off, per the channel rules.
+Upload the .srt that the final job copies next to the video (made from the release narration). Burned-in subtitles are off, per the channel rules.
 
 ## Thumbnails
-`thumbs.json` has three (rendered by the `thumbs` job): "Who Dimmed the Sun?" (S30, my pick), "A Year Without Sunshine" (S10), "The Suspect Keeps Changing" (S48).
+`thumbs.json` has three: 1 "Who Dimmed the Sun?" (my pick), 2 "No Shadows at Noon", 3 "3 Suspects".
 
 ## YouTube settings checklist
 - [ ] Title (pick above), description, chapters pasted; chapter times rechecked against the release timing.json
@@ -66,16 +66,12 @@ Upload the .srt that the final job copies next to the video in `out/011/vN/` (ma
 - [ ] Audience: not made for kids (general audience pop science)
 - [ ] Category: Education; language English
 - [ ] Altered or synthetic content: the pictures are plain cartoons, so this normally stays "no"; the narration is a synthetic voice, so say so if the form asks about it
-- [ ] Tags pasted; end screen points to the next video (012, the Dead Sea) and subscribe
-- [ ] Comments on (the video asks "what would you do first?")
+- [ ] Tags pasted; end screen: two video slots on the right (YouTube picks them) and subscribe on the left
+- [ ] Comments on (the video asks what you would do if the Sun went dim)
 - [ ] Before publishing: recheck that no newer study has named the 536 volcano (last checked 2026-12-21: still unknown)
 
 ## Decisions I made for you
-1. **Honest framing:** the Sun was dimmed, not dark, for about a year to a year and a half. The video fact-checks the "18 months of darkness" myth in chapter 3.
-2. **Verdict:** volcanoes did it; the exact volcanoes are still unknown. Iceland (2018) is shown as an overturned suspect (2023 glass study), Ilopango as dismissed (dated to 431), the comet as a minority idea.
-3. **Plague:** shown as "may have helped, not proven", and the death toll as debated (older books one third to half; 2019 study much less). No bodies, graves or skeletons are drawn.
-4. **Real people** are played by the cast with name tags: Reggie = Procopius, Bo = Cassiodorus, Ollie = Michael McCormick, Stella = Michael Sigl.
-5. **Pronunciations:** Procopius "pro-KOH-pee-us", Cassiodorus "kass-ee-oh-DOR-us", Pelusium "peh-LOO-see-um", Yersinia pestis "yer-SIN-ee-uh PES-tiss", Ilopango "ee-loh-PAHN-goh", Sasanian "suh-SAY-nee-un", Fimbulwinter "FIM-bool winter", Sigl "ZEE-gull" (German). Please listen to these words once.
-6. **Music per chapter:** mystery for the hook, witnesses, suspects, ripples and the case summary; wonder for "dimmed, not dark", trees and ice; tension for the cold summer, second punch, plague and "could it happen again"; outro bed at the end.
-7. **Runtime:** about 19.0 minutes (draft narration), inside the 15 to 20 minute target.
-8. **Teaser:** the outro points to the Dead Sea video (012) as the next one.
+1. **Honest framing:** the Sun was dimmed, not dark, for about a year. The video corrects the "18 months of darkness" story in chapter 3.
+2. **Verdict:** volcanoes did it; which ones is still unknown. Iceland (2018) is an overturned suspect (2023 glass study), Ilopango is dismissed (dated to 431), the comet is a minority idea.
+3. **Plague:** "maybe helped by the cold, nobody has proved it", and the death toll as debated. No bodies or skeletons are drawn.
+4. **Real people** are played by the cast with name tags: Reggie = Procopius, Bo = Cassiodorus, Ollie = a Harvard historian, Stella = Michael Sigl.

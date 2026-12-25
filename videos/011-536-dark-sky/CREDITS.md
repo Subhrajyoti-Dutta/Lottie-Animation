@@ -5,8 +5,8 @@
 
 ## Images and footage
 - None. Every picture is drawn in code from flat shapes (cast, props, maps). No photos, logos or film footage.
-- Real people (Procopius, Cassiodorus, Michael McCormick, Michael Sigl) are played by the cast with name tags; no portraits are used.
-- Headlines shown on the phone prop are generic ("Iceland Volcano Blamed!"), not copies of any outlet's page.
+- Real people (Procopius, Cassiodorus, a Harvard historian, Michael Sigl) are played by the cast with name tags; no portraits are used.
+- The headline and the post on screen are made up for the video, not copies of anybody's page.
 
 ## Voice
 - Narration: Microsoft Edge TTS voice en-US-BrianNeural, made with `tools/narrate` (the channel's own tool). Check the voice terms before monetising (see the channel's narrate notes).

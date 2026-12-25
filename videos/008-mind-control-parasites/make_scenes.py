@@ -98,6 +98,7 @@ def xray(mode, k=1, o=1, side=1, r=130, **kw):
     dx, dy = 250 * side, -215
     return dict(t='x008_xray', at='body', mode=mode, k=k, o=o, dx=dx, dy=dy, r=r, px=-dx * 0.62, py=-dy * 0.55, **kw)
 def show(p, q): return [[0, 0], [p, 0], [q, 1]]
+def gone(o, sec): return o + [[1 - 0.6 / sec, 1], [1, 0]]                                      # fades before the scene ends
 def source(s, at): return cap(s, at=at)
 LX, LY, LH = 1540, 560, 600
 def ladder(lit, wheel=None, **k): return X('ladder', LX, LY, h=LH, lit=lit, wheel=lit if wheel is None else wheel, ident='ladder', **k)
@@ -151,7 +152,7 @@ OX, BX = 560, 1380
 a = A('S06')
 scene('S06', [
     place('hall', '-'),
-    ollie(960, [[0, 'happy'], [a('its food', -0.1), 'worried'], [a('So why'), 'confused']], h=360, extra=[xray('worm', k=1, o=show(a('For a parasite', -0.2), a('For a parasite', 0.3)))], pose=[[0, None], [a('So why'), 'shrug']], entrance='none'),
+    ollie(960, [[0, 'happy'], [a('its food', -0.1), 'worried'], [a('So why'), 'confused']], h=360, extra=[xray('worm', k=1, o=gone(show(a('For a parasite', -0.2), a('For a parasite', 0.3)), a.sec))], pose=[[0, None], [a('So why'), 'shrug']], entrance='none'),
     ic('house', 380, 360, 260, at=a('its house', -0.1), sfx=[[a('its house'), 'appear', 2]]), small('Its House', 380, 540, a('its house'), 52), ic('apple', 960, 300, 230, at=a('its food', -0.1), sfx=[[a('its food'), 'tick', 2]]), small('Its Food', 960, 460, a('its food'), 52), ic('car', 1540, 360, 260, at=a('its ride', -0.1), sfx=[[a('its ride'), 'move', 2]]), small('Its Ride', 1540, 540, a('its ride'), 52),
     head('Why Kill Your Own Home?', a('So why'), 'flamingo', 76),
 ], **OUT)
@@ -159,8 +160,8 @@ a = A('S07')
 GO = a('completely different', -0.2)
 scene('S07', [
     place('meadow', 'fence', sx=1660),
-    ollie(OX, [[0, 'neutral'], [a('their childhood'), 'worried'], [GO, 'neutral']], h=360, extra=[xray('worm', k=[[0, 0.3], [a('their childhood'), 0.3], [a('in one creature', 0.4), 0.8]], side=-1, o=[[0, 1], [GO, 1], [min(1, GO + 0.04), 0]])]),
-    bo(BX, [[0, 'happy'], [GO, 'shocked']], h=360, at=a('But they can', -0.2), extra=[xray('worm', k=1, side=1, o=show(GO + 0.05, min(1, GO + 0.09)))]),
+    ollie(OX, [[0, 'neutral'], [a('their childhood'), 'worried'], [GO, 'neutral']], h=360, extra=[xray('worm', k=[[0, 0.3], [a('their childhood'), 0.3], [a('in one creature', 0.4), 0.8]], side=-1, o=[[0, 0], [a(0.2), 0], [a(0.7), 1], [GO, 1], [min(1, GO + 0.04), 0]])]),
+    bo(BX, [[0, 'happy'], [GO, 'shocked']], h=360, at=a('But they can', -0.2), extra=[xray('worm', k=1, side=1, o=gone(show(GO + 0.05, min(1, GO + 0.09)), a.sec))]),
     dict(t='arrow', x=OX + 230, y=560, dx=BX - OX - 460, dy=0, color='flamingo', w=14, at=GO),
     head('1 Animal Is Not Enough!', a('just one animal', -0.4), until=a('They spend', -0.1)), small('Childhood', OX, 480, a('their childhood', -0.1), 60, 'ink'), small('Babies', BX, 480, a('only have babies', -0.1), 60, 'ink'), head('Two Different Animals', GO),
 ], **OUT)
@@ -168,7 +169,7 @@ a = A('S08')
 EAT = a('It has to be', -0.1)
 scene('S08', [
     place('meadow', 'fence', sx=1660),
-    ollie(OX, [[0, 'neutral'], [a('no legs'), 'sad'], [EAT, 'scared']], h=360, extra=[xray('worm', k=1, side=-1)]),
+    ollie(OX, [[0, 'neutral'], [a('no legs'), 'sad'], [EAT, 'scared']], h=360, extra=[xray('worm', k=1, side=-1, o=gone([[0, 0], [a(0.2), 0], [a(0.7), 1]], a.sec))]),
     bo(BX, [[0, 'happy'], [a('only one way'), 'thinking'], [EAT, 'love']], h=360, pose=[[0, None], [EAT, 'reach']]),
     small('Animal 1', OX, 480, 0, 60, 'ink'), small('Animal 2', BX, 480, 0, 60, 'ink'),
     ic('car', 830, 330, 170, at=a('no legs', -0.1), until=EAT), dict(t='strike', x=830, y=330, s=190, at=a('no legs', 0.3), until=EAT, sfx=[[a('no legs', 0.3), 'tick', 3]]), ic('map', 1110, 330, 170, at=a('no map', -0.1), until=EAT), dict(t='strike', x=1110, y=330, s=190, at=a('no map', 0.3), until=EAT, sfx=[[a('no map', 0.3), 'tick', 2]]),
@@ -365,7 +366,7 @@ FD = a('the spell fades', -0.1)
 scene('S30', [
     place('pondside'),
     ollie([[0, 640], [a('climb back out', -0.3), 640], [a('climb back out', 0.8), 470]], [[0, 'confused'], [a('climb back out'), 'worried'], [FD, 'happy'], [a('live on'), 'excited']], 'cricket', h=350,
-          extra=[dict(t='x008_wet', at='body', o2=[[0, 1], [FD, 1], [min(1, FD + 0.1), 0]]), strings(s=0.9, snap=[[0, 0], [FD, 0], [a('the spell fades', 0.8), 1]])], pose=[[0, None], [a('live on'), 'armsUp']], sfx=[[FD, 'stretch', 3]]),
+          extra=[dict(t='x008_wet', at='body', o2=[[0, 1], [FD, 1], [min(1, FD + 0.1), 0]]), strings(s=[[0, 0], [a(0.9), 0.9], [1, 0.9]], snap=[[0, 0], [FD, 0], [a('the spell fades', 0.8), 1]])], pose=[[0, None], [a('live on'), 'armsUp']], sfx=[[FD, 'stretch', 3]]),
     X('tl', 1230, 500, w=820, k=[[0, 0], [a('about a day', -0.3), 0.02], [a('about a day', 0.3), 0.16], [a('for months', -0.2), 0.16], [a('for months', 0.8), 1]], marks=[dict(x=0.14, label='1 Day'), dict(x=0.96, label='Months')], size=52, at=a('about a day', -0.3)),
     head("It Doesn't Always Die!", a("doesn't always", -0.2), 'aqua', until=a('If it can', -0.1)), head('The Spell Fades', FD, size=84, until=a('And some', -0.1)), head('Some Live On for Months', a('And some'), 'aqua'),
 ], **OUT)
@@ -551,7 +552,7 @@ a = A('S50')
 RN, NB = a('the virus rains', -0.1), a('A virus has no brain', -0.1)
 scene('S50', [
     place('oak'),
-    cater(130, melt=[[0, 0.3], [a('caterpillar melts', 0.5), 1]], fall=700, at=0),
+    cater(130, ident='cater-top', melt=[[0, 0.3], [a('caterpillar melts', 0.5), 1]], fall=700, at=0),
     *[ic('virus', x, [[RN, 60], [min(1, RN + (1.6 + 0.3 * i) / a.sec), 700 + 40 * (i % 3)]], 84, at=RN + 0.015 * i, until=min(1.01, RN + (1.9 + 0.3 * i) / a.sec), pop=False, **({'sfx': [[RN, 'rumble', 2]]} if not i else {})) for i, x in enumerate((420, 700, 900, 300, 560, 820))],
     ollie(560, [[0, 'happy'], [RN, 'scared'], [NB, 'confused'], [a('with one gene'), 'shocked']], 'caterpillar', y=G + 20, h=300, pose=[[0, None], [RN, 'hug'], [NB, 'shrug']], at=a(0.1)),
     head("It's Raining Virus!", RN, 'lemon', 84, x=720, until=NB - 0.005), head('No Brain. Not Even a Cell!', NB, 'paper', x=720, until=a('And with one', -0.1)), head('1 Gene Is Enough', a('And with one'), 'paper', 88, x=720),
@@ -580,7 +581,7 @@ a = A('S53')
 CAT = a('waits for a cat', -0.2)
 scene('S53', [
     place('cellar', 'window', 'crates', wx=700),
-    ollie(960, [[0, 'happy'], [a('a waiting room'), 'confused'], [a('It hides'), 'neutral'], [CAT, 'worried']], 'rat', h=360, entrance='none', extra=[xray('chair', side=1, r=170, o=show(a('just a waiting', -0.2), a('just a waiting', 0.3)))]),
+    ollie(960, [[0, 'happy'], [a('a waiting room'), 'confused'], [a('It hides'), 'neutral'], [CAT, 'worried']], 'rat', h=360, entrance='none', extra=[xray('chair', side=1, r=170, o=gone(show(a('just a waiting', -0.2), a('just a waiting', 0.3)), a.sec))]),
     dict(t='clock', x=1590, y=560, r=100, speed=1.6, color='lemon', at=a('and it waits', -0.3), sfx=[[a('and it waits'), 'step', 2]]),
     head('A Rat Is Just a Waiting Room', a('just a waiting', -0.4), until=a('It hides', -0.1)), head('In the Muscles and the Brain', a('It hides'), 'paper', until=a('and it waits', -0.1)), head('Waiting... for a Cat', a('and it waits'), 'flamingo'), source('US CDC, Toxoplasmosis', a('It hides')),
 ], **OUT)
@@ -598,7 +599,7 @@ a = A('S55')
 LOST, LEO = a('lost their fear', -0.1), a('Leopard!', -0.1)
 scene('S55', [
     place('rainforest', 'big'),
-    ollie([[0, 560], [LOST, 560], [LEO, 780]], [[0, 'neutral'], [LOST, 'thinking'], [LEO, 'happy'], [a('that hunt them'), 'shocked']], 'chimp', h=350, extra=[xray('chair', side=-1, r=120, o=show(a('infected chimp', -0.2), a('infected chimp', 0.3)))], entrance='none'),
+    ollie([[0, 560], [LOST, 560], [LEO, 780]], [[0, 'neutral'], [LOST, 'thinking'], [LEO, 'happy'], [a('that hunt them'), 'shocked']], 'chimp', h=350, extra=[xray('chair', side=-1, r=120, o=gone(show(a('infected chimp', -0.2), a('infected chimp', 0.3)), a.sec))], entrance='none'),
     ic('leopard', 1380, 600, 360, at=LEO, sfx=[[LEO, 'fear', 3]]), *[ic('smell', 1130 + 180 * i, 760, 150, at=a('of one smell', 0.15 * i)) for i in range(3)],
     head('Not Only Rats?', a('might not stop', -0.2), 'paper', 80, until=a('In a small', -0.1)), head('A Small Study on Chimps', a('In a small'), 'paper', until=LOST - 0.005), head('No Fear of One Smell...', LOST, until=LEO - 0.005), head('Leopard!', LEO, 'flamingo', 108), source('Poirotte et al., Current Biology (2016)', a('In a small')),
 ], **OUT)
@@ -606,7 +607,7 @@ a = A('S56')
 YS = a('And in Yellowstone', -0.2)
 scene('S56', [
     place('savanna', until=YS + 0.1), place('snow', at=YS),
-    ollie([[0, 480], [a('walked closer', -0.1), 480], [a('closer to lions', 0.9), 900]], [[0, 'happy'], [a('closer to lions'), 'excited']], 'hyena', h=280, until=YS + 0.02, entrance='none'), bo(1380, [[0, 'neutral'], [a('closer to lions'), 'love']], 'lion', h=400, until=YS + 0.02, at=a(0.1), entrance='none'),
+    ollie([[0, 480], [a('walked closer', -0.1), 480], [a('closer to lions', 0.9), 900]], [[0, 'happy'], [a('closer to lions'), 'excited']], 'hyena', h=280, until=YS + 0.02, entrance='peek', ident='ollie-hyena', at=a(0.5)), bo(1380, [[0, 'neutral'], [a('closer to lions'), 'love']], 'lion', h=400, until=YS + 0.02, at=a(0.1), entrance='none'),
     cast('reggie', [[0, 900], [a('leave home'), 900], [a('leave home', 1.0), 1180]], [[0, 'neutral'], [a('leave home'), 'excited'], [a('lead the pack'), 'proud']], 'wolf', h=370, at=YS + 0.02, entrance='none', extra=[dict(t='x008_crown', at='head', dy=-22, wob=1)]),
     *[ic('wolf', 330 + 190 * i, 880 + 24 * (i % 2), 190, at=YS + 0.03 + 0.01 * i) for i in range(2)],
     head('Hyena Cubs in Kenya', a('In Kenya', -0.1), 'paper', until=a('walked closer', -0.1)), head('Closer to the Lions!', a('walked closer'), size=84, until=YS - 0.005), head('Wolves in Yellowstone', YS, 'paper', until=a('were much more', -0.1)), head('More Likely to Leave Home...', a('were much more'), 'paper', until=a('Or even', -0.1)), head('...or to Lead the Pack!', a('Or even'), 'paper', 76), source('Gering et al. (2021), Meyer et al. (2022)', a('infected hyena')),

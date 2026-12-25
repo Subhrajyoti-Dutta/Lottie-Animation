@@ -10,9 +10,11 @@ import { S, c01, ez, rnd, mix } from './props';
 /** A place opens like an iris, out of `from` (the post-processor in tools/scenekit/places.py puts it on the cast member who
  *  carries over), so the next place grows out of one shape instead of dissolving. A carried place has lt >= 60. */
 export const IRIS = 1.15;
+/** How far the circle must grow to cover the farthest corner (else its last sliver would vanish in one frame). */
+export const irisReach = (x: number, y: number) => Math.max(1200, Math.hypot(Math.max(x, 1920 - x), Math.max(y, 1080 - y)) + 60);
 export const P = (el: any, lt: number, kids: React.ReactNode) => {
   if (lt >= IRIS) return S(<g transform="translate(-960,-540)">{kids}</g>);
-  const [fx, fy] = el.from ?? [960, 520]; const r = 1500 * ez(c01(lt / IRIS)) ** 1.25; const id = `iris6${el.t}`;
+  const [fx, fy] = el.from ?? [960, 520]; const r = irisReach(fx, fy) * ez(c01(lt / IRIS)) ** 1.25; const id = `iris6${el.t}`;
   return S(<g transform="translate(-960,-540)"><defs><clipPath id={id}><circle cx={fx} cy={fy} r={Math.max(0.1, r)} /></clipPath></defs><g clipPath={`url(#${id})`}>{kids}</g><circle cx={fx} cy={fy} r={r} fill="none" stroke={C.lemon} strokeWidth={14 * (1 - lt / IRIS)} opacity={0.7} /></g>);
 };
 /** Registers a place. When the same place carries over with other furniture (`was` = the old items, `swap` 0..1), the

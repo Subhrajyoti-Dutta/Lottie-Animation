@@ -5,6 +5,7 @@ import { registerElement } from './registry';
 import { kf } from './kf';
 import { C } from '../brand/palette';
 import { S, c01, rnd, mix, ez } from './props';
+import { irisReach } from './placekit';
 
 const K = (v: any, p: number, d = 0) => (v === undefined ? d : kf(v, p, d));
 const wave = (y0: number, y1: number, step: number, f: (x: number) => number) => { let d = `M-1100,${y1}`; for (let x = -1100; x <= 1100; x += step) d += ` L${x},${f(x).toFixed(1)}`; return `${d} L1100,${y1}Z`; };
@@ -53,6 +54,6 @@ registerElement('x000_sky', (el, p, t, lt) => {
     </g>
   );
   if (!el.iris || lt >= 0.95) return S(all);
-  const [fx, fy] = el.from ?? [960, 520], r = 1500 * ez(c01(lt / 0.95)) ** 1.25;
+  const [fx, fy] = el.from ?? [960, 520], r = irisReach(fx, fy) * ez(c01(lt / 0.95)) ** 1.25;
   return S(<g><defs><clipPath id="skyiris"><circle cx={fx - 960} cy={fy - 540} r={Math.max(0.1, r)} /></clipPath></defs><g clipPath="url(#skyiris)">{all}</g><circle cx={fx - 960} cy={fy - 540} r={r} fill="none" stroke={C.lemon} strokeWidth={14 * (1 - lt / 0.95)} /></g>);
 });

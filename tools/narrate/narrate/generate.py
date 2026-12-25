@@ -89,7 +89,8 @@ class ClipCache:
         last: Exception | None = None
         for attempt in range(retries + 1):
             try:
-                marks = await self.backend.synthesize(text, audio_path)
+                # the service sometimes hangs without an error: give up after a while and try again
+                marks = await asyncio.wait_for(self.backend.synthesize(text, audio_path), 60)
                 break
             except Exception as e:  # network hiccups, throttling
                 last = e

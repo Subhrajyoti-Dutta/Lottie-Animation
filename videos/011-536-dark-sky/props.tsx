@@ -6,6 +6,8 @@ import { registerElement } from '../../shared/engine/registry';
 import { kf } from '../../shared/engine/kf';
 import { C, col } from '../../shared/brand/palette';
 import { S, c01, ez, rnd, mix } from '../../shared/engine/props';
+import './places';
+import '../010-yellowstone-supervolcano/props';
 import { LAND } from './mapdata';
 
 type Any = Record<string, any>;
@@ -577,10 +579,10 @@ reg('map', (el, p, t, lt, sec) => {
   const shake = K(el.shake, p, 0);
   return S(<g>
     <defs><clipPath id={id}><rect x={-w / 2} y={-h / 2} width={w} height={h} rx={34} /></clipPath></defs>
-    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={34} fill={mix(C.navy, C.cobalt, 0.18)} />
+    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={34} fill={el.bright ? '#5FA4D6' : mix(C.navy, C.cobalt, 0.18)} />
     <g clipPath={`url(#${id})`}>
       <g transform={`scale(${z}) translate(${-cx},${-cy})`}>
-        <path d={LAND} fill={LANDC} stroke={mix(LANDC, C.paper, 0.25)} strokeWidth={2 / z} />
+        <path d={LAND} fill={el.bright ? '#E9E3C4' : LANDC} stroke={mix(LANDC, C.paper, 0.25)} strokeWidth={2 / z} />
       </g>
       {(el.tints ?? []).map((b: Any, i: number) => {
         const k = since(p, b.at ?? 0, sec, 0.8);
