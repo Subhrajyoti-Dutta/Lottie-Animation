@@ -33,7 +33,7 @@ will certainly eat Earth.
 | 23 | 2018 model: the Sun will make a planetary nebula shining ~10,000 years | University of Manchester (2018): https://www.manchester.ac.uk/about/news/what-will-happen-when-our-sun-dies/ |
 | 24 | White dwarf about half the Sun's mass, Earth-sized; Jupiter-like planet at ~3 AU survived around a white dwarf (2021); Jupiter expected to survive | University of Tasmania (2021): https://www.utas.edu.au/news/2021/10/14/1174-discovery-offers-a-glimpse-into-the-future-of-our-solar-system/ ; Nature 598, 272 |
 | 25 | L2 Puppis: ~10 billion years old; 5 billion years ago a near twin of the Sun; lost about a third of its mass; likely planet ~300 million km out (about 2 AU); KU Leuven team incl. Leen Decin, ALMA | KU Leuven via EurekAlert (2016): https://www.eurekalert.org/news-releases/701753 |
-| 26 | Wow! signal, 15 Aug 1977; Jerry Ehman wrote "Wow!" on the printout (outro tease for video 005) | Ohio State: https://artsandsciences.osu.edu/news/did-ohio-state-really-detect-alien-signal-0 |
+| 26 | Wow! signal, 15 Aug 1977; Jerry Ehman wrote "Wow!" on the printout (no longer used) | Ohio State: https://artsandsciences.osu.edu/news/did-ohio-state-really-detect-alien-signal-0 |
 
 ## Distance note
 

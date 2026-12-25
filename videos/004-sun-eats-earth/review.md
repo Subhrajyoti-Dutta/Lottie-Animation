@@ -19,7 +19,7 @@
 - Myths named and corrected: Sun as a fire burning out; Sun will explode;
   Andromeda crash certain; plus the old "Earth will definitely be eaten".
 - Estimates labelled "(estimate)" in the script and with badges on screen.
-- Title Case chapter titles, strong hook, shared outro (teases video 005).
+- Title Case chapter titles, strong hook, shared channel ending (names no other video).
 - Sun and Earth are faceless props.
 - Pacing: 001 voice settings (rate -15%, pauses 0.75 / 2.2 / 4.5).
 

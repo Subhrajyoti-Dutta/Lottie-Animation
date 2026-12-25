@@ -300,7 +300,6 @@ Escapes?" at ~7.6 with two small branch arrows, white dwarf.
 friendly Lemon Sun. Text "~1 Billion Years of Livable Planet" (badge). On
 "Let's not waste it", everyone celebrates.
 
-## 12. Outro (S59)
+## 12. Ending (S59)
 
-**S59** Shared outro: next video card "The Wow! Signal" with a printout
-icon circled "Wow!". Subscribe prompt. Tess waves from the elevator.
+**S59** Shared channel ending: two empty video slots and the subscribe circle. Tess waves from the elevator.

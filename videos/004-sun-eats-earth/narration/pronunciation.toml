@@ -1,32 +1,25 @@
 # Video 004 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
 # is loaded too; entries here win. Subtitles keep the real spelling.
-# Lowercase hyphen respellings only (capital syllables get spelled as letters).
-# People's names in their own language. To be checked with --test-words --whisper.
+# Joined respellings, no hyphens (a hyphen makes the voice pause). Check with --test-words --whisper.
 reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Andromeda", "Titan", "Neptune", "Mercury", "Venus", "Hubble", "Webb", "kelvin", "Astronomers", "Saturn", "Ding", "Jupiter", "Jupiter-like", "Telescope", "Mats", "Lau"]
 
 [words]
-# Japanese: oh-ZAH-kee, even stress.
-"Ozaki" = "oh-zah-kee"
-"Kazumi" = "kah-zoo-mee"
-# American name, said the English way.
-"Reinhard" = "rine-hard"
+"Ozaki" = "Ohzahkee"
+"Kazumi" = "Kahzoomee"
+"Reinhard" = "Rinehard"
 # German: Klaus-Peter Schroeder.
-"Klaus-Peter" = "klowss pay-ter"
-"Schröder" = "shrur-der"
-"Connon" = "con-un"
+"Klaus-Peter" = "Klowss Payter"
+"Schröder" = "Shrerder"
+"Connon" = "Connun"
 # Bengali name.
-"Kishalay" = "kee-shah-lay"
+"Kishalay" = "Keeshahlay"
 # Flemish (Belgian Dutch).
-"Esseldeurs" = "ess-ul-durs"
-"Leuven" = "lur-vun"
-"KU" = "K U"
-"Leen" = "layn"
-"Decin" = "deh-sin"
+"Esseldeurs" = "Esselders"
+"Leuven" = "Lervun"
+"KU" = "K. U."
 # Latin star name.
-"Puppis" = "pup-iss"
-"L2 Puppis" = "L two pup-iss"
-"ALMA" = "al-muh"
+"L2 Puppis" = "L. 2. Puppiss"
+"ALMA" = "Alma"
 # Korean names (Baekdu and Halla are mountains).
-"Baekdu" = "beck-doo"
-"Halla" = "hahl-lah"
-"anaerobic" = "an-uh-roe-bick"
+"Baekdu" = "Beckdoo"
+"Halla" = "Hahla"

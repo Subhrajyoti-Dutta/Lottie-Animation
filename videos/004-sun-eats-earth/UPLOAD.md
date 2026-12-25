@@ -1,8 +1,8 @@
 # Upload kit: video 004
 
-Status: draft kit. Chapter times below come from the DRAFT narration
-(2026-12-21, 18:28 long). Replace them with the times from the release
-`narration/timing.json` after the `final` job (the final report lists them).
+Status: draft kit, updated 25 December 2026 for the simpler script and the new
+narrator voice. After the final narration exists, refresh the chapter times with
+`python3 tools/qa/upload_chapters.py 004`.
 
 ## Title (Claude's choice while you were away)
 
@@ -10,7 +10,7 @@ Status: draft kit. Chapter times below come from the DRAFT narration
 2. The Sun Won't Kill Us the Way You Think
 3. Earth's Last 7 Billion Years, Floor by Floor
 4. Scientists Just Changed Earth's Ending
-5. The Sun Will Grow 250 Times Bigger. Will Earth Survive?
+5. The Sun Will Grow 200 Times Wider. Will Earth Survive?
 
 Why the pick: it asks the question the video answers and flags the June
 2026 study, without promising a certainty the science no longer gives.
@@ -26,29 +26,28 @@ From `thumbs.json` (rendered by the `thumbs` job into `out/004/thumbs/`):
 
     For decades, the answer was simple: in about 7.5 billion years the Sun
     swells into a red giant and swallows Earth. Then, in June 2026, a team
-    from KU Leuven ran the numbers again, and now nobody is sure.
+    led from KU Leuven ran the numbers again, and now nobody is sure.
 
     Ride our Time Elevator floor by floor through the Sun's future: the
     deadline for life on Earth (much sooner than you think), the red giant,
-    the tug of war between tides and the solar wind, a real star caught
+    the tug of war between tides and the wind of a dying Sun, a real star caught
     eating a planet, and the planet that survived when it should not have.
 
     Estimates and models are labelled on screen. Real scientists are named
     on screen and played by our cartoon cast.
 
     Chapters
-    0:00 Hook
-    0:58 The Ground Floor
-    2:47 The Real Deadline
-    6:05 The Quiet Floors
-    7:52 The Sun Runs Out
-    9:33 Tug of War
-    11:05 The Old Answer
-    12:23 Caught in the Act
-    13:35 The New Answer
-    16:05 After the Meal
-    17:18 The Whole Ride
-    18:10 Outro
+    0:00 An Elevator to the Future
+    0:56 The Ground Floor
+    2:48 The Real Deadline
+    5:57 The Quiet Floors
+    7:34 The Sun Runs Out
+    9:04 Tug of War
+    10:27 The Old Answer
+    11:35 Caught in the Act
+    12:46 The New Answer
+    15:09 After the Meal
+    16:12 The Whole Ride
 
     Sources
     - ESA, Gaia and the future of the Sun (2022): https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_reveals_the_past_and_future_of_the_Sun
@@ -74,7 +73,7 @@ From `thumbs.json` (rendered by the `thumbs` job into `out/004/thumbs/`):
 sun, red giant, will the sun eat earth, end of earth, future of the sun,
 solar system future, sun death, white dwarf, planetary nebula, earth
 engulfment, astronomy, space, science explained, animated science,
-KU Leuven 2026, tidal forces, solar wind, Behind the Questions
+KU Leuven 2026, tidal forces, solar wind, Edge of Why
 
 ## Files
 
@@ -90,5 +89,5 @@ KU Leuven 2026, tidal forces, solar wind, Behind the Questions
 - [ ] Language: English; captions: upload the .srt
 - [ ] Altered or synthetic content: probably not required (clearly cartoon, the AI narrator does not imitate a real person). Tick it if unsure; it does no harm.
 - [ ] Chapters: paste the release timestamps (first must be 0:00)
-- [ ] End screen: link the Wow! signal video (005), which the outro teases
+- [ ] End screen: two video slots on the right, subscribe button in the circle on the left (last 12 seconds)
 - [ ] Paid promotion: no

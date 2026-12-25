@@ -1,11 +1,11 @@
 # 004 - Will the Sun Eat Earth?
 
-Status: v4 (lessons from 001 applied, facts re-checked 2026-12-21). Older: draft v3, self-reviewed three times. 
+Status: v5, 25 December 2026: simpler and livelier script (fewer numbers), new narrator voice, pictures redrawn, 59 scenes in 11 chapters. Older versions are kept only as text.
 
 | File | What it is |
 |---|---|
-| `narration/script.md` | Narration v4, ~2,480 spoken words, 59 scenes (about 16.5 min) |
-| `screenplay.md` | v4, 59 scenes with cast, props, cue words |
+| `narration/script.md` | Narration v5, 59 scenes, 11 chapters (about 17 to 18 min) |
+| `screenplay.md` | Old screenplay v4 (the pictures now live in `make_scenes.py`) |
 | `sources.md` | 26 numbered sources |
 | `review.md` | Review log and words to listen to |
 | `script.md` | Old draft v3 (kept, not used) |

@@ -29,7 +29,7 @@ Every number in this video comes from real research. Some of those numbers are r
 
 [SC03]
 
-This is Behind the Questions.
+This is Edge of Why.
 
 ## 2. Ground floor: today (1:00 to 3:00)
 
@@ -271,7 +271,7 @@ So yes, the Sun will probably eat Earth. But that's not really the end of our st
 
 That's a lot of time. Let's not waste it.
 
-## 12. Outro (18:15 to 18:35)
+## 12. Ending (18:15 to 18:35)
 
 [SC42]
 
