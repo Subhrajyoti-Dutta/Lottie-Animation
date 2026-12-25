@@ -12,6 +12,7 @@ def _first(v): return v[0][1] if isinstance(v, list) else v
 def _last(v): return v[-1][1] if isinstance(v, list) and v and isinstance(v[0], (list, tuple)) else v
 def e_last(e, k): v = _last(e.get(k)); return v if isinstance(v, (int, float)) else None
 def _place(sc): return next((e for e in sc['els'] if str(e.get('ident', '')).startswith('place-')), None)
+def _last_place(sc): return next((e for e in sc['els'][::-1] if str(e.get('ident', '')).startswith('place-') and (e.get('until') or 1) >= 1), None)   # never the old place this step put in
 
 
 def finish_places():
@@ -22,7 +23,7 @@ def finish_places():
     first = {s['id'] for s in SK.S if SK.WIN[s['id']]['first']}
     for prev, cur in zip(SK.S, SK.S[1:]):
         if cur['id'] in first: continue
-        po, pn = _place(prev), _place(cur)
+        po, pn = _last_place(prev), _place(cur)
         if not po or not pn: continue
         if po['ident'] == pn['ident']:
             if po.get('items') != pn.get('items') and 'items' in po and 'items' in pn:

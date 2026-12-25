@@ -1,2508 +1,2515 @@
 {
- "version": 1,
- "mode": "estimate",
- "time_unit": "seconds",
- "duration": 1120.388,
- "chapters": [
-  {
-   "index": 0,
-   "title": "1. The Lost Tuesday",
-   "start": 0.5,
-   "end": 83.258
-  },
-  {
-   "index": 1,
-   "title": "2. The Great Vanishing",
-   "start": 88.658,
-   "end": 225.832
-  },
-  {
-   "index": 2,
-   "title": "3. The Missing First Chapter",
-   "start": 231.232,
-   "end": 394.711
-  },
-  {
-   "index": 3,
-   "title": "4. The Delete Button",
-   "start": 400.111,
-   "end": 538.727
-  },
-  {
-   "index": 4,
-   "title": "5. Is Your Brain Full?",
-   "start": 544.127,
-   "end": 614.802
-  },
-  {
-   "index": 5,
-   "title": "6. The People Who Can't Forget",
-   "start": 620.202,
-   "end": 777.258
-  },
-  {
-   "index": 6,
-   "title": "7. Memories That Lie",
-   "start": 782.658,
-   "end": 882.673
-  },
-  {
-   "index": 7,
-   "title": "8. The Doorway Effect",
-   "start": 888.073,
-   "end": 932.538
-  },
-  {
-   "index": 8,
-   "title": "9. Forgetting Is the Feature",
-   "start": 937.938,
-   "end": 1025.847
-  },
-  {
-   "index": 9,
-   "title": "10. Keep What Matters",
-   "start": 1031.247,
-   "end": 1106.888
-  }
- ],
- "paragraphs": [
-  {
-   "index": 0,
-   "chapter": 0,
-   "scene": "S01",
-   "heading": false,
-   "text": "Quick question! What did you do on a Tuesday, three years ago? Not a birthday. Not a holiday. Just a normal Tuesday.",
-   "start": 0.5,
-   "end": 10.938,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Quick question!",
-     "start": 0.5,
-     "end": 1.659
-    },
-    {
-     "index": 1,
-     "text": "What did you do on a Tuesday, three years ago?",
-     "start": 2.259,
-     "end": 5.297
-    },
-    {
-     "index": 2,
-     "text": "Not a birthday.",
-     "start": 5.897,
-     "end": 7.056
-    },
-    {
-     "index": 3,
-     "text": "Not a holiday.",
-     "start": 7.656,
-     "end": 8.755
-    },
-    {
-     "index": 4,
-     "text": "Just a normal Tuesday.",
-     "start": 9.355,
-     "end": 10.938
-    }
-   ]
-  },
-  {
-   "index": 1,
-   "chapter": 0,
-   "scene": "S02",
-   "heading": false,
-   "text": "Ollie is trying. He's really, really trying! Nothing.",
-   "start": 12.638,
-   "end": 17.679,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Ollie is trying.",
-     "start": 12.638,
-     "end": 13.858
-    },
-    {
-     "index": 1,
-     "text": "He's really, really trying!",
-     "start": 14.458,
-     "end": 16.344
-    },
-    {
-     "index": 2,
-     "text": "Nothing.",
-     "start": 16.944,
-     "end": 17.679
-    }
-   ]
-  },
-  {
-   "index": 2,
-   "chapter": 0,
-   "scene": "S03",
-   "heading": false,
-   "text": "Don't worry, Ollie. Almost nobody can answer that! But here's the strange part. That day really happened. You woke up. You ate. You talked to people. You probably laughed at something! And now, it's just gone.",
-   "start": 19.379,
-   "end": 38.611,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Don't worry, Ollie.",
-     "start": 19.379,
-     "end": 20.78
-    },
-    {
-     "index": 1,
-     "text": "Almost nobody can answer that!",
-     "start": 21.38,
-     "end": 23.448
-    },
-    {
-     "index": 2,
-     "text": "But here's the strange part.",
-     "start": 24.048,
-     "end": 25.995
-    },
-    {
-     "index": 3,
-     "text": "That day really happened.",
-     "start": 26.595,
-     "end": 28.361
-    },
-    {
-     "index": 4,
-     "text": "You woke up.",
-     "start": 28.961,
-     "end": 29.938
-    },
-    {
-     "index": 5,
-     "text": "You ate.",
-     "start": 30.538,
-     "end": 31.273
-    },
-    {
-     "index": 6,
-     "text": "You talked to people.",
-     "start": 31.873,
-     "end": 33.395
-    },
-    {
-     "index": 7,
-     "text": "You probably laughed at something!",
-     "start": 33.995,
-     "end": 36.306
-    },
-    {
-     "index": 8,
-     "text": "And now, it's just gone.",
-     "start": 36.906,
-     "end": 38.611
-    }
-   ]
-  },
-  {
-   "index": 3,
-   "chapter": 0,
-   "scene": "S04",
-   "heading": false,
-   "text": "And it's not just one day. Live to around eighty, and you get almost thirty thousand days! Try to describe them, and only a tiny handful are left in any real detail. The rest have quietly disappeared.",
-   "start": 40.311,
-   "end": 55.05,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And it's not just one day.",
-     "start": 40.311,
-     "end": 42.136
-    },
-    {
-     "index": 1,
-     "text": "Live to around eighty, and you get almost thirty thousand days!",
-     "start": 42.736,
-     "end": 46.805
-    },
-    {
-     "index": 2,
-     "text": "Try to describe them, and only a tiny handful are left in any real detail.",
-     "start": 47.405,
-     "end": 52.139
-    },
-    {
-     "index": 3,
-     "text": "The rest have quietly disappeared.",
-     "start": 52.739,
-     "end": 55.05
-    }
-   ]
-  },
-  {
-   "index": 4,
-   "chapter": 0,
-   "scene": "S05",
-   "heading": false,
-   "text": "Today, you'll meet a man who couldn't forget, a woman who remembers almost every day of her life, and a fruit fly that helps explain why you forget!",
-   "start": 56.75,
-   "end": 65.97,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Today, you'll meet a man who couldn't forget, a woman who remembers almost every day of her life, and a fruit fly that helps explain why you forget!",
-     "start": 56.75,
-     "end": 65.97
-    }
-   ]
-  },
-  {
-   "index": 5,
-   "chapter": 0,
-   "scene": "S06",
-   "heading": false,
-   "text": "Because your brain isn't broken. It does this on purpose! It has something like a delete button, and it presses it every single day. And if that button ever stopped working, your life would probably be a lot worse.",
-   "start": 67.67,
-   "end": 83.258,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Because your brain isn't broken.",
-     "start": 67.67,
-     "end": 69.859
-    },
-    {
-     "index": 1,
-     "text": "It does this on purpose!",
-     "start": 70.459,
-     "end": 72.164
-    },
-    {
-     "index": 2,
-     "text": "It has something like a delete button, and it presses it every single day.",
-     "start": 72.764,
-     "end": 77.498
-    },
-    {
-     "index": 3,
-     "text": "And if that button ever stopped working, your life would probably be a lot worse.",
-     "start": 78.098,
-     "end": 83.258
-    }
-   ]
-  },
-  {
-   "index": 6,
-   "chapter": 1,
-   "scene": "S07",
-   "heading": false,
-   "text": "So first, how fast do we forget? In the 1880s, a German scientist called Hermann Ebbinghaus decided to find out. He used the only test subject he trusted. Himself! Reggie is playing him today.",
-   "start": 88.658,
-   "end": 103.702,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So first, how fast do we forget?",
-     "start": 88.658,
-     "end": 90.847
-    },
-    {
-     "index": 1,
-     "text": "In the 1880s, a German scientist called Hermann Ebbinghaus decided to find out.",
-     "start": 91.447,
-     "end": 96.485
-    },
-    {
-     "index": 2,
-     "text": "He used the only test subject he trusted.",
-     "start": 97.085,
-     "end": 99.82
-    },
-    {
-     "index": 3,
-     "text": "Himself!",
-     "start": 100.42,
-     "end": 101.155
-    },
-    {
-     "index": 4,
-     "text": "Reggie is playing him today.",
-     "start": 101.755,
-     "end": 103.702
-    }
-   ]
-  },
-  {
-   "index": 7,
-   "chapter": 1,
-   "scene": "S08",
-   "heading": false,
-   "text": "Ebbinghaus made up nonsense words, like \"dax\", \"bok\" and \"yat\", so that nothing had any meaning to help him. Then he learned a whole list by heart!",
-   "start": 105.402,
-   "end": 115.35,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Ebbinghaus made up nonsense words, like \"dax\", \"bok\" and \"yat\", so that nothing had any meaning to help him.",
-     "start": 105.402,
-     "end": 112.197
-    },
-    {
-     "index": 1,
-     "text": "Then he learned a whole list by heart!",
-     "start": 112.797,
-     "end": 115.35
-    }
-   ]
-  },
-  {
-   "index": 8,
-   "chapter": 1,
-   "scene": "S09",
-   "heading": false,
-   "text": "Then, he waited. And later, he learned the same list again, and checked how much easier it was the second time.",
-   "start": 117.05,
-   "end": 124.817,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Then, he waited.",
-     "start": 117.05,
-     "end": 118.27
-    },
-    {
-     "index": 1,
-     "text": "And later, he learned the same list again, and checked how much easier it was the second time.",
-     "start": 118.87,
-     "end": 124.817
-    }
-   ]
-  },
-  {
-   "index": 9,
-   "chapter": 1,
-   "scene": "S10",
-   "heading": false,
-   "text": "And look how fast it goes! After just one hour, more than half of his head start was gone. After a day, about two thirds. After a month, only a small slice was left.",
-   "start": 126.517,
-   "end": 139.135,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And look how fast it goes!",
-     "start": 126.517,
-     "end": 128.342
-    },
-    {
-     "index": 1,
-     "text": "After just one hour, more than half of his head start was gone.",
-     "start": 128.942,
-     "end": 133.011
-    },
-    {
-     "index": 2,
-     "text": "After a day, about two thirds.",
-     "start": 133.611,
-     "end": 135.679
-    },
-    {
-     "index": 3,
-     "text": "After a month, only a small slice was left.",
-     "start": 136.279,
-     "end": 139.135
-    }
-   ]
-  },
-  {
-   "index": 10,
-   "chapter": 1,
-   "scene": "S11",
-   "heading": false,
-   "text": "Draw that as a line, and you get one of the most famous shapes in psychology. The forgetting curve! It drops like a cliff, and then it flattens out.",
-   "start": 140.835,
-   "end": 151.633,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Draw that as a line, and you get one of the most famous shapes in psychology.",
-     "start": 140.835,
-     "end": 145.752
-    },
-    {
-     "index": 1,
-     "text": "The forgetting curve!",
-     "start": 146.352,
-     "end": 147.874
-    },
-    {
-     "index": 2,
-     "text": "It drops like a cliff, and then it flattens out.",
-     "start": 148.474,
-     "end": 151.633
-    }
-   ]
-  },
-  {
-   "index": 11,
-   "chapter": 1,
-   "scene": "S12",
-   "heading": false,
-   "text": "Now, here's a myth. You may have heard that you forget half of everything in an hour. That's not what he measured! He measured how much easier it was to learn it again. But the shape is real.",
-   "start": 153.333,
-   "end": 168.317,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Now, here's a myth.",
-     "start": 153.333,
-     "end": 154.735
-    },
-    {
-     "index": 1,
-     "text": "You may have heard that you forget half of everything in an hour.",
-     "start": 155.335,
-     "end": 159.524
-    },
-    {
-     "index": 2,
-     "text": "That's not what he measured!",
-     "start": 160.124,
-     "end": 162.071
-    },
-    {
-     "index": 3,
-     "text": "He measured how much easier it was to learn it again.",
-     "start": 162.671,
-     "end": 166.133
-    },
-    {
-     "index": 4,
-     "text": "But the shape is real.",
-     "start": 166.733,
-     "end": 168.317
-    }
-   ]
-  },
-  {
-   "index": 12,
-   "chapter": 1,
-   "scene": "S13",
-   "heading": false,
-   "text": "But that's nonsense words. What about real life? Meet Gert Storms, a psychologist in Belgium. Bo is playing him! For twenty-four years, he wrote down moments from his own life in a diary, and never read it back. Then, he opened it, and tested himself!",
-   "start": 170.017,
-   "end": 189.426,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "But that's nonsense words.",
-     "start": 170.017,
-     "end": 171.842
-    },
-    {
-     "index": 1,
-     "text": "What about real life?",
-     "start": 172.442,
-     "end": 173.965
-    },
-    {
-     "index": 2,
-     "text": "Meet Gert Storms, a psychologist in Belgium.",
-     "start": 174.565,
-     "end": 177.482
-    },
-    {
-     "index": 3,
-     "text": "Bo is playing him!",
-     "start": 178.082,
-     "end": 179.423
-    },
-    {
-     "index": 4,
-     "text": "For twenty-four years, he wrote down moments from his own life in a diary, and never read it back.",
-     "start": 180.023,
-     "end": 186.212
-    },
-    {
-     "index": 5,
-     "text": "Then, he opened it, and tested himself!",
-     "start": 186.812,
-     "end": 189.426
-    }
-   ]
-  },
-  {
-   "index": 13,
-   "chapter": 1,
-   "scene": "S14",
-   "heading": false,
-   "text": "And these weren't boring Tuesdays. These were moments he thought were worth writing down!",
-   "start": 191.126,
-   "end": 197.559,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And these weren't boring Tuesdays.",
-     "start": 191.126,
-     "end": 193.436
-    },
-    {
-     "index": 1,
-     "text": "These were moments he thought were worth writing down!",
-     "start": 194.036,
-     "end": 197.559
-    }
-   ]
-  },
-  {
-   "index": 14,
-   "chapter": 1,
-   "scene": "S15",
-   "heading": false,
-   "text": "And still, more than one in three were gone. And when he did remember something, he could almost never say on which date it happened!",
-   "start": 199.259,
-   "end": 208.359,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And still, more than one in three were gone.",
-     "start": 199.259,
-     "end": 202.176
-    },
-    {
-     "index": 1,
-     "text": "And when he did remember something, he could almost never say on which date it happened!",
-     "start": 202.776,
-     "end": 208.359
-    }
-   ]
-  },
-  {
-   "index": 15,
-   "chapter": 1,
-   "scene": "S16",
-   "heading": false,
-   "text": "So which memories survived? Not the most emotional ones. Not the most personal ones. It was the ones he had thought about, or talked about, again! Keep that in mind. It comes back at the end.",
-   "start": 210.059,
-   "end": 225.832,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So which memories survived?",
-     "start": 210.059,
-     "end": 211.945
-    },
-    {
-     "index": 1,
-     "text": "Not the most emotional ones.",
-     "start": 212.545,
-     "end": 214.492
-    },
-    {
-     "index": 2,
-     "text": "Not the most personal ones.",
-     "start": 215.092,
-     "end": 216.979
-    },
-    {
-     "index": 3,
-     "text": "It was the ones he had thought about, or talked about, again!",
-     "start": 217.579,
-     "end": 221.526
-    },
-    {
-     "index": 4,
-     "text": "Keep that in mind.",
-     "start": 222.126,
-     "end": 223.467
-    },
-    {
-     "index": 5,
-     "text": "It comes back at the end.",
-     "start": 224.067,
-     "end": 225.832
-    }
-   ]
-  },
-  {
-   "index": 16,
-   "chapter": 2,
-   "scene": "S17",
-   "heading": false,
-   "text": "Now let's go all the way back! What is your earliest memory? For most adults, it's from around the age of three. Before that? Basically blank. Scientists call this childhood amnesia.",
-   "start": 231.232,
-   "end": 246.459,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Now let's go all the way back!",
-     "start": 231.232,
-     "end": 233.3
-    },
-    {
-     "index": 1,
-     "text": "What is your earliest memory?",
-     "start": 233.9,
-     "end": 235.908
-    },
-    {
-     "index": 2,
-     "text": "For most adults, it's from around the age of three.",
-     "start": 236.508,
-     "end": 239.848
-    },
-    {
-     "index": 3,
-     "text": "Before that?",
-     "start": 240.448,
-     "end": 241.426
-    },
-    {
-     "index": 4,
-     "text": "Basically blank.",
-     "start": 242.026,
-     "end": 243.245
-    },
-    {
-     "index": 5,
-     "text": "Scientists call this childhood amnesia.",
-     "start": 243.845,
-     "end": 246.459
-    }
-   ]
-  },
-  {
-   "index": 17,
-   "chapter": 2,
-   "scene": "S18",
-   "heading": false,
-   "text": "But some people say they remember being a baby! In one big survey, more than a third of people said their first memory came from age two, or even younger.",
-   "start": 248.159,
-   "end": 258.532,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "But some people say they remember being a baby!",
-     "start": 248.159,
-     "end": 251.258
-    },
-    {
-     "index": 1,
-     "text": "In one big survey, more than a third of people said their first memory came from age two, or even younger.",
-     "start": 251.858,
-     "end": 258.532
-    }
-   ]
-  },
-  {
-   "index": 18,
-   "chapter": 2,
-   "scene": "S19",
-   "heading": false,
-   "text": "The researchers think most of those memories never really happened. And no, these people aren't lying! They really believe them. But the memories were probably built later, from photos, family stories and little fragments, stitched together into something that feels real.",
-   "start": 260.232,
-   "end": 279.335,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "The researchers think most of those memories never really happened.",
-     "start": 260.232,
-     "end": 264.542
-    },
-    {
-     "index": 1,
-     "text": "And no, these people aren't lying!",
-     "start": 265.142,
-     "end": 267.453
-    },
-    {
-     "index": 2,
-     "text": "They really believe them.",
-     "start": 268.053,
-     "end": 269.818
-    },
-    {
-     "index": 3,
-     "text": "But the memories were probably built later, from photos, family stories and little fragments, stitched together into something that feels real.",
-     "start": 270.418,
-     "end": 279.335
-    }
-   ]
-  },
-  {
-   "index": 19,
-   "chapter": 2,
-   "scene": "S20",
-   "heading": false,
-   "text": "So here's the big question. Do babies just not make memories? Or do they make them, and then lose them?",
-   "start": 281.035,
-   "end": 289.106,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So here's the big question.",
-     "start": 281.035,
-     "end": 282.921
-    },
-    {
-     "index": 1,
-     "text": "Do babies just not make memories?",
-     "start": 283.521,
-     "end": 285.771
-    },
-    {
-     "index": 2,
-     "text": "Or do they make them, and then lose them?",
-     "start": 286.371,
-     "end": 289.106
-    }
-   ]
-  },
-  {
-   "index": 20,
-   "chapter": 2,
-   "scene": "S21",
-   "heading": false,
-   "text": "In 2025, a team at Yale did something that sounds almost impossible! They put babies into a brain scanner, while they were awake, and showed them pictures. Faces. Objects. Places.",
-   "start": 290.806,
-   "end": 305.062,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "In 2025, a team at Yale did something that sounds almost impossible!",
-     "start": 290.806,
-     "end": 295.177
-    },
-    {
-     "index": 1,
-     "text": "They put babies into a brain scanner, while they were awake, and showed them pictures.",
-     "start": 295.777,
-     "end": 301.239
-    },
-    {
-     "index": 2,
-     "text": "Faces.",
-     "start": 301.839,
-     "end": 302.453
-    },
-    {
-     "index": 3,
-     "text": "Objects.",
-     "start": 303.053,
-     "end": 303.788
-    },
-    {
-     "index": 4,
-     "text": "Places.",
-     "start": 304.388,
-     "end": 305.062
-    }
-   ]
-  },
-  {
-   "index": 21,
-   "chapter": 2,
-   "scene": "S22",
-   "heading": false,
-   "text": "Later, they showed each picture again, next to a new one. If a baby stares longer at the old one, it probably remembers it! And that happened most when the baby's memory centre had been busy the first time. That part of the brain is called the hippocampus.",
-   "start": 306.762,
-   "end": 324.895,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Later, they showed each picture again, next to a new one.",
-     "start": 306.762,
-     "end": 310.467
-    },
-    {
-     "index": 1,
-     "text": "If a baby stares longer at the old one, it probably remembers it!",
-     "start": 311.067,
-     "end": 315.256
-    },
-    {
-     "index": 2,
-     "text": "And that happened most when the baby's memory centre had been busy the first time.",
-     "start": 315.856,
-     "end": 321.076
-    },
-    {
-     "index": 3,
-     "text": "That part of the brain is called the hippocampus.",
-     "start": 321.676,
-     "end": 324.895
-    }
-   ]
-  },
-  {
-   "index": 22,
-   "chapter": 2,
-   "scene": "S23",
-   "heading": false,
-   "text": "So babies do make memories! And those memories might even still be in there somewhere. The hard part may be getting them back out.",
-   "start": 326.595,
-   "end": 336.303,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So babies do make memories!",
-     "start": 326.595,
-     "end": 328.482
-    },
-    {
-     "index": 1,
-     "text": "And those memories might even still be in there somewhere.",
-     "start": 329.082,
-     "end": 332.847
-    },
-    {
-     "index": 2,
-     "text": "The hard part may be getting them back out.",
-     "start": 333.447,
-     "end": 336.303
-    }
-   ]
-  },
-  {
-   "index": 23,
-   "chapter": 2,
-   "scene": "S24",
-   "heading": false,
-   "text": "There's another clue, from baby mice. They forget much faster than adult mice. And in 2014, scientists in Toronto linked it to something surprising. Brand new brain cells!",
-   "start": 338.003,
-   "end": 350.985,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "There's another clue, from baby mice.",
-     "start": 338.003,
-     "end": 340.495
-    },
-    {
-     "index": 1,
-     "text": "They forget much faster than adult mice.",
-     "start": 341.095,
-     "end": 343.77
-    },
-    {
-     "index": 2,
-     "text": "And in 2014, scientists in Toronto linked it to something surprising.",
-     "start": 344.37,
-     "end": 348.802
-    },
-    {
-     "index": 3,
-     "text": "Brand new brain cells!",
-     "start": 349.402,
-     "end": 350.985
-    }
-   ]
-  },
-  {
-   "index": 24,
-   "chapter": 2,
-   "scene": "S25",
-   "heading": false,
-   "text": "Young brains grow lots of new cells in the memory centre. When the scientists slowed that growth down, baby mice remembered for longer! And when they sped it up in adult mice, by letting them run on a wheel, the adults forgot faster!",
-   "start": 352.685,
-   "end": 368.635,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Young brains grow lots of new cells in the memory centre.",
-     "start": 352.685,
-     "end": 356.389
-    },
-    {
-     "index": 1,
-     "text": "When the scientists slowed that growth down, baby mice remembered for longer!",
-     "start": 356.989,
-     "end": 361.906
-    },
-    {
-     "index": 2,
-     "text": "And when they sped it up in adult mice, by letting them run on a wheel, the adults forgot faster!",
-     "start": 362.506,
-     "end": 368.635
-    }
-   ]
-  },
-  {
-   "index": 25,
-   "chapter": 2,
-   "scene": "S26",
-   "heading": false,
-   "text": "Why? New cells plug themselves into old memories, and that may scramble what was stored there. It's like building new roads so fast, that the old map stops working!",
-   "start": 370.335,
-   "end": 382.211,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Why?",
-     "start": 370.335,
-     "end": 370.935
-    },
-    {
-     "index": 1,
-     "text": "New cells plug themselves into old memories, and that may scramble what was stored there.",
-     "start": 371.535,
-     "end": 377.179
-    },
-    {
-     "index": 2,
-     "text": "It's like building new roads so fast, that the old map stops working!",
-     "start": 377.779,
-     "end": 382.211
-    }
-   ]
-  },
-  {
-   "index": 26,
-   "chapter": 2,
-   "scene": "S27",
-   "heading": false,
-   "text": "One warning, though. This was in mice, and a few of their cousins. Not in people. So for us, it's a strong idea, but not a proven fact.",
-   "start": 383.911,
-   "end": 394.711,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "One warning, though.",
-     "start": 383.911,
-     "end": 385.373
-    },
-    {
-     "index": 1,
-     "text": "This was in mice, and a few of their cousins.",
-     "start": 385.973,
-     "end": 388.95
-    },
-    {
-     "index": 2,
-     "text": "Not in people.",
-     "start": 389.55,
-     "end": 390.648
-    },
-    {
-     "index": 3,
-     "text": "So for us, it's a strong idea, but not a proven fact.",
-     "start": 391.248,
-     "end": 394.711
-    }
-   ]
-  },
-  {
-   "index": 27,
-   "chapter": 3,
-   "scene": "S28",
-   "heading": false,
-   "text": "For a long time, scientists thought memories were like footprints in the sand. Leave them long enough, and they just wear away.",
-   "start": 400.111,
-   "end": 408.847,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "For a long time, scientists thought memories were like footprints in the sand.",
-     "start": 400.111,
-     "end": 405.088
-    },
-    {
-     "index": 1,
-     "text": "Leave them long enough, and they just wear away.",
-     "start": 405.688,
-     "end": 408.847
-    }
-   ]
-  },
-  {
-   "index": 28,
-   "chapter": 3,
-   "scene": "S29",
-   "heading": false,
-   "text": "But then, a very different picture appeared! Forgetting isn't only wear and tear. Part of it is active. Your brain has little machines, whose job is to remove memories!",
-   "start": 410.547,
-   "end": 423.347,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "But then, a very different picture appeared!",
-     "start": 410.547,
-     "end": 413.464
-    },
-    {
-     "index": 1,
-     "text": "Forgetting isn't only wear and tear.",
-     "start": 414.064,
-     "end": 416.495
-    },
-    {
-     "index": 2,
-     "text": "Part of it is active.",
-     "start": 417.095,
-     "end": 418.618
-    },
-    {
-     "index": 3,
-     "text": "Your brain has little machines, whose job is to remove memories!",
-     "start": 419.218,
-     "end": 423.347
-    }
-   ]
-  },
-  {
-   "index": 29,
-   "chapter": 3,
-   "scene": "S30",
-   "heading": false,
-   "text": "One of the best clues comes from a fruit fly! You can teach a fly that a certain smell means a tiny electric shock. So it learns to stay away from that smell. And then, over a few hours, it forgets.",
-   "start": 425.047,
-   "end": 439.665,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "One of the best clues comes from a fruit fly!",
-     "start": 425.047,
-     "end": 428.024
-    },
-    {
-     "index": 1,
-     "text": "You can teach a fly that a certain smell means a tiny electric shock.",
-     "start": 428.624,
-     "end": 433.056
-    },
-    {
-     "index": 2,
-     "text": "So it learns to stay away from that smell.",
-     "start": 433.656,
-     "end": 436.452
-    },
-    {
-     "index": 3,
-     "text": "And then, over a few hours, it forgets.",
-     "start": 437.052,
-     "end": 439.665
-    }
-   ]
-  },
-  {
-   "index": 30,
-   "chapter": 3,
-   "scene": "S31",
-   "heading": false,
-   "text": "A team led by Ron Davis found out why. A small group of cells in the fly's brain keeps sending out a chemical called dopamine, that slowly washes the memory away. So they blocked it! And the flies remembered twice as well!",
-   "start": 441.365,
-   "end": 457.438,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "A team led by Ron Davis found out why.",
-     "start": 441.365,
-     "end": 443.918
-    },
-    {
-     "index": 1,
-     "text": "A small group of cells in the fly's brain keeps sending out a chemical called dopamine, that slowly washes the memory away.",
-     "start": 444.518,
-     "end": 452.223
-    },
-    {
-     "index": 2,
-     "text": "So they blocked it!",
-     "start": 452.823,
-     "end": 454.224
-    },
-    {
-     "index": 3,
-     "text": "And the flies remembered twice as well!",
-     "start": 454.824,
-     "end": 457.438
-    }
-   ]
-  },
-  {
-   "index": 31,
-   "chapter": 3,
-   "scene": "S32",
-   "heading": false,
-   "text": "Davis later wrote that forgetting may be the brain's normal setting. So your brain doesn't keep everything, and lose a few things by accident. It deletes by default, and keeps what earns its place!",
-   "start": 459.138,
-   "end": 472.906,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Davis later wrote that forgetting may be the brain's normal setting.",
-     "start": 459.138,
-     "end": 463.509
-    },
-    {
-     "index": 1,
-     "text": "So your brain doesn't keep everything, and lose a few things by accident.",
-     "start": 464.109,
-     "end": 468.783
-    },
-    {
-     "index": 2,
-     "text": "It deletes by default, and keeps what earns its place!",
-     "start": 469.383,
-     "end": 472.906
-    }
-   ]
-  },
-  {
-   "index": 32,
-   "chapter": 3,
-   "scene": "S33",
-   "heading": false,
-   "text": "And one of the busiest times for that clean-up? Tonight!",
-   "start": 474.606,
-   "end": 479.039,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And one of the busiest times for that clean-up?",
-     "start": 474.606,
-     "end": 477.705
-    },
-    {
-     "index": 1,
-     "text": "Tonight!",
-     "start": 478.305,
-     "end": 479.039
-    }
-   ]
-  },
-  {
-   "index": 33,
-   "chapter": 3,
-   "scene": "S34",
-   "heading": false,
-   "text": "Your memories live in the tiny connections between your brain cells. In 2017, scientists measured thousands of these connections in mice. And after a few hours of sleep, they had shrunk! By almost a fifth, on average.",
-   "start": 480.739,
-   "end": 496.509,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Your memories live in the tiny connections between your brain cells.",
-     "start": 480.739,
-     "end": 485.111
-    },
-    {
-     "index": 1,
-     "text": "In 2017, scientists measured thousands of these connections in mice.",
-     "start": 485.711,
-     "end": 490.082
-    },
-    {
-     "index": 2,
-     "text": "And after a few hours of sleep, they had shrunk!",
-     "start": 490.682,
-     "end": 493.841
-    },
-    {
-     "index": 3,
-     "text": "By almost a fifth, on average.",
-     "start": 494.441,
-     "end": 496.509
-    }
-   ]
-  },
-  {
-   "index": 34,
-   "chapter": 3,
-   "scene": "S35",
-   "heading": false,
-   "text": "Here's the idea. During the day, lots of connections get stronger. If that went on forever, your brain would get noisy! So while you sleep, it turns everything down a little. The weak ones fade into the background. And the strong ones still stand out!",
-   "start": 498.209,
-   "end": 517.618,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Here's the idea.",
-     "start": 498.209,
-     "end": 499.429
-    },
-    {
-     "index": 1,
-     "text": "During the day, lots of connections get stronger.",
-     "start": 500.029,
-     "end": 503.248
-    },
-    {
-     "index": 2,
-     "text": "If that went on forever, your brain would get noisy!",
-     "start": 503.848,
-     "end": 507.25
-    },
-    {
-     "index": 3,
-     "text": "So while you sleep, it turns everything down a little.",
-     "start": 507.85,
-     "end": 511.373
-    },
-    {
-     "index": 4,
-     "text": "The weak ones fade into the background.",
-     "start": 511.973,
-     "end": 514.586
-    },
-    {
-     "index": 5,
-     "text": "And the strong ones still stand out!",
-     "start": 515.186,
-     "end": 517.618
-    }
-   ]
-  },
-  {
-   "index": 35,
-   "chapter": 3,
-   "scene": "S36",
-   "heading": false,
-   "text": "But sleep doesn't only delete. It also protects! A hundred years ago, scientists found that people forget less over a night of sleep than over the same hours awake. So every night, your brain does two jobs at once. Delete the noise. Save what matters!",
-   "start": 519.318,
-   "end": 538.727,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "But sleep doesn't only delete.",
-     "start": 519.318,
-     "end": 521.386
-    },
-    {
-     "index": 1,
-     "text": "It also protects!",
-     "start": 521.986,
-     "end": 523.267
-    },
-    {
-     "index": 2,
-     "text": "A hundred years ago, scientists found that people forget less over a night of sleep than over the same hours awake.",
-     "start": 523.867,
-     "end": 531.086
-    },
-    {
-     "index": 3,
-     "text": "So every night, your brain does two jobs at once.",
-     "start": 531.686,
-     "end": 534.906
-    },
-    {
-     "index": 4,
-     "text": "Delete the noise.",
-     "start": 535.506,
-     "end": 536.786
-    },
-    {
-     "index": 5,
-     "text": "Save what matters!",
-     "start": 537.386,
-     "end": 538.727
-    }
-   ]
-  },
-  {
-   "index": 36,
-   "chapter": 4,
-   "scene": "S37",
-   "heading": false,
-   "text": "So maybe the brain deletes things because it runs out of space? It's a nice idea! It's almost certainly wrong.",
-   "start": 544.127,
-   "end": 552.623,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So maybe the brain deletes things because it runs out of space?",
-     "start": 544.127,
-     "end": 548.195
-    },
-    {
-     "index": 1,
-     "text": "It's a nice idea!",
-     "start": 548.795,
-     "end": 550.076
-    },
-    {
-     "index": 2,
-     "text": "It's almost certainly wrong.",
-     "start": 550.676,
-     "end": 552.623
-    }
-   ]
-  },
-  {
-   "index": 37,
-   "chapter": 4,
-   "scene": "S38",
-   "heading": false,
-   "text": "In 2015, scientists looked very closely at a tiny piece of rat brain. And the connections in it came in many more sizes than anyone expected! More sizes means more information in every single one.",
-   "start": 554.323,
-   "end": 568.03,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "In 2015, scientists looked very closely at a tiny piece of rat brain.",
-     "start": 554.323,
-     "end": 558.755
-    },
-    {
-     "index": 1,
-     "text": "And the connections in it came in many more sizes than anyone expected!",
-     "start": 559.355,
-     "end": 563.908
-    },
-    {
-     "index": 2,
-     "text": "More sizes means more information in every single one.",
-     "start": 564.508,
-     "end": 568.03
-    }
-   ]
-  },
-  {
-   "index": 38,
-   "chapter": 4,
-   "scene": "S39",
-   "heading": false,
-   "text": "So how much could a whole human brain hold? Their rough guess was about as much as the entire World Wide Web, at the time! It's only an estimate, from a tiny piece of rat brain. But it's a lot of space!",
-   "start": 569.73,
-   "end": 584.591,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So how much could a whole human brain hold?",
-     "start": 569.73,
-     "end": 572.586
-    },
-    {
-     "index": 1,
-     "text": "Their rough guess was about as much as the entire World Wide Web, at the time!",
-     "start": 573.186,
-     "end": 578.164
-    },
-    {
-     "index": 2,
-     "text": "It's only an estimate, from a tiny piece of rat brain.",
-     "start": 578.764,
-     "end": 582.286
-    },
-    {
-     "index": 3,
-     "text": "But it's a lot of space!",
-     "start": 582.886,
-     "end": 584.591
-    }
-   ]
-  },
-  {
-   "index": 39,
-   "chapter": 4,
-   "scene": "S40",
-   "heading": false,
-   "text": "And you can test it! Researchers at MIT showed people almost three thousand pictures, for just three seconds each. Then came the hard part. Was the cup full, or half full? And almost nine times out of ten, people got it right!",
-   "start": 586.291,
-   "end": 603.395,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And you can test it!",
-     "start": 586.291,
-     "end": 587.753
-    },
-    {
-     "index": 1,
-     "text": "Researchers at MIT showed people almost three thousand pictures, for just three seconds each.",
-     "start": 588.353,
-     "end": 594.239
-    },
-    {
-     "index": 2,
-     "text": "Then came the hard part.",
-     "start": 594.839,
-     "end": 596.544
-    },
-    {
-     "index": 3,
-     "text": "Was the cup full, or half full?",
-     "start": 597.144,
-     "end": 599.273
-    },
-    {
-     "index": 4,
-     "text": "And almost nine times out of ten, people got it right!",
-     "start": 599.873,
-     "end": 603.395
-    }
-   ]
-  },
-  {
-   "index": 40,
-   "chapter": 4,
-   "scene": "S41",
-   "heading": false,
-   "text": "So space isn't why your brain deletes your Tuesdays. To find the real reason, let's meet some people whose memory works very, very differently!",
-   "start": 605.095,
-   "end": 614.802,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So space isn't why your brain deletes your Tuesdays.",
-     "start": 605.095,
-     "end": 608.497
-    },
-    {
-     "index": 1,
-     "text": "To find the real reason, let's meet some people whose memory works very, very differently!",
-     "start": 609.097,
-     "end": 614.802
-    }
-   ]
-  },
-  {
-   "index": 41,
-   "chapter": 5,
-   "scene": "S42",
-   "heading": false,
-   "text": "In the 1920s, the Russian psychologist Alexander Luria met a man he later called S. Bo is playing him! S could hear a long list of words once, and repeat it perfectly. Even fifteen years later!",
-   "start": 620.202,
-   "end": 633.727,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "In the 1920s, the Russian psychologist Alexander Luria met a man he later called S. Bo is playing him!",
-     "start": 620.202,
-     "end": 626.633
-    },
-    {
-     "index": 1,
-     "text": "S could hear a long list of words once, and repeat it perfectly.",
-     "start": 627.233,
-     "end": 631.362
-    },
-    {
-     "index": 2,
-     "text": "Even fifteen years later!",
-     "start": 631.962,
-     "end": 633.727
-    }
-   ]
-  },
-  {
-   "index": 42,
-   "chapter": 5,
-   "scene": "S43",
-   "heading": false,
-   "text": "But there was a catch. Every word came with a picture. A colour. A feeling! And all those pictures crowded together in his head, until even a simple sentence was hard to follow.",
-   "start": 635.427,
-   "end": 649.562,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "But there was a catch.",
-     "start": 635.427,
-     "end": 637.011
-    },
-    {
-     "index": 1,
-     "text": "Every word came with a picture.",
-     "start": 637.611,
-     "end": 639.739
-    },
-    {
-     "index": 2,
-     "text": "A colour.",
-     "start": 640.339,
-     "end": 641.135
-    },
-    {
-     "index": 3,
-     "text": "A feeling!",
-     "start": 641.735,
-     "end": 642.591
-    },
-    {
-     "index": 4,
-     "text": "And all those pictures crowded together in his head, until even a simple sentence was hard to follow.",
-     "start": 643.191,
-     "end": 649.562
-    }
-   ]
-  },
-  {
-   "index": 43,
-   "chapter": 5,
-   "scene": "S44",
-   "heading": false,
-   "text": "Now jump to the year 2000. A woman known as A.J. wrote to a scientist in California. Kiki is playing her! She said she remembered nearly every day of her life. And the memories never stopped. She couldn't turn them off!",
-   "start": 651.262,
-   "end": 668.732,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Now jump to the year 2000.",
-     "start": 651.262,
-     "end": 653.088
-    },
-    {
-     "index": 1,
-     "text": "A woman known as A.J. wrote to a scientist in California.",
-     "start": 653.688,
-     "end": 657.392
-    },
-    {
-     "index": 2,
-     "text": "Kiki is playing her!",
-     "start": 657.992,
-     "end": 659.455
-    },
-    {
-     "index": 3,
-     "text": "She said she remembered nearly every day of her life.",
-     "start": 660.055,
-     "end": 663.517
-    },
-    {
-     "index": 4,
-     "text": "And the memories never stopped.",
-     "start": 664.117,
-     "end": 666.245
-    },
-    {
-     "index": 5,
-     "text": "She couldn't turn them off!",
-     "start": 666.845,
-     "end": 668.732
-    }
-   ]
-  },
-  {
-   "index": 44,
-   "chapter": 5,
-   "scene": "S45",
-   "heading": false,
-   "text": "Give her a date, and she could tell you what day of the week it was, what she did, and even what was in the news! And since then, researchers have found more people like her.",
-   "start": 670.432,
-   "end": 682.017,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Give her a date, and she could tell you what day of the week it was, what she did, and even what was in the news!",
-     "start": 670.432,
-     "end": 677.53
-    },
-    {
-     "index": 1,
-     "text": "And since then, researchers have found more people like her.",
-     "start": 678.13,
-     "end": 682.017
-    }
-   ]
-  },
-  {
-   "index": 45,
-   "chapter": 5,
-   "scene": "S46",
-   "heading": false,
-   "text": "Sounds like a superpower! But here's the twist. When scientists gave people like her ordinary memory tests, like learning a list of words, most of them did no better than anyone else! Their gift only works for their own lives.",
-   "start": 683.717,
-   "end": 700.032,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Sounds like a superpower!",
-     "start": 683.717,
-     "end": 685.482
-    },
-    {
-     "index": 1,
-     "text": "But here's the twist.",
-     "start": 686.082,
-     "end": 687.605
-    },
-    {
-     "index": 2,
-     "text": "When scientists gave people like her ordinary memory tests, like learning a list of words, most of them did no better than anyone else!",
-     "start": 688.205,
-     "end": 696.636
-    },
-    {
-     "index": 3,
-     "text": "Their gift only works for their own lives.",
-     "start": 697.236,
-     "end": 700.032
-    }
-   ]
-  },
-  {
-   "index": 46,
-   "chapter": 5,
-   "scene": "S47",
-   "heading": false,
-   "text": "And when researchers tried to trick them with fake memories, they fell for it too! About as often as everyone else. So even the best memories in the world aren't replayed. They're rebuilt!",
-   "start": 701.732,
-   "end": 715.744,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And when researchers tried to trick them with fake memories, they fell for it too!",
-     "start": 701.732,
-     "end": 706.952
-    },
-    {
-     "index": 1,
-     "text": "About as often as everyone else.",
-     "start": 707.552,
-     "end": 709.741
-    },
-    {
-     "index": 2,
-     "text": "So even the best memories in the world aren't replayed.",
-     "start": 710.341,
-     "end": 713.924
-    },
-    {
-     "index": 3,
-     "text": "They're rebuilt!",
-     "start": 714.524,
-     "end": 715.744
-    }
-   ]
-  },
-  {
-   "index": 47,
-   "chapter": 5,
-   "scene": "S48",
-   "heading": false,
-   "text": "Now, the exact opposite. In 1953, a young man called Henry Molaison had a brain operation, to stop his dangerous seizures. Reggie is playing him. The surgeon removed most of his memory centre, on both sides of his brain.",
-   "start": 717.444,
-   "end": 733.395,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Now, the exact opposite.",
-     "start": 717.444,
-     "end": 719.148
-    },
-    {
-     "index": 1,
-     "text": "In 1953, a young man called Henry Molaison had a brain operation, to stop his dangerous seizures.",
-     "start": 719.748,
-     "end": 725.877
-    },
-    {
-     "index": 2,
-     "text": "Reggie is playing him.",
-     "start": 726.477,
-     "end": 728.061
-    },
-    {
-     "index": 3,
-     "text": "The surgeon removed most of his memory centre, on both sides of his brain.",
-     "start": 728.661,
-     "end": 733.395
-    }
-   ]
-  },
-  {
-   "index": 48,
-   "chapter": 5,
-   "scene": "S49",
-   "heading": false,
-   "text": "And after that, Henry couldn't make new memories of his life. For more than fifty years, he lived in the present. Every single day started from zero.",
-   "start": 735.095,
-   "end": 745.955,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And after that, Henry couldn't make new memories of his life.",
-     "start": 735.095,
-     "end": 739.042
-    },
-    {
-     "index": 1,
-     "text": "For more than fifty years, he lived in the present.",
-     "start": 739.642,
-     "end": 742.983
-    },
-    {
-     "index": 2,
-     "text": "Every single day started from zero.",
-     "start": 743.583,
-     "end": 745.955
-    }
-   ]
-  },
-  {
-   "index": 49,
-   "chapter": 5,
-   "scene": "S50",
-   "heading": false,
-   "text": "And yet! Researchers asked him to trace a star, while only looking at it in a mirror. That's really hard! But day after day, he got better at it. And every single day, he was sure he had never done it before!",
-   "start": 747.655,
-   "end": 763.668,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And yet!",
-     "start": 747.655,
-     "end": 748.389
-    },
-    {
-     "index": 1,
-     "text": "Researchers asked him to trace a star, while only looking at it in a mirror.",
-     "start": 748.989,
-     "end": 753.845
-    },
-    {
-     "index": 2,
-     "text": "That's really hard!",
-     "start": 754.445,
-     "end": 755.847
-    },
-    {
-     "index": 3,
-     "text": "But day after day, he got better at it.",
-     "start": 756.447,
-     "end": 759.061
-    },
-    {
-     "index": 4,
-     "text": "And every single day, he was sure he had never done it before!",
-     "start": 759.661,
-     "end": 763.668
-    }
-   ]
-  },
-  {
-   "index": 50,
-   "chapter": 5,
-   "scene": "S51",
-   "heading": false,
-   "text": "So memory isn't just one thing! Your brain has one system for things that happened, one for facts, and one for skills. What you keep depends on which system saved it.",
-   "start": 765.368,
-   "end": 777.258,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So memory isn't just one thing!",
-     "start": 765.368,
-     "end": 767.497
-    },
-    {
-     "index": 1,
-     "text": "Your brain has one system for things that happened, one for facts, and one for skills.",
-     "start": 768.097,
-     "end": 773.559
-    },
-    {
-     "index": 2,
-     "text": "What you keep depends on which system saved it.",
-     "start": 774.159,
-     "end": 777.258
-    }
-   ]
-  },
-  {
-   "index": 51,
-   "chapter": 6,
-   "scene": "S52",
-   "heading": false,
-   "text": "So far, we've talked about memories that disappear. But the ones you still have aren't safe either!",
-   "start": 782.658,
-   "end": 789.697,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So far, we've talked about memories that disappear.",
-     "start": 782.658,
-     "end": 785.998
-    },
-    {
-     "index": 1,
-     "text": "But the ones you still have aren't safe either!",
-     "start": 786.598,
-     "end": 789.697
-    }
-   ]
-  },
-  {
-   "index": 52,
-   "chapter": 6,
-   "scene": "S53",
-   "heading": false,
-   "text": "In 1974, the psychologists Elizabeth Loftus and John Palmer, played by Tess and Stella, showed people short films of car crashes. Then they asked one simple question. How fast were the cars going when they hit each other?",
-   "start": 791.397,
-   "end": 806.62,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "In 1974, the psychologists Elizabeth Loftus and John Palmer, played by Tess and Stella, showed people short films of car crashes.",
-     "start": 791.397,
-     "end": 799.465
-    },
-    {
-     "index": 1,
-     "text": "Then they asked one simple question.",
-     "start": 800.065,
-     "end": 802.497
-    },
-    {
-     "index": 2,
-     "text": "How fast were the cars going when they hit each other?",
-     "start": 803.097,
-     "end": 806.62
-    }
-   ]
-  },
-  {
-   "index": 53,
-   "chapter": 6,
-   "scene": "S54",
-   "heading": false,
-   "text": "But for some people, they changed one word. Not \"hit\". \"Smashed\"! And suddenly, those people remembered the cars going faster! Same film. One word.",
-   "start": 808.32,
-   "end": 821.426,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "But for some people, they changed one word.",
-     "start": 808.32,
-     "end": 811.176
-    },
-    {
-     "index": 1,
-     "text": "Not \"hit\".",
-     "start": 811.776,
-     "end": 812.632
-    },
-    {
-     "index": 2,
-     "text": "\"Smashed\"!",
-     "start": 813.232,
-     "end": 814.088
-    },
-    {
-     "index": 3,
-     "text": "And suddenly, those people remembered the cars going faster!",
-     "start": 814.688,
-     "end": 818.574
-    },
-    {
-     "index": 4,
-     "text": "Same film.",
-     "start": 819.174,
-     "end": 820.03
-    },
-    {
-     "index": 5,
-     "text": "One word.",
-     "start": 820.63,
-     "end": 821.426
-    }
-   ]
-  },
-  {
-   "index": 54,
-   "chapter": 6,
-   "scene": "S55",
-   "heading": false,
-   "text": "A week later, they asked another question. Did you see any broken glass? There was no broken glass! But people who had heard \"smashed\" were more than twice as likely to say yes. One word had put glass into their memory!",
-   "start": 823.126,
-   "end": 839.806,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "A week later, they asked another question.",
-     "start": 823.126,
-     "end": 825.921
-    },
-    {
-     "index": 1,
-     "text": "Did you see any broken glass?",
-     "start": 826.521,
-     "end": 828.529
-    },
-    {
-     "index": 2,
-     "text": "There was no broken glass!",
-     "start": 829.129,
-     "end": 830.955
-    },
-    {
-     "index": 3,
-     "text": "But people who had heard \"smashed\" were more than twice as likely to say yes.",
-     "start": 831.555,
-     "end": 836.471
-    },
-    {
-     "index": 4,
-     "text": "One word had put glass into their memory!",
-     "start": 837.071,
-     "end": 839.806
-    }
-   ]
-  },
-  {
-   "index": 55,
-   "chapter": 6,
-   "scene": "S56",
-   "heading": false,
-   "text": "So can you plant a whole fake memory? A famous 1995 study said that about a quarter of people came to remember being lost in a shopping mall as a child. But newer research says that a full fake memory is much harder to create than the headlines said. Small details, though? They bend easily!",
-   "start": 841.506,
-   "end": 862.55,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So can you plant a whole fake memory?",
-     "start": 841.506,
-     "end": 843.998
-    },
-    {
-     "index": 1,
-     "text": "A famous 1995 study said that about a quarter of people came to remember being lost in a shopping mall as a child.",
-     "start": 844.598,
-     "end": 851.758
-    },
-    {
-     "index": 2,
-     "text": "But newer research says that a full fake memory is much harder to create than the headlines said.",
-     "start": 852.358,
-     "end": 858.486
-    },
-    {
-     "index": 3,
-     "text": "Small details, though?",
-     "start": 859.086,
-     "end": 860.67
-    },
-    {
-     "index": 4,
-     "text": "They bend easily!",
-     "start": 861.27,
-     "end": 862.55
-    }
-   ]
-  },
-  {
-   "index": 56,
-   "chapter": 6,
-   "scene": "S57",
-   "heading": false,
-   "text": "Why? Because a memory isn't a file you open and close. Experiments in rats suggest that when an old memory is pulled up, it goes soft for a while, and the brain has to save it again. So every time you remember something, you may be saving a slightly new copy!",
-   "start": 864.25,
-   "end": 882.673,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Why?",
-     "start": 864.25,
-     "end": 864.85
-    },
-    {
-     "index": 1,
-     "text": "Because a memory isn't a file you open and close.",
-     "start": 865.45,
-     "end": 868.67
-    },
-    {
-     "index": 2,
-     "text": "Experiments in rats suggest that when an old memory is pulled up, it goes soft for a while, and the brain has to save it again.",
-     "start": 869.27,
-     "end": 877.217
-    },
-    {
-     "index": 3,
-     "text": "So every time you remember something, you may be saving a slightly new copy!",
-     "start": 877.817,
-     "end": 882.673
-    }
-   ]
-  },
-  {
-   "index": 57,
-   "chapter": 7,
-   "scene": "S58",
-   "heading": false,
-   "text": "Now, here's one you have definitely felt! You stand up, walk into the kitchen, and stop. Why did you come in here?",
-   "start": 888.073,
-   "end": 896.811,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Now, here's one you have definitely felt!",
-     "start": 888.073,
-     "end": 890.808
-    },
-    {
-     "index": 1,
-     "text": "You stand up, walk into the kitchen, and stop.",
-     "start": 891.408,
-     "end": 894.445
-    },
-    {
-     "index": 2,
-     "text": "Why did you come in here?",
-     "start": 895.045,
-     "end": 896.811
-    }
-   ]
-  },
-  {
-   "index": 58,
-   "chapter": 7,
-   "scene": "S59",
-   "heading": false,
-   "text": "In 2011, the psychologist Gabriel Radvansky tested exactly this! People carried objects through rooms on a computer, and through real ones. And the people who walked through a doorway forgot more than people who walked just as far inside one room!",
-   "start": 898.511,
-   "end": 915.309,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "In 2011, the psychologist Gabriel Radvansky tested exactly this!",
-     "start": 898.511,
-     "end": 902.639
-    },
-    {
-     "index": 1,
-     "text": "People carried objects through rooms on a computer, and through real ones.",
-     "start": 903.239,
-     "end": 907.974
-    },
-    {
-     "index": 2,
-     "text": "And the people who walked through a doorway forgot more than people who walked just as far inside one room!",
-     "start": 908.574,
-     "end": 915.309
-    }
-   ]
-  },
-  {
-   "index": 59,
-   "chapter": 7,
-   "scene": "S60",
-   "heading": false,
-   "text": "His explanation? A doorway is like the end of a chapter. Your brain closes one scene, files it away, and starts a new one! Great for keeping your life in order. Not so great for remembering the spoon.",
-   "start": 917.009,
-   "end": 932.538,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "His explanation?",
-     "start": 917.009,
-     "end": 918.229
-    },
-    {
-     "index": 1,
-     "text": "A doorway is like the end of a chapter.",
-     "start": 918.829,
-     "end": 921.442
-    },
-    {
-     "index": 2,
-     "text": "Your brain closes one scene, files it away, and starts a new one!",
-     "start": 922.042,
-     "end": 926.232
-    },
-    {
-     "index": 3,
-     "text": "Great for keeping your life in order.",
-     "start": 926.832,
-     "end": 929.324
-    },
-    {
-     "index": 4,
-     "text": "Not so great for remembering the spoon.",
-     "start": 929.924,
-     "end": 932.538
-    }
-   ]
-  },
-  {
-   "index": 60,
-   "chapter": 8,
-   "scene": "S61",
-   "heading": false,
-   "text": "So let's put it all together! Plenty of space. A delete button. A clean-up every night. And memories that change when you use them. Why would anyone build a brain like that?",
-   "start": 937.938,
-   "end": 952.62,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So let's put it all together!",
-     "start": 937.938,
-     "end": 939.945
-    },
-    {
-     "index": 1,
-     "text": "Plenty of space.",
-     "start": 940.545,
-     "end": 941.765
-    },
-    {
-     "index": 2,
-     "text": "A delete button.",
-     "start": 942.365,
-     "end": 943.585
-    },
-    {
-     "index": 3,
-     "text": "A clean-up every night.",
-     "start": 944.185,
-     "end": 945.829
-    },
-    {
-     "index": 4,
-     "text": "And memories that change when you use them.",
-     "start": 946.429,
-     "end": 949.285
-    },
-    {
-     "index": 5,
-     "text": "Why would anyone build a brain like that?",
-     "start": 949.885,
-     "end": 952.62
-    }
-   ]
-  },
-  {
-   "index": 61,
-   "chapter": 8,
-   "scene": "S62",
-   "heading": false,
-   "text": "In 2017, two brain scientists, Blake Richards and Paul Frankland, gave a bold answer. The goal of memory isn't to keep a perfect record of the past. It's to help you make good decisions in the future!",
-   "start": 954.32,
-   "end": 968.27,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "In 2017, two brain scientists, Blake Richards and Paul Frankland, gave a bold answer.",
-     "start": 954.32,
-     "end": 959.721
-    },
-    {
-     "index": 1,
-     "text": "The goal of memory isn't to keep a perfect record of the past.",
-     "start": 960.321,
-     "end": 964.329
-    },
-    {
-     "index": 2,
-     "text": "It's to help you make good decisions in the future!",
-     "start": 964.929,
-     "end": 968.27
-    }
-   ]
-  },
-  {
-   "index": 62,
-   "chapter": 8,
-   "scene": "S63",
-   "heading": false,
-   "text": "Imagine you remembered every detail of every dog you've ever met. Now a new dog walks in. Is it safe? A perfect memory gets lost in all those details! A useful memory keeps the pattern. Wagging tail. Relaxed body. Probably fine!",
-   "start": 969.97,
-   "end": 989.564,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Imagine you remembered every detail of every dog you've ever met.",
-     "start": 969.97,
-     "end": 974.159
-    },
-    {
-     "index": 1,
-     "text": "Now a new dog walks in.",
-     "start": 974.759,
-     "end": 976.403
-    },
-    {
-     "index": 2,
-     "text": "Is it safe?",
-     "start": 977.003,
-     "end": 977.92
-    },
-    {
-     "index": 3,
-     "text": "A perfect memory gets lost in all those details!",
-     "start": 978.52,
-     "end": 981.679
-    },
-    {
-     "index": 4,
-     "text": "A useful memory keeps the pattern.",
-     "start": 982.279,
-     "end": 984.589
-    },
-    {
-     "index": 5,
-     "text": "Wagging tail.",
-     "start": 985.189,
-     "end": 986.227
-    },
-    {
-     "index": 6,
-     "text": "Relaxed body.",
-     "start": 986.827,
-     "end": 987.865
-    },
-    {
-     "index": 7,
-     "text": "Probably fine!",
-     "start": 988.465,
-     "end": 989.564
-    }
-   ]
-  },
-  {
-   "index": 63,
-   "chapter": 8,
-   "scene": "S64",
-   "heading": false,
-   "text": "Artificial intelligence has the same problem! A computer that learns its examples by heart gets bad at anything new. So engineers make it forget a little. And your brain may be doing something very similar!",
-   "start": 991.264,
-   "end": 1006.367,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Artificial intelligence has the same problem!",
-     "start": 991.264,
-     "end": 994.241
-    },
-    {
-     "index": 1,
-     "text": "A computer that learns its examples by heart gets bad at anything new.",
-     "start": 994.841,
-     "end": 999.333
-    },
-    {
-     "index": 2,
-     "text": "So engineers make it forget a little.",
-     "start": 999.933,
-     "end": 1002.426
-    },
-    {
-     "index": 3,
-     "text": "And your brain may be doing something very similar!",
-     "start": 1003.026,
-     "end": 1006.367
-    }
-   ]
-  },
-  {
-   "index": 64,
-   "chapter": 8,
-   "scene": "S65",
-   "heading": false,
-   "text": "Another memory scientist, Oliver Hardt, put it even more simply. Without forgetting, we would have no memory at all!",
-   "start": 1008.067,
-   "end": 1016.136,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Another memory scientist, Oliver Hardt, put it even more simply.",
-     "start": 1008.067,
-     "end": 1012.195
-    },
-    {
-     "index": 1,
-     "text": "Without forgetting, we would have no memory at all!",
-     "start": 1012.795,
-     "end": 1016.136
-    }
-   ]
-  },
-  {
-   "index": 65,
-   "chapter": 8,
-   "scene": "S66",
-   "heading": false,
-   "text": "So, that Tuesday? Your brain didn't lose it by accident. It let it go, so you could keep what matters.",
-   "start": 1017.836,
-   "end": 1025.847,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So, that Tuesday?",
-     "start": 1017.836,
-     "end": 1019.117
-    },
-    {
-     "index": 1,
-     "text": "Your brain didn't lose it by accident.",
-     "start": 1019.717,
-     "end": 1022.27
-    },
-    {
-     "index": 2,
-     "text": "It let it go, so you could keep what matters.",
-     "start": 1022.87,
-     "end": 1025.847
-    }
-   ]
-  },
-  {
-   "index": 66,
-   "chapter": 9,
-   "scene": "S67",
-   "heading": false,
-   "text": "So how do you keep the things you really want? Number one: bring them back on purpose! Remember the diary? The memories that survived were the ones he thought about, or talked about, again. So tell the story! Look at the photo. Test yourself before the exam!",
-   "start": 1031.247,
-   "end": 1051.87,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So how do you keep the things you really want?",
-     "start": 1031.247,
-     "end": 1034.285
-    },
-    {
-     "index": 1,
-     "text": "Number one: bring them back on purpose!",
-     "start": 1034.885,
-     "end": 1037.498
-    },
-    {
-     "index": 2,
-     "text": "Remember the diary?",
-     "start": 1038.098,
-     "end": 1039.5
-    },
-    {
-     "index": 3,
-     "text": "The memories that survived were the ones he thought about, or talked about, again.",
-     "start": 1040.1,
-     "end": 1045.32
-    },
-    {
-     "index": 4,
-     "text": "So tell the story!",
-     "start": 1045.92,
-     "end": 1047.261
-    },
-    {
-     "index": 5,
-     "text": "Look at the photo.",
-     "start": 1047.861,
-     "end": 1049.202
-    },
-    {
-     "index": 6,
-     "text": "Test yourself before the exam!",
-     "start": 1049.802,
-     "end": 1051.87
-    }
-   ]
-  },
-  {
-   "index": 67,
-   "chapter": 9,
-   "scene": "S68",
-   "heading": false,
-   "text": "Number two: sleep! That's when your brain turns down the noise, and protects what you learned. And number three: don't trust every little detail. If something really matters, write it down!",
-   "start": 1053.57,
-   "end": 1067.642,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Number two: sleep!",
-     "start": 1053.57,
-     "end": 1054.911
-    },
-    {
-     "index": 1,
-     "text": "That's when your brain turns down the noise, and protects what you learned.",
-     "start": 1055.511,
-     "end": 1060.306
-    },
-    {
-     "index": 2,
-     "text": "And number three: don't trust every little detail.",
-     "start": 1060.906,
-     "end": 1064.186
-    },
-    {
-     "index": 3,
-     "text": "If something really matters, write it down!",
-     "start": 1064.786,
-     "end": 1067.642
-    }
-   ]
-  },
-  {
-   "index": 68,
-   "chapter": 9,
-   "scene": "S69",
-   "heading": false,
-   "text": "Your brain isn't a camera. It's more like a film editor, cutting thousands of hours down to one short film about you! Most of your life ends up on the cutting room floor. And that's exactly what lets you think, learn, and move forward.",
-   "start": 1069.342,
-   "end": 1086.203,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Your brain isn't a camera.",
-     "start": 1069.342,
-     "end": 1071.168
-    },
-    {
-     "index": 1,
-     "text": "It's more like a film editor, cutting thousands of hours down to one short film about you!",
-     "start": 1071.768,
-     "end": 1077.473
-    },
-    {
-     "index": 2,
-     "text": "Most of your life ends up on the cutting room floor.",
-     "start": 1078.073,
-     "end": 1081.474
-    },
-    {
-     "index": 3,
-     "text": "And that's exactly what lets you think, learn, and move forward.",
-     "start": 1082.074,
-     "end": 1086.203
-    }
-   ]
-  },
-  {
-   "index": 69,
-   "chapter": 9,
-   "scene": "S70",
-   "heading": false,
-   "text": "So, what's your earliest memory? And do you think it's real? Tell us in the comments! There are more big questions waiting for you in the other videos on this channel. Subscribe so you don't miss the next one! And keep asking the big questions.",
-   "start": 1087.903,
-   "end": 1106.888,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So, what's your earliest memory?",
-     "start": 1087.903,
-     "end": 1090.092
-    },
-    {
-     "index": 1,
-     "text": "And do you think it's real?",
-     "start": 1090.692,
-     "end": 1092.579
-    },
-    {
-     "index": 2,
-     "text": "Tell us in the comments!",
-     "start": 1093.179,
-     "end": 1094.883
-    },
-    {
-     "index": 3,
-     "text": "There are more big questions waiting for you in the other videos on this channel.",
-     "start": 1095.483,
-     "end": 1100.642
-    },
-    {
-     "index": 4,
-     "text": "Subscribe so you don't miss the next one!",
-     "start": 1101.242,
-     "end": 1103.977
-    },
-    {
-     "index": 5,
-     "text": "And keep asking the big questions.",
-     "start": 1104.577,
-     "end": 1106.888
-    }
-   ]
-  }
- ]
+  "version": 1,
+  "script": "narration/script.md",
+  "mode": "draft",
+  "time_unit": "seconds",
+  "note": "Times are on the final audio timeline (same for every output file).",
+  "duration": 852.15,
+  "sample_rate": 48000,
+  "audio": {
+    "narration": "narration.wav",
+    "subtitles": "subtitles.srt"
+  },
+  "chapters": [
+    {
+      "index": 0,
+      "title": "1. The Lost Tuesday",
+      "start": 0.5,
+      "end": 59.53
+    },
+    {
+      "index": 1,
+      "title": "2. The Great Vanishing",
+      "start": 64.93,
+      "end": 165.92
+    },
+    {
+      "index": 2,
+      "title": "3. The Missing First Chapter",
+      "start": 171.32,
+      "end": 294.85
+    },
+    {
+      "index": 3,
+      "title": "4. The Delete Button",
+      "start": 300.25,
+      "end": 403.68
+    },
+    {
+      "index": 4,
+      "title": "5. Is Your Brain Full?",
+      "start": 409.08,
+      "end": 464.04
+    },
+    {
+      "index": 5,
+      "title": "6. The People Who Can't Forget",
+      "start": 469.44,
+      "end": 587.41
+    },
+    {
+      "index": 6,
+      "title": "7. Memories That Lie",
+      "start": 592.81,
+      "end": 670.46
+    },
+    {
+      "index": 7,
+      "title": "8. The Doorway Effect",
+      "start": 675.86,
+      "end": 708.87
+    },
+    {
+      "index": 8,
+      "title": "9. Forgetting Is the Feature",
+      "start": 714.27,
+      "end": 780.55
+    },
+    {
+      "index": 9,
+      "title": "10. Keep What Matters",
+      "start": 785.95,
+      "end": 838.65
+    }
+  ],
+  "paragraphs": [
+    {
+      "index": 0,
+      "chapter": 0,
+      "scene": "S01",
+      "heading": false,
+      "text": "Quick question! What did you do on a Tuesday, three years ago? Not a birthday. Not a holiday. Just a normal Tuesday.",
+      "start": 0.5,
+      "end": 7.85,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Quick question!",
+          "start": 0.5,
+          "end": 1.11
+        },
+        {
+          "index": 1,
+          "text": "What did you do on a Tuesday, three years ago?",
+          "start": 1.51,
+          "end": 3.42
+        },
+        {
+          "index": 2,
+          "text": "Not a birthday.",
+          "start": 3.82,
+          "end": 4.49
+        },
+        {
+          "index": 3,
+          "text": "Not a holiday.",
+          "start": 4.89,
+          "end": 5.64
+        },
+        {
+          "index": 4,
+          "text": "Just a normal Tuesday.",
+          "start": 6.04,
+          "end": 7.05
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "chapter": 0,
+      "scene": "S02",
+      "heading": false,
+      "text": "Ollie is trying. He's really, really trying! Nothing.",
+      "start": 9.05,
+      "end": 13.06,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Ollie is trying.",
+          "start": 9.05,
+          "end": 9.93
+        },
+        {
+          "index": 1,
+          "text": "He's really, really trying!",
+          "start": 10.33,
+          "end": 11.45
+        },
+        {
+          "index": 2,
+          "text": "Nothing.",
+          "start": 11.85,
+          "end": 12.26
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "chapter": 0,
+      "scene": "S03",
+      "heading": false,
+      "text": "Don't worry, Ollie. Almost nobody can answer that! But here's the strange part. That day really happened. You woke up. You ate. You talked to people. You probably laughed at something! And now, it's just gone.",
+      "start": 14.26,
+      "end": 26.57,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Don't worry, Ollie.",
+          "start": 14.26,
+          "end": 15.05
+        },
+        {
+          "index": 1,
+          "text": "Almost nobody can answer that!",
+          "start": 15.45,
+          "end": 16.76
+        },
+        {
+          "index": 2,
+          "text": "But here's the strange part.",
+          "start": 17.16,
+          "end": 18.23
+        },
+        {
+          "index": 3,
+          "text": "That day really happened.",
+          "start": 18.63,
+          "end": 19.67
+        },
+        {
+          "index": 4,
+          "text": "You woke up.",
+          "start": 20.07,
+          "end": 20.59
+        },
+        {
+          "index": 5,
+          "text": "You ate.",
+          "start": 20.99,
+          "end": 21.44
+        },
+        {
+          "index": 6,
+          "text": "You talked to people.",
+          "start": 21.84,
+          "end": 22.67
+        },
+        {
+          "index": 7,
+          "text": "You probably laughed at something!",
+          "start": 23.07,
+          "end": 24.26
+        },
+        {
+          "index": 8,
+          "text": "And now, it's just gone.",
+          "start": 24.66,
+          "end": 25.77
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "chapter": 0,
+      "scene": "S04",
+      "heading": false,
+      "text": "And it's not just one day. Live to around eighty, and you get almost thirty thousand days! Try to describe them, and only a tiny handful are left in any real detail. The rest have quietly disappeared.",
+      "start": 27.77,
+      "end": 39.35,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And it's not just one day.",
+          "start": 27.77,
+          "end": 28.83
+        },
+        {
+          "index": 1,
+          "text": "Live to around eighty, and you get almost thirty thousand days!",
+          "start": 29.23,
+          "end": 32.12
+        },
+        {
+          "index": 2,
+          "text": "Try to describe them, and only a tiny handful are left in any real detail.",
+          "start": 32.52,
+          "end": 36.46
+        },
+        {
+          "index": 3,
+          "text": "The rest have quietly disappeared.",
+          "start": 36.86,
+          "end": 38.55
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "chapter": 0,
+      "scene": "S05",
+      "heading": false,
+      "text": "Today, you'll meet a man who couldn't forget, a woman who remembers almost every day of her life, and a fruit fly that helps explain why you forget!",
+      "start": 40.55,
+      "end": 48.16,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Today, you'll meet a man who couldn't forget, a woman who remembers almost every day of her life, and a fruit fly that helps explain why you forget!",
+          "start": 40.55,
+          "end": 47.36
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "chapter": 0,
+      "scene": "S06",
+      "heading": false,
+      "text": "Because your brain isn't broken. It does this on purpose! It has something like a delete button, and it presses it every single day. And if that button ever stopped working, your life would probably be a lot worse.",
+      "start": 49.36,
+      "end": 59.53,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Because your brain isn't broken.",
+          "start": 49.36,
+          "end": 50.71
+        },
+        {
+          "index": 1,
+          "text": "It does this on purpose!",
+          "start": 51.11,
+          "end": 52.15
+        },
+        {
+          "index": 2,
+          "text": "It has something like a delete button, and it presses it every single day.",
+          "start": 52.55,
+          "end": 55.68
+        },
+        {
+          "index": 3,
+          "text": "And if that button ever stopped working, your life would probably be a lot worse.",
+          "start": 56.08,
+          "end": 59.53
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "chapter": 1,
+      "scene": "S07",
+      "heading": false,
+      "text": "So first, how fast do we forget? In the 1880s, a German scientist called Hermann Ebbinghaus decided to find out. He used the only test subject he trusted. Himself! Reggie is playing him today.",
+      "start": 64.93,
+      "end": 77.38,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So first, how fast do we forget?",
+          "start": 64.93,
+          "end": 66.57
+        },
+        {
+          "index": 1,
+          "text": "In the 1880s, a German scientist called Hermann Ebbinghaus decided to find out.",
+          "start": 66.97,
+          "end": 71.56
+        },
+        {
+          "index": 2,
+          "text": "He used the only test subject he trusted.",
+          "start": 71.96,
+          "end": 74.07
+        },
+        {
+          "index": 3,
+          "text": "Himself!",
+          "start": 74.47,
+          "end": 74.9
+        },
+        {
+          "index": 4,
+          "text": "Reggie is playing him today.",
+          "start": 75.3,
+          "end": 76.58
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "chapter": 1,
+      "scene": "S08",
+      "heading": false,
+      "text": "Ebbinghaus made up nonsense words, like \"dax\", \"bok\" and \"yat\", so that nothing had any meaning to help him. Then he learned a whole list by heart!",
+      "start": 78.58,
+      "end": 86.94,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Ebbinghaus made up nonsense words, like \"dax\", \"bok\" and \"yat\", so that nothing had any meaning to help him.",
+          "start": 78.58,
+          "end": 84.25
+        },
+        {
+          "index": 1,
+          "text": "Then he learned a whole list by heart!",
+          "start": 84.65,
+          "end": 86.14
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "chapter": 1,
+      "scene": "S09",
+      "heading": false,
+      "text": "Then, he waited. And later, he learned the same list again, and checked how much easier it was the second time.",
+      "start": 88.14,
+      "end": 94.23,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Then, he waited.",
+          "start": 88.14,
+          "end": 88.87
+        },
+        {
+          "index": 1,
+          "text": "And later, he learned the same list again, and checked how much easier it was the second time.",
+          "start": 89.27,
+          "end": 93.43
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "chapter": 1,
+      "scene": "S10",
+      "heading": false,
+      "text": "And look how fast it goes! After just one hour, more than half of his head start was gone. After a day, about two thirds. After a month, only a small slice was left.",
+      "start": 95.43,
+      "end": 105.37,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And look how fast it goes!",
+          "start": 95.43,
+          "end": 96.67
+        },
+        {
+          "index": 1,
+          "text": "After just one hour, more than half of his head start was gone.",
+          "start": 97.07,
+          "end": 100.0
+        },
+        {
+          "index": 2,
+          "text": "After a day, about two thirds.",
+          "start": 100.4,
+          "end": 101.97
+        },
+        {
+          "index": 3,
+          "text": "After a month, only a small slice was left.",
+          "start": 102.37,
+          "end": 104.57
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "chapter": 1,
+      "scene": "S11",
+      "heading": false,
+      "text": "Draw that as a line, and you get one of the most famous shapes in psychology. The forgetting curve! It drops like a cliff, and then it flattens out.",
+      "start": 106.57,
+      "end": 114.2,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Draw that as a line, and you get one of the most famous shapes in psychology.",
+          "start": 106.57,
+          "end": 109.93
+        },
+        {
+          "index": 1,
+          "text": "The forgetting curve!",
+          "start": 110.33,
+          "end": 111.05
+        },
+        {
+          "index": 2,
+          "text": "It drops like a cliff, and then it flattens out.",
+          "start": 111.45,
+          "end": 113.4
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "chapter": 1,
+      "scene": "S12",
+      "heading": false,
+      "text": "Now, here's a myth. You may have heard that you forget half of everything in an hour. That's not what he measured! He measured how much easier it was to learn it again. But the shape is real.",
+      "start": 115.4,
+      "end": 125.38,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now, here's a myth.",
+          "start": 115.4,
+          "end": 116.18
+        },
+        {
+          "index": 1,
+          "text": "You may have heard that you forget half of everything in an hour.",
+          "start": 116.58,
+          "end": 119.0
+        },
+        {
+          "index": 2,
+          "text": "That's not what he measured!",
+          "start": 119.4,
+          "end": 120.44
+        },
+        {
+          "index": 3,
+          "text": "He measured how much easier it was to learn it again.",
+          "start": 120.84,
+          "end": 123.2
+        },
+        {
+          "index": 4,
+          "text": "But the shape is real.",
+          "start": 123.6,
+          "end": 124.58
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "chapter": 1,
+      "scene": "S13",
+      "heading": false,
+      "text": "But that's nonsense words. What about real life? Meet Gert Storms, a psychologist in Belgium. Bo is playing him! For twenty-four years, he wrote down moments from his own life in a diary, and never read it back. Then, he opened it, and tested himself!",
+      "start": 126.58,
+      "end": 140.58,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But that's nonsense words.",
+          "start": 126.58,
+          "end": 127.78
+        },
+        {
+          "index": 1,
+          "text": "What about real life?",
+          "start": 128.18,
+          "end": 129.0
+        },
+        {
+          "index": 2,
+          "text": "Meet Gert Storms, a psychologist in Belgium.",
+          "start": 129.4,
+          "end": 131.61
+        },
+        {
+          "index": 3,
+          "text": "Bo is playing him!",
+          "start": 132.01,
+          "end": 132.74
+        },
+        {
+          "index": 4,
+          "text": "For twenty-four years, he wrote down moments from his own life in a diary, and never read it back.",
+          "start": 133.14,
+          "end": 137.69
+        },
+        {
+          "index": 5,
+          "text": "Then, he opened it, and tested himself!",
+          "start": 138.09,
+          "end": 139.78
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "chapter": 1,
+      "scene": "S14",
+      "heading": false,
+      "text": "And these weren't boring Tuesdays. These were moments he thought were worth writing down!",
+      "start": 141.78,
+      "end": 146.5,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And these weren't boring Tuesdays.",
+          "start": 141.78,
+          "end": 143.25
+        },
+        {
+          "index": 1,
+          "text": "These were moments he thought were worth writing down!",
+          "start": 143.65,
+          "end": 145.7
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "chapter": 1,
+      "scene": "S15",
+      "heading": false,
+      "text": "And still, more than one in three were gone. And when he did remember something, he could almost never say on which date it happened!",
+      "start": 147.7,
+      "end": 154.47,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And still, more than one in three were gone.",
+          "start": 147.7,
+          "end": 149.56
+        },
+        {
+          "index": 1,
+          "text": "And when he did remember something, he could almost never say on which date it happened!",
+          "start": 149.96,
+          "end": 153.67
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "chapter": 1,
+      "scene": "S16",
+      "heading": false,
+      "text": "So which memories survived? Not the most emotional ones. Not the most personal ones. It was the ones he had thought about, or talked about, again! Keep that in mind. It comes back at the end.",
+      "start": 155.67,
+      "end": 165.92,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So which memories survived?",
+          "start": 155.67,
+          "end": 157.04
+        },
+        {
+          "index": 1,
+          "text": "Not the most emotional ones.",
+          "start": 157.44,
+          "end": 158.78
+        },
+        {
+          "index": 2,
+          "text": "Not the most personal ones.",
+          "start": 159.18,
+          "end": 160.45
+        },
+        {
+          "index": 3,
+          "text": "It was the ones he had thought about, or talked about, again!",
+          "start": 160.85,
+          "end": 163.18
+        },
+        {
+          "index": 4,
+          "text": "Keep that in mind.",
+          "start": 163.58,
+          "end": 164.4
+        },
+        {
+          "index": 5,
+          "text": "It comes back at the end.",
+          "start": 164.8,
+          "end": 165.92
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "chapter": 2,
+      "scene": "S17",
+      "heading": false,
+      "text": "Now let's go all the way back! What is your earliest memory? For most adults, it's from around the age of three. Before that? Basically blank. Scientists call this childhood amnesia.",
+      "start": 171.32,
+      "end": 182.08,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now let's go all the way back!",
+          "start": 171.32,
+          "end": 172.47
+        },
+        {
+          "index": 1,
+          "text": "What is your earliest memory?",
+          "start": 172.87,
+          "end": 174.03
+        },
+        {
+          "index": 2,
+          "text": "For most adults, it's from around the age of three.",
+          "start": 174.43,
+          "end": 176.65
+        },
+        {
+          "index": 3,
+          "text": "Before that?",
+          "start": 177.05,
+          "end": 177.56
+        },
+        {
+          "index": 4,
+          "text": "Basically blank.",
+          "start": 177.96,
+          "end": 178.77
+        },
+        {
+          "index": 5,
+          "text": "Scientists call this childhood amnesia.",
+          "start": 179.17,
+          "end": 181.28
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "chapter": 2,
+      "scene": "S18",
+      "heading": false,
+      "text": "But some people say they remember being a baby! In one big survey, more than a third of people said their first memory came from age two, or even younger.",
+      "start": 183.28,
+      "end": 191.71,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But some people say they remember being a baby!",
+          "start": 183.28,
+          "end": 185.23
+        },
+        {
+          "index": 1,
+          "text": "In one big survey, more than a third of people said their first memory came from age two, or even younger.",
+          "start": 185.63,
+          "end": 190.91
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "chapter": 2,
+      "scene": "S19",
+      "heading": false,
+      "text": "The researchers think most of those memories never really happened. And no, these people aren't lying! They really believe them. But the memories were probably built later, from photos, family stories and little fragments, stitched together into something that feels real.",
+      "start": 192.91,
+      "end": 207.22,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "The researchers think most of those memories never really happened.",
+          "start": 192.91,
+          "end": 195.88
+        },
+        {
+          "index": 1,
+          "text": "And no, these people aren't lying!",
+          "start": 196.28,
+          "end": 197.74
+        },
+        {
+          "index": 2,
+          "text": "They really believe them.",
+          "start": 198.14,
+          "end": 199.09
+        },
+        {
+          "index": 3,
+          "text": "But the memories were probably built later, from photos, family stories and little fragments, stitched together into something that feels real.",
+          "start": 199.49,
+          "end": 206.42
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "chapter": 2,
+      "scene": "S20",
+      "heading": false,
+      "text": "So here's the big question. Do babies just not make memories? Or do they make them, and then lose them?",
+      "start": 208.42,
+      "end": 214.32,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So here's the big question.",
+          "start": 208.42,
+          "end": 209.66
+        },
+        {
+          "index": 1,
+          "text": "Do babies just not make memories?",
+          "start": 210.06,
+          "end": 211.55
+        },
+        {
+          "index": 2,
+          "text": "Or do they make them, and then lose them?",
+          "start": 211.95,
+          "end": 213.52
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "chapter": 2,
+      "scene": "S21",
+      "heading": false,
+      "text": "In 2025, a team at Yale did something that sounds almost impossible! They put babies into a brain scanner, while they were awake, and showed them pictures. Faces. Objects. Places.",
+      "start": 215.52,
+      "end": 227.09,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "In 2025, a team at Yale did something that sounds almost impossible!",
+          "start": 215.52,
+          "end": 219.21
+        },
+        {
+          "index": 1,
+          "text": "They put babies into a brain scanner, while they were awake, and showed them pictures.",
+          "start": 219.61,
+          "end": 223.49
+        },
+        {
+          "index": 2,
+          "text": "Faces.",
+          "start": 223.89,
+          "end": 224.39
+        },
+        {
+          "index": 3,
+          "text": "Objects.",
+          "start": 224.79,
+          "end": 225.38
+        },
+        {
+          "index": 4,
+          "text": "Places.",
+          "start": 225.78,
+          "end": 226.29
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "chapter": 2,
+      "scene": "S22",
+      "heading": false,
+      "text": "Later, they showed each picture again, next to a new one. If a baby stares longer at the old one, it probably remembers it! And that happened most when the baby's memory centre had been busy the first time. That part of the brain is called the hippocampus.",
+      "start": 228.29,
+      "end": 241.89,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Later, they showed each picture again, next to a new one.",
+          "start": 228.29,
+          "end": 230.97
+        },
+        {
+          "index": 1,
+          "text": "If a baby stares longer at the old one, it probably remembers it!",
+          "start": 231.37,
+          "end": 234.41
+        },
+        {
+          "index": 2,
+          "text": "And that happened most when the baby's memory centre had been busy the first time.",
+          "start": 234.81,
+          "end": 238.5
+        },
+        {
+          "index": 3,
+          "text": "That part of the brain is called the hippocampus.",
+          "start": 238.9,
+          "end": 241.09
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "chapter": 2,
+      "scene": "S23",
+      "heading": false,
+      "text": "So babies do make memories! And those memories might even still be in there somewhere. The hard part may be getting them back out.",
+      "start": 243.09,
+      "end": 250.17,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So babies do make memories!",
+          "start": 243.09,
+          "end": 244.52
+        },
+        {
+          "index": 1,
+          "text": "And those memories might even still be in there somewhere.",
+          "start": 244.92,
+          "end": 247.23
+        },
+        {
+          "index": 2,
+          "text": "The hard part may be getting them back out.",
+          "start": 247.63,
+          "end": 249.37
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "chapter": 2,
+      "scene": "S24",
+      "heading": false,
+      "text": "There's another clue, from baby mice. They forget much faster than adult mice. And in 2014, scientists in Toronto linked it to something surprising. Brand new brain cells!",
+      "start": 251.37,
+      "end": 262.26,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "There's another clue, from baby mice.",
+          "start": 251.37,
+          "end": 253.13
+        },
+        {
+          "index": 1,
+          "text": "They forget much faster than adult mice.",
+          "start": 253.53,
+          "end": 255.32
+        },
+        {
+          "index": 2,
+          "text": "And in 2014, scientists in Toronto linked it to something surprising.",
+          "start": 255.72,
+          "end": 260.03
+        },
+        {
+          "index": 3,
+          "text": "Brand new brain cells!",
+          "start": 260.43,
+          "end": 261.46
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "chapter": 2,
+      "scene": "S25",
+      "heading": false,
+      "text": "Young brains grow lots of new cells in the memory centre. When the scientists slowed that growth down, baby mice remembered for longer! And when they sped it up in adult mice, by letting them run on a wheel, the adults forgot faster!",
+      "start": 263.46,
+      "end": 275.69,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Young brains grow lots of new cells in the memory centre.",
+          "start": 263.46,
+          "end": 266.17
+        },
+        {
+          "index": 1,
+          "text": "When the scientists slowed that growth down, baby mice remembered for longer!",
+          "start": 266.57,
+          "end": 270.02
+        },
+        {
+          "index": 2,
+          "text": "And when they sped it up in adult mice, by letting them run on a wheel, the adults forgot faster!",
+          "start": 270.42,
+          "end": 274.89
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "chapter": 2,
+      "scene": "S26",
+      "heading": false,
+      "text": "Why? New cells plug themselves into old memories, and that may scramble what was stored there. It's like building new roads so fast, that the old map stops working!",
+      "start": 276.89,
+      "end": 286.32,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Why?",
+          "start": 276.89,
+          "end": 277.26
+        },
+        {
+          "index": 1,
+          "text": "New cells plug themselves into old memories, and that may scramble what was stored there.",
+          "start": 277.66,
+          "end": 281.8
+        },
+        {
+          "index": 2,
+          "text": "It's like building new roads so fast, that the old map stops working!",
+          "start": 282.2,
+          "end": 285.52
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "chapter": 2,
+      "scene": "S27",
+      "heading": false,
+      "text": "One warning, though. This was in mice, and a few of their cousins. Not in people. So for us, it's a strong idea, but not a proven fact.",
+      "start": 287.52,
+      "end": 294.85,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "One warning, though.",
+          "start": 287.52,
+          "end": 288.22
+        },
+        {
+          "index": 1,
+          "text": "This was in mice, and a few of their cousins.",
+          "start": 288.62,
+          "end": 290.58
+        },
+        {
+          "index": 2,
+          "text": "Not in people.",
+          "start": 290.98,
+          "end": 291.68
+        },
+        {
+          "index": 3,
+          "text": "So for us, it's a strong idea, but not a proven fact.",
+          "start": 292.08,
+          "end": 294.85
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "chapter": 3,
+      "scene": "S28",
+      "heading": false,
+      "text": "For a long time, scientists thought memories were like footprints in the sand. Leave them long enough, and they just wear away.",
+      "start": 300.25,
+      "end": 306.93,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "For a long time, scientists thought memories were like footprints in the sand.",
+          "start": 300.25,
+          "end": 303.91
+        },
+        {
+          "index": 1,
+          "text": "Leave them long enough, and they just wear away.",
+          "start": 304.31,
+          "end": 306.13
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "chapter": 3,
+      "scene": "S29",
+      "heading": false,
+      "text": "But then, a very different picture appeared! Forgetting isn't only wear and tear. Part of it is active. Your brain has little machines, whose job is to remove memories!",
+      "start": 308.13,
+      "end": 317.59,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But then, a very different picture appeared!",
+          "start": 308.13,
+          "end": 310.12
+        },
+        {
+          "index": 1,
+          "text": "Forgetting isn't only wear and tear.",
+          "start": 310.52,
+          "end": 312.3
+        },
+        {
+          "index": 2,
+          "text": "Part of it is active.",
+          "start": 312.7,
+          "end": 313.62
+        },
+        {
+          "index": 3,
+          "text": "Your brain has little machines, whose job is to remove memories!",
+          "start": 314.02,
+          "end": 316.79
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "chapter": 3,
+      "scene": "S30",
+      "heading": false,
+      "text": "One of the best clues comes from a fruit fly! You can teach a fly that a certain smell means a tiny electric shock. So it learns to stay away from that smell. And then, over a few hours, it forgets.",
+      "start": 318.79,
+      "end": 329.69,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "One of the best clues comes from a fruit fly!",
+          "start": 318.79,
+          "end": 320.63
+        },
+        {
+          "index": 1,
+          "text": "You can teach a fly that a certain smell means a tiny electric shock.",
+          "start": 321.03,
+          "end": 324.24
+        },
+        {
+          "index": 2,
+          "text": "So it learns to stay away from that smell.",
+          "start": 324.64,
+          "end": 326.48
+        },
+        {
+          "index": 3,
+          "text": "And then, over a few hours, it forgets.",
+          "start": 326.88,
+          "end": 328.89
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "chapter": 3,
+      "scene": "S31",
+      "heading": false,
+      "text": "A team led by Ron Davis found out why. A small group of cells in the fly's brain keeps sending out a chemical called dopamine, that slowly washes the memory away. So they blocked it! And the flies remembered twice as well!",
+      "start": 330.89,
+      "end": 343.49,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "A team led by Ron Davis found out why.",
+          "start": 330.89,
+          "end": 333.09
+        },
+        {
+          "index": 1,
+          "text": "A small group of cells in the fly's brain keeps sending out a chemical called dopamine, that slowly washes the memory away.",
+          "start": 333.49,
+          "end": 339.56
+        },
+        {
+          "index": 2,
+          "text": "So they blocked it!",
+          "start": 339.96,
+          "end": 340.61
+        },
+        {
+          "index": 3,
+          "text": "And the flies remembered twice as well!",
+          "start": 341.01,
+          "end": 342.69
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "chapter": 3,
+      "scene": "S32",
+      "heading": false,
+      "text": "Davis later wrote that forgetting may be the brain's normal setting. So your brain doesn't keep everything, and lose a few things by accident. It deletes by default, and keeps what earns its place!",
+      "start": 344.69,
+      "end": 354.67,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Davis later wrote that forgetting may be the brain's normal setting.",
+          "start": 344.69,
+          "end": 347.55
+        },
+        {
+          "index": 1,
+          "text": "So your brain doesn't keep everything, and lose a few things by accident.",
+          "start": 347.95,
+          "end": 351.07
+        },
+        {
+          "index": 2,
+          "text": "It deletes by default, and keeps what earns its place!",
+          "start": 351.47,
+          "end": 353.87
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "chapter": 3,
+      "scene": "S33",
+      "heading": false,
+      "text": "And one of the busiest times for that clean-up? Tonight!",
+      "start": 355.87,
+      "end": 359.19,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And one of the busiest times for that clean-up?",
+          "start": 355.87,
+          "end": 357.63
+        },
+        {
+          "index": 1,
+          "text": "Tonight!",
+          "start": 358.03,
+          "end": 358.39
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "chapter": 3,
+      "scene": "S34",
+      "heading": false,
+      "text": "Your memories live in the tiny connections between your brain cells. In 2017, scientists measured thousands of these connections in mice. And after a few hours of sleep, they had shrunk! By almost a fifth, on average.",
+      "start": 360.39,
+      "end": 373.4,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Your memories live in the tiny connections between your brain cells.",
+          "start": 360.39,
+          "end": 363.37
+        },
+        {
+          "index": 1,
+          "text": "In 2017, scientists measured thousands of these connections in mice.",
+          "start": 363.77,
+          "end": 368.08
+        },
+        {
+          "index": 2,
+          "text": "And after a few hours of sleep, they had shrunk!",
+          "start": 368.48,
+          "end": 370.67
+        },
+        {
+          "index": 3,
+          "text": "By almost a fifth, on average.",
+          "start": 371.07,
+          "end": 372.6
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "chapter": 3,
+      "scene": "S35",
+      "heading": false,
+      "text": "Here's the idea. During the day, lots of connections get stronger. If that went on forever, your brain would get noisy! So while you sleep, it turns everything down a little. The weak ones fade into the background. And the strong ones still stand out!",
+      "start": 374.6,
+      "end": 388.54,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Here's the idea.",
+          "start": 374.6,
+          "end": 375.28
+        },
+        {
+          "index": 1,
+          "text": "During the day, lots of connections get stronger.",
+          "start": 375.68,
+          "end": 378.07
+        },
+        {
+          "index": 2,
+          "text": "If that went on forever, your brain would get noisy!",
+          "start": 378.47,
+          "end": 380.68
+        },
+        {
+          "index": 3,
+          "text": "So while you sleep, it turns everything down a little.",
+          "start": 381.08,
+          "end": 383.73
+        },
+        {
+          "index": 4,
+          "text": "The weak ones fade into the background.",
+          "start": 384.13,
+          "end": 385.94
+        },
+        {
+          "index": 5,
+          "text": "And the strong ones still stand out!",
+          "start": 386.34,
+          "end": 387.74
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "chapter": 3,
+      "scene": "S36",
+      "heading": false,
+      "text": "But sleep doesn't only delete. It also protects! A hundred years ago, scientists found that people forget less over a night of sleep than over the same hours awake. So every night, your brain does two jobs at once. Delete the noise. Save what matters!",
+      "start": 389.74,
+      "end": 403.68,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But sleep doesn't only delete.",
+          "start": 389.74,
+          "end": 391.15
+        },
+        {
+          "index": 1,
+          "text": "It also protects!",
+          "start": 391.55,
+          "end": 392.43
+        },
+        {
+          "index": 2,
+          "text": "A hundred years ago, scientists found that people forget less over a night of sleep than over the same hours awake.",
+          "start": 392.83,
+          "end": 398.4
+        },
+        {
+          "index": 3,
+          "text": "So every night, your brain does two jobs at once.",
+          "start": 398.8,
+          "end": 401.22
+        },
+        {
+          "index": 4,
+          "text": "Delete the noise.",
+          "start": 401.62,
+          "end": 402.44
+        },
+        {
+          "index": 5,
+          "text": "Save what matters!",
+          "start": 402.84,
+          "end": 403.68
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "chapter": 4,
+      "scene": "S37",
+      "heading": false,
+      "text": "So maybe the brain deletes things because it runs out of space? It's a nice idea! It's almost certainly wrong.",
+      "start": 409.08,
+      "end": 415.64,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So maybe the brain deletes things because it runs out of space?",
+          "start": 409.08,
+          "end": 411.91
+        },
+        {
+          "index": 1,
+          "text": "It's a nice idea!",
+          "start": 412.31,
+          "end": 413.19
+        },
+        {
+          "index": 2,
+          "text": "It's almost certainly wrong.",
+          "start": 413.59,
+          "end": 414.84
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "chapter": 4,
+      "scene": "S38",
+      "heading": false,
+      "text": "In 2015, scientists looked very closely at a tiny piece of rat brain. And the connections in it came in many more sizes than anyone expected! More sizes means more information in every single one.",
+      "start": 416.84,
+      "end": 428.9,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "In 2015, scientists looked very closely at a tiny piece of rat brain.",
+          "start": 416.84,
+          "end": 421.23
+        },
+        {
+          "index": 1,
+          "text": "And the connections in it came in many more sizes than anyone expected!",
+          "start": 421.63,
+          "end": 424.8
+        },
+        {
+          "index": 2,
+          "text": "More sizes means more information in every single one.",
+          "start": 425.2,
+          "end": 428.1
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "chapter": 4,
+      "scene": "S39",
+      "heading": false,
+      "text": "So how much could a whole human brain hold? Their rough guess was about as much as the entire World Wide Web, at the time! It's only an estimate, from a tiny piece of rat brain. But it's a lot of space!",
+      "start": 430.1,
+      "end": 441.16,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So how much could a whole human brain hold?",
+          "start": 430.1,
+          "end": 432.0
+        },
+        {
+          "index": 1,
+          "text": "Their rough guess was about as much as the entire World Wide Web, at the time!",
+          "start": 432.4,
+          "end": 436.07
+        },
+        {
+          "index": 2,
+          "text": "It's only an estimate, from a tiny piece of rat brain.",
+          "start": 436.47,
+          "end": 438.92
+        },
+        {
+          "index": 3,
+          "text": "But it's a lot of space!",
+          "start": 439.32,
+          "end": 440.36
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "chapter": 4,
+      "scene": "S40",
+      "heading": false,
+      "text": "And you can test it! Researchers at MIT showed people almost three thousand pictures, for just three seconds each. Then came the hard part. Was the cup full, or half full? And almost nine times out of ten, people got it right!",
+      "start": 442.36,
+      "end": 455.81,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And you can test it!",
+          "start": 442.36,
+          "end": 443.07
+        },
+        {
+          "index": 1,
+          "text": "Researchers at MIT showed people almost three thousand pictures, for just three seconds each.",
+          "start": 443.47,
+          "end": 448.94
+        },
+        {
+          "index": 2,
+          "text": "Then came the hard part.",
+          "start": 449.34,
+          "end": 450.4
+        },
+        {
+          "index": 3,
+          "text": "Was the cup full, or half full?",
+          "start": 450.8,
+          "end": 452.17
+        },
+        {
+          "index": 4,
+          "text": "And almost nine times out of ten, people got it right!",
+          "start": 452.57,
+          "end": 455.01
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "chapter": 4,
+      "scene": "S41",
+      "heading": false,
+      "text": "So space isn't why your brain deletes your Tuesdays. To find the real reason, let's meet some people whose memory works very, very differently!",
+      "start": 457.01,
+      "end": 464.04,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So space isn't why your brain deletes your Tuesdays.",
+          "start": 457.01,
+          "end": 459.6
+        },
+        {
+          "index": 1,
+          "text": "To find the real reason, let's meet some people whose memory works very, very differently!",
+          "start": 460.0,
+          "end": 464.04
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "chapter": 5,
+      "scene": "S42",
+      "heading": false,
+      "text": "In the 1920s, the Russian psychologist Alexander Luria met a man he later called S. Bo is playing him! S could hear a long list of words once, and repeat it perfectly. Even fifteen years later!",
+      "start": 469.44,
+      "end": 481.04,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "In the 1920s, the Russian psychologist Alexander Luria met a man he later called S. Bo is playing him!",
+          "start": 469.44,
+          "end": 475.27
+        },
+        {
+          "index": 1,
+          "text": "S could hear a long list of words once, and repeat it perfectly.",
+          "start": 475.67,
+          "end": 478.69
+        },
+        {
+          "index": 2,
+          "text": "Even fifteen years later!",
+          "start": 479.09,
+          "end": 480.24
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "chapter": 5,
+      "scene": "S43",
+      "heading": false,
+      "text": "But there was a catch. Every word came with a picture. A colour. A feeling! And all those pictures crowded together in his head, until even a simple sentence was hard to follow.",
+      "start": 482.24,
+      "end": 492.6,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But there was a catch.",
+          "start": 482.24,
+          "end": 483.08
+        },
+        {
+          "index": 1,
+          "text": "Every word came with a picture.",
+          "start": 483.48,
+          "end": 484.88
+        },
+        {
+          "index": 2,
+          "text": "A colour.",
+          "start": 485.28,
+          "end": 485.77
+        },
+        {
+          "index": 3,
+          "text": "A feeling!",
+          "start": 486.17,
+          "end": 486.69
+        },
+        {
+          "index": 4,
+          "text": "And all those pictures crowded together in his head, until even a simple sentence was hard to follow.",
+          "start": 487.09,
+          "end": 491.8
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "chapter": 5,
+      "scene": "S44",
+      "heading": false,
+      "text": "Now jump to the year 2000. A woman known as A.J. wrote to a scientist in California. Kiki is playing her! She said she remembered nearly every day of her life. And the memories never stopped. She couldn't turn them off!",
+      "start": 493.8,
+      "end": 506.64,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now jump to the year 2000.",
+          "start": 493.8,
+          "end": 495.2
+        },
+        {
+          "index": 1,
+          "text": "A woman known as A.J. wrote to a scientist in California.",
+          "start": 495.6,
+          "end": 498.78
+        },
+        {
+          "index": 2,
+          "text": "Kiki is playing her!",
+          "start": 499.18,
+          "end": 500.03
+        },
+        {
+          "index": 3,
+          "text": "She said she remembered nearly every day of her life.",
+          "start": 500.43,
+          "end": 502.78
+        },
+        {
+          "index": 4,
+          "text": "And the memories never stopped.",
+          "start": 503.18,
+          "end": 504.45
+        },
+        {
+          "index": 5,
+          "text": "She couldn't turn them off!",
+          "start": 504.85,
+          "end": 505.84
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "chapter": 5,
+      "scene": "S45",
+      "heading": false,
+      "text": "Give her a date, and she could tell you what day of the week it was, what she did, and even what was in the news! And since then, researchers have found more people like her.",
+      "start": 507.84,
+      "end": 516.28,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Give her a date, and she could tell you what day of the week it was, what she did, and even what was in the news!",
+          "start": 507.84,
+          "end": 512.43
+        },
+        {
+          "index": 1,
+          "text": "And since then, researchers have found more people like her.",
+          "start": 512.83,
+          "end": 515.48
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "chapter": 5,
+      "scene": "S46",
+      "heading": false,
+      "text": "Sounds like a superpower! But here's the twist. When scientists gave people like her ordinary memory tests, like learning a list of words, most of them did no better than anyone else! Their gift only works for their own lives.",
+      "start": 517.48,
+      "end": 529.5,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Sounds like a superpower!",
+          "start": 517.48,
+          "end": 518.58
+        },
+        {
+          "index": 1,
+          "text": "But here's the twist.",
+          "start": 518.98,
+          "end": 519.84
+        },
+        {
+          "index": 2,
+          "text": "When scientists gave people like her ordinary memory tests, like learning a list of words, most of them did no better than anyone else!",
+          "start": 520.24,
+          "end": 526.37
+        },
+        {
+          "index": 3,
+          "text": "Their gift only works for their own lives.",
+          "start": 526.77,
+          "end": 528.7
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "chapter": 5,
+      "scene": "S47",
+      "heading": false,
+      "text": "And when researchers tried to trick them with fake memories, they fell for it too! About as often as everyone else. So even the best memories in the world aren't replayed. They're rebuilt!",
+      "start": 530.7,
+      "end": 540.72,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And when researchers tried to trick them with fake memories, they fell for it too!",
+          "start": 530.7,
+          "end": 534.11
+        },
+        {
+          "index": 1,
+          "text": "About as often as everyone else.",
+          "start": 534.51,
+          "end": 536.08
+        },
+        {
+          "index": 2,
+          "text": "So even the best memories in the world aren't replayed.",
+          "start": 536.48,
+          "end": 539.06
+        },
+        {
+          "index": 3,
+          "text": "They're rebuilt!",
+          "start": 539.46,
+          "end": 539.92
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "chapter": 5,
+      "scene": "S48",
+      "heading": false,
+      "text": "Now, the exact opposite. In 1953, a young man called Henry Molaison had a brain operation, to stop his dangerous seizures. Reggie is playing him. The surgeon removed most of his memory centre, on both sides of his brain.",
+      "start": 541.92,
+      "end": 555.71,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now, the exact opposite.",
+          "start": 541.92,
+          "end": 543.25
+        },
+        {
+          "index": 1,
+          "text": "In 1953, a young man called Henry Molaison had a brain operation, to stop his dangerous seizures.",
+          "start": 543.65,
+          "end": 549.49
+        },
+        {
+          "index": 2,
+          "text": "Reggie is playing him.",
+          "start": 549.89,
+          "end": 550.82
+        },
+        {
+          "index": 3,
+          "text": "The surgeon removed most of his memory centre, on both sides of his brain.",
+          "start": 551.22,
+          "end": 554.91
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "chapter": 5,
+      "scene": "S49",
+      "heading": false,
+      "text": "And after that, Henry couldn't make new memories of his life. For more than fifty years, he lived in the present. Every single day started from zero.",
+      "start": 556.91,
+      "end": 564.94,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And after that, Henry couldn't make new memories of his life.",
+          "start": 556.91,
+          "end": 559.52
+        },
+        {
+          "index": 1,
+          "text": "For more than fifty years, he lived in the present.",
+          "start": 559.92,
+          "end": 562.0
+        },
+        {
+          "index": 2,
+          "text": "Every single day started from zero.",
+          "start": 562.4,
+          "end": 564.14
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "chapter": 5,
+      "scene": "S50",
+      "heading": false,
+      "text": "And yet! Researchers asked him to trace a star, while only looking at it in a mirror. That's really hard! But day after day, he got better at it. And every single day, he was sure he had never done it before!",
+      "start": 566.14,
+      "end": 577.76,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And yet!",
+          "start": 566.14,
+          "end": 566.52
+        },
+        {
+          "index": 1,
+          "text": "Researchers asked him to trace a star, while only looking at it in a mirror.",
+          "start": 566.92,
+          "end": 570.69
+        },
+        {
+          "index": 2,
+          "text": "That's really hard!",
+          "start": 571.09,
+          "end": 571.87
+        },
+        {
+          "index": 3,
+          "text": "But day after day, he got better at it.",
+          "start": 572.27,
+          "end": 573.86
+        },
+        {
+          "index": 4,
+          "text": "And every single day, he was sure he had never done it before!",
+          "start": 574.26,
+          "end": 576.96
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "chapter": 5,
+      "scene": "S51",
+      "heading": false,
+      "text": "So memory isn't just one thing! Your brain has one system for things that happened, one for facts, and one for skills. What you keep depends on which system saved it.",
+      "start": 578.96,
+      "end": 587.41,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So memory isn't just one thing!",
+          "start": 578.96,
+          "end": 580.41
+        },
+        {
+          "index": 1,
+          "text": "Your brain has one system for things that happened, one for facts, and one for skills.",
+          "start": 580.81,
+          "end": 585.05
+        },
+        {
+          "index": 2,
+          "text": "What you keep depends on which system saved it.",
+          "start": 585.45,
+          "end": 587.41
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "chapter": 6,
+      "scene": "S52",
+      "heading": false,
+      "text": "So far, we've talked about memories that disappear. But the ones you still have aren't safe either!",
+      "start": 592.81,
+      "end": 598.28,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So far, we've talked about memories that disappear.",
+          "start": 592.81,
+          "end": 595.28
+        },
+        {
+          "index": 1,
+          "text": "But the ones you still have aren't safe either!",
+          "start": 595.68,
+          "end": 597.48
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "chapter": 6,
+      "scene": "S53",
+      "heading": false,
+      "text": "In 1974, the psychologists Elizabeth Loftus and John Palmer, played by Tess and Stella, showed people short films of car crashes. Then they asked one simple question. How fast were the cars going when they hit each other?",
+      "start": 599.48,
+      "end": 612.9,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "In 1974, the psychologists Elizabeth Loftus and John Palmer, played by Tess and Stella, showed people short films of car crashes.",
+          "start": 599.48,
+          "end": 607.49
+        },
+        {
+          "index": 1,
+          "text": "Then they asked one simple question.",
+          "start": 607.89,
+          "end": 609.6
+        },
+        {
+          "index": 2,
+          "text": "How fast were the cars going when they hit each other?",
+          "start": 610.0,
+          "end": 612.1
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "chapter": 6,
+      "scene": "S54",
+      "heading": false,
+      "text": "But for some people, they changed one word. Not \"hit\". \"Smashed\"! And suddenly, those people remembered the cars going faster! Same film. One word.",
+      "start": 614.1,
+      "end": 623.61,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But for some people, they changed one word.",
+          "start": 614.1,
+          "end": 616.06
+        },
+        {
+          "index": 1,
+          "text": "Not \"hit\".",
+          "start": 616.46,
+          "end": 616.95
+        },
+        {
+          "index": 2,
+          "text": "\"Smashed\"!",
+          "start": 617.35,
+          "end": 617.84
+        },
+        {
+          "index": 3,
+          "text": "And suddenly, those people remembered the cars going faster!",
+          "start": 618.24,
+          "end": 620.89
+        },
+        {
+          "index": 4,
+          "text": "Same film.",
+          "start": 621.29,
+          "end": 621.88
+        },
+        {
+          "index": 5,
+          "text": "One word.",
+          "start": 622.28,
+          "end": 622.81
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "chapter": 6,
+      "scene": "S55",
+      "heading": false,
+      "text": "A week later, they asked another question. Did you see any broken glass? There was no broken glass! But people who had heard \"smashed\" were more than twice as likely to say yes. One word had put glass into their memory!",
+      "start": 624.81,
+      "end": 637.21,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "A week later, they asked another question.",
+          "start": 624.81,
+          "end": 626.87
+        },
+        {
+          "index": 1,
+          "text": "Did you see any broken glass?",
+          "start": 627.27,
+          "end": 628.53
+        },
+        {
+          "index": 2,
+          "text": "There was no broken glass!",
+          "start": 628.93,
+          "end": 630.1
+        },
+        {
+          "index": 3,
+          "text": "But people who had heard \"smashed\" were more than twice as likely to say yes.",
+          "start": 630.5,
+          "end": 634.2
+        },
+        {
+          "index": 4,
+          "text": "One word had put glass into their memory!",
+          "start": 634.6,
+          "end": 636.41
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "chapter": 6,
+      "scene": "S56",
+      "heading": false,
+      "text": "So can you plant a whole fake memory? A famous 1995 study said that about a quarter of people came to remember being lost in a shopping mall as a child. But newer research says that a full fake memory is much harder to create than the headlines said. Small details, though? They bend easily!",
+      "start": 638.41,
+      "end": 655.39,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So can you plant a whole fake memory?",
+          "start": 638.41,
+          "end": 639.97
+        },
+        {
+          "index": 1,
+          "text": "A famous 1995 study said that about a quarter of people came to remember being lost in a shopping mall as a child.",
+          "start": 640.37,
+          "end": 646.95
+        },
+        {
+          "index": 2,
+          "text": "But newer research says that a full fake memory is much harder to create than the headlines said.",
+          "start": 647.35,
+          "end": 651.95
+        },
+        {
+          "index": 3,
+          "text": "Small details, though?",
+          "start": 652.35,
+          "end": 653.42
+        },
+        {
+          "index": 4,
+          "text": "They bend easily!",
+          "start": 653.82,
+          "end": 654.59
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "chapter": 6,
+      "scene": "S57",
+      "heading": false,
+      "text": "Why? Because a memory isn't a file you open and close. Experiments in rats suggest that when an old memory is pulled up, it goes soft for a while, and the brain has to save it again. So every time you remember something, you may be saving a slightly new copy!",
+      "start": 656.59,
+      "end": 670.46,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Why?",
+          "start": 656.59,
+          "end": 656.96
+        },
+        {
+          "index": 1,
+          "text": "Because a memory isn't a file you open and close.",
+          "start": 657.36,
+          "end": 659.83
+        },
+        {
+          "index": 2,
+          "text": "Experiments in rats suggest that when an old memory is pulled up, it goes soft for a while, and the brain has to save it again.",
+          "start": 660.23,
+          "end": 666.64
+        },
+        {
+          "index": 3,
+          "text": "So every time you remember something, you may be saving a slightly new copy!",
+          "start": 667.04,
+          "end": 670.46
+        }
+      ]
+    },
+    {
+      "index": 57,
+      "chapter": 7,
+      "scene": "S58",
+      "heading": false,
+      "text": "Now, here's one you have definitely felt! You stand up, walk into the kitchen, and stop. Why did you come in here?",
+      "start": 675.86,
+      "end": 682.07,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now, here's one you have definitely felt!",
+          "start": 675.86,
+          "end": 677.39
+        },
+        {
+          "index": 1,
+          "text": "You stand up, walk into the kitchen, and stop.",
+          "start": 677.79,
+          "end": 679.95
+        },
+        {
+          "index": 2,
+          "text": "Why did you come in here?",
+          "start": 680.35,
+          "end": 681.27
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "chapter": 7,
+      "scene": "S59",
+      "heading": false,
+      "text": "In 2011, the psychologist Gabriel Radvansky tested exactly this! People carried objects through rooms on a computer, and through real ones. And the people who walked through a doorway forgot more than people who walked just as far inside one room!",
+      "start": 683.27,
+      "end": 696.81,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "In 2011, the psychologist Gabriel Radvansky tested exactly this!",
+          "start": 683.27,
+          "end": 687.47
+        },
+        {
+          "index": 1,
+          "text": "People carried objects through rooms on a computer, and through real ones.",
+          "start": 687.87,
+          "end": 691.26
+        },
+        {
+          "index": 2,
+          "text": "And the people who walked through a doorway forgot more than people who walked just as far inside one room!",
+          "start": 691.66,
+          "end": 696.01
+        }
+      ]
+    },
+    {
+      "index": 59,
+      "chapter": 7,
+      "scene": "S60",
+      "heading": false,
+      "text": "His explanation? A doorway is like the end of a chapter. Your brain closes one scene, files it away, and starts a new one! Great for keeping your life in order. Not so great for remembering the spoon.",
+      "start": 698.01,
+      "end": 708.87,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "His explanation?",
+          "start": 698.01,
+          "end": 698.84
+        },
+        {
+          "index": 1,
+          "text": "A doorway is like the end of a chapter.",
+          "start": 699.24,
+          "end": 701.11
+        },
+        {
+          "index": 2,
+          "text": "Your brain closes one scene, files it away, and starts a new one!",
+          "start": 701.51,
+          "end": 704.71
+        },
+        {
+          "index": 3,
+          "text": "Great for keeping your life in order.",
+          "start": 705.11,
+          "end": 706.65
+        },
+        {
+          "index": 4,
+          "text": "Not so great for remembering the spoon.",
+          "start": 707.05,
+          "end": 708.87
+        }
+      ]
+    },
+    {
+      "index": 60,
+      "chapter": 8,
+      "scene": "S61",
+      "heading": false,
+      "text": "So let's put it all together! Plenty of space. A delete button. A clean-up every night. And memories that change when you use them. Why would anyone build a brain like that?",
+      "start": 714.27,
+      "end": 724.04,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So let's put it all together!",
+          "start": 714.27,
+          "end": 715.47
+        },
+        {
+          "index": 1,
+          "text": "Plenty of space.",
+          "start": 715.87,
+          "end": 716.7
+        },
+        {
+          "index": 2,
+          "text": "A delete button.",
+          "start": 717.1,
+          "end": 717.91
+        },
+        {
+          "index": 3,
+          "text": "A clean-up every night.",
+          "start": 718.31,
+          "end": 719.28
+        },
+        {
+          "index": 4,
+          "text": "And memories that change when you use them.",
+          "start": 719.68,
+          "end": 721.37
+        },
+        {
+          "index": 5,
+          "text": "Why would anyone build a brain like that?",
+          "start": 721.77,
+          "end": 723.24
+        }
+      ]
+    },
+    {
+      "index": 61,
+      "chapter": 8,
+      "scene": "S62",
+      "heading": false,
+      "text": "In 2017, two brain scientists, Blake Richards and Paul Frankland, gave a bold answer. The goal of memory isn't to keep a perfect record of the past. It's to help you make good decisions in the future!",
+      "start": 725.24,
+      "end": 737.26,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "In 2017, two brain scientists, Blake Richards and Paul Frankland, gave a bold answer.",
+          "start": 725.24,
+          "end": 730.82
+        },
+        {
+          "index": 1,
+          "text": "The goal of memory isn't to keep a perfect record of the past.",
+          "start": 731.22,
+          "end": 734.13
+        },
+        {
+          "index": 2,
+          "text": "It's to help you make good decisions in the future!",
+          "start": 734.53,
+          "end": 736.46
+        }
+      ]
+    },
+    {
+      "index": 62,
+      "chapter": 8,
+      "scene": "S63",
+      "heading": false,
+      "text": "Imagine you remembered every detail of every dog you've ever met. Now a new dog walks in. Is it safe? A perfect memory gets lost in all those details! A useful memory keeps the pattern. Wagging tail. Relaxed body. Probably fine!",
+      "start": 738.46,
+      "end": 753.54,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Imagine you remembered every detail of every dog you've ever met.",
+          "start": 738.46,
+          "end": 741.81
+        },
+        {
+          "index": 1,
+          "text": "Now a new dog walks in.",
+          "start": 742.21,
+          "end": 743.31
+        },
+        {
+          "index": 2,
+          "text": "Is it safe?",
+          "start": 743.71,
+          "end": 744.3
+        },
+        {
+          "index": 3,
+          "text": "A perfect memory gets lost in all those details!",
+          "start": 744.7,
+          "end": 747.23
+        },
+        {
+          "index": 4,
+          "text": "A useful memory keeps the pattern.",
+          "start": 747.63,
+          "end": 749.31
+        },
+        {
+          "index": 5,
+          "text": "Wagging tail.",
+          "start": 749.71,
+          "end": 750.45
+        },
+        {
+          "index": 6,
+          "text": "Relaxed body.",
+          "start": 750.85,
+          "end": 751.63
+        },
+        {
+          "index": 7,
+          "text": "Probably fine!",
+          "start": 752.03,
+          "end": 752.74
+        }
+      ]
+    },
+    {
+      "index": 63,
+      "chapter": 8,
+      "scene": "S64",
+      "heading": false,
+      "text": "Artificial intelligence has the same problem! A computer that learns its examples by heart gets bad at anything new. So engineers make it forget a little. And your brain may be doing something very similar!",
+      "start": 754.74,
+      "end": 766.09,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Artificial intelligence has the same problem!",
+          "start": 754.74,
+          "end": 756.76
+        },
+        {
+          "index": 1,
+          "text": "A computer that learns its examples by heart gets bad at anything new.",
+          "start": 757.16,
+          "end": 760.76
+        },
+        {
+          "index": 2,
+          "text": "So engineers make it forget a little.",
+          "start": 761.16,
+          "end": 762.88
+        },
+        {
+          "index": 3,
+          "text": "And your brain may be doing something very similar!",
+          "start": 763.28,
+          "end": 765.29
+        }
+      ]
+    },
+    {
+      "index": 64,
+      "chapter": 8,
+      "scene": "S65",
+      "heading": false,
+      "text": "Another memory scientist, Oliver Hardt, put it even more simply. Without forgetting, we would have no memory at all!",
+      "start": 767.29,
+      "end": 773.82,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Another memory scientist, Oliver Hardt, put it even more simply.",
+          "start": 767.29,
+          "end": 770.54
+        },
+        {
+          "index": 1,
+          "text": "Without forgetting, we would have no memory at all!",
+          "start": 770.94,
+          "end": 773.02
+        }
+      ]
+    },
+    {
+      "index": 65,
+      "chapter": 8,
+      "scene": "S66",
+      "heading": false,
+      "text": "So, that Tuesday? Your brain didn't lose it by accident. It let it go, so you could keep what matters.",
+      "start": 775.02,
+      "end": 780.55,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So, that Tuesday?",
+          "start": 775.02,
+          "end": 776.09
+        },
+        {
+          "index": 1,
+          "text": "Your brain didn't lose it by accident.",
+          "start": 776.49,
+          "end": 778.11
+        },
+        {
+          "index": 2,
+          "text": "It let it go, so you could keep what matters.",
+          "start": 778.51,
+          "end": 780.55
+        }
+      ]
+    },
+    {
+      "index": 66,
+      "chapter": 9,
+      "scene": "S67",
+      "heading": false,
+      "text": "So how do you keep the things you really want? Number one: bring them back on purpose! Remember the diary? The memories that survived were the ones he thought about, or talked about, again. So tell the story! Look at the photo. Test yourself before the exam!",
+      "start": 785.95,
+      "end": 800.31,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So how do you keep the things you really want?",
+          "start": 785.95,
+          "end": 787.66
+        },
+        {
+          "index": 1,
+          "text": "Number one: bring them back on purpose!",
+          "start": 788.06,
+          "end": 789.95
+        },
+        {
+          "index": 2,
+          "text": "Remember the diary?",
+          "start": 790.35,
+          "end": 791.17
+        },
+        {
+          "index": 3,
+          "text": "The memories that survived were the ones he thought about, or talked about, again.",
+          "start": 791.57,
+          "end": 795.16
+        },
+        {
+          "index": 4,
+          "text": "So tell the story!",
+          "start": 795.56,
+          "end": 796.45
+        },
+        {
+          "index": 5,
+          "text": "Look at the photo.",
+          "start": 796.85,
+          "end": 797.6
+        },
+        {
+          "index": 6,
+          "text": "Test yourself before the exam!",
+          "start": 798.0,
+          "end": 799.51
+        }
+      ]
+    },
+    {
+      "index": 67,
+      "chapter": 9,
+      "scene": "S68",
+      "heading": false,
+      "text": "Number two: sleep! That's when your brain turns down the noise, and protects what you learned. And number three: don't trust every little detail. If something really matters, write it down!",
+      "start": 801.51,
+      "end": 811.75,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Number two: sleep!",
+          "start": 801.51,
+          "end": 802.7
+        },
+        {
+          "index": 1,
+          "text": "That's when your brain turns down the noise, and protects what you learned.",
+          "start": 803.1,
+          "end": 806.12
+        },
+        {
+          "index": 2,
+          "text": "And number three: don't trust every little detail.",
+          "start": 806.52,
+          "end": 808.82
+        },
+        {
+          "index": 3,
+          "text": "If something really matters, write it down!",
+          "start": 809.22,
+          "end": 810.95
+        }
+      ]
+    },
+    {
+      "index": 68,
+      "chapter": 9,
+      "scene": "S69",
+      "heading": false,
+      "text": "Your brain isn't a camera. It's more like a film editor, cutting thousands of hours down to one short film about you! Most of your life ends up on the cutting room floor. And that's exactly what lets you think, learn, and move forward.",
+      "start": 812.95,
+      "end": 825.21,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Your brain isn't a camera.",
+          "start": 812.95,
+          "end": 814.14
+        },
+        {
+          "index": 1,
+          "text": "It's more like a film editor, cutting thousands of hours down to one short film about you!",
+          "start": 814.54,
+          "end": 818.64
+        },
+        {
+          "index": 2,
+          "text": "Most of your life ends up on the cutting room floor.",
+          "start": 819.04,
+          "end": 821.11
+        },
+        {
+          "index": 3,
+          "text": "And that's exactly what lets you think, learn, and move forward.",
+          "start": 821.51,
+          "end": 824.41
+        }
+      ]
+    },
+    {
+      "index": 69,
+      "chapter": 9,
+      "scene": "S70",
+      "heading": false,
+      "text": "So, what's your earliest memory? And do you think it's real? Tell us in the comments! There are more big questions waiting for you in the other videos on this channel. Subscribe so you don't miss the next one! And keep asking the big questions.",
+      "start": 826.41,
+      "end": 838.65,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So, what's your earliest memory?",
+          "start": 826.41,
+          "end": 827.91
+        },
+        {
+          "index": 1,
+          "text": "And do you think it's real?",
+          "start": 828.31,
+          "end": 829.27
+        },
+        {
+          "index": 2,
+          "text": "Tell us in the comments!",
+          "start": 829.67,
+          "end": 830.65
+        },
+        {
+          "index": 3,
+          "text": "There are more big questions waiting for you in the other videos on this channel.",
+          "start": 831.05,
+          "end": 834.48
+        },
+        {
+          "index": 4,
+          "text": "Subscribe so you don't miss the next one!",
+          "start": 834.88,
+          "end": 836.65
+        },
+        {
+          "index": 5,
+          "text": "And keep asking the big questions.",
+          "start": 837.05,
+          "end": 838.65
+        }
+      ]
+    }
+  ]
 }

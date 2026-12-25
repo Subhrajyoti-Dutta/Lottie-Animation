@@ -32,17 +32,16 @@ Then the twist: you don't need an all-nighter. Six hours a night for two weeks c
 Please don't try this. Ollie is fictional, and this video is for curiosity, not medical advice. If you have trouble sleeping, talk to a doctor.
 
 Chapters
-0:00 Hook
-1:05 Meet the Volunteer
-2:43 Drunk Without a Drink
-4:08 Your Brain Naps Without You
-6:38 The Alarm Without Brakes
-9:55 The Walls Start Breathing
-11:17 The Boy Who Stayed Awake
-13:28 Can No Sleep Kill You?
-16:07 The Slow Version
-18:09 Sleep Is Maintenance
-19:04 Outro
+0:00 Eleven Days Awake
+0:52 Meet the Volunteer
+2:07 Drunk Without a Drink
+3:04 Your Brain Naps Without You
+4:49 The Alarm Without Brakes
+7:00 The Walls Start Breathing
+7:56 The Boy Who Stayed Awake
+9:23 Can No Sleep Kill You?
+11:03 The Slow Version
+12:25 Sleep Is Maintenance
 
 The Awake Clock hours are a teaching device: real people differ. The driving distance is our own estimate.
 

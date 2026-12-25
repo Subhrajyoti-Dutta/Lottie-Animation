@@ -60,7 +60,7 @@ def place(name, *items, **k):
 def small(s, x, y, at=0, size=42, color='paper', **k): return tx(s, x, y, size, color, at=at, **k)
 def head(s, at=0, color='lemon', size=64, y=120, **k):
     """Heading, kept clear of the chapter label on the left and the Awake Clock on the right."""
-    return tx(s, k.pop('x', 960), y, min(size, int(905 / (0.53 * max(map(len, s.split('\n')))))), color, at=at, **k)
+    return tx(s, k.pop('x', 960), y, min(size, int(885 / (0.53 * max(map(len, s.split('\n')))))), color, at=at, **k)
 def ramp(p, q, v0=0, v1=1): return [[p, v0], [q, v1]]
 def awake(v, **k): return X('awake', k.pop('x', 1640), k.pop('y', 180), v=v, ident='awake', **k)
 def ollie(x, expr, **k): return ch('ollie', x, k.pop('y', G), k.pop('h', 320), expr, **k)
@@ -104,7 +104,7 @@ scene('S04', [
     X('rat', 960, 705, s=210, walk=[[a('kept rats', -0.7), 1], [a("the rats didn't", 0.4), 1], [a("the rats didn't", 1.0), 0]], dim=ramp(a("the rats didn't"), a("the rats didn't", 1.4)), at=a('kept rats', -0.7), until=RL),
     head("The Rats Didn't", a("the rats didn't"), 'flamingo', until=RL),
     X('brain', 960, 500, s=560, thal=ramp(a('slowly lose'), a('slowly lose', 1.4)), at=RL + 0.02, sfx=[[a('slowly lose'), 'glide_down', 2]]),
-    head('A Disease That Takes Sleep Away', a('slowly lose', -0.2), until=a('It has no', -0.1)), head('No Cure', a('no cure', -0.2), 'flamingo', 84),
+    head('A Disease That Takes Sleep Away', a('slowly lose', -0.2), until=a('It has no', -0.3)), head('No Cure', a('no cure', -0.8), 'flamingo', 84),
 ], **OUT)
 a = A('S05')
 scene('S05', [
@@ -472,7 +472,7 @@ BB = a('basketball', -0.5)
 scene('S46', [
     place('court'),
     ch('reggie', 720, G, 340, [[0, 'tired'], [a('felt sick'), 'sad'], [a('forget things'), 'confused'], [a('mood swings'), 'angry'], [a('he saw things'), 'scared'], [a('And yet'), 'happy'], [BB, 'excited']], lid=[[0, 0.4], [a('And yet'), 0.1]], pose=[[0, None], [BB, 'reach'], [BB + 0.06, 'armsUp']]), name_tag('Randy', 720, 1015),
-    head('Day 3: Sick and Forgetful', a('By day three', -0.1), 'paper', until=a('Then came', -0.1)), head('Mood Swings', a('mood swings', -0.2), 'paper', 76, until=a('Then, he saw', -0.1)), head("Seeing Things That Aren't There", a('he saw things', -0.1), 'paper', until=a('And yet', -0.1)), head('But His Body Seemed Fine!', a('his body seemed', -0.1), 'lemon', until=a('Dement even', -0.1)), head('Basketball With a Scientist', a('played basketball', -0.2)),
+    head('Day 3: Sick and Forgetful', a('By day three', -0.1), 'paper', until=a('Then came', -0.1)), head('Mood Swings', a('mood swings', -0.2), 'paper', 76, until=a('Then, he saw', -0.1)), head("Seeing Things That Aren't There", a('he saw things', -0.1), 'paper', until=a('And yet', -0.1)), head('But His Body Seemed Fine!', a('And yet', -0.1), 'lemon', until=a('Dement even', -0.1)), head('Basketball With a Scientist', a('played basketball', -0.2)),
     X('hoop', 1420, 765, k=ramp(BB, a('to keep him')), at=a('And yet', -0.4), sfx=[[BB, 'jump', 3]]),
     ch('stella', 340, G, 300, [[0, 'happy'], [a('to keep him'), 'excited']], at=a('Dement even', -0.4)), name_tag('Dement', 340, 1015, at=a('Dement even')),
 ], **OUT)
@@ -503,7 +503,7 @@ a = A('S50')
 scene('S50', [
     place('street', day=[[0, 0.35], [a('But what if'), 0], [1, 0]]),
     ch('reggie', 960, G, 360, [[0, 'neutral'], [a('serious trouble'), 'tired'], [a('Was it because'), 'thinking'], [a('Nobody knows'), 'confused'], [a('karma'), 'happy'], [a('But what if'), 'worried']], lid=[[0, 0], [a('serious trouble'), 0.5], [a('karma'), 0.2]], pose=[[0, None], [a('Nobody knows', -0.2), 'shrug'], [a('karma'), None]], at=a(0.1)), name_tag('Randy, Years Later', 960, 1015, at=a('Many years'), until=a('So, Randy')),
-    head('Years Later: Trouble Sleeping', a('serious trouble', -0.2), 'paper', until=a('Was it', -0.1)), head('Because of the Experiment?', a('Was it'), until=a('Nobody', -0.1)), head('Nobody Knows', a('Nobody knows'), 'flamingo', until=a('But he called', -0.1)), head('"Karma"', a('karma', -0.2), size=92, until=a('So, Randy', -0.1)), head('What If He Had Kept Going?', a('But what if'), size=72),
+    head('Years Later: Trouble Sleeping', a('serious trouble', -0.2), 'paper', until=a('Was it', -0.1)), head('Because of the Experiment?', a('Was it'), until=a('Nobody knows', -0.1)), head('Nobody Knows', a('Nobody knows'), 'flamingo', until=a('But he called', -0.1)), head('"Karma"', a('karma', -0.2), size=92, until=a('So, Randy', -0.1)), head('What If He Had Kept Going?', a('But what if'), size=72),
 ], **OUT)
 
 # ================================================================ 8. Can No Sleep Kill You?
@@ -548,7 +548,7 @@ scene('S55', [
     place('lab', '-'),
     X('fly', 640, 480, s=430, sparks=[[a('Harmful molecules', -0.2), 0], [a('piled up there', 0.6), 1], [a('mops them up', -0.2), 1], [a('mops them up', 1.0), 0.05]], at=0, sfx=[[a('piled up there'), 'zap', 3], [a('mops them up'), 'glide_up', 3]]),
     X('brain', 1340, 500, s=420, at=a("wasn't in", -0.4), until=a('It was in', 0.1)), icon('cross', 1340, 500, 260, at=a('in the brain'), until=a('It was in', 0.1)),
-    head('Not the Brain...', a("wasn't in", -0.2), 'paper', until=a('It was in', -0.1)), head('...the Gut!', a('in the gut', -0.3), 'flamingo', 92, until=a('Harmful', -0.1)), head('Harmful Molecules Pile Up', a('Harmful'), 'tangerine', until=a('And when', -0.1)), head('Mop Them Up: Almost Normal Lives', a('mops them up', -0.2), 'aqua', size=60),
+    head('Not the Brain...', a("wasn't in", -0.2), 'paper', until=a('It was in', -0.1)), head('...the Gut!', a('It was in the gut', -0.1), 'flamingo', 92, until=a('Harmful', -0.1)), head('Harmful Molecules Pile Up', a('Harmful'), 'tangerine', until=a('And when', -0.1)), head('Mop Them Up: Almost Normal Lives', a('mops them up', -0.2), 'aqua', size=60),
     X('basket', 1280, 560, s=260, at=a('got something', -0.2)), ch('kiki', 1280, G, 300, [[0, 'happy'], [a('piled up there'), 'worried'], [a('almost normal'), 'amazed']], at=a('Harmful')),
 ], **OUT)
 a = A('S56')
@@ -571,7 +571,7 @@ a = A('S58')
 scene('S58', [
     place('head', '-', off=0.85),
     X('brain', 1160, 540, s=640, thal=1, hippo=ramp(a('in many ways', -0.6), a('in many ways')), front=ramp(a('in many ways', -0.3), a('in many ways', 0.3)), amy=ramp(a('in many ways'), a('in many ways', 0.5))),
-    head('No Cure', a('no cure', -0.2), 'flamingo', 84, until=a('But this', -0.1)), head('It Harms the Brain in Many Ways', a('harms the brain', -0.2), 'paper', size=60, until=a("So we can't", -0.1)), head('Is It the Missing Sleep? Unclear.', a("So we can't"), size=60),
+    head('No Cure', a('no cure', -0.8), 'flamingo', 84, until=a('But this', -0.1)), head('It Harms the Brain in Many Ways', a('harms the brain', -0.2), 'paper', size=60, until=a("So we can't", -0.1)), head('Is It the Missing Sleep? Unclear.', a("So we can't"), size=60),
     ch('stella', 380, G, 310, [[0, 'sad'], [a('many ways'), 'thinking'], [a("can't say"), 'confused']], at=a(0.1)),
 ], **OUT)
 a = A('S59')
@@ -621,7 +621,7 @@ scene('S64', [
 a = A('S65')
 scene('S65', [
     place('lab', 'window'),
-    head('Not Only Your Brain!', a("not only", -0.1), until=a('In one study', -0.1)), head('Less Than 6 Hours a Night...', a('less than six', -0.3), 'paper', until=a('four times', -0.3)), head('...About 4 Times More Colds!', a('four times', -0.2), 'flamingo', 70),
+    head('Not Only Your Brain!', a("not only", -0.1), until=a('In one study', -0.1)), head('Less Than 6 Hours a Night...', a('people who slept', -0.1), 'paper', until=a('four times', -0.3)), head('...About 4 Times More Colds!', a('four times', -0.2), 'flamingo', 70),
     ch('kiki', 520, G, 330, [[0, 'happy'], [a('less than six'), 'tired'], [a('catch a cold'), 'sad']], lid=[[0, 0], [a('less than six'), 0.4]]),
     X('crowd', 1240, 945, n=6, cols=6, gap=95, s=1.8, sneeze=ramp(a('catch a cold', -0.2), a('catch a cold', 0.8), 0, 4), at=a('people who', -0.2)),
     *[X('virus', [[a('given the virus', -1.4 + 0.2 * i), 2060], [a('given the virus', 0.2 + 0.2 * i), x]], y, s=s, seed=i, at=a('given the virus', -1.4 + 0.2 * i), sfx=[[a('given the virus', -0.6), 'fast', 3]] if i == 0 else None) for i, (x, y, s) in enumerate(((900, 440, 90), (1240, 380, 120), (1560, 480, 80)))],

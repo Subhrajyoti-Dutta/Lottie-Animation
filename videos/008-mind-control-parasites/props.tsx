@@ -4,6 +4,7 @@
 // t = video seconds, lt = seconds since the element appeared.
 import React from 'react';
 import { registerElement } from '../../shared/engine/registry';
+import './places';
 import { kf } from '../../shared/engine/kf';
 import { C, col } from '../../shared/brand/palette';
 import { S, c01, ez, rnd, mix } from '../../shared/engine/props';
@@ -672,3 +673,83 @@ registerElement('x008_spores', (el, p, t) => {
     return <circle key={i} cx={x} cy={q * h} r={4 + 3 * rnd(i, 7)} fill={C.paper} opacity={k * 0.8 * (1 - q)} />;
   })}</g>);
 });
+
+// ================================================================== props for draft 5
+const N8 = (v: any, p: number, d: number) => kf(v, p, d) as number;
+const Brain8 = (s: number, glow = 0) => <g transform={`scale(${s})`}>
+  {glow > 0 && <ellipse rx={74} ry={58} fill={C.lemon} opacity={0.35 * glow} />}
+  <path d="M-44,10 Q-52,-30 -14,-34 Q0,-48 18,-34 Q52,-32 46,6 Q50,30 20,30 Q0,40 -20,30 Q-50,32 -44,10Z" fill="#F7A8C8" /><path d="M-30,-6 Q-14,-18 0,-4 Q14,8 30,-8 M-26,14 Q-8,4 8,16 M-4,-30 Q4,-20 0,-8" stroke="#D9628F" strokeWidth={4} fill="none" strokeLinecap="round" />
+</g>;
+/** A brain (no face). s size in px, glow 0..1. */
+registerElement('x008_brain', (el, p, t) => S(<g transform={`rotate(${2 * Math.sin(t)})`}>{Brain8(N8(el.s, p, 200) / 100, N8(el.glow, p, 0))}</g>));
+
+/** An ant cut open from the side (no face). fluke 0..1 travels from the belly to the jaw nerves; bite 0..1 closes the
+ *  jaws; fungus 0..1 grows a net around the muscles; clean 0..1 lights up the untouched brain. */
+registerElement('x008_antinside', (el, p, t) => {
+  const fl = N8(el.fluke, p, -1), bite = c01(N8(el.bite, p, 0)), fu = c01(N8(el.fungus, p, 0)), cl = c01(N8(el.clean, p, 0));
+  const body = '#9A5A48', rim = '#C98A6A', inn = '#F0C9A4';
+  const j = 16 - 16 * bite + 2 * Math.sin(t * 3) * (1 - bite);
+  const way: [number, number][] = [[430, 40], [300, 20], [170, 24], [60, 10], [-60, 20], [-190, 40], [-250, 62]];
+  const u = c01(fl) * (way.length - 1), i0 = Math.min(way.length - 2, Math.floor(u)), f = u - i0; const fx = way[i0][0] + (way[i0 + 1][0] - way[i0][0]) * f, fy = way[i0][1] + (way[i0 + 1][1] - way[i0][1]) * f;
+  const blobs: [number, number, number, number][] = [[-190, -10, 190, 160], [120, 10, 130, 84], [420, 30, 200, 130]];
+  return S(<g>
+    {[-1, 0, 1].map((i) => <path key={i} d={`M${120 + i * 60},70 L${130 + i * 110},190 L${120 + i * 150 + 4 * Math.sin(t * 2 + i)},270`} fill="none" stroke={body} strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" />)}
+    <path d={`M-270,-130 Q-330,-250 -${420 + 6 * Math.sin(t * 1.6)},-250 M-200,-160 Q-230,-290 -${310 + 6 * Math.sin(t * 1.4)},-320`} fill="none" stroke={body} strokeWidth={18} strokeLinecap="round" />
+    <g transform={`rotate(${-j} -330 60)`}><path d="M-330,40 Q-440,40 -466,120 Q-410,96 -330,96Z" fill={rim} /></g><g transform={`rotate(${j} -310 100)`}><path d="M-310,90 Q-400,130 -448,132 Q-400,176 -290,150Z" fill={mix(rim, C.deep, 0.15)} /></g>
+    {blobs.map(([x, y, a, b], i) => <g key={i}><ellipse cx={x} cy={y} rx={a} ry={b} fill={body} /><ellipse cx={x} cy={y} rx={a - 18} ry={b - 18} fill={inn} /></g>)}
+    {[[-240, 60, 14], [-216, 82, 6], [-190, 96, -4], [70, 20, 0], [120, 20, 0], [170, 20, 0], [340, 30, 0], [400, 34, 0], [460, 34, 0], [520, 34, 0]].map(([x, y, r], i) => <rect key={i} x={x - 12} y={y - 34} width={24} height={i < 3 ? 60 : 72} rx={12} fill="#E0685E" transform={`rotate(${r + (i < 3 ? 40 : 0)} ${x} ${y})`} />)}
+    <path d="M-160,-30 Q-210,20 -250,50" stroke={C.lemon} strokeWidth={8} fill="none" strokeLinecap="round" />
+    <g transform="translate(-160,-60)">{Brain8(1.35, cl)}</g>{cl > 0 && <ellipse cx={-160} cy={-60} rx={92 + 3 * Math.sin(t * 3)} ry={76 + 3 * Math.sin(t * 3)} fill="none" stroke={C.lemon} strokeWidth={8} strokeDasharray="18 12" opacity={cl} />}
+    {fu > 0 && Array.from({ length: 64 }, (_, i) => {
+      const [x, y, a, b] = blobs[i % 3]; const A = rnd(i, 1) * 6.283, B = A + 0.5 + rnd(i, 2) * 1.2, r = 0.55 + 0.3 * rnd(i, 3), q = 0.5 + 0.35 * rnd(i, 4); const on = c01(fu * 1.6 - rnd(i, 5) * 0.6);
+      const x0 = x + Math.cos(A) * (a - 18) * r, y0 = y + Math.sin(A) * (b - 18) * r, x1 = x + Math.cos(B) * (a - 18) * q, y1 = y + Math.sin(B) * (b - 18) * q;
+      const near = (px: number, py: number) => i % 3 === 0 && Math.hypot((px + 160) / 84, (py + 60) / 68) < 1; if (on <= 0 || near(x0, y0) || near(x1, y1) || near((x0 + x1) / 2, (y0 + y1) / 2)) return null;
+      return <g key={i}><path d={`M${x0},${y0} Q${(x0 + x1) / 2 + 12},${(y0 + y1) / 2 - 12} ${x0 + (x1 - x0) * on},${y0 + (y1 - y0) * on}`} stroke="#5FA84E" strokeWidth={7} fill="none" strokeLinecap="round" /><circle cx={x0} cy={y0} r={9 * on} fill="#86D060" /></g>;
+    })}
+    {fl >= 0 && <g transform={`translate(${fx},${fy})`}><circle r={44} fill={C.aqua} opacity={0.25 + 0.1 * Math.sin(t * 4)} /><path d={pathOf(squigglePts(76, 0, t, 6))} stroke="#168F8A" strokeWidth={17} fill="none" strokeLinecap="round" /></g>}
+  </g>);
+});
+
+/** A caterpillar (no face) on a trunk, drawn upright. melt 0..1: it sags and drips away; walk 0..1 wriggles it. */
+registerElement('x008_cater', (el, p, t) => {
+  const m = c01(N8(el.melt, p, 0)), w = N8(el.walk, p, 1), n = 7;
+  return S(<g transform={`scale(${(el.s ?? 100) / 100})`}>
+    {Array.from({ length: n }, (_, i) => { const y = i * 40 * (1 - 0.35 * m) + m * 60, x = 12 * Math.sin(t * 5 - i * 0.9) * w * (1 - m), r = (i ? 30 : 34) * (1 - 0.25 * m); return <g key={i}><line x1={x - r} y1={y} x2={x - r - 14} y2={y + 6} stroke="#3A5C3A" strokeWidth={7} strokeLinecap="round" /><line x1={x + r} y1={y} x2={x + r + 14} y2={y + 6} stroke="#3A5C3A" strokeWidth={7} strokeLinecap="round" /><ellipse cx={x} cy={y} rx={r * (1 + 0.35 * m)} ry={r * (1 - 0.2 * m)} fill={mix(i % 2 ? '#F6D04A' : '#4C7FE0', '#8A7A4A', m * 0.75)} /></g>; })}
+    <path d={`M-12,-30 Q-24,-60 -40,-66 M12,-30 Q24,-60 40,-66`} stroke="#3A5C3A" strokeWidth={7} fill="none" strokeLinecap="round" opacity={1 - m} />
+    {m > 0.15 && Array.from({ length: 9 }, (_, i) => { const u = (t * 0.55 + rnd(i, 3)) % 1; return <ellipse key={i} cx={(rnd(i, 4) - 0.5) * 80} cy={240 + (el.fall ?? 420) * u * u} rx={8 + 4 * rnd(i, 5)} ry={13 + 5 * rnd(i, 6)} fill="#A8914E" opacity={c01(m * 2 - 0.3) * (1 - u * 0.6)} />; })}
+  </g>);
+});
+
+/** Toxoplasma: one crescent-shaped cell (no face). s size in px. */
+registerElement('x008_toxo', (el, p, t) => { const s = N8(el.s, p, 200) / 200; return S(<g transform={`scale(${s}) rotate(${-24 + 8 * Math.sin(t * 1.1)})`}>
+  <circle r={118} fill={C.flamingo} opacity={0.14} /><path d="M-92,34 Q-70,-74 34,-84 Q92,-84 98,-54 Q34,-54 4,0 Q-20,52 -60,72 Q-94,74 -92,34Z" fill="#FF86BC" /><path d="M-92,34 Q-70,-74 34,-84 Q92,-84 98,-54" fill="none" stroke="#FFD0E4" strokeWidth={9} strokeLinecap="round" />
+  <circle cx={-34} cy={2} r={22} fill="#C23A7C" /><circle cx={16} cy={-44} r={9} fill="#FFD0E4" /><circle cx={-62} cy={40} r={7} fill="#FFD0E4" /><circle cx={44} cy={-62} r={7} fill="#C23A7C" />
+</g>); });
+
+/** Two nerve cells and the "go" signal that jumps between them. v 0..1 = how much gets across. */
+registerElement('x008_nerve', (el, p, t) => {
+  const v = c01(N8(el.v, p, 1));
+  const arm = (x: number, s: number) => [-1, -0.4, 0.4, 1].map((a, i) => <path key={i} d={`M${x},0 Q${x - s * 120},${a * 60 + 8 * Math.sin(t + i)} ${x - s * 210},${a * 150 + 10 * Math.sin(t * 0.8 + i)}`} stroke="#B892F0" strokeWidth={22} fill="none" strokeLinecap="round" />);
+  return S(<g>
+    {arm(-430, 1)}{arm(430, -1)}<path d="M-430,0 H-130" stroke="#B892F0" strokeWidth={46} strokeLinecap="round" /><path d="M430,0 H150" stroke="#B892F0" strokeWidth={46} strokeLinecap="round" />
+    <path d="M-150,-70 Q-90,-70 -86,0 Q-90,70 -150,70Z" fill="#CDB0F8" /><path d="M150,-70 Q90,-70 86,0 Q90,70 150,70Z" fill="#CDB0F8" />
+    {[-430, 430].map((x) => <g key={x}><circle cx={x} r={92} fill="#CDB0F8" /><circle cx={x} r={40} fill="#8E5BD8" /></g>)}
+    {Array.from({ length: 14 }, (_, i) => { const u = (t * 0.55 + rnd(i, 3)) % 1, on = c01(v * 14 - i); return <circle key={i} cx={-84 + 170 * u} cy={(rnd(i, 4) - 0.5) * 110 + 8 * Math.sin(t * 3 + i)} r={11} fill={C.lemon} opacity={on * Math.sin(u * Math.PI)} />; })}
+    {(() => { const u = (t * 0.6) % 1; return <circle cx={-430 + 300 * u} r={20} fill={C.lemon} opacity={0.35 + 0.65 * v} />; })()}{v > 0.3 && (() => { const u = (t * 0.6 + 0.4) % 1; return <circle cx={150 + 280 * u} r={20} fill={C.lemon} opacity={v} />; })()}
+  </g>);
+});
+
+/** Generations of worms: the lemon ones push their animals the right way and have more babies. k 0..5 rows. */
+registerElement('x008_evolve', (el, p, t) => {
+  const k = N8(el.k, p, 5), win = [1, 3, 6, 9, 11], n = 12;
+  return S(<g>{win.map((w, r) => { const q = ez(c01(k - r)); if (q <= 0) return null; const y = (r - 2) * 112; return <g key={r}>{Array.from({ length: n }, (_, i) => { const good = (i * 5 + 5) % n < w; const u = ez(c01(q * 1.8 - (i / n) * 0.8)); return <g key={i} transform={`translate(${(i - (n - 1) / 2) * 104},${y - (1 - u) * 100})`} opacity={u}><path d={pathOf(squigglePts(74, 0, t * (good ? 1.6 : 1) + i + r, 4))} stroke={good ? C.lemon : '#CFE6F2'} strokeWidth={15} fill="none" strokeLinecap="round" /></g>; })}</g>; })}</g>);
+});
+
+/** Stones that roll in front of the burrow's door. k 0..1. */
+registerElement('x008_stones', (el, p) => { const k = c01(N8(el.k, p, 0)); return S(<g>{[[-100, -44, 82], [92, -40, 86], [-4, -50, 92], [-62, -150, 78], [66, -154, 74], [2, -214, 62]].map(([x, y, r], i) => { const u = ez(c01(k * 3 - i * 0.36)); return u > 0 && <g key={i} transform={`translate(${x + (1 - u) * 420},${y - (1 - u) * 60}) rotate(${(1 - u) * 360})`} opacity={c01(u * 6)}><ellipse rx={r} ry={r * 0.82} fill={i % 2 ? '#CDB9A6' : '#B8A494'} /><path d={`M${-r * 0.5},${-r * 0.35} q${r * 0.4},${-r * 0.25} ${r * 0.8},0`} stroke={C.paper} strokeWidth={6} fill="none" opacity={0.6} strokeLinecap="round" /></g>; })}</g>); });
+
+/** A tall blade of grass that a cast member can climb (h px). */
+registerElement('x008_blade', (el, p, t) => { const h = N8(el.h, p, 560), s = 6 * Math.sin(t * 0.9); return S(<g><path d={`M-22,6 Q-12,${-h * 0.55} ${s},${-h} Q18,${-h * 0.55} 24,6Z`} fill="#8AD86E" /><path d={`M0,0 Q4,${-h * 0.5} ${s},${-h + 20}`} stroke="#5FB24E" strokeWidth={6} fill="none" /></g>); });
+
+/** A long rope held by a cast member: k 0..1 pays it out in loops on the ground. */
+registerElement('x008_longrope', (el, p, t) => { const k = c01(N8(el.k, p, 1)), w = el.w ?? 900; const d = Array.from({ length: 121 }, (_, i) => { const u = i / 120; return `${i ? 'L' : 'M'}${(-w / 2 + w * u).toFixed(1)},${(46 * Math.sin(u * 25 + 0.4 * Math.sin(t))).toFixed(1)}`; }).join(' '); return S(<g><path d={d} stroke="#C58A5C" strokeWidth={26} fill="none" strokeLinecap="round" pathLength={1} strokeDasharray={`${k} 2`} opacity={k > 0.01 ? 1 : 0} /><path d={d} stroke="#F0C894" strokeWidth={8} fill="none" pathLength={100} strokeDasharray="0.7 0.9" opacity={k >= 0.99 ? 0.9 : 0} /></g>); });

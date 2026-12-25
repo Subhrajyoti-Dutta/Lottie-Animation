@@ -1,45 +1,52 @@
 """Writes scenes.json for video 008 (mind-control parasites). Times are fractions of each scene.
 
 Run: python3 videos/008-mind-control-parasites/make_scenes.py
-The scene list follows screenplay.md v4 (S01..S76). Every action is timed to the narrator's
-words with w('phrase'): the word's place inside its sentence (from narration/timing.json), so a
-re-timed release narration moves the actions with it.
+Every action is timed to the narrator's word with a('phrase') (from narration/timing.json, so a re-recorded narration
+re-times everything). Every scene happens in a drawn place (places.tsx). The cast plays the animals in costume.
 """
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'tools', 'scenekit'))
 from scenekit import *
-import scenekit as K
-
+import scenekit as sk
+from channel import end_screen, finish_checked
+from captions import fit_captions
+from places import finish_places
 init(__file__)
-PAR = {p['scene']: p for p in K.TIMING['paragraphs']}
 
 
-def W(sid):
-    """w(phrase, dt=0, end=False, nth=0): the scene fraction at which the narrator says `phrase`
-    (estimated inside its sentence by character position; end=True = the end of the phrase)."""
-    c = cue(sid); p = PAR[sid]; t0 = p['start']
-
-    def f(phrase, dt=0.0, end=False, nth=0):
-        ph = phrase.lower(); seen = 0
-        for s in p['sentences']:
-            txt = s['text'].lower(); j = txt.find(ph)
-            while j >= 0:
-                if seen == nth:
-                    pos = (j + (len(ph) if end else 0)) / max(1, len(txt))
-                    a, b = s['start'] - t0, s['end'] - t0
-                    return c(a + (b - a) * pos + dt)
-                seen += 1; j = txt.find(ph, j + 1)
-        raise KeyError(f'{sid}: "{phrase}" is not in the narration')
-    f.c = c
-    return f
+# ---------------------------------------------------------------- word timing
+def _para(sid):
+    return next(p for p in sk.TIMING['paragraphs'] if p['scene'] == sid)
 
 
-def after(a, sec, sid):
-    """a fraction plus `sec` seconds of scene sid."""
-    return round(min(1.0, a + sec / secs(sid)), 4)
+def wsec(sid, phrase, occ=0):
+    """Seconds after the scene's speech start at which `phrase` is spoken (by its place in the sentence)."""
+    w = sk.WIN[sid]; base = (w['frm'] + w['speech']) / FPS
+    n = 0
+    for s in _para(sid)['sentences']:
+        txt = s['text'].lower(); ph = phrase.lower(); i = txt.find(ph)
+        while i >= 0:
+            if n == occ:
+                return s['start'] + (s['end'] - s['start']) * (i / max(1, len(txt))) - base
+            n += 1; i = txt.find(ph, i + 1)
+    raise KeyError(f'{sid}: "{phrase}" (#{occ}) not in the narration')
 
 
-# ------------------------------------------------------------------ costumes (worn props, see props.tsx)
+def A(sid):
+    """a = A('S01'); a('phrase', d) = scene fraction when the phrase is spoken (+ d seconds); a(2.0) = 2 s in."""
+    c = cue(sid)
+    w = sk.WIN[sid]; base = (w['frm'] + w['speech']) / FPS
+    last = _para(sid)['sentences'][-1]['end'] - base
+
+    def a(phrase=0.0, d=0.0, occ=0):
+        if isinstance(phrase, (int, float)): return c(phrase + d)
+        return c(wsec(sid, phrase, occ) + d)
+    a.end = c(last)
+    a.sec = secs(sid)
+    return a
+
+
+# ---------------------------------------------------------------- costumes
 def costume(kind):
     return {
         None: [],
@@ -63,1222 +70,658 @@ def costume(kind):
     }[kind]
 
 
-def ollie(x, y, kind=None, h=300, expr='happy', extra=(), **k):
-    return ch('ollie', x, y, h, expr, wear=costume(kind) + list(extra), **k)
+
+# ---------------------------------------------------------------- helpers
+OUT = dict(floor=False)     # every place brings its own ground
+G = 960                     # where the cast stands
 
 
-def bo(x, y, kind=None, h=300, expr='happy', extra=(), **k):
-    k.setdefault('hat', kind is None)
-    return ch('bo', x, y, h, expr, wear=costume(kind) + list(extra), **k)
-
-
-def sci(who, x, name, at, y=900, h=320, expr='neutral', tag_at=None, **k):
-    """A researcher: Reggie or Tess in a lab coat with a name tag under them."""
-    k.setdefault('at', at)   # the researcher enters on their cue, not at scene start
-    return [ch(who, x, y, h, expr, wear=costume('coat'), **k),
-            name_tag(name, x, y + 56, at=tag_at if tag_at is not None else at)]
-
-
-def strings(s=1.0, snap=0.0, **k):
-    """Puppet strings worn on the head."""
-    return dict(t='x008_strings', at='head', s=s, snap=snap, **k)
-
-
-def xray(mode, k=1, o=1, side=1, r=120, **kw):
-    """X-ray inset: a round window beside the head that shows what is inside, with a pointer to the body."""
-    dx, dy = 230 * side, -215
+def X(name, x, y, **k): return dict(t='x008_' + name, x=x, y=y, enter=k.pop('enter', 'fade'), **k)
+def place(name, *items, **k):
+    """A full-frame place; items: the furniture to draw (none given = the place's usual furniture, '-' = none)."""
+    if items: k['items'] = [i for i in items if i != '-']
+    return X(name, 960, 540, ident='place-' + name, enter='iris', **k)
+def small(s, x, y, at=0, size=42, color='paper', **k): return tx(s, x, y, size, color, at=at, **k)
+def head(s, at=0, color='lemon', size=68, y=120, **k):
+    """Heading, kept clear of the chapter label on the left."""
+    return tx(s, k.pop('x', 980), y, min(size, int(900 / (0.53 * max(map(len, s.split('\n')))))), color, at=at, **k)
+def ramp(p, q, v0=0, v1=1): return [[p, v0], [q, v1]]
+def cast(who, x, expr, kind=None, **k):
+    """A cast member in an animal costume."""
+    return ch(who, x, k.pop('y', G), k.pop('h', 320), expr, wear=costume(kind) + list(k.pop('extra', ())), **k)
+def ollie(x, expr, kind=None, **k): return cast('ollie', x, expr, kind, **k)
+def bo(x, expr, kind=None, **k): return cast('bo', x, expr, kind, hat=kind is None, **k)
+def ic(k, x, y, s=120, **kw): return X('icon', x, y, k=k, s=s, **kw)
+def strings(s=1.0, snap=0.0, **k): return dict(t='x008_strings', at='head', s=s, snap=snap, **k)
+def xray(mode, k=1, o=1, side=1, r=130, **kw):
+    """A round window beside the head that shows what is inside, with a pointer to the body."""
+    dx, dy = 250 * side, -215
     return dict(t='x008_xray', at='body', mode=mode, k=k, o=o, dx=dx, dy=dy, r=r, px=-dx * 0.62, py=-dy * 0.55, **kw)
+def show(p, q): return [[0, 0], [p, 0], [q, 1]]
+def source(s, at): return cap('Source: ' + s, at=at)
+LX, LY, LH = 1540, 560, 600
+def ladder(lit, wheel=None, **k): return X('ladder', LX, LY, h=LH, lit=lit, wheel=lit if wheel is None else wheel, ident='ladder', **k)
 
 
-def P(t, x, y, **k):
-    """A video-008 prop: P('pond', 960, 800, w=900)."""
-    return dict(t='x008_' + t, x=x, y=y, **k)
-
-
-def ic(k, x, y, s=120, **kw):
-    return dict(t='x008_icon', k=k, x=x, y=y, s=s, **kw)
-
-
-LADDER = dict(x=1590, y=500, h=640)
-
-
-def ladder(lit, wheel=None, **k):
-    """The Control Ladder in its docked place (right third). lit/wheel may be keyframes."""
-    return P('ladder', LADDER['x'], LADDER['y'], h=LADDER['h'], lit=lit, wheel=wheel if wheel is not None else lit, ident='ladder', **k)
-
-
-def chip(s, at, until=None):
-    return cap(s, at=at, until=until if until is not None else min(1.0, at + 0.55))
-
-
-GALLERY = '--gallery' in sys.argv
-
-if GALLERY:
-    scene('S01', [
-        ollie(220, 520, 'cricket'), ollie(560, 520, 'fish'), ollie(900, 520, 'ant'), ollie(1240, 520, 'roach'), ollie(1620, 520, 'caterpillar'),
-        ollie(220, 980, 'rat'), ollie(560, 980, 'chimp'), ollie(900, 980, 'hyena'), ollie(1240, 980, 'wolf', extra=[strings(1)]), ollie(1620, 980, None, extra=[xray('worm')]),
-    ], bg='grid')
-    scene('S02', [
-        bo(220, 520, 'bird'), bo(560, 520, 'cow'), bo(900, 520, 'cat'), bo(1240, 520, 'lion'), bo(1620, 520, 'cougar'),
-        *sci('reggie', 300, 'Kevin Lafferty', 0, y=960), *sci('tess', 700, 'Kimo Morris', 0, y=960),
-        ch('stella', 1100, 960, 300, 'happy', wear=[dict(t='x008_glass', at='body', dx=120, dy=-10)]),
-        ch('kiki', 1500, 960, 300, 'confused'),
-    ])
-    scene('S03', [
-        P('pond', 1200, 820, w=1000, h=220), P('moon', 1500, 200), P('grass', 500, 900, w=900, tall=400, tx=200),
-        ladder(3.5, 3), P('squiggle', 300, 300, len=200), P('squiggle', 600, 300, len=200, coil=1),
-        P('wasp', 900, 300), P('loop', 700, 620, items=['bird', 'snail', 'fish'], k=3.5, r=170),
-    ], bg='space')
-    scene('S04', [
-        P('dots', 400, 300, n=100, cols=10, gap=40, r=13, kind='people', badge=26), P('bars', 1000, 400, vals=[5.3, 21.0], labels=['Healthy', 'Infected']),
-        P('line', 1400, 300, w=600, h=260, pts=[[0, 0.1, '1x'], [0.25, 0.5, '5x'], [0.55, 1, '10x'], [1, 0.1, 'Normal']], ylabel='Pulse needed'),
-        P('pin', 300, 800, label='Gabon'), P('dial', 700, 820, a=120), P('dial', 1000, 860, mode='go', v=0.3), P('thermo', 1200, 900, v=0.3),
-        P('jar', 1450, 950, pos=0.8, label='Gene'), P('genes', 1700, 800, n=5, hi=2, glow=1, out=0.5),
-    ])
-    scene('S05', [
-        P('tree', 300, 1000, h=700), P('leaf', 800, 300, w=400, bites=1), P('stem', 800, 900, h=500), P('slices', 1300, 300, k=0.7),
-        P('burrow', 1300, 900, k=0.5), P('fence', 960, 700, w=800, smells=[dict(k='leopard', x=-200, mark='!'), dict(k='lion', x=200, mark='?')]),
-        P('ranges', 400, 600, k=1), P('arena', 1600, 560, w=420, h=280, k=0.7, label='Infected'), P('tl', 960, 1000, w=700, marks=[dict(x=0.1, label='1 Day'), dict(x=0.9, label='Months')]),
-    ])
-    import json
-    json.dump(K.S, open(os.path.join(K.VDIR, 'scenes.json'), 'w'), indent=1)
-    sys.exit(0)
-
-# ======================================================================== 1. Hook
-POND = dict(x=1240, y=820, w=1160, h=280)
-MOON = (1680, 200)
-
-
-def pond(**k):
-    return P('pond', POND['x'], POND['y'], w=POND['w'], h=POND['h'], rx=MOON[0] - POND['x'] - 40, ident='pond', **k)
-
-
-def night(extra_grass=0):
-    return [P('moon', *MOON, r=80, ident='moon'), P('grass', 400, 905, w=900, n=34, h=90, ident='bank')]
-
-
-w = W('S01')
+# ================================================================ 1. The Cricket and the Pond
+a = A('S01')
 scene('S01', [
-    *night(), pond(),
-    ollie(520, 900, 'cricket', 360, 'happy', at=w('walking towards')),
-], bg='space')
-
-w = W('S02')
+    place('pondside'),
+    ollie([[0, 240], [a("he's walking", 0.2), 240], [1, 470]], [[0, 'happy'], [a("he's walking"), 'excited']], 'cricket', h=350, entrance='none', pose=[[0, None], [a('playing a cricket', -0.2), 'wave'], [a("he's walking"), None]]),
+    head('A Quiet Night', a("It's a quiet"), size=84, until=a('Ollie is', -0.1)), head('Ollie Is a Cricket', a('Ollie is playing', 0.1), until=a("he's walking", -0.1)), head('A Pond', a('towards a pond', -0.3), 'aqua', 84),
+], **OUT)
+a = A('S02')
 scene('S02', [
-    *night(), pond(),
-    ollie(520, 900, 'cricket', 360, [[0, 'happy'], [w("can't swim"), 'worried'], [w('drown'), 'scared']]),
-    tx("Crickets Can't Swim", 800, 190, 96, 'paper', at=w('Crickets')),
-    tx('He Would Drown', 800, 300, 64, 'red', at=w('drown')),
-], bg='space')
-
-w = W('S03')
-IN = w('needs to reach', dt=0.6)
+    place('pondside', glint=[[0, 1], [a('drown', -0.3), 1], [a.end, 1.3]]),
+    ollie(470, [[0, 'happy'], [a('one problem'), 'confused'], [a("can't swim"), 'worried'], [a('drown'), 'scared']], 'cricket', h=350, pose=[[0, None], [a("can't swim"), 'shrug'], [a('If he goes'), None]]),
+    head("Crickets Can't Swim!", a('Crickets', -0.1), 'flamingo', 84, until=a('If he goes', -0.1)), head('He Will Almost Certainly Drown', a('almost certainly', -0.4)),
+], **OUT)
+a = A('S03')
+IN = a('wants to reach', 0.4)
 scene('S03', [
-    *night(), pond(ripple=[[IN, 0], [after(IN, 1.6, 'S03'), 1]], ripX=800 - POND['x'], ripY=30),
-    ollie([[0, 520], [w('going in'), 520], [w('Not because'), 640], [w('something'), 640], [IN, 800]],
-          [[0, 900], [after(IN, -0.6, 'S03'), 900], [IN, 940]], 'cricket', 360,
-          [[0, 'scared'], [w('going in'), 'neutral']],
-          extra=[xray('worm', k=[[w('growing'), 0.1], [w('weeks'), 1]], o=[[0, 0], [w('growing'), 0], [after(w('growing'), 0.6, 'S03'), 1]], side=1, r=130)],
-          opacity=[[after(IN, -0.5, 'S03'), 1], [IN, 0]]),
-    tx('Not Thirsty', 1240, 360, 80, 'lemon', at=w('Not because'), until=w('something')),
-    tx('Something Is Growing Inside', 900, 190, 76, 'paper', at=w('growing')),
-], bg='space')
-
-w = W('S04')
-def card(x, label, a, inner, ident=None):
-    return [dict(t='circle', x=x, y=540, r=270, fill='grid', stroke='lemon', w=7, at=a, **({'ident': ident} if ident else {})),
-            *[dict(e, at=a) for e in inner],
-            tx(label, x, 880, 72, 'lemon', at=a)]
+    place('pondside', ripple=[[0, 0], [IN, 0], [min(1, IN + 1.4 / a.sec), 1]], ripX=760, ripY=850),
+    ollie([[0, 470], [a('going in anyway', -0.2), 470], [a('going in anyway', 1.0), 580], [a('And it wants', 0.1), 580], [IN, 660]], [[0, 'scared'], [a('going in'), 'neutral'], [a('Because something'), 'worried']], 'cricket', h=350,
+          extra=[xray('worm', k=[[a('growing', -0.2), 0.1], [a('for weeks', 0.4), 1]], o=show(a('growing', -0.4), a('growing')), r=150)], sfx=[[a('growing'), 'reveal', 3]]),
+    head("He's Going in Anyway!", a('going in anyway', -0.2), until=a('Not because', -0.1)), head('Not Because He Is Thirsty', a('Not because'), 'paper', until=a('Because something', -0.1)), head('Something Is Growing Inside Him', a('Because something'), 'flamingo', until=a('And it wants', -0.1)), head('It Wants the Water', a('And it wants'), 'aqua', 80),
+], **OUT)
+a = A('S04')
+def port(x, a0, label, kids): return [dict(t='circle', x=x, y=410, r=200, fill='#3E7FC4', stroke='lemon', w=9, at=a0, sfx=[[a0, 'appear', 3]]), *kids, small(label, x, 655, a0, 52, 'lemon')]
+W1, W2, W3 = a('A worm', -0.1), a('A fungus', -0.1), a('And a wasp', -0.1)
 scene('S04', [
-    P('moon', *MOON, r=80, ident='moon'),
-    tx('Creatures That Steer Other Animals', 860, 150, 80, 'paper', at=0),
-    # the hosts march in a line, led on a leash, until the cards take over
-    *[ic(k, [[0, x0 - 300], [w('creatures'), x0 - 300], [w('deaths'), x0], [w('A worm', dt=-0.3), x0 + 140]], 560, 300,
-         at=w('creatures', dt=-0.4 + 0.3 * i), until=w('A worm', dt=-0.3))
-      for i, (k, x0) in enumerate([('cricket', 520), ('ant', 860), ('roach', 1200)])],
-    ic('leash', [[0, 1240], [w('steer'), 1240], [w('deaths'), 1520], [w('A worm', dt=-0.3), 1660]], 520, 260,
-       at=w('steer'), until=w('A worm', dt=-0.3)),
-    *card(380, 'A Worm', w('A worm'), [P('pond', 400, 700, w=380, h=90, rx=60), ollie(330, 700, 'cricket', 230, 'neutral')], ident='card1'),
-    *card(960, 'A Fungus', w('A fungus'), [P('leaf', 1000, 430, w=360, still=True), ollie(960, 730, 'ant', 230, 'neutral', extra=[strings(1, len=330)])]),
-    *card(1540, 'A Wasp', w('A wasp'), [P('wasp', 1640, 420, s=1.0, flip=True), ollie(1500, 730, 'roach', 230, 'worried')]),
-], bg='space')
-
-w = W('S05')
+    place('hall', '-'),
+    ch('stella', 960, G, 250, [[0, 'happy'], [W1, 'excited'], [W3, 'scared']], pose=[[0, 'wide'], [W1, 'pointL'], [W2, None], [W3, 'point']], entrance='none'),
+    head('They Steer Animals to Their Deaths', a('that steer', -0.2), size=62),
+    *port(400, W1, 'A Worm', [X('squiggle', 430, 330, len=230, sw=15, color='#FFE6B8', at=W1), ic('cricket', 380, 470, 230, at=W1)]),
+    *port(960, W2, 'A Fungus', [ic('ant', 960, 450, 250, at=W2), *[dict(t='line', x=960 + d, y=220, dx=d * 0.3, dy=190, color='paper', w=6, secs=0.6, at=min(1, W2 + 0.03)) for d in (-60, 0, 60)]]),
+    *port(1520, W3, 'A Wasp', [ic('roach', 1480, 480, 230, at=W3), X('wasp', [[W3, 1660], [min(1, W3 + 1.2 / a.sec), 1580]], [[W3, 300], [min(1, W3 + 1.2 / a.sec), 370]], s=1.15, at=W3, sfx=[[W3, 'zap', 2]])]),
+], **OUT)
+a = A('S05')
+ONE = a('one in four', -0.1)
+CR = [('ollie', 380), ('bo', 770), ('tess', 1150), ('kiki', 1540)]
 scene('S05', [
-    P('moon', *MOON, r=80, ident='moon', until=after(0, 1.4, 'S05')),   # fades instead of cutting
-    dict(t='circle', x=700, y=580, r=[[0, 270], [0.12, 400]], stroke='lemon', w=7, ident='card1'),   # no fill: the worm card's cricket fades out inside it instead of being covered
-    P('dots', 700, 580, n=100, cols=10, gap=62, r=21, kind='people', badge=[[w('one in four'), 0], [after(w('one in four'), 2.4, 'S05'), 26]], at=0),
-    tx('About 1 in 4 People', 1470, 420, 72, 'lemon', at=w('one in four')),
-    badge(1470, 500, at=w('one in four', dt=0.4)),
-    chip('Molan et al., 2019 (review)', at=w('one in four')),
-    tx('Could One Be Steering You?', 1440, 220, 68, 'paper', at=w('uncomfortable question')),
-    ch('kiki', 1450, 930, 360, [[0, 'neutral'], [w('uncomfortable'), 'thinking'], [w('steering'), 'worried']], at=w('uncomfortable question')),
-], bg='grid')
+    place('town', sx=300),
+    *[ch(w, x, G, 320, [[0, 'happy'], [ONE, 'neutral'], [a('uncomfortable'), 'worried']] if w != 'kiki' else [[0, 'happy'], [ONE, 'confused'], [a('uncomfortable'), 'thinking'], [a('steering you'), 'scared']], wear=[strings(s=[[0, 0], [a('Could one'), 0], [a('steering you', 0.2), 1]])] if w == 'kiki' else [], at=a([0.9, 0.1, 0.4, 1.2][i])) for i, (w, x) in enumerate(CR)],
+    X('toxo', [[a('tiny parasite', -0.3), 960], [ONE, 960], [a('one in four', 0.7), 1540]], [[a('tiny parasite', -0.3), 400], [ONE, 400], [a('one in four', 0.7), 560]], s=[[a('tiny parasite', -0.3), 300], [ONE, 300], [a('one in four', 0.7), 130]], at=a('tiny parasite', -0.3), sfx=[[a('tiny parasite'), 'reveal', 3]]),
+    head('A Tiny Parasite', a('tiny parasite', -0.2), 'flamingo', 84, until=ONE - 0.005), head('About 1 in 4 People on Earth', ONE, until=a('So by the end', -0.1)), dict(badge(980, 205, at=ONE), until=a('So by the end', -0.1)),
+    head('Could One Be Steering You?', a('Could one', -0.2), 'lemon', 78),
+], **OUT)
 
-# ======================================================================== 2. Why a Parasite Wants You Dead
-OX, BX = 620, 1300           # Ollie (first host) and Bo (second host) in chapter 2
-w = W('S06')
+# ================================================================ 2. Why a Parasite Wants You Dead
+OX, BX = 560, 1380
+a = A('S06')
 scene('S06', [
-    ollie(OX, 920, None, 380, [[0, 'happy'], [w('why would'), 'confused']],
-          extra=[xray('worm', k=1, o=[[0, 0], [w('parasite'), 0], [after(w('parasite'), 0.6, 'S06'), 1]], side=-1)], at=w('strange part')),
-    ic('house', OX - 300, 260, 200, label='House', at=w('house'), ident='house'),
-    ic('apple', OX, 230, 200, label='Food', at=w('food')),
-    ic('car', OX + 300, 260, 200, label='Ride', at=w('ride')),
-    ch('kiki', [[0, 2150], [w('why would', dt=-1.6), 2150], [w('why would'), 1400]], 920, 360, [[0, 'neutral'], [w('why would'), 'confused']],
-       at=w('why would', dt=-1.6)),
-    tx('Why Kill Your Own Home?', 960, 110, 80, 'lemon', at=w('why would', dt=0.6)),
-])
-
-w = W('S07')
+    place('hall', '-'),
+    ollie(960, [[0, 'happy'], [a('its food', -0.1), 'worried'], [a('So why'), 'confused']], h=360, extra=[xray('worm', k=1, o=show(a('For a parasite', -0.2), a('For a parasite', 0.3)))], pose=[[0, None], [a('So why'), 'shrug']], entrance='none'),
+    ic('house', 380, 360, 260, at=a('its house', -0.1), sfx=[[a('its house'), 'appear', 2]]), small('Its House', 380, 540, a('its house'), 52), ic('apple', 960, 300, 230, at=a('its food', -0.1), sfx=[[a('its food'), 'tick', 2]]), small('Its Food', 960, 460, a('its food'), 52), ic('car', 1540, 360, 260, at=a('its ride', -0.1), sfx=[[a('its ride'), 'move', 2]]), small('Its Ride', 1540, 540, a('its ride'), 52),
+    head('Why Kill Your Own Home?', a('So why'), 'flamingo', 76),
+], **OUT)
+a = A('S07')
+GO = a('completely different', -0.2)
 scene('S07', [
-    ollie(OX, 920, None, 380, 'neutral', extra=[xray('worm', k=1, side=-1)]),
-    ic('house', OX - 300, 260, 200, label='House', ident='house', until=w('childhood')),
-    tx('Childhood Here', OX, 380, 64, 'paper', at=w('childhood')),
-    bo(BX, 920, None, 380, 'happy', at=w('completely different', dt=-0.4)),
-    dict(t='arrow', x=OX + 220, y=700, dx=BX - OX - 440, dy=0, color='lemon', w=8, at=w('completely different')),
-    tx('Adults Here', BX, 380, 64, 'lemon', at=w('completely different', dt=0.3)),
-])
-
-w = W('S08')
+    place('meadow', 'fence', sx=960),
+    ollie(OX, [[0, 'neutral'], [a('their childhood'), 'worried'], [GO, 'neutral']], h=360, extra=[xray('worm', k=[[0, 0.3], [a('their childhood'), 0.3], [a('in one creature', 0.4), 0.8]], side=-1, o=[[0, 1], [GO, 1], [min(1, GO + 0.04), 0]])]),
+    bo(BX, [[0, 'happy'], [GO, 'shocked']], h=360, at=a('But they can', -0.2), extra=[xray('worm', k=1, side=1, o=show(GO + 0.05, min(1, GO + 0.09)))]),
+    dict(t='arrow', x=OX + 230, y=560, dx=BX - OX - 460, dy=0, color='lemon', w=12, at=GO),
+    head('1 Animal Is Not Enough!', a('just one animal', -0.4), until=a('They spend', -0.1)), small('Childhood', OX, 480, a('their childhood', -0.1), 60, 'paper'), small('Babies', BX, 480, a('only have babies', -0.1), 60, 'lemon'), head('Two Different Animals', GO),
+], **OUT)
+a = A('S08')
+EAT = a('It has to be', -0.1)
 scene('S08', [
-    ollie(OX, 920, None, 380, 'neutral', extra=[xray('worm', k=1, side=-1)]),
-    bo(BX, 920, None, 380, 'happy'),
-    dict(t='arrow', x=OX + 220, y=700, dx=BX - OX - 440, dy=0, color='lemon', w=8),
-    tx('Intermediate Host', OX, 380, 64, 'paper', at=w('intermediate host')),
-    tx('Final Host', BX, 380, 64, 'lemon', at=w('final host')),
-    tx('1', OX, 290, 80, 'paper', at=w('intermediate host'), until=0.98), tx('2', BX, 290, 80, 'lemon', at=w('final host'), until=0.98),
-])
-
-w = W('S09')
+    place('meadow', 'fence', sx=960),
+    ollie(OX, [[0, 'neutral'], [a('no legs'), 'sad'], [EAT, 'scared']], h=360, extra=[xray('worm', k=1, side=-1)]),
+    bo(BX, [[0, 'happy'], [a('only one way'), 'thinking'], [EAT, 'love']], h=360, pose=[[0, None], [EAT, 'reach']]),
+    small('Animal 1', OX, 480, 0, 60, 'paper'), small('Animal 2', BX, 480, 0, 60, 'lemon'),
+    ic('car', 830, 330, 170, at=a('no legs', -0.1), until=EAT), dict(t='strike', x=830, y=330, s=190, at=a('no legs', 0.3), until=EAT, sfx=[[a('no legs', 0.3), 'tick', 3]]), ic('map', 1110, 330, 170, at=a('no map', -0.1), until=EAT), dict(t='strike', x=1110, y=330, s=190, at=a('no map', 0.3), until=EAT, sfx=[[a('no map', 0.3), 'tick', 2]]),
+    head('Stuck Inside', a('stuck inside', -0.2), 'paper', 80, until=a('Often', -0.1)), head('Get Eaten!', EAT, 'flamingo', 110, sfx=[[EAT, 'impact', 3]]),
+], **OUT)
+a = A('S09')
+CHG = a('They change', -0.1)
 scene('S09', [
-    ollie([[0, OX], [w('get eaten'), OX], [after(w('get eaten'), 0.9, 'S09'), OX - 140]], 920, None, 380,
-          [[0, 'neutral'], [w('no legs'), 'sad'], [w('get eaten'), 'scared']], extra=[xray('worm', k=1, side=-1)]),
-    bo(BX, 920, None, 380, [[0, 'happy'], [w('get eaten'), 'love']]),
-    tx('Intermediate Host', OX, 380, 64, 'paper', until=w('no legs')),
-    tx('Final Host', BX, 380, 64, 'lemon'),
-    ic('map', 960, 300, 220, at=w('no map')), dict(t='strike', x=960, y=300, s=230, at=w('no map', dt=0.3), sfx=[[w('no map', dt=0.3), 'tick', 3]]),
-    tx('Get Eaten', 960, 520, 96, 'red', at=w('get eaten'), enter='stamp'),
-])
-
-w = W('S10')
+    place('meadow', 'fence', sx=960),
+    ollie([[0, OX], [a('in the wrong place', -0.4), OX], [a('at the wrong time', 0.4), 1080]], [[0, 'scared'], [CHG, 'neutral'], [a('at the wrong time'), 'happy']], h=360, extra=[strings(s=[[0, 0], [CHG, 0], [a('They change', 1.0), 1]])], sfx=[[CHG, 'stretch', 3]]),
+    bo(BX, [[0, 'happy'], [a('wrong time'), 'excited']], h=360, pose=[[0, None], [a('wrong time'), 'armsUp']]),
+    head('Like Science Fiction!', a('science fiction', -0.4), until=CHG - 0.005), head('They Change How It Behaves', CHG, 'aqua', until=a('Just enough', -0.1)), head('Wrong Place...', a('wrong place', -0.1), 'paper', 84, until=a('at the wrong time', -0.1)), head('...Wrong Time!', a('at the wrong time'), 'flamingo', 92),
+], **OUT)
+a = A('S10')
 scene('S10', [
-    ollie(OX - 140, 920, None, 380, [[0, 'scared'], [w('change how'), 'neutral']],
-          extra=[xray('worm', k=1, side=-1, o=[[0, 1], [w('science fiction'), 0]]), strings(s=[[w('change how'), 0], [after(w('change how'), 1.2, 'S10'), 0.35]])]),
-    bo(BX, 920, None, 380, 'happy'),
-    tx('Final Host', BX, 380, 64, 'lemon', until=w('wrong place')),
-    tx('Wrong Place', 520, 200, 80, 'lemon', at=w('wrong place')),
-    tx('Wrong Time', 960, 300, 80, 'lemon', at=w('wrong time')),
-    tx('Wrong Animal', 1400, 200, 80, 'lemon', at=w('wrong animal')),
-])
+    place('hall', 'frames'),
+    ladder(0, [[0, 0.02], [a('grab the steering', -0.2), 0.02], [a('steering wheel', 0.8), 0.6]], at=0, sfx=[[a('steering wheel'), 'glide_up', 3]]),
+    ch('stella', 960, G, 340, [[0, 'happy'], [a('Others grab'), 'shocked'], [a("let's climb"), 'excited']], pose=[[0, None], [a('Some parasites'), 'point'], [a('Others grab', -0.1), 'reach'], [a("let's climb"), 'armsUp']], at=a(0.3)),
+    head('It Comes in Levels', a('in levels', -0.3), until=a('Some parasites', -0.1)), head('A Gentle Nudge...', a('a gentle nudge', -0.3), 'aqua', until=a('Others grab', -0.1)), head('...or the Steering Wheel!', a('Others grab'), 'flamingo', until=a("So let's climb", -0.1)), head('Up the Ladder!', a("So let's climb"), size=84),
+], **OUT)
 
-w = W('S11')
-LIN = w('host manipulation', dt=-1.2)
+# ================================================================ 3. Level One: The Nudge
+FY = 830
+a = A('S11')
 scene('S11', [
-    ollie(OX - 140, 920, None, 380, 'neutral', extra=[strings(s=0.35)]),
-    bo([[0, BX], [LIN, BX], [after(LIN, 1.4, 'S11'), 900]], 920, None, 380, 'happy'),
-    tx('Host Manipulation', 700, 170, 96, 'paper', at=w('host manipulation')),
-    P('ladder', [[0, 2300], [LIN, 2300], [after(LIN, 1.8, 'S11'), LADDER['x']]], LADDER['y'], h=LADDER['h'], ident='ladder',
-      lit=0, wheel=[[0, 0], [w('take the wheel'), 0], [after(w('take the wheel'), 0.4, 'S11'), 0.02]], at=LIN),
-    ch('stella', [[0, 2450], [LIN, 2450], [after(LIN, 1.8, 'S11'), 1290]], 930, 340, [[0, 'happy'], [w('climb the ladder'), 'excited']],
-       pose=[[0, None], [w('climb the ladder'), 'point']], at=LIN),
-    tx('Gentle Nudge', 700, 320, 64, 'aqua', at=w('gentle nudge'), until=0.98),
-    tx('Take the Wheel', 700, 410, 64, 'flamingo', at=w('take the wheel'), until=0.98),
-])
-
-# ======================================================================== 3. Level One: The Nudge
-WATER = dict(t='rect', x=700, y=930, w=1300, h=230, rx=70, fill='cobalt', o=0.28, ident='water')
-FX, FY = 720, 900          # the killifish (Ollie) in the marsh water
-w = W('S12')
+    place('marsh'),
+    ollie([[0, 700], [a.end, 1000]], [[0, 'happy'], [a('is playing one'), 'excited']], 'fish', y=[[0, FY], [0.5, FY - 40], [1, FY]], h=330, motion='swim', entrance='none', pose=[[0, None], [a('Ollie is playing'), 'wave']]),
+    X('dots', 1430, 640, n=12, cols=4, gap=92, r=22, kind='fish', color='#DCEBFA', at=a('silvery fish', -0.3)),
+    head('A Salt Marsh in California', a('salt marshes', -0.2), 'ink', until=a("It's called", -0.1)), head('The Killifish', a('a killifish', -0.3), 'ink', 88),
+], **OUT)
+a = A('S12')
+BR = a('Well', 0)
 scene('S12', [
-    ladder(0, 0.02),
-    WATER,
-    P('pin', 600, 500, w=620, label='Southern California', size=60, at=0),
-    tx('California Killifish', 700, 170, 88, 'paper', at=w('killifish')),
-    ollie(FX, FY, 'fish', 320, 'happy', motion='swim', at=w('Ollie is playing')),
-])
-
-w = W('S13')
+    place('marsh'),
+    ollie(960, [[0, 'happy'], [a('It covers'), 'neutral'], [a('completely fine'), 'proud'], [a('Mostly'), 'shocked']], 'fish', y=[[0, FY], [a('Mostly'), FY], [a('Mostly', 0.35), FY - 130], [a('Mostly', 0.9), FY]], h=330, motion='swim', rot=[[0, 0], [a('Mostly'), 0], [a('Mostly', 0.35), -30], [a('Mostly', 0.9), 0]],
+          extra=[xray('brain', k=ramp(a('It covers'), a('thin carpet', 0.6)), o=[[0, 0], [a('tiny worm', -0.2), 0], [a('tiny worm', 0.3), 1], [a('From the outside', -0.1), 1], [a('From the outside', 0.4), 0]], r=165)]),
+    head('A Tiny Worm...', a('a tiny worm', -0.2), 'ink', 80, until=a('It covers', -0.1)), head('...Covers the Brain Like a Carpet!', a('It covers'), 'ink', until=a('From the outside', -0.1)), head('It Looks Fine', a('completely fine', -0.5), 'ink', 80, until=BR), head('Mostly.', a('Mostly'), 'ink', 100),
+], **OUT)
+a = A('S13')
+UP, TW, RO, FL = a('shot up', -0.1), a('They twisted', -0.1), a('they rolled', -0.1), a('flashed', -0.1)
 scene('S13', [
-    ladder(0, 0.02), WATER,
-    P('pin', 600, 500, w=620, label='Southern California', size=60, at=0, until=w('flatworm', dt=-0.4)),
-    tx('California Killifish', 700, 170, 88, 'paper', at=0, until=w('flatworm', dt=-0.4)),
-    tx('A Tiny Flatworm', 700, 170, 88, 'paper', at=w('flatworm')),
-    ollie(FX, FY, 'fish', 320, [[0, 'neutral'], [w('looks fine'), 'happy']], motion='swim',
-          extra=[xray('brain', k=[[w('larvae'), 0], [w('thin carpet', end=True), 1]], o=[[0, 0], [w('flatworm'), 0], [w('larvae'), 1], [w('looks fine'), 1], [after(w('looks fine'), 0.7, 'S13'), 0]], side=1)]),
-    tx('Looks Fine', 1160, 420, 72, 'aqua', at=w('looks fine')),
-])
-
-w = W('S14')
-M = w('Mostly')
+    place('marsh'),
+    ollie(960, [[0, 'happy'], [UP, 'excited'], [TW, 'shocked'], [RO, 'happy']], 'fish', h=330, motion='swim', y=[[0, FY], [UP, FY], [a('shot up', 0.6), FY - 160], [1, FY - 170]], rot=[[TW, 0], [a('They twisted', 0.35), -28], [a('They twisted', 0.8), 24], [a('they jerked', 0.2), -20], [a('they jerked', 0.6), 0], [RO, 0], [a('they rolled', 0.7), 74], [1, 80]], sfx=[[UP, 'jump', 3], [TW, 'stretch', 3]]),
+    dict(t='burst', x=1010, y=560, r=280, color='#FFFFFF', at=FL, sfx=[[FL, 'reveal', 3]]), 
+    head('Up to the Surface!', UP, 'ink', until=TW - 0.005), head('Twisting and Jerking', TW, 'ink', until=RO - 0.005), head('Rolling Over', RO, 'ink', until=FL - 0.005), head('Flash!', FL, 'ink', 110), source('Lafferty & Morris, Ecology (1996)', a('watched closely')),
+], **OUT)
+a = A('S14')
+H1, H2 = a('the birds caught', -0.1), a('But they ate', 0.1)
 scene('S14', [
-    ladder(0, 0.02), WATER,
-    ollie(FX, [[0, FY], [M, FY], [after(M, 0.45, 'S14'), FY - 150], [after(M, 1.0, 'S14'), FY]], 'fish', 320, [[0, 'happy'], [M, 'excited']],
-          rot=[[M, 0], [after(M, 0.45, 'S14'), -28], [after(M, 1.0, 'S14'), 0]], motion='swim'),
-    dict(t='burst', x=FX, y=FY - 300, r=260, color='lemon', at=after(M, 0.4, 'S14'), sfx=[[after(M, 0.4, 'S14'), 'zap', 3]]),
-    tx('Mostly.', 700, 220, 110, 'lemon', at=M),
-])
-
-w = W('S15')
-D, T, R = w('darted'), w('twisted'), w('rolled')
+    place('marsh'),
+    X('dots', 480, 720, n=50, cols=10, gap=66, r=20, kind='fish', color='#E6F0FA', gone=[[0, 0], [H1, 0], [a('Just one'), 1]], at=a('healthy fish and', -0.2)), X('dots', 1440, 720, n=50, cols=10, gap=66, r=20, kind='fish', color='#FFD36A', gone=[[0, 0], [H2, 0], [a('half of the', 0.8), 26]], at=a('and infected fish', -0.2)),
+    small('Healthy', 480, 510, a('healthy fish and'), 52, 'ink'), small('Infected', 1440, 510, a('and infected fish'), 52, 'ink'),
+    bo([[0, 960], [H1, 960], [a('the birds caught', 0.7), 560], [H2, 960], [a('But they ate', 0.8), 1330], [a('But they ate', 1.5), 1530], [a('But they ate', 2.2), 1330], [1, 1440]], [[0, 'happy'], [a('hungry birds'), 'excited']], 'bird', y=[[0, 400], [H1, 400], [a('the birds caught', 0.7), 520], [H2, 390], [a('But they ate', 0.8), 540], [a('But they ate', 1.5), 460], [a('But they ate', 2.2), 540], [1, 410]], h=210, motion='float', entrance='float', at=a('hungry birds', -0.6), sfx=[[a('Just one'), 'tick', 3], [H2, 'move', 3]]),
+    head('A Test in the Wild', a('they ran a test', -0.2), 'ink', until=a('Out of fifty', -0.1)), head('Healthy: Only 1 Eaten', a('the birds caught', -0.2), 'ink', until=a('But they ate', -0.1)), head('Infected: About Half Eaten!', H2, 'ink', 76), source('Lafferty & Morris, Ecology (1996)', a('they ran a test')),
+], **OUT)
+a = A('S15')
+BD = a('Into a bird', -0.1)
 scene('S15', [
-    ladder(0, 0.02), WATER,
-    *sci('reggie', 230, 'Kevin Lafferty', w('Kevin')),
-    *sci('tess', 1250, 'Kimo Morris', w('Kimo'), expr='happy'),
-    tx('1996', 720, 160, 88, 'paper', at=w('In 1996')),
-    ollie(FX, [[0, FY], [D, FY], [after(D, 0.5, 'S15'), FY - 170], [after(D, 1.4, 'S15'), FY]], 'fish', 320,
-          [[0, 'neutral'], [D, 'excited']], motion='swim',
-          rot=[[T, 0], [after(T, 0.35, 'S15'), -22], [after(T, 0.75, 'S15'), 20], [after(T, 1.1, 'S15'), 0],
-               [R, 0], [after(R, 0.6, 'S15'), 70], [after(R, 1.8, 'S15'), 70], [after(R, 2.4, 'S15'), 0]]),
-    dict(t='burst', x=FX + 60, y=FY - 120, r=180, color='paper', at=w('flashed')),
-    tx('Darted', 420, 320, 64, 'aqua', at=D, until=w('showy')), tx('Twisted', 720, 320, 64, 'aqua', at=T, until=w('showy')),
-    tx('Rolled', 1020, 320, 64, 'aqua', at=R, until=w('showy')),
-    P('bars', 720, 460, vals=[1, 4], fmt=['1x', 'About 4x'], labels=['Healthy', 'Infected'], colors=['paper', 'lemon'], h=230, bw=150, gap=120,
-      f=[[w('four times'), 0], [after(w('four times'), 1.2, 'S15'), 1]], at=w('showy')),
-    chip('Lafferty & Morris, Ecology, 1996', at=w('Kevin')),
-])
-
-w = W('S16')
-A47, A1 = w('47 of 91'), w('just one')
+    place('marsh'),
+    ollie(620, [[0, 'neutral'], [a('to grow up'), 'worried'], [BD, 'scared']], 'fish', y=FY, h=300, motion='swim', extra=[xray('worm', k=0.6, side=1, r=110, o=[[0, 1], [BD, 1], [min(1, BD + 0.08), 0]])]),
+    bo([[0, 2150], [BD - 0.02, 2150], [min(1, BD + 0.9 / a.sec), 1200]], [[0, 'happy'], [BD, 'excited']], 'bird', y=[[0, 250], [BD, 250], [min(1, BD + 0.9 / a.sec), 540]], h=300, motion='float', entrance='none', at=max(0, BD - 0.02), sfx=[[BD, 'big', 3]]),
+    head('Where Does the Worm Grow Up?', a('And where'), 'ink', until=BD - 0.005), head('Into a Bird!', BD, 'ink', 100),
+], **OUT)
+a = A('S16')
+ND = a('only a nudge', -0.1)
 scene('S16', [
-    ladder(0, 0.02),
-    tx('Infected', 420, 330, 72, 'lemon', at=0), tx('Healthy', 1080, 330, 72, 'paper', at=0),
-    P('dots', 420, 560, n=91, cols=13, gap=46, r=14, kind='fish', color='lemon', gone=[[A47, 0], [after(A47, 2.8, 'S16'), 47]], at=0),
-    P('dots', 1080, 560, n=50, cols=10, gap=46, r=14, kind='fish', gone=[[A1, 0], [after(A1, 0.6, 'S16'), 1]], at=0),
-    tx('47 of 91 Eaten', 420, 800, 68, 'lemon', at=A47), tx('1 of 50 Eaten', 1080, 800, 68, 'paper', at=A1),
-    bo(750, [[0, -120], [w('local birds', dt=-0.6), -120], [w('local birds', dt=1.2), 290]], 'bird', 240, 'happy', motion='float', at=w('local birds', dt=-0.6)),
-    chip('Lafferty & Morris, Ecology, 1996', at=w('experiment')),
-])
+    place('hall', 'frames'),
+    ladder([[0, 0], [ND, 0], [a('only a nudge', 0.8), 1]], [[0, 0.02], [ND, 0.02], [a('only a nudge', 1.0), 1]], at=0, sfx=[[ND, 'reveal', 3]]),
+    ch('stella', 1010, G, 340, [[0, 'neutral'], [a('flashes a little'), 'worried'], [ND, 'happy'], [a('a nudge is enough'), 'proud']], pose=[[0, None], [ND, 'point']], at=a(0.2)),
+    ic('fish', [[a('It just', -0.1), 560], [a('right where', 0.4), 760]], 500, 220, at=a('It just', -0.1), until=ND), dict(t='burst', x=700, y=470, r=150, color='lemon', at=a('flashes a little', 0.2), until=ND),
+    head('Not a Zombie', a("isn't a zombie", -0.2), 'paper', 80, until=a('It just', -0.1)), head('Too Flashy, in the Wrong Place', a('It just'), until=ND - 0.005), head('Just a Nudge', ND, 'aqua', 88, until=a('But for the worm', -0.1)), head('A Nudge Is Enough!', a('a nudge is enough', -0.2), size=84),
+], **OUT)
 
-w = W('S17')
+# ================================================================ 4. Level Two: The Timetable
+a = A('S17')
 scene('S17', [
-    ladder(0, 0.02),
-    # the results stay up until the estimate replaces them
-    tx('Infected', 420, 330, 72, 'lemon', at=0, until=w('ten and thirty', dt=-0.4)),
-    tx('Healthy', 1080, 330, 72, 'paper', at=0, until=w('ten and thirty', dt=-0.4)),
-    P('dots', 420, 560, n=91, cols=13, gap=46, r=14, kind='fish', color='lemon', gone=47, at=0, until=w('ten and thirty', dt=-0.4)),
-    P('dots', 1080, 560, n=50, cols=10, gap=46, r=14, kind='fish', gone=1, at=0, until=w('ten and thirty', dt=-0.4)),
-    tx('47 of 91 Eaten', 420, 800, 68, 'lemon', at=0, until=w('ten and thirty', dt=-0.4)),
-    tx('1 of 50 Eaten', 1080, 800, 68, 'paper', at=0, until=w('ten and thirty', dt=-0.4)),
-    bo([[0, 750], [w('ten and thirty', dt=-0.4), 750], [w('ten and thirty', dt=1.2), 1200]],
-       [[0, 290], [w('ten and thirty', dt=-0.4), 290], [w('ten and thirty', dt=1.2), 430]], 'bird', 260,
-       [[0, 'happy'], [w('Into a bird'), 'excited']], motion='float'),
-    tx('10x to 30x More Likely Eaten', 700, 160, 80, 'lemon', at=w('ten and thirty')),
-    badge(700, 250, at=w('ten and thirty', dt=0.5)),
-    P('loop', 640, 630, items=['bird', 'snail', 'fish'], labels=['Bird', 'Snail', 'Fish'], r=210,
-      k=[[w('where does'), 0], [w('where does', dt=1.6), 2.2], [w('Into a bird'), 2.2], [after(w('Into a bird'), 1.0, 'S17'), 3.6]],
-      run=[[w('Into a bird'), 0.67], [after(w('Into a bird'), 1.0, 'S17'), 0.99]], at=w('where does'), ident='loop'),
-])
-
-w = W('S18')
-N = w('A nudge')
+    place('meadow', 'barn', sx=300),
+    bo(1240, [[0, 'happy'], [a('liver fluke'), 'confused'], [a('grows up inside'), 'worried']], 'cow', h=370, entrance='none'),
+    X('squiggle', 640, 560, len=ramp(a('the liver fluke', -0.3), a('flat worm', 0.3), 120, 420), sw=30, color='#FF9A7A', at=a('the liver fluke', -0.3), ident='fluke', sfx=[[a('the liver fluke'), 'reveal', 3]]),
+    head('Level 2 Has a Schedule!', a('Level two', -0.1), until=a('Meet the', -0.1)), head('The Liver Fluke', a('the liver fluke', -0.2), 'flamingo', 88, until=a('it grows up', -0.1)), head('It Grows Up Inside Cows and Sheep', a('it grows up')),
+], **OUT)
+a = A('S18')
+STP = [('cow', "cow's droppings", 'Eggs Come Out', 330, 0.62), ('snail', 'a snail eats', 'A Snail Eats Them', 750, 1), ('slime', 'coughs up', 'Balls of Slime', 1170, 1), ('ant', 'an ant eats', 'An Ant Eats Those', 1590, 1)]
 scene('S18', [
-    ladder([[N, 0], [after(N, 0.9, 'S18'), 1]], [[N, 0.02], [after(N, 1.3, 'S18'), 1]], sfx=[[N, 'reveal', 3]]),
-    WATER,
-    bo(950, 380, 'bird', 260, 'happy', motion='float'),
-    ollie([[0, 380], [w('flashes'), 520]], FY, 'fish', 300, [[0, 'neutral'], [w('flashes'), 'excited']], motion='swim', at=w('zombie')),
-    dict(t='burst', x=520, y=FY - 120, r=160, color='lemon', at=w('flashes', dt=0.6)),
-    tx('Not a Zombie', 600, 170, 80, 'paper', at=w('zombie'), until=N),
-    ch('stella', 1290, 930, 340, [[0, 'happy'], [N, 'proud']], pose=[[0, None], [N, 'point']], at=after(N, -0.6, 'S18')),
-    tx('Odds: 10x or More', 600, 170, 88, 'lemon', at=w('ten times')),
-])
-
-# ------------------------------------------------------------------ ladder slides in and out between levels
-def ladder_in(sid, a, lit, wheel, **k):
-    """The ladder rides in from the right edge at fraction a (eased over 1.6 s) and docks."""
-    return P('ladder', [[0, 2300], [a, 2300], [after(a, 1.6, sid), LADDER['x']]], LADDER['y'], h=LADDER['h'], ident='ladder', lit=lit, wheel=wheel, at=a, **k)
-
-
-def ladder_out(sid, lit, a=0.0, **k):
-    """The docked ladder slides out to the right at fraction a (it carries in from the last scene)."""
-    return P('ladder', [[0, LADDER['x']], [a, LADDER['x']], [after(a, 1.6, sid), 2300]], LADDER['y'], h=LADDER['h'], ident='ladder', lit=lit, wheel=lit,
-             opacity=[[after(a, 1.4, sid), 1], [after(a, 1.6, sid), 0]], **k)
-
-
-# ======================================================================== 4. Level Two: The Timetable
-BOX = 1200                      # Bo the cow
-w = W('S19')
+    place('meadow', 'barn', sx=300),
+    *[ic(k, x, 420, 270 * m + 40, at=a(p, -0.2), sfx=[[a(p), ['appear', 'tick', 'jump', 'reveal'][i], 3]], **({'ident': 'first'} if not i else {})) for i, (k, p, s, x, m) in enumerate(STP)],
+    *[small(s, x, 590, a(p), 44, 'ink') for k, p, s, x, m in STP],
+    *[dict(t='arrow', x=x0 + 130, y=420, dx=160, dy=0, color='flamingo', w=11, at=a(p, -0.3)) for x0, p in ((330, 'a snail eats'), (750, 'coughs up'), (1170, 'an ant eats'))],
+    ch('kiki', 960, G, 270, [[0, 'neutral'], [a('a snail eats'), 'confused'], [a('coughs up'), 'worried'], [a('an ant eats'), 'shocked'], [a('Nature is'), 'scared']], pose=[[0, None], [a('Nature is'), 'shrug']], at=a(0.4)),
+    head('Nature Is Disgusting!', a('Nature is', -0.1), 'flamingo', 88),
+], **OUT)
+a = A('S19')
 scene('S19', [
-    ladder_out('S19', 1, a=w('Meet the', dt=-1.2)),
-    tx('Level Two: A Schedule', 640, 150, 88, 'paper', at=0),
-    P('squiggle', 640, 420, len=320, sw=10, color='paper', at=w('lancet liver fluke'), ident='fluke'),
-    tx('Lancet Liver Fluke', 640, 540, 72, 'lemon', at=w('lancet liver fluke', dt=0.3)),
-    bo(BOX, 920, 'cow', 360, 'happy', motion='talk', at=w('cows and sheep')),
-    tx('Lives in Cows and Sheep', 640, 660, 60, 'paper', at=w('livers')),
-])
-
-w = W('S20')
+    place('meadow', 'barn', sx=300),
+    ollie(600, [[0, 'neutral'], [a('inside a cow'), 'worried'], [a("cows don't"), 'happy'], [a('not on purpose'), 'scared']], 'ant', h=300, extra=[xray('flukes', k=0, side=-1, r=120)]),
+    bo(1320, [[0, 'happy'], [a("cows don't"), 'confused'], [a('At least'), 'thinking']], 'cow', h=370, pose=[[0, None], [a("cows don't"), 'shrug']]),
+    dict(t='arrow', x=780, y=560, dx=340, dy=0, color='lemon', w=12, at=a('it needs to be', -0.1)), dict(t='strike', x=950, y=560, s=180, at=a("cows don't", 0.2), sfx=[[a("cows don't"), 'tick', 3]]),
+    head('Inside an Ant...', a('inside an ant', -0.3), 'paper', until=a('But it needs', -0.1)), head('...but It Needs a Cow', a('But it needs'), until=a("And cows don't", -0.1)), head("Cows Don't Eat Ants!", a("And cows don't"), 'flamingo', until=a('At least', -0.1)), head('Not on Purpose...', a('At least'), 'paper', 80),
+], **OUT)
+a = A('S20')
+JW = a('right beside', -0.2)
 scene('S20', [
-    tx('Level Two: A Schedule', 640, 150, 88, 'paper'),
-    bo(BOX, 920, 'cow', 360, 'happy', motion='talk'),
-    P('loop', 620, 600, items=['cow', 'snail', 'slime', 'ant'], labels=['Cow', 'Snail', 'Slime', 'Ant'], r=220,
-      k=[[0, 0], [w('droppings'), 0.2], [after(w('droppings'), 0.8, 'S20'), 1], [w('A snail'), 1], [after(w('A snail'), 0.8, 'S20'), 2],
-         [w('balls of slime'), 2], [after(w('balls of slime'), 0.8, 'S20'), 3], [w('an ant'), 3], [after(w('an ant'), 0.8, 'S20'), 4.6]],
-      at=w('droppings', dt=-0.3), ident='loop2'),
-])
-
-w = W('S21')
-OAX = 560
+    place('micro', '-', warm=0.2),
+    X('antinside', 940, 560, fluke=[[0, 0.02], [a('travels up', -0.1), 0.02], [a("the ant's head", 0.8), 0.9], [JW, 0.9], [a('control the jaws'), 1]], bite=[[0, 0], [a('control the jaws'), 0], [a('control the jaws', 0.5), 1]], at=0, sfx=[[a('travels up'), 'glide_up', 3], [a('control the jaws', 0.4), 'impact', 3]]),
+    head('1 Fluke Goes to the Head', a('one single fluke', -0.2), until=JW - 0.005), head('Right Beside the Jaw Nerves', JW, 'aqua'),
+    small('Jaws', 420, 800, a('the jaws', -0.2), 50, 'lemon'), source('Natural History Museum, London', a('one single fluke')),
+], **OUT)
+GX, GB, GH = 960, 980, 560
+TOP = GB - GH + 190
+a = A('S21')
+CLB, BT = a('It climbs', -0.1), a('bites down', -0.1)
 scene('S21', [
-    bo(BOX, 920, 'cow', 360, [[0, 'happy'], [w("cows don't"), 'confused'], [w('Not on purpose'), 'thinking']]),
-    ollie(OAX, 930, 'ant', 330, [[0, 'neutral'], [w('needs to be inside a cow'), 'worried'], [w("cows don't"), 'happy'], [w('Not on purpose'), 'worried']],
-          at=w('inside an ant')),
-    tx('Inside an Ant', 640, 170, 88, 'paper', at=w('inside an ant')),
-    tx('Needs a Cow', 640, 270, 72, 'lemon', at=w('needs to be')),
-    tx("Cows Don't Eat Ants", 900, 420, 76, 'paper', at=w("cows don't")),
-    tx('Not on Purpose', 900, 510, 72, 'red', at=w('Not on purpose')),
-])
-
-w = W('S22')
+    place('meadow', '-', sx=300, day=[[0, 0.9], [a('evening comes', -0.4), 0.8], [a('cools down', 0.6), 0.32], [a('Right where', -0.2), 0.3], [a('for breakfast', 0.4), 0.62]]),
+    X('blade', GX, GB, h=GH, at=0, ident='blade'),
+    *[ic('ant', [[0, 420 + 110 * i], [a('leaves its sisters', -0.2), 420 + 110 * i], [a('leaves its sisters', 2.6), -260 + 110 * i]], 990, 90, pop=False) for i in range(3)],
+    ollie([[0, 760], [a('leaves its sisters', 0.2), 760], [CLB, 930]], [[0, 'happy'], [a('The ant leaves'), 'neutral'], [BT, 'asleep']], 'ant', y=[[0, G], [CLB, G], [BT, TOP]], h=[[0, 280], [CLB, 280], [BT, 200]], sfx=[[CLB, 'glide_up', 3], [BT, 'impact', 2]]),
+    bo([[0, 2200], [a('Right where', -0.3), 2200], [a('Right where', 1.3), 1450]], [[0, 'happy'], [a('for breakfast'), 'excited']], 'cow', h=360, entrance='none', at=a('Right where', -0.3)),
+    head('The Evening Cools Down', a('evening comes', -0.1), 'paper', until=a('The ant leaves', -0.1)), head('Up the Grass...', CLB, until=BT - 0.005), head('...Bite, and Hang On!', BT, 'aqua', until=a('Right where', -0.1)), head('Breakfast Time', a('Right where'), 'flamingo', 84),
+], **OUT)
+a = A('S22')
+LG = a('lets go', -0.1)
 scene('S22', [
-    ollie(OAX, 930, 'ant', 330, 'neutral',
-          extra=[xray('flukes', k=[[w('Just one'), 0], [w('jaws'), 1]], o=[[0, 0], [w('travel'), 0], [after(w('travel'), 0.6, 'S22'), 1]], side=1)]),
-    bo([[0, BOX], [0.25, 2150]], 920, 'cow', 360, 'happy', opacity=[[0.22, 1], [0.25, 0]]),
-    tx("To the Ant's Head", 640, 170, 88, 'paper', at=w('travel')),
-    tx('Next to the Jaw Nerves', 1200, 640, 60, 'lemon', at=w('jaws')),
-])
-
-w = W('S23')
-GX, GY, GT = 960, 960, 560          # the grass blade: x, ground y, height
-CL, BD = w('climbs'), w('bites down')
+    place('meadow', '-', sx=300, day=[[0, 0.62], [a('midday sun', 0.4), 1]]),
+    X('blade', GX, GB, h=GH, ident='blade'),
+    X('thermo', 1420, 740, h=360, v=[[a('midday sun', -0.4), 0.25], [a('would cook', 0.4), 0.95]], at=a('midday sun', -0.4), sfx=[[a('would cook'), 'rise', 3]]),
+    ollie([[0, 930], [LG, 930], [a('climbs down', 0.6), 760]], [[0, 'asleep'], [a('would cook'), 'worried'], [a('would die'), 'scared'], [LG, 'neutral'], [a('back to normal'), 'happy']], 'ant', y=[[0, TOP], [LG, TOP], [a('climbs down', 0.6), G]], h=[[0, 200], [LG, 200], [a('climbs down', 0.6), 280]], sfx=[[LG, 'glide_down', 3]]),
+    head('The Clever Part!', a('the clever part', -0.3), until=a('In the midday', -0.1)), head('Too Hot Up There!', a('would cook', -0.3), 'flamingo', 80, until=a('So when', -0.1)), head('So It Lets Go', LG, until=a('and goes back', -0.1)), head('Back to Normal', a('and goes back'), 'aqua', 80), source('University of Copenhagen (2023)', a('So when')),
+], **OUT)
+a = A('S23')
+U1, D1, AG, TT = a('Cool evening', -0.2), a('Hot day', -0.2), a('Again and again', -0.2), a("That's a timetable", -0.1)
+cyc = [[0, 1], [U1, 0.9], [a('Cool evening', 0.8), 0.3], [D1, 0.3], [a('Hot day', 0.8), 1], [AG, 1], [a('Again and again', 0.7), 0.3], [a('Again and again', 1.6), 1], [a('until a cow', 0.6), 0.55]]
 scene('S23', [
-    P('grass', GX, GY, w=1200, n=40, h=60, tall=GT, tx=0, ident='grass'),
-    P('thermo', 300, 560, v=[[0, 0.7], [w('cools'), 0.7], [after(w('cools'), 2, 'S23'), 0.2]], at=0),
-    tx('Evening', 300, 680, 60, 'aqua', at=w('evening')),
-    *[ic('ant', [[0, 560 + 70 * i], [w('leaves its sisters'), 560 + 70 * i], [after(w('leaves its sisters'), 3, 'S23'), -150 + 70 * i]], 955, 60, pop=False) for i in range(3)],
-    ollie([[0, OAX], [w('leaves'), OAX], [CL, GX]], [[0, 930], [CL, 930], [BD, GY - GT + 40]], 'ant', [[0, 260], [CL, 260], [BD, 180]],
-          [[0, 'neutral'], [BD, 'neutral']]),
-    tx('Bites Down and Hangs On', 1380, 300, 64, 'lemon', at=BD),
-    bo([[0, 2150], [w('in the morning', dt=-1.4), 2150], [w('in the morning'), 1500]], 960, 'cow', 320, 'happy', at=w('in the morning', dt=-1.4)),
-])
+    place('meadow', '-', sx=300, day=cyc),
+    X('blade', GX, GB, h=GH, ident='blade'),
+    ollie([[0, 760], [U1, 760], [a('Cool evening', 0.8), 930]], [[0, 'happy'], [U1, 'neutral']], 'ant', y=[[0, G], [U1, G], [a('Cool evening', 0.9), TOP], [D1, TOP], [a('Hot day', 0.9), G], [AG, G], [a('Again and again', 0.7), TOP], [a('Again and again', 1.5), G], [a('until a cow', 0.5), TOP]], h=[[0, 280], [U1, 280], [a('Cool evening', 0.9), 200]]),
+    X('dial', 480, 520, r=130, a=[[0, 0], [U1, 0], [a('Cool evening', 0.8), 180], [D1, 180], [a('Hot day', 0.8), 360], [AG, 360], [a('Again and again', 1.6), 1080], [a('until a cow', 0.6), 1260]], at=a(0.1), sfx=[[AG, 'step', 3]]),
+    bo([[0, 2200], [a('until a cow', -0.5), 2200], [a('until a cow', 0.9), 1450]], [[0, 'happy'], [TT, 'excited']], 'cow', h=360, entrance='none', at=a('until a cow', -0.5)),
+    head('Cool: Up the Grass', U1, 'aqua', until=D1 - 0.005), head('Hot: Back Down', D1, 'tangerine', until=AG - 0.005), head('Again and Again', AG, 'paper', until=a("That's not", -0.1)), head('Not a Mistake...', a("That's not"), 'paper', until=TT - 0.005), head('...a Timetable!', TT, size=96),
+], **OUT)
 
-w = W('S24')
-LG = w('lets go')
+# ================================================================ 5. Level Three: The Leash
+CX = 430
+a = A('S24')
 scene('S24', [
-    P('grass', GX, GY, w=1200, n=40, h=60, tall=GT, tx=0, ident='grass'),
-    P('thermo', 300, 560, v=[[0, 0.2], [w('midday heat'), 0.2], [after(w('midday heat'), 1.5, 'S24'), 0.95]]),
-    P('sun', 760, 560, k=[[0, 0.05], [w('midday heat'), 0.5]], R=420, at=w('midday', dt=-0.6)),
-    ollie(GX, [[0, GY - GT + 40], [LG, GY - GT + 40], [after(LG, 1.6, 'S24'), 940]], 'ant', [[0, 220], [LG, 220], [after(LG, 1.6, 'S24'), 300]],
-          [[0, 'neutral'], [w('die'), 'worried'], [LG, 'happy']]),
-    bo([[0, 1500], [w('midday heat', dt=-1.0), 1500], [w('midday heat', dt=0.8), 2300]], 960, 'cow', 320, 'happy'),
-    *sci('tess', 1560, 'Copenhagen Team', w('In 2023'), expr='happy'),
-    P('dots', 1560, 330, n=40, cols=10, gap=30, r=8, color='paper', mark=[[w('tagged'), 0], [after(w('tagged'), 1.5, 'S24'), 40]], at=w('tagged')),
-    tx('Several Hundred Ants Tagged', 1520, 210, 52, 'paper', at=w('tagged')),
-    tx('Temperature Decides', 1300, 470, 60, 'lemon', at=w('clear link')),
-    chip('Univ. of Copenhagen, Behavioral Ecology, 2023', at=w('In 2023')),
-])
-
-w = W('S25')
-U1, D1, NN, TT = w('Cool evening'), w('Hot day'), w('Night after night'), w('timetable')
-TOP, BOT = GY - GT + 40, 940
+    place('pondside'),
+    ollie(CX, [[0, 'happy'], [a('is a hairworm'), 'worried'], [a('three or four'), 'shocked']], 'cricket', h=350, entrance='none', extra=[xray('worm', k=1, r=130, o=[[0, 0], [a('The creature inside', -0.2), 0], [a('The creature inside', 0.3), 1], [a('And it can grow', -0.1), 1], [a('And it can grow', 0.3), 0]])]),
+    X('squiggle', 1130, 470, len=[[a('And it can grow', -0.2), 160], [a('longer than', 0.4), 1080]], sw=20, color='#FFE6B8', at=a('And it can grow', -0.2), ident='worm', sfx=[[a('three or four'), 'stretch', 3]]),
+    head('Back to Our Cricket!', a('Now, back', -0.1), until=a('The creature', -0.1)), head('The Hairworm', a('a hairworm', -0.2), 'flamingo', 92, until=a('And it can', -0.1)), head('3 or 4 Times Longer Than the Cricket!', a('three or four', -0.3)),
+], **OUT)
+a = A('S25')
 scene('S25', [
-    P('grass', GX, GY, w=1200, n=40, h=60, tall=GT, tx=0, ident='grass'),
-    P('dial', 400, 440, r=140, a=[[0, 0], [U1, 180], [D1, 360], [NN, 540], [after(NN, 2.0, 'S25'), 900]], at=0),
-    ollie(GX, [[0, BOT], [U1, BOT], [after(U1, 1.5, 'S25'), TOP], [D1, TOP], [after(D1, 1.5, 'S25'), BOT], [NN, BOT], [after(NN, 1.0, 'S25'), TOP], [after(NN, 2.0, 'S25'), BOT], [after(NN, 2.6, 'S25'), BOT], [after(NN, 3.6, 'S25'), TOP]],
-          'ant', [[0, 300], [U1, 300], [after(U1, 1.5, 'S25'), 220], [D1, 220], [after(D1, 1.5, 'S25'), 300], [NN, 300], [after(NN, 1.0, 'S25'), 220], [after(NN, 2.0, 'S25'), 300], [after(NN, 2.6, 'S25'), 300], [after(NN, 3.6, 'S25'), 220]],
-          'neutral'),
-    tx('Cool: Up', 400, 680, 64, 'aqua', at=U1), tx('Hot: Down', 400, 760, 64, 'tangerine', at=D1),
-    bo([[0, 2150], [w('grazing animal', dt=-1.0), 2150], [w('grazing animal', dt=0.6), 1240]], 960, 'cow', 320, 'happy', at=w('grazing animal', dt=-1.0)),
-    tx('Not a Random Fault', 640, 170, 80, 'paper', at=w('random fault'), until=TT),
-    ladder_in('S25', w('random fault', dt=-1.6), [[0, 1], [w('timetable', dt=-0.4), 1], [w('timetable', dt=0.4), 2]], [[0, 1], [w('timetable', dt=-0.4), 1], [w('timetable', dt=0.8), 2]], sfx=[[w('timetable', dt=-0.2), 'reveal', 3]]),
-    tx('A Timetable', 640, 170, 96, 'lemon', at=TT),
-])
-
-# ======================================================================== 5. Level Three: The Leash
-P2 = dict(x=1150, y=830, w=1100, h=270)        # the pond again, a little to the left (no ladder in the way)
-M2 = (1560, 190)
-CX = 380                                        # Ollie the cricket on the bank
-
-
-def pond2(**k):
-    return P('pond', P2['x'], P2['y'], w=P2['w'], h=P2['h'], rx=M2[0] - P2['x'] - 30, ident='pond2', **k)
-
-
-def night2():
-    return [P('moon', *M2, r=76, ident='moon2'), P('grass', 300, 905, w=620, n=24, h=90, ident='bank2')]
-
-
-w = W('S26')
+    place('pondside'),
+    X('squiggle', 1130, 470, len=1080, sw=20, color='#FFE6B8', until=a('Imagine a rope', 0.3), ident='worm'),
+    X('longrope', 1080, 500, w=1140, k=ramp(a('Imagine a rope'), a('as you are', 0.2)), at=a('Imagine a rope', -0.1), until=a('folded up', 0.4), sfx=[[a('Imagine a rope'), 'stretch', 3]]),
+    ch('kiki', 1080, G, 340, [[0, 'happy'], [a('three times'), 'amazed'], [a('folded up'), 'scared'], [a('Sorry'), 'worried']], pose=[[0, None], [a('Imagine a rope'), 'reach'], [a('folded up'), 'hug'], [a('Sorry'), 'shrug']], at=a(0.2), wear=[xray('worm', k=ramp(a('folded up', 0.3), a('your belly', 0.4), 0.3, 1.0), r=150, o=show(a('folded up', 0.2), a('folded up', 0.6)))]),
+    ollie(CX, [[0, 'worried'], [a('Yeah'), 'sad']], 'cricket', h=350),
+    head('A Rope 3 Times as Long as You...', a('Imagine a rope'), until=a('folded up', -0.1)), head('...Inside Your Belly!', a('folded up'), 'flamingo', 84, until=a('Yeah', -0.1)), head('Sorry About That', a('Sorry'), 'paper', 76),
+], **OUT)
+a = A('S26')
+J = a('The cricket jumps', -0.1); LD = a('The cricket jumps', 0.6)
 scene('S26', [
-    *night2(), pond2(),
-    ollie(CX, 900, 'cricket', 340, 'happy', at=w('creature inside')),
-    tx('The Hairworm', 820, 170, 88, 'paper', at=w('hairworm')),
-    P('squiggle', 860, 420, len=[[w('three to four'), 60], [after(w('three to four'), 1.6, 'S26'), 820]], sw=10, color='paper', at=w('A single worm'), ident='worm'),
-    tx('3 to 4 Times Longer Than Its Host', 860, 560, 60, 'lemon', at=w('three to four')),
-], bg='space')
-
-w = W('S27')
+    place('pondside', ripple=[[0, 0], [LD, 0], [min(1, LD + 1.6 / a.sec), 1]], ripX=880, ripY=850),
+    ollie([[0, CX], [a('So it needs', 0.3), CX], [J, 580], [LD, 880]], [[0, 'neutral'], [J, 'excited']], 'cricket', y=[[0, G], [J, G], [a('The cricket jumps', 0.3), 640], [LD, 870]], h=350, until=min(1, LD + 0.3 / a.sec), sfx=[[J, 'jump', 3], [LD, 'impact', 3]]),
+    X('squiggle', [[0, 1200], [a('wriggles out', -0.1), 900], [1, 1560]], [[0, 850], [a('wriggles out', -0.1), 850], [1, 830]], len=ramp(a('wriggles out', -0.1), a('swims away'), 80, 520), sw=20, color='#FFE6B8', speed=7, at=a('wriggles out', -0.1), sfx=[[a('wriggles out'), 'reveal', 3]]),
+    X('squiggle', 1240, 500, len=420, sw=20, color='#FFE6B8', at=a(0.0), until=a('So it needs', 0.1), ident='worm'),
+    head('The Worm Lives in Water', a('lives in water', -0.5), until=a('So it needs', -0.1)), head('It Needs a Ride!', a('So it needs'), 'aqua', 84, until=J - 0.005), head('Splash!', LD - 0.01, 'aqua', 110, until=a('and the worm', -0.1)), head('The Worm Is Free', a('and the worm'), size=84),
+], **OUT)
+a = A('S27')
 scene('S27', [
-    *night2(), pond2(),
-    ollie(CX, 900, 'cricket', 340, 'neutral', extra=[xray('worm', k=1, o=[[0, 0], [0.5, 0], [0.62, 1]], side=1)]),
-    P('squiggle', [[0, 860], [0.45, 860], [0.6, CX + 230]], [[0, 420], [0.45, 420], [0.6, 640]], len=[[0, 820], [0.45, 820], [0.6, 260]],
-      coil=[[0.45, 0], [0.6, 1]], sw=10, color='paper', ident='worm', opacity=[[0.58, 1], [0.64, 0]]),
-    ch('kiki', [[0, 2150], [w('Imagine', dt=-1.2), 2150], [w('Imagine', dt=0.6), 1700]], 930, 340, [[0, 'neutral'], [w('rope'), 'shocked'], [w('belly'), 'worried']],
-       at=w('Imagine', dt=-1.2)),
-    P('rope', 1830, 930, h=[[w('rope'), 0], [after(w('rope'), 1.4, 'S27'), 860]], at=w('rope')),
-    tx('3x Your Height', 1150, 330, 72, 'lemon', at=w('three times')),
-], bg='space')
-
-w = W('S28')
-J = w('jumping into pools')
+    place('lab', 'window', 'shelf'),
+    ollie(700, [[0, 'neutral'], [a('thirsty'), 'tired'], [a('a myth'), 'happy']], 'cricket', h=340, at=a(0.1)),
+    ic('glass', 1080, 420, 300, at=a('thirsty', -0.4), until=a('In 2011', 0.3), sfx=[[a('thirsty'), 'appear', 2]]), stamp('Myth!', 1080, 420, at=a('a myth', -0.1), size=130),
+    ch('tess', 1200, G, 340, [[0, 'happy'], [a('to the test'), 'excited']], pose=[[0, None], [a('to the test', -0.3), 'point']], wear=costume('coat'), at=a('In 2011', -0.2)),
+    head('Does the Worm Make It Thirsty?', a('makes the cricket', -0.4), 'paper', until=a("But that's", -0.1)), head("No! That's a Myth", a("But that's"), 'flamingo', 80, until=a('In 2011', -0.1)), head('Tested in 2011', a('In 2011'), 'paper', 80),
+], **OUT)
+a = A('S28')
+EV, HL = a('Every single', -0.2), a('Healthy ones', -0.2)
 scene('S28', [
-    *night2(), pond2(ripple=[[after(J, 0.6, 'S28'), 0], [after(J, 2.6, 'S28'), 1]], ripX=780 - P2['x'], ripY=20),
-    tx('The Adult Worm Lives in Water', 860, 170, 80, 'paper', at=0),
-    ollie([[0, CX], [J, CX], [after(J, 0.7, 'S28'), 780]], [[0, 900], [J, 900], [after(J, 0.35, 'S28'), 760], [after(J, 0.7, 'S28'), 900], [after(J, 1.2, 'S28'), 950]],
-          'cricket', 340, [[0, 'neutral'], [J, 'neutral']], opacity=[[after(J, 0.75, 'S28'), 1], [after(J, 1.2, 'S28'), 0]],
-          sfx=[[after(J, 0.7, 'S28'), 'impact', 3]]),
-    P('squiggle', [[0, 800], [w('wriggles out'), 800], [after(w('wriggles out'), 3, 'S28'), 1400]], 860, len=260, sw=9, color='paper',
-      at=w('wriggles out'), opacity=[[w('wriggles out'), 0], [after(w('wriggles out'), 0.5, 'S28'), 1]]),
-    tx('Pools and Streams', 1300, 560, 60, 'aqua', at=J),
-], bg='space')
-
-w = W('S29')
-TA = w('Fleur Ponton', dt=-1.6)
+    place('lab', '-'),
+    X('arena', 520, 520, w=720, h=440, mode='light', k=[[0, 0], [EV, 0], [a('towards a lamp', 0.6), 1]], lamp=show(a('It was light'), a('It was light', 0.5)), at=a('It was light', -0.5), sfx=[[a('It was light'), 'reveal', 3]]), small('Infected: All of Them', 520, 800, EV, 46, 'lemon'),
+    X('arena', 1400, 520, w=720, h=440, mode='wander', at=HL, sfx=[[HL, 'move', 2]]), small("Healthy: Many Don't Bother", 1440, 800, HL, 46, 'paper'),
+    ch('tess', 960, G + 20, 230, [[0, 'neutral'], [a('It was light'), 'amazed'], [HL, 'happy']], pose=[[0, None], [EV, 'pointL'], [HL, 'point']], wear=costume('coat')),
+    head('Not Thirst...', a('had nothing', -0.2), 'paper', 80, until=a('It was light', -0.1)), head('...Light!', a('It was light'), size=100, until=EV - 0.005), head('Every Single One Went to the Lamp', EV), source('Ponton et al., Behavioral Ecology (2011)', EV),
+], **OUT)
+a = A('S29')
+WT = a('Water!', -0.1)
 scene('S29', [
-    ollie(CX + 40, 920, 'cricket', 340, [[0, 'neutral'], [w('thirsty'), 'confused'], [w('myth'), 'happy']]),
-    ic('glass', 820, 330, 220, at=w('thirsty')),
-    tx('Thirsty?', 820, 520, 72, 'paper', at=w('thirsty')),
-    stamp('Myth', 820, 360, at=w('myth'), size=130),
-    *sci('tess', [[0, 2150], [TA, 2150], [after(TA, 1.6, 'S29'), 1420]], 'Fleur Ponton', TA, tag_at=w('Fleur Ponton'), expr='happy'),
-    ic('lamp', [[0, 2280], [TA, 2280], [after(TA, 1.6, 'S29'), 1600]], 600, 170, at=TA, ident='lamp', pop=False),
-    tx('2011: Tested in the Lab', 1420, 200, 64, 'lemon', at=w('In 2011')),
-])
-
-w = W('S30')
-B1 = w('blind infected')
+    place('pondside', glint=[[0, 0.6], [a('What shines'), 0.6], [WT, 1], [a('Water!', 0.8), 1.5]]),
+    ollie([[0, CX], [a('may simply', 0.2), CX], [1, 640]], [[0, 'thinking'], [WT, 'amazed'], [a('straight into'), 'love']], 'cricket', h=350, pose=[[0, 'chin'], [WT, 'reach'], [a('The cricket may'), None]], at=a(0.2)),
+    head('Why Light?', a('So why light', -0.1), 'paper', 92, until=a('Well, think', -0.1)), head('What Shines at Night?', a('What shines', -0.1), 'paper', 76, until=WT - 0.005), head('Water!', WT, 'aqua', 112, sfx=[[WT, 'reveal', 3]], until=a('The cricket may', -0.1)), head('Following the Shimmer...', a('The cricket may')),
+], **OUT)
+a = A('S30')
+FD = a('the spell fades', -0.1)
 scene('S30', [
-    ic('lamp', 1600, 600, 170, ident='lamp', until=0.1),
-    P('arena', 560, 470, w=600, h=360, mode='light', k=[[w('Every single'), 0], [after(w('Every single'), 2.5, 'S30'), 1]], label='Infected: All Go to the Light',
-      at=w('Every single', dt=-0.4), until=B1),
-    P('arena', 1290, 470, w=600, h=360, mode='wander', label='Healthy: About Half Never Do', at=w('About half')),
-    tx('Thirsty Healthy Crickets: No', 1290, 830, 52, 'paper', at=w('Thirsty healthy')),
-    P('arena', 560, 470, w=600, h=360, mode='light', blind=True, label='Blind Infected: Ignore It', at=B1),
-    chip('Ponton et al., Behavioral Ecology, 2011', at=w('Every single')),
-])
-
-w = W('S31')
-WA = w('Water.')
+    place('pondside'),
+    ollie([[0, 640], [a('climb back out', -0.3), 640], [a('climb back out', 0.8), 470]], [[0, 'confused'], [a('climb back out'), 'worried'], [FD, 'happy'], [a('live on'), 'excited']], 'cricket', h=350,
+          extra=[dict(t='x008_wet', at='body', o2=[[0, 1], [FD, 1], [min(1, FD + 0.1), 0]]), strings(s=0.9, snap=[[0, 0], [FD, 0], [a('the spell fades', 0.8), 1]])], pose=[[0, None], [a('live on'), 'armsUp']], sfx=[[FD, 'stretch', 3]]),
+    X('tl', 1230, 500, w=820, k=[[0, 0], [a('about a day', -0.3), 0.02], [a('about a day', 0.3), 0.16], [a('for months', -0.2), 0.16], [a('for months', 0.8), 1]], marks=[dict(x=0.14, label='1 Day'), dict(x=0.96, label='Months')], size=52, at=a('about a day', -0.3)),
+    head("It Doesn't Always Die!", a("doesn't always", -0.2), 'aqua', until=a('If it can', -0.1)), head('The Spell Fades', FD, size=84, until=a('And some', -0.1)), head('Some Live On for Months', a('And some'), 'aqua'),
+], **OUT)
+a = A('S31')
+LS = a("It's on a leash", -0.1)
 scene('S31', [
-    *night2(), pond2(shimmer=[[0, 1], [WA, 1], [after(WA, 1, 'S31'), 1.7]]),
-    ollie([[0, CX], [w('straight into'), CX], [after(w('straight into'), 1.6, 'S31'), 520]], 900, 'cricket', 340,
-          [[0, 'thinking'], [WA, 'amazed']], look=[1, -0.3]),
-    tx('Why Light?', 820, 170, 96, 'paper', at=0),
-    tx('Water', 1200, 560, 110, 'aqua', at=WA),
-    tx('Only Works Near Water', 820, 290, 60, 'lemon', at=w('only seems')),
-], bg='space')
+    place('hall', 'frames'),
+    ladder([[0, 2], [LS, 2], [a("It's on a leash", 0.8), 3]], sfx=[[LS, 'reveal', 3]]),
+    ollie(560, [[0, 'happy'], [LS, 'confused'], [a('the zombies'), 'scared']], 'cricket', h=330, at=a(0.1)),
+    ch('stella', 1050, G, 330, [[0, 'happy'], [LS, 'excited'], [a('the zombies'), 'shocked']], pose=[[0, None], [LS, 'point'], [a('the zombies'), 'shrug']], at=a(0.4)),
+    ic('leash', 800, 410, 280, at=LS), head('Not Destroyed...', a("isn't destroyed", -0.3), 'paper', until=LS - 0.005), head('...on a Leash!', LS, size=92, until=a('But first', -0.1)), head('But First: Zombies!', a('But first'), 'flamingo', 84),
+], **OUT)
 
-w = W('S32')
-FD = w('fades')
+# ================================================================ 6. Level Four: The Puppet
+SX, LFY = 1180, 330
+UNDER = LFY + 330
+def march(a0=0, n=6, y=1010, **k): return [ic('ant', [[0, 1500 - 250 * i], [1, 2150 - 250 * i]], y, 110, pop=False, at=a0, **k) for i in range(n)]
+a = A('S32')
 scene('S32', [
-    *night2(), pond2(),
-    ollie([[0, 520], [w('climbs out', dt=-0.4), 520], [w('climbs out', dt=1.2), CX]], 900, 'cricket', 340,
-          [[0, 'confused'], [FD, 'happy'], [w('months'), 'excited']],
-          extra=[dict(t='x008_wet', at='body', o2=[[0, 1], [FD, 1], [after(FD, 2, 'S32'), 0]]), strings(s=0.35, snap=[[FD, 0], [after(FD, 0.6, 'S32'), 1]])],
-          sfx=[[FD, 'stretch', 3]]),
-    tx("The Cricket Doesn't Always Die", 820, 170, 76, 'paper', at=w("doesn't always")),
-    P('tl', 820, 380, w=900, k=[[w('about a day'), 0], [after(w('about a day'), 0.8, 'S32'), 0.15], [w('months'), 0.15], [after(w('months'), 1.4, 'S32'), 1]],
-      marks=[dict(x=0.12, label='About 1 Day'), dict(x=0.92, label='Months')], size=48, at=w('about a day')),
-], bg='space')
-
-w = W('S33')
-LS = w('on a leash')
+    place('rainforest', 'big'),
+    *march(),
+    ollie(960, [[0, 'happy'], [a('is hunting ants'), 'scared'], [a('the very same'), 'worried']], 'ant', h=330, entrance='none'),
+    X('spores', 960, 150, w=1300, h=680, n=44, k=show(a('is hunting'), a('is hunting', 1.0)), at=a('a fungus', -0.2)),
+    head('A Fungus Is Hunting Ants!', a('a fungus', -0.2), 'flamingo', 76, until=a("It isn't even", -0.1)), head('Not Even an Animal', a("It isn't even"), 'paper', until=a('But it plays', -0.1)), head('The Same Deadly Game', a('But it plays')),
+], **OUT)
+a = A('S33')
+LV, CL, BT, DI = a('leaves the trail', -0.1), a('It climbs', -0.1), a('It bites', -0.1), a('And it dies', -0.1)
+stem = [X('stem', SX, 975, h=975 - LFY, ident='stem'), X('leaf', SX + 230, LFY, w=560, ident='leaf')]
 scene('S33', [
-    # the moon drifts left to make room for the ladder
-    P('moon', [[0, M2[0]], [w('Remember', dt=-1.2), M2[0]], [w('Remember', dt=0.8), 1200]], M2[1], r=76, ident='moon2'),
-    P('grass', 300, 905, w=620, n=24, h=90, ident='bank2'),
-    ollie(CX, 900, 'cricket', 340, [[0, 'happy'], [w('the zombies'), 'scared']]),
-    tx('Not Destroyed', 760, 200, 80, 'paper', at=0, until=LS),
-    ic('leash', 760, 420, 240, at=LS, ident='leash'),
-    tx('On a Leash', 760, 600, 88, 'lemon', at=LS),
-    ladder_in('S33', w('Remember'), [[0, 2], [LS, 2], [w('Remember', dt=1.8), 2], [w('Remember', dt=2.7), 3]], [[0, 2], [w('Remember', dt=1.8), 2], [w('Remember', dt=3.0), 3]],
-              sfx=[[w('Remember', dt=1.8), 'reveal', 3]]),
-    tx('Next: the Zombies', 760, 760, 60, 'flamingo', at=w('the zombies')),
-], bg='space')
-
-# ======================================================================== 6. Level Four: The Puppet
-JUNGLE = P('jungle', 960, 540, ident='jungle')
-SX, SG, LY = 1150, 960, 360        # plant stem x, ground, leaf height
-UNDER = LY + 290                    # Ollie's feet when he hangs under the leaf
-
-
-def trail(a, sid, n=5, y=968):
-    """Mini ants marching along the forest floor, left to right."""
-    return [ic('ant', [[0, -60 - 140 * i], [1, 2100 - 140 * i]], y, 60, pop=False, at=a) for i in range(n)]
-
-
-w = W('S34')
+    place('rainforest', 'big'), *march(), *stem,
+    ollie([[0, 700], [LV, 700], [CL, SX - 90]], [[0, 'happy'], [LV, 'neutral'], [BT, 'neutral'], [DI, 'asleep']], 'ant', y=[[0, G], [CL, G], [BT, UNDER]], h=[[0, 320], [CL, 320], [BT, 240]], extra=[strings(s=[[0, 0], [LV, 0], [a('leaves the trail', 0.6), 1]])], sfx=[[LV, 'stretch', 3], [CL, 'glide_up', 3], [BT, 'impact', 2]]),
+    head('It Leaves the Trail', LV, 'paper', until=CL - 0.005, x=780), head('Climbs a Plant', CL, 'paper', until=BT - 0.005, x=780), head('Bites a Leaf', BT, size=84, x=780, until=DI - 0.005), head('...and Never Lets Go', DI, 'flamingo', x=780), source('Hughes et al., BMC Ecology (2011)', CL),
+], **OUT)
+a = A('S34')
 scene('S34', [
-    JUNGLE,
-    tx('Ophiocordyceps', 760, 170, 96, 'lemon', at=w('Ophiocordyceps')),
-    tx('Infects Carpenter Ants', 760, 280, 60, 'paper', at=w('carpenter ants')),
-    *trail(0, 'S34'),
-    ollie(700, 930, 'ant', 330, 'happy', at=w('carpenter ants')),
-    ch('stella', 1450, 930, 340, [[0, 'happy'], [w('not an animal'), 'proud']], pose=[[0, None], [w("It's a fungus"), 'point']], at=w("It's a fungus", dt=-0.4),
-       wear=[dict(t='x008_glass', at='body', dx=125, dy=-10)]),
-    dict(t='text', s='A Fungus, Not an Animal', x=1450, y=480, size=46, color='ink', bg='paper', font='body', at=w("It's a fungus"), w=640),
-])
-
-w = W('S35')
-LV, CB, BT, DI = w('leaves the trail'), w('climbs a plant'), w('bites the main vein'), w('dies there')
+    place('rainforest', 'big'), *stem,
+    ollie(SX - 90, 'asleep', 'ant', y=UNDER, h=240, extra=[strings(s=1)]),
+    *[dict(t='circle', x=x, y=500, r=120, fill='#2F6A8A', stroke='lemon', w=8, at=a(p, -0.1), sfx=[[a(p), 'appear', 3]]) for x, p in ((280, "It's cool"), (560, 'damp'), (840, 'and shady'))],
+    X('thermo', 280, 560, h=130, v=0.2, at=a("It's cool")), ic('smell', 560, 500, 130, at=a('damp')), ic('leaf', 840, 500, 170, at=a('and shady')),
+    small('Cool', 280, 680, a("It's cool"), 50), small('Damp', 560, 680, a('damp'), 50), small('Shady', 840, 680, a('and shady'), 50),
+    head('Why There?', a('Why there', -0.1), 'paper', 84, until=a('Because that spot', -0.1), x=780), head('The Perfect Spot for a Fungus', a('Because that spot'), x=780, until=a('Like a green', -0.1)), head('Like a Greenhouse!', a('Like a green'), 'aqua', 80, x=780),
+], **OUT)
+a = A('S35')
+SK_, SP = a('a stalk grows', -0.1), a('it rains spores', -0.1)
 scene('S35', [
-    JUNGLE,
-    *trail(0, 'S35'),
-    P('stem', SX, SG, h=SG - LY, at=w('leaves the trail', dt=-0.6)),
-    P('leaf', SX + 200, LY, w=480, at=w('leaves the trail', dt=-0.3), ident='leaf'),
-    ollie([[0, 700], [LV, 700], [CB, SX - 70]], [[0, 930], [CB, 930], [BT, UNDER]], 'ant', [[0, 330], [CB, 330], [BT, 240]],
-          [[0, 'happy'], [LV, 'neutral'], [DI, 'sad']], extra=[strings(s=[[BT, 0], [after(BT, 1.2, 'S35'), 1]], len=900)],
-          sfx=[[BT, 'stretch', 3]]),
-    dict(t='line', x=SX - 260, y=SG, dx=0, dy=-(SG - UNDER + 30), color='lemon', w=6, secs=1.2, at=w('25')),
-    tx('25 cm', SX - 390, 760, 64, 'lemon', at=w('25')),
-    tx('Leaves the Trail', 520, 200, 72, 'paper', at=LV, until=BT),
-    tx('Bites the Vein Under a Leaf', 520, 200, 72, 'paper', at=BT),
-    tx('Dies Still Biting', 520, 300, 60, 'flamingo', at=DI),
-])
-
-w = W('S36')
+    place('rainforest', 'big'), *stem,
+    X('stem', SX - 95, UNDER - 210, h=ramp(SK_, a('a stalk grows', 1.2), 1, 260), rot=-62, at=SK_, sfx=[[SK_, 'stretch', 3]]), dict(t='circle', x=SX - 325, y=UNDER - 332, r=ramp(a('a stalk grows', 0.8), a('a stalk grows', 1.5), 2, 34), fill='tangerine', w=0, stroke='tangerine', at=a('a stalk grows', 0.8)),
+    ollie(SX - 90, 'asleep', 'ant', y=UNDER, h=240, extra=[strings(s=[[0, 1], [SK_, 1], [min(1, SK_ + 0.1), 0]])]),
+    X('spores', SX - 330, UNDER - 300, w=620, h=640, n=60, k=show(SP, a('it rains spores', 0.8)), at=SP, sfx=[[SP, 'fear', 2]]), *march(SP),
+    head('A Few Days Later...', a('A few days', -0.1), 'paper', until=SK_ - 0.005, x=780), head('A Stalk Grows Out!', SK_, 'flamingo', 80, x=780, until=SP - 0.005), head("It's Raining Spores", SP, size=80, x=780),
+], **OUT)
+a = A('S36')
 scene('S36', [
-    JUNGLE,
-    P('stem', SX, SG, h=SG - LY), P('leaf', SX + 200, LY, w=480, ident='leaf'),
-    ollie(SX - 70, UNDER, 'ant', 240, 'sad', extra=[strings(s=1, len=900)]),
-    P('sun', 760, 600, k=[[0, 0.1], [w('middle of the day'), 0.1], [after(w('middle of the day'), 2.2, 'S36'), 0.5]], R=480, at=0),
-    *sci('reggie', 300, 'David Hughes', w('David Hughes', dt=-1.6), tag_at=w('David Hughes')),
-    tx('Around Midday', 760, 400, 64, 'lemon', at=w('middle of the day')),
-    tx('Best Spot for the Fungus to Grow', 760, 500, 52, 'paper', at=w('best conditions')),
-    chip('Hughes et al., BMC Ecology, 2011', at=w('David Hughes')),
-])
-
-w = W('S37')
-ST = w('a stalk grows')
+    place('hall', 'frames'),
+    X('leaf', 1040, 470, w=700, stone=ramp(a('a fossil leaf', -0.6), a('a fossil leaf', 0.3)), bites=ramp(a('the same bite', -0.2), a('bite marks', 0.8)), still=True, at=a(0.0), sfx=[[a('a fossil leaf'), 'reveal', 3]]),
+    ch('reggie', 1560, G, 330, [[0, 'neutral'], [a('Scientists found'), 'amazed'], [a('million years'), 'shocked']], pose=[[0, None], [a('the same bite', -0.2), 'pointL']], wear=costume('coat'), at=a('Scientists found', -0.4)),
+    head('For a Very Long Time...', a('very long time', -0.5), 'paper', until=a('Scientists found', -0.1)), head('The Same Bite Marks!', a('the same bite', -0.2), until=a("It's about", -0.1)), head('48 Million Years Old', a('48 million', -0.3), 'aqua', 84), dict(badge(980, 205, at=a('48 million'), s='estimate')),
+], **OUT)
+a = A('S37')
+WR = a("And it's wrong", -0.1)
 scene('S37', [
-    JUNGLE,
-    P('stem', SX, SG, h=SG - LY), P('leaf', SX + 200, LY, w=480, ident='leaf'),
-    ollie(SX - 70, UNDER, 'ant', 240, 'sad', opacity=[[0, 1], [ST, 1], [after(ST, 1.5, 'S37'), 0.45]], extra=[strings(s=[[0, 1], [ST, 1], [after(ST, 1, 'S37'), 0]], len=900)]),
-    P('stem', SX - 160, UNDER - 170, h=[[ST, 0], [after(ST, 1.5, 'S37'), 200]], rot=-60, at=ST),
-    P('spores', SX - 330, UNDER - 250, w=300, h=420, k=[[w('rains spores'), 0], [after(w('rains spores'), 1, 'S37'), 1]], at=w('rains spores')),
-    tx('A Few Days Later', 520, 200, 72, 'paper', at=after(0, 1.0, 'S37'), until=w('Scientists')),
-    # S36's researcher, sun and captions fade out together instead of the tag cutting
-    *[dict(e, until=after(0, 1.2, 'S37')) for e in sci('reggie', 300, 'David Hughes', 0)],
-    P('sun', 760, 600, k=0.5, R=480, at=0, until=after(0, 1.2, 'S37')),
-    tx('Around Midday', 760, 400, 64, 'lemon', at=0, until=after(0, 1.2, 'S37')),
-    tx('Best Spot for the Fungus to Grow', 760, 500, 52, 'paper', at=0, until=after(0, 1.2, 'S37')),
-    P('leaf', 520, 520, w=420, stone=1, bites=[[w('bite marks'), 0], [after(w('bite marks'), 1.2, 'S37'), 1]], still=True, at=w('fossil leaf', dt=-0.6)),
-    tx('48 Million Years Old', 520, 760, 72, 'lemon', at=w('48 million')),
-])
-
-w = W('S38')
+    place('hall', '-'),
+    ch('kiki', 1500, G, 340, [[0, 'thinking'], [a('Right?'), 'happy'], [a('almost everybody'), 'proud'], [WR, 'shocked']], pose=[[0, 'chin'], [a('Right?'), 'wide'], [WR, 'shrug']], at=a(0.2)),
+    dict(t='circle', x=760, y=520, r=290, fill='#3E7FC4', stroke='lemon', w=9, at=a(0.1)), ollie(760, 'neutral', 'ant', y=770, h=290, at=a(0.3), entrance='none', extra=[strings(s=ramp(a('pulling the strings', -0.2), a('pulling the strings', 0.4)), len=430)]), X('brain', 760, 330, s=170, glow=1, at=a("the ant's brain", -0.3), sfx=[[a("the ant's brain"), 'appear', 3]]),
+    stamp('Wrong!', 760, 520, at=WR, size=150),
+    head('The Fungus Sits in the Brain?', a('must be sitting', -0.3), 'paper', until=WR - 0.005), head('Not True!', WR, 'flamingo', 92),
+], **OUT)
+a = A('S38')
+EV = a('There was fungus', -0.1)
 scene('S38', [
-    JUNGLE,
-    ch('kiki', 1600, 930, 360, [[0, 'thinking'], [w('wrong'), 'shocked']], pose=[[0, 'chin'], [w('wrong'), None]], at=w('So surely', dt=-0.5)),
-    dict(t='bubble', x=900, y=430, w=560, h=420, tail=1, at=w('So surely')),
-    P('xray', 900, 430, mode='fungus', k=1, clear=0, r=150, at=w('inside the ant', dt=0.2)),
-    tx('Fungus in the Brain?', 900, 760, 60, 'paper', at=w('inside the ant')),
-    stamp('Wrong', 900, 430, at=w('wrong', dt=-0.3), size=140),
-])
-
-w = W('S39')
-SL = w('sliced')
+    place('lab', '-'),
+    X('slices', 960, 520, k=ramp(a('sliced infected', -0.1), a('rebuilt them', 0.8)), rot=0, at=a('sliced infected', -0.3), until=EV, scale=1.8, sfx=[[a('sliced infected'), 'step', 3]]),
+    X('antinside', 960, 500, fungus=ramp(EV, a('like a net', 0.4)), at=EV - 0.01, sfx=[[EV, 'reveal', 3]], ident='antx'),
+    ch('reggie', 230, G, 270, [[0, 'happy'], [EV, 'shocked']], pose=[[0, None], [a('rebuilt them'), 'point']], wear=costume('coat'), at=a(0.1)),
+    head('About 2,000 Paper-Thin Slices', a('sliced infected', -0.1), 'paper', until=a('and rebuilt', -0.1)), head('Rebuilt on a Computer', a('and rebuilt'), 'paper', until=EV - 0.005), head('Fungus Everywhere!', EV, 'flamingo', 88, until=a('It wrapped', -0.1)), head('Around the Muscles, and Inside', a('It wrapped')), source('Fredericksen et al., PNAS (2017)', a('In 2017')),
+], **OUT)
+a = A('S39')
+NO = a('Nothing!', -0.1)
 scene('S39', [
-    *sci('reggie', 280, 'Penn State Team', w('In 2017', dt=-0.6), tag_at=w('Penn State')),
-    ch('kiki', 1600, 930, 340, [[0, 'shocked'], [w('everywhere'), 'amazed']]),
-    P('slices', 900, 520, k=[[SL, 0], [w('3D'), 1]], at=SL, until=w('everywhere')),
-    tx('Thousands of Thin Slices', 900, 180, 72, 'paper', at=SL, until=w('everywhere')),
-    P('xray', 900, 520, mode='fungus', k=[[w('everywhere'), 0], [w('network'), 1]], clear=0, r=260, at=w('everywhere'), ident='antx'),
-    tx('Fungus Everywhere', 900, 180, 80, 'lemon', at=w('everywhere')),
-    tx('Muscles of the Legs, Head and Body', 900, 860, 56, 'paper', at=w('muscles')),
-    chip('Fredericksen et al., PNAS, 2017', at=w('In 2017')),
-])
+    place('lab', '-'),
+    X('antinside', 960, 500, fungus=1, clean=ramp(NO, a('Nothing!', 0.6)), ident='antx', sfx=[[NO, 'impact', 3]]),
+    ch('reggie', 230, G, 270, [[0, 'thinking'], [NO, 'shocked'], [a('So how'), 'confused']], pose=[[0, 'chin'], [NO, None], [a('So how'), 'shrug']], wear=costume('coat')),
+    head('But Inside the Brain?', a('But inside', -0.1), 'paper', until=NO - 0.005), head('Nothing!', NO, size=104, until=a('The fungus was', -0.1)), head('All Around It, but Not in It', a('The fungus was'), 'aqua', until=a('So how', -0.1)), head('How Does It Steer? Still a Mystery', a('So how'), 'lemon'),
+], **OUT)
 
-w = W('S40')
-NO = w('Nothing')
+# ================================================================ 7. Level Five: The Surgeon
+RX = 760
+a = A('S40')
 scene('S40', [
-    P('xray', 900, 520, mode='fungus', k=1, clear=[[NO, 0], [after(NO, 0.8, 'S40'), 1]], r=260, ident='antx', until=w('fungus in ants', dt=-0.3)),
-    ch('kiki', [[0, 1600], [w('Exactly how', dt=-2.4), 1600], [w('Exactly how', dt=-0.8), 1250]], 930, 340, [[0, 'thinking'], [NO, 'shocked'], [w('still being'), 'confused']]),
-    tx('Inside the Brain?', 900, 180, 80, 'paper', at=0, until=NO),
-    tx('Nothing', 900, 180, 110, 'lemon', at=NO, until=w('fungus in ants', dt=-0.3)),
-    tx('Around the Brain, Not in It', 900, 860, 60, 'paper', at=w('packed around'), until=w('fungus in ants', dt=-0.3)),
-    tx('"A Fungus in Ants\' Clothing"', 760, 480, 84, 'lemon', at=w('fungus in ants')),
-    tx('How It Steers: Still Being Worked Out', 760, 640, 52, 'paper', at=w('Exactly how')),
-    ladder_in('S40', w('Exactly how', dt=-1.8), [[0, 3], [w('Exactly how'), 3], [w('Exactly how', dt=1.0), 4]], [[0, 3], [w('Exactly how', dt=1.4), 4]],
-              sfx=[[w('Exactly how'), 'reveal', 3]]),
-])
-
-# ======================================================================== 7. Level Five: The Surgeon
-RX = 620                      # Ollie the cockroach
-w = W('S41')
-WS = w('jewel wasp')
+    place('garden', 'pots'),
+    ollie(RX, [[0, 'happy'], [a('jewel wasp'), 'worried'], [a('is playing a cockroach', -0.2), 'happy'], [a('Sorry'), 'sad']], 'roach', h=350, entrance='none', pose=[[0, None], [a('is playing a cockroach', -0.2), 'wave'], [a('Sorry'), 'shrug']]),
+    X('wasp', [[a('Meet the', -0.2), 2060], [a('jewel wasp', 0.5), 1300]], [[a('Meet the', -0.2), 200], [a('jewel wasp', 0.5), 470]], s=2.3, at=a('Meet the', -0.2), ident='wasp', sfx=[[a('Meet the'), 'move', 3]]),
+    head('It Operates!', a('It operates', -0.1), 'flamingo', 100, until=a('Meet the', -0.1)), head('The Emerald Jewel Wasp', a('emerald', -0.2), 'ink', until=a('And Ollie', -0.1)), head('Ollie, the Cockroach', a('And Ollie'), 'ink', until=a('Sorry', -0.1)), head('Sorry, Ollie!', a('Sorry'), 'flamingo', 88),
+], **OUT)
+a = A('S41')
+S1, S2 = a('First, the wasp', 0.4), a('Straight into', -0.2)
+def dive(s, x, y, h0=1300, v0=470): q = 1 / a.sec; return [[s, h0, v0], [s + 0.55 * q, x, y], [s + 1.0 * q, x, y], [s + 1.7 * q, h0, v0]]
+D = dive(S1, RX + 330, 730) + [[S2 - 0.01, 1300, 470]] + dive(S2, RX + 235, 600)[:3] + [[1, RX + 330, 480]]
 scene('S41', [
-    ladder_out('S41', 4, a=w('operates', dt=0.4)),
-    tx('Level Five: It Operates', 700, 170, 88, 'paper', at=0),
-    P('wasp', [[0, 2100], [WS, 2100], [after(WS, 1.6, 'S41'), 1250]], [[0, 120], [WS, 120], [after(WS, 1.6, 'S41'), 420]], s=1.6, at=WS, ident='wasp'),
-    tx('Emerald Jewel Wasp', 1250, 600, 64, 'aqua', at=WS),
-    ollie(RX, 930, 'roach', 360, [[0, 'happy'], [w('Sorry'), 'sad']], at=w('cockroach now')),
-    tx('Sorry, Ollie', RX, 460, 64, 'flamingo', at=w('Sorry')),
-])
-
-w = W('S42')
-S1, S2 = w('stings the cockroach'), w('second, precise sting')
-WX1, WY1 = RX + 230, 700
+    place('garden', 'pots'),
+    ollie(RX, [[0, 'worried'], [S1 + 0.03, 'shocked'], [a('its front legs'), 'confused'], [a('the second sting'), 'scared'], [S2 + 0.03, 'shocked'], [min(1, S2 + 0.12), 'neutral']], 'roach', h=350, pose=[[0, None], [a('its front legs'), 'relaxed']]),
+    X('wasp', [[0, 1300]] + [[p, x] for p, x, y in D], [[0, 470]] + [[p, y] for p, x, y in D], s=2.3, ident='wasp', sfx=[[S1 + 0.4 / a.sec, 'zap', 3], [S2 + 0.4 / a.sec, 'zap', 3]]),
+    X('target', RX + 120, 790, n=1, at=min(1, S1 + 0.55 / a.sec), until=a('And then comes', -0.1)), X('target', RX + 60, 665, n=2, at=min(1, S2 + 0.55 / a.sec)),
+    head('Sting 1: the Body', S1, 'ink', until=a('and its front', -0.1)), head('The Front Legs Stop', a('and its front'), 'ink', until=a('And then comes', -0.1)), head('Sting 2...', a('And then comes'), 'ink', 84, until=S2 - 0.005), head('...Into the Brain!', S2, 'flamingo', 92),
+], **OUT)
+a = A('S42')
+WK, RN, DW = a('can still walk', -0.3), a('It can still run', -0.1), a("It just doesn't", -0.1)
 scene('S42', [
-    P('wasp', [[0, 1250], [S1, 1250], [after(S1, 0.8, 'S42'), WX1], [after(S1, 1.8, 'S42'), WX1], [after(S1, 2.6, 'S42'), 1250], [S2, 1250], [after(S2, 0.8, 'S42'), WX1 - 20], [after(S2, 1.8, 'S42'), WX1 - 20], [after(S2, 2.6, 'S42'), 1250]],
-      [[0, 420], [S1, 420], [after(S1, 0.8, 'S42'), WY1], [after(S1, 1.8, 'S42'), WY1], [after(S1, 2.6, 'S42'), 420], [S2, 420], [after(S2, 0.8, 'S42'), 560], [after(S2, 1.8, 'S42'), 560], [after(S2, 2.6, 'S42'), 420]],
-      s=1.6, ident='wasp', sfx=[[after(S1, 0.8, 'S42'), 'zap', 3], [after(S2, 0.8, 'S42'), 'zap', 3]]),
-    ollie(RX, 930, 'roach', 360, [[0, 'sad'], [after(S1, 0.8, 'S42'), 'shocked'], [w('front legs'), 'worried'], [after(S2, 0.8, 'S42'), 'shocked'], [after(S2, 2.0, 'S42'), 'neutral']]),
-    P('target', RX + 70, 780, n=1, at=after(S1, 0.8, 'S42'), pulse=[[after(S1, 0.8, 'S42'), 1], [S2, 0.3]]),
-    tx('1: Body', RX + 350, 860, 56, 'red', at=after(S1, 0.8, 'S42')),
-    tx('Front Legs Stop', 1300, 300, 64, 'paper', at=w('front legs')),
-    P('target', RX + 30, 650, n=2, at=after(S2, 0.8, 'S42')),
-    tx('2: Into the Brain', RX + 420, 640, 56, 'red', at=after(S2, 0.8, 'S42')),
-])
-
-w = W('S43')
+    place('garden', 'pots'),
+    ollie([[0, RX], [WK, RX], [a('can still walk', 0.9), RX + 170], [RN, RX + 170], [a('It can still run', 0.8), 420], [a('It can still run', 1.4), RX]], [[0, 'neutral'], [WK, 'happy'], [RN, 'excited'], [DW, 'neutral']], 'roach', h=350, sfx=[[RN, 'move', 3]]),
+    X('wasp', 1390, 440, s=2.3, ident='wasp'),
+    dict(t='sign', x=300, y=G, s='Way Out', color='aqua', w=300, h=110, size=52, pole=220, at=a('want to escape', -0.8)),
+    head('It Can Still Walk...', WK, 'ink', until=RN - 0.005), head('...and Run!', RN, 'ink', 84, until=DW - 0.005), head("It Just Doesn't Want to Escape", DW, 'flamingo'),
+], **OUT)
+a = A('S43')
+TK, LK = a('takes it by', -0.2), a('Like a dog', -0.2)
+UX = 1480
 scene('S43', [
-    P('wasp', 1250, 420, s=1.6, ident='wasp'),
-    dict(t='sign', x=1500, y=960, s='EXIT', color='aqua', w=300, h=120, size=56, pole=240, at=w('no longer wants', dt=-0.6)),
-    ollie([[0, RX], [w('walk perfectly'), RX], [after(w('walk perfectly'), 1.2, 'S43'), RX + 260], [after(w('walk perfectly'), 2.4, 'S43'), RX]], 930, 'roach', 360,
-          [[0, 'neutral']]),
-    tx('Not Paralysed', 700, 170, 80, 'paper', at=0, until=w('walk perfectly')),
-    tx('Walks Perfectly Well', 700, 170, 80, 'paper', at=w('walk perfectly'), until=w('no longer')),
-    tx('No Urge to Escape', 700, 170, 88, 'lemon', at=w('no longer')),
-])
-
-w = W('S44')
-LD = w('leads it')
-BUX = 1450
+    place('garden', 'burrow', ux=UX),
+    X('wasp', [[0, 1390], [a('takes it by', 0.5), RX + 270], [a('walks it home'), RX + 270], [1, 1150]], [[0, 440], [a('takes it by', 0.5), 640]], s=2.3, fx=[[0, 1], [a('and walks', -0.2), 1], [a('and walks', 0.3), -1]], ident='wasp', sfx=[[TK, 'stretch', 3]]),
+    ollie([[0, RX], [a('walks it home'), RX], [1, 880]], [[0, 'neutral'], [a('almost a real'), 'worried']], 'roach', h=350),
+    ic('leash', 420, 420, 260, at=LK, sfx=[[LK, 'reveal', 3]]),
+    head('By the Antenna...', TK, 'ink', until=a('and walks', -0.1)), head('...and Home It Goes', a('and walks'), 'ink', until=LK - 0.005), head('Like a Dog on a Leash!', LK, 'ink', 80, until=a('This time', -0.1)), head('Almost a Real One', a('This time'), 'flamingo', 80),
+], **OUT)
+a = A('S44')
+IN_, CLS, HT = a('Inside the burrow', -0.6), a('closes the door', -0.2), a('And when the egg', -0.1)
 scene('S44', [
-    P('burrow', BUX, 965, at=w('burrow', dt=-0.8), ident='burrow'),
-    P('wasp', [[0, 1250], [LD, 1250], [after(LD, 0.8, 'S44'), RX + 300], [w('like a dog'), RX + 300], [after(w('like a dog'), 2.6, 'S44'), BUX - 360]],
-      [[0, 420], [LD, 420], [after(LD, 0.8, 'S44'), 620]], s=1.6, fx=[[0, 1], [LD, 1], [after(LD, 0.6, 'S44'), -1]], ident='wasp'),
-    ollie([[0, RX], [w('like a dog'), RX], [after(w('like a dog'), 2.6, 'S44'), BUX - 560]], 930, 'roach', 360, 'neutral',
-          extra=[dict(t='x008_icon', at='head', k='leash', s=[[w('Remember that'), 0.01], [after(w('Remember that'), 0.6, 'S44'), 110]], dx=110, dy=-90, pop=False)]),
-    tx('Like a Dog on a Leash', 760, 170, 80, 'paper', at=w('like a dog')),
-    ic('leash', [[0, 1800], [w('Remember that'), 1800], [after(w('Remember that'), 1.0, 'S44'), RX + 120]], [[0, 140], [w('Remember that'), 140], [after(w('Remember that'), 1.0, 'S44'), 600]],
-       200, at=w('Remember that'), opacity=[[after(w('Remember that'), 0.9, 'S44'), 1], [after(w('Remember that'), 1.1, 'S44'), 0]], pop=False),
-    tx("This Time It's Real", 760, 280, 72, 'lemon', at=w('This time')),
-])
-
-w = W('S45')
-GI = w('Inside')
+    place('garden', 'burrow', ux=UX),
+    ollie([[0, 880], [IN_, 940], [a('the wasp lays', 0.1), UX]], [[0, 'neutral'], [a('lays an egg'), 'confused']], 'roach', h=[[0, 350], [IN_, 350], [a('the wasp lays', 0.1), 190]], y=[[0, G], [a('the wasp lays', 0.1), 956]], until=a('closes the door', 0.9), entrance='none'),
+    dict(t='circle', x=UX + 38, y=905, r=17, fill='paper', stroke='paper', w=2, at=a('lays an egg', 0.2), until=a('closes the door', 0.9)),
+    X('stones', UX, 956, k=ramp(CLS, a('closes the door', 1.3)), at=CLS, sfx=[[CLS, 'impact', 3]]),
+    X('wasp', [[0, 1150], [a('lays an egg'), 1150], [a('closes the door'), 1050], [a('and leaves'), 1050], [a('and leaves', 1.4), -320]], [[0, 640], [a('and leaves'), 640], [a('and leaves', 1.4), 180]], s=2.3, fx=[[0, -1], [a('and leaves', -0.3), -1], [a('and leaves', 0.1), 1]], ident='wasp', sfx=[[a('and leaves'), 'move', 2]]),
+    ch('kiki', 560, G, 330, [[0, 'worried'], [a('Let\'s just say'), 'scared'], [a('plenty to eat'), 'shocked']], pose=[[0, None], [a('Let\'s just say'), 'shrug'], [a('plenty to eat'), 'hug']], at=HT),
+    head('An Egg...', a('lays an egg', -0.2), 'ink', 80, until=CLS - 0.005), head('...and a Closed Door', CLS, 'ink', until=HT - 0.005), head('When the Egg Hatches...', HT, 'ink', until=a("Let's just", -0.1)), head('Dinner Is Ready', a("Let's just"), 'flamingo', 84),
+], **OUT)
+a = A('S45')
+OFFV, ON_ = a('turns down', -0.1), a('it can even wear', -0.2)
 scene('S45', [
-    P('burrow', BUX, 965, k=[[w('seals'), 0], [after(w('seals'), 1.4, 'S45'), 1]], ident='burrow', sfx=[[after(w('seals'), 1.4, 'S45'), 'impact', 2]]),
-    P('wasp', [[0, BUX - 360], [GI, BUX - 360], [after(GI, 1.4, 'S45'), BUX]], [[0, 620], [GI, 620], [after(GI, 1.4, 'S45'), 880]], s=1.6, flip=True, ident='wasp',
-      opacity=[[after(GI, 1.1, 'S45'), 1], [after(GI, 1.4, 'S45'), 0]]),
-    ollie([[0, BUX - 560], [GI, BUX - 560], [after(GI, 1.6, 'S45'), BUX - 60]], 930, 'roach', [[0, 360], [GI, 360], [after(GI, 1.6, 'S45'), 260]], 'neutral',
-          opacity=[[after(GI, 1.3, 'S45'), 1], [after(GI, 1.6, 'S45'), 0]]),
-    tx('An Egg, a Sealed Door', 700, 170, 80, 'paper', at=w('lays an egg')),
-    tx("The Roach Doesn't Fight Back", 700, 300, 64, 'lemon', at=w("doesn't fight")),
-    tx('A Larva Hatches Inside', 700, 420, 56, 'paper', at=w('larva hatches')),
-    dict(t='circle', x=BUX, y=900, r=[[w('larva hatches'), 6], [after(w('larva hatches'), 1.2, 'S45'), 22]], fill='lemon', o=0.8, at=w('larva hatches')),
-])
+    place('micro', '-', warm=0.5),
+    X('nerve', 960, 480, v=[[0, 1], [OFFV, 1], [a('want to move', 0.2), 0.08], [ON_, 0.08], [a('wear off', 0.6), 1]], at=0, sfx=[[OFFV, 'glide_down', 3], [ON_, 'glide_up', 3]]),
+    X('dial', 960, 850, mode='go', r=150, label='Wants to Move', v=[[0, 0.9], [OFFV, 0.9], [a('want to move', 0.2), 0.08], [ON_, 0.08], [a('wear off', 0.6), 0.9]], at=a('the brain chemicals', -0.3)),
+    head('Venom Turns the Signal Down', OFFV, 'flamingo', until=a('After about', -0.1)), head('About 3 Days Later: Back!', a('After about'), 'aqua', until=a("It isn't magic", -0.1)), head("It Isn't Magic, It's Chemistry", a("It isn't magic")), source('Gal & Libersat, Current Biology (2008)', OFFV),
+], **OUT)
 
-w = W('S46')
+# ================================================================ 8. Level Six: One Gene
+a = A('S46')
+Q = [a("Now, let's go", 0.1), a('Smaller than a wasp', -0.1), a('Smaller than a worm', -0.1), a('Smaller than a single', -0.1)]
 scene('S46', [
-    *sci('reggie', 250, 'Ram Gal', w('Ram Gal', dt=-1.4), tag_at=w('Ram Gal')),
-    *sci('tess', 1650, 'Frederic Libersat', w('Libersat', dt=-1.4), tag_at=w('Libersat'), expr='happy'),
-    P('line', 950, 520, w=1000, h=440, ylabel='Push Needed to Make It Move',
-      pts=[[0, 0.1, '1x', 'Before'], [0.12, 0.5, '5x', '1 h'], [0.3, 1, '10x', '4 h'], [1, 0.1, 'Normal', '3 Days']],
-      f=[[w('One hour'), 0], [w('five times'), 0.27], [w('four hours'), 0.27], [w('ten times'), 0.5], [w('three days'), 0.5], [after(w('three days'), 1.4, 'S46'), 1]],
-      at=w('One hour', dt=-0.5)),
-    tx('How Hard to Get It Moving?', 950, 140, 72, 'paper', at=w('measured')),
-    chip('Gal & Libersat, Current Biology, 2008', at=w('Ram Gal')),
-])
-
-w = W('S47')
-NM = w('No magic')
+    place('micro'),
+    X('wasp', 960, 520, s=3.4, at=0, until=Q[1] + 0.02, ident='wasp'),
+    X('squiggle', 960, 540, len=[[Q[1], 620], [Q[2], 420]], sw=34, color='#FFE6B8', at=Q[1], until=Q[2] + 0.02, sfx=[[Q[1], 'glide_down', 2]]),
+    ic('cell', 960, 540, [[Q[2], 420], [Q[3], 300]], at=Q[2], until=Q[3] + 0.02, sfx=[[Q[2], 'glide_down', 3]]), ic('virus', 960, 540, [[Q[3], 60], [1, 170]], at=Q[3], sfx=[[Q[3], 'reveal', 3]]),
+    head("Let's Go Smaller!", Q[0], size=84, until=Q[1] - 0.005), head('Smaller Than a Wasp', Q[1], 'paper', until=Q[2] - 0.005), head('Smaller Than a Worm', Q[2], 'paper', until=Q[3] - 0.005), head('Smaller Than a Cell!', Q[3], 'aqua', 84),
+], **OUT)
+CTX = 1195
+def cater(y, **k): return X('cater', k.pop('x', CTX), y, s=k.pop('s', 125), ident=k.pop('ident', 'cater'), **k)
+a = A('S47')
+CL, ML, DR = a('were climbing', -0.2), a('And then, they melted', 0.3), a('They dripped', -0.1)
 scene('S47', [
-    dict(t='circle', x=700, y=520, r=290, fill='grid', stroke='paper', w=5, at=0),
-    P('dial', 700, 560, mode='go', v=[[0, 0.9], [w('dampens'), 0.9], [after(w('dampens'), 2, 'S47'), 0.15]], label='Urge to Move', r=190, at=0),
-    tx('Venom Dampens Brain Chemicals', 700, 150, 72, 'paper', at=w('dampens'), until=NM),
-    tx('No Magic', 700, 150, 88, 'lemon', at=NM, until=w('Just the right')),
-    ladder_in('S47', w('Just the right', dt=-1.6), [[0, 4], [w('right moment'), 4], [w('right moment', dt=0.9), 5]], [[0, 4], [w('right moment', dt=1.3), 5]],
-              sfx=[[w('right moment'), 'reveal', 3]]),
-    ch('stella', 1250, 930, 340, [[0, 'happy'], [w('right moment'), 'proud']], pose=[[0, None], [w('right moment'), 'point']], at=w('Just the right', dt=-0.5)),
-    tx('Right Chemical, Right Spot, Right Moment', 700, 150, 64, 'lemon', at=w('Just the right')),
-])
-
-# ======================================================================== 8. Level Six: One Gene
-w = W('S48')
-A1, A2, A3 = w('Smaller than a wasp'), w('Smaller than a worm'), w('single cell')
-
-
-def shrink(e, a, b):
-    """Shown big at a, shrinks away towards the centre by b."""
-    return dict(e, at=a, scale=[[a, 1], [b, 0.15]], opacity=[[after(b, -0.3, 'S48'), 1], [b, 0]])
-
-
+    place('oak'),
+    cater([[0, 640], [CL, 640], [a('the trees', 0.5), 130]], walk=1, melt=ramp(ML, a('They dripped', 1.0)), fall=560, sfx=[[CL, 'glide_up', 3], [ML, 'glide_down', 3]]),
+    ch('stella', 560, G + 20, 320, [[0, 'happy'], [a('something creepy'), 'worried'], [ML, 'shocked'], [DR, 'scared']], pose=[[0, None], [CL, 'point'], [ML, 'hug']], at=a(0.2)),
+    head('Over 100 Years Ago...', a('More than a hundred', -0.1), 'ink', until=a('Sick cater', -0.1), x=800), head('Up to the Very Top', CL, 'ink', x=800, until=ML - 0.005), head('...and They Melted!', ML, 'flamingo', 84, x=800, until=DR - 0.005), head('Drip, Drip, Drip', DR, 'ink', 80, x=800),
+], **OUT)
+a = A('S48')
+SW, KE = a('that blocks', -0.1), a('So the caterpillar', -0.1)
 scene('S48', [
-    tx("Let's Go Smaller", 960, 170, 96, 'paper', at=0),
-    shrink(P('wasp', 960, 560, s=2.6), A1, A2),
-    shrink(P('squiggle', 960, 560, len=700, sw=16, color='paper'), A2, A3),
-    shrink(dict(t='circle', x=960, y=560, r=230, fill='grape', stroke='paper', w=6), A3, after(A3, 1.6, 'S48')),
-    ic('virus', 960, 560, [[after(A3, 0.6, 'S48'), 60], [after(A3, 1.4, 'S48'), 260]], at=after(A3, 0.6, 'S48'), ident='virus'),
-    tx('Smaller Than a Cell', 960, 880, 64, 'lemon', at=A3),
-])
-
-TX, TG, TH = 1180, 1000, 720          # the tree
-w = W('S49')
-LQ = w('turned to liquid')
+    place('micro'),
+    X('genes', 620, 500, n=7, hi=3, out=ramp(a('carries one gene', -0.1), a('carries one gene', 0.6)), glow=ramp(a('carries one gene', -0.1), a('carries one gene', 0.6)), at=a('But this virus', -0.2), scale=1.3, sfx=[[a('carries one gene'), 'reveal', 3]]), small('One Gene', 620, 740, a('one gene', -0.1), 56, 'lemon'),
+    ic('virus', 960, 480, 330, at=0, until=a('And in 2011', 0.6)),
+    X('switch', 1330, 480, on=[[0, 1], [SW, 1], [a('that blocks', 0.5), 0]], label='Time to Rest', at=a('stops eating', -0.2), scale=1.9, sfx=[[SW, 'tick', 3]]),
+    head('A Virus Did It!', a('A virus was', -0.1), 'flamingo', 84, until=a('And in 2011', -0.1)), head('How? Solved in 2011', a('And in 2011'), 'paper', until=a('Normally', -0.1)), head('Time to Change Its Skin: Rest!', a('Normally', 0.1), 'aqua', until=a('But this virus', -0.1)), head('1 Gene Blocks the Signal', a('But this virus'), until=KE - 0.005), head('Keep Eating, Keep Climbing!', KE, 'flamingo'), source('Hoover et al., Science (2011)', a('And in 2011')),
+], **OUT)
+a = A('S49')
+RM, BO = a('But at the bottom', -0.1), a('when they removed', -0.1)
 scene('S49', [
-    ic('virus', 380, 320, 160, ident='virus'),
-    tx('A Virus', 380, 460, 56, 'lemon', at=0, until=w('tops of trees')),
-    P('tree', TX, TG, h=TH, at=w('caterpillars climbed', dt=-0.8), ident='tree'),
-    ollie(TX - 20, [[0, 1000], [w('caterpillars climbed'), 1000], [w('died there'), TG - TH + 120]], 'caterpillar', [[0, 260], [w('died there'), 200]],
-          [[0, 'neutral'], [w('died'), 'sad']], at=w('sick caterpillars'), entrance='peek', opacity=[[LQ, 1], [after(LQ, 1.4, 'S49'), 0]]),
-    *[dict(t='circle', x=TX - 60 + 50 * i, y=[[after(LQ, 0.6 + 0.3 * i, 'S49'), TG - TH + 160], [after(LQ, 2.4 + 0.3 * i, 'S49'), TG - TH + 520]], r=12, fill='aqua',
-           at=after(LQ, 0.6 + 0.3 * i, 'S49'), opacity=[[after(LQ, 1.8 + 0.3 * i, 'S49'), 1], [after(LQ, 2.4 + 0.3 * i, 'S49'), 0]]) for i in range(3)],
-    tx('Wipfelkrankheit', 560, 500, 84, 'paper', at=w('In German')),
-    tx('"Tree-Top Disease"', 560, 610, 64, 'lemon', at=w('tree-top disease')),
-    tx('100+ Years Ago', 560, 200, 72, 'paper', at=w('More than')),
-])
-
-w = W('S50')
-OG, SW = w('one gene'), w('switches off')
+    place('oak'),
+    cater([[0, 760], [1, 740]], melt=ramp(a('still died', -0.2), a('still died', 1.0)), fall=120, at=0),
+    dict(t='arrow', x=1500, y=300, dx=0, dy=460, color='flamingo', w=14, at=RM, sfx=[[RM, 'glide_down', 3]]),
+    ch('stella', 560, G + 20, 320, [[0, 'thinking'], [a('still died'), 'worried'], [RM, 'amazed']], pose=[[0, 'chin'], [RM, 'point']]),
+    head('Without That Gene?', BO, 'ink', 80, x=800, until=a('The caterpillars', -0.1)), head('They Still Died...', a('The caterpillars'), 'ink', x=800, until=RM - 0.005), head('...but at the Bottom!', RM, 'flamingo', 80, x=800), source('Hoover et al., Science (2011)', BO),
+], **OUT)
+a = A('S50')
+RN, NB = a('the virus rains', -0.1), a('A virus has no brain', -0.1)
 scene('S50', [
-    P('tree', TX, TG, h=TH, ident='tree'),
-    ollie(TX - 20, [[0, TG - 200], [SW, TG - 200], [w('keeps climbing'), TG - TH + 120]], 'caterpillar', 220, [[0, 'happy'], [w('keeps eating'), 'excited']],
-          at=w('The cause', dt=0.2), entrance='peek'),
-    ic('virus', 380, 320, 160, ident='virus'),
-    *sci('tess', 300, 'Kelli Hoover', w('Kelli Hoover', dt=-1.6), tag_at=w('Kelli Hoover'), expr='happy'),
-    tx('2011', 700, 170, 72, 'paper', at=w('in 2011')),
-    P('genes', 680, 470, n=7, hi=3, glow=[[OG, 0], [after(OG, 0.8, 'S50'), 1]], at=w('one gene', dt=-0.6), ident='genes'),
-    tx('1 Gene', 680, 300, 72, 'lemon', at=OG),
-    P('switch', 680, 720, on=[[SW, 1], [after(SW, 0.6, 'S50'), 0]], label='Moulting Hormone', at=SW, sfx=[[after(SW, 0.3, 'S50'), 'tick', 3]]),
-    chip('Hoover et al., Science, 2011', at=w('Kelli Hoover')),
-])
+    place('oak'),
+    cater(130, melt=[[0, 0.3], [a('caterpillar melts', 0.5), 1]], fall=700, at=0),
+    *[ic('virus', x, [[RN, 60], [min(1, RN + (1.6 + 0.3 * i) / a.sec), 700 + 40 * (i % 3)]], 84, at=RN + 0.015 * i, until=min(1.01, RN + (1.9 + 0.3 * i) / a.sec), pop=False, **({'sfx': [[RN, 'rumble', 2]]} if not i else {})) for i, x in enumerate((420, 700, 900, 300, 560, 820))],
+    ollie(560, [[0, 'happy'], [RN, 'scared'], [NB, 'confused'], [a('with one gene'), 'shocked']], 'caterpillar', y=G + 20, h=300, pose=[[0, None], [RN, 'hug'], [NB, 'shrug']], at=a(0.1)),
+    head("It's Raining Virus!", RN, 'flamingo', 84, x=800, until=NB - 0.005), head('No Brain. Not Even a Cell!', NB, 'ink', x=800, until=a('And with one', -0.1)), head('1 Gene Is Enough', a('And with one'), 'ink', 88, x=800),
+], **OUT)
 
-w = W('S51')
-RM, PB = w('removed that one gene'), w('put the gene back')
+# ================================================================ 9. The Cat Parasite
+a = A('S51')
+BIG = a('Surely this', -0.1)
 scene('S51', [
-    P('genes', 960, 280, n=7, hi=3, glow=1, out=[[RM, 0], [after(RM, 0.8, 'S51'), 1], [PB, 1], [after(PB, 0.8, 'S51'), 0]], ident='genes'),
-    P('jar', 620, 900, pos=0, still=True, scale=1.3, label='Gene Removed: Dies at the Bottom', at=RM),
-    P('jar', 1300, 900, scale=1.3, pos=[[PB, 0], [after(PB, 2.2, 'S51'), 0.95]], label='Gene Back: Climbs Again', at=PB),
-    tx('Still Died, but Not at the Top', 960, 420, 60, 'paper', at=w('still died'), until=PB),
-])
-
-w = W('S52')
-ML = w('melts')
+    place('hall', '-'),
+    *[ic(k, 420 + 270 * i, 330, 190, at=a(p, -0.1), **({'ident': 'first'} if not i else {})) for i, (k, p) in enumerate((('fish', "we've had fish"), ('ant', 'and insects'), ('cricket', 'and insects'), ('roach', 'and insects')))], *[X('brain', 420 + 270 * i, 500, s=52, at=a('Tiny brains', 0.1 * i), sfx=[[a('Tiny brains'), 'tick', 2]] if not i else []) for i in range(4)],
+    X('brain', 1560, 420, s=ramp(BIG, a('a big brain', 0.4), 60, 330), at=BIG, sfx=[[BIG, 'big', 3]]),
+    ch('kiki', 960, G, 320, [[0, 'happy'], [BIG, 'proud'], [a("let's talk"), 'worried']], pose=[[0, None], [BIG, 'point'], [a("let's talk"), 'hug']]),
+    head('Tiny Brains!', a('Tiny brains', -0.1), size=88, until=BIG - 0.005), head("But Not a Big Brain... Right?", BIG, 'paper', until=a("let's talk", -0.3)), head("Let's Talk About Mammals", a("let's talk"), 'flamingo'),
+], **OUT)
+a = A('S52')
+CT = a('Cats!', -0.1)
 scene('S52', [
-    P('tree', TX - 80, TG, h=TH, ident='tree2', at=0),
-    ollie(TX - 100, TG - TH + 120, 'caterpillar', 200, 'sad', entrance='peek', at=0, opacity=[[ML, 1], [after(ML, 1.4, 'S52'), 0]]),
-    *[ic('virus', TX - 160 + 60 * i, [[after(ML, 0.5 + 0.25 * i, 'S52'), TG - TH + 140], [after(ML, 3 + 0.25 * i, 'S52'), TG - TH + 470]], 40,
-         at=after(ML, 0.5 + 0.25 * i, 'S52'), pop=False) for i in range(4)],
-    tx('No Brain. Not Even a Cell.', 480, 170, 64, 'paper', at=w('no brain')),
-    tx('One Gene Changes Behaviour', 480, 270, 56, 'lemon', at=w('with one gene')),
-    ladder_in('S52', w('A virus has', dt=-0.8), [[0, 5], [w('with one gene'), 5], [w('with one gene', dt=1.2), 6]], [[0, 5], [w('with one gene', dt=1.6), 6]],
-              sfx=[[w('with one gene', dt=1.2), 'reveal', 3]]),
-])
-
-# ======================================================================== 9. The Cat Parasite
-w = W('S53')
+    place('micro', 'cells', warm=0.3, until=CT + 0.1), place('meadow', 'fence', sx=960, at=CT),
+    X('toxo', [[0, 960], [a('almost any', -0.2), 960], [a('almost any', 0.6), 960]], [[0, 520], [CT, 520], [a('Cats!', 0.6), 330]], s=[[0, 420], [CT, 420], [a('Cats!', 0.6), 210]], at=0),
+    *[ic(k, x, y, 170, at=a('almost any', 0.25 * i), until=CT, **({'sfx': [[a('almost any'), 'tick', 2]]} if not i else {})) for i, (k, x, y) in enumerate((('rat', 460, 380), ('cow', 1460, 380), ('bird', 460, 720), ('human', 1460, 720)))],
+    bo(960, [[0, 'happy'], [CT, 'excited']], 'cat', h=380, at=CT + 0.02, entrance='none', pose=[[0, 'wide']], sfx=[[CT, 'reveal', 3]]),
+    head('Toxoplasma', a('Toxoplasma', -0.1), 'flamingo', 96, until=a("It's a parasite", -0.1)), head('Just a Single Cell', a("It's a parasite"), until=a('It can live', -0.1)), head('Almost Any Warm-Blooded Animal', a('It can live'), 'paper', until=a('But it can only', -0.1)), head('Babies: Only in One Family...', a('But it can only'), 'paper', until=CT - 0.005), head('Cats!', CT, size=112),
+], **OUT)
+a = A('S53')
+CAT = a('waits for a cat', -0.2)
 scene('S53', [
-    ladder_out('S53', 6, a=w('Small brains', dt=-0.4)),
-    tx('So Far: Insects and Fish', 760, 170, 80, 'paper', at=0),
-    tx('Small Brains', 760, 280, 64, 'aqua', at=w('Small brains')),
-    ch('kiki', 760, 930, 380, [[0, 'happy'], [w('big brain'), 'proud'], [w('mammals'), 'excited']], pose=[[0, None], [w('big brain'), 'chin']],
-       at=w('Surely', dt=-0.4)),
-    tx('Mammals', 1350, 520, 96, 'lemon', at=w('mammals')),
-])
-
-w = W('S54')
-BCX = 1450
+    place('cellar', 'window', 'crates', wx=700),
+    ollie(960, [[0, 'happy'], [a('a waiting room'), 'confused'], [a('It hides'), 'neutral'], [CAT, 'worried']], 'rat', h=360, entrance='none', extra=[xray('chair', side=1, r=170, o=show(a('just a waiting', -0.2), a('just a waiting', 0.3)))]),
+    dict(t='clock', x=1590, y=560, r=100, speed=1.6, color='lemon', at=a('and it waits', -0.3), sfx=[[a('and it waits'), 'step', 2]]),
+    head('A Rat Is Just a Waiting Room', a('just a waiting', -0.4), until=a('It hides', -0.1)), head('In the Muscles and the Brain', a('It hides'), 'paper', until=a('and it waits', -0.1)), head('Waiting... for a Cat', a('and it waits'), 'flamingo'), source('US CDC, Toxoplasmosis', a('It hides')),
+], **OUT)
+a = A('S54')
+RUN, ODD, LIK = a('runs away', -0.1), a("weren't scared", -0.2), a('A few even', -0.1)
 scene('S54', [
-    ic('crescent', 520, 360, 220, at=0, ident='toxo'),
-    tx('Toxoplasma gondii', 520, 560, 72, 'lemon', at=w('Toxoplasma')),
-    tx('A Single-Celled Parasite', 520, 650, 52, 'paper', at=w('single-celled')),
-    *[ic(k, 240 + 190 * i, 850, 140, at=w('warm-blooded', dt=0.25 * i), until=w('only complete')) for i, k in enumerate(['rat', 'cow', 'bird', 'human'])],
-    tx('Almost Any Warm-Blooded Animal', 520, 960, 44, 'paper', at=w('warm-blooded'), until=w('only complete')),
-    bo(BCX, 930, 'cat', 360, [[0, 'happy'], [w('cats'), 'excited']], at=w('one family', dt=0.4)),
-    tx('Only in Cats', BCX, 220, 84, 'lemon', at=w('cats')),
-    *[ic(k, 980 + 200 * i, 860, 140, at=w('wild relatives', dt=0.25 * i)) for i, k in enumerate(['lion', 'leopard', 'tiger'])],
-    chip('CDC', at=w('Toxoplasma')),
-])
-
-w = W('S55')
+    place('cellar', 'crates'),
+    bo(1500, [[0, 'happy'], [LIK, 'love']], 'cat', h=360, at=a('the smell of cat', -0.8), pose=[[0, None], [LIK, 'reach']]),
+    *[ic('smell', 1300 - 130 * i, 680 - 20 * i, 130, at=a('the smell of cat', 0.15 * i)) for i in range(3)],
+    ollie([[0, 760], [RUN, 760], [a('runs away', 1.0), -220]], [[0, 'happy'], [RUN, 'scared']], 'rat', h=320, until=a('runs away', 1.1), sfx=[[RUN, 'move', 3]]),
+    cast('reggie', [[0, 520], [ODD, 520], [LIK, 700], [a('seemed to like', 0.8), 1080]], [[0, 'neutral'], [a('Some infected'), 'confused'], [ODD, 'happy'], [LIK, 'love']], 'rat', h=320, at=a('noticed something', -0.4), extra=[xray('chair', side=-1, r=110, o=show(a('Some infected', -0.2), a('Some infected', 0.3)))]),
+    head('A Healthy Rat Runs!', RUN, 'aqua', 80, until=a('But in the year', -0.1)), head('Oxford, 2000: Something Strange', a('But in the year'), 'paper', until=a('Some infected', -0.1)), head('Not Scared Any More', ODD, until=a('They called', -0.1)), head('"Fatal Attraction"', a('They called'), 'flamingo', 88), source('Berdoy et al., Proceedings B (2000)', a('But in the year')),
+], **OUT)
+a = A('S55')
+LOST, LEO = a('lost their fear', -0.1), a('Leopard!', -0.1)
 scene('S55', [
-    ic('crescent', 520, 360, 220, ident='toxo', until=w('waiting room')),
-    bo(BCX, 930, 'cat', 360, 'happy'),
-    ollie(560, 930, 'rat', 360, [[0, 'happy'], [w('waits for a cat'), 'neutral']], at=w('a rat is', dt=0.4),
-          extra=[xray('chair', k=1, o=[[0, 0], [w('waiting room'), 0], [after(w('waiting room'), 0.6, 'S55'), 1]], side=1)]),
-    tx('A Waiting Room', 960, 170, 96, 'paper', at=w('waiting room')),
-    tx('Tiny Cysts: Muscles and Brain', 960, 290, 56, 'lemon', at=w('tiny cysts')),
-])
-
-w = W('S56')
-EX, EY, EW, EH = 1100, 540, 900, 560          # the enclosure
-IA = w('imprudent attraction')
+    place('rainforest', 'big'),
+    ollie([[0, 560], [LOST, 560], [LEO, 780]], [[0, 'neutral'], [LOST, 'thinking'], [LEO, 'happy'], [a('that hunt them'), 'shocked']], 'chimp', h=350, extra=[xray('chair', side=-1, r=120, o=show(a('infected chimp', -0.2), a('infected chimp', 0.3)))], entrance='none'),
+    ic('leopard', 1380, 600, 360, at=LEO, sfx=[[LEO, 'fear', 3]]), *[ic('smell', 1130 + 180 * i, 760, 150, at=a('of one smell', 0.15 * i)) for i in range(3)],
+    head('Not Only Rats?', a('might not stop', -0.2), 'paper', 80, until=a('In a small', -0.1)), head('A Small Study on Chimps', a('In a small'), 'paper', until=LOST - 0.005), head('No Fear of One Smell...', LOST, until=LEO - 0.005), head('Leopard!', LEO, 'flamingo', 108), source('Poirotte et al., Current Biology (2016)', a('In a small')),
+], **OUT)
+a = A('S56')
+YS = a('And in Yellowstone', -0.2)
 scene('S56', [
-    *sci('reggie', 260, 'Manuel Berdoy', w('Manuel Berdoy', dt=-1.6), tag_at=w('Manuel Berdoy')),
-    dict(t='rect', x=EX, y=EY, w=EW, h=EH, rx=40, fill='grid', stroke='paper', sw=5, at=w('gave rats')),
-    dict(t='line', x=EX, y=EY - EH / 2, dx=0, dy=EH, color='paper', w=3, dashed=True, at=w('gave rats')),
-    dict(t='line', x=EX - EW / 2, y=EY, dx=EW, dy=0, color='paper', w=3, dashed=True, at=w('gave rats')),
-    ic('smell', EX + 230, EY - 190, 100, at=w('different smells')), ic('cat', EX + 230, EY - 90, 130, at=w('different smells')),
-    tx('Cat Smell', EX + 230, EY - 20, 40, 'flamingo', at=w('different smells')),
-    ic('smell', EX - 230, EY + 70, 100, at=w('different smells', dt=0.3)), ic('rat', EX - 230, EY + 170, 110, at=w('different smells', dt=0.3)),
-    ic('rat', [[0, EX - 300], [w('Healthy rats'), EX - 300], [after(w('Healthy rats'), 1.5, 'S56'), EX - 130]], [[0, EY - 150], [w('Healthy rats'), EY - 150], [after(w('Healthy rats'), 1.5, 'S56'), EY + 150]],
-       120, at=w('Healthy rats', dt=-0.4), label='Healthy', lsize=34),
-    ollie([[0, EX - 200], [IA, EX - 200], [after(IA, 1.8, 'S56'), EX + 150]], [[0, EY + 250], [IA, EY + 250], [after(IA, 1.8, 'S56'), EY - 10]], 'rat', 220,
-          [[0, 'neutral'], [IA, 'love'], [w('seemed normal'), 'happy']], at=w('In infected rats', dt=-0.4), entrance='none'),
-    tx('"An Imprudent Attraction"', EX, 140, 64, 'lemon', at=IA, until=w('called their paper')),
-    tx('"Fatal Attraction"', EX, 140, 96, 'red', at=w('Fatal attraction'), enter='stamp'),
-    chip('Berdoy et al., Proc. R. Soc. B, 2000', at=w('Manuel Berdoy')),
-])
-
-# ======================================================================== 10. Bigger Brains
-w = W('S57')
-FY2 = 820
+    place('savanna', until=YS + 0.1), place('snow', at=YS),
+    ollie([[0, 480], [a('walked closer', -0.1), 480], [a('closer to lions', 0.9), 900]], [[0, 'happy'], [a('closer to lions'), 'excited']], 'hyena', h=280, until=YS + 0.02, entrance='none'), bo(1380, [[0, 'neutral'], [a('closer to lions'), 'love']], 'lion', h=400, until=YS + 0.02, at=a(0.1), entrance='none'),
+    cast('reggie', [[0, 900], [a('leave home'), 900], [a('leave home', 1.0), 1180]], [[0, 'neutral'], [a('leave home'), 'excited'], [a('lead the pack'), 'proud']], 'wolf', h=370, at=YS + 0.02, entrance='none', extra=[dict(t='x008_crown', at='head', dy=-22, wob=1)]),
+    *[ic('wolf', 330 + 190 * i, 880 + 24 * (i % 2), 190, at=YS + 0.03 + 0.01 * i) for i in range(2)],
+    head('Hyena Cubs in Kenya', a('In Kenya', -0.1), 'paper', until=a('walked closer', -0.1)), head('Closer to the Lions!', a('walked closer'), size=84, until=YS - 0.005), head('Wolves in Yellowstone', YS, 'ink', until=a('were much more', -0.1)), head('More Likely to Leave Home...', a('were much more'), 'ink', until=a('Or even', -0.1)), head('...or to Lead the Pack!', a('Or even'), 'ink', 76), source('Gering et al. (2021), Meyer et al. (2022)', a('infected hyena')),
+], **OUT)
+a = A('S57')
+BB = a('the biggest brain', -0.3)
 scene('S57', [
-    P('pin', 300, 300, w=420, label='Gabon', size=60, at=0, ident='pin'),
-    tx('Bigger, Smarter Animals?', 1060, 150, 80, 'paper', at=0),
-    P('fence', 1100, FY2, w=1300, k=[[w('dabbed'), 0], [w('around the'), 4]],
-      smells=[dict(k='leopard', x=-480), dict(k='lion', x=-160), dict(k='tiger', x=160), dict(k='human', x=480)], at=w('dabbed', dt=-0.5)),
-    # healthy chimps back away from the leopard smell (left end of the fence), the infected one walks towards it
-    ic('chimp', [[0, 1500], [w('Healthy chimps'), 1500], [after(w('Healthy chimps'), 1.4, 'S57'), 1765]], 680, 200, at=w('Healthy chimps', dt=-0.5), label='Healthy', lsize=38),
-    ollie([[0, 1250], [w('Infected chimps'), 1250], [after(w('Infected chimps'), 1.6, 'S57'), 760]], 1000, 'chimp', 300,
-          [[0, 'neutral'], [w('lost that aversion'), 'love']], at=w('Infected chimps', dt=-0.6)),
-    tx('Leopard Smell: Drawn In', 840, 300, 52, 'lemon', at=w('lost that aversion')),
-    tx('Lion, Tiger, Human: No Change', 1320, 430, 52, 'paper', at=w('only for leopards')),
-    chip('Poirotte et al., Current Biology, 2016', at=w('In 2016')),
-])
+    place('hall', 'frames'),
+    ch('stella', 760, G, 340, [[0, 'neutral'], [a('But careful'), 'worried'], [a("isn't proof"), 'thinking'], [BB, 'excited']], pose=[[0, None], [a('But careful'), 'wide'], [a("isn't proof"), 'chin'], [BB, 'point']], entrance='none'),
+    *[X('brain', 1080 + 250 * i, 470, s=s, at=a('The bigger the brain', 0.35 * i), sfx=[[a('The bigger the brain', 0.35 * i), 'tick', 2]]) for i, s in enumerate((70, 130))], X('brain', 1580, 470, s=ramp(a('The bigger the brain', 0.7), BB + 0.05, 190, 300), glow=show(BB, min(1, BB + 0.06)), at=a('The bigger the brain', 0.7)),
+    head('Small Groups. Be Careful!', a('But careful', -0.1), 'flamingo', until=a('And a link', -0.1)), head("A Link Isn't Proof", a('And a link'), size=84, until=a('The bigger', -0.1)), head('Bigger Brain, Messier Story', a('The bigger'), 'paper', until=a('And that brings', -0.1)), head('The Biggest Brain on Our List...', a('And that brings')),
+], **OUT)
 
-w = W('S58')
+# ================================================================ 10. Is It Steering You?
+a = A('S58')
+F3 = [('steak', 'from undercooked', 'Undercooked Meat', 420), ('leaf', 'from unwashed', 'Unwashed Vegetables', 960), ('litter', 'or from cat', 'Cat Litter', 1500)]
 scene('S58', [
-    P('pin', 300, 300, w=420, label='Gabon', size=60, ident='pin'),
-    P('dots', 960, 520, n=33, cols=11, gap=70, r=24, color='paper', mark=[[w('9 of the 33'), 0], [after(w('9 of the 33'), 1.4, 'S58'), 9]], markColor='flamingo', at=0),
-    tx('9 of 33 Chimps Infected', 960, 200, 80, 'flamingo', at=w('9 of the 33')),
-    tx('Small Study', 960, 800, 64, 'paper', at=w('small study')),
-    dict(t='text', s='A Link, Not Proof', x=960, y=900, size=56, color='ink', bg='lemon', font='body', at=w('link, not proof'), w=700),
-])
-
-w = W('S59')
-HX, LX = 640, 1450
-CL2 = w('closer to lions')
+    place('kitchen', '-'),
+    ollie(960, [[0, 'happy'], [a('People can catch'), 'worried'], [a('from cat litter'), 'scared'], [a('never notice'), 'happy']], h=310, entrance='none', pose=[[0, 'wave'], [a('People can catch'), None], [a('never notice'), 'shrug']]),
+    *[ic(k, x, 330, 250, at=a(p, -0.1), sfx=[[a(p), ['appear', 'tick', 'jump'][i], 3]]) for i, (k, p, s, x) in enumerate(F3)], *[small(s, x, 480, a(p), 46, 'ink') for k, p, s, x in F3],
+    head('Yours!', a('Yours', -0.1), 'flamingo', 110, until=a('People can', -0.1)), head('People Can Catch It Too', a('People can'), 'ink', until=a('And most', -0.1)), head('Most People Never Notice!', a('And most'), 'ink', 76),
+], **OUT)
+a = A('S59')
+Q1, Q2, Q3 = a('about one in four', -0.1), a("it's almost nobody", -0.3), a("it's most people", -0.3)
 scene('S59', [
-    P('pin', 300, 300, w=420, label='Maasai Mara, Kenya', size=50, ident='pin_kenya', at=after(0, 0.7, 'S59')),
-    tx('Wild Hyenas, Followed 30+ Years', 1060, 150, 68, 'paper', at=0),
-    bo(LX, 930, 'lion', 340, 'happy', at=w('2021 study', dt=-0.5)),
-    ollie([[0, HX], [CL2, HX], [after(CL2, 1.8, 'S59'), 1050]], 930, 'hyena', 280, [[0, 'happy'], [CL2, 'love']], at=w('hyena cubs', dt=-0.8)),
-    tx('Infected Cubs Went Closer', 960, 270, 56, 'lemon', at=CL2),
-    P('dots', 960, 440, n=11, cols=11, gap=64, r=20, color='paper', mark=[[w('every death'), 0], [after(w('every death'), 2, 'S59'), 11]], markColor='red', at=w('11 hyenas')),
-    tx('11 Hyenas Infected as Cubs: Every Known Death, a Lion', 960, 540, 44, 'paper', at=w('every death')),
-    chip('Gering et al., Nature Communications, 2021', at=w('2021 study')),
-])
-
-w = W('S60')
+    place('town', sx=1700),
+    *[ch(w, x, G, 300, [[0, 'happy'], [Q1, 'confused' if w == 'kiki' else 'happy']], at=a([0.5, 0.0, 0.2, 0.7][i]), until=Q2, pose=[[0, None], [Q1, 'shrug' if w == 'kiki' else None]]) for i, (w, x) in enumerate(CR)], X('toxo', 1540, 560, s=130, at=Q1, until=Q2, sfx=[[Q1, 'reveal', 3]]),
+    X('dots', 520, 640, n=30, cols=6, gap=104, r=34, kind='people', badge=[[0, 0], [Q2, 0], [a("it's almost nobody", 0.4), 1]], at=Q2 + 0.02), X('dots', 1400, 640, n=30, cols=6, gap=104, r=34, kind='people', badge=[[0, 0], [Q3, 0], [a("it's most people", 1.0), 22]], at=Q3, sfx=[[Q3, 'rise', 3]]),
+    small('Almost Nobody', 520, 270, Q2 + 0.02, 54, 'ink'), small('Most People', 1400, 270, Q3, 54, 'ink'),
+    head('About 1 in 4 People', Q1, 'ink', 84, until=Q2 - 0.005), dict(badge(980, 210, at=Q1), until=Q2 - 0.005), head('It Depends on Where You Live', Q2 + 0.02, 'ink'), source('Molan et al. (2019)', Q1),
+], **OUT)
+a = A('S60')
+SB = a('infected students', -0.2)
 scene('S60', [
-    P('dots', 960, 440, n=11, cols=11, gap=64, r=20, color='paper', mark=11, markColor='red'),
-    bo(LX, 930, 'lion', 340, 'happy'),
-    ollie(1050, 930, 'hyena', 280, 'neutral'),
-    ch('reggie', [[0, -200], [0.12, -200], [0.4, 300]], 930, 360, [[0, 'neutral'], [w('does not prove'), 'proud']], at=0.12, entrance='none'),
-    dict(t='sign', x=[[0, -60], [0.12, -60], [0.4, 440]], y=960, s='Link, Not Proof', color='cobalt', w=420, h=110, size=46, pole=260, at=0.12),
-    tx('Groups Were Small', 960, 200, 72, 'paper', at=w('groups were small')),
-])
-
-w = W('S61')
-WX0 = 700
-LV2 = w('leaving their family pack')
+    place('lab', 'board', bx=1130),
+    ollie(380, [[0, 'thinking'], [a('people reckless'), 'excited'], [a('And some studies'), 'amazed'], [SB, 'proud']], h=340, pose=[[0, 'chin'], [a('people reckless'), 'armsUp'], [SB, 'point']], at=a(0.1)),
+    ic('car', [[a('people reckless', -0.4), 800], [a('people reckless', 0.7), 1460]], 430, 330, at=a('people reckless', -0.4), until=a('In one of them', -0.1), sfx=[[a('people reckless'), 'move', 3]]),
+    X('bars', 1130, 600, vals=[1, 1.4], max=1.6, fmt=['', ''], colors=['cobalt', 'flamingo'], bw=170, gap=150, h=300, f=ramp(SB, a('study business', 0.4)), at=a('In one of them', -0.1), sfx=[[a('study business'), 'rise', 2]]), small('Not Infected', 970, 630, a('In one of them'), 34, 'ink'), small('Infected', 1290, 630, a('In one of them'), 34, 'ink'), small('Studying Business', 1130, 240, a('In one of them'), 46, 'ink'),
+    head('Does It Change Us?', a('does it change', -0.2), 'paper', 80, until=a('You may have', -0.1)), head('Does It Make People Reckless?', a('You may have'), 'paper', until=a('And some', -0.1)), head('Some Studies Found a Link', a('And some'), until=SB - 0.005), head('A Bit More Likely', SB, size=80), source('Johnson et al., Proceedings B (2018)', a('In one of them')),
+], **OUT)
+a = A('S61')
+ME, WC = a('Maybe people', -0.1), a('So what causes', -0.1)
 scene('S61', [
-    P('pin', 300, 300, w=420, label='Yellowstone', size=56, ident='pin_ys', at=after(0, 0.7, 'S61')),
-    tx('26 Years of Wolf Records', 1060, 150, 72, 'paper', at=0),
-    *[ic('wolf', WX0 - 220 + 150 * i, 950, 130, at=w('wolf records', dt=0.2 * i), until=w('cougars')) for i in range(3)],
-    ollie([[0, WX0 + 200], [LV2, WX0 + 200], [after(LV2, 2.0, 'S61'), 1200]], 930, 'wolf', 300,
-          [[0, 'neutral'], [LV2, 'happy'], [w('very uncertain'), 'confused']], at=w('Infected wolves', dt=-0.6),
-          extra=[dict(t='x008_crown', at='head', dy=-34, wob=1, scale=[[w('pack leaders'), 0.01], [after(w('pack leaders'), 0.6, 'S61'), 1.0]])],
-          opacity=[[w('cougars'), 1], [after(w('cougars'), 0.6, 'S61'), 0]]),
-    tx('About 11x the Odds of Leaving the Pack', 1060, 270, 52, 'lemon', at=w('11 times')),
-    tx('Leaders? Very Uncertain', 1300, 470, 52, 'paper', at=w('very uncertain'), until=w('cougars')),
-    P('ranges', 960, 620, k=[[after(w('cougars'), 0.5, 'S61'), 0], [after(w('cougars'), 2.0, 'S61'), 1]], at=after(w('cougars'), 0.5, 'S61')),
-    bo(1600, 930, 'cougar', 280, 'happy', at=w('cougars', dt=0.2)),
-    chip('Meyer et al., Communications Biology, 2022', at=w('2022 study')),
-])
-
-w = W('S62')
-KINDS = [('fish', 'Fish'), ('ant', 'Ant'), ('rat', 'Rat'), ('chimp', 'Chimp'), ('wolf', 'Wolf')]
+    place('kitchen', '-'),
+    ollie(960, [[0, 'happy'], [ME, 'thinking'], [a('eat more'), 'excited'], [WC, 'confused']], h=310, pose=[[0, None], [ME, 'chin'], [WC, 'shrug']]),
+    ic('car', 420, 360, 270, at=a('who like risks', -0.2), sfx=[[a('who like risks'), 'move', 2]]), small('Likes Risks', 420, 480, a('who like risks'), 46, 'ink'), ic('steak', 960, 360, 260, at=a('eat more', -0.1), sfx=[[a('eat more'), 'tick', 2]]), small('Raw Meat', 960, 480, a('eat more'), 46, 'ink'), X('toxo', 1500, 350, s=210, at=WC), small('Parasite', 1500, 480, WC, 46, 'ink'),
+    *[tx('?', x, 360, 130, 'flamingo', at=WC) for x in (690, 1230)],
+    head('But Wait!', a('But wait', -0.1), 'flamingo', 96, until=ME - 0.005), head('Maybe It Is the Other Way Around', ME, 'ink', until=WC - 0.005), head('Which Causes Which?', WC, 'ink', until=a('Nobody', -0.1)), head('Nobody Knows!', a('Nobody'), 'flamingo', 84),
+], **OUT)
+a = A('S62')
+AN = a('And they found', -0.1)
 scene('S62', [
-    tx('Notice the Pattern', 960, 160, 88, 'paper', at=0),
-    *[dict(t='line', x=360 + 300 * i, y=250, dx=0, dy=300, color='paper', w=max(1.5, 9 - 2 * i), dashed=i >= 3, secs=1.0,
-           at=w('bigger the brain', dt=0.3 * i)) for i in range(5)],
-    *[ic(k, 360 + 300 * i, 620, 150 + 20 * i, label=lab, lsize=36, at=w('bigger the brain', dt=0.3 * i - 0.6)) for i, (k, lab) in enumerate(KINDS)],
-    tx('Bigger Brain: Subtler Effect', 960, 840, 64, 'lemon', at=w('subtler')),
-    dict(t='chips', x=960, y=950, items=['Messier Evidence', 'More Careful Words'], gap=560, size=40, color='paper',
-         on=[[w('messier'), 0], [w('messier', dt=0.6), 1], [w('more careful'), 1], [w('more careful', dt=0.6), 2]], at=w('messier', dt=-0.2)),
-])
-
-# ======================================================================== 11. Is It Steering You?
-w = W('S63')
+    place('meadow', 'peaks', sx=1640),
+    X('dots', 1060, 560, n=80, cols=16, gap=72, r=24, kind='people', at=a('more than eight', -0.3), sfx=[[a('more than eight'), 'appear', 3]]),
+    ch('tess', 330, G, 330, [[0, 'happy'], [a('more than eight'), 'amazed'], [AN, 'shocked'], [a('Hardly any'), 'happy']], pose=[[0, None], [a('more than eight', -0.2), 'point'], [AN, 'shrug']], wear=costume('coat'), at=a(0.1)),
+    head('New Zealand', a('New Zealand', -0.1), 'ink', 88, until=a('looked at', -0.1)), head('More Than 800 People', a('looked at'), 'ink', until=a('who had been', -0.1)), head('Followed Since Birth', a('who had been'), 'ink', until=AN - 0.005), head('Almost No Effect!', AN, 'flamingo', 88), source('Sugden et al., PLOS ONE (2016)', a('looked at')),
+], **OUT)
+a = A('S63')
+DG, NOE = a('Toxoplasma can be', -0.1), a('But secretly', -0.1)
 scene('S63', [
-    P('spot', 960, 940, w=420, at=0, ident='spot'),
-    tx('The Biggest Brain on This List', 960, 170, 84, 'paper', at=w('biggest brain')),
-    ch('kiki', [[0, -250], [w('Kiki is playing', dt=-1.6), -250], [w('Kiki is playing'), 960]], 930, 380, [[0, 'happy'], [w('playing you'), 'shocked']],
-       pose=[[0, None], [w('playing you', dt=0.3), 'point']], at=w('Kiki is playing', dt=-1.6), entrance='none'),
-    tx('You', 960, 420, 96, 'lemon', at=w('playing you')),
-])
-
-w = W('S64')
-US = w('In the United States')
+    place('lab', 'board'),
+    ch('stella', 250, G, 330, [[0, 'happy'], [DG, 'worried'], [NOE, 'thinking'], [a("There's no good"), 'proud']], pose=[[0, None], [DG, 'point'], [NOE, 'chin'], [a("There's no good"), 'armsUp']], wear=costume('coat'), at=a(0.1)),
+    X('toxo', 960, 410, s=230, at=DG, until=a('During pregnancy', 0.1)), small('Pregnancy', 760, 350, a('During pregnancy'), 60, 'ink', until=NOE), small('Being Very Ill Already', 960, 480, a("or if you're", -0.1), 60, 'ink', until=NOE),
+    ic('human', 960, 440, 300, at=NOE + 0.02), *[dict(t='line', x=960 + d, y=190, dx=0, dy=110, color='flamingo', w=6, secs=0.4, at=NOE + 0.03, until=a("There's no good", 0.1)) for d in (-50, 0, 50)],
+    head('The Honest Answer', a("here's the honest", -0.1), size=80, until=DG - 0.005), head('Dangerous for Some People', DG, 'flamingo', until=NOE - 0.005), head('Secretly Steering Millions?', NOE, 'paper', until=a("There's no good", -0.1)), head('No Good Evidence!', a("There's no good"), 'aqua', 88), source('US CDC, Toxoplasmosis', DG),
+], **OUT)
+a = A('S64')
+PR = a('Probably', -0.1)
 scene('S64', [
-    P('spot', 960, 940, w=420, ident='spot'),
-    ch('kiki', 960, 930, 380, [[0, 'neutral'], [w('undercooked'), 'worried'], [w('Most never'), 'happy']]),
-    ic('steak', 480, 470, 170, label='Undercooked Meat', at=w('undercooked meat'), until=US),
-    ic('apple', 760, 300, 170, label='Unwashed Fruit and Veg', at=w('unwashed fruit'), until=US),
-    ic('soil', 1160, 300, 170, label='Soil', at=w('or soil'), until=US),
-    ic('litter', 1440, 470, 170, label='Cat Litter', at=w('cat litter'), until=US),
-    dict(t='counter', **{'from': 0}, to=40, x=960, y=260, suffix=' Million+', size=110, at=w('more than 40', dt=-0.4), secs=1.8, color='lemon'),
-    tx('Infected in the US (CDC Estimate)', 960, 380, 52, 'paper', at=w('more than 40')),
-    tx('Most Never Have Symptoms', 960, 470, 64, 'aqua', at=w('Most never')),
-    *sci('tess', 1600, 'Data', w('CDC estimates', dt=-1.4), tag_at=w('CDC estimates'), expr='happy'),
-    chip('CDC', at=w('CDC estimates')),
-])
+    place('town', sx=1700),
+    ch('kiki', 960, G, 390, [[0, 'worried'], [a('So relax'), 'happy'], [a('not a zombie'), 'proud'], [PR, 'shocked']], pose=[[0, None], [a('So relax'), 'hips'], [PR, 'hug']], entrance='none', wear=[strings(s=[[0, 0], [PR, 0], [min(1, PR + 0.5 / a.sec), 1]])], sfx=[[PR, 'stretch', 3]]),
+    head('Relax!', a('So relax', -0.1), 'ink', 96, until=a('You are', -0.1)), head('Almost Certainly Not a Zombie', a('You are'), 'ink', until=PR - 0.005), head('Probably.', PR, 'flamingo', 104),
+], **OUT)
 
-w = W('S65')
+# ================================================================ 11. Who Is Really in Control?
+a = A('S65')
+RC = [('fish', 'A fish that', 'Nudge'), ('ant', 'An ant with', 'Timetable'), ('cricket', 'A cricket on', 'Leash'), ('leaf', 'An ant that', 'Puppet'), ('caterpillar', 'And a caterpillar', 'One Gene')]
+PXY = [(330, 340), (690, 340), (1050, 340), (510, 640), (870, 640)]
 scene('S65', [
-    dict(t='circle', x=700, y=580, r=400, fill='grid', stroke='lemon', w=7, o=0.6, at=0),
-    P('dots', 700, 580, n=100, cols=10, gap=62, r=21, kind='people', badge=[[w('one in four'), 0], [after(w('one in four'), 2.4, 'S65'), 26]], at=0),
-    tx('Worldwide: About 1 in 4', 1420, 260, 72, 'lemon', at=w('one in four')),
-    badge(1420, 340, at=w('one in four', dt=0.4)),
-    tx('Varies Hugely', 1420, 480, 64, 'paper', at=w('varies hugely')),
-    P('dots', 1270, 680, n=20, cols=5, gap=34, r=11, kind='people', badge=[[w('almost nobody'), 0], [w('almost nobody', dt=0.6), 1]], at=w('almost nobody', dt=-0.3)),
-    P('dots', 1570, 680, n=20, cols=5, gap=34, r=11, kind='people', badge=[[w('most people'), 0], [w('most people', dt=1.4), 15]], at=w('most people', dt=-0.3)),
-    tx('Some Places', 1270, 820, 40, 'paper', at=w('almost nobody')), tx('Others', 1570, 820, 40, 'paper', at=w('most people')),
-    chip('Molan et al., 2019 (review)', at=w('2019 review')),
-])
-
-w = W('S66')
-IN18 = w('In 2018')
+    place('hall', '-'),
+    ladder(6, 6, at=0),
+    *[dict(t='circle', x=x, y=y, r=122, fill='#3E7FC4', stroke='lemon', w=8, at=a(p, -0.1), sfx=[[a(p), ['appear', 'tick', 'jump', 'reveal', 'step'][i], 3]]) for i, ((k, p, s), (x, y)) in enumerate(zip(RC, PXY))], *[ic(k, x, y, 170, at=a(p, -0.1)) for (k, p, s), (x, y) in zip(RC, PXY)], ic('ant', 510, 672, 110, at=a('An ant that')),
+    ch('stella', 1190, G, 270, [[0, 'happy'], [a('A fish that'), 'neutral'], [a('And a caterpillar'), 'amazed']], pose=[[0, None], [a('A fish that'), 'pointL']], at=a(0.1)),
+    head("Who's Really in Control?", a("who's really", -0.1), size=76),
+], **OUT)
+a = A('S66')
+NP, MO = a('None of these', -0.1), a('had more babies', -0.5)
 scene('S66', [
-    tx('Does It Change Us?', 960, 160, 88, 'paper', at=0, until=IN18),
-    tx('"Toxoplasma Makes People Reckless"', 960, 330, 64, 'paper', at=w('popular myth'), until=IN18),
-    dict(stamp('Myth', 960, 480, at=w('myth', dt=0.1), size=140), until=IN18),
-    ch('kiki', 1600, 930, 360, [[0, 'thinking'], [w('myth'), 'confused'], [w('business'), 'shocked']], entrance='walk'),
-    tx('Some Studies Found Links', 960, 680, 56, 'lemon', at=w('Some studies'), until=IN18),
-    tx('1,300 Students', 760, 160, 80, 'paper', at=IN18),
-    P('bars', 760, 720, vals=[1, 1.4], fmt=['1x', 'About 1.4x'], labels=['Not Infected', 'Infected'], colors=['paper', 'lemon'], h=320, bw=170, gap=140,
-      f=[[w('infected students'), 0], [after(w('infected students'), 1.6, 'S66'), 1]], at=IN18),
-    tx('Studying Business', 760, 260, 64, 'lemon', at=w('business')),
-    chip('Johnson et al., Proc. R. Soc. B, 2018', at=IN18),
-])
-
-w = W('S67')
-CO = w('correlation')
+    place('micro', '-', warm=0.2),
+    X('evolve', 960, 560, k=[[0, 0], [NP, 0], [a("They don't think"), 1], [a('The ones', -0.1), 1], [MO, 2], [a('Again, and', 0.4), 4], [a('millions of years'), 5]], at=0.0, sfx=[[MO, 'rise', 3]]),
+    head('The Strangest Thing of All', a('the strangest', -0.2), until=NP - 0.005), head('No Plan. No Thinking!', NP, 'paper', 80, until=a('The ones', -0.1)), head('The Right Push = More Babies', a('The ones'), until=a('Again, and', -0.1)), head('For Millions of Years', a('Again, and'), 'aqua', 80),
+], **OUT)
+a = A('S67')
+HJ = a('even that can', -0.2)
 scene('S67', [
-    P('bars', 760, 720, vals=[1, 1.4], fmt=['1x', 'About 1.4x'], labels=['Not Infected', 'Infected'], colors=['paper', 'lemon'], h=320, bw=170, gap=140,
-      until=w('People who')),
-    ch('kiki', 1600, 930, 360, [[0, 'shocked'], [w('not proof'), 'happy']],
-       wear=[strings(s=[[0, 0], [CO, 0], [after(CO, 0.7, 'S67'), 0.7]], snap=[[w('not proof'), 0], [after(w('not proof'), 0.6, 'S67'), 1]])],
-       sfx=[[after(w('not proof'), 0.1, 'S67'), 'stretch', 3]]),
-    tx('Correlation, Not Proof', 760, 170, 88, 'lemon', at=CO),
-    ic('steak', 760, 600, 200, at=w('People who'), label='Risk-Takers May Eat More Undercooked Meat', lsize=40),
-])
-
-w = W('S68')
+    place('meadow', 'fence', sx=300, day=[[0, 1], [HJ, 1], [a.end, 0.55]]),
+    ollie([[0, 700], [a('Where it walks', -0.1), 700], [a('Where it walks', 0.9), 960]], [[0, 'happy'], [a('What an animal fears'), 'scared'], [a('Where it walks'), 'happy'], [a('When it climbs'), 'excited'], [a('It feels like'), 'love'], [HJ, 'shocked'], [a('And the hijackers'), 'neutral']], h=380, entrance='none',
+          pose=[[0, None], [a('What an animal fears', -0.1), 'hug'], [a('Where it walks', -0.1), None], [a('When it climbs', -0.1), 'armsUp'], [a('It feels like'), 'hug'], [HJ, None]], extra=[strings(s=[[0, 0], [HJ, 0], [a('can be hijacked', 0.3), 1]])], sfx=[[HJ, 'stretch', 3]]),
+    ic('virus', 380, 440, 170, at=a('And the hijackers', 0.2), sfx=[[a('And the hijackers', 0.2), 'tick', 3]]), X('toxo', 1540, 440, s=170, at=a('are tiny', 0.0)), X('squiggle', 1330, 320, len=210, sw=17, color='#FFE6B8', at=a('brainless', -0.1)), ic('cell', 560, 320, 130, at=a('are tiny', 0.3)),
+    head('Fears', a('What an animal', -0.1), 'paper', 88, until=a('Where it walks', -0.1)), head('Walks', a('Where it walks'), 'paper', 88, until=a('When it climbs', -0.1)), head('Climbs', a('When it climbs'), 'paper', 88, until=a('It feels like', -0.1)), head('The Most Private Thing?', a('It feels like'), until=HJ - 0.005), head('Even That Can Be Hijacked!', HJ, 'flamingo', 76, until=a('And the hijackers', -0.1)), head('Tiny, Brainless, Very Patient', a('And the hijackers')),
+], **OUT)
+a = A('S68')
+LK = a('take a second look', -0.2)
 scene('S68', [
-    P('pin', 330, 320, w=440, label='New Zealand', size=56, at=0),
-    tx('The Dunedin Study', 960, 160, 88, 'paper', at=w('Dunedin')),
-    tx('800+ People, Followed Since Birth', 960, 260, 52, 'paper', at=w('followed since birth')),
-    dict(t='flip', x=960, y=560, s=320, color='aqua', head='Toxoplasma Link?', pages=[[0, '800+'], [w('little evidence'), 'Little']], at=w('checked over')),
-    tx('Little Evidence', 960, 800, 80, 'lemon', at=w('little evidence')),
-    tx('Mental Illness, Self-Control, Personality, Thinking', 960, 890, 40, 'paper', at=w('mental illness')),
-    *sci('reggie', 1560, 'Dunedin Team', w('scientists checked', dt=-1.2), tag_at=w('Dunedin')),
-    chip('Sugden et al., PLOS ONE, 2016', at=w('Dunedin')),
-])
+    place('meadow', '-', sx=300, day=0.62),
+    X('blade', 1260, GB, h=600, at=0, ident='blade'), ic('ant', 1262, 362, [[0, 150], [LK, 150], [a('take a second look', 0.5), 210]], at=0.0),
+    ch('kiki', [[0, 560], [LK, 560], [a('take a second look', 0.8), 860]], G, 360, [[0, 'happy'], [LK, 'thinking'], [a('just be an ant'), 'happy'], [a('Or it might'), 'shocked']], pose=[[0, None], [LK, 'point'], [a('just be an ant'), 'relaxed'], [a('Or it might'), 'hug']], wear=[dict(t='x008_glass', at='body', dx=125, dy=-20)], entrance='none'),
+    *[dict(t='line', x=1262 + d, y=-20, dx=0, dy=330, color='paper', w=5, secs=0.7, at=a('Or it might', 0.2)) for d in (-40, 0, 40)],
+    head('An Ant on a Blade of Grass?', a('you see an ant', -0.2), 'paper', x=800, until=LK - 0.005), head('Take a Second Look!', LK, x=800, size=80, until=a('It might just', -0.1)), head('Just an Ant...', a('It might just'), 'paper', 80, x=800, until=a('Or it might', -0.1)), head('...or Not in Charge!', a('Or it might'), 'flamingo', 84, x=800),
+], **OUT)
+end_screen('S69', who=('stella', 'kiki'))
+sk.S[-1]['els'][-1]['entrance'] = 'peek'
+sk.S[-1]['els'].insert(0, dict(t='x000_sky', x=960, y=540, tint='violet', gr=1, ident='sky', enter='fade', nokey=True)); sk.S[-1]['floor'] = False
 
-w = W('S69')
-scene('S69', [
-    tx('The Honest Answer', 960, 150, 88, 'paper', at=0),
-    dict(t='rect', x=760, y=440, w=1100, h=260, rx=40, fill='grid', stroke='aqua', sw=6, at=w('dangerous')),
-    tx('Real Risk: Pregnancy,\nWeak Immune System', 760, 440, 60, 'paper', at=w('dangerous')),
-    tx('Well Established', 760, 620, 56, 'aqua', at=w('well established')),
-    tx('Secretly Steering Millions?', 760, 760, 64, 'paper', at=w('secretly steering')),
-    stamp('Not Shown', 760, 880, at=w('The evidence', dt=0.2), size=96, color='lemon'),
-    ch('kiki', 1600, 930, 380, [[0, 'worried'], [w('well established'), 'thinking'], [w("doesn't show"), 'happy']], entrance='walk'),
-])
-
-w = W('S70')
-scene('S70', [
-    ch('kiki', 960, 930, 400, [[0, 'happy'], [w('Probably'), 'confused'], [w('Probably', dt=0.6), 'happy']]),
-    tx('You Are Almost Certainly Not a Zombie', 960, 200, 76, 'paper', at=0),
-    tx('Probably.', 960, 320, 80, 'lemon', at=w('Probably')),
-])
-
-# ======================================================================== 12. Who Is Really in Control?
-w = W('S71')
-ROLES = [('fish', 'A Fish That Flashes', 'A fish'), ('ant', 'An Ant on a Timetable', 'An ant on'), ('cricket', 'A Cricket on a Leash', 'A cricket'),
-         ('ant', "A Fungus's Ant", 'An ant whose'), ('roach', 'A Roach on a Leash', 'A roach'), ('caterpillar', 'A Caterpillar, One Gene', 'A caterpillar')]
-scene('S71', [
-    ladder(6, 6),
-    *[ollie((260, 660, 1060, 260, 660, 1060)[i], (480, 480, 480, 920, 920, 920)[i], k, 230, 'neutral', at=w(cue_), entrance='peek',
-            extra=[strings(s=0.3 + 0.12 * i, len=700 if i < 3 else 260)]) for i, (k, _, cue_) in enumerate(ROLES)],
-    *[tx(lab, (260, 660, 1060, 260, 660, 1060)[i], (530, 530, 530, 970, 970, 970)[i], 36, 'lemon', at=w(cue_, dt=0.3)) for i, (k, lab, cue_) in enumerate(ROLES)],
-])
-
-w = W('S72')
-scene('S72', [
-    tx('No Plan. No Thinking.', 960, 170, 88, 'paper', at=0),
-    # act out "no plan" and "no thinking": a map and an empty thought bubble get crossed out
-    ic('map', 700, 500, 220, at=w('a plan', dt=-0.4), until=w('Over millions', dt=-0.3)),
-    dict(t='strike', x=700, y=500, s=230, at=w('a plan', dt=0.3), until=w('Over millions', dt=-0.3), sfx=[[w('a plan', dt=0.3), 'tick', 3]]),
-    dict(t='bubble', x=1220, y=500, w=320, h=230, tail=-1, at=w('thinking', dt=-0.5), until=w('Over millions', dt=-0.3)),
-    dict(t='strike', x=1220, y=500, s=230, at=w('thinking', dt=0.3), until=w('Over millions', dt=-0.3)),
-    P('tl', 960, 820, w=1500, k=[[w('Over millions'), 0], [w('more offspring'), 1]], marks=[dict(x=0.02, label='Millions of Years Ago'), dict(x=0.98, label='Today')], size=40, at=w('Over millions', dt=-0.3)),
-    *[P('squiggle', 260 + 200 * (i % 8), 420 + 170 * (i // 8), len=150, sw=7, seed=i * 1.7, color='paper', rot0=-20 + 40 * ((i * 7) % 5) / 4,
-        glow=([[w('more offspring'), 0], [w('more offspring', dt=0.8), 1]] if i in (2, 9, 13) else 0),
-        opacity=([[w('more offspring'), 1], [w('more offspring', dt=1.2), 1 if i in (2, 9, 13) else 0.12]]), at=w('Over millions', dt=0.15 * i), ident=('hero' if i == 9 else None))
-      for i in range(16)],
-    tx('Those That Pushed the Right Way Left More Offspring', 960, 290, 48, 'lemon', at=w('more offspring')),
-])
-
-w = W('S73')
-scene('S73', [
-    P('squiggle', 1060, 590, len=150, sw=7, seed=9 * 1.7, color='paper', glow=1, ident='hero', until=w('A gene')),
-    *sci('reggie', 260, 'Richard Dawkins', w('Richard Dawkins', dt=-1.6), tag_at=w('Richard Dawkins')),
-    tx('The Extended Phenotype', 960, 170, 96, 'lemon', at=w('extended phenotype')),
-    ollie(760, 930, None, 360, 'neutral', at=w('A gene', dt=-0.6), entrance='peek', extra=[dict(t='x008_genes', at='body', n=1, hi=0, glow=1, dy=-40, scale=0.6)]),
-    ch('kiki', 1450, 930, 360, [[0, 'neutral'], [w('reaches out'), 'shocked']], at=w('A gene', dt=-0.6)),
-    dict(t='arrow', x=860, y=600, dx=440, dy=40, color='lemon', w=8, at=w('reaches out')),
-    tx('Shapes Its Own Body', 760, 400, 52, 'paper', at=w('shape the body')),
-    tx("...and Someone Else's Behaviour", 1300, 400, 52, 'lemon', at=w("someone else's")),
-    chip('Dawkins, The Extended Phenotype, 1982', at=w('Richard Dawkins')),
-])
-
-w = W('S74')
-HJ = w('And the hijackers')
-scene('S74', [
-    ch('kiki', [[0, 700], [HJ, 700], [after(HJ, 1.8, 'S74'), -250]], 930, 360, [[0, 'thinking'], [w('hijacked'), 'shocked']], entrance='walk'),
-    ch('stella', [[0, 2200], [0.02, 2200], [after(0.02, 1.6, 'S74'), 1250], [HJ, 1250], [after(HJ, 1.8, 'S74'), 2200]], 930, 360, [[0, 'thinking'], [w('hijacked'), 'worried']], entrance='none', at=0.02),
-    tx('The Most Private Thing', 960, 160, 80, 'paper', at=0, until=HJ),
-    ic('cat', 560, 360, 150, label='What It Fears', at=w('What it fears'), until=HJ),
-    ic('map', 960, 330, 150, label='Where It Walks', at=w('Where it walks'), until=HJ),
-    ic('tree', 1360, 360, 150, label='When It Climbs', at=w('When it climbs'), until=HJ),
-    tx('Behaviour Can Be Hijacked', 960, 560, 80, 'lemon', at=w('hijacked'), until=after(HJ, 1.0, 'S74')),
-    P('squiggle', 960, 620, len=[[w('tiny'), 60], [after(w('tiny'), 1.2, 'S74'), 300]], sw=10, color='paper', glow=1, speed=1.5, at=w('tiny', dt=-0.3), ident='hero2'),
-    tx('Tiny. Brainless. Very Patient.', 960, 420, 72, 'paper', at=w('very patient')),
-])
-
-# ======================================================================== 13. Outro
-w = W('S75')
-scene('S75', [
-    P('moon', 1560, 200, r=76, at=0),
-    P('grass', 960, 960, w=1800, n=60, h=80, tall=560, tx=0, at=0, ident='grass3'),
-    ollie(960, 450, 'ant', 220, [[0, 'happy'], [w('not be the one'), 'worried']], entrance='none', at=0.0,
-          extra=[strings(s=[[0, 0], [w('not be the one'), 0], [after(w('not be the one'), 1.2, 'S75'), 0.4]], len=700)],
-          look=None),
-    tx('Take a Second Look', 960, 170, 80, 'paper', at=w('second look')),
-    tx('Just an Ant?', 560, 640, 60, 'paper', at=w('just be an ant')),
-    tx('Or Not in Charge?', 1360, 640, 60, 'lemon', at=w('not be the one')),
-], bg='space')
-
-w = W('S76')
-scene('S76', [
-    dict(t='rect', x=960, y=340, w=860, h=380, rx=40, fill='grid', stroke='lemon', sw=6, at=0),
-    tx('Next Time', 960, 230, 56, 'lemon', at=0),
-    tx('Survive a 10 km Fall,\nDie From a Tiny One?', 960, 360, 64, 'paper', at=0.02),
-    ollie(300, 970, None, 250, [[0, 'happy'], [w('Subscribe'), 'excited']], at=w('next time', dt=0.2), entrance='walk'),
-    ch('kiki', 520, 970, 250, 'happy', at=w('next time', dt=0.4)),
-    ch('tess', 740, 970, 250, 'happy', at=w('ten kilometres')),
-    bo(1180, 970, None, 250, 'happy', at=w('next time', dt=0.4)),
-    ch('reggie', 1400, 970, 270, 'happy', at=w('ten kilometres')),
-    ch('stella', 1620, 970, 250, [[0, 'happy'], [w('Subscribe'), 'excited']], at=w('tiny fall')),
-    tx('Subscribe', 960, 600, 80, 'lemon', at=w('Subscribe'), enter='stamp'),
-    tx('Keep Asking the Big Questions', 960, 680, 52, 'paper', at=w('keep asking')),
-])
-
-# ======================================================================== finish
-def _sig(e, last):
-    def v(x):
-        return (x[-1][1] if last else x[0][1]) if isinstance(x, list) and x and isinstance(x[0], list) else x
-    return (e.get('t'), e.get('who') or e.get('k') or e.get('s') or '', round(v(e.get('x', 960)) or 0), round(v(e.get('y', 540)) or 0))
-
-
-def _ident(e):
-    if e.get('ident'): return str(e['ident'])
-    if e.get('t') == 'char': return 'char|' + e['who']
-    if e.get('t') == 'icon': return 'icon|' + e.get('k', '')
-    return ''
-
-
-def mark_carried(S):
-    """Props that carry over from the previous scene are already grown (props.tsx reads el.carried)."""
-    for a, b in zip(S, S[1:]):
-        live = [e for e in a['els'] if (e.get('until') if e.get('until') is not None else 1) >= 1]
-        used = set()
-        for e in b['els']:
-            if e.get('t') == 'char' or at_of(e) > 0.01: continue
-            for i, q in enumerate(live):
-                if i in used: continue
-                if _sig(q, True) == _sig(e, False) or (_ident(e) and _ident(q) == _ident(e)):
-                    used.add(i); e['carried'] = True; break
-
-
-def _is_kf(v):
-    return isinstance(v, list) and len(v) > 1 and all(isinstance(q, list) and len(q) == 2 and isinstance(q[0], (int, float)) for q in v)
-
-
-def clean_keyframes(o):
-    """Keyframe times must rise strictly (Remotion's interpolate): sort, and nudge equal times apart."""
-    if isinstance(o, dict):
-        for k, v in o.items():
-            if k in ('pts',): continue
-            if _is_kf(v):
-                v.sort(key=lambda q: q[0])
-                for i in range(1, len(v)):
-                    if v[i][0] <= v[i - 1][0]: v[i][0] = round(v[i - 1][0] + 0.0005, 5)
-            else:
-                clean_keyframes(v)
-    elif isinstance(o, list):
-        for q in o: clean_keyframes(q)
-
-
-def walk_carries(S):
-    """A cast member who stays on stage between two scenes of a chapter but stands somewhere else in the
-    new scene walks there (instead of the engine's glide, which would slide the body)."""
-    def first(v): return v[0][1] if isinstance(v, list) else v
-    def last(v): return v[-1][1] if isinstance(v, list) else v
-    for a, b in zip(S, S[1:]):
-        if K.WIN[b['id']]['first']: continue
-        prev = {e['who']: e for e in a['els'] if e.get('t') == 'char' and (e.get('until') or 1) >= 1}
-        sec = secs(b['id'])
-        for e in b['els']:
-            if e.get('t') != 'char' or e['who'] not in prev or at_of(e) > 0.01: continue
-            p = prev[e['who']]
-            x0, x1 = last(p['x']), first(e['x'])
-            if abs(x1 - x0) < 60 or isinstance(e['x'], list): continue
-            d = min(0.5, max(0.8, abs(x1 - x0) / 420) / sec)
-            e['x'] = [[0, x0], [round(d, 4), x1]]
-            e['y'] = [[0, last(p['y'])], [round(d, 4), first(e['y'])]] if not isinstance(e['y'], list) and abs(last(p['y']) - e['y']) > 20 else e['y']
-            if not isinstance(e.get('h'), list) and abs((p.get('h') if not isinstance(p.get('h'), list) else p['h'][-1][1]) - e.get('h', 320)) > 10:
-                e['h'] = [[0, p['h'] if not isinstance(p['h'], list) else p['h'][-1][1]], [round(d, 4), e.get('h', 320)]]
-            print('walk carry', b['id'], e['who'], x0, '->', x1)
-
-
-FADEABLE = {'x008_xray': 'o', 'x008_strings': 's', 'x008_wet': 'o2'}
-
-
-def fade_lost_wear(S):
-    """A carried cast member who loses an x-ray inset, strings or drips at a scene change fades them out
-    over the first half second of the new scene instead of dropping them on the cut."""
-    def lastv(v, d):
-        return v[-1][1] if isinstance(v, list) else (d if v is None else v)
-    for a, b in zip(S, S[1:]):
-        prev = {e['who']: e for e in a['els'] if e.get('t') == 'char' and (e.get('until') or 1) >= 1}
-        for e in b['els']:
-            if e.get('t') != 'char' or e['who'] not in prev or at_of(e) > 0.01: continue
-            have = {wv['t'] for wv in e.get('wear', [])}
-            for wv in prev[e['who']].get('wear', []):
-                k = FADEABLE.get(wv['t'])
-                if not k or wv['t'] in have: continue
-                v0 = lastv(wv.get(k), 1)
-                if not v0: continue
-                if wv['t'] == 'x008_strings' and lastv(wv.get('snap'), 0) >= 1: continue
-                if wv['t'] == 'x008_xray' and lastv(wv.get('o'), 1) <= 0: continue
-                nw = dict(wv); nw[k] = [[0, v0], [round(0.5 / secs(b['id']), 4), 0]]
-                for kk in ('k', 'snap', 'glow'):
-                    if isinstance(nw.get(kk), list): nw[kk] = lastv(nw[kk], 0)
-                e.setdefault('wear', []).append(nw)
-                print('fade wear', b['id'], e['who'], wv['t'])
-
-
-import json as _json
-fade_lost_wear(K.S)
-for _s in K.S: clean_keyframes(_s['els'])
-walk_carries(K.S)
-finish()
-for _s in K.S: clean_keyframes(_s['els'])
-mark_carried(K.S)
-_json.dump(K.S, open(os.path.join(K.VDIR, 'scenes.json'), 'w'), indent=1)
+finish_places()
+fit_captions()
+finish_checked(expect=[f'S{i:02d}' for i in range(1, 70)])

@@ -64,7 +64,7 @@ def place(name, *items, **k):
     return X(name, 960, 540, ident='place-' + name, enter='iris', **k)
 def card(x, y, ic='tuesday', s=100, **k): return X('card', x, y, icon=ic, s=s, **k)
 def small(s, x, y, at=0, size=42, color='paper', **k): return tx(s, x, y, size, color, at=at, **k)
-def head(s, at=0, color='lemon', size=68, y=120, **k): return tx(s, k.pop('x', 960), y, min(size, int(905 / (0.53 * max(map(len, s.split('\n')))))), color, at=at, **k)
+def head(s, at=0, color='lemon', size=68, y=120, **k): return tx(s, k.pop('x', 960), y, min(size, int(885 / (0.53 * max(map(len, s.split('\n')))))), color, at=at, **k)
 def ramp(p, q, v0=0, v1=1): return [[p, v0], [q, v1]]
 def quote(s, x, y, at, size=50, **k): return dict(t='text', s='"' + s + '"', x=x, y=y, size=size, color='lemon', at=at, **k)
 def sn(*q): return [list(x) for x in q]
@@ -351,7 +351,7 @@ a = A('S32')
 scene('S32', [
     place('mind', 'cells'),
     X('belt', 820, 560, s=145, run=ramp(a(0.3), a.end), keep=[2, 6], at=a(0.1)),
-    head('Delete by Default', a('by default', -0.4), size=84, until=a('and keeps', -0.1)), head('Keep What Earns Its Place', a('and keeps', 0.1)),
+    head('Delete by Default', a('by default', -0.4), size=84, until=a('and keeps', -0.1)), head('Keep What Earns Its Place', a('and keeps', -0.1)),
     ch('ollie', 900, G + 40, 240, [[0, 'neutral'], [a('normal setting'), 'amazed'], [a('and keeps'), 'proud']], at=a('Davis')),
 ], **OUT)
 a = A('S33')
@@ -395,7 +395,7 @@ scene('S38', [
     X('brain', 390, 470, s=150, at=a(0.2)), dict(t='circle', x=470, y=450, r=30, fill='lemon', at=a('tiny piece', -0.2)),
     X('cells', 1230, 460, n=4, scale=1, at=a('tiny piece', 0.3), until=a('many more sizes', -0.7)),
     X('sizes', 1200, 800, n=20, grow=ramp(a('many more sizes', -0.6), a('anyone expected', 0.4)), at=a('many more sizes', -0.8)),
-    head('A Tiny Piece of Rat Brain', a('tiny piece', -0.3), until=a('And the connections', -0.1)), head('So Many Different Sizes!', a('many more', -0.2), until=a('More sizes', -0.1)), head('More Sizes, More Information', a('More sizes', 0.1)),
+    head('A Tiny Piece of Rat Brain', a('tiny piece', -0.3), until=a('And the connections', -0.1)), head('So Many Different Sizes!', a('And the connections', 0.1), until=a('More sizes', -0.1)), head('More Sizes, More Information', a('More sizes', 0.1)),
 ], **OUT)
 a = A('S39')
 scene('S39', [
@@ -625,7 +625,7 @@ scene('S66', [
     place('home', 'window', 'frames', 'plant'),
     card(960, [[0, 480], [a('let it go'), 480], [a.end, 400]], 'tuesday', 260, crumble=ramp(a('let it go', -0.1), a('let it go', 2.6)), at=a('that Tuesday', -0.6)),
     ch('ollie', 620, G, 340, [[0, 'neutral'], [a("didn't lose"), 'thinking'], [a('let it go'), 'happy'], [a('what matters', -0.3), 'love']], at=a(0.1), pose=[[0, None], [a('let it go', -0.3), 'reach'], [a('what matters', -0.4), 'hug']]),
-    head('It Let It Go', a('let it go', -0.1), until=a('so you could', -0.1)), head('So You Keep What Matters', a('so you could', 0.1)),
+    head('It Let It Go', a('let it go', -0.1), until=a('so you could', -0.1)), head('So You Keep What Matters', a('so you could', -0.1)),
 ], **OUT)
 
 # ================================================================ 10. Keep What Matters

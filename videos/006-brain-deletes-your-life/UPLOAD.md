@@ -22,15 +22,15 @@ not a bug.
 
 Chapters
 0:00 The Lost Tuesday
-1:23 The Great Vanishing
-3:45 The Missing First Chapter
-6:34 The Delete Button
-8:58 Is Your Brain Full?
-10:14 The People Who Can't Forget
-12:57 Memories That Lie
-14:42 The Doorway Effect
-15:32 Forgetting Is the Feature
-17:05 Keep What Matters
+0:59 The Great Vanishing
+2:45 The Missing First Chapter
+4:54 The Delete Button
+6:43 Is Your Brain Full?
+7:44 The People Who Can't Forget
+9:47 Memories That Lie
+11:10 The Doorway Effect
+11:48 Forgetting Is the Feature
+13:00 Keep What Matters
 
 Real scientists in this video are played by our cast, with name tags. All
 numbers are from the studies below; the "almost 30,000 days" picture is our own

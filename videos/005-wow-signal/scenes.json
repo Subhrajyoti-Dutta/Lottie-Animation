@@ -3101,7 +3101,7 @@
    {
     "t": "text",
     "s": "Out of Numbers? Use Letters!",
-    "x": 960,
+    "x": 1000,
     "y": 130,
     "size": 68,
     "color": "lemon",
@@ -6776,7 +6776,7 @@
    {
     "t": "text",
     "s": "A Nightmare for Science!",
-    "x": 960,
+    "x": 962,
     "y": 120,
     "size": 68,
     "color": "flamingo",
@@ -8259,7 +8259,7 @@
    {
     "t": "text",
     "s": "What If It Repeats at Random?",
-    "x": 760,
+    "x": 770,
     "y": 140,
     "size": 64,
     "color": "lemon",
@@ -13088,7 +13088,7 @@
     "y": 140,
     "size": 66,
     "color": "paper",
-    "at": 0
+    "at": 0.0528
    },
    {
     "t": "x005_cloud",
@@ -13851,7 +13851,7 @@
     "y": 110,
     "size": 72,
     "color": "lemon",
-    "at": 0,
+    "at": 0.0384,
     "until": 0.7863
    },
    {
@@ -13937,7 +13937,7 @@
    {
     "t": "text",
     "s": "Science Learns From Its Mistakes",
-    "x": 960,
+    "x": 964,
     "y": 110,
     "size": 64,
     "color": "paper",
@@ -14673,7 +14673,7 @@
     "y": 190,
     "size": 66,
     "color": "lemon",
-    "at": 0,
+    "at": 0.0323,
     "until": 0.3451
    },
    {

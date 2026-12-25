@@ -1,1 +1,2413 @@
-{"duration": 10, "paragraphs": [{"scene": "S01", "start": 0.5, "end": 9, "chapter": 0, "text": "", "sentences": []}], "chapters": [{"title": "1. Hook", "start": 0, "end": 10}]}
+{
+ "version": 1,
+ "mode": "estimate",
+ "time_unit": "seconds",
+ "duration": 1006.837,
+ "chapters": [
+  {
+   "index": 0,
+   "title": "1. The Cricket and the Pond",
+   "start": 0.5,
+   "end": 61.487
+  },
+  {
+   "index": 1,
+   "title": "2. Why a Parasite Wants You Dead",
+   "start": 66.887,
+   "end": 135.112
+  },
+  {
+   "index": 2,
+   "title": "3. Level One: The Nudge",
+   "start": 140.512,
+   "end": 221.425
+  },
+  {
+   "index": 3,
+   "title": "4. Level Two: The Timetable",
+   "start": 226.825,
+   "end": 323.75
+  },
+  {
+   "index": 4,
+   "title": "5. Level Three: The Leash",
+   "start": 329.15,
+   "end": 431.963
+  },
+  {
+   "index": 5,
+   "title": "6. Level Four: The Puppet",
+   "start": 437.363,
+   "end": 536.613
+  },
+  {
+   "index": 6,
+   "title": "7. Level Five: The Surgeon",
+   "start": 542.013,
+   "end": 624.175
+  },
+  {
+   "index": 7,
+   "title": "8. Level Six: One Gene",
+   "start": 629.575,
+   "end": 702.262
+  },
+  {
+   "index": 8,
+   "title": "9. The Cat Parasite",
+   "start": 707.662,
+   "end": 808.112
+  },
+  {
+   "index": 9,
+   "title": "10. Is It Steering You?",
+   "start": 813.512,
+   "end": 906.912
+  },
+  {
+   "index": 10,
+   "title": "11. Who Is Really in Control?",
+   "start": 912.312,
+   "end": 993.337
+  }
+ ],
+ "paragraphs": [
+  {
+   "index": 0,
+   "chapter": 0,
+   "scene": "S01",
+   "heading": false,
+   "text": "It's a quiet night. Ollie is playing a cricket, and he's walking towards a pond.",
+   "start": 0.5,
+   "end": 6.487,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "It's a quiet night.",
+     "start": 0.5,
+     "end": 1.938
+    },
+    {
+     "index": 1,
+     "text": "Ollie is playing a cricket, and he's walking towards a pond.",
+     "start": 2.487,
+     "end": 6.487
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "chapter": 0,
+   "scene": "S02",
+   "heading": false,
+   "text": "There's just one problem. Crickets can't swim! If he goes in, he will almost certainly drown.",
+   "start": 8.488,
+   "end": 16.025,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "There's just one problem.",
+     "start": 8.488,
+     "end": 10.3
+    },
+    {
+     "index": 1,
+     "text": "Crickets can't swim!",
+     "start": 10.85,
+     "end": 12.35
+    },
+    {
+     "index": 2,
+     "text": "If he goes in, he will almost certainly drown.",
+     "start": 12.9,
+     "end": 16.025
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "chapter": 0,
+   "scene": "S03",
+   "heading": false,
+   "text": "And he's going in anyway! Not because he's thirsty. Because something has been growing inside his body for weeks. And it wants to reach the water.",
+   "start": 18.025,
+   "end": 29.613,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And he's going in anyway!",
+     "start": 18.025,
+     "end": 19.838
+    },
+    {
+     "index": 1,
+     "text": "Not because he's thirsty.",
+     "start": 20.388,
+     "end": 22.2
+    },
+    {
+     "index": 2,
+     "text": "Because something has been growing inside his body for weeks.",
+     "start": 22.75,
+     "end": 26.813
+    },
+    {
+     "index": 3,
+     "text": "And it wants to reach the water.",
+     "start": 27.363,
+     "end": 29.613
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "chapter": 0,
+   "scene": "S04",
+   "heading": false,
+   "text": "Today, we meet the creatures that steer other animals to their deaths! A worm that sends a cricket into a pond. A fungus that turns an ant into a puppet. And a wasp that does brain surgery!",
+   "start": 31.613,
+   "end": 45.887,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Today, we meet the creatures that steer other animals to their deaths!",
+     "start": 31.613,
+     "end": 36.238
+    },
+    {
+     "index": 1,
+     "text": "A worm that sends a cricket into a pond.",
+     "start": 36.788,
+     "end": 39.538
+    },
+    {
+     "index": 2,
+     "text": "A fungus that turns an ant into a puppet.",
+     "start": 40.087,
+     "end": 42.9
+    },
+    {
+     "index": 3,
+     "text": "And a wasp that does brain surgery!",
+     "start": 43.45,
+     "end": 45.887
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "chapter": 0,
+   "scene": "S05",
+   "heading": false,
+   "text": "And then, there's a tiny parasite that may be living inside about one in four people on Earth. So by the end, we have to ask a very uncomfortable question. Could one of them be steering you?",
+   "start": 47.887,
+   "end": 61.487,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And then, there's a tiny parasite that may be living inside about one in four people on Earth.",
+     "start": 47.887,
+     "end": 54.012
+    },
+    {
+     "index": 1,
+     "text": "So by the end, we have to ask a very uncomfortable question.",
+     "start": 54.562,
+     "end": 58.562
+    },
+    {
+     "index": 2,
+     "text": "Could one of them be steering you?",
+     "start": 59.112,
+     "end": 61.487
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "chapter": 1,
+   "scene": "S06",
+   "heading": false,
+   "text": "Here's the strange part. For a parasite, the animal it lives in is its house, its food, and its ride. So why would it ever want that animal to die?",
+   "start": 66.887,
+   "end": 77.8,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Here's the strange part.",
+     "start": 66.887,
+     "end": 68.637
+    },
+    {
+     "index": 1,
+     "text": "For a parasite, the animal it lives in is its house, its food, and its ride.",
+     "start": 69.187,
+     "end": 74.187
+    },
+    {
+     "index": 2,
+     "text": "So why would it ever want that animal to die?",
+     "start": 74.737,
+     "end": 77.8
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "chapter": 1,
+   "scene": "S07",
+   "heading": false,
+   "text": "Because many parasites can't grow up in just one animal! They spend their childhood in one creature. But they can only have babies inside a completely different one.",
+   "start": 79.8,
+   "end": 91.837,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Because many parasites can't grow up in just one animal!",
+     "start": 79.8,
+     "end": 83.55
+    },
+    {
+     "index": 1,
+     "text": "They spend their childhood in one creature.",
+     "start": 84.1,
+     "end": 87.037
+    },
+    {
+     "index": 2,
+     "text": "But they can only have babies inside a completely different one.",
+     "start": 87.587,
+     "end": 91.837
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "chapter": 1,
+   "scene": "S08",
+   "heading": false,
+   "text": "And the parasite is stuck inside animal number one. It has no legs, and no map! Often, there's only one way to reach animal number two. It has to be eaten.",
+   "start": 93.837,
+   "end": 105.987,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And the parasite is stuck inside animal number one.",
+     "start": 93.837,
+     "end": 97.275
+    },
+    {
+     "index": 1,
+     "text": "It has no legs, and no map!",
+     "start": 97.825,
+     "end": 99.762
+    },
+    {
+     "index": 2,
+     "text": "Often, there's only one way to reach animal number two.",
+     "start": 100.312,
+     "end": 104.0
+    },
+    {
+     "index": 3,
+     "text": "It has to be eaten.",
+     "start": 104.55,
+     "end": 105.987
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "chapter": 1,
+   "scene": "S09",
+   "heading": false,
+   "text": "So, over millions of years, some parasites ended up with a trick that sounds like science fiction. They change how their animal behaves! Just enough to put it in the wrong place, at the wrong time.",
+   "start": 107.987,
+   "end": 122.025,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So, over millions of years, some parasites ended up with a trick that sounds like science fiction.",
+     "start": 107.987,
+     "end": 114.362
+    },
+    {
+     "index": 1,
+     "text": "They change how their animal behaves!",
+     "start": 114.912,
+     "end": 117.475
+    },
+    {
+     "index": 2,
+     "text": "Just enough to put it in the wrong place, at the wrong time.",
+     "start": 118.025,
+     "end": 122.025
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "chapter": 1,
+   "scene": "S10",
+   "heading": false,
+   "text": "And it comes in levels. Some parasites give a gentle nudge. Others grab the steering wheel! So let's climb the ladder, one step at a time.",
+   "start": 124.025,
+   "end": 135.112,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And it comes in levels.",
+     "start": 124.025,
+     "end": 125.712
+    },
+    {
+     "index": 1,
+     "text": "Some parasites give a gentle nudge.",
+     "start": 126.262,
+     "end": 128.7
+    },
+    {
+     "index": 2,
+     "text": "Others grab the steering wheel!",
+     "start": 129.25,
+     "end": 131.437
+    },
+    {
+     "index": 3,
+     "text": "So let's climb the ladder, one step at a time.",
+     "start": 131.987,
+     "end": 135.112
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "chapter": 2,
+   "scene": "S11",
+   "heading": false,
+   "text": "In the salt marshes of California lives a small, silvery fish. It's called a killifish. And today, Ollie is playing one!",
+   "start": 140.512,
+   "end": 149.738,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "In the salt marshes of California lives a small, silvery fish.",
+     "start": 140.512,
+     "end": 144.637
+    },
+    {
+     "index": 1,
+     "text": "It's called a killifish.",
+     "start": 145.188,
+     "end": 146.938
+    },
+    {
+     "index": 2,
+     "text": "And today, Ollie is playing one!",
+     "start": 147.488,
+     "end": 149.738
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "chapter": 2,
+   "scene": "S12",
+   "heading": false,
+   "text": "Some of these fish carry a tiny worm. It covers the fish's brain, like a thin carpet! From the outside, the fish looks completely fine. Well... Mostly.",
+   "start": 151.738,
+   "end": 164.375,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Some of these fish carry a tiny worm.",
+     "start": 151.738,
+     "end": 154.3
+    },
+    {
+     "index": 1,
+     "text": "It covers the fish's brain, like a thin carpet!",
+     "start": 154.85,
+     "end": 158.038
+    },
+    {
+     "index": 2,
+     "text": "From the outside, the fish looks completely fine.",
+     "start": 158.588,
+     "end": 161.9
+    },
+    {
+     "index": 3,
+     "text": "Well...",
+     "start": 162.45,
+     "end": 163.138
+    },
+    {
+     "index": 4,
+     "text": "Mostly.",
+     "start": 163.688,
+     "end": 164.375
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "chapter": 2,
+   "scene": "S13",
+   "heading": false,
+   "text": "When scientists watched closely, they saw something odd. The infected fish shot up to the surface. They twisted, and they jerked! And they rolled onto their sides, so their silver bellies flashed in the sun.",
+   "start": 166.375,
+   "end": 181.775,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "When scientists watched closely, they saw something odd.",
+     "start": 166.375,
+     "end": 170.125
+    },
+    {
+     "index": 1,
+     "text": "The infected fish shot up to the surface.",
+     "start": 170.675,
+     "end": 173.488
+    },
+    {
+     "index": 2,
+     "text": "They twisted, and they jerked!",
+     "start": 174.038,
+     "end": 176.163
+    },
+    {
+     "index": 3,
+     "text": "And they rolled onto their sides, so their silver bellies flashed in the sun.",
+     "start": 176.713,
+     "end": 181.775
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "chapter": 2,
+   "scene": "S14",
+   "heading": false,
+   "text": "So they ran a test. They put healthy fish and infected fish out in the marsh, where hungry birds could reach them. Out of fifty healthy fish, the birds caught one. Just one! But they ate about half of the infected ones.",
+   "start": 183.775,
+   "end": 200.663,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So they ran a test.",
+     "start": 183.775,
+     "end": 185.213
+    },
+    {
+     "index": 1,
+     "text": "They put healthy fish and infected fish out in the marsh, where hungry birds could reach them.",
+     "start": 185.763,
+     "end": 191.888
+    },
+    {
+     "index": 2,
+     "text": "Out of fifty healthy fish, the birds caught one.",
+     "start": 192.438,
+     "end": 195.688
+    },
+    {
+     "index": 3,
+     "text": "Just one!",
+     "start": 196.238,
+     "end": 197.05
+    },
+    {
+     "index": 4,
+     "text": "But they ate about half of the infected ones.",
+     "start": 197.6,
+     "end": 200.663
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "chapter": 2,
+   "scene": "S15",
+   "heading": false,
+   "text": "And where does this little worm need to go, to grow up? Into a bird!",
+   "start": 202.663,
+   "end": 207.9,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And where does this little worm need to go, to grow up?",
+     "start": 202.663,
+     "end": 206.35
+    },
+    {
+     "index": 1,
+     "text": "Into a bird!",
+     "start": 206.9,
+     "end": 207.9
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "chapter": 2,
+   "scene": "S16",
+   "heading": false,
+   "text": "So the fish isn't a zombie. It just flashes a little too much, right where the danger is. It's only a nudge. But for the worm, a nudge is enough!",
+   "start": 209.9,
+   "end": 221.425,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So the fish isn't a zombie.",
+     "start": 209.9,
+     "end": 211.838
+    },
+    {
+     "index": 1,
+     "text": "It just flashes a little too much, right where the danger is.",
+     "start": 212.388,
+     "end": 216.45
+    },
+    {
+     "index": 2,
+     "text": "It's only a nudge.",
+     "start": 217.0,
+     "end": 218.375
+    },
+    {
+     "index": 3,
+     "text": "But for the worm, a nudge is enough!",
+     "start": 218.925,
+     "end": 221.425
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "chapter": 3,
+   "scene": "S17",
+   "heading": false,
+   "text": "Level two gives its victim a schedule! Meet the liver fluke. It's a small, flat worm, and it grows up inside cows and sheep.",
+   "start": 226.825,
+   "end": 236.3,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Level two gives its victim a schedule!",
+     "start": 226.825,
+     "end": 229.45
+    },
+    {
+     "index": 1,
+     "text": "Meet the liver fluke.",
+     "start": 230.0,
+     "end": 231.563
+    },
+    {
+     "index": 2,
+     "text": "It's a small, flat worm, and it grows up inside cows and sheep.",
+     "start": 232.113,
+     "end": 236.3
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "chapter": 3,
+   "scene": "S18",
+   "heading": false,
+   "text": "Its eggs come out in the cow's droppings. Then, a snail eats the eggs. And the snail coughs up little balls of slime, full of baby flukes. And then, an ant eats the slime. Nature is disgusting!",
+   "start": 238.3,
+   "end": 253.563,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Its eggs come out in the cow's droppings.",
+     "start": 238.3,
+     "end": 241.113
+    },
+    {
+     "index": 1,
+     "text": "Then, a snail eats the eggs.",
+     "start": 241.663,
+     "end": 243.663
+    },
+    {
+     "index": 2,
+     "text": "And the snail coughs up little balls of slime, full of baby flukes.",
+     "start": 244.213,
+     "end": 248.65
+    },
+    {
+     "index": 3,
+     "text": "And then, an ant eats the slime.",
+     "start": 249.2,
+     "end": 251.45
+    },
+    {
+     "index": 4,
+     "text": "Nature is disgusting!",
+     "start": 252.0,
+     "end": 253.563
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "chapter": 3,
+   "scene": "S19",
+   "heading": false,
+   "text": "So now the fluke is inside an ant. But it needs to be inside a cow. And cows don't eat ants! At least, not on purpose.",
+   "start": 255.563,
+   "end": 265.4,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So now the fluke is inside an ant.",
+     "start": 255.563,
+     "end": 257.938
+    },
+    {
+     "index": 1,
+     "text": "But it needs to be inside a cow.",
+     "start": 258.488,
+     "end": 260.738
+    },
+    {
+     "index": 2,
+     "text": "And cows don't eat ants!",
+     "start": 261.288,
+     "end": 263.038
+    },
+    {
+     "index": 3,
+     "text": "At least, not on purpose.",
+     "start": 263.588,
+     "end": 265.4
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "chapter": 3,
+   "scene": "S20",
+   "heading": false,
+   "text": "So one single fluke travels up into the ant's head. And it settles right beside the nerves that control the jaws.",
+   "start": 267.4,
+   "end": 275.45,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So one single fluke travels up into the ant's head.",
+     "start": 267.4,
+     "end": 270.838
+    },
+    {
+     "index": 1,
+     "text": "And it settles right beside the nerves that control the jaws.",
+     "start": 271.388,
+     "end": 275.45
+    }
+   ]
+  },
+  {
+   "index": 20,
+   "chapter": 3,
+   "scene": "S21",
+   "heading": false,
+   "text": "Then the evening comes, and the air cools down. The ant leaves its sisters. It climbs to the very top of a blade of grass, bites down, and hangs there! Right where a cow will come for breakfast.",
+   "start": 277.45,
+   "end": 292.038,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Then the evening comes, and the air cools down.",
+     "start": 277.45,
+     "end": 280.638
+    },
+    {
+     "index": 1,
+     "text": "The ant leaves its sisters.",
+     "start": 281.188,
+     "end": 283.125
+    },
+    {
+     "index": 2,
+     "text": "It climbs to the very top of a blade of grass, bites down, and hangs there!",
+     "start": 283.675,
+     "end": 288.613
+    },
+    {
+     "index": 3,
+     "text": "Right where a cow will come for breakfast.",
+     "start": 289.163,
+     "end": 292.038
+    }
+   ]
+  },
+  {
+   "index": 21,
+   "chapter": 3,
+   "scene": "S22",
+   "heading": false,
+   "text": "And here's the clever part! In the midday sun, the ant would cook up there. And the flukes would die with it. So when it gets warm, the ant lets go, climbs down, and goes back to normal. As if nothing happened!",
+   "start": 294.038,
+   "end": 310.363,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And here's the clever part!",
+     "start": 294.038,
+     "end": 295.975
+    },
+    {
+     "index": 1,
+     "text": "In the midday sun, the ant would cook up there.",
+     "start": 296.525,
+     "end": 299.713
+    },
+    {
+     "index": 2,
+     "text": "And the flukes would die with it.",
+     "start": 300.263,
+     "end": 302.575
+    },
+    {
+     "index": 3,
+     "text": "So when it gets warm, the ant lets go, climbs down, and goes back to normal.",
+     "start": 303.125,
+     "end": 308.125
+    },
+    {
+     "index": 4,
+     "text": "As if nothing happened!",
+     "start": 308.675,
+     "end": 310.363
+    }
+   ]
+  },
+  {
+   "index": 22,
+   "chapter": 3,
+   "scene": "S23",
+   "heading": false,
+   "text": "Cool evening, up the grass. Hot day, back down. Again and again, until a cow comes along. That's not a mistake. That's a timetable!",
+   "start": 312.363,
+   "end": 323.75,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Cool evening, up the grass.",
+     "start": 312.363,
+     "end": 314.3
+    },
+    {
+     "index": 1,
+     "text": "Hot day, back down.",
+     "start": 314.85,
+     "end": 316.288
+    },
+    {
+     "index": 2,
+     "text": "Again and again, until a cow comes along.",
+     "start": 316.838,
+     "end": 319.65
+    },
+    {
+     "index": 3,
+     "text": "That's not a mistake.",
+     "start": 320.2,
+     "end": 321.763
+    },
+    {
+     "index": 4,
+     "text": "That's a timetable!",
+     "start": 322.313,
+     "end": 323.75
+    }
+   ]
+  },
+  {
+   "index": 23,
+   "chapter": 4,
+   "scene": "S24",
+   "heading": false,
+   "text": "Now, back to our cricket! The creature inside Ollie is a hairworm. And it can grow three or four times longer than the cricket it lives in!",
+   "start": 329.15,
+   "end": 339.563,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Now, back to our cricket!",
+     "start": 329.15,
+     "end": 330.963
+    },
+    {
+     "index": 1,
+     "text": "The creature inside Ollie is a hairworm.",
+     "start": 331.513,
+     "end": 334.263
+    },
+    {
+     "index": 2,
+     "text": "And it can grow three or four times longer than the cricket it lives in!",
+     "start": 334.813,
+     "end": 339.563
+    }
+   ]
+  },
+  {
+   "index": 24,
+   "chapter": 4,
+   "scene": "S25",
+   "heading": false,
+   "text": "Imagine a rope, three times as long as you are, folded up inside your belly. Yeah. Sorry about that.",
+   "start": 341.563,
+   "end": 349.575,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Imagine a rope, three times as long as you are, folded up inside your belly.",
+     "start": 341.563,
+     "end": 346.563
+    },
+    {
+     "index": 1,
+     "text": "Yeah.",
+     "start": 347.113,
+     "end": 347.713
+    },
+    {
+     "index": 2,
+     "text": "Sorry about that.",
+     "start": 348.263,
+     "end": 349.575
+    }
+   ]
+  },
+  {
+   "index": 25,
+   "chapter": 4,
+   "scene": "S26",
+   "heading": false,
+   "text": "The adult worm lives in water. So it needs a ride to the pond! The cricket jumps in, and the worm wriggles out, and swims away.",
+   "start": 351.575,
+   "end": 361.238,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "The adult worm lives in water.",
+     "start": 351.575,
+     "end": 353.7
+    },
+    {
+     "index": 1,
+     "text": "So it needs a ride to the pond!",
+     "start": 354.25,
+     "end": 356.438
+    },
+    {
+     "index": 2,
+     "text": "The cricket jumps in, and the worm wriggles out, and swims away.",
+     "start": 356.988,
+     "end": 361.238
+    }
+   ]
+  },
+  {
+   "index": 26,
+   "chapter": 4,
+   "scene": "S27",
+   "heading": false,
+   "text": "For years, people said that the worm makes the cricket thirsty. But that's a myth! In 2011, scientists put it to the test.",
+   "start": 363.238,
+   "end": 372.588,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "For years, people said that the worm makes the cricket thirsty.",
+     "start": 363.238,
+     "end": 367.425
+    },
+    {
+     "index": 1,
+     "text": "But that's a myth!",
+     "start": 367.975,
+     "end": 369.35
+    },
+    {
+     "index": 2,
+     "text": "In 2011, scientists put it to the test.",
+     "start": 369.9,
+     "end": 372.588
+    }
+   ]
+  },
+  {
+   "index": 27,
+   "chapter": 4,
+   "scene": "S28",
+   "heading": false,
+   "text": "And thirst had nothing to do with it. It was light! Every single infected cricket walked towards a lamp. Healthy ones often didn't bother. Not even when they were thirsty!",
+   "start": 374.588,
+   "end": 388.475,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And thirst had nothing to do with it.",
+     "start": 374.588,
+     "end": 377.15
+    },
+    {
+     "index": 1,
+     "text": "It was light!",
+     "start": 377.7,
+     "end": 378.763
+    },
+    {
+     "index": 2,
+     "text": "Every single infected cricket walked towards a lamp.",
+     "start": 379.313,
+     "end": 382.813
+    },
+    {
+     "index": 3,
+     "text": "Healthy ones often didn't bother.",
+     "start": 383.363,
+     "end": 385.675
+    },
+    {
+     "index": 4,
+     "text": "Not even when they were thirsty!",
+     "start": 386.225,
+     "end": 388.475
+    }
+   ]
+  },
+  {
+   "index": 28,
+   "chapter": 4,
+   "scene": "S29",
+   "heading": false,
+   "text": "So why light? Well, think of a forest at night. What shines in the dark, under the moon and the stars? Water! The cricket may simply be following that shimmer, straight into the pond.",
+   "start": 390.475,
+   "end": 405.113,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So why light?",
+     "start": 390.475,
+     "end": 391.538
+    },
+    {
+     "index": 1,
+     "text": "Well, think of a forest at night.",
+     "start": 392.088,
+     "end": 394.4
+    },
+    {
+     "index": 2,
+     "text": "What shines in the dark, under the moon and the stars?",
+     "start": 394.95,
+     "end": 398.575
+    },
+    {
+     "index": 3,
+     "text": "Water!",
+     "start": 399.125,
+     "end": 399.75
+    },
+    {
+     "index": 4,
+     "text": "The cricket may simply be following that shimmer, straight into the pond.",
+     "start": 400.3,
+     "end": 405.113
+    }
+   ]
+  },
+  {
+   "index": 29,
+   "chapter": 4,
+   "scene": "S30",
+   "heading": false,
+   "text": "And here's a twist. The cricket doesn't always die! If it can climb back out, the spell fades after about a day. And some of them live on for months.",
+   "start": 407.113,
+   "end": 418.888,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And here's a twist.",
+     "start": 407.113,
+     "end": 408.55
+    },
+    {
+     "index": 1,
+     "text": "The cricket doesn't always die!",
+     "start": 409.1,
+     "end": 411.288
+    },
+    {
+     "index": 2,
+     "text": "If it can climb back out, the spell fades after about a day.",
+     "start": 411.838,
+     "end": 415.838
+    },
+    {
+     "index": 3,
+     "text": "And some of them live on for months.",
+     "start": 416.388,
+     "end": 418.888
+    }
+   ]
+  },
+  {
+   "index": 30,
+   "chapter": 4,
+   "scene": "S31",
+   "heading": false,
+   "text": "So this cricket isn't destroyed. It's on a leash! Remember that word. You're going to need it again. But first... the zombies!",
+   "start": 420.888,
+   "end": 431.963,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So this cricket isn't destroyed.",
+     "start": 420.888,
+     "end": 423.138
+    },
+    {
+     "index": 1,
+     "text": "It's on a leash!",
+     "start": 423.688,
+     "end": 424.938
+    },
+    {
+     "index": 2,
+     "text": "Remember that word.",
+     "start": 425.488,
+     "end": 426.925
+    },
+    {
+     "index": 3,
+     "text": "You're going to need it again.",
+     "start": 427.475,
+     "end": 429.6
+    },
+    {
+     "index": 4,
+     "text": "But first... the zombies!",
+     "start": 430.15,
+     "end": 431.963
+    }
+   ]
+  },
+  {
+   "index": 31,
+   "chapter": 5,
+   "scene": "S32",
+   "heading": false,
+   "text": "Deep in the rainforest, a fungus is hunting ants! It isn't even an animal. But it plays the very same deadly game.",
+   "start": 437.363,
+   "end": 446.213,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Deep in the rainforest, a fungus is hunting ants!",
+     "start": 437.363,
+     "end": 440.675
+    },
+    {
+     "index": 1,
+     "text": "It isn't even an animal.",
+     "start": 441.225,
+     "end": 442.975
+    },
+    {
+     "index": 2,
+     "text": "But it plays the very same deadly game.",
+     "start": 443.525,
+     "end": 446.213
+    }
+   ]
+  },
+  {
+   "index": 32,
+   "chapter": 5,
+   "scene": "S33",
+   "heading": false,
+   "text": "An infected ant leaves the trail. It climbs up a small plant, to just the right height. It bites into a leaf. And it dies there, still holding on!",
+   "start": 448.213,
+   "end": 459.8,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "An infected ant leaves the trail.",
+     "start": 448.213,
+     "end": 450.525
+    },
+    {
+     "index": 1,
+     "text": "It climbs up a small plant, to just the right height.",
+     "start": 451.075,
+     "end": 454.638
+    },
+    {
+     "index": 2,
+     "text": "It bites into a leaf.",
+     "start": 455.188,
+     "end": 456.75
+    },
+    {
+     "index": 3,
+     "text": "And it dies there, still holding on!",
+     "start": 457.3,
+     "end": 459.8
+    }
+   ]
+  },
+  {
+   "index": 33,
+   "chapter": 5,
+   "scene": "S34",
+   "heading": false,
+   "text": "Why there? Because that spot is perfect for the fungus. It's cool, damp, and shady. Like a greenhouse!",
+   "start": 461.8,
+   "end": 470.638,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Why there?",
+     "start": 461.8,
+     "end": 462.675
+    },
+    {
+     "index": 1,
+     "text": "Because that spot is perfect for the fungus.",
+     "start": 463.225,
+     "end": 466.225
+    },
+    {
+     "index": 2,
+     "text": "It's cool, damp, and shady.",
+     "start": 466.775,
+     "end": 468.713
+    },
+    {
+     "index": 3,
+     "text": "Like a greenhouse!",
+     "start": 469.263,
+     "end": 470.638
+    }
+   ]
+  },
+  {
+   "index": 34,
+   "chapter": 5,
+   "scene": "S35",
+   "heading": false,
+   "text": "A few days later, a stalk grows out of the ant's head. And it rains spores onto the ants walking below!",
+   "start": 472.638,
+   "end": 480.063,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "A few days later, a stalk grows out of the ant's head.",
+     "start": 472.638,
+     "end": 476.263
+    },
+    {
+     "index": 1,
+     "text": "And it rains spores onto the ants walking below!",
+     "start": 476.813,
+     "end": 480.063
+    }
+   ]
+  },
+  {
+   "index": 35,
+   "chapter": 5,
+   "scene": "S36",
+   "heading": false,
+   "text": "And this has been going on for a very long time. Scientists found the same bite marks on a fossil leaf. It's about 48 million years old!",
+   "start": 482.063,
+   "end": 492.288,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And this has been going on for a very long time.",
+     "start": 482.063,
+     "end": 485.313
+    },
+    {
+     "index": 1,
+     "text": "Scientists found the same bite marks on a fossil leaf.",
+     "start": 485.863,
+     "end": 489.488
+    },
+    {
+     "index": 2,
+     "text": "It's about 48 million years old!",
+     "start": 490.038,
+     "end": 492.288
+    }
+   ]
+  },
+  {
+   "index": 36,
+   "chapter": 5,
+   "scene": "S37",
+   "heading": false,
+   "text": "So the fungus must be sitting in the ant's brain, pulling the strings. Right? That's what almost everybody thinks. And it's wrong!",
+   "start": 494.288,
+   "end": 504.875,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So the fungus must be sitting in the ant's brain, pulling the strings.",
+     "start": 494.288,
+     "end": 498.913
+    },
+    {
+     "index": 1,
+     "text": "Right?",
+     "start": 499.463,
+     "end": 500.088
+    },
+    {
+     "index": 2,
+     "text": "That's what almost everybody thinks.",
+     "start": 500.638,
+     "end": 503.138
+    },
+    {
+     "index": 3,
+     "text": "And it's wrong!",
+     "start": 503.688,
+     "end": 504.875
+    }
+   ]
+  },
+  {
+   "index": 37,
+   "chapter": 5,
+   "scene": "S38",
+   "heading": false,
+   "text": "In 2017, scientists sliced infected ants into about two thousand paper-thin layers, and rebuilt them on a computer. There was fungus everywhere! It wrapped around the muscles, and even grew inside them, like a net.",
+   "start": 506.875,
+   "end": 521.975,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "In 2017, scientists sliced infected ants into about two thousand paper-thin layers, and rebuilt them on a computer.",
+     "start": 506.875,
+     "end": 514.313
+    },
+    {
+     "index": 1,
+     "text": "There was fungus everywhere!",
+     "start": 514.863,
+     "end": 516.863
+    },
+    {
+     "index": 2,
+     "text": "It wrapped around the muscles, and even grew inside them, like a net.",
+     "start": 517.413,
+     "end": 521.975
+    }
+   ]
+  },
+  {
+   "index": 38,
+   "chapter": 5,
+   "scene": "S39",
+   "heading": false,
+   "text": "But inside the brain? Nothing! The fungus was packed all around it, but not in it. So how does it steer the ant? Scientists are still working that out.",
+   "start": 523.975,
+   "end": 536.613,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But inside the brain?",
+     "start": 523.975,
+     "end": 525.538
+    },
+    {
+     "index": 1,
+     "text": "Nothing!",
+     "start": 526.088,
+     "end": 526.838
+    },
+    {
+     "index": 2,
+     "text": "The fungus was packed all around it, but not in it.",
+     "start": 527.388,
+     "end": 530.825
+    },
+    {
+     "index": 3,
+     "text": "So how does it steer the ant?",
+     "start": 531.375,
+     "end": 533.438
+    },
+    {
+     "index": 4,
+     "text": "Scientists are still working that out.",
+     "start": 533.988,
+     "end": 536.613
+    }
+   ]
+  },
+  {
+   "index": 39,
+   "chapter": 6,
+   "scene": "S40",
+   "heading": false,
+   "text": "At level five, the attacker doesn't even move in. It operates! Meet the emerald jewel wasp. And Ollie is playing a cockroach now. Sorry, Ollie!",
+   "start": 542.013,
+   "end": 554.15,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "At level five, the attacker doesn't even move in.",
+     "start": 542.013,
+     "end": 545.325
+    },
+    {
+     "index": 1,
+     "text": "It operates!",
+     "start": 545.875,
+     "end": 546.875
+    },
+    {
+     "index": 2,
+     "text": "Meet the emerald jewel wasp.",
+     "start": 547.425,
+     "end": 549.425
+    },
+    {
+     "index": 3,
+     "text": "And Ollie is playing a cockroach now.",
+     "start": 549.975,
+     "end": 552.538
+    },
+    {
+     "index": 4,
+     "text": "Sorry, Ollie!",
+     "start": 553.088,
+     "end": 554.15
+    }
+   ]
+  },
+  {
+   "index": 40,
+   "chapter": 6,
+   "scene": "S41",
+   "heading": false,
+   "text": "First, the wasp stings the cockroach in the body, and its front legs stop working for a moment. And then comes the second sting. Straight into the brain!",
+   "start": 556.15,
+   "end": 567.438,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "First, the wasp stings the cockroach in the body, and its front legs stop working for a moment.",
+     "start": 556.15,
+     "end": 562.338
+    },
+    {
+     "index": 1,
+     "text": "And then comes the second sting.",
+     "start": 562.888,
+     "end": 565.138
+    },
+    {
+     "index": 2,
+     "text": "Straight into the brain!",
+     "start": 565.688,
+     "end": 567.438
+    }
+   ]
+  },
+  {
+   "index": 41,
+   "chapter": 6,
+   "scene": "S42",
+   "heading": false,
+   "text": "And now, the cockroach can still walk. It can still run! It just doesn't want to escape any more.",
+   "start": 569.438,
+   "end": 577.225,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And now, the cockroach can still walk.",
+     "start": 569.438,
+     "end": 572.063
+    },
+    {
+     "index": 1,
+     "text": "It can still run!",
+     "start": 572.613,
+     "end": 573.925
+    },
+    {
+     "index": 2,
+     "text": "It just doesn't want to escape any more.",
+     "start": 574.475,
+     "end": 577.225
+    }
+   ]
+  },
+  {
+   "index": 42,
+   "chapter": 6,
+   "scene": "S43",
+   "heading": false,
+   "text": "So the wasp takes it by the antenna, and walks it home. Like a dog on a leash! Remember that word? This time, it's almost a real one.",
+   "start": 579.225,
+   "end": 590.0,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So the wasp takes it by the antenna, and walks it home.",
+     "start": 579.225,
+     "end": 582.913
+    },
+    {
+     "index": 1,
+     "text": "Like a dog on a leash!",
+     "start": 583.463,
+     "end": 585.088
+    },
+    {
+     "index": 2,
+     "text": "Remember that word?",
+     "start": 585.638,
+     "end": 587.075
+    },
+    {
+     "index": 3,
+     "text": "This time, it's almost a real one.",
+     "start": 587.625,
+     "end": 590.0
+    }
+   ]
+  },
+  {
+   "index": 43,
+   "chapter": 6,
+   "scene": "S44",
+   "heading": false,
+   "text": "Inside the burrow, the wasp lays an egg on the cockroach, closes the door, and leaves. And when the egg hatches... well. Let's just say the baby has plenty to eat. And the cockroach doesn't fight back!",
+   "start": 592.0,
+   "end": 607.025,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Inside the burrow, the wasp lays an egg on the cockroach, closes the door, and leaves.",
+     "start": 592.0,
+     "end": 597.625
+    },
+    {
+     "index": 1,
+     "text": "And when the egg hatches... well.",
+     "start": 598.175,
+     "end": 600.487
+    },
+    {
+     "index": 2,
+     "text": "Let's just say the baby has plenty to eat.",
+     "start": 601.037,
+     "end": 603.912
+    },
+    {
+     "index": 3,
+     "text": "And the cockroach doesn't fight back!",
+     "start": 604.462,
+     "end": 607.025
+    }
+   ]
+  },
+  {
+   "index": 44,
+   "chapter": 6,
+   "scene": "S45",
+   "heading": false,
+   "text": "Scientists think the venom turns down the brain chemicals that make a cockroach want to move. After about three days, it can even wear off! It isn't magic. It's just chemistry, in exactly the right spot.",
+   "start": 609.025,
+   "end": 624.175,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Scientists think the venom turns down the brain chemicals that make a cockroach want to move.",
+     "start": 609.025,
+     "end": 615.087
+    },
+    {
+     "index": 1,
+     "text": "After about three days, it can even wear off!",
+     "start": 615.637,
+     "end": 618.7
+    },
+    {
+     "index": 2,
+     "text": "It isn't magic.",
+     "start": 619.25,
+     "end": 620.437
+    },
+    {
+     "index": 3,
+     "text": "It's just chemistry, in exactly the right spot.",
+     "start": 620.987,
+     "end": 624.175
+    }
+   ]
+  },
+  {
+   "index": 45,
+   "chapter": 7,
+   "scene": "S46",
+   "heading": false,
+   "text": "Now, let's go smaller! Smaller than a wasp. Smaller than a worm. Smaller than a single cell.",
+   "start": 629.575,
+   "end": 637.787,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Now, let's go smaller!",
+     "start": 629.575,
+     "end": 631.2
+    },
+    {
+     "index": 1,
+     "text": "Smaller than a wasp.",
+     "start": 631.75,
+     "end": 633.25
+    },
+    {
+     "index": 2,
+     "text": "Smaller than a worm.",
+     "start": 633.8,
+     "end": 635.3
+    },
+    {
+     "index": 3,
+     "text": "Smaller than a single cell.",
+     "start": 635.85,
+     "end": 637.787
+    }
+   ]
+  },
+  {
+   "index": 46,
+   "chapter": 7,
+   "scene": "S47",
+   "heading": false,
+   "text": "More than a hundred years ago, people noticed something creepy. Sick caterpillars were climbing to the very tops of the trees, and dying there. And then, they melted! They dripped down onto the leaves below.",
+   "start": 639.787,
+   "end": 655.187,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "More than a hundred years ago, people noticed something creepy.",
+     "start": 639.787,
+     "end": 643.975
+    },
+    {
+     "index": 1,
+     "text": "Sick caterpillars were climbing to the very tops of the trees, and dying there.",
+     "start": 644.525,
+     "end": 649.712
+    },
+    {
+     "index": 2,
+     "text": "And then, they melted!",
+     "start": 650.262,
+     "end": 651.887
+    },
+    {
+     "index": 3,
+     "text": "They dripped down onto the leaves below.",
+     "start": 652.437,
+     "end": 655.187
+    }
+   ]
+  },
+  {
+   "index": 47,
+   "chapter": 7,
+   "scene": "S48",
+   "heading": false,
+   "text": "A virus was doing it! And in 2011, scientists found out how. Normally, a caterpillar stops eating and rests when it's time to change its skin. But this virus carries one gene that blocks the signal! So the caterpillar keeps eating, and keeps climbing.",
+   "start": 657.187,
+   "end": 676.075,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "A virus was doing it!",
+     "start": 657.187,
+     "end": 658.75
+    },
+    {
+     "index": 1,
+     "text": "And in 2011, scientists found out how.",
+     "start": 659.3,
+     "end": 661.925
+    },
+    {
+     "index": 2,
+     "text": "Normally, a caterpillar stops eating and rests when it's time to change its skin.",
+     "start": 662.475,
+     "end": 667.787
+    },
+    {
+     "index": 3,
+     "text": "But this virus carries one gene that blocks the signal!",
+     "start": 668.337,
+     "end": 672.025
+    },
+    {
+     "index": 4,
+     "text": "So the caterpillar keeps eating, and keeps climbing.",
+     "start": 672.575,
+     "end": 676.075
+    }
+   ]
+  },
+  {
+   "index": 48,
+   "chapter": 7,
+   "scene": "S49",
+   "heading": false,
+   "text": "And when they removed that one gene? The caterpillars still died. But at the bottom, not at the top!",
+   "start": 678.075,
+   "end": 686.05,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And when they removed that one gene?",
+     "start": 678.075,
+     "end": 680.575
+    },
+    {
+     "index": 1,
+     "text": "The caterpillars still died.",
+     "start": 681.125,
+     "end": 683.125
+    },
+    {
+     "index": 2,
+     "text": "But at the bottom, not at the top!",
+     "start": 683.675,
+     "end": 686.05
+    }
+   ]
+  },
+  {
+   "index": 49,
+   "chapter": 7,
+   "scene": "S50",
+   "heading": false,
+   "text": "So high up in the tree, the caterpillar melts, and the virus rains down on everyone below. A virus has no brain! It isn't even a cell. And with one gene, it can change what an animal does.",
+   "start": 688.05,
+   "end": 702.262,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So high up in the tree, the caterpillar melts, and the virus rains down on everyone below.",
+     "start": 688.05,
+     "end": 693.925
+    },
+    {
+     "index": 1,
+     "text": "A virus has no brain!",
+     "start": 694.475,
+     "end": 696.037
+    },
+    {
+     "index": 2,
+     "text": "It isn't even a cell.",
+     "start": 696.587,
+     "end": 698.15
+    },
+    {
+     "index": 3,
+     "text": "And with one gene, it can change what an animal does.",
+     "start": 698.7,
+     "end": 702.262
+    }
+   ]
+  },
+  {
+   "index": 50,
+   "chapter": 8,
+   "scene": "S51",
+   "heading": false,
+   "text": "So far, we've had fish and insects. Tiny brains! Surely this can't happen to an animal with a big brain? Well... let's talk about mammals.",
+   "start": 707.662,
+   "end": 718.75,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So far, we've had fish and insects.",
+     "start": 707.662,
+     "end": 710.1
+    },
+    {
+     "index": 1,
+     "text": "Tiny brains!",
+     "start": 710.65,
+     "end": 711.65
+    },
+    {
+     "index": 2,
+     "text": "Surely this can't happen to an animal with a big brain?",
+     "start": 712.2,
+     "end": 715.887
+    },
+    {
+     "index": 3,
+     "text": "Well... let's talk about mammals.",
+     "start": 716.437,
+     "end": 718.75
+    }
+   ]
+  },
+  {
+   "index": 51,
+   "chapter": 8,
+   "scene": "S52",
+   "heading": false,
+   "text": "This is Toxoplasma. It's a parasite made of a single cell. It can live in almost any warm-blooded animal! But it can only have babies in one family. Cats!",
+   "start": 720.75,
+   "end": 733.612,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "This is Toxoplasma.",
+     "start": 720.75,
+     "end": 722.187
+    },
+    {
+     "index": 1,
+     "text": "It's a parasite made of a single cell.",
+     "start": 722.737,
+     "end": 725.362
+    },
+    {
+     "index": 2,
+     "text": "It can live in almost any warm-blooded animal!",
+     "start": 725.912,
+     "end": 729.037
+    },
+    {
+     "index": 3,
+     "text": "But it can only have babies in one family.",
+     "start": 729.587,
+     "end": 732.462
+    },
+    {
+     "index": 4,
+     "text": "Cats!",
+     "start": 733.012,
+     "end": 733.612
+    }
+   ]
+  },
+  {
+   "index": 52,
+   "chapter": 8,
+   "scene": "S53",
+   "heading": false,
+   "text": "So for Toxoplasma, a rat is just a waiting room. It hides in the rat's muscles and brain, and it waits for a cat.",
+   "start": 735.612,
+   "end": 743.662,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So for Toxoplasma, a rat is just a waiting room.",
+     "start": 735.612,
+     "end": 738.862
+    },
+    {
+     "index": 1,
+     "text": "It hides in the rat's muscles and brain, and it waits for a cat.",
+     "start": 739.412,
+     "end": 743.662
+    }
+   ]
+  },
+  {
+   "index": 53,
+   "chapter": 8,
+   "scene": "S54",
+   "heading": false,
+   "text": "Now, a healthy rat runs away from the smell of cat. Of course it does! But in the year 2000, scientists in Oxford noticed something strange. Some infected rats weren't scared any more. A few even seemed to like it! They called it a fatal attraction.",
+   "start": 745.662,
+   "end": 765.162,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Now, a healthy rat runs away from the smell of cat.",
+     "start": 745.662,
+     "end": 749.1
+    },
+    {
+     "index": 1,
+     "text": "Of course it does!",
+     "start": 749.65,
+     "end": 751.025
+    },
+    {
+     "index": 2,
+     "text": "But in the year 2000, scientists in Oxford noticed something strange.",
+     "start": 751.575,
+     "end": 756.137
+    },
+    {
+     "index": 3,
+     "text": "Some infected rats weren't scared any more.",
+     "start": 756.687,
+     "end": 759.625
+    },
+    {
+     "index": 4,
+     "text": "A few even seemed to like it!",
+     "start": 760.175,
+     "end": 762.237
+    },
+    {
+     "index": 5,
+     "text": "They called it a fatal attraction.",
+     "start": 762.787,
+     "end": 765.162
+    }
+   ]
+  },
+  {
+   "index": 54,
+   "chapter": 8,
+   "scene": "S55",
+   "heading": false,
+   "text": "And it might not stop at rats. In a small study in Africa, infected chimpanzees lost their fear of one smell. Leopard! And leopards are the big cats that hunt them.",
+   "start": 767.162,
+   "end": 779.875,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And it might not stop at rats.",
+     "start": 767.162,
+     "end": 769.287
+    },
+    {
+     "index": 1,
+     "text": "In a small study in Africa, infected chimpanzees lost their fear of one smell.",
+     "start": 769.837,
+     "end": 774.962
+    },
+    {
+     "index": 2,
+     "text": "Leopard!",
+     "start": 775.512,
+     "end": 776.262
+    },
+    {
+     "index": 3,
+     "text": "And leopards are the big cats that hunt them.",
+     "start": 776.812,
+     "end": 779.875
+    }
+   ]
+  },
+  {
+   "index": 55,
+   "chapter": 8,
+   "scene": "S56",
+   "heading": false,
+   "text": "In Kenya, infected hyena cubs walked closer to lions! And in Yellowstone, infected wolves were much more likely to leave home. Or even to lead the pack!",
+   "start": 781.875,
+   "end": 793.1,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "In Kenya, infected hyena cubs walked closer to lions!",
+     "start": 781.875,
+     "end": 785.437
+    },
+    {
+     "index": 1,
+     "text": "And in Yellowstone, infected wolves were much more likely to leave home.",
+     "start": 785.987,
+     "end": 790.737
+    },
+    {
+     "index": 2,
+     "text": "Or even to lead the pack!",
+     "start": 791.287,
+     "end": 793.1
+    }
+   ]
+  },
+  {
+   "index": 56,
+   "chapter": 8,
+   "scene": "S57",
+   "heading": false,
+   "text": "But careful! These groups were small. And a link isn't proof. The bigger the brain, the messier it gets. And that brings us to the biggest brain on our list.",
+   "start": 795.1,
+   "end": 808.112,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But careful!",
+     "start": 795.1,
+     "end": 796.1
+    },
+    {
+     "index": 1,
+     "text": "These groups were small.",
+     "start": 796.65,
+     "end": 798.4
+    },
+    {
+     "index": 2,
+     "text": "And a link isn't proof.",
+     "start": 798.95,
+     "end": 800.637
+    },
+    {
+     "index": 3,
+     "text": "The bigger the brain, the messier it gets.",
+     "start": 801.187,
+     "end": 804.062
+    },
+    {
+     "index": 4,
+     "text": "And that brings us to the biggest brain on our list.",
+     "start": 804.612,
+     "end": 808.112
+    }
+   ]
+  },
+  {
+   "index": 57,
+   "chapter": 9,
+   "scene": "S58",
+   "heading": false,
+   "text": "Yours! People can catch Toxoplasma too, from undercooked meat, from unwashed vegetables, or from cat litter. And most of them never notice a thing!",
+   "start": 813.512,
+   "end": 824.425,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Yours!",
+     "start": 813.512,
+     "end": 814.137
+    },
+    {
+     "index": 1,
+     "text": "People can catch Toxoplasma too, from undercooked meat, from unwashed vegetables, or from cat litter.",
+     "start": 814.687,
+     "end": 821.25
+    },
+    {
+     "index": 2,
+     "text": "And most of them never notice a thing!",
+     "start": 821.8,
+     "end": 824.425
+    }
+   ]
+  },
+  {
+   "index": 58,
+   "chapter": 9,
+   "scene": "S59",
+   "heading": false,
+   "text": "Around the world, about one in four people have probably had it. In some places, it's almost nobody. In others, it's most people!",
+   "start": 826.425,
+   "end": 836.212,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Around the world, about one in four people have probably had it.",
+     "start": 826.425,
+     "end": 830.675
+    },
+    {
+     "index": 1,
+     "text": "In some places, it's almost nobody.",
+     "start": 831.225,
+     "end": 833.662
+    },
+    {
+     "index": 2,
+     "text": "In others, it's most people!",
+     "start": 834.212,
+     "end": 836.212
+    }
+   ]
+  },
+  {
+   "index": 59,
+   "chapter": 9,
+   "scene": "S60",
+   "heading": false,
+   "text": "So does it change us? You may have heard that Toxoplasma makes people reckless. And some studies did find a link! In one of them, infected students were a bit more likely to study business.",
+   "start": 838.212,
+   "end": 852.487,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So does it change us?",
+     "start": 838.212,
+     "end": 839.775
+    },
+    {
+     "index": 1,
+     "text": "You may have heard that Toxoplasma makes people reckless.",
+     "start": 840.325,
+     "end": 844.137
+    },
+    {
+     "index": 2,
+     "text": "And some studies did find a link!",
+     "start": 844.687,
+     "end": 847.0
+    },
+    {
+     "index": 3,
+     "text": "In one of them, infected students were a bit more likely to study business.",
+     "start": 847.55,
+     "end": 852.487
+    }
+   ]
+  },
+  {
+   "index": 60,
+   "chapter": 9,
+   "scene": "S61",
+   "heading": false,
+   "text": "But wait! Maybe people who like risks just eat more undercooked meat. So what causes what? Nobody knows!",
+   "start": 854.487,
+   "end": 863.45,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But wait!",
+     "start": 854.487,
+     "end": 855.3
+    },
+    {
+     "index": 1,
+     "text": "Maybe people who like risks just eat more undercooked meat.",
+     "start": 855.85,
+     "end": 859.787
+    },
+    {
+     "index": 2,
+     "text": "So what causes what?",
+     "start": 860.337,
+     "end": 861.837
+    },
+    {
+     "index": 3,
+     "text": "Nobody knows!",
+     "start": 862.387,
+     "end": 863.45
+    }
+   ]
+  },
+  {
+   "index": 61,
+   "chapter": 9,
+   "scene": "S62",
+   "heading": false,
+   "text": "Then, scientists in New Zealand looked at more than eight hundred people, who had been followed since the day they were born. And they found almost nothing! Hardly any effect on personality, on self-control, or on thinking.",
+   "start": 865.45,
+   "end": 881.112,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Then, scientists in New Zealand looked at more than eight hundred people, who had been followed since the day they were born.",
+     "start": 865.45,
+     "end": 873.512
+    },
+    {
+     "index": 1,
+     "text": "And they found almost nothing!",
+     "start": 874.062,
+     "end": 876.187
+    },
+    {
+     "index": 2,
+     "text": "Hardly any effect on personality, on self-control, or on thinking.",
+     "start": 876.737,
+     "end": 881.112
+    }
+   ]
+  },
+  {
+   "index": 62,
+   "chapter": 9,
+   "scene": "S63",
+   "heading": false,
+   "text": "So here's the honest answer. Toxoplasma can be dangerous for some people. During pregnancy, for example, or if you're already very ill. But secretly steering millions of people? There's no good evidence for that!",
+   "start": 883.112,
+   "end": 899.562,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So here's the honest answer.",
+     "start": 883.112,
+     "end": 885.112
+    },
+    {
+     "index": 1,
+     "text": "Toxoplasma can be dangerous for some people.",
+     "start": 885.662,
+     "end": 888.662
+    },
+    {
+     "index": 2,
+     "text": "During pregnancy, for example, or if you're already very ill.",
+     "start": 889.212,
+     "end": 893.275
+    },
+    {
+     "index": 3,
+     "text": "But secretly steering millions of people?",
+     "start": 893.825,
+     "end": 896.637
+    },
+    {
+     "index": 4,
+     "text": "There's no good evidence for that!",
+     "start": 897.187,
+     "end": 899.562
+    }
+   ]
+  },
+  {
+   "index": 63,
+   "chapter": 9,
+   "scene": "S64",
+   "heading": false,
+   "text": "So relax. You are almost certainly not a zombie! Probably.",
+   "start": 901.562,
+   "end": 906.912,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So relax.",
+     "start": 901.562,
+     "end": 902.375
+    },
+    {
+     "index": 1,
+     "text": "You are almost certainly not a zombie!",
+     "start": 902.925,
+     "end": 905.55
+    },
+    {
+     "index": 2,
+     "text": "Probably.",
+     "start": 906.1,
+     "end": 906.912
+    }
+   ]
+  },
+  {
+   "index": 64,
+   "chapter": 10,
+   "scene": "S65",
+   "heading": false,
+   "text": "So, who's really in control? A fish that flashes at the wrong moment. An ant with a timetable. A cricket on a leash. An ant that belongs to a fungus. And a caterpillar that climbs, because of one gene!",
+   "start": 912.312,
+   "end": 928.812,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So, who's really in control?",
+     "start": 912.312,
+     "end": 914.312
+    },
+    {
+     "index": 1,
+     "text": "A fish that flashes at the wrong moment.",
+     "start": 914.862,
+     "end": 917.612
+    },
+    {
+     "index": 2,
+     "text": "An ant with a timetable.",
+     "start": 918.162,
+     "end": 919.912
+    },
+    {
+     "index": 3,
+     "text": "A cricket on a leash.",
+     "start": 920.462,
+     "end": 922.025
+    },
+    {
+     "index": 4,
+     "text": "An ant that belongs to a fungus.",
+     "start": 922.575,
+     "end": 924.825
+    },
+    {
+     "index": 5,
+     "text": "And a caterpillar that climbs, because of one gene!",
+     "start": 925.375,
+     "end": 928.812
+    }
+   ]
+  },
+  {
+   "index": 65,
+   "chapter": 10,
+   "scene": "S66",
+   "heading": false,
+   "text": "And here's the strangest thing of all. None of these parasites has a plan! They don't think. The ones that happened to push their animals the right way simply had more babies. Again, and again, for millions of years.",
+   "start": 930.812,
+   "end": 947.512,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And here's the strangest thing of all.",
+     "start": 930.812,
+     "end": 933.437
+    },
+    {
+     "index": 1,
+     "text": "None of these parasites has a plan!",
+     "start": 933.987,
+     "end": 936.425
+    },
+    {
+     "index": 2,
+     "text": "They don't think.",
+     "start": 936.975,
+     "end": 938.287
+    },
+    {
+     "index": 3,
+     "text": "The ones that happened to push their animals the right way simply had more babies.",
+     "start": 938.837,
+     "end": 944.212
+    },
+    {
+     "index": 4,
+     "text": "Again, and again, for millions of years.",
+     "start": 944.762,
+     "end": 947.512
+    }
+   ]
+  },
+  {
+   "index": 66,
+   "chapter": 10,
+   "scene": "S67",
+   "heading": false,
+   "text": "What an animal fears. Where it walks. When it climbs. It feels like the most private thing in the world! But in nature, even that can be hijacked. And the hijackers are tiny, brainless, and very, very patient.",
+   "start": 949.512,
+   "end": 966.512,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "What an animal fears.",
+     "start": 949.512,
+     "end": 951.075
+    },
+    {
+     "index": 1,
+     "text": "Where it walks.",
+     "start": 951.625,
+     "end": 952.812
+    },
+    {
+     "index": 2,
+     "text": "When it climbs.",
+     "start": 953.362,
+     "end": 954.55
+    },
+    {
+     "index": 3,
+     "text": "It feels like the most private thing in the world!",
+     "start": 955.1,
+     "end": 958.475
+    },
+    {
+     "index": 4,
+     "text": "But in nature, even that can be hijacked.",
+     "start": 959.025,
+     "end": 961.837
+    },
+    {
+     "index": 5,
+     "text": "And the hijackers are tiny, brainless, and very, very patient.",
+     "start": 962.387,
+     "end": 966.512
+    }
+   ]
+  },
+  {
+   "index": 67,
+   "chapter": 10,
+   "scene": "S68",
+   "heading": false,
+   "text": "So the next time you see an ant, at the very top of a blade of grass, take a second look. It might just be an ant. Or it might not be the one in charge!",
+   "start": 968.512,
+   "end": 979.737,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So the next time you see an ant, at the very top of a blade of grass, take a second look.",
+     "start": 968.512,
+     "end": 974.325
+    },
+    {
+     "index": 1,
+     "text": "It might just be an ant.",
+     "start": 974.875,
+     "end": 976.625
+    },
+    {
+     "index": 2,
+     "text": "Or it might not be the one in charge!",
+     "start": 977.175,
+     "end": 979.737
+    }
+   ]
+  },
+  {
+   "index": 68,
+   "chapter": 10,
+   "scene": "S69",
+   "heading": false,
+   "text": "There are more big questions waiting for you in the other videos on this channel. Subscribe so you don't miss the next one! And keep asking the big questions.",
+   "start": 981.737,
+   "end": 993.337,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "There are more big questions waiting for you in the other videos on this channel.",
+     "start": 981.737,
+     "end": 987.05
+    },
+    {
+     "index": 1,
+     "text": "Subscribe so you don't miss the next one!",
+     "start": 987.6,
+     "end": 990.412
+    },
+    {
+     "index": 2,
+     "text": "And keep asking the big questions.",
+     "start": 990.962,
+     "end": 993.337
+    }
+   ]
+  }
+ ]
+}

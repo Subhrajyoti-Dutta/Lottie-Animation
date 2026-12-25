@@ -172,11 +172,38 @@ def transitions():
         elif not early and pl[0] == pl[1]: print(f"transition {prev['id']} to {cur['id']}: the new scene has no shape in its first 2.8 s")
 
 
+def clear_label(sc):
+    """A heading level with the chapter label moves right until it is clear of it (and shrinks if there is no room)."""
+    if 'chapters' not in SK.TIMING: return
+    lab = 96 + 12.7 * len(SK.TIMING['chapters'][int(SK.WIN[sc['id']]['chapter'])]['title'])
+    for e in sc['els']:
+        if e.get('t') != 'text' or _is_keys(e['x']) or _is_keys(e['y']) or _is_keys(e.get('size')): continue
+        b = box(e)
+        if b[2] >= 112 or b[0] >= lab + 14: continue
+        room = 1920 - SAFE_X - lab - 14
+        if text_w(e) > room: e['size'] = int(e.get('size', 72) * room / text_w(e))
+        e['x'] = round(max(e['x'], lab + 15 + text_w(e) / 2))
+
+
+def handover(wait=0.75):
+    """A heading of the last scene is still fading out when the next scene starts: a new one in the same spot waits."""
+    first = {s['id'] for s in SK.S if SK.WIN[s['id']]['first']}
+    for prev, cur in zip(SK.S, SK.S[1:]):
+        if cur['id'] in first: continue
+        old = [e for e in prev['els'] if e.get('t') == 'text' and (e.get('until') or 1) >= 1]
+        L = SK.secs(cur['id'])
+        for e in cur['els']:
+            if e.get('t') != 'text' or not isinstance(SK.at_of(e), (int, float)) or SK.at_of(e) * L >= wait: continue
+            b = box(e)
+            if any(o['s'] == e['s'] and _vals(o['x'])[-1] == _vals(e['x'])[0] and _vals(o['y'])[-1] == _vals(e['y'])[0] for o in old): continue
+            if any(min(b[1], q[1]) - max(b[0], q[0]) > 6 and min(b[3], q[3]) - max(b[2], q[2]) > 6 for q in map(box, old)) and (e.get('until') or 2) * L > wait + 1: e['at'] = round(wait / L, 4)
+
+
 def finish_checked(no_floor=(), **k):
     """finish() with the channel's checks. no_floor: scenes without the drawn ground (also: scene(..., floor=False))."""
     for sc in SK.S:
         if sc['id'] in no_floor: sc['floor'] = False
-    order_keys(); SK.finish(**k); order_keys(); transitions()
+    order_keys(); SK.finish(**k); order_keys(); transitions(); handover()
     for sc in SK.S:
-        margins(sc); look(sc)
+        margins(sc); clear_label(sc); look(sc)
     json.dump(SK.S, open(os.path.join(SK.VDIR, 'scenes.json'), 'w'), indent=1)
