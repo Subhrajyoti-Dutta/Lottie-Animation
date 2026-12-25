@@ -7,21 +7,19 @@
 # inside, and no respelling at all when he already says the word well.
 # Left as written on purpose: Yarkovsky, Chelyabinsk, Torino, Subaru, geostationary, CubeSats, DART, Spacewatch,
 # Wiegert, Tucson, Fabrizio Bernardi, Ramses, Dimorphos, ESA.
-reviewed = ["Ollie", "Kiki", "Tess", "Stella", "Reggie", "Bo", "Tucson", "Goldstone", "Binzel", "Yarkovsky", "Chelyabinsk", "Torino", "Subaru", "Fabrizio", "Bernardi", "Wiegert", "Ramses", "Dimorphos", "geostationary", "Spacewatch", "CubeSats", "DART"]
+reviewed = ["Ollie", "Kiki", "Tess", "Stella", "Reggie", "Bo", "Tucson", "Goldstone", "Binzel", "Yarkovsky", "Chelyabinsk", "Torino", "Subaru", "Fabrizio", "Bernardi", "Wiegert", "Ramses", "Dimorphos", "geostationary", "Spacewatch", "CubeSats", "DART", "Bennu"]
 
 [words]
-# Checked with the new voice (Andrew) on 25 Dec 2026: one test clip per spelling, Whisper, and for Apophis where the
+# Checked with livelier Brian (+4%, +6Hz) on 25 Dec 2026: one test clip per spelling, Whisper, and for Apophis where the
 # loud part of the word sits. As written he says "APP-uh-fiss"; the asteroid is "uh-POFF-iss".
 "Apophis" = "Apoffis"
 # As written it sounds like "a pet".
-"Apep" = "Ah-pep"
+"Apep" = "Ahpep"
 # "TOE-len", not "THAL-en".
 "Tholen" = "Tohlen"
 "Descour" = "Descoor"
-# As written it comes out as "Binya".
-"Bennu" = "Bennoo"
 # As written "REx" comes out as the letters R, X.
 "OSIRIS-REx" = "Osiris Rex"
 "OSIRIS-APEX" = "Osiris Apex"
 # As written it runs together into "wire four".
-"YR4" = "Y. R. 4"
+"YR4" = "Y, R 4"
