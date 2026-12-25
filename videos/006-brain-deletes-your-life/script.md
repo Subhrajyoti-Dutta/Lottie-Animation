@@ -360,7 +360,7 @@ learned. [S9] [S10]
 Three: be a little humble about your memories. Even confident ones drift.
 [S21] If something really matters, write it down.
 
-## 10. Outro (18:43)
+## 10. Ending (18:43)
 
 Your brain is not a camera. It's more like a film editor, cutting thousands of
 hours of footage down to a short film about who you are. Most of your life ends
@@ -370,6 +370,6 @@ move forward.
 So tonight, when you fall asleep, a little bit of today will quietly
 disappear. And that's OK.
 
-If this made you say "wait, really?", subscribe to Behind the Questions. And
+If this made you say "wait, really?", subscribe to Edge of Why. And
 tell me in the comments: what's your earliest memory, and do you think it's
 real?

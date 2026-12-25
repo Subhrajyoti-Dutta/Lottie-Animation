@@ -1,8 +1,6 @@
 # 006 Upload kit: Why Your Brain Deletes Most of Your Life
 
-Timestamps below come from the draft narration (18:43). Before uploading,
-re-run `python3 videos/006-brain-deletes-your-life/upload_chapters.py` on the
-release `narration/timing.json` and paste its output over the chapter list.
+Chapter times come from `python3 tools/qa/upload_chapters.py 006`; run it again after every new narration.
 
 ## Title options (pick: 1)
 
@@ -18,25 +16,24 @@ What did you do on a Tuesday three years ago? Almost nobody knows. In this
 video we follow the science of forgetting: Ebbinghaus and the forgetting
 curve, a psychologist who tested himself on 24 years of diaries, why nobody
 remembers being a baby, the fruit flies with a "forget" signal, how sleep
-shrinks your synapses, the man who could not forget, people with HSAM,
+turns your brain down at night, the man who could not forget, people who remember almost every day,
 memories that lie, the doorway effect, and why forgetting may be a feature,
 not a bug.
 
 Chapters
-0:00 Hook
-1:15 The Great Vanishing
-3:43 The Missing First Chapter
-6:39 The Delete Button
-9:06 Is Your Brain Full?
-10:22 The People Who Can't Forget
-13:11 Memories That Lie
-15:07 The Doorway Effect
-15:55 Forgetting Is the Feature
-17:29 Keep What Matters
-18:07 Outro
+0:00 The Lost Tuesday
+1:23 The Great Vanishing
+3:45 The Missing First Chapter
+6:34 The Delete Button
+8:58 Is Your Brain Full?
+10:14 The People Who Can't Forget
+12:57 Memories That Lie
+14:42 The Doorway Effect
+15:32 Forgetting Is the Feature
+17:05 Keep What Matters
 
 Real scientists in this video are played by our cast, with name tags. All
-numbers are from the studies below; the "29,000 days" picture is our own
+numbers are from the studies below; the "almost 30,000 days" picture is our own
 arithmetic (80 years x 365 days) and the dot grid in the opening is an
 illustration, not data. The brain capacity figure is a rough estimate from rat
 tissue.
@@ -65,7 +62,7 @@ Sources
 - Richards & Frankland, Neuron (2017), the persistence and transience of memory
 Full list with links: videos/006-brain-deletes-your-life/sources.md
 
-Credits: animation, characters and narration by Behind the Questions. Music
+Credits: animation, characters and narration by Edge of Why. Music
 and sound effects are made from code for this channel (shared/audio/LICENSES.md).
 No outside images or footage are used.
 
@@ -77,7 +74,7 @@ sleep and memory, Henry Molaison, science explained, animated science
 
 ## Captions
 
-Upload the `.srt` from the final render folder (`out/006/vN/`).
+Upload the `.srt` file from the narration run of the final version.
 Captions are not burned into the video.
 
 ## YouTube settings checklist
@@ -89,5 +86,5 @@ Captions are not burned into the video.
 - [ ] Category: Education
 - [ ] Altered or synthetic content: answer "yes" if asked about the AI narration voice
 - [ ] Playlist: Big Questions
-- [ ] End screen: next video "What happens if you stop sleeping?" (video 007) and subscribe
+- [ ] End screen: two video slots on the right, subscribe button on the left
 - [ ] Re-check before upload: nothing in this video is fast-changing; Molaison pronunciation listened to

@@ -401,7 +401,7 @@ Three cards, one at a time, each with Ollie acting it out:
 2. "Sleep": Ollie asleep, the sliders from S34 settle.
 3. "Write it down": Ollie writes in a small diary (callback to S13).
 
-## Chapter 10 - Outro (18:43 to about 19:23)
+## Chapter 10 - Ending (18:43 to about 19:23)
 
 **S69 - Camera vs editor (18:43, 20 s)**
 A camera icon morphs into a film strip. Most frames are snipped and fall to the

@@ -400,12 +400,11 @@ glows brighter on "talked about". Photo and exam icons on their words.
 **S68** "Two: sleep". Card "2. Sleep": Ollie asleep, the sliders settle.
 Card "3. Write it down": Ollie writes in a small diary on "write it down".
 
-## 11. Outro
+## 11. Ending
 
 **S69** "not a camera". A camera prop morphs into a film strip. On
 "cutting room floor", most frames are snipped and drift down as fading
 cards; a short glowing reel remains, with Ollie on it.
 
-**S70** "next time". Shared outro: next-video card ("What happens if you
-stop sleeping?"), subscribe prompt, all six cast walk in from both sides
+**S70** Shared ending: two video slots, subscribe prompt, all six cast walk in from both sides
 and wave. Comment prompt "What's your earliest memory?"

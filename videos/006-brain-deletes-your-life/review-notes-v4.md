@@ -5,7 +5,7 @@ Rewritten with docs/production/LESSONS-FROM-001.md.
 ## What changed from draft 3
 
 - New narration file `narration/script.md` in the 001 format: 70 scenes,
-  `[scene Sxx]` labels, 11 chapters in Title Case, shared outro (next video:
+  `[scene Sxx]` labels, 11 chapters in Title Case, shared ending (was: next video
   stop sleeping, subscribe, comment prompt).
 - Real people are now played by the cast with name tags (Reggie as
   Ebbinghaus and Henry Molaison, Bo as Gert Storms, "S" and Gabriel

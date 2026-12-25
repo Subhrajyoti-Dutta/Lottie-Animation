@@ -5,7 +5,7 @@ The real timing replaces it when the narration is made (the draft job copies it)
 import glob, json, sys, tomllib
 sys.path.insert(0, 'tools/narrate')
 from narrate.script import parse_script
-CPS = 16.5   # en-US-AndrewNeural at +4 % (002, 25 Dec 2026)
+CPS = 16.0   # en-US-BrianNeural at +4 % (25 Dec 2026)
 vid = sys.argv[1]; d = glob.glob(f'videos/{vid}-*')[0] + '/narration'
 own = tomllib.load(open(d + '/voice.toml', 'rb')); std = tomllib.load(open('tools/narrate/voice.toml', 'rb'))
 pz = {**std['pauses'], **own.get('pauses', {})}

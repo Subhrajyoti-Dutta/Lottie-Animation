@@ -10,10 +10,12 @@ import { kf, step } from '../../shared/engine/kf';
 import { GraphLine } from '../../shared/engine/curve';
 import { registerElement } from '../../shared/engine/registry';
 import { S, c01, ez, rnd, mix, label } from '../../shared/engine/props';
+import './places';
 
 const shade = (c: string, m = 0.3) => mix(c, C.deep, m);
 
 /** Tiny flat icons used inside memory cards (no faces). Drawn in a 100-unit box. */
+const el_bike = '#4A5A8C';
 const cardIcon = (k: string, t: number, o = 1): React.ReactNode => {
   const p = C.ink;
   switch (k) {
@@ -32,7 +34,7 @@ const cardIcon = (k: string, t: number, o = 1): React.ReactNode => {
     case 'globe':
       return <g opacity={o}><circle r={30} fill={C.cobalt} /><path d="M-14,-18 q10,6 4,16 q-10,6 -6,18 M10,-24 q12,10 6,22" stroke={C.aqua} strokeWidth={8} fill="none" strokeLinecap="round" /></g>;
     case 'bike':
-      return <g opacity={o}><circle cx={-22} cy={12} r={16} fill="none" stroke={C.aqua} strokeWidth={5} /><circle cx={22} cy={12} r={16} fill="none" stroke={C.aqua} strokeWidth={5} /><path d="M-22,12 L-4,-12 L16,-12 L22,12 M-4,-12 L4,12 L-22,12" stroke={C.paper} strokeWidth={5} fill="none" strokeLinejoin="round" /></g>;
+      return <g opacity={o}><circle cx={-20} cy={12} r={15} fill="none" stroke={C.aqua} strokeWidth={5} /><circle cx={20} cy={12} r={15} fill="none" stroke={C.aqua} strokeWidth={5} /><path d="M-20,12 L-8,-10 L12,-10 L20,12 M-8,-10 L2,12 L-20,12 M2,12 L12,-10 L9,-20 L18,-22 M-8,-10 L-11,-18 M-17,-18 H-5" stroke={el_bike} strokeWidth={4.5} fill="none" strokeLinecap="round" strokeLinejoin="round" /></g>;
     case 'photo':
       return <g opacity={o}><rect x={-32} y={-26} width={64} height={52} rx={4} fill={C.paper} stroke={C.grid} strokeWidth={3} /><path d="M-26,18 L-8,-2 L4,10 L14,0 L26,18Z" fill={C.aqua} /><circle cx={16} cy={-12} r={6} fill={C.lemon} /></g>;
     case 'speech':
@@ -48,7 +50,7 @@ const cardIcon = (k: string, t: number, o = 1): React.ReactNode => {
     case 'car':
       return <g opacity={o}><rect x={-34} y={-8} width={68} height={22} rx={8} fill={C.cobalt} /><path d="M-18,-8 L-10,-24 L14,-24 L22,-8Z" fill={C.cobalt} /><circle cx={-18} cy={16} r={8} fill={p} /><circle cx={18} cy={16} r={8} fill={p} /></g>;
     case 'glass':
-      return <g opacity={o}>{[[-18, -10, 20], [8, -16, -30], [16, 10, 40], [-6, 14, 70]].map(([x, y, r], i) => <path key={i} d="M0,-14 L10,8 L-8,10Z" fill={C.paper} opacity={0.85} transform={`translate(${x},${y}) rotate(${r})`} />)}</g>;
+      return <g opacity={o}>{[[-18, -10, 20], [8, -16, -30], [16, 10, 40], [-6, 14, 70]].map(([x, y, r], i) => <path key={i} d="M0,-18 L13,10 L-10,13Z" fill="#7FB8D8" opacity={0.85} transform={`translate(${x},${y}) rotate(${r})`} />)}</g>;
     case 'shirt-blue':
     case 'shirt-red':
       return <g opacity={o}><path d="M-18,-26 L-34,-14 L-26,0 L-18,-6 L-18,28 L18,28 L18,-6 L26,0 L34,-14 L18,-26 Q0,-16 -18,-26Z" fill={k === 'shirt-red' ? C.red : C.cobalt} /></g>;
@@ -57,11 +59,24 @@ const cardIcon = (k: string, t: number, o = 1): React.ReactNode => {
     case 'question':
       return <g opacity={o}><text x={0} y={16} textAnchor="middle" fontFamily="Fredoka" fontWeight={600} fontSize={52} fill={C.grape}>?</text></g>;
     case 'spoon':
-      return <g opacity={o}><ellipse cx={-18} cy={0} rx={14} ry={10} fill={C.paper} /><rect x={-6} y={-3} width={40} height={6} rx={3} fill={C.paper} /></g>;
+      return <g opacity={o}><g transform="rotate(-35)"><ellipse cx={-20} cy={0} rx={17} ry={12} fill="#8E9BBF" /><ellipse cx={-21} cy={-1} rx={11} ry={7} fill="#B7C2DE" /><rect x={-6} y={-4} width={46} height={8} rx={4} fill="#8E9BBF" /></g></g>;
+    case 'gift':
+      return <g opacity={o}><rect x={-26} y={-8} width={52} height={38} rx={4} fill={C.aqua} /><rect x={-31} y={-20} width={62} height={15} rx={4} fill={mix(C.aqua, C.deep, 0.15)} /><rect x={-5} y={-20} width={10} height={50} fill={C.flamingo} /><path d="M0,-20 C-26,-44 -30,-20 0,-20 C30,-20 26,-44 0,-20Z" fill="none" stroke={C.flamingo} strokeWidth={6} /></g>;
+    case 'letter':
+      return <g opacity={o}><rect x={-34} y={-22} width={68} height={46} rx={5} fill="#DCE6FA" stroke={C.cobalt} strokeWidth={4} /><path d="M-32,-20 L0,6 L32,-20" fill="none" stroke={C.cobalt} strokeWidth={4} strokeLinejoin="round" /></g>;
+    case 'star':
+      return <g opacity={o}><path d="M0,-34 L10,-11 L34,-9 L16,8 L21,32 L0,19 L-21,32 L-16,8 L-34,-9 L-10,-11Z" fill={C.lemon} stroke={mix(C.lemon, C.tangerine, 0.5)} strokeWidth={3} /></g>;
+    case 'face':
+      return <g opacity={o}><circle r={30} fill={C.lemon} /><circle cx={-11} cy={-6} r={4} fill={p} /><circle cx={11} cy={-6} r={4} fill={p} /><path d="M-14,8 Q0,22 14,8" stroke={p} strokeWidth={4} fill="none" strokeLinecap="round" /></g>;
+    case 'cupfull':
+    case 'cuphalf':
+      return <g opacity={o}><path d="M-24,-30 L-19,30 H19 L24,-30Z" fill="#CFE6F5" /><path d={k === 'cupfull' ? 'M-22.6,-22 L-18,28 H18 L22.6,-22Z' : 'M-20.6,4 L-18,28 H18 L20.6,4Z'} fill={C.cobalt} /><ellipse cy={k === 'cupfull' ? -22 : 4} rx={k === 'cupfull' ? 22 : 20} ry={4} fill="#7FA8FF" /></g>;
+    case 'smell':
+      return <g opacity={o}>{[-18, 0, 18].map((x, i) => <path key={x} d={`M${x},26 Q${x - 14 + 5 * Math.sin(t * 2 + i)},8 ${x},-6 T${x},-34`} stroke="#5FAE3A" strokeWidth={8} fill="none" strokeLinecap="round" />)}</g>;
     case 'exam':
-      return <g opacity={o}><rect x={-26} y={-32} width={52} height={64} rx={4} fill={C.paper} /><path d="M-16,-16 l6,6 l10,-12 M-16,6 l6,6 l10,-12" stroke={C.aqua} strokeWidth={5} fill="none" strokeLinecap="round" /></g>;
+      return <g opacity={o}><rect x={-28} y={-34} width={56} height={68} rx={5} fill="#DCE6FA" stroke="#8FA6D8" strokeWidth={3} /><path d="M-16,-16 l6,6 l10,-12 M-16,6 l6,6 l10,-12" stroke={C.aqua} strokeWidth={5} fill="none" strokeLinecap="round" /></g>;
     case 'moon':
-      return <g opacity={o}><path d="M10,-30 A30,30 0 1 0 10,30 A22,22 0 1 1 10,-30Z" fill={C.lemon} /></g>;
+      return <g opacity={o}><path d="M10,-30 A30,30 0 1 0 10,30 A38,38 0 0 1 10,-30Z" fill={C.lemon} /></g>;
     case 'tower':
       return <g opacity={o}>{[0, 1, 2, 3].map((i) => <rect key={i} x={-12} y={20 - i * 14} width={24} height={12} rx={3} fill={C.grape} />)}</g>;
     case 'button':
@@ -104,12 +119,11 @@ const Card: React.FC<{ el: El; p: number; t: number; sec: number }> = ({ el, p, 
   if (crumble >= 1) return null;
   const pieces = 24;
   return (
-    <g transform={`scale(${s})`}>
-      {glow > 0 && <rect x={-w / 2 - 14} y={-h / 2 - 14} width={w + 28} height={h + 28} rx={26} fill="none" stroke={C.lemon} strokeWidth={6} opacity={glow * (0.6 + 0.2 * Math.sin(t * 3))} />}
+    <g transform={`translate(${(el.vx ?? 0) * Math.max(0, p - (el.at ?? 0)) * sec},0) scale(${s})`}>
+      {glow > 0 && crumble < 0.3 && <rect x={-w / 2 - 14} y={-h / 2 - 14} width={w + 28} height={h + 28} rx={26} fill="none" stroke={C.lemon} strokeWidth={6} opacity={glow * (1 - crumble / 0.3) * (0.6 + 0.2 * Math.sin(t * 3))} />}
       {crumble <= 0 ? (
         <g transform={`skewX(${wob}) scale(${1 + soft * 0.04 * Math.sin(t * 7)},${1 - soft * 0.04 * Math.sin(t * 7)})`}>
-          <rect x={-w / 2 + 8} y={-h / 2 + 8} width={w} height={h} rx={16} fill={C.deep} opacity={0.35} />
-          <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={16} fill={mix(C.paper, C.grid, fade * 0.55)} />
+                    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={16} fill={mix(C.paper, C.grid, fade * 0.55)} />
           <rect x={-w / 2} y={-h / 2} width={w * 0.18} height={h} rx={16} fill={C.deep} opacity={0.06} />
           <g transform={`translate(0,${el.text ? -8 : 4})`}>
             {ib < 1 && <g transform={`scale(${1 - 0.25 * ez(ib)})`}>{cardIcon(iconA, t, (1 - fade) * (1 - ez(ib)))}</g>}
@@ -125,7 +139,7 @@ const Card: React.FC<{ el: El; p: number; t: number; sec: number }> = ({ el, p, 
             const cy = -h / 2 + (Math.floor(i / 6) + 0.5) * (h / 4);
             const d = c01((crumble - rnd(i, 2) * 0.35) / 0.65);
             const e = ez(d);
-            return <rect key={i} x={cx - w / 12 + (rnd(i, 5) - 0.5) * 60 * e} y={cy - h / 8 - 180 * e * (0.6 + rnd(i, 7))} width={w / 6 + 1 - 3 * c01(crumble / 0.2)} height={h / 4 + 1 - 3 * c01(crumble / 0.2)} rx={4} fill={mix(C.paper, C.grid, mix01(fade * 0.55, 0.55, c01(crumble / 0.25)))} opacity={(1 - e) * 0.95} transform={`rotate(${(rnd(i, 9) - 0.5) * 90 * e},${cx},${cy})`} />;
+            return <rect key={i} x={cx - w / 12 + (rnd(i, 5) - 0.5) * 60 * e} y={cy - h / 8 - (el.rise ?? 110) * e * (0.6 + rnd(i, 7))} width={w / 6 + 1 - 3 * c01(crumble / 0.2)} height={h / 4 + 1 - 3 * c01(crumble / 0.2)} rx={4} fill={mix(C.paper, C.grid, mix01(fade * 0.55, 0.55, c01(crumble / 0.25)))} opacity={(1 - e) * 0.95} transform={`rotate(${(rnd(i, 9) - 0.5) * 90 * e},${cx},${cy})`} />;
           })}
           {crumble < 0.25 && <g opacity={1 - ez(crumble / 0.25)}><g transform={`translate(0,${el.text ? -8 : 4})`}>{cardIcon(icon, t, 1 - fade)}</g></g>}
         </g>
@@ -249,7 +263,7 @@ export function draw006(el: El, p: number, t: number, lt: number, sceneSec: numb
       return S(
         <g>
           <path d={`M${-w / 2},${-h / 2 - 20} L${-w / 2},${h / 2} L${w / 2 + 20},${h / 2}`} stroke={C.paper} strokeWidth={5} fill="none" opacity={0.7} strokeLinecap="round" />
-          <text x={-w / 2 - 20} y={-h / 2} textAnchor="end" fontFamily="Inter" fontWeight={600} fontSize={22} fill={C.paper} opacity={0.7}>{el.yLabel ?? '100%'}</text>
+          {el.start ? <g><circle cx={-w / 2} cy={-h / 2} r={16} fill={C.lemon} /><text x={-w / 2 + 30} y={-h / 2 - 12} fontFamily="Fredoka" fontWeight={600} fontSize={34} fill={C.lemon}>{el.start}</text></g> : <text x={-w / 2 - 20} y={-h / 2} textAnchor="end" fontFamily="Inter" fontWeight={600} fontSize={22} fill={C.paper} opacity={0.7}>{el.yLabel ?? '100%'}</text>}
           <text x={w / 2} y={h / 2 + 70} textAnchor="end" fontFamily="Inter" fontWeight={600} fontSize={22} fill={C.paper} opacity={0.7}>{el.xLabel ?? 'time'}</text>
           {draw > 0 && <GraphLine f={at} k={draw} color={C.aqua} width={10 + 6 * glow} opacity={0.9} tip={draw < 1} />}
           {P.map(([x, y], i) => {
@@ -258,8 +272,8 @@ export function draw006(el: El, p: number, t: number, lt: number, sceneSec: numb
             return (
               <g key={i} transform={`translate(${x},${y}) scale(${0.6 + 0.4 * k})`} opacity={k}>
                 <circle r={16} fill={C.lemon} />
-                <text x={0} y={-30} textAnchor="middle" fontFamily="Fredoka" fontWeight={600} fontSize={40} fill={C.lemon}>{pts[i][1]}%</text>
-                <text x={0} y={h / 2 - y + 40} textAnchor="middle" fontFamily="Inter" fontWeight={600} fontSize={24} fill={C.paper}>{pts[i][0]}</text>
+                <text x={22} y={-26} textAnchor="start" fontFamily="Fredoka" fontWeight={600} fontSize={34} fill={C.lemon}>{el.says?.[i] ?? `${pts[i][1]}%`}</text>
+                <text x={0} y={h / 2 - y + 40} textAnchor="middle" fontFamily="Inter" fontWeight={600} fontSize={30} fill={C.paper}>{pts[i][0]}</text>
               </g>
             );
           })}
@@ -270,20 +284,23 @@ export function draw006(el: El, p: number, t: number, lt: number, sceneSec: numb
     /** A thick diary. open 0..1 opens the cover; riffle 0..1 flips pages. */
     case 'x006_diary': {
       const s = K(el.s, 100) / 100;
-      const open = ez(K(el.open, 0));
+      const open = c01(K(el.open, 0));
       const rif = K(el.riffle, 0);
+      const cx = Math.cos(Math.PI * ez(open)); // 1 = closed on the right, -1 = lying open on the left
+      const lines = (x: number, o = 1) => [-38, -18, 2, 22, 42].map((y, i) => <rect key={y} x={x} y={y - 3} width={110 - 26 * rnd(i, 3)} height={5} rx={2} fill="#A9A3BE" opacity={o} />);
       return S(
         <g transform={`scale(${s})`}>
-          <rect x={-90} y={-60} width={180} height={130} rx={10} fill={C.deep} opacity={0.35} transform="translate(-10,10)" />
-          <rect x={-90 - 90 * open} y={-60} width={180 + 90 * open} height={130} rx={10} fill={C.paper} />
-          {Array.from({ length: 6 }, (_, i) => {
-            const a = c01(rif * 6 - i);
-            return a > 0 && a < 1 ? <rect key={i} x={0} y={-56} width={86 * Math.cos(a * Math.PI)} height={122} fill={mix(C.paper, C.grid, 0.15)} /> : null;
+          <rect x={-94} y={-66} width={190} height={138} rx={9} fill={shade(C.flamingo, 0.2)} />
+          <rect x={-90} y={-60} width={178} height={126} rx={5} fill={C.paper} />{lines(-66)}
+          {Array.from({ length: 7 }, (_, i) => {
+            const a = c01(rif * 7 - i); if (a <= 0 || a >= 1) return null;
+            return <rect key={i} x={0} y={-59} width={176} height={124} rx={4} fill={mix(C.paper, '#C9C3DC', 0.35)} stroke="#C9C3DC" strokeWidth={1.5} transform={`translate(-90,0) scale(${Math.cos(a * Math.PI)},1)`} />;
           })}
-          <rect x={-90} y={-60} width={180 * (1 - open)} height={130} rx={10} fill={C.flamingo} />
-          {open < 0.5 && <rect x={-60} y={-30} width={120} height={30} rx={6} fill={C.paper} opacity={1 - open * 2} />}
-          {open < 0.5 && el.text && <text x={0} y={-8} textAnchor="middle" fontFamily="Fredoka" fontWeight={600} fontSize={22} fill={C.ink} opacity={1 - open * 2}>{el.text}</text>}
-          {open > 0.5 && [-40, -20, 0, 20, 40].map((y) => <rect key={y} x={-160} y={y - 6} width={60} height={5} rx={2} fill={C.grid} opacity={(open - 0.5) * 2} />)}
+          <g transform={`translate(-90,0) scale(${Math.abs(cx) < 0.02 ? 0.02 : cx},1)`}>
+            <rect x={-2} y={-66} width={188} height={138} rx={9} fill={C.flamingo} />
+            {cx > 0 ? <g><rect x={34} y={-38} width={122} height={38} rx={7} fill={C.paper} />{el.text && <text x={95} y={-10} textAnchor="middle" fontFamily="Fredoka" fontWeight={600} fontSize={27} fill={C.ink}>{el.text}</text>}<rect x={150} y={-66} width={10} height={138} fill={C.lemon} /></g>
+              : <g><rect x={0} y={-60} width={180} height={126} rx={5} fill={C.paper} />{lines(36)}</g>}
+          </g>
         </g>,
       );
     }
@@ -293,11 +310,12 @@ export function draw006(el: El, p: number, t: number, lt: number, sceneSec: numb
       const s = K(el.s, 100) / 100;
       return S(
         <g transform={`scale(${s})`}>
-          <rect x={-260} y={60} width={420} height={30} rx={14} fill={shade(C.paper, 0.4)} />
-          <ellipse cx={110} cy={0} rx={130} ry={150} fill={C.grape} />
-          <ellipse cx={110} cy={0} rx={80} ry={100} fill={C.navy} />
-          <ellipse cx={110} cy={0} rx={130} ry={150} fill="none" stroke={shade(C.grape, 0.35)} strokeWidth={14} />
-          <circle cx={200} cy={-100} r={8} fill={Math.floor(t * 2) % 2 ? C.aqua : C.lemon} />
+          <defs><linearGradient id="sc6" x1={0} y1={0} x2={1} y2={0}><stop offset={0} stopColor="#AFC1EA" /><stop offset={0.7} stopColor="#E9EFFB" /><stop offset={1} stopColor="#C6D4F2" /></linearGradient><radialGradient id="sc6h"><stop offset={0.2} stopColor="#24407E" /><stop offset={1} stopColor="#131B40" /></radialGradient></defs>
+          <path d="M-20,128 H240 L226,96 H-6Z" fill="#8FA6D8" />
+          <ellipse cx={110} cy={0} rx={134} ry={132} fill="url(#sc6)" /><ellipse cx={110} cy={0} rx={92} ry={92} fill="#8FA6D8" /><ellipse cx={110} cy={0} rx={84} ry={84} fill="url(#sc6h)" />
+          {[0, 1, 2].map((i) => { const u = (t * 0.45 + i / 3) % 1; return <ellipse key={i} cx={110} cy={0} rx={84 - 70 * u} ry={84 - 70 * u} fill="none" stroke={C.aqua} strokeWidth={3} opacity={0.5 * Math.sin(u * Math.PI)} />; })}
+          {Array.from({ length: 10 }, (_, i) => <circle key={i} cx={110 + 113 * Math.cos(i * 0.628 + t * 0.5)} cy={112 * Math.sin(i * 0.628 + t * 0.5)} r={5} fill={i % 3 ? C.cobalt : C.lemon} />)}
+          <rect x={-228} y={76} width={52} height={54} fill="#8FA6D8" /><rect x={-260} y={60} width={420} height={20} rx={10} fill="#F2F6FE" /><rect x={-260} y={72} width={420} height={10} rx={5} fill="#AFC1EA" />
         </g>,
       );
     }
@@ -354,9 +372,9 @@ export function draw006(el: El, p: number, t: number, lt: number, sceneSec: numb
             return <path key={i} d={`M-170,${y * 0.6} C-60,${y - 30 + 10 * Math.sin(t + i)} 60,${y + 30} 170,${y * 0.6}`} stroke={C.lemon} strokeWidth={thick} fill="none" strokeLinecap="round" opacity={0.85} />;
           })}
           <circle cx={-260} cy={0} r={130} fill={shade(C.cobalt, 0.25)} transform="translate(-8,8)" />
-          <circle cx={-260} cy={0} r={130} fill={C.cobalt} />
+          <circle cx={-260} cy={0} r={130} fill={C.cobalt} /><circle cx={-226} cy={-38} r={74} fill={mix(C.cobalt, C.paper, 0.3)} opacity={0.45} /><circle cx={-260} cy={0} r={44} fill={shade(C.cobalt, 0.35)} opacity={0.7} /><circle cx={-260} cy={0} r={18} fill={C.lemon} opacity={0.5 + 0.4 * Math.sin(t * 2 + -260)} />
           <circle cx={260} cy={0} r={130} fill={shade(C.flamingo, 0.25)} transform="translate(-8,8)" />
-          <circle cx={260} cy={0} r={130} fill={C.flamingo} />
+          <circle cx={260} cy={0} r={130} fill={C.flamingo} /><circle cx={294} cy={-38} r={74} fill={mix(C.flamingo, C.paper, 0.3)} opacity={0.45} /><circle cx={260} cy={0} r={44} fill={shade(C.flamingo, 0.35)} opacity={0.7} /><circle cx={260} cy={0} r={18} fill={C.lemon} opacity={0.5 + 0.4 * Math.sin(t * 2 + 260)} />
         </g>,
       );
     }
@@ -521,6 +539,7 @@ export function draw006(el: El, p: number, t: number, lt: number, sceneSec: numb
         const kept = el.keep === 'lit' ? isLit : rnd(i, 13) < keep;
         const base = el.mixed ? pal[i % 6] : C.paper;
         const o = (kept ? 1 : 1 - 0.8 * dim) * g;
+        if (el.person) { out.push(<g key={i} transform={`translate(${cx},${cy}) scale(${(r / 10) * (0.6 + 0.4 * g)})`} opacity={o} fill={isLit ? C.lemon : '#8D86C8'}><circle cy={-22} r={11} /><path d="M-17,22 V6 Q-17,-8 0,-8 Q17,-8 17,6 V22Z" /></g>); continue; }
         out.push(<circle key={i} cx={cx} cy={cy} r={r * (kept && dim > 0 ? 1 + 0.4 * dim : 1)} fill={isLit ? C.lemon : base} opacity={o * (el.mixed && !isLit ? 0.55 : 0.85)} />);
       }
       return S(<g>{out}</g>);
