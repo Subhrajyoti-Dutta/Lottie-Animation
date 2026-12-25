@@ -1048,7 +1048,7 @@
     "size": 44,
     "color": "paper",
     "at": 0.6408,
-    "until": 0.8381
+    "until": 0.8063
    },
    {
     "t": "text",
@@ -1057,7 +1057,7 @@
     "y": 600,
     "size": 44,
     "color": "flamingo",
-    "at": 0.8471
+    "at": 0.8152
    },
    {
     "t": "cap",
@@ -3436,6 +3436,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -3711,6 +3712,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -4058,6 +4060,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -4463,7 +4466,7 @@
     "size": 60,
     "color": "lemon",
     "at": 0.5243,
-    "until": 0.7553
+    "until": 0.7322
    },
    {
     "t": "text",
@@ -4472,7 +4475,7 @@
     "y": 140,
     "size": 60,
     "color": "paper",
-    "at": 0.7658
+    "at": 0.7426
    },
    {
     "t": "char",
@@ -5196,6 +5199,7 @@
     ]
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -5668,6 +5672,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -6169,6 +6174,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -11377,6 +11383,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -13417,6 +13424,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -15085,6 +15093,7 @@
     "nokey": true
    }
   ],
+  "morph": true,
   "floor": false
  },
  {
@@ -16798,7 +16807,8 @@
     "nokey": true
    }
   ],
-  "floor": false
+  "floor": false,
+  "morph": true
  },
  {
   "id": "S59",

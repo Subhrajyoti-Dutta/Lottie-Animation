@@ -341,16 +341,16 @@ scene('S16', [
 # S17: Ollie drops a pebble from one metre: 1,400 km/s at the ground.
 c, a = W('S17')
 scene('S17', [
-    ch('ollie', 520, 960, 300, [[0, 'happy'], [a('hit the ground'), 'shocked']], at=a('Drop', -0.6), pose=[[0, None], [a('Drop'), 'point'], [a('hit the ground'), None]]),
+    ch('ollie', 520, 960, 300, [[0, 'happy'], [a('hit the ground'), 'shocked']], at=0.02, pose=[[0, None], [a('Drop'), 'point'], [a('hit the ground'), None]]),
     dict(t='line', x=760, y=560, dx=0, dy=400, color='paper', w=5, at=a('one metre', -0.3)),
     tx('1 Metre', 880, 760, 44, 'paper', at=a('one metre')),
-    dict(t='flyer', kind='rock', x=760, y=560, s=90, color='paper', pts=[(0, 0), (0, 120), (0, 250), (0, 378)], f=[[a('one metre', 0.4), 0], [a('one metre', 0.6), 1]],
+    dict(t='flyer', morphKey=dict(shape='circle', colour='paper', w=90), kind='rock', x=760, y=560, s=90, color='paper', pts=[(0, 0), (0, 120), (0, 250), (0, 378)], f=[[a('one metre', 0.4), 0], [a('one metre', 0.6), 1]],
          rest=True, at=a('Drop'), sfx=[[a('one metre', 0.6), 'impact', 4]]),
     dict(t='burst', x=760, y=945, r=140, color='paper', k=[[a('one metre', 0.6), 0], [a('one metre', 1.4), 1]], at=a('one metre', 0.5)),
     tx('Over 1,000 Times Faster', 1300, 420, 68, 'lemon', at=a('a thousand times', -0.3)),
     tx('Than a Rifle Bullet', 1300, 510, 56, 'paper', at=a('rifle bullet', -0.2)),
     badge(1300, 600, a('rifle bullet')),
-    cap('Hessels et al. 2006; C2 our calculation', a('a thousand times')),
+    cap('Hessels et al. 2006; our calculation', a('a thousand times')),
 ], morph=True)
 
 # S18: they spin. Stella pulls her arms in like a skater; 716 turns a second, faster than a blender.
@@ -581,7 +581,7 @@ scene('S33', [
     ch('stella', 1420, 960, 300, [[0, 'neutral'], [a('Astronomers'), 'thinking'], [a('heading our way'), 'shocked']], at=0),
     icon('telescope', 1240, 890, 130, at=0),
     ch('bo', 1720, 960, 300, [[0, 'neutral'], [a('realise'), 'worried']], at=a('do the maths', -0.5)),
-    cap('NASA (Roman); C5 our calculation', a('brighten')),
+    cap('NASA (Roman); our calculation', a('brighten')),
 ], bg='space')
 
 # S34: four months out. It crosses Neptune's orbit, bends the giant planets' orbits, even tugs the Sun.
@@ -918,7 +918,7 @@ scene('S56', [
     tx('A Hundred Million Billion Times More', 700, 850, 50, 'lemon', at=a('hundred million billion', -0.2)),
     badge(1590, 640, a('billion times more')),
     *STUD({'ollie': 'amazed', 'tess': 'shocked', 'bo': 'thinking', 'stella': 'amazed'}),
-    cap('Pope et al. 1997 via Wikipedia; C11', a('dinosaurs')),
+    cap('Pope et al. 1997 via Wikipedia', a('dinosaurs')),
 ], bg='space', floor=False, morph=True)
 
 # S57: as much energy as the Sun gives out in about seven million years; mostly X-rays and gamma rays;
@@ -942,7 +942,7 @@ scene('S57', [
     dict(t='x003_flash', x=1300, y=430, r=430, color='lemon', k=[[a('sudden flash', -0.1), 0], [a('sudden flash', 2.4), 1]], at=a('sudden flash', -0.2), sfx=[[a('sudden flash'), 'big', 4]]),
     tx('A Sudden Flash From a Dark Spot', 960, 120, 58, 'lemon', at=a('sudden flash', -0.2)),
     *STUD({'ollie': 'amazed', 'tess': [[0, 'shocked'], [a('sudden flash'), 'scared']], 'bo': 'amazed', 'stella': [[0, 'thinking'], [a('sudden flash'), 'amazed']]}),
-    cap('NASA Sun Fact Sheet; C11 our calculation', a('millions of years')),
+    cap('NASA Sun Fact Sheet; our calculation', a('millions of years')),
 ], bg='space', floor=False, morph=True)
 
 # S58: the neutron star barely notices: two millionths heavier. Earth at its density: a ball 300 m across.

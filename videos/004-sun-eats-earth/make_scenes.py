@@ -323,7 +323,7 @@ scene('S14', [
     tx('A Range, Not a Date', 960, 800, 60, 'lemon', at=c(w('So the honest'))),
     cap('Mello et al. 2024 (arXiv)', c(w('2024 study'))),
     ch('ollie', 260, 960, 270, [[0, 'sad'], [c(w('disagree')), 'thinking'], [c(w('hang on')), 'happy']]),
-])
+], morph=True)
 
 c, w = cw('S15')
 RI = w('ran it')
@@ -338,7 +338,7 @@ scene('S15', [
     ch('reggie', 1440, 950, 270, [[0, 'happy'], [c(RI), 'proud']], at=c(w('Chris'))),
     name_tag('Chris Reinhard', 1440, 1010, at=c(w('Chris') + 0.3)),
     ch('ollie', 220, 960, 260, [[0, 'happy'], [c(w('hundreds of thousands')), 'amazed']]),
-])
+], morph=True)
 
 c, w = cw('S16')
 CR, TA = w('It crashes'), w('Their answer')
@@ -356,7 +356,7 @@ scene('S16', [
     cap('Ozaki & Reinhard, Nature Geoscience (2021)', c(TA)),
     ch('ollie', 220, 960, 260, [[0, 'amazed'], [c(CR), 'shocked'], [c(w('Not animals')), 'sad']]),
     ch('bo', 1520, 950, 270, [[0, 'neutral'], [c(w('no ozone')), 'worried'], [c(w('Not us')), 'sad']], at=c(w('The air would'))),
-])
+], morph=True)
 
 c, w = cw('S17')
 EV, MH = w('evaporate'), w('So more heat')
@@ -412,7 +412,7 @@ scene('S20', [
     ch('ollie', 260, 960, 270, [[0, 'confused'], [c(w('Before you panic')), 'neutral'], [c(YP), 'happy']]),
     ch('bo', 1640, 960, 260, [[0, 'scared'], [c(w('thousands of times')), 'amazed'], [c(YP), 'happy']]),
     doors_close(c, w, '1 Billion Years'),
-])
+], morph=True)
 
 # ================================================================ 4. The Quiet Floors
 c, w = cw('S21')
@@ -438,7 +438,7 @@ scene('S22', [
     tx('Now It Cools and Grows', 860, 250, 48, 'tangerine', at=c(w('starts to cool'))),
     cap('ESA Gaia (2022)', c(w('Gaia'))),
     ch('kiki', 1640, 950, 270, [[0, 'happy'], [c(w('at its peak')), 'amazed'], [c(w('starts to grow')), 'worried']], at=c(w('And the Sun') + 0.6)),
-], bg='space')
+], bg='space', morph=True)
 
 c, w = cw('S23')
 MO, FC = w('hundred thousand'), w('a few centimetres')
@@ -469,7 +469,7 @@ scene('S24', [
     tx('...or Just Miss Each Other', 960, 815, 50, 'aqua', at=c(w('Or they might'))),
     cap('ESA/Hubble (2025)', c(w('in 2025'))),
     ch('kiki', 1640, 950, 270, [[0, 'sad'], [c(DC), 'scared'], [c(CF + 1.6), 'excited']]),
-], bg='space')
+], bg='space', morph=True)
 
 c, w = cw('S25')
 DS = w('The Sun is a')
@@ -724,7 +724,7 @@ scene('S41', [
     tx('Safe', 1690, 430, 46, 'aqua', at=c(LF)),
     tx('Just a Little Farther Out', 1480, 720, 48, 'aqua', at=c(LF + 0.4)),
     ch('bo', 900, 960, 250, [[0, 'sad'], [c(GA), 'thinking'], [c(LF), 'sad']]),
-], bg='space')
+], bg='space', morph=True)
 
 # ================================================================ 8. Caught in the Act
 c, w = cw('S42')
@@ -842,7 +842,7 @@ scene('S49', [
     tx('Twins, 5 Billion Years Ago', 1535, 510, 40, 'lemon', at=c(TWN - 0.6)),
     cap('KU Leuven (2016)', c(w('Astronomers studied'))),
     ch('stella', 1600, 950, 270, [[0, 'happy'], [c(w('ten billion')), 'amazed'], [c(TWN), 'love']], at=c(w('Astronomers studied'))),
-], bg='space')
+], bg='space', morph=True)
 
 c, w = cw('S50')
 AT, IO = w('a third'), w('In other words')
@@ -910,7 +910,7 @@ scene('S53', [
     tx('Two Stars Merged?', 1430, 490, 38, 'paper', at=c(w('merged'))),
     cap('University of Hawaii (2023)', c(w('Astronomers have'))),
     ch('kiki', 1600, 950, 270, [[0, 'happy'], [c(ST), 'amazed'], [c(w('Nobody is sure')), 'confused'], [c(w('One idea')), 'thinking']]),
-], bg='space')
+], bg='space', morph=True)
 
 # ================================================================ 10. After the Meal
 c, w = cw('S54')
@@ -1016,7 +1016,7 @@ scene('S58', [
     # Ollie rode the whole timeline: he walks over from the last mark and climbs onto Earth with the others
     ch('ollie', [[0, gx(7.5)], [c(SW8 + 0.6), gx(7.5)], [c(SW8 + 3.4), 1080]], [[0, 950], [c(SW8 + 0.6), 950], [c(SW8 + 3.4), ground(1080)]],
        [[0, 260], [c(SW8 + 3.4), 230]], [[0, 'thinking'], [c(w('Maybe')), 'happy'], [c(w('first floor')), 'neutral'], [c(w('ground floor')), 'happy'], [c(NW), 'excited']]),
-], bg='space', floor=False)
+], bg='space', floor=False, morph=True)
 
 # the shared ending: other videos on the left to the viewer, subscribe, keep asking the big questions
 end_screen('S59')

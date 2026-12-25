@@ -27,7 +27,8 @@ def main(vid, *chapters):
     d = ROOT / '.tmp' / 'qa' / vid; d.mkdir(parents=True, exist_ok=True)
     skip = [f'/public/{p.name}/' for p in (ROOT / 'public').glob('[0-9][0-9][0-9]') if p.name not in (vid, '001')]
     ex = ['/.git', '/.tmp', '/.queue', '/node_modules', '/local-files', '/docs', '/src/active.generated.ts', '__pycache__', '.qa'] + skip
-    subprocess.run(['rsync', '-a', '--delete', *[f'--exclude={e}' for e in ex], f'{ROOT}/', f'{d}/'], check=True)
+    r = subprocess.run(['rsync', '-a', '--delete', *[f'--exclude={e}' for e in ex], f'{ROOT}/', f'{d}/'])
+    if r.returncode not in (0, 24): raise SystemExit(f'rsync failed: {r.returncode}')      # 24: a scratch file vanished meanwhile, harmless
     if not (d / 'node_modules').exists(): (d / 'node_modules').symlink_to(ROOT / 'node_modules')
     subprocess.run(['bash', 'tools/video/select.sh', vid], cwd=d, check=True, stdout=subprocess.DEVNULL)
     k = 1
