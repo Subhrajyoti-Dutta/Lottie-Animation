@@ -701,7 +701,7 @@ def sky_flows():
         return v[-1][1]
     off = tim = 0; last = None; ENDS.clear()
     for sc in sk.S:
-        airs = [e for e in sc['els'] if e and e['t'] in ('x009_air2', 'x009_desert')]; sec = sk.secs(sc['id'])
+        airs = [e for e in sc['els'] if e and e['t'] in ('x009_air2', 'x009_desert', 'x009_road')]; sec = sk.secs(sc['id'])
         for e in airs:
             if last is not None and e['ident'] == last['ident'] and not sk.WIN[sc['id']]['first'] and not e.get('at'):
                 e['o0'], e['t0'] = round(off), round(tim, 2)

@@ -365,7 +365,7 @@ scene('S35', [
 a = A('S36')
 B1, B2, B3, B4 = a('A blast', -0.1), a('Then a break', -0.1), a('Then another', -0.1), a('And then, maybe', -0.1)
 scene('S36', [
-    place('erupt', day=[[0, 0.7], [B2, 0.7], [a('or months'), 0.95], [B3, 0.7], [B4, 0.7], [1, 1]], k=[[0, 0], [B1, 0.05], [a('A blast', 0.7), 1], [B2 + 0.03, 1], [a('of weeks', 0.6), 0.03], [B3, 0.03], [a('another blast', 0.6), 1], [B4, 1], [a('a break of many', 0.6), 0], [1, 0]], sfx=[[B1, 'big', 5], [B3, 'big', 5]]),
+    place('erupt', cx=700, day=[[0, 0.7], [B2, 0.7], [a('or months'), 0.95], [B3, 0.7], [B4, 0.7], [1, 1]], k=[[0, 0], [B1, 0.05], [a('A blast', 0.7), 1], [B2 + 0.03, 1], [a('of weeks', 0.6), 0.03], [B3, 0.03], [a('another blast', 0.6), 1], [B4, 1], [a('a break of many', 0.6), 0], [1, 0]], sfx=[[B1, 'big', 5], [B3, 'big', 5]]),
     head('A Blast!', B1, 'paper', 100, until=B2 - 0.005), head('Then Weeks or Months of Quiet', B2, 'paper', 80, until=B3 - 0.005), head('Another Blast!', B3, 'paper', 100, until=B4 - 0.005), head('Then Maybe Many Quiet Years', B4, 'paper', 80),
 ], **OUT)
 a = A('S37')
@@ -625,5 +625,9 @@ end_sky()
 # ---------------------------------------------------------------- write
 settle(('S19', 'lava'), ('S20', 'waves'))
 finish_places()
+for prev, cur in zip(sk.S, sk.S[1:]):                    # the clouds under an opening circle go on from where they were
+    o, q = cur['els'][0], next((e for e in reversed(prev['els']) if e and e['t'] == 'x009_air2'), None)
+    if q: q['sec'] = round(sk.secs(prev['id']), 2)
+    if q and o['t'] == 'x009_air2' and o.get('until'): o.update(o0=round(q.get('v', 300) * sk.secs(prev['id']) * q.get('m', 1)), t0=round(sk.secs(prev['id']), 2))
 fit_captions()
 finish_checked(expect=[f'S{i:02d}' for i in range(1, 70)])
