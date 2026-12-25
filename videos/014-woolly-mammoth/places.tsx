@@ -91,7 +91,7 @@ reg('x014_salon', (el, p, t, lt) => {
 // ------------------------------------------------------------------ the mammoths' world. warm 0..1: snow melts to green; forest 0..1: trees close in and the grass shrinks;
 // swamp 0..1: water; herd 0..1: a herd walks across far away; tracks 0..1: footprints; items: snowfall
 reg('x014_steppe', (el, p, t, lt) => {
-  const h = has(el, ['snowfall']), w = K1(el.warm, p), f = K1(el.forest, p), sw = K1(el.swamp, p), hd = K1(el.herd, p), tr = K1(el.tracks, p), g = (a: string, b: string) => mix(a, b, w);
+  const h = has(el, ['snowfall']), w = K1(el.warm, p), f = K1(el.forest, p), sw = K1(el.swamp, p), hd = N(el.herd, p, 0), tr = K1(el.tracks, p), g = (a: string, b: string) => mix(a, b, w);
   return P(el, lt, <g><Grad id="st14" c={[g('#3B74BC', '#2C86CC'), g('#A9CFEA', '#A8DCEE'), g('#F3E6DC', '#F4F2D8')]} h={920} /><Sun x={1700} y={210} t={t} r={50 + 10 * w} /><Clouds t={t} y={230} o={0.7} />
     <path d="M-120,650 L140,470 L330,590 L560,430 L820,620 L1080,500 L1330,630 L1560,480 L1800,610 L2040,520 V800 H-120Z" fill={g('#9DBADD', '#8FBCC6')} />{([[140, 470], [560, 430], [1080, 500], [1560, 480]] as const).map(([x, y], i) => <path key={i} d={`M${x},${y} l-66,${46} l34,-8 l26,20 l24,-22 l40,10Z`} fill="#FFFFFF" opacity={1 - 0.8 * w} />)}
     <path d="M-120,680 Q400,620 960,668 T2040,650 V1210 H-120Z" fill={g('#D2E0EE', '#B9CE84')} />

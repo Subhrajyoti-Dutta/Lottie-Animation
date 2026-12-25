@@ -175,7 +175,7 @@ scene('S10', [
 a = A('S11')
 SN = a('Snow', -0.08)
 scene('S11', [
-    place('steppe', 'snowfall', herd=ramp(0, 1, 0.15, 0.5)),
+    place('steppe', 'snowfall', herd=ramp(0, 1, 0, 0.45)),
     ch('tess', 760, G, 430, [[0, 'proud'], [SN, 'excited']], pose=[[0, 'hips'], [SN, 'armsUp']], entrance='none', motion=[[0, 'idle'], [SN, 'bounce']], **MAM(1)),
     head('Built for One Thing...', a('built for', -0.2), 'paper', 96, until=SN - 0.005), head('Snow!', SN, size=150),
 ], **OUT)
@@ -191,7 +191,7 @@ scene('S12', [
 a = A('S13')
 WA, FO = a('The world got warmer', -0.1), a('Forests grew', -0.1)
 scene('S13', [
-    place('steppe', warm=ramp(a('ended'), a('got warmer', 0.8)), forest=ramp(FO, min(1, a('smaller and smaller', 0.4))), herd=0, tracks=ramp(0.02, a('ended', 0.4), 1, 0), sfx=[[WA, 'glide_up', 3], [FO, 'stretch', 4]]),
+    place('steppe', warm=ramp(a('ended'), a('got warmer', 0.8)), forest=ramp(FO, min(1, a('smaller and smaller', 0.4))), herd=ramp(0, a('got warmer', 1), 0.86, 1.4), tracks=ramp(0.02, a('ended', 0.4), 1, 0), sfx=[[WA, 'glide_up', 3], [FO, 'stretch', 4]]),
     ch('tess', 760, G, 400, [[0, 'neutral'], [WA, 'tired'], [FO, 'worried'], [a('smaller and smaller'), 'sad']], pose=[[0, None], [WA, 'hug'], [FO, 'shrug'], [a('smaller and smaller'), 'hug']], at=a(0.15), **MAM(1)),
     head('Then It Got Warmer', a('Then the Ice Age', 0.1), 'paper', 92, until=FO - 0.005), head('More Forest, Less Grass', FO, size=88),
 ], **OUT)
@@ -623,5 +623,14 @@ end_sky()
 
 # ---------------------------------------------------------------- write
 finish_places()
+merge_captions([
+    ('S09', 'The Coat', 'Thick, Long', 'The Coat: Thick and Shaggy!'),
+    ('S10', 'Even Its', 'It Worked', 'Special Blood, Fine in the Cold!'),
+    ('S17', 'We Only Just', 'But We Have', 'Just Missed Them, but We Have Frozen Ones!'),
+    ('S41', 'Who Carries', 'An Elephant', 'Who Carries It? An Elephant Mum?'),
+    ('S48', "That's Not", 'A Grey Wolf', 'A Grey Wolf With a Few Changes'),
+    ('S55', "You'd Need", '1 Baby', '1 Baby Is Not a Herd!'),
+    ('S62', 'No.', 'Its Book', 'No. Its Book Is Torn'),
+])
 fit_captions()
 finish_checked(expect=[f'S{i:02d}' for i in range(1, 68)])

@@ -203,7 +203,7 @@ scene('S11', [
 a = A('S12')
 BF, GU = a('So before', -0.1), a("They're like", -0.1)
 scene('S12', [
-    place('gate', germs=ramp(a('open door', -0.8), a('So before', 1.2)), stop=1, open=[[0, 0], [a('open door', -0.4), 0], [a('open door', 0.4), 1], [GU, 1], [a('a guard', 0.4), 0]], back=ramp(GU, min(1, a('at the door', 0.6)), 0, 3.4), sfx=[[a('open door'), 'move', 4], [GU, 'impact', 4]]),
+    place('gate', germs=ramp(a('open door', -0.8), a('So before', 1.2)), stop=1, open=[[0, 0], [a('open door', -0.4), 0], [a('open door', 0.4), 1], [GU, 1], [a('a guard', 0.4), 0]], back=ramp(GU, min(1, a('at the door', 0.6)), 0, 4.8), sfx=[[a('open door'), 'move', 4], [GU, 'impact', 4]]),
     X('pill', [[BF, 760], [GU, 960]], [[BF, 330], [a('antibiotics'), 440], [GU, 560]], s=70, color='cobalt', at=BF, until=GU + 0.02),
     ch('ollie', 960, G, 330, [[GU, 'proud'], [min(1, a('at the door')), 'happy']], pose=[[GU, 'hips'], [a('at the door', -0.2), 'pointL']], at=GU, entrance='peek', **GUARD),
     head('Every Cut Is an Open Door', a('every cut', -0.1), 'paper', 64, x=700, y=215, until=GU - 0.005), head('Antibiotics: the Guard', GU, size=72, x=700, y=215),

@@ -3408,6 +3408,7 @@
       0
      ]
     ],
+    "sx": 1480,
     "backdrop": true
    },
    {
@@ -3597,6 +3598,7 @@
      "village"
     ],
     "veil": 0,
+    "sx": 1480,
     "until": 0.2627,
     "backdrop": true
    },

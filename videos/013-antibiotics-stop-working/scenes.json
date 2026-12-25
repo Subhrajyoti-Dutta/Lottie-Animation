@@ -2796,7 +2796,7 @@
      ],
      [
       0.9295,
-      3.4
+      4.8
      ]
     ],
     "sfx": [
@@ -3443,6 +3443,7 @@
     "items": [
      "monitor"
     ],
+    "dx": 1650,
     "was": [
      "doors"
     ],
@@ -3674,6 +3675,7 @@
     "items": [
      "monitor"
     ],
+    "dx": 1650,
     "until": 0.2289,
     "backdrop": true
    },
@@ -10478,6 +10480,7 @@
     "ident": "place-theatre",
     "enter": "iris",
     "items": [],
+    "mx": 1660,
     "was": [
      "monitor"
     ],
@@ -10687,6 +10690,7 @@
     "ident": "place-theatre",
     "enter": "iris",
     "items": [],
+    "mx": 1660,
     "backdrop": true
    },
    {
@@ -10833,6 +10837,7 @@
     "ident": "place-theatre",
     "enter": "iris",
     "items": [],
+    "mx": 1660,
     "backdrop": true
    },
    {
@@ -11009,6 +11014,7 @@
     "ident": "place-theatre",
     "enter": "iris",
     "items": [],
+    "mx": 1660,
     "until": 0.2028,
     "backdrop": true
    },
@@ -14179,6 +14185,7 @@
      "window",
      "shelf"
     ],
+    "bx": 1200,
     "was": [
      "board"
     ],
@@ -14443,6 +14450,7 @@
      "window",
      "shelf"
     ],
+    "bx": 1200,
     "until": 0.1939,
     "backdrop": true
    },

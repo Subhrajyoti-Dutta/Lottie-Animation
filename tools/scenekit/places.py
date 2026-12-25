@@ -5,6 +5,7 @@ shared/engine/placekit.tsx). finish_places() makes a new place open like an iris
 the cast member who carries over, and blends the furniture when the same place carries over with other items.
 Call it after the scenes are written, before fit_captions() and finish_checked().
 """
+import re
 import scenekit as SK
 
 
@@ -61,6 +62,9 @@ def finish_places():
         po, pn = _last_place(prev), _place(cur)
         if not po or not pn: continue
         if po['ident'] == pn['ident']:
+            for k in po:                             # where things stand in the place stays the same unless the scene says otherwise
+                if k not in pn and re.fullmatch(r'[a-z][xy]', k) and isinstance(_last(po[k]), (int, float)): pn[k] = _last(po[k]); print(f"kept {prev['id']} -> {cur['id']}: {pn['t']} {k} {pn[k]}")
+                elif k not in pn and isinstance(po[k], (int, float)) and not isinstance(po[k], bool) and po[k] and k not in ('at', 'until', 'sec', 'swap', 'dup'): print(f"left out {prev['id']} -> {cur['id']}: {pn['t']} {k} {po[k]}")
             if po.get('items') != pn.get('items'):
                 pn['was'] = po.get('items', '*'); pn['swap'] = [[0, 0], [round(0.9 / SK.secs(cur['id']), 4), 1]]
             continue

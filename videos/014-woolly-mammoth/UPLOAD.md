@@ -1,49 +1,43 @@
-# Upload kit: video 014 (woolly mammoth)
+# 014 Upload kit: Could we bring back the woolly mammoth?
 
-> **Disclaimer:** the user was away, so Claude made these editorial choices
-> (title pick, description wording, tags, thumbnails). Change anything on review.
+Status: script, voice and scenes of the simpler version (December 2026). The chapter times are written by
+`tools/qa/upload_chapters.py 014` from the recorded narration.
 
-## Files
+## Title options (pick: 1)
 
-- Video: `out/014/vK/` (the newest `v*` folder the queue's `final` job writes; 1080p60 MP4)
-- Captions: the `.srt` in the same folder (upload as English captions; subtitles are not burned in)
-- Thumbnails: `VNNN-thumbK` stills from `thumbs.json` (the queue's `thumbs` job), 1280x720
-- Chapter list: `python3 videos/014-woolly-mammoth/chapters.py` (re-run on the release timing; the list below is from the draft narration and may shift by a second or two)
+1. **Could We Really Bring Back the Woolly Mammoth?** (pick: the exact question of the video, honest and searchable)
+2. They Made Woolly Mice. Is the Mammoth Next?
+3. An Elephant in a Mammoth Costume
+4. Why the Mammoth Can't Come Back (But Something Else Might)
+5. This Goat Died Out Twice
 
-## Title options
+## Thumbnails
 
-1. **Scientists Are Bringing Back the Woolly Mammoth. Sort Of.** (pick: honest, curious, matches the answer the video gives)
-2. Why the Woolly Mammoth Can't Come Back (But Something Else Might)
-3. They Made Woolly Mice. Is the Mammoth Next?
-4. Could We Really Bring Back the Woolly Mammoth?
-5. The Mammoth Comeback, Explained Honestly
+`thumbs.json` has three (1280x720):
+1. The hairy elephant in the snow, "Is It Back?" (pick)
+2. The woolly mouse costume, "Woolly Mice Are Real"
+3. The mountain goat, "It Died Out Twice"
 
-## Thumbnails (thumbs.json)
-
-1. "Not a Mammoth?" over Tess halfway along the elephant-to-mammoth slider (S51). Pick.
-2. "Woolly Mice Are Real" over the three golden-haired mice on the lab bench (S42).
-3. "Back by the 2030s?" over the calendar that flipped from 2028 (S05).
-
-## Description
+## Description (paste)
 
 ```
-In a lab in Texas there are mice with long, golden, woolly hair. A company worth more than ten billion dollars says the next step is a woolly mammoth. So could we really bring one back?
-
-The honest answer is stranger than yes and more interesting than no. We look at why cloning a mammoth has never worked, what scientists are actually doing instead (rewriting an elephant), the woolly mice and the disputed "dire wolves", why the deadline moved to the early 2030s, the case for it, the case against it, and a clear scorecard of what is fact, estimate, unknown and speculation.
+In a lab in Texas there are mice with long, golden, woolly hair. The people who made them want to bring back the woolly mammoth. So, could we? A clone won't work, because mammoth DNA is a book torn into confetti. But there is a trick, and it starts with a living elephant. Meet the goat that died out twice, the wolves everybody argued about, and the real reasons for and against a hairy elephant.
 
 Chapters
-0:00 Intro
-1:00 Meet the Mammoth
-3:21 Why We Can't Just Clone One
-6:16 The Trick: Rewrite an Elephant
-9:07 Woolly Mice and "Dire Wolves"
-11:51 The Deadline That Moved
-13:24 Why Bring It Back?
-15:34 The Case Against
-16:57 So, Could We?
-18:30 Outro
+0:00 The Woolly Mouse
+0:34 Meet the Mammoth
+1:19 The Last Island
+2:07 Why Not Clone It?
+2:56 A Book in Tiny Pieces
+3:41 The Goat That Died Out Twice
+4:22 The Trick
+5:05 The Longest Wait
+5:44 The Wolf Fight
+6:32 Why Do It at All?
+7:21 The Trouble
+7:58 So, Could We?
 
-Estimates in this video are labelled on screen. The December 2026 dire wolf report is disputed by Colossal; we show both sides.
+Estimates are labelled as estimates in the video. The December 2026 dire wolf report is disputed by the company; its plans and dates change often. Real people are played by our cartoon cast with name tags.
 
 Sources
 - Natural History Museum, London: Were all mammoths woolly? https://nhm.ac.uk/discover/were-all-mammoths-woolly.html
@@ -65,24 +59,32 @@ Sources
 - Beer et al. 2020, Scientific Reports (grazers and permafrost model)
 - Our World in Data: Elephant populations (IUCN): https://ourworldindata.org/elephant-populations
 - Guinness World Records: longest gestation (mammal)
-Full list with notes: sources.md in the project.
 
-Animation, music and sound effects are original. Voice: Microsoft Edge TTS (en-US-BrianNeural).
+Images: all drawn for this channel (no photos).
+Sound and music: original, made for this channel.
+
+Which animal would you bring back? Tell us in the comments.
 ```
 
 ## Tags
 
-woolly mammoth, de-extinction, bring back the mammoth, Colossal Biosciences, woolly mice, dire wolf, mammoth DNA, cloning, CRISPR, gene editing, Asian elephant, permafrost, Pleistocene Park, Wrangel Island, extinct animals, science explained, pop science, Edge of Why
+woolly mammoth, bring back the mammoth, de-extinction, woolly mice, dire wolf, mammoth dna, cloning, gene editing,
+pyrenean ibex, asian elephant, permafrost, pleistocene park, wrangel island, extinct animals, what if, science
+explained, pop science, animated science
+
+## Captions
+
+Upload the `.srt` that the `final` job copies next to the video (never burned in). Language: English.
 
 ## YouTube settings checklist
 
-- [ ] Title (pick above) and description pasted; chapter times checked against the final video
-- [ ] Thumbnail uploaded (thumb 1)
-- [ ] Captions: upload the `.srt` as English; check a few lines for name spelling (Zimov, Khaleesi, Pyrenean)
-- [ ] Category: Science & Technology; language English; caption certification: none needed
-- [ ] Audience: not made for kids (general science audience)
-- [ ] Altered or synthetic content: decide by YouTube's current rule (it is aimed at realistic-looking content; this video is clearly animated, but the narrator is a synthetic voice). If unsure, tick it
-- [ ] Paid promotion: no
-- [ ] End screen: next video (015, the radio message to aliens) and subscribe, over the last 12 s (S77)
-- [ ] Playlist: Big Questions
-- [ ] Before publishing: re-check the live facts listed in `sources.md` ("To improve before publishing"), especially the dire wolf dispute and Colossal's dates
+- Visibility: Private first, check playback and captions, then Public or Scheduled.
+- Audience: Not made for kids (general audience science).
+- Category: Education. Language: English. Caption certification: none needed.
+- Altered or synthetic content: No. The cartoon is clearly not real, and the voice is a stock text-to-speech voice that does not imitate a real person. (Claude's choice; check YouTube's current wording before you tick it.)
+- Chapters: the timestamps in the description (first one must be 0:00).
+- End screen: two video slots on the right (YouTube picks them), subscribe on the left.
+- Cards: none.
+- Comments: on, held for review: off.
+- Paid promotion: none.
+- Before publishing: check the live facts listed at the end of `sources.md` (the date of the plan, the dire wolf dispute).

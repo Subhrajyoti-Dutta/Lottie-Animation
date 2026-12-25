@@ -2174,23 +2174,13 @@
    },
    {
     "t": "text",
-    "s": "The Coat!",
+    "s": "The Coat: Thick and Shaggy!",
     "x": 980,
     "y": 120,
-    "size": 110,
+    "size": 62,
     "color": "lemon",
-    "at": 0.1178,
-    "until": 0.3231
-   },
-   {
-    "t": "text",
-    "s": "Thick, Long and Shaggy",
-    "x": 980,
-    "y": 120,
-    "size": 84,
-    "color": "paper",
-    "at": 0.3389,
-    "until": 0.6638
+    "at": 0.1641,
+    "until": 0.596
    },
    {
     "t": "text",
@@ -2199,7 +2189,7 @@
     "y": 120,
     "size": 88,
     "color": "lemon",
-    "at": 0.6795
+    "at": 0.601
    }
   ],
   "floor": false
@@ -2409,23 +2399,13 @@
    },
    {
     "t": "text",
-    "s": "Even Its Blood Was Special!",
+    "s": "Special Blood, Fine in the Cold!",
     "x": 980,
     "y": 120,
-    "size": 68,
+    "size": 53,
     "color": "lemon",
-    "at": 0.1148,
-    "until": 0.3599
-   },
-   {
-    "t": "text",
-    "s": "It Worked in the Cold",
-    "x": 980,
-    "y": 120,
-    "size": 88,
-    "color": "paper",
-    "at": 0.3752,
-    "until": 0.6585
+    "at": 0.1301,
+    "until": 0.5923
    },
    {
     "t": "text",
@@ -2434,7 +2414,7 @@
     "y": 120,
     "size": 66,
     "color": "lemon",
-    "at": 0.6738
+    "at": 0.5973
    },
    {
     "t": "cap",
@@ -2461,11 +2441,11 @@
     "herd": [
      [
       0,
-      0.15
+      0
      ],
      [
       1,
-      0.5
+      0.45
      ]
     ],
     "items": [
@@ -2721,7 +2701,16 @@
       1
      ]
     ],
-    "herd": 0,
+    "herd": [
+     [
+      0,
+      0.86
+     ],
+     [
+      0.5645,
+      1.4
+     ]
+    ],
     "tracks": [
      [
       0.02,
@@ -3510,23 +3499,13 @@
    },
    {
     "t": "text",
-    "s": "We Only Just Missed Them!",
+    "s": "Just Missed Them, but We Have Frozen Ones!",
     "x": 980,
     "y": 120,
-    "size": 73,
+    "size": 40,
     "color": "paper",
     "at": 0.1056,
-    "until": 0.3419
-   },
-   {
-    "t": "text",
-    "s": "But We Have Frozen Ones!",
-    "x": 980,
-    "y": 120,
-    "size": 77,
-    "color": "lemon",
-    "at": 0.3545,
-    "until": 0.6385
+    "until": 0.5772
    },
    {
     "t": "text",
@@ -3535,7 +3514,7 @@
     "y": 120,
     "size": 88,
     "color": "paper",
-    "at": 0.6526
+    "at": 0.5822
    }
   ],
   "floor": false
@@ -8001,23 +7980,13 @@
    },
    {
     "t": "text",
-    "s": "Who Carries the Baby?",
+    "s": "Who Carries It? An Elephant Mum?",
     "x": 980,
     "y": 120,
-    "size": 88,
+    "size": 53,
     "color": "paper",
-    "at": 0.0953,
-    "until": 0.2814
-   },
-   {
-    "t": "text",
-    "s": "An Elephant Mum?",
-    "x": 980,
-    "y": 120,
-    "size": 100,
-    "color": "lemon",
-    "at": 0.2941,
-    "until": 0.5013
+    "at": 0.1251,
+    "until": 0.4506
    },
    {
     "t": "text",
@@ -8026,8 +7995,8 @@
     "y": 120,
     "size": 110,
     "color": "lemon",
-    "at": 0.514,
-    "until": 0.7038
+    "at": 0.4633,
+    "until": 0.6867
    },
    {
     "t": "text",
@@ -8036,7 +8005,7 @@
     "y": 120,
     "size": 63,
     "color": "paper",
-    "at": 0.7166
+    "at": 0.6994
    }
   ],
   "floor": false
@@ -9521,26 +9490,16 @@
     "size": 130,
     "color": "flamingo",
     "at": 0.2133,
-    "until": 0.4108
-   },
-   {
-    "t": "text",
-    "s": "That's Not a Dire Wolf",
-    "x": 980,
-    "y": 120,
-    "size": 84,
-    "color": "paper",
-    "at": 0.4243,
-    "until": 0.6973
+    "until": 0.4669
    },
    {
     "t": "text",
     "s": "A Grey Wolf With a Few Changes",
     "x": 980,
     "y": 120,
-    "size": 61,
-    "color": "lemon",
-    "at": 0.7108
+    "size": 56,
+    "color": "paper",
+    "at": 0.4804
    }
   ],
   "floor": false
@@ -10766,22 +10725,12 @@
    },
    {
     "t": "text",
-    "s": "You'd Need Huge Herds",
-    "x": 980,
-    "y": 120,
-    "size": 88,
-    "color": "paper",
-    "at": 0.1531,
-    "until": 0.5073
-   },
-   {
-    "t": "text",
     "s": "1 Baby Is Not a Herd!",
     "x": 980,
     "y": 120,
-    "size": 88,
-    "color": "lemon",
-    "at": 0.5277
+    "size": 80,
+    "color": "paper",
+    "at": 0.3196
    }
   ],
   "floor": false
@@ -11919,26 +11868,16 @@
     "size": 77,
     "color": "paper",
     "at": 0.0,
-    "until": 0.4301
+    "until": 0.4177
    },
    {
     "t": "text",
-    "s": "No.",
+    "s": "No. Its Book Is Torn",
     "x": 980,
     "y": 120,
-    "size": 150,
+    "size": 84,
     "color": "flamingo",
-    "at": 0.3855,
-    "until": 0.4281
-   },
-   {
-    "t": "text",
-    "s": "Its Book Is Torn",
-    "x": 980,
-    "y": 120,
-    "size": 100,
-    "color": "paper",
-    "at": 0.4474
+    "at": 0.4351
    }
   ],
   "floor": false

@@ -852,6 +852,7 @@
      "window",
      "lamp"
     ],
+    "sx": 330,
     "was": [
      "sofa",
      "window",
@@ -1104,6 +1105,7 @@
      "window",
      "lamp"
     ],
+    "sx": 330,
     "backdrop": true
    },
    {
@@ -10946,6 +10948,7 @@
      "window",
      "lamp"
     ],
+    "sx": 330,
     "was": [
      "sofa",
      "window",
@@ -11122,6 +11125,7 @@
     "items": [
      "window"
     ],
+    "sx": 330,
     "was": [
      "window",
      "lamp"
@@ -11342,6 +11346,7 @@
     "items": [
      "window"
     ],
+    "sx": 330,
     "until": 0.2014,
     "backdrop": true
    },
@@ -14913,6 +14918,7 @@
      "window",
      "lamp"
     ],
+    "tx": 1240,
     "was": [
      "window",
      "tv"
@@ -15143,6 +15149,7 @@
      "window",
      "lamp"
     ],
+    "tx": 1240,
     "until": 0.2176,
     "backdrop": true
    },
@@ -17043,6 +17050,7 @@
      "window",
      "lamp"
     ],
+    "sx": 330,
     "was": [
      "window",
      "lamp",
@@ -17370,6 +17378,7 @@
      "window",
      "lamp"
     ],
+    "sx": 330,
     "until": 0.0852,
     "backdrop": true
    },

@@ -3438,6 +3438,7 @@
     "enter": "iris",
     "ident": "place-lab",
     "items": [],
+    "hx": 960,
     "was": [
      "window",
      "bench"
@@ -3682,6 +3683,7 @@
     "items": [
      "window"
     ],
+    "hx": 960,
     "was": [],
     "swap": [
      [
@@ -4018,6 +4020,7 @@
     "items": [
      "window"
     ],
+    "hx": 960,
     "until": 0.2135,
     "backdrop": true
    },
@@ -4682,6 +4685,7 @@
     "ident": "place-lab",
     "until": 0.78,
     "items": [],
+    "hx": 640,
     "was": [
      "bench"
     ],
