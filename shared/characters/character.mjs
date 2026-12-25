@@ -283,6 +283,9 @@ export const EXPRESSIONS = {
   tired: { lid: [1.05, 1.05], low: 0.1, ang: -6, gaze: [0, 3], brow: [[0, -10], [0, -10]], mouth: 'smallSmile', pose: 'droop' },
   asleep: { lid: [2.4, 2.4], ang: 0, gaze: [0, 0], brow: [[0, 0], [0, 0]], mouth: 'smallSmile', pose: 'relaxed' },
   excited: { lid: [0, 0], low: 0.12, ang: 0, eye: 1.08, pupil: 1.15, sparkle: true, brow: [[9, -6], [9, -6]], mouth: 'open', pose: 'armsUp' },
+  scared: { lid: [0, 0], ang: -10, eye: 1.12, pupil: 0.7, brow: [[10, -22], [10, -22]], mouth: 'wavy', pose: 'hug' },
+  proud: { lid: [0.2, 0.2], low: 0.3, ang: 0, gaze: [0, -4], brow: [[3, -4], [3, -4]], mouth: 'smile', pose: 'relaxed' },
+  love: { lid: [0, 0], low: 0.3, ang: 0, pupil: 1.3, sparkle: true, brow: [[8, -8], [8, -8]], mouth: 'smile', pose: 'relaxed' },
 };
 
 const CUTE = { smallSmile: 'cuteClosed', smile: 'cuteOpen', open: 'cuteBig' };
