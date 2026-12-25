@@ -36,12 +36,23 @@ def finish_places():
         cur['els'].insert(0, old)
 
 
-def finish_sky(tints, default='blue'):
+def finish_sky(tints, default='blue', own=()):
     """Deep space (shared/engine/skies.tsx) behind every scene, coloured per chapter: tints = {1: 'violet', ...}, chapters
-    counted from 1. The moon landscape rises wherever the scene has a floor. Scenes keep their own places on top."""
+    counted from 1. The moon landscape rises wherever the scene has a floor. Scenes keep their own places on top.
+    scene(..., ground=True) shows the moon ground although the scene brings its own floor for a part of the time.
+    own: idents of the video's full-frame places; when one follows another, the old one stays underneath until the new
+    one has arrived, so the sky does not flash up in between."""
+    first = {s['id'] for s in SK.S if SK.WIN[s['id']]['first']}
+    for prev, cur in zip(SK.S, SK.S[1:]):
+        if cur['id'] in first: continue
+        po = next((e for e in prev['els'] if e.get('ident') in own and 'until' not in e), None)
+        pn = next((e for e in cur['els'] if e.get('ident') in own and SK.at_of(e) <= 0.01), None)
+        if not po or not pn or po['ident'] == pn['ident']: continue
+        f = 1 / SK.secs(cur['id']); old = {k: _last(v) for k, v in po.items() if k != 'at'}
+        old['until'] = round(1.6 * f, 4); pn['at'] = round(0.1 * f, 4); cur['els'].insert(0, old)
     for sc in SK.S:
         no = int(SK.WIN[sc['id']]['chapter']) + 1
-        gr = 0 if sc.get('floor') is False else 1
+        gr = 1 if sc.pop('ground', None) else 0 if sc.get('floor') is False else 1
         i = SK.S.index(sc); old = SK.S[i - 1]['els'][0]['gr'] if i else gr
         old = old[-1][1] if isinstance(old, list) else old
         if old != gr and not SK.WIN[sc['id']]['first']: gr = [[0, old], [round(min(0.4, 1.2 / SK.secs(sc['id'])), 4), gr]]

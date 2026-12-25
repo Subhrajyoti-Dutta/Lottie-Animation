@@ -9,6 +9,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'tools', 
 from scenekit import *
 import scenekit as sk
 from channel import end_screen, finish_checked
+from captions import fit_captions
+from places import finish_sky
 init(__file__)
 sk.KEEP.update({w: w for w in ('SETI', '6EQUJ5')})
 
@@ -104,7 +106,7 @@ scene('S03', [
     tx('This Really Happened!', 880, 150, 68, 'paper', at=a(0.2), until=a('heard something', -0.2)),
     tx('30 Times Louder Than the Hiss', 880, 150, 64, 'lemon', at=a('thirty times', -0.4), until=a('It lasted', -0.1)),
     tx('A Little Over a Minute', 880, 150, 64, 'paper', at=a('It lasted'), until=a('And then', -0.1)),
-    tx('Gone. Never Heard Again.', 880, 150, 64, 'red', at=a('it was gone', -0.2)),
+    tx('Gone. Never Heard Again.', 880, 150, 64, 'flamingo', at=a('it was gone', -0.2)),
     X('meter', 1690, 480, h=560, w=110, level=[[a('heard something'), 0], [a('thirty times', 0.3), 30], [a('it was gone', -0.2), 30], [a('it was gone', 0.8), 0]],
       at=a('A radio telescope'), sfx=[[a('thirty times'), 'rise', 2], [a('it was gone'), 'glide_down', 3]]),
     ch('kiki', 200, G, 240, [[0, 'happy'], [a('thirty times'), 'amazed'], [a('it was gone'), 'confused'], [a('Nobody'), 'sad']], at=a('heard something', -0.5)),
@@ -334,7 +336,7 @@ scene('S25', [
     dict(t='chips', x=960, y=200, vertical=True, gap=112, size=52, items=[s for _, s in IT], on=[k for i, (p, _) in enumerate(IT) for k in ([a(p, -0.1), i], [a(p, 0.3), i + 1])], colors=['aqua'] * 5, at=a('So put'), sfx=[[a(IT[i][0]), 'tick', 3] for i in (0, 2, 4)]),
     ch('stella', 1560, G, 310, [[0, 'happy'], [a('already celebrating'), 'excited']], pose=[[0, None], [a('already celebrating', -0.3), 'armsUp']], motion=[[0, 'idle'], [a('already celebrating'), 'bounce']], wear=hb(), at=a('Strong', -0.4)),
     ch('tess', 340, G, 300, [[0, 'neutral'], [a('one finger'), 'thinking'], [a('there was'), 'worried']], pose=[[0, None], [a('one finger'), 'point']]),
-    tx('One Problem...', 960, 820, 72, 'red', at=a('there was a problem', -0.3), sfx=[[a('there was a problem', -0.2), 'impact', 3]]),
+    tx('One Problem...', 960, 820, 72, 'flamingo', at=a('there was a problem', -0.3), sfx=[[a('there was a problem', -0.2), 'impact', 3]]),
 ])
 
 # ================================================================ 5. The Signal That Switched Off
@@ -353,7 +355,7 @@ scene('S27', [
     X('sky', 960, 470, src=[[0, -420], [a(0.0), -420], [a('in one ear', 0.6), 0], [a('And then', 0.8), 230]], srcO=[[0, 0], [a(0.4), 0], [a('The Wow', 0.6), 1], [a('And then', -0.2), 1], [a('And then', 0.6), 0]], on1=[[a('showed up in one', -0.2), 0], [a('in one ear', 0.2), 1], [a('And then', 0.2), 1], [a('And then', 1.0), 0]], on2=0,
       sfx=[[a('in one ear'), 'reveal', 2], [a('And then'), 'glide_down', 3]], **W2),
     tx('Heard in One...', 650, 160, 56, 'lemon', at=a('in one ear')), tx('...But Not the Other', 1310, 160, 56, 'paper', at=a('never showed up')),
-    tx('Switched Off?', 960, 800, 84, 'red', at=a('switched off', -0.2), sfx=[[a('switched off'), 'impact', 3]]),
+    tx('Switched Off?', 960, 800, 84, 'flamingo', at=a('switched off', -0.2), sfx=[[a('switched off'), 'impact', 3]]),
     ch('kiki', 1700, G, 240, [[0, 'excited'], [a('never showed up'), 'confused'], [a('switched off'), 'shocked']]),
 ])
 a = A('S28')
@@ -370,7 +372,7 @@ scene('S28', [
 a = A('S29')
 scene('S29', [
     X('starchart', 880, 400, boxes=1, **CHART5),
-    tx('A Nightmare for Science!', 960, 120, 68, 'red', at=a('nightmare', -0.2), until=a('So people went', -0.1)),
+    tx('A Nightmare for Science!', 960, 120, 68, 'flamingo', at=a('nightmare', -0.2), until=a('So people went', -0.1)),
     tx("Can't Hear It Again? Can't Test It.", 960, 810, 54, 'paper', at=a("If you can't"), until=a('So people went', -0.1)),
     tx('So People Went Looking', 960, 120, 68, 'lemon', at=a('So people went')),
     ch('kiki', 1700, G, 240, [[0, 'amazed'], [a('nightmare'), 'scared'], [a('So people went'), 'excited']]),
@@ -411,7 +413,7 @@ scene('S33', [
     tx('Tasmania, Australia', 520, 150, 64, 'lemon', at=a('Tasmania', -0.2)),
     X('sky', 1300, 380, w=680, h=380, drift=-25, cid=3, at=a('that patch of sky', -0.2)),
     dict(t='clock', x=1160, y=720, r=90, rate=3.0, at=a('for hours', -0.4)),
-    tx('It Never Came Back', 1300, 120, 60, 'red', at=a('never came back', -0.2)),
+    tx('It Never Came Back', 1300, 120, 60, 'flamingo', at=a('never came back', -0.2)),
     ch('reggie', 880, G, 260, [[0, 'happy'], [a('stays up'), 'excited'], [a('for hours'), 'neutral'], [a('never came back'), 'sad']], at=a(0.0)),
     ch('ollie', 1470, G, 240, [[0, 'happy'], [a('for hours'), 'tired'], [a('never came back'), 'sad']], at=a('Simon', -0.4)), name_tag('Simon Ellingsen', 1470, 1010, at=a('Simon')),
 ])
@@ -430,7 +432,7 @@ scene('S35', [
     tx('A Star Like Our Sun', 960, 110, 66, 'lemon', at=a('stars like our Sun', -0.2), until=a('No aliens', -0.2)),
     ch('kiki', 1540, G, 260, [[0, 'happy'], [a('looked for'), 'thinking'], [a('one good candidate'), 'excited'], [a('No aliens'), 'sad']], at=a('In 2020')), name_tag('Alberto Caballero', 1440, 1010, at=a('Alberto Caballero')),
     X('dish', 230, 940, s=135, tilt=30, glow=[[a('two big'), 0], [a('listened'), 1], [a('No aliens'), 0]], at=a('two big', -0.2)), X('dish', 480, 940, s=135, tilt=24, glow=[[a('two big'), 0], [a('listened'), 1], [a('No aliens'), 0]], at=a('two big', 0.1)),
-    tx('No Aliens There, Either', 960, 110, 66, 'red', at=a('No aliens')),
+    tx('No Aliens There, Either', 960, 110, 66, 'flamingo', at=a('No aliens')),
 ])
 a = A('S36')
 scene('S36', [
@@ -440,7 +442,7 @@ scene('S36', [
     tx("Still Not Ruled Out!", 700, 140, 72, 'paper', at=a("still wasn't"), until=a('Someone would', -0.1)),
     tx('About 2 More Months', 700, 140, 76, 'lemon', at=a('two more months', -0.6)), badge(700, 240, at=a('two more months', 0.1)),
     ch('reggie', 420, G, 300, [[0, 'thinking'], [a('Gray and'), 'neutral'], [a("still wasn't"), 'amazed'], [a('Someone would'), 'happy']]),
-    ch('ollie', 860, G, 270, [[0, 'neutral'], [a('worked it out'), 'thinking'], [a("still wasn't"), 'amazed'], [a('Someone would'), 'excited']], at=a('David Kipping', -0.4)), name_tag('David Kipping', 860, 1010, at=a('David Kipping')),
+    ch('ollie', 1000, G, 270, [[0, 'neutral'], [a('worked it out'), 'thinking'], [a("still wasn't"), 'amazed'], [a('Someone would'), 'excited']], at=a('David Kipping', -0.4)), name_tag('David Kipping', 1000, 1010, at=a('David Kipping')),
 ], **OUT)
 a = A('S37')
 scene('S37', [
@@ -479,7 +481,7 @@ scene('S39', [
     lineup(until=a('A radio signal', 0.3)), *[sus(i, 1 if i == 2 else 0, 1 if i < 3 else 0, until=a('A radio signal', -0.2)) if i != 3 else sus(3, [[a('Next suspect'), 0], [a('Next suspect', 0.4), 1]], 0, until=a('A radio signal', -0.2)) for i in range(6)],
     X('lineup', 960, 540, at=ST, ident='lineup2'), *[dict(sus(i, 1 if i == 3 else 0, [[a('probably something', -0.2), 0], [a('probably something', 0.3), 1]] if i == 3 else 1 if i < 3 else 0, at=ST), ident=f'susb{i}') for i in range(6)],
     ch('tess', [[0, 960], [a('Next suspect'), 960], [a('Next suspect', 1.2), 1230]], 985, 230, [[0, 'proud'], [a('A radio signal'), 'thinking'], [a('much less'), 'confused'], [a('probably something'), 'neutral'], [a('Boring answers'), 'proud']]),
-], bg='space', **OUT)
+], bg='space', ground=True, **OUT)
 a = A('S40')
 scene('S40', [
     lineup(at=0), *[sus(i, [[a(0.0), 1], [a(0.5), 0]] if i == 3 else [[a(0.0), 0], [a(0.4), 1]] if i == 4 else 0, 1 if i < 4 else [[a('another myth', -0.1), 0], [a('another myth', 0.4), 1]] if i == 4 else 0, at=0, sfx=[[a('another myth'), 'impact', 3]] if i == 4 else None) for i in range(6)],
@@ -516,7 +518,7 @@ a = A('S44')
 CD = a('crashed down', -0.5)
 scene('S44', [
     X('arecibo', 960, 640, s=108, ident='arecibo', at=a(-0.2), fall=[[CD, 0], [a('crashed down', 0.7), 1], [a('But just a few', 0.1), 1], [a('But just a few', 1.3), 0]], scan=[[a('scanning', -0.5), 0], [a('scanning', 0.4), 1]], sfx=[[a('crashed down', 0.5), 'rumble', 1], [a('But just a few', 0.1), 'rise', 3]]),
-    tx('Arecibo', 960, 110, 84, 'lemon', at=a('Arecibo'), until=a('In December', -0.1)), tx('December 2020', 960, 110, 76, 'red', at=a('In December'), until=a('But just a few', -0.1)), tx('A Few Months Earlier', 960, 110, 68, 'lemon', at=a('But just a few')),
+    tx('Arecibo', 960, 110, 84, 'lemon', at=a('Arecibo'), until=a('In December', -0.1)), tx('December 2020', 960, 110, 76, 'flamingo', at=a('In December'), until=a('But just a few', -0.1)), tx('A Few Months Earlier', 960, 110, 68, 'lemon', at=a('But just a few')),
     ch('bo', 1640, 1000, 250, [[0, 'proud'], [CD, 'shocked'], [a('was gone'), 'sad'], [a('But just a few'), 'thinking'], [a('scanning'), 'excited']]),
 ], bg='space', **OUT)
 a = A('S45')
@@ -589,13 +591,13 @@ scene('S52', [
     tx('1980', 480, 210, 110, 'lemon', at=a('from 1980', -0.2), sfx=[[a('from 1980'), 'card', 3]]),
     X('cloud', [[a('another signal'), 480], [a('turned out', 0.4), 1060]], [[a('another signal'), 640], [a('turned out', 0.4), 420]], r=[[a('another signal'), 60], [a('turned out', 0.4), 210]], bright=[[a('another signal'), 1], [a('a hydrogen cloud'), 0.3]], at=a('another signal')),
     tx('A Hydrogen Cloud!', 1060, 120, 68, 'aqua', at=a('a hydrogen cloud')),
-    ch('bo', 1600, G, 270, [[0, 'neutral'], [a('from 1980'), 'thinking'], [a('a hydrogen cloud'), 'shocked'], [a('So Big Ear'), 'excited']]), ch('ollie', 1060, G, 250, [[0, 'amazed']], at=a('So Big Ear', -0.2)),
+    ch('bo', 1600, G, 270, [[0, 'neutral'], [a('from 1980'), 'thinking'], [a('a hydrogen cloud'), 'shocked'], [a('So Big Ear'), 'excited']]), ch('ollie', 940, G, 250, [[0, 'amazed']], at=a('So Big Ear', -0.2)),
 ])
 
 # ================================================================ 9. Case Closed?
 a = A('S53')
 scene('S53', [
-    tx('Mystery Solved?', 960, 140, 76, 'paper', at=a('mystery solved', -0.2), until=a('Not so fast', -0.1)), tx('Not So Fast!', 960, 140, 92, 'red', at=a('Not so fast'), sfx=[[a('Not so fast'), 'impact', 2]]),
+    tx('Mystery Solved?', 960, 140, 76, 'paper', at=a('mystery solved', -0.2), until=a('Not so fast', -0.1)), tx('Not So Fast!', 960, 140, 92, 'flamingo', at=a('Not so fast'), sfx=[[a('Not so fast'), 'impact', 2]]),
     X('cloud', 560, 430, r=170, n=36, cid=1, bright=[[a('First, nobody', 0.6), 0], [a('burst like this'), 1], [a('And second'), 1], [a('And second', 0.6), 0]], at=a('First, nobody', -0.2)), tx('Never Seen Doing This', 560, 700, 52, 'lemon', at=a('ever seen')),
     X('magnetar', 1360, 430, r=62, burst=[[a('And second', 0.2), 0], [a('of any flash', 0.8), 1]], at=a('And second', -0.2)), tx('No Flash on Record', 1360, 700, 52, 'lemon', at=a('no record')),
     ch('tess', 960, G, 270, [[0, 'happy'], [a('Not so fast'), 'neutral'], [a('First, nobody'), 'thinking'], [a('And second'), 'confused']], pose=[[0, None], [a('Not so fast'), 'point'], [a('First, nobody'), None]], at=a(0.0)),
@@ -658,8 +660,6 @@ for s in sk.S:
     for e in s['els']:
         for k in ('sfx', 'wear'):
             if k in e and e[k] is None: e.pop(k)
-for s in sk.S:
-    last = 1 - 1.5 / sk.secs(s['id'])
-    for e in s['els']:
-        if e['t'] == 'text' and isinstance(e.get('at'), (int, float)) and e['at'] > last > 0.3: e['at'] = round(last, 4)
+finish_sky({1: 'blue', 2: 'violet', 3: 'teal', 4: 'blue', 5: 'violet', 6: 'teal', 7: 'blue', 8: 'red', 9: 'violet', 10: 'blue'}, own=('night', 'room', 'city'))
+fit_captions()
 finish_checked()

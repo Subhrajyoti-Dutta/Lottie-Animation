@@ -3,6 +3,7 @@
 // no blur, every value that acts out an idea is keyframed (kf) so it lands on the narrator's word.
 // el = element (x, y, opacity, at, until handled by the engine), p = scene progress 0..1,
 // t = video seconds, lt = seconds since the element appeared, sec = scene length in seconds.
+import '../../shared/engine/skies';
 import React from 'react';
 import { registerElement } from '../../shared/engine/registry';
 import { kf } from '../../shared/engine/kf';

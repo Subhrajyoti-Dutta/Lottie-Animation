@@ -28,6 +28,15 @@ Note: the new explanation is a proposal, not a proven answer. Where the video gi
 
 Chapters
 0:00 One Word in Red
+0:59 The Ear in the Field
+2:10 Six Letters on a Printout
+3:45 The Magic Number
+5:47 The Signal That Switched Off
+6:37 The Hunt
+8:16 The Suspects
+9:31 The Twist
+11:56 Case Closed?
+12:41 So, Was It Aliens?
 
 Sources
 - Ehman, "The Big Ear Wow! Signal: What We Know and Don't Know About It After 20 Years": https://bigear.org/wow20th.htm
