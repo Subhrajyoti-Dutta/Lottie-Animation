@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'tools', 
 from scenekit import *
 import scenekit as SK
 from channel import end_screen, finish_checked
+from captions import fit_captions
 
 init(__file__)
 # names that must stay in capitals inside Title Case headings
@@ -135,7 +136,7 @@ scene('S03', [
     dict(t='line', x=790, y=575, dx=430, dy=0, dashed=True, color='paper', w=5, at=a('never crash')),
     icon('cross', 1005, 575, 110, at=a('never crash', 0.4), color='red', sfx=[[a('never crash', 0.4), 'impact', 3]]),
     tx('Never a Crash', 1005, 760, 48, 'red', at=a('never crash', 0.6), until=a('never reach', -0.2)),
-    tx('Earth Breaks Apart First', 1005, 760, 52, 'flamingo', at=a('in one piece', -0.4)),
+    tx('Earth Breaks Apart First', 1005, 760, 52, 'flamingo', at=a('never reach', -0.1)),
     ch('tess', [[a('strange part', -0.2), 300], [a('strange part', 0.8), 260]], 970, 280, [[0, 'worried'], [a('never reach'), 'scared']],
        at=a('strange part', -0.2), entrance='peek'),
 ], bg='space')
@@ -259,8 +260,8 @@ scene('S11', [
     ch('kiki', 340, 960, 330, [[0, 'amazed'], [a('regular as a clock'), 'thinking'], [a('little green'), 'confused'], [a('little green', 1.6), 'happy']]),
     name_tag('Jocelyn Bell, 1967', 340, 560),
     tx('As Regular as a Clock', 1080, 712, 50, 'lemon', at=a('again and again', -0.2), until=a('As a joke', -0.2)),
-    tx('LGM?', 1080, 712, 74, 'lemon', at=a('LGM'), until=a('little green', -0.3), rot=-4, sfx=[[a('LGM'), 'appear', 3]]),
-    tx('Little Green Men', 1080, 712, 56, 'lemon', at=a('little green')),
+    tx('LGM?', 820, 712, 70, 'lemon', at=a('LGM', -0.2), rot=-4, sfx=[[a('LGM'), 'appear', 3]]),
+    tx('Little Green Men!', 1210, 712, 54, 'paper', at=a('little green', -0.3)),
 ])
 
 # S12: not aliens: a spinning neutron star sweeping a beam past Earth like a lighthouse. A pulsar.
@@ -298,7 +299,7 @@ scene('S14', [
     dict(t='x003_street', x=960, y=1500, r=900, half=52, car=[[a('drive', -0.4), 0], [a('Yet', -0.1), 1]], at=c(0.9), until=a('Yet', -0.1), enter='fade', sfx=[[a('drive'), 'fast', 3]]),
     dict(t='digital', x=960, y=330, v=[[a('drive', 0.4), 0], [a('fifteen minutes', 0.3), 15]], fmt='min', w=340, h=116, size=64, label='Time to Drive Across',
          at=a('drive'), until=a('Yet', -0.2)),
-    badge(1230, 330, a('fifteen minutes'), until=a('Yet', -0.2)),
+    badge(1230, 330, a('drive across'), until=a('Yet', -0.2)),
     dict(t='x003_sun', ident='sun', x=[[a('Yet', -0.3), 2300], [a('Yet', 1.2), 1280]], y=540, r=290, at=a('Yet', -0.3), enter='fade'),
     dict(t='x003_fill', x=1280, y=540, R=290, gap=46, k=[[a('so big'), 0], [a('fit inside it', 0.2), 1]], at=a('so big', -0.1), sfx=[[a('a million Earths'), 'reveal', 3]]),
     tx('More Stuff Than the Whole Sun', 960, 120, 60, 'lemon', at=a('more stuff'), until=a('so big', -0.3)),
@@ -419,7 +420,7 @@ scene('S22', [
     dict(t='flyer', kind='photon', x=820, y=560, color='lemon', pts=[(-330, 0), (-120, 0), (120, 0), (330, 0)], f=[[a('cross'), 0], [a('half a minute', 0.4), 1]],
          at=a('cross'), fadeEnd=True),
     tx('Across Earth in Half a Minute', 860, 955, 46, 'paper', at=a('half a minute', -0.3)),
-    badge(1370, 955, a('half a minute')),
+    badge(1370, 955, a('half a minute', -0.9)),
     cap('Hobbs et al. 2005', a('hundreds')),
 ])
 
@@ -590,9 +591,9 @@ scene('S34', [
     dict(SYS, nsx=[[0, 700], [a('crosses', 0.8), 400]], nsy=[[0, -200], [a('crosses', 0.8), -120]], bend=[[a('start to bend', -0.4), 0], [a('start to bend', 1.2), 1]],
          sunx=[[a('tugged', -0.4), 0], [a('tugged', 0.6), 22]]),
     tx('Path of Neptune', 960, 130, 34, 'aqua'),
-    tx('It Crosses Neptune\'s Orbit', 960, 1000, 48, 'paper', at=a('crosses', -0.1), until=a('start to bend', -0.4)),
-    tx('Orbits Start to Bend', 960, 1000, 50, 'lemon', at=a('start to bend', -0.3), until=a('tugged', -0.4)),
-    tx('Even the Sun Gets Tugged', 960, 1000, 50, 'tangerine', at=a('tugged', -0.3), sfx=[[a('tugged'), 'stretch', 3]]),
+    tx('It Crosses Neptune\'s Orbit', 960, 1000, 48, 'paper', at=a('crosses', -0.1), until=a('orbits that were', -0.1)),
+    tx('Orbits Start to Bend', 960, 1000, 50, 'lemon', at=a('orbits that were', 0.2), until=a('Even the Sun', -0.4)),
+    tx('Even the Sun Gets Tugged', 960, 1000, 50, 'tangerine', at=a('Even the Sun', -0.3), sfx=[[a('tugged'), 'stretch', 3]]),
 ], bg='space', floor=False)
 
 # S35: three weeks out. Ollie on a night hill with binoculars sees nothing; only big telescopes see a tiny bend.
@@ -1197,4 +1198,5 @@ for prev, cur in zip(SK.S, SK.S[1:]):
                 e[key] = [[0, old], [lead, v]]
             e[key] = tidy(e[key])
 
+fit_captions()
 finish_checked()

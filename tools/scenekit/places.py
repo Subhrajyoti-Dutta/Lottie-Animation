@@ -1,0 +1,49 @@
+"""Full-frame places: the finishing step for videos whose scenes happen in drawn rooms, streets and labs.
+
+A place is an element with ident='place-NAME', x=960, y=540 (drawn by the video's places.tsx with
+shared/engine/placekit.tsx). finish_places() makes a new place open like an iris on top of the old one, out of
+the cast member who carries over, and blends the furniture when the same place carries over with other items.
+Call it after the scenes are written, before fit_captions() and finish_checked().
+"""
+import scenekit as SK
+
+
+def _first(v): return v[0][1] if isinstance(v, list) else v
+def _last(v): return v[-1][1] if isinstance(v, list) and v and isinstance(v[0], (list, tuple)) else v
+def _place(sc): return next((e for e in sc['els'] if str(e.get('ident', '')).startswith('place-')), None)
+
+
+def finish_places():
+    for s in SK.S:
+        s['els'] = [e for e in s['els'] if e]
+        for e in s['els']:
+            if 'sfx' in e and not e['sfx']: e.pop('sfx')
+    first = {s['id'] for s in SK.S if SK.WIN[s['id']]['first']}
+    for prev, cur in zip(SK.S, SK.S[1:]):
+        if cur['id'] in first: continue
+        po, pn = _place(prev), _place(cur)
+        if not po or not pn: continue
+        if po['ident'] == pn['ident']:
+            if po.get('items') != pn.get('items') and 'items' in po and 'items' in pn:
+                pn['was'] = po['items']; pn['swap'] = [[0, 0], [round(0.9 / SK.secs(cur['id']), 4), 1]]
+            continue
+        who = {e.get('who') for e in prev['els'] if e['t'] == 'char'}
+        m = next((e for e in cur['els'] if e['t'] == 'char' and e['who'] in who), None)
+        if m: pn['from'] = [round(_first(m['x'])), round(_first(m['y']) - _first(m['h']) * 0.5)]
+        f = 1 / SK.secs(cur['id'])
+        old = {k: (_last(v) if k != 'items' else v) for k, v in po.items() if k not in ('from', 'at', 'was', 'swap')}
+        old['until'] = round(1.9 * f, 4); pn['at'] = round(0.1 * f, 4)
+        cur['els'].insert(0, old)
+
+
+def finish_sky(tints, default='blue'):
+    """Deep space (shared/engine/skies.tsx) behind every scene, coloured per chapter: tints = {1: 'violet', ...}, chapters
+    counted from 1. The moon landscape rises wherever the scene has a floor. Scenes keep their own places on top."""
+    for sc in SK.S:
+        no = int(SK.WIN[sc['id']]['chapter']) + 1
+        gr = 0 if sc.get('floor') is False else 1
+        i = SK.S.index(sc); old = SK.S[i - 1]['els'][0]['gr'] if i else gr
+        old = old[-1][1] if isinstance(old, list) else old
+        if old != gr and not SK.WIN[sc['id']]['first']: gr = [[0, old], [round(min(0.4, 1.2 / SK.secs(sc['id'])), 4), gr]]
+        sc['els'].insert(0, dict(t='x000_sky', x=960, y=540, tint=tints.get(no, default), gr=gr, ident='sky', enter='fade', nokey=True))
+        sc['floor'] = False

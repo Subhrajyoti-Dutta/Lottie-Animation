@@ -19,5 +19,6 @@ question_pitch = 5
 
 [pauses]
 sentence = 0.4         # quick, but every sentence still lands
-paragraph = 1.7        # each scene holds for a breath before the next
+paragraph = 2.0        # each scene holds for a breath before the next
+hold = 0.8             # part of that pause still belongs to the old scene, so its last words can be read
 chapter = 5.4          # the last picture holds and fades (1.2 s), then room for the chapter title card

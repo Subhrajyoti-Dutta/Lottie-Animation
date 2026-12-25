@@ -38,16 +38,16 @@ From `thumbs.json` (rendered by the `thumbs` job into `out/004/thumbs/`):
 
     Chapters
     0:00 An Elevator to the Future
-    0:56 The Ground Floor
-    2:48 The Real Deadline
-    5:57 The Quiet Floors
-    7:34 The Sun Runs Out
-    9:04 Tug of War
-    10:27 The Old Answer
-    11:35 Caught in the Act
-    12:46 The New Answer
-    15:09 After the Meal
-    16:12 The Whole Ride
+    0:44 The Ground Floor
+    2:07 The Real Deadline
+    4:33 The Quiet Floors
+    5:48 The Sun Runs Out
+    6:56 Tug of War
+    8:02 The Old Answer
+    8:57 Caught in the Act
+    9:55 The New Answer
+    11:49 After the Meal
+    12:39 The Whole Ride
 
     Sources
     - ESA, Gaia and the future of the Sun (2022): https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_reveals_the_past_and_future_of_the_Sun

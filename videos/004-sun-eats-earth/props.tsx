@@ -3,6 +3,7 @@
 // el = element (keyframed values raw), p = scene progress, t = video seconds, lt = seconds since it appeared.
 import React from 'react';
 import { registerElement } from '../../shared/engine/registry';
+import '../../shared/engine/skies';
 import { kf, step } from '../../shared/engine/kf';
 import { C, col } from '../../shared/brand/palette';
 import { S, c01, ez, mix, rnd, label } from '../../shared/engine/props';

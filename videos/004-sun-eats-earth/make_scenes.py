@@ -14,6 +14,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'tools', 
 from scenekit import *
 import scenekit as SK
 from channel import end_screen, finish_checked
+from captions import fit_captions
+from places import finish_sky
 
 init(__file__)
 SK.KEEP.update({w: w for w in ('ALMA', 'KU', 'ESA', 'USA', 'CO2')})
@@ -113,7 +115,7 @@ scene('S01', [
     earth(380, 480, 46),
     tx('For Decades, One Answer', 640, 190, 60, 'paper', until=c(w('in about') - 0.1)),
     tx('In About 7.5 Billion Years...', 640, 190, 60, 'paper', at=c(w('in about'))),
-    tx('...the Sun Swallows Earth', 640, 280, 54, 'red', at=c(w('swallow'))),
+    tx('...the Sun Swallows Earth', 640, 280, 54, 'flamingo', at=c(w('swallow'))),
     ch('bo', 560, 900, 230, [[0, 'neutral'], [c(w('seven and')), 'worried'], [c(w('swallow') + 0.2), 'shocked']], **FLOAT, at=c(w('same answer'))),
 ], bg='space', floor=False)
 
@@ -169,7 +171,7 @@ scene('S05', [
     tx('About 4.5 Billion Years Old', 1240, 740, 54, 'lemon', at=c(w('four and a half'))),
     tx('Comfortable Middle Age', 1240, 820, 44, 'aqua', at=c(w('middle age'))),
     tx('It Looks Calm', 680, 600, 44, 'paper', at=c(w('It looks calm')), until=c(w("It won't") - 0.1)),
-    tx("It Won't Last Forever", 680, 600, 44, 'red', at=c(w("It won't"))),
+    tx("It Won't Last Forever", 680, 600, 44, 'flamingo', at=c(w("It won't"))),
     cap('ESA Gaia (2022)', c(w('middle age'))),
     ch('ollie', 300, 950, 300, [[0, 'happy'], [c(w('It looks like it')), 'love'], [c(w("It won't")), 'worried']],
        motion=[[0, 'lean'], [c(w("It won't")), 'idle']], entrance='none'),
@@ -331,10 +333,10 @@ scene('S15', [
     earth(640, 450, 90, at=c(w("Earth's future") - 0.3), opacity=[[c(RI), 1], [c(RI + 0.8), 0]], ident='e15'),
     dict(t='x004_dots', x=640, y=450, w=680, h=340, cols=44, rows=20, f=[[c(RI), 0], [c(w('of times')), 1]], at=c(RI - 0.2), enter='fade', ident='dots'),
     tx('Hundreds of Thousands\nof Model Runs', 640, 730, 48, 'lemon', at=c(w('hundreds of thousands'))),
-    ch('tess', 1150, 950, 270, [[0, 'happy'], [c(RI), 'thinking']], at=c(w('Kazumi'))),
-    name_tag('Kazumi Ozaki', 1150, 1010, at=c(w('Kazumi') + 0.3)),
-    ch('reggie', 1490, 950, 270, [[0, 'happy'], [c(RI), 'proud']], at=c(w('Chris'))),
-    name_tag('Chris Reinhard', 1490, 1010, at=c(w('Chris') + 0.3)),
+    ch('tess', 1080, 950, 270, [[0, 'happy'], [c(RI), 'thinking']], at=c(w('Kazumi'))),
+    name_tag('Kazumi Ozaki', 1080, 1010, at=c(w('Kazumi') + 0.3)),
+    ch('reggie', 1440, 950, 270, [[0, 'happy'], [c(RI), 'proud']], at=c(w('Chris'))),
+    name_tag('Chris Reinhard', 1440, 1010, at=c(w('Chris') + 0.3)),
     ch('ollie', 220, 960, 260, [[0, 'happy'], [c(w('hundreds of thousands')), 'amazed']]),
 ])
 
@@ -345,7 +347,7 @@ scene('S16', [
     dict(t='x004_chart', x=760, y=500, w=720, h=320, pts=[[0, 0.85], [0.62, 0.82], [0.72, 0.12], [1, 0.06]], f=[[c(TA + 0.2), 0], [c(w('another billion') + 0.8), 0.6], [c(CR - 0.1), 0.62], [c(CR + 0.9), 1]],
          yl='Oxygen in the Air', xl='Billions of Years From Now', color='aqua', at=c(TA), enter='fade', ident='o2'),
     tx('About Another Billion Years', 960, 140, 58, 'paper', at=c(w('another billion')), until=c(CR - 0.1)),
-    tx('Then Oxygen Crashes', 960, 140, 64, 'red', at=c(CR)),
+    tx('Then Oxygen Crashes', 960, 140, 64, 'flamingo', at=c(CR)),
     badge(1610, 140, at=c(w('another billion') + 0.5)),
     dict(t='chips', x=1520, y=330, vertical=True, gap=96, size=34, items=['Lots of Methane', 'Little Oxygen', 'No Ozone Layer'], colors=['tangerine', 'aqua', 'red'],
          on=[[c(w('lots of methane')), 0], [c(w('lots of methane') + 0.4), 1], [c(w('very little')), 1], [c(w('very little') + 0.4), 2], [c(w('no ozone')), 2], [c(w('no ozone') + 0.4), 3]],
@@ -401,6 +403,7 @@ scene('S19', [
 c, w = cw('S20')
 AB, YP = w('A billion'), w("isn't your problem")
 scene('S20', [
+    earth(960, 480, [[0, 190], [c(w('our own species') - 0.6), 190], [c(w('our own species')), 60]], until=c(w('our own species') - 0.1)),
     dict(t='bar', x=310, y=360, w=1300, h=44, f=0.0003, label='Our Species: About 300,000 Years', color='aqua', at=c(w('our own species'))),
     dict(t='bar', x=310, y=540, w=1300, h=44, f=[[c(AB), 0], [c(AB + 2.0), 1]], more=True, label='1 Billion Years', color='lemon', at=c(AB - 0.2)),
     tx('Thousands of Times Longer', 960, 700, 56, 'lemon', at=c(w('thousands of times'))),
@@ -457,10 +460,10 @@ CF, DC = w('coin flip'), w('definitely crash')
 scene('S24', [
     tx('Myth: The Crash Is Certain', 960, 140, 60, 'paper', at=c(w('quick myth')), until=c(CF - 0.2)),
     tx('It Is a Coin Flip!', 960, 140, 64, 'lemon', at=c(CF)),
-    dict(t='x004_g', **{'as': 'galaxy'}, x=[[0, 480], [c(DC), 480], [c(CF - 0.3), 600]], y=430, r=220, tilt=-18, speed=8, at=c(w('You may have') - 0.3), ident='mw', enter='fade'),
+    dict(t='x004_g', **{'as': 'galaxy'}, x=[[0, 480], [c(DC), 480], [c(CF - 0.3), 600]], y=430, r=220, tilt=-18, speed=8, ident='mw', enter='fade'),
     tx('Milky Way', 480, 680, 40, 'paper', at=c(w('Milky Way')), until=c(DC)),
-    dict(t='x004_g', **{'as': 'galaxy'}, x=[[0, 1440], [c(DC), 1440], [c(CF - 0.3), 1320]], y=430, r=210, tilt=24, speed=-7, at=c(w('Andromeda') - 0.3), ident='an', enter='fade'),
-    tx('Andromeda', 1440, 680, 40, 'paper', at=c(w('Andromeda')), until=c(DC)),
+    dict(t='x004_g', **{'as': 'galaxy'}, x=[[0, 1440], [c(DC), 1440], [c(CF - 0.3), 1320]], y=430, r=210, tilt=24, speed=-7, ident='an', enter='fade'),
+    tx('Andromeda', 1440, 680, 40, 'paper', at=c(w('will definitely') - 0.6), until=c(DC)),
     dict(t='x004_coin', x=960, y=430, r=90, k=[[c(CF), 0], [c(CF + 1.8), 1]], at=c(CF - 0.3), sfx=[[c(CF), 'jump', 3]], ident='coin'),
     tx('They Might Crash...', 960, 740, 50, 'lemon', at=c(w('They might crash'))),
     tx('...or Just Miss Each Other', 960, 815, 50, 'aqua', at=c(w('Or they might'))),
@@ -501,7 +504,7 @@ scene('S27', [
          cut=[[0, 1], [c(min(RG + 0.2, w.end() - 1.6)), 1], [c(min(RG + 1.6, w.end() - 0.2)), 0.0]], ident='giant', at=c(0.3), enter='fade'),
     tx('Like Ash in a Fireplace', 960, 120, 56, 'paper', at=c(w('like ash')), until=c(w('thin shell') - 0.6)),
     tx('Burning Moves to a Shell', 960, 120, 56, 'lemon', at=c(w('thin shell')), until=c(SW - 0.4)),
-    tx('A Red Giant!', 960, 90, 64, 'red', at=c(RG)),
+    tx('A Red Giant!', 960, 90, 64, 'flamingo', at=c(RG)),
     dict(t='bubble', x=1540, y=400, w=400, h=170, tail=1, at=c(SW + 0.3), until=c(RG + 0.2)),
     tx('Is That Normal?', 1540, 400, 40, 'paper', at=c(SW + 0.5), until=c(RG + 0.2)),
     ch('stella', 1640, 950, 280, [[0, 'worried'], [c(w('squeezes')), 'shocked'], [c(SW), 'worried']], pose=[[0, None], [c(SW), 'chin'], [c(RG + 1), None]]),
@@ -527,9 +530,9 @@ scene('S29', [
     dict(t='x004_core', x=[[0, 1120], [c(0.3), 1120], [c(1.6), 1480]], y=480, R=[[0, 310], [c(1.6), 200], [c(w('swelling') - 1.0), 200], [c(w('swelling') + 1.5), 290]],
          core=70, age=3, cut=0, ident='giant'),
     tx('Myth: The Sun Will Explode', 640, 190, 58, 'paper', at=c(w('biggest myth')), until=c(NE - 0.1)),
-    tx('The Sun Will Not Explode', 640, 190, 58, 'lemon', at=c(NE), until=c(OS - 0.2)),
+    tx('The Sun Will Not Explode', 640, 190, 58, 'lemon', at=c(NE), until=c(OS + 1.0)),
     dict(t='x004_boom', x=640, y=520, r=230, k=[[c(NE), 0], [c(NE + 1.4), 0.75]], at=c(w('biggest myth')), until=c(OS - 0.2)),
-    tx('Supernova: Only for Heavy Stars', 640, 190, 50, 'lemon', at=c(OS), until=c(NO - 0.1)),
+    tx('Supernova: Only for Heavy Stars', 640, 190, 50, 'lemon', at=c(OS + 1.1), until=c(NO - 0.1)),
     dict(t='bar', x=290, y=380, w=700, h=46, f=1, label='A Star That Explodes', color='grape', at=c(OS + 0.4)),
     dict(t='bar', x=290, y=540, w=700, h=46, f=[[c(w('far heavier')), 0.02], [c(w('far heavier') + 1.0), 0.12]], label='Our Sun', color='lemon', at=c(w('far heavier') - 0.2)),
     tx('Just a Slow, Enormous Swelling', 640, 190, 54, 'tangerine', at=c(NO)),
@@ -595,8 +598,8 @@ scene('S33', [
     *around(sun(OX, OY, 160, 3, baSpeed=SPD, baFlat=OF, a0=A0, bulge=[[c(RB), 0], [c(RB + 1.4), 1.4]], ident='giant6'),
             'orbit', R=[[0, 400], [c(DR), 400], [c(DR + 2.2), 300]], r=26, flat=OF, a0=A0, speed=SPD),
     rope(M33), *LBL(),
-    tx('A Bulge on the Sun', 1450, 200, 48, 'red', at=c(RB)),
-    tx('It Drags Earth In', 1450, 290, 46, 'red', at=c(DR)),
+    tx('A Bulge on the Sun', 1450, 200, 48, 'flamingo', at=c(RB)),
+    tx('It Drags Earth In', 1450, 290, 46, 'flamingo', at=c(DR)),
     team('bo', M33, [[0, 'worried'], [c(w('tugs back')), 'happy']]),
     team('reggie', M33, [[0, 'shocked'], [c(w('tugs back')), 'proud']]),
     team('ollie', M33, [[0, 'happy'], [c(DR), 'shocked']]),
@@ -655,7 +658,7 @@ scene('S37', [
     dict(t='paper', x=1500, y=390, w=250, h=310, title='2008 Model', lines=5, k=[[c(w('published')), 0], [c(w('published') + 1.6), 1]], at=c(w('published') - 0.2), enter='fade'),
     tx('About 7.5 Billion Years From Now', 960, 120, 58, 'paper', at=c(w('seven and a half'))),
     rope(M37), *LBL(),
-    tx('The Tide Wins', 960, 660, 68, 'red', at=c(TW)),
+    tx('The Tide Wins', 960, 660, 68, 'flamingo', at=c(TW)),
     team('bo', M37, [[0, 'neutral'], [c(w('Klaus')), 'proud'], [c(TW), 'excited']], entrance='none'),
     name_tag('Klaus-Peter Schröder', 380, 420, at=c(w('Klaus'))),
     team('reggie', M37, [[0, 'neutral'], [c(w('Robert')), 'proud'], [c(TW), 'excited']], entrance='none'),
@@ -732,7 +735,7 @@ scene('S42', [
     tx('Planets Really Fall Into Stars', 960, 130, 60, 'paper', at=c(w('Planets really'))),
     tx('Thousands of Light-Years Away', 700, 650, 44, 'paper', at=c(w('thousands of light'))),
     tx('100 Times Brighter, in Days!', 700, 740, 54, 'lemon', at=c(BR)),
-    icon('telescope', 1230, 877, 140),
+    icon('telescope', 420, 877, 150),
     ch('tess', 1500, 950, 280, [[0, 'happy'], [c(w('spotted')), 'thinking'], [c(BR), 'amazed']], pose=[[0, None], [c(w('spotted')), 'pointL'], [c(BR + 2), None]], at=c(w('In 2023'))),
     name_tag('Kishalay De', 1500, 1010, at=c(w('Kishalay'))),
     cap('MIT (2023)', c(w('Kishalay'))),
@@ -763,7 +766,7 @@ scene('S44', [
     dict(t='burst', x=1380, y=420, r=220, color='paper', at=c(SP), sfx=[[c(SP), 'impact', 5]]),
     dict(t='x004_webb', x=290, y=330, s=120, at=c(w('James Webb') - 0.3), enter='fade'),
     tx('Webb Telescope', 290, 585, 38, 'paper', at=c(w('James Webb'))),
-    tx('Not a Red Giant!', 1380, 330, 64, 'red', at=c(w('not a swollen'))),
+    tx('Not a Red Giant!', 1380, 330, 64, 'flamingo', at=c(w('not a swollen'))),
     tx('Too Dim for That', 1380, 420, 46, 'paper', at=c(TD)),
     tx('Dragged In by Tides', 1380, 540, 54, 'lemon', at=c(w('dragged in'))),
     cap('Lau et al. (2025)', c(w('James Webb'))),
@@ -777,7 +780,7 @@ WM, HS = w('Which makes'), w('How strong')
 scene('S45', [
     dict(t='x004_fall', x=700, y=420, r=260, ident='fall', k=[[0, 0.86], [c(1.6), 1]], until=c(WM)),
     sun([[0, 700], [c(WM), 700], [c(WM + 1.6), 960]], [[0, 420], [c(WM), 420], [c(WM + 1.6), 400]], [[0, 44], [c(WM), 44], [c(WM + 1.6), 100], [c(HS), 100], [c(HS + 1.4), 150]], [[0, 2.2], [c(WM), 2.2], [c(WM + 1.6), 3]], ident='zstar'),
-    tx('Tides Can Kill Planets', 960, 140, 64, 'red', at=c(w('So tides')), until=c(HS - 0.2)),
+    tx('Tides Can Kill Planets', 960, 140, 64, 'flamingo', at=c(w('So tides')), until=c(HS - 0.2)),
     tx('How Strong Are the Tides?', 960, 140, 68, 'lemon', at=c(HS)),
     ch('bo', 640, 950, 250, [[0, 'thinking'], [c(HS), 'worried']]),
     ch('tess', 1500, 950, 270, [[0, 'amazed'], [c(HS), 'thinking']]),
@@ -863,7 +866,7 @@ scene('S51', [
     dict(t='burst', x=960, y=420, r=170, color='lemon', at=c(ES), sfx=[[c(ES), 'impact', 4]]),
     tx('Earth Gets Away!', 960, 130, 64, 'aqua', at=c(w('gets away')), until=c(WW - 0.1)),
     tx('Wind Wins: Earth Escapes', 960, 130, 58, 'aqua', at=c(WW), until=c(TT - 0.2)),
-    tx('Tide Wins: Earth Is Swallowed', 960, 130, 58, 'red', at=c(TT), until=c(RE - 0.2)),
+    tx('Tide Wins: Earth Is Swallowed', 960, 130, 58, 'flamingo', at=c(TT), until=c(RE - 0.2)),
     tx('Survival: Likely, Not Certain', 960, 130, 60, 'lemon', at=c(RE)),
     badge(1590, 130, at=c(w('likely')), s='model'),
     rope(M51), *LBL(),
@@ -884,7 +887,7 @@ scene('S52', [
     *[orb(i, 'back', **k) for i, k in RINGS],
     sun(960, [[0, 420], [c(0.3), 420], [c(1.8), 460]], [[0, 100], [c(0.3), 100], [c(1.8), 115]], 3, ident='puppis'),
     *[orb(i, 'front', **k) for i, k in RINGS],
-    tx('Mercury and Venus: Lost', 960, 130, 58, 'red', at=c(SL), until=c(w('Mars') - 0.2)),
+    tx('Mercury and Venus: Lost', 960, 130, 58, 'flamingo', at=c(SL), until=c(w('Mars') - 0.2)),
     tx('Mars: A Good Chance', 960, 130, 58, 'tangerine', at=c(w('Mars')), until=c(w('And even'))),
     tx('Earth: Scorched and Lifeless', 960, 130, 58, 'paper', at=c(SC)),
     ch('ollie', 1590, 950, 250, [[0, 'happy'], [c(SL), 'worried'], [c(w('Mars')), 'happy'], [c(SC), 'sad']]),
@@ -898,7 +901,7 @@ scene('S53', [
     dict(t='circle', x=740, y=470, r=[[c(GR), 90], [c(GR + 1.6), 296]], stroke='red', w=6, dashed=True, o=0.9, at=c(GR), until=c(ST)),
     tx('Halla, the Survivor', 960, 120, 62, 'lemon', at=c(w('called Halla'))),
     tx('Baekdu', 740, 690, 40, 'paper', at=c(w('called Baekdu')), until=c(GR - 0.2)),
-    tx('It Should Have Been Swallowed', 740, 835, 46, 'red', at=c(GR + 0.8), until=c(ST - 0.1)),
+    tx('It Should Have Been Swallowed', 740, 835, 46, 'flamingo', at=c(GR + 0.8), until=c(ST - 0.1)),
     tx('Still There!', 740, 720, 60, 'aqua', at=c(ST)),
     dict(t='bubble', x=1430, y=400, w=440, h=280, tail=1, at=c(w('One idea') - 0.2)),
     sun([[c(TS), 1350], [c(w('merged') + 0.6), 1430]], 370, 44, 1.4, ident='m1', at=c(TS)),
@@ -929,7 +932,7 @@ scene('S55', [
     dict(t='x004_core', x=960, y=500, R=[[0, 190], [c(SO), 190], [c(SO + 1.6), 300], [c(LG), 300], [c(DA + 1.0), 40]],
          core=[[0, 100], [c(LG), 100], [c(DA + 1.0), 30]], age=[[0, 2.2], [c(SO + 1.6), 3], [c(LG), 3], [c(DA + 1.0), 0.6]],
          ash=1, fuse=0, glow=1, cut=[[0, 1], [c(LG), 1], [c(LG + 1.0), 0]], ident='core10'),
-    tx('The Last Swelling', 960, 110, 60, 'red', at=c(SO), until=c(LG - 0.1)),
+    tx('The Last Swelling', 960, 110, 60, 'flamingo', at=c(SO), until=c(LG - 0.1)),
     tx('A Planetary Nebula', 960, 110, 64, 'aqua', at=c(PN)),
     tx('Shines for\n10,000 Years', 360, 480, 46, 'lemon', at=c(w('shining for'))),
     cap('University of Manchester (2018)', c(PN)),
@@ -987,7 +990,7 @@ scene('S57', [
     tx('5 or 6 Billion', gx(5.5), 610, 36, 'tangerine', at=c(T5)),
     dict(t='circle', x=gx(7.5), y=540, r=18, fill='lemon', at=c(T7 - 0.2)),
     tx('7.5 Billion', gx(7.5), 610, 36, 'paper', at=c(T7)),
-    tx('Swallowed?', gx(7.5), 370, 44, 'red', at=c(w('swallowed'))),
+    tx('Swallowed?', gx(7.5), 370, 44, 'flamingo', at=c(w('swallowed'))),
     tx('Or Escapes?', gx(7.5), 440, 44, 'aqua', at=c(w('might just escape'))),
     ch('ollie', ox, 950, 260, [[0, 'happy'], [c(w('oxygen crashes')), 'worried'], [c(w('hottest')), 'amazed'], [c(w('red giant')), 'shocked'], [c(w('might just escape')), 'thinking']]),
 ], bg='space')
@@ -1018,4 +1021,6 @@ scene('S58', [
 # the shared ending: other videos on the left to the viewer, subscribe, keep asking the big questions
 end_screen('S59')
 
+finish_sky({1: 'violet', 2: 'blue', 3: 'teal', 4: 'violet', 5: 'red', 6: 'blue', 7: 'red', 8: 'teal', 9: 'violet', 10: 'gold', 11: 'blue'})
+fit_captions()
 finish_checked()

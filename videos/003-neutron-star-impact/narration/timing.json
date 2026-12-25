@@ -4,7 +4,7 @@
   "mode": "draft",
   "time_unit": "seconds",
   "note": "Times are on the final audio timeline (same for every output file).",
-  "duration": 788.4,
+  "duration": 806.1,
   "sample_rate": 48000,
   "audio": {
     "narration": "narration.wav",
@@ -15,67 +15,67 @@
       "index": 0,
       "title": "1. A Dead Star Is Coming",
       "start": 0.5,
-      "end": 35.28
+      "end": 36.18
     },
     {
       "index": 1,
       "title": "2. A Star That Died",
-      "start": 40.68,
-      "end": 109.61
+      "start": 41.58,
+      "end": 112.61
     },
     {
       "index": 2,
       "title": "3. Heavier Than the Sun",
-      "start": 115.01,
-      "end": 202.29
+      "start": 118.01,
+      "end": 207.39
     },
     {
       "index": 3,
       "title": "4. Could One Come for Us?",
-      "start": 207.69,
-      "end": 303.18
+      "start": 212.79,
+      "end": 310.68
     },
     {
       "index": 4,
       "title": "5. The Countdown",
-      "start": 308.58,
-      "end": 393.86
+      "start": 316.08,
+      "end": 403.46
     },
     {
       "index": 5,
       "title": "6. The Tides Arrive",
-      "start": 399.26,
-      "end": 456.12
+      "start": 408.86,
+      "end": 467.22
     },
     {
       "index": 6,
       "title": "7. The Last Day",
-      "start": 461.52,
-      "end": 517.18
+      "start": 472.62,
+      "end": 529.48
     },
     {
       "index": 7,
       "title": "8. Zero Hour",
-      "start": 522.58,
-      "end": 623.21
+      "start": 534.88,
+      "end": 638.21
     },
     {
       "index": 8,
       "title": "9. It Doesn't Even Need to Hit",
-      "start": 628.61,
-      "end": 684.8
+      "start": 643.61,
+      "end": 701.0
     },
     {
       "index": 9,
       "title": "10. The Gold Connection",
-      "start": 690.2,
-      "end": 748.41
+      "start": 706.4,
+      "end": 765.81
     },
     {
       "index": 10,
       "title": "11. The Whole Story",
-      "start": 753.81,
-      "end": 774.9
+      "start": 771.21,
+      "end": 792.6
     }
   ],
   "paragraphs": [
@@ -86,7 +86,7 @@
       "heading": false,
       "text": "Five days from now, Earth will stop belonging to the Sun. And nobody will feel a thing!",
       "start": 0.5,
-      "end": 4.5,
+      "end": 5.3,
       "sentences": [
         {
           "index": 0,
@@ -108,26 +108,26 @@
       "scene": "S02",
       "heading": false,
       "text": "The reason is something no one can see. A dead star, no bigger than a city, yet heavier than the Sun! And it's coming at us faster than anything humans have ever built.",
-      "start": 6.2,
-      "end": 14.27,
+      "start": 6.5,
+      "end": 15.37,
       "sentences": [
         {
           "index": 0,
           "text": "The reason is something no one can see.",
-          "start": 6.2,
-          "end": 8.0
+          "start": 6.5,
+          "end": 8.3
         },
         {
           "index": 1,
           "text": "A dead star, no bigger than a city, yet heavier than the Sun!",
-          "start": 8.4,
-          "end": 11.09
+          "start": 8.7,
+          "end": 11.39
         },
         {
           "index": 2,
           "text": "And it's coming at us faster than anything humans have ever built.",
-          "start": 11.49,
-          "end": 14.27
+          "start": 11.79,
+          "end": 14.57
         }
       ]
     },
@@ -137,32 +137,32 @@
       "scene": "S03",
       "heading": false,
       "text": "It's called a neutron star. And here's the strange part. It will never crash into Earth! Earth will never reach it in one piece.",
-      "start": 15.97,
-      "end": 22.45,
+      "start": 16.57,
+      "end": 23.85,
       "sentences": [
         {
           "index": 0,
           "text": "It's called a neutron star.",
-          "start": 15.97,
-          "end": 17.16
+          "start": 16.57,
+          "end": 17.76
         },
         {
           "index": 1,
           "text": "And here's the strange part.",
-          "start": 17.56,
-          "end": 18.68
+          "start": 18.16,
+          "end": 19.28
         },
         {
           "index": 2,
           "text": "It will never crash into Earth!",
-          "start": 19.08,
-          "end": 20.31
+          "start": 19.68,
+          "end": 20.91
         },
         {
           "index": 3,
           "text": "Earth will never reach it in one piece.",
-          "start": 20.71,
-          "end": 22.45
+          "start": 21.31,
+          "end": 23.05
         }
       ]
     },
@@ -172,26 +172,26 @@
       "scene": "S04",
       "heading": false,
       "text": "So what would really happen if a neutron star came for us? Let's follow it, from the first clue, to the final day, to the last half hour. And stay to the end, because you might be wearing a tiny piece of one of these monsters right now!",
-      "start": 24.15,
-      "end": 35.28,
+      "start": 25.05,
+      "end": 36.18,
       "sentences": [
         {
           "index": 0,
           "text": "So what would really happen if a neutron star came for us?",
-          "start": 24.15,
-          "end": 26.79
+          "start": 25.05,
+          "end": 27.69
         },
         {
           "index": 1,
           "text": "Let's follow it, from the first clue, to the final day, to the last half hour.",
-          "start": 27.19,
-          "end": 30.84
+          "start": 28.09,
+          "end": 31.74
         },
         {
           "index": 2,
           "text": "And stay to the end, because you might be wearing a tiny piece of one of these monsters right now!",
-          "start": 31.24,
-          "end": 35.28
+          "start": 32.14,
+          "end": 36.18
         }
       ]
     },
@@ -201,20 +201,20 @@
       "scene": "S05",
       "heading": false,
       "text": "To understand the threat, we first need to meet the weapon. A neutron star is what is left when a big star dies.",
-      "start": 40.68,
-      "end": 46.21,
+      "start": 41.58,
+      "end": 47.91,
       "sentences": [
         {
           "index": 0,
           "text": "To understand the threat, we first need to meet the weapon.",
-          "start": 40.68,
-          "end": 43.15
+          "start": 41.58,
+          "end": 44.05
         },
         {
           "index": 1,
           "text": "A neutron star is what is left when a big star dies.",
-          "start": 43.55,
-          "end": 46.21
+          "start": 44.45,
+          "end": 47.11
         }
       ]
     },
@@ -224,26 +224,26 @@
       "scene": "S06",
       "heading": false,
       "text": "Take a star roughly ten times heavier than our Sun. For millions of years, it burns fuel in its core. The heat pushes outwards, and holds the star up against its own gravity.",
-      "start": 47.91,
-      "end": 56.74,
+      "start": 49.11,
+      "end": 58.74,
       "sentences": [
         {
           "index": 0,
           "text": "Take a star roughly ten times heavier than our Sun.",
-          "start": 47.91,
-          "end": 50.32
+          "start": 49.11,
+          "end": 51.52
         },
         {
           "index": 1,
           "text": "For millions of years, it burns fuel in its core.",
-          "start": 50.72,
-          "end": 53.04
+          "start": 51.92,
+          "end": 54.24
         },
         {
           "index": 2,
           "text": "The heat pushes outwards, and holds the star up against its own gravity.",
-          "start": 53.44,
-          "end": 56.74
+          "start": 54.64,
+          "end": 57.94
         }
       ]
     },
@@ -253,26 +253,26 @@
       "scene": "S07",
       "heading": false,
       "text": "Then the fuel runs out. The push stops. And gravity wins!",
-      "start": 58.44,
-      "end": 61.89,
+      "start": 59.94,
+      "end": 64.19,
       "sentences": [
         {
           "index": 0,
           "text": "Then the fuel runs out.",
-          "start": 58.44,
-          "end": 59.42
+          "start": 59.94,
+          "end": 60.92
         },
         {
           "index": 1,
           "text": "The push stops.",
-          "start": 59.82,
-          "end": 60.59
+          "start": 61.32,
+          "end": 62.09
         },
         {
           "index": 2,
           "text": "And gravity wins!",
-          "start": 60.99,
-          "end": 61.89
+          "start": 62.49,
+          "end": 63.39
         }
       ]
     },
@@ -282,20 +282,20 @@
       "scene": "S08",
       "heading": false,
       "text": "The core collapses in less than a second! The outer layers are blasted away in a supernova, one of the biggest explosions in the universe.",
-      "start": 63.59,
-      "end": 70.39,
+      "start": 65.39,
+      "end": 72.99,
       "sentences": [
         {
           "index": 0,
           "text": "The core collapses in less than a second!",
-          "start": 63.59,
-          "end": 65.35
+          "start": 65.39,
+          "end": 67.15
         },
         {
           "index": 1,
           "text": "The outer layers are blasted away in a supernova, one of the biggest explosions in the universe.",
-          "start": 65.75,
-          "end": 70.39
+          "start": 67.55,
+          "end": 72.19
         }
       ]
     },
@@ -305,26 +305,26 @@
       "scene": "S09",
       "heading": false,
       "text": "What survives in the middle is crushed so hard that even its atoms break. Electrons and protons are pressed together into neutrons. And that's where the name comes from.",
-      "start": 72.09,
-      "end": 80.6,
+      "start": 74.19,
+      "end": 83.5,
       "sentences": [
         {
           "index": 0,
           "text": "What survives in the middle is crushed so hard that even its atoms break.",
-          "start": 72.09,
-          "end": 75.48
+          "start": 74.19,
+          "end": 77.58
         },
         {
           "index": 1,
           "text": "Electrons and protons are pressed together into neutrons.",
-          "start": 75.88,
-          "end": 78.88
+          "start": 77.98,
+          "end": 80.98
         },
         {
           "index": 2,
           "text": "And that's where the name comes from.",
-          "start": 79.28,
-          "end": 80.6
+          "start": 81.38,
+          "end": 82.7
         }
       ]
     },
@@ -334,20 +334,20 @@
       "scene": "S10",
       "heading": false,
       "text": "The first time anyone saw one was in 1967. A young student at Cambridge, Jocelyn Bell, noticed a strange little squiggle on her radio telescope charts.",
-      "start": 82.3,
-      "end": 91.35,
+      "start": 84.7,
+      "end": 94.55,
       "sentences": [
         {
           "index": 0,
           "text": "The first time anyone saw one was in 1967.",
-          "start": 82.3,
-          "end": 85.41
+          "start": 84.7,
+          "end": 87.81
         },
         {
           "index": 1,
           "text": "A young student at Cambridge, Jocelyn Bell, noticed a strange little squiggle on her radio telescope charts.",
-          "start": 85.81,
-          "end": 91.35
+          "start": 88.21,
+          "end": 93.75
         }
       ]
     },
@@ -357,26 +357,26 @@
       "scene": "S11",
       "heading": false,
       "text": "The signal pulsed again and again, as regular as a clock. So, as a joke, they labelled it LGM. Little green men!",
-      "start": 93.05,
-      "end": 100.3,
+      "start": 95.75,
+      "end": 103.8,
       "sentences": [
         {
           "index": 0,
           "text": "The signal pulsed again and again, as regular as a clock.",
-          "start": 93.05,
-          "end": 95.77
+          "start": 95.75,
+          "end": 98.47
         },
         {
           "index": 1,
           "text": "So, as a joke, they labelled it LGM.",
-          "start": 96.17,
-          "end": 99.15
+          "start": 98.87,
+          "end": 101.85
         },
         {
           "index": 2,
           "text": "Little green men!",
-          "start": 99.55,
-          "end": 100.3
+          "start": 102.25,
+          "end": 103.0
         }
       ]
     },
@@ -386,26 +386,26 @@
       "scene": "S12",
       "heading": false,
       "text": "It wasn't aliens. It was a spinning neutron star, sweeping a beam of radio waves past Earth like a lighthouse! We call these stars pulsars.",
-      "start": 102.0,
-      "end": 109.61,
+      "start": 105.0,
+      "end": 112.61,
       "sentences": [
         {
           "index": 0,
           "text": "It wasn't aliens.",
-          "start": 102.0,
-          "end": 102.89
+          "start": 105.0,
+          "end": 105.89
         },
         {
           "index": 1,
           "text": "It was a spinning neutron star, sweeping a beam of radio waves past Earth like a lighthouse!",
-          "start": 103.29,
-          "end": 107.81
+          "start": 106.29,
+          "end": 110.81
         },
         {
           "index": 2,
           "text": "We call these stars pulsars.",
-          "start": 108.21,
-          "end": 109.61
+          "start": 111.21,
+          "end": 112.61
         }
       ]
     },
@@ -415,32 +415,32 @@
       "scene": "S13",
       "heading": false,
       "text": "So how big is a neutron star? In 2019, a NASA instrument on the International Space Station measured one. You could fit it inside a big city. And it still weighs more than our whole Sun!",
-      "start": 115.01,
-      "end": 125.43,
+      "start": 118.01,
+      "end": 129.23,
       "sentences": [
         {
           "index": 0,
           "text": "So how big is a neutron star?",
-          "start": 115.01,
-          "end": 116.46
+          "start": 118.01,
+          "end": 119.46
         },
         {
           "index": 1,
           "text": "In 2019, a NASA instrument on the International Space Station measured one.",
-          "start": 116.86,
-          "end": 121.61
+          "start": 119.86,
+          "end": 124.61
         },
         {
           "index": 2,
           "text": "You could fit it inside a big city.",
-          "start": 122.01,
-          "end": 123.49
+          "start": 125.01,
+          "end": 126.49
         },
         {
           "index": 3,
           "text": "And it still weighs more than our whole Sun!",
-          "start": 123.89,
-          "end": 125.43
+          "start": 126.89,
+          "end": 128.43
         }
       ]
     },
@@ -450,26 +450,26 @@
       "scene": "S14",
       "heading": false,
       "text": "You could drive across it in about fifteen minutes! Yet that little ball holds more stuff than the whole Sun. And the Sun is so big that a million Earths would fit inside it.",
-      "start": 127.13,
-      "end": 135.46,
+      "start": 130.43,
+      "end": 139.56,
       "sentences": [
         {
           "index": 0,
           "text": "You could drive across it in about fifteen minutes!",
-          "start": 127.13,
-          "end": 129.36
+          "start": 130.43,
+          "end": 132.66
         },
         {
           "index": 1,
           "text": "Yet that little ball holds more stuff than the whole Sun.",
-          "start": 129.76,
-          "end": 132.18
+          "start": 133.06,
+          "end": 135.48
         },
         {
           "index": 2,
           "text": "And the Sun is so big that a million Earths would fit inside it.",
-          "start": 132.58,
-          "end": 135.46
+          "start": 135.88,
+          "end": 138.76
         }
       ]
     },
@@ -479,38 +479,38 @@
       "scene": "S15",
       "heading": false,
       "text": "NASA puts it like this. A piece of neutron star the size of a sugar cube would weigh about a billion tonnes on Earth! That's the weight of a mountain, in a cube you could hold between two fingers. If you could lift it. You couldn't.",
-      "start": 137.16,
-      "end": 148.32,
+      "start": 140.76,
+      "end": 152.72,
       "sentences": [
         {
           "index": 0,
           "text": "NASA puts it like this.",
-          "start": 137.16,
-          "end": 138.27
+          "start": 140.76,
+          "end": 141.87
         },
         {
           "index": 1,
           "text": "A piece of neutron star the size of a sugar cube would weigh about a billion tonnes on Earth!",
-          "start": 138.67,
-          "end": 142.83
+          "start": 142.27,
+          "end": 146.43
         },
         {
           "index": 2,
           "text": "That's the weight of a mountain, in a cube you could hold between two fingers.",
-          "start": 143.23,
-          "end": 146.37
+          "start": 146.83,
+          "end": 149.97
         },
         {
           "index": 3,
           "text": "If you could lift it.",
-          "start": 146.77,
-          "end": 147.44
+          "start": 150.37,
+          "end": 151.04
         },
         {
           "index": 4,
           "text": "You couldn't.",
-          "start": 147.84,
-          "end": 148.32
+          "start": 151.44,
+          "end": 151.92
         }
       ]
     },
@@ -520,26 +520,26 @@
       "scene": "S16",
       "heading": false,
       "text": "With all that weight in such a tiny space, the gravity is brutal. It pulls about a hundred billion times harder than Earth does! To escape it, you'd need to fly at about half the speed of light.",
-      "start": 150.02,
-      "end": 159.43,
+      "start": 153.92,
+      "end": 164.13,
       "sentences": [
         {
           "index": 0,
           "text": "With all that weight in such a tiny space, the gravity is brutal.",
-          "start": 150.02,
-          "end": 153.17
+          "start": 153.92,
+          "end": 157.07
         },
         {
           "index": 1,
           "text": "It pulls about a hundred billion times harder than Earth does!",
-          "start": 153.57,
-          "end": 156.26
+          "start": 157.47,
+          "end": 160.16
         },
         {
           "index": 2,
           "text": "To escape it, you'd need to fly at about half the speed of light.",
-          "start": 156.66,
-          "end": 159.43
+          "start": 160.56,
+          "end": 163.33
         }
       ]
     },
@@ -549,14 +549,14 @@
       "scene": "S17",
       "heading": false,
       "text": "Drop a pebble from just one metre up, and it would hit the ground more than a thousand times faster than a rifle bullet!",
-      "start": 161.13,
-      "end": 166.14,
+      "start": 165.33,
+      "end": 171.14,
       "sentences": [
         {
           "index": 0,
           "text": "Drop a pebble from just one metre up, and it would hit the ground more than a thousand times faster than a rifle bullet!",
-          "start": 161.13,
-          "end": 166.14
+          "start": 165.33,
+          "end": 170.34
         }
       ]
     },
@@ -566,44 +566,44 @@
       "scene": "S18",
       "heading": false,
       "text": "They also spin. When the core collapsed, it kept its spin. Now it's tiny. And just like an ice skater pulling in their arms, it spins much faster. The fastest one we know turns about seven hundred times every second! A ball the size of a city, spinning faster than a kitchen blender.",
-      "start": 167.84,
-      "end": 182.77,
+      "start": 172.34,
+      "end": 188.07,
       "sentences": [
         {
           "index": 0,
           "text": "They also spin.",
-          "start": 167.84,
-          "end": 168.69
+          "start": 172.34,
+          "end": 173.19
         },
         {
           "index": 1,
           "text": "When the core collapsed, it kept its spin.",
-          "start": 169.09,
-          "end": 170.92
+          "start": 173.59,
+          "end": 175.42
         },
         {
           "index": 2,
           "text": "Now it's tiny.",
-          "start": 171.32,
-          "end": 172.01
+          "start": 175.82,
+          "end": 176.51
         },
         {
           "index": 3,
           "text": "And just like an ice skater pulling in their arms, it spins much faster.",
-          "start": 172.41,
-          "end": 175.69
+          "start": 176.91,
+          "end": 180.19
         },
         {
           "index": 4,
           "text": "The fastest one we know turns about seven hundred times every second!",
-          "start": 176.09,
-          "end": 179.25
+          "start": 180.59,
+          "end": 183.75
         },
         {
           "index": 5,
           "text": "A ball the size of a city, spinning faster than a kitchen blender.",
-          "start": 179.65,
-          "end": 182.77
+          "start": 184.15,
+          "end": 187.27
         }
       ]
     },
@@ -613,26 +613,26 @@
       "scene": "S19",
       "heading": false,
       "text": "And they're magnetic. Every neutron star we know has a magnetic field billions of times stronger than Earth's! And a special kind, called a magnetar, is about a thousand times stronger again.",
-      "start": 184.47,
-      "end": 194.27,
+      "start": 189.27,
+      "end": 199.87,
       "sentences": [
         {
           "index": 0,
           "text": "And they're magnetic.",
-          "start": 184.47,
-          "end": 185.31
+          "start": 189.27,
+          "end": 190.11
         },
         {
           "index": 1,
           "text": "Every neutron star we know has a magnetic field billions of times stronger than Earth's!",
-          "start": 185.71,
-          "end": 189.84
+          "start": 190.51,
+          "end": 194.64
         },
         {
           "index": 2,
           "text": "And a special kind, called a magnetar, is about a thousand times stronger again.",
-          "start": 190.24,
-          "end": 194.27
+          "start": 195.04,
+          "end": 199.07
         }
       ]
     },
@@ -642,20 +642,20 @@
       "scene": "S20",
       "heading": false,
       "text": "How strong is that? Put a magnet like that halfway to the Moon, and it would wipe the credit cards in your pocket, and pull the pens right out of it!",
-      "start": 195.97,
-      "end": 202.29,
+      "start": 201.07,
+      "end": 207.39,
       "sentences": [
         {
           "index": 0,
           "text": "How strong is that?",
-          "start": 195.97,
-          "end": 196.67
+          "start": 201.07,
+          "end": 201.77
         },
         {
           "index": 1,
           "text": "Put a magnet like that halfway to the Moon, and it would wipe the credit cards in your pocket, and pull the pens right out of it!",
-          "start": 197.07,
-          "end": 202.29
+          "start": 202.17,
+          "end": 207.39
         }
       ]
     },
@@ -665,26 +665,26 @@
       "scene": "S21",
       "heading": false,
       "text": "Now here is where it gets uncomfortable. When a neutron star is born, the explosion isn't perfectly even. So it gives the new star a kick, like a cannonball!",
-      "start": 207.69,
-      "end": 215.75,
+      "start": 212.79,
+      "end": 221.65,
       "sentences": [
         {
           "index": 0,
           "text": "Now here is where it gets uncomfortable.",
-          "start": 207.69,
-          "end": 209.31
+          "start": 212.79,
+          "end": 214.41
         },
         {
           "index": 1,
           "text": "When a neutron star is born, the explosion isn't perfectly even.",
-          "start": 209.71,
-          "end": 213.17
+          "start": 214.81,
+          "end": 218.27
         },
         {
           "index": 2,
           "text": "So it gives the new star a kick, like a cannonball!",
-          "start": 213.57,
-          "end": 215.75
+          "start": 218.67,
+          "end": 220.85
         }
       ]
     },
@@ -694,20 +694,20 @@
       "scene": "S22",
       "heading": false,
       "text": "Astronomers tracked hundreds of these stars, and found that the young ones race through space at incredible speed. So fast that they'd cross the whole width of Earth in about half a minute!",
-      "start": 217.45,
-      "end": 226.33,
+      "start": 222.85,
+      "end": 232.53,
       "sentences": [
         {
           "index": 0,
           "text": "Astronomers tracked hundreds of these stars, and found that the young ones race through space at incredible speed.",
-          "start": 217.45,
-          "end": 223.0
+          "start": 222.85,
+          "end": 228.4
         },
         {
           "index": 1,
           "text": "So fast that they'd cross the whole width of Earth in about half a minute!",
-          "start": 223.4,
-          "end": 226.33
+          "start": 228.8,
+          "end": 231.73
         }
       ]
     },
@@ -717,26 +717,26 @@
       "scene": "S23",
       "heading": false,
       "text": "The second problem is that most of them are invisible. Young neutron stars glow in X-rays, or flash radio beams, and those are the ones we find. But as they get older, they cool down and fade.",
-      "start": 228.03,
-      "end": 238.13,
+      "start": 233.73,
+      "end": 244.63,
       "sentences": [
         {
           "index": 0,
           "text": "The second problem is that most of them are invisible.",
-          "start": 228.03,
-          "end": 230.32
+          "start": 233.73,
+          "end": 236.02
         },
         {
           "index": 1,
           "text": "Young neutron stars glow in X-rays, or flash radio beams, and those are the ones we find.",
-          "start": 230.72,
-          "end": 235.57
+          "start": 236.42,
+          "end": 241.27
         },
         {
           "index": 2,
           "text": "But as they get older, they cool down and fade.",
-          "start": 235.97,
-          "end": 238.13
+          "start": 241.67,
+          "end": 243.83
         }
       ]
     },
@@ -746,26 +746,26 @@
       "scene": "S24",
       "heading": false,
       "text": "NASA thinks there are many millions of neutron stars in our galaxy. And we've found only a few thousand! The rest are out there in the dark, and we have no idea where.",
-      "start": 239.83,
-      "end": 248.46,
+      "start": 245.83,
+      "end": 255.26,
       "sentences": [
         {
           "index": 0,
           "text": "NASA thinks there are many millions of neutron stars in our galaxy.",
-          "start": 239.83,
-          "end": 243.41
+          "start": 245.83,
+          "end": 249.41
         },
         {
           "index": 1,
           "text": "And we've found only a few thousand!",
-          "start": 243.81,
-          "end": 245.27
+          "start": 249.81,
+          "end": 251.27
         },
         {
           "index": 2,
           "text": "The rest are out there in the dark, and we have no idea where.",
-          "start": 245.67,
-          "end": 248.46
+          "start": 251.67,
+          "end": 254.46
         }
       ]
     },
@@ -775,20 +775,20 @@
       "scene": "S25",
       "heading": false,
       "text": "The closest one we know of is a few hundred light-years away. That's so far that even its light takes centuries to reach us!",
-      "start": 250.16,
-      "end": 255.99,
+      "start": 256.46,
+      "end": 263.09,
       "sentences": [
         {
           "index": 0,
           "text": "The closest one we know of is a few hundred light-years away.",
-          "start": 250.16,
-          "end": 252.94
+          "start": 256.46,
+          "end": 259.24
         },
         {
           "index": 1,
           "text": "That's so far that even its light takes centuries to reach us!",
-          "start": 253.34,
-          "end": 255.99
+          "start": 259.64,
+          "end": 262.29
         }
       ]
     },
@@ -798,32 +798,32 @@
       "scene": "S26",
       "heading": false,
       "text": "So how worried should we be? Let's be honest. The European Space Agency's Gaia mission tracked the movement of millions of stars. And astronomers worked out that a star passes fairly close to us only about once every fifty thousand years.",
-      "start": 257.69,
-      "end": 270.99,
+      "start": 264.29,
+      "end": 278.39,
       "sentences": [
         {
           "index": 0,
           "text": "So how worried should we be?",
-          "start": 257.69,
-          "end": 258.91
+          "start": 264.29,
+          "end": 265.51
         },
         {
           "index": 1,
           "text": "Let's be honest.",
-          "start": 259.31,
-          "end": 260.05
+          "start": 265.91,
+          "end": 266.65
         },
         {
           "index": 2,
           "text": "The European Space Agency's Gaia mission tracked the movement of millions of stars.",
-          "start": 260.45,
-          "end": 264.94
+          "start": 267.05,
+          "end": 271.54
         },
         {
           "index": 3,
           "text": "And astronomers worked out that a star passes fairly close to us only about once every fifty thousand years.",
-          "start": 265.34,
-          "end": 270.99
+          "start": 271.94,
+          "end": 277.59
         }
       ]
     },
@@ -833,32 +833,32 @@
       "scene": "S27",
       "heading": false,
       "text": "The closest pass we know of is coming in a little over a million years. A star will slip through the far outer edge of our Solar System. And even that close pass is a huge miss! It's also just an ordinary star, not a neutron star.",
-      "start": 272.69,
-      "end": 285.0,
+      "start": 279.59,
+      "end": 292.7,
       "sentences": [
         {
           "index": 0,
           "text": "The closest pass we know of is coming in a little over a million years.",
-          "start": 272.69,
-          "end": 276.07
+          "start": 279.59,
+          "end": 282.97
         },
         {
           "index": 1,
           "text": "A star will slip through the far outer edge of our Solar System.",
-          "start": 276.47,
-          "end": 279.51
+          "start": 283.37,
+          "end": 286.41
         },
         {
           "index": 2,
           "text": "And even that close pass is a huge miss!",
-          "start": 279.91,
-          "end": 281.94
+          "start": 286.81,
+          "end": 288.84
         },
         {
           "index": 3,
           "text": "It's also just an ordinary star, not a neutron star.",
-          "start": 282.34,
-          "end": 285.0
+          "start": 289.24,
+          "end": 291.9
         }
       ]
     },
@@ -868,26 +868,26 @@
       "scene": "S28",
       "heading": false,
       "text": "Neutron stars are only a small part of all those passing stars, and Earth is a tiny target. So a direct hit is so unlikely that it's not worth losing sleep over. That's our own judgement, but it's a safe one.",
-      "start": 286.7,
-      "end": 298.1,
+      "start": 293.9,
+      "end": 306.1,
       "sentences": [
         {
           "index": 0,
           "text": "Neutron stars are only a small part of all those passing stars, and Earth is a tiny target.",
-          "start": 286.7,
-          "end": 291.8
+          "start": 293.9,
+          "end": 299.0
         },
         {
           "index": 1,
           "text": "So a direct hit is so unlikely that it's not worth losing sleep over.",
-          "start": 292.2,
-          "end": 295.82
+          "start": 299.4,
+          "end": 303.02
         },
         {
           "index": 2,
           "text": "That's our own judgement, but it's a safe one.",
-          "start": 296.22,
-          "end": 298.1
+          "start": 303.42,
+          "end": 305.3
         }
       ]
     },
@@ -897,20 +897,20 @@
       "scene": "S29",
       "heading": false,
       "text": "But unlikely is not impossible. So let's imagine it anyway!",
-      "start": 299.8,
-      "end": 303.18,
+      "start": 307.3,
+      "end": 310.68,
       "sentences": [
         {
           "index": 0,
           "text": "But unlikely is not impossible.",
-          "start": 299.8,
-          "end": 301.52
+          "start": 307.3,
+          "end": 309.02
         },
         {
           "index": 1,
           "text": "So let's imagine it anyway!",
-          "start": 301.92,
-          "end": 303.18
+          "start": 309.42,
+          "end": 310.68
         }
       ]
     },
@@ -920,38 +920,38 @@
       "scene": "S30",
       "heading": false,
       "text": "Here are the rules. One typical neutron star. Heavier than the Sun, the size of a city, racing through space, and aimed straight at Earth! Some of what comes next is from research. Some of it is our own calculation, and then you'll see an estimate sign.",
-      "start": 308.58,
-      "end": 321.13,
+      "start": 316.08,
+      "end": 329.43,
       "sentences": [
         {
           "index": 0,
           "text": "Here are the rules.",
-          "start": 308.58,
-          "end": 309.28
+          "start": 316.08,
+          "end": 316.78
         },
         {
           "index": 1,
           "text": "One typical neutron star.",
-          "start": 309.68,
-          "end": 311.02
+          "start": 317.18,
+          "end": 318.52
         },
         {
           "index": 2,
           "text": "Heavier than the Sun, the size of a city, racing through space, and aimed straight at Earth!",
-          "start": 311.42,
-          "end": 315.31
+          "start": 318.92,
+          "end": 322.81
         },
         {
           "index": 3,
           "text": "Some of what comes next is from research.",
-          "start": 315.71,
-          "end": 317.46
+          "start": 323.21,
+          "end": 324.96
         },
         {
           "index": 4,
           "text": "Some of it is our own calculation, and then you'll see an estimate sign.",
-          "start": 317.86,
-          "end": 321.13
+          "start": 325.36,
+          "end": 328.63
         }
       ]
     },
@@ -961,26 +961,26 @@
       "scene": "S31",
       "heading": false,
       "text": "And we'll count down to one moment. Zero hour. The moment Earth starts to break apart!",
-      "start": 322.83,
-      "end": 327.3,
+      "start": 330.63,
+      "end": 335.9,
       "sentences": [
         {
           "index": 0,
           "text": "And we'll count down to one moment.",
-          "start": 322.83,
-          "end": 324.12
+          "start": 330.63,
+          "end": 331.92
         },
         {
           "index": 1,
           "text": "Zero hour.",
-          "start": 324.52,
-          "end": 325.21
+          "start": 332.32,
+          "end": 333.01
         },
         {
           "index": 2,
           "text": "The moment Earth starts to break apart!",
-          "start": 325.61,
-          "end": 327.3
+          "start": 333.41,
+          "end": 335.1
         }
       ]
     },
@@ -990,38 +990,38 @@
       "scene": "S32",
       "heading": false,
       "text": "One year out. The neutron star is still far beyond the last planet. It's cold and dark. No telescope sees it shine. But it can't hide its gravity!",
-      "start": 329.0,
-      "end": 337.36,
+      "start": 337.1,
+      "end": 346.26,
       "sentences": [
         {
           "index": 0,
           "text": "One year out.",
-          "start": 329.0,
-          "end": 329.49
+          "start": 337.1,
+          "end": 337.59
         },
         {
           "index": 1,
           "text": "The neutron star is still far beyond the last planet.",
-          "start": 329.89,
-          "end": 332.6
+          "start": 337.99,
+          "end": 340.7
         },
         {
           "index": 2,
           "text": "It's cold and dark.",
-          "start": 333.0,
-          "end": 333.94
+          "start": 341.1,
+          "end": 342.04
         },
         {
           "index": 3,
           "text": "No telescope sees it shine.",
-          "start": 334.34,
-          "end": 335.75
+          "start": 342.44,
+          "end": 343.85
         },
         {
           "index": 4,
           "text": "But it can't hide its gravity!",
-          "start": 336.15,
-          "end": 337.36
+          "start": 344.25,
+          "end": 345.46
         }
       ]
     },
@@ -1031,32 +1031,32 @@
       "scene": "S33",
       "heading": false,
       "text": "Gravity bends light. So as it drifts in front of distant stars, they seem to brighten and shift for a moment. Icy objects at the edge of the Solar System start to drift off their paths. Astronomers would probably spot the pattern within months, do the maths, and realise it's heading our way!",
-      "start": 339.06,
-      "end": 353.84,
+      "start": 347.46,
+      "end": 363.04,
       "sentences": [
         {
           "index": 0,
           "text": "Gravity bends light.",
-          "start": 339.06,
-          "end": 339.98
+          "start": 347.46,
+          "end": 348.38
         },
         {
           "index": 1,
           "text": "So as it drifts in front of distant stars, they seem to brighten and shift for a moment.",
-          "start": 340.38,
-          "end": 344.4
+          "start": 348.78,
+          "end": 352.8
         },
         {
           "index": 2,
           "text": "Icy objects at the edge of the Solar System start to drift off their paths.",
-          "start": 344.8,
-          "end": 348.61
+          "start": 353.2,
+          "end": 357.01
         },
         {
           "index": 3,
           "text": "Astronomers would probably spot the pattern within months, do the maths, and realise it's heading our way!",
-          "start": 349.01,
-          "end": 353.84
+          "start": 357.41,
+          "end": 362.24
         }
       ]
     },
@@ -1066,32 +1066,32 @@
       "scene": "S34",
       "heading": false,
       "text": "Four months out. It crosses the orbit of Neptune. The giant planets feel its pull, and orbits that were steady for billions of years start to bend. Even the Sun gets tugged!",
-      "start": 355.54,
-      "end": 364.62,
+      "start": 364.24,
+      "end": 374.12,
       "sentences": [
         {
           "index": 0,
           "text": "Four months out.",
-          "start": 355.54,
-          "end": 356.16
+          "start": 364.24,
+          "end": 364.86
         },
         {
           "index": 1,
           "text": "It crosses the orbit of Neptune.",
-          "start": 356.56,
-          "end": 358.18
+          "start": 365.26,
+          "end": 366.88
         },
         {
           "index": 2,
           "text": "The giant planets feel its pull, and orbits that were steady for billions of years start to bend.",
-          "start": 358.58,
-          "end": 363.09
+          "start": 367.28,
+          "end": 371.79
         },
         {
           "index": 3,
           "text": "Even the Sun gets tugged!",
-          "start": 363.49,
-          "end": 364.62
+          "start": 372.19,
+          "end": 373.32
         }
       ]
     },
@@ -1101,32 +1101,32 @@
       "scene": "S35",
       "heading": false,
       "text": "Three weeks out. It passes the distance of Jupiter. Look up with good binoculars, and you'd see nothing at all! Only big telescopes would catch a tiny bending of starlight, around an empty point in the sky.",
-      "start": 366.32,
-      "end": 376.87,
+      "start": 375.32,
+      "end": 386.67,
       "sentences": [
         {
           "index": 0,
           "text": "Three weeks out.",
-          "start": 366.32,
-          "end": 367.01
+          "start": 375.32,
+          "end": 376.01
         },
         {
           "index": 1,
           "text": "It passes the distance of Jupiter.",
-          "start": 367.41,
-          "end": 369.03
+          "start": 376.41,
+          "end": 378.03
         },
         {
           "index": 2,
           "text": "Look up with good binoculars, and you'd see nothing at all!",
-          "start": 369.43,
-          "end": 371.76
+          "start": 378.43,
+          "end": 380.76
         },
         {
           "index": 3,
           "text": "Only big telescopes would catch a tiny bending of starlight, around an empty point in the sky.",
-          "start": 372.16,
-          "end": 376.87
+          "start": 381.16,
+          "end": 385.87
         }
       ]
     },
@@ -1136,26 +1136,26 @@
       "scene": "S36",
       "heading": false,
       "text": "Five days out. The neutron star is now almost as close as the Sun. And from this moment, it pulls on Earth harder than the Sun does!",
-      "start": 378.57,
-      "end": 385.78,
+      "start": 387.87,
+      "end": 395.88,
       "sentences": [
         {
           "index": 0,
           "text": "Five days out.",
-          "start": 378.57,
-          "end": 379.26
+          "start": 387.87,
+          "end": 388.56
         },
         {
           "index": 1,
           "text": "The neutron star is now almost as close as the Sun.",
-          "start": 379.66,
-          "end": 382.53
+          "start": 388.96,
+          "end": 391.83
         },
         {
           "index": 2,
           "text": "And from this moment, it pulls on Earth harder than the Sun does!",
-          "start": 382.93,
-          "end": 385.78
+          "start": 392.23,
+          "end": 395.08
         }
       ]
     },
@@ -1165,20 +1165,20 @@
       "scene": "S37",
       "heading": false,
       "text": "The path that gave us steady years and seasons for billions of years is no longer ours. We now belong to the neutron star.",
-      "start": 387.48,
-      "end": 393.86,
+      "start": 397.08,
+      "end": 403.46,
       "sentences": [
         {
           "index": 0,
           "text": "The path that gave us steady years and seasons for billions of years is no longer ours.",
-          "start": 387.48,
-          "end": 391.91
+          "start": 397.08,
+          "end": 401.51
         },
         {
           "index": 1,
           "text": "We now belong to the neutron star.",
-          "start": 392.31,
-          "end": 393.86
+          "start": 401.91,
+          "end": 403.46
         }
       ]
     },
@@ -1188,20 +1188,20 @@
       "scene": "S38",
       "heading": false,
       "text": "Between three and four days out. The neutron star now pulls on our oceans as strongly as the Moon does!",
-      "start": 399.26,
-      "end": 404.54,
+      "start": 408.86,
+      "end": 414.94,
       "sentences": [
         {
           "index": 0,
           "text": "Between three and four days out.",
-          "start": 399.26,
-          "end": 400.7
+          "start": 408.86,
+          "end": 410.3
         },
         {
           "index": 1,
           "text": "The neutron star now pulls on our oceans as strongly as the Moon does!",
-          "start": 401.1,
-          "end": 404.54
+          "start": 410.7,
+          "end": 414.14
         }
       ]
     },
@@ -1211,26 +1211,26 @@
       "scene": "S39",
       "heading": false,
       "text": "Tides happen because gravity pulls harder on the side of Earth that's closer, and more weakly on the far side. That stretches the planet very slightly, and the oceans follow the stretch. That's why most coasts get two high tides a day.",
-      "start": 406.24,
-      "end": 418.21,
+      "start": 416.14,
+      "end": 428.91,
       "sentences": [
         {
           "index": 0,
           "text": "Tides happen because gravity pulls harder on the side of Earth that's closer, and more weakly on the far side.",
-          "start": 406.24,
-          "end": 411.78
+          "start": 416.14,
+          "end": 421.68
         },
         {
           "index": 1,
           "text": "That stretches the planet very slightly, and the oceans follow the stretch.",
-          "start": 412.18,
-          "end": 415.63
+          "start": 422.08,
+          "end": 425.53
         },
         {
           "index": 2,
           "text": "That's why most coasts get two high tides a day.",
-          "start": 416.03,
-          "end": 418.21
+          "start": 425.93,
+          "end": 428.11
         }
       ]
     },
@@ -1240,26 +1240,26 @@
       "scene": "S40",
       "heading": false,
       "text": "But tides depend on distance in a brutal way. Halve the distance, and the pull gets eight times stronger! And the gap is closing every single second.",
-      "start": 419.91,
-      "end": 427.32,
+      "start": 430.11,
+      "end": 438.32,
       "sentences": [
         {
           "index": 0,
           "text": "But tides depend on distance in a brutal way.",
-          "start": 419.91,
-          "end": 422.05
+          "start": 430.11,
+          "end": 432.25
         },
         {
           "index": 1,
           "text": "Halve the distance, and the pull gets eight times stronger!",
-          "start": 422.45,
-          "end": 424.82
+          "start": 432.65,
+          "end": 435.02
         },
         {
           "index": 2,
           "text": "And the gap is closing every single second.",
-          "start": 425.22,
-          "end": 427.32
+          "start": 435.42,
+          "end": 437.52
         }
       ]
     },
@@ -1269,26 +1269,26 @@
       "scene": "S41",
       "heading": false,
       "text": "Two days out. The pull on our oceans is now about five times the Moon's. On the coasts, high tides would likely climb far higher than normal, and higher again with every cycle!",
-      "start": 429.02,
-      "end": 438.35,
+      "start": 439.52,
+      "end": 449.65,
       "sentences": [
         {
           "index": 0,
           "text": "Two days out.",
-          "start": 429.02,
-          "end": 429.66
+          "start": 439.52,
+          "end": 440.16
         },
         {
           "index": 1,
           "text": "The pull on our oceans is now about five times the Moon's.",
-          "start": 430.06,
-          "end": 432.92
+          "start": 440.56,
+          "end": 443.42
         },
         {
           "index": 2,
           "text": "On the coasts, high tides would likely climb far higher than normal, and higher again with every cycle!",
-          "start": 433.32,
-          "end": 438.35
+          "start": 443.82,
+          "end": 448.85
         }
       ]
     },
@@ -1298,20 +1298,20 @@
       "scene": "S42",
       "heading": false,
       "text": "Somewhere between two days and one day out, we lose the Moon! The neutron star's pull is now so strong that Earth can't hold on to its own Moon.",
-      "start": 440.05,
-      "end": 447.54,
+      "start": 450.85,
+      "end": 459.14,
       "sentences": [
         {
           "index": 0,
           "text": "Somewhere between two days and one day out, we lose the Moon!",
-          "start": 440.05,
-          "end": 442.81
+          "start": 450.85,
+          "end": 453.61
         },
         {
           "index": 1,
           "text": "The neutron star's pull is now so strong that Earth can't hold on to its own Moon.",
-          "start": 443.21,
-          "end": 447.54
+          "start": 454.01,
+          "end": 458.34
         }
       ]
     },
@@ -1321,20 +1321,20 @@
       "scene": "S43",
       "heading": false,
       "text": "It might be flung off into space, swallowed by the neutron star, or sent crashing into Earth. It all depends on where it is at that moment.",
-      "start": 449.24,
-      "end": 456.12,
+      "start": 460.34,
+      "end": 467.22,
       "sentences": [
         {
           "index": 0,
           "text": "It might be flung off into space, swallowed by the neutron star, or sent crashing into Earth.",
-          "start": 449.24,
-          "end": 453.84
+          "start": 460.34,
+          "end": 464.94
         },
         {
           "index": 1,
           "text": "It all depends on where it is at that moment.",
-          "start": 454.24,
-          "end": 456.12
+          "start": 465.34,
+          "end": 467.22
         }
       ]
     },
@@ -1344,32 +1344,32 @@
       "scene": "S44",
       "heading": false,
       "text": "Eight hours out. The neutron star is closer than any planet ever gets. Its tidal pull is now hundreds of times the Moon's! This is no longer just about water.",
-      "start": 461.52,
-      "end": 470.42,
+      "start": 472.62,
+      "end": 482.32,
       "sentences": [
         {
           "index": 0,
           "text": "Eight hours out.",
-          "start": 461.52,
-          "end": 462.16
+          "start": 472.62,
+          "end": 473.26
         },
         {
           "index": 1,
           "text": "The neutron star is closer than any planet ever gets.",
-          "start": 462.56,
-          "end": 465.48
+          "start": 473.66,
+          "end": 476.58
         },
         {
           "index": 2,
           "text": "Its tidal pull is now hundreds of times the Moon's!",
-          "start": 465.88,
-          "end": 468.37
+          "start": 476.98,
+          "end": 479.47
         },
         {
           "index": 3,
           "text": "This is no longer just about water.",
-          "start": 468.77,
-          "end": 470.42
+          "start": 479.87,
+          "end": 481.52
         }
       ]
     },
@@ -1379,32 +1379,32 @@
       "scene": "S45",
       "heading": false,
       "text": "Even the solid ground under your feet rises and falls a tiny bit with the Moon. You've never felt it. Only instruments can. Multiply that by hundreds, and the rock itself starts to flex!",
-      "start": 472.12,
-      "end": 482.09,
+      "start": 483.52,
+      "end": 494.29,
       "sentences": [
         {
           "index": 0,
           "text": "Even the solid ground under your feet rises and falls a tiny bit with the Moon.",
-          "start": 472.12,
-          "end": 475.92
+          "start": 483.52,
+          "end": 487.32
         },
         {
           "index": 1,
           "text": "You've never felt it.",
-          "start": 476.32,
-          "end": 477.14
+          "start": 487.72,
+          "end": 488.54
         },
         {
           "index": 2,
           "text": "Only instruments can.",
-          "start": 477.54,
-          "end": 478.7
+          "start": 488.94,
+          "end": 490.1
         },
         {
           "index": 3,
           "text": "Multiply that by hundreds, and the rock itself starts to flex!",
-          "start": 479.1,
-          "end": 482.09
+          "start": 490.5,
+          "end": 493.49
         }
       ]
     },
@@ -1414,26 +1414,26 @@
       "scene": "S46",
       "heading": false,
       "text": "Nobody can say exactly what happens next. But it's very likely that earthquakes and volcanic eruptions would break out around the planet! By now, life on the surface would be in serious trouble.",
-      "start": 483.79,
-      "end": 493.65,
+      "start": 495.49,
+      "end": 506.15,
       "sentences": [
         {
           "index": 0,
           "text": "Nobody can say exactly what happens next.",
-          "start": 483.79,
-          "end": 486.01
+          "start": 495.49,
+          "end": 497.71
         },
         {
           "index": 1,
           "text": "But it's very likely that earthquakes and volcanic eruptions would break out around the planet!",
-          "start": 486.41,
-          "end": 490.72
+          "start": 498.11,
+          "end": 502.42
         },
         {
           "index": 2,
           "text": "By now, life on the surface would be in serious trouble.",
-          "start": 491.12,
-          "end": 493.65
+          "start": 502.82,
+          "end": 505.35
         }
       ]
     },
@@ -1443,26 +1443,26 @@
       "scene": "S47",
       "heading": false,
       "text": "And you still can't see it! Even in a telescope, the star is too small and too dark. What you'd see is the stars around one empty point smearing into little arcs, as their light bends around it.",
-      "start": 495.35,
-      "end": 505.24,
+      "start": 507.35,
+      "end": 518.04,
       "sentences": [
         {
           "index": 0,
           "text": "And you still can't see it!",
-          "start": 495.35,
-          "end": 496.31
+          "start": 507.35,
+          "end": 508.31
         },
         {
           "index": 1,
           "text": "Even in a telescope, the star is too small and too dark.",
-          "start": 496.71,
-          "end": 499.69
+          "start": 508.71,
+          "end": 511.69
         },
         {
           "index": 2,
           "text": "What you'd see is the stars around one empty point smearing into little arcs, as their light bends around it.",
-          "start": 500.09,
-          "end": 505.24
+          "start": 512.09,
+          "end": 517.24
         }
       ]
     },
@@ -1472,26 +1472,26 @@
       "scene": "S48",
       "heading": false,
       "text": "About an hour out. The neutron star's pull is now tens of thousands of times the Moon's! The near side of Earth is pulled so much harder than the far side that the whole planet stretches into an egg.",
-      "start": 506.94,
-      "end": 517.18,
+      "start": 519.24,
+      "end": 529.48,
       "sentences": [
         {
           "index": 0,
           "text": "About an hour out.",
-          "start": 506.94,
-          "end": 507.71
+          "start": 519.24,
+          "end": 520.01
         },
         {
           "index": 1,
           "text": "The neutron star's pull is now tens of thousands of times the Moon's!",
-          "start": 508.11,
-          "end": 511.57
+          "start": 520.41,
+          "end": 523.87
         },
         {
           "index": 2,
           "text": "The near side of Earth is pulled so much harder than the far side that the whole planet stretches into an egg.",
-          "start": 511.97,
-          "end": 517.18
+          "start": 524.27,
+          "end": 529.48
         }
       ]
     },
@@ -1501,26 +1501,26 @@
       "scene": "S49",
       "heading": false,
       "text": "Around any heavy object, there's a danger zone. Inside it, the stretching force beats the gravity holding a planet together. Astronomers call it the Roche limit.",
-      "start": 522.58,
-      "end": 530.89,
+      "start": 534.88,
+      "end": 543.99,
       "sentences": [
         {
           "index": 0,
           "text": "Around any heavy object, there's a danger zone.",
-          "start": 522.58,
-          "end": 524.89
+          "start": 534.88,
+          "end": 537.19
         },
         {
           "index": 1,
           "text": "Inside it, the stretching force beats the gravity holding a planet together.",
-          "start": 525.29,
-          "end": 528.91
+          "start": 537.59,
+          "end": 541.21
         },
         {
           "index": 2,
           "text": "Astronomers call it the Roche limit.",
-          "start": 529.31,
-          "end": 530.89
+          "start": 541.61,
+          "end": 543.19
         }
       ]
     },
@@ -1530,20 +1530,20 @@
       "scene": "S50",
       "heading": false,
       "text": "For Earth and our neutron star, that line lies just beyond where the Moon used to be. Exactly where depends on how stiff, or how runny, a planet behaves when it's pulled this hard.",
-      "start": 532.59,
-      "end": 541.99,
+      "start": 545.19,
+      "end": 555.39,
       "sentences": [
         {
           "index": 0,
           "text": "For Earth and our neutron star, that line lies just beyond where the Moon used to be.",
-          "start": 532.59,
-          "end": 536.94
+          "start": 545.19,
+          "end": 549.54
         },
         {
           "index": 1,
           "text": "Exactly where depends on how stiff, or how runny, a planet behaves when it's pulled this hard.",
-          "start": 537.34,
-          "end": 541.99
+          "start": 549.94,
+          "end": 554.59
         }
       ]
     },
@@ -1553,20 +1553,20 @@
       "scene": "S51",
       "heading": false,
       "text": "Earth crosses the line. Zero hour!",
-      "start": 543.69,
-      "end": 545.87,
+      "start": 556.59,
+      "end": 559.57,
       "sentences": [
         {
           "index": 0,
           "text": "Earth crosses the line.",
-          "start": 543.69,
-          "end": 544.82
+          "start": 556.59,
+          "end": 557.72
         },
         {
           "index": 1,
           "text": "Zero hour!",
-          "start": 545.22,
-          "end": 545.87
+          "start": 558.12,
+          "end": 558.77
         }
       ]
     },
@@ -1576,38 +1576,38 @@
       "scene": "S52",
       "heading": false,
       "text": "You might picture a giant crash, like an asteroid hitting the ground. That's the myth. It doesn't happen like that. Earth comes apart like chewing gum being pulled! The near side is pulled ahead, the far side lags behind, and the planet stretches into a long, glowing stream.",
-      "start": 547.57,
-      "end": 561.87,
+      "start": 560.77,
+      "end": 575.87,
       "sentences": [
         {
           "index": 0,
           "text": "You might picture a giant crash, like an asteroid hitting the ground.",
-          "start": 547.57,
-          "end": 550.91
+          "start": 560.77,
+          "end": 564.11
         },
         {
           "index": 1,
           "text": "That's the myth.",
-          "start": 551.31,
-          "end": 551.89
+          "start": 564.51,
+          "end": 565.09
         },
         {
           "index": 2,
           "text": "It doesn't happen like that.",
-          "start": 552.29,
-          "end": 553.33
+          "start": 565.49,
+          "end": 566.53
         },
         {
           "index": 3,
           "text": "Earth comes apart like chewing gum being pulled!",
-          "start": 553.73,
-          "end": 555.6
+          "start": 566.93,
+          "end": 568.8
         },
         {
           "index": 4,
           "text": "The near side is pulled ahead, the far side lags behind, and the planet stretches into a long, glowing stream.",
-          "start": 556.0,
-          "end": 561.87
+          "start": 569.2,
+          "end": 575.07
         }
       ]
     },
@@ -1617,38 +1617,38 @@
       "scene": "S53",
       "heading": false,
       "text": "The oceans go first. Then the crust. Then the rock below it. Then the iron core. In our scenario, it's all over in about half an hour, or even less!",
-      "start": 563.57,
-      "end": 571.93,
+      "start": 577.07,
+      "end": 586.23,
       "sentences": [
         {
           "index": 0,
           "text": "The oceans go first.",
-          "start": 563.57,
-          "end": 564.64
+          "start": 577.07,
+          "end": 578.14
         },
         {
           "index": 1,
           "text": "Then the crust.",
-          "start": 565.04,
-          "end": 565.64
+          "start": 578.54,
+          "end": 579.14
         },
         {
           "index": 2,
           "text": "Then the rock below it.",
-          "start": 566.04,
-          "end": 566.9
+          "start": 579.54,
+          "end": 580.4
         },
         {
           "index": 3,
           "text": "Then the iron core.",
-          "start": 567.3,
-          "end": 568.18
+          "start": 580.8,
+          "end": 581.68
         },
         {
           "index": 4,
           "text": "In our scenario, it's all over in about half an hour, or even less!",
-          "start": 568.58,
-          "end": 571.93
+          "start": 582.08,
+          "end": 585.43
         }
       ]
     },
@@ -1658,20 +1658,20 @@
       "scene": "S54",
       "heading": false,
       "text": "The stream pours onto the neutron star. And anything that falls onto a neutron star hits at more than half the speed of light!",
-      "start": 573.63,
-      "end": 579.72,
+      "start": 587.43,
+      "end": 594.32,
       "sentences": [
         {
           "index": 0,
           "text": "The stream pours onto the neutron star.",
-          "start": 573.63,
-          "end": 575.58
+          "start": 587.43,
+          "end": 589.38
         },
         {
           "index": 1,
           "text": "And anything that falls onto a neutron star hits at more than half the speed of light!",
-          "start": 575.98,
-          "end": 579.72
+          "start": 589.78,
+          "end": 593.52
         }
       ]
     },
@@ -1681,20 +1681,20 @@
       "scene": "S55",
       "heading": false,
       "text": "We tried to work out how much energy that releases. The number is so long that it needs around forty zeros!",
-      "start": 581.42,
-      "end": 586.73,
+      "start": 595.52,
+      "end": 601.63,
       "sentences": [
         {
           "index": 0,
           "text": "We tried to work out how much energy that releases.",
-          "start": 581.42,
-          "end": 583.65
+          "start": 595.52,
+          "end": 597.75
         },
         {
           "index": 1,
           "text": "The number is so long that it needs around forty zeros!",
-          "start": 584.05,
-          "end": 586.73
+          "start": 598.15,
+          "end": 600.83
         }
       ]
     },
@@ -1704,20 +1704,20 @@
       "scene": "S56",
       "heading": false,
       "text": "The asteroid that wiped out the dinosaurs caused one of the worst days in Earth's history. Earth falling onto a neutron star would release roughly a hundred million billion times more energy!",
-      "start": 588.43,
-      "end": 597.98,
+      "start": 602.83,
+      "end": 613.18,
       "sentences": [
         {
           "index": 0,
           "text": "The asteroid that wiped out the dinosaurs caused one of the worst days in Earth's history.",
-          "start": 588.43,
-          "end": 592.8
+          "start": 602.83,
+          "end": 607.2
         },
         {
           "index": 1,
           "text": "Earth falling onto a neutron star would release roughly a hundred million billion times more energy!",
-          "start": 593.2,
-          "end": 597.98
+          "start": 607.6,
+          "end": 612.38
         }
       ]
     },
@@ -1727,32 +1727,32 @@
       "scene": "S57",
       "heading": false,
       "text": "Or try this. It's as much energy as our Sun gives out in millions of years! Most of it would come out as X-rays and gamma rays. From another star system, it would probably look like a sudden flash, from a spot that had been dark a moment before.",
-      "start": 599.68,
-      "end": 612.02,
+      "start": 614.38,
+      "end": 627.52,
       "sentences": [
         {
           "index": 0,
           "text": "Or try this.",
-          "start": 599.68,
-          "end": 600.35
+          "start": 614.38,
+          "end": 615.05
         },
         {
           "index": 1,
           "text": "It's as much energy as our Sun gives out in millions of years!",
-          "start": 600.75,
-          "end": 603.61
+          "start": 615.45,
+          "end": 618.31
         },
         {
           "index": 2,
           "text": "Most of it would come out as X-rays and gamma rays.",
-          "start": 604.01,
-          "end": 606.32
+          "start": 618.71,
+          "end": 621.02
         },
         {
           "index": 3,
           "text": "From another star system, it would probably look like a sudden flash, from a spot that had been dark a moment before.",
-          "start": 606.72,
-          "end": 612.02
+          "start": 621.42,
+          "end": 626.72
         }
       ]
     },
@@ -1762,26 +1762,26 @@
       "scene": "S58",
       "heading": false,
       "text": "And the neutron star? It barely notices! Squeeze the whole planet that hard, and every ocean, every mountain and every city would fit in a ball about three football pitches wide.",
-      "start": 613.72,
-      "end": 623.21,
+      "start": 628.72,
+      "end": 638.21,
       "sentences": [
         {
           "index": 0,
           "text": "And the neutron star?",
-          "start": 613.72,
-          "end": 614.67
+          "start": 628.72,
+          "end": 629.67
         },
         {
           "index": 1,
           "text": "It barely notices!",
-          "start": 615.07,
-          "end": 616.02
+          "start": 630.07,
+          "end": 631.02
         },
         {
           "index": 2,
           "text": "Squeeze the whole planet that hard, and every ocean, every mountain and every city would fit in a ball about three football pitches wide.",
-          "start": 616.42,
-          "end": 623.21
+          "start": 631.42,
+          "end": 638.21
         }
       ]
     },
@@ -1791,20 +1791,20 @@
       "scene": "S59",
       "heading": false,
       "text": "Our scenario was the worst case: perfect aim. But a neutron star wouldn't need perfect aim to end us.",
-      "start": 628.61,
-      "end": 634.1,
+      "start": 643.61,
+      "end": 649.9,
       "sentences": [
         {
           "index": 0,
           "text": "Our scenario was the worst case: perfect aim.",
-          "start": 628.61,
-          "end": 630.95
+          "start": 643.61,
+          "end": 645.95
         },
         {
           "index": 1,
           "text": "But a neutron star wouldn't need perfect aim to end us.",
-          "start": 631.35,
-          "end": 634.1
+          "start": 646.35,
+          "end": 649.1
         }
       ]
     },
@@ -1814,38 +1814,38 @@
       "scene": "S60",
       "heading": false,
       "text": "Remember, five days out, it was already pulling on Earth harder than the Sun. So even a near miss could still bend our orbit. Closer to the Sun, further away, or out of the Solar System completely! A big enough change would make Earth too hot or too cold. We might survive the fly-by, but probably not the new orbit.",
-      "start": 635.8,
-      "end": 652.25,
+      "start": 651.1,
+      "end": 668.35,
       "sentences": [
         {
           "index": 0,
           "text": "Remember, five days out, it was already pulling on Earth harder than the Sun.",
-          "start": 635.8,
-          "end": 639.57
+          "start": 651.1,
+          "end": 654.87
         },
         {
           "index": 1,
           "text": "So even a near miss could still bend our orbit.",
-          "start": 639.97,
-          "end": 641.97
+          "start": 655.27,
+          "end": 657.27
         },
         {
           "index": 2,
           "text": "Closer to the Sun, further away, or out of the Solar System completely!",
-          "start": 642.37,
-          "end": 645.86
+          "start": 657.67,
+          "end": 661.16
         },
         {
           "index": 3,
           "text": "A big enough change would make Earth too hot or too cold.",
-          "start": 646.26,
-          "end": 648.99
+          "start": 661.56,
+          "end": 664.29
         },
         {
           "index": 4,
           "text": "We might survive the fly-by, but probably not the new orbit.",
-          "start": 649.39,
-          "end": 652.25
+          "start": 664.69,
+          "end": 667.55
         }
       ]
     },
@@ -1855,20 +1855,20 @@
       "scene": "S61",
       "heading": false,
       "text": "And a young, active neutron star can hurt us from much further away. Just after Christmas in 2004, a magnetar halfway across our galaxy had a giant flare!",
-      "start": 653.95,
-      "end": 662.68,
+      "start": 669.55,
+      "end": 679.08,
       "sentences": [
         {
           "index": 0,
           "text": "And a young, active neutron star can hurt us from much further away.",
-          "start": 653.95,
-          "end": 657.17
+          "start": 669.55,
+          "end": 672.77
         },
         {
           "index": 1,
           "text": "Just after Christmas in 2004, a magnetar halfway across our galaxy had a giant flare!",
-          "start": 657.57,
-          "end": 662.68
+          "start": 673.17,
+          "end": 678.28
         }
       ]
     },
@@ -1878,20 +1878,20 @@
       "scene": "S62",
       "heading": false,
       "text": "In a fraction of a second, it released more energy than our Sun gives out in a hundred thousand years! And even from that far away, it disturbed Earth's upper atmosphere.",
-      "start": 664.38,
-      "end": 672.22,
+      "start": 680.28,
+      "end": 688.92,
       "sentences": [
         {
           "index": 0,
           "text": "In a fraction of a second, it released more energy than our Sun gives out in a hundred thousand years!",
-          "start": 664.38,
-          "end": 668.98
+          "start": 680.28,
+          "end": 684.88
         },
         {
           "index": 1,
           "text": "And even from that far away, it disturbed Earth's upper atmosphere.",
-          "start": 669.38,
-          "end": 672.22
+          "start": 685.28,
+          "end": 688.12
         }
       ]
     },
@@ -1901,26 +1901,26 @@
       "scene": "S63",
       "heading": false,
       "text": "Astronomers say a flare like that, close enough to us, could destroy much of the ozone layer, the shield that protects us from the Sun's harmful rays. The good news? There is no known magnetar anywhere near that close!",
-      "start": 673.92,
-      "end": 684.8,
+      "start": 690.12,
+      "end": 701.0,
       "sentences": [
         {
           "index": 0,
           "text": "Astronomers say a flare like that, close enough to us, could destroy much of the ozone layer, the shield that protects us from the Sun's harmful rays.",
-          "start": 673.92,
-          "end": 680.78
+          "start": 690.12,
+          "end": 696.98
         },
         {
           "index": 1,
           "text": "The good news?",
-          "start": 681.18,
-          "end": 681.83
+          "start": 697.38,
+          "end": 698.03
         },
         {
           "index": 2,
           "text": "There is no known magnetar anywhere near that close!",
-          "start": 682.23,
-          "end": 684.8
+          "start": 698.43,
+          "end": 701.0
         }
       ]
     },
@@ -1930,26 +1930,26 @@
       "scene": "S64",
       "heading": false,
       "text": "So neutron stars are some of the most dangerous objects in the galaxy, and you'd never see one coming. But here's the twist I promised. They might also be the reason you own anything made of gold!",
-      "start": 690.2,
-      "end": 699.97,
+      "start": 706.4,
+      "end": 716.97,
       "sentences": [
         {
           "index": 0,
           "text": "So neutron stars are some of the most dangerous objects in the galaxy, and you'd never see one coming.",
-          "start": 690.2,
-          "end": 695.32
+          "start": 706.4,
+          "end": 711.52
         },
         {
           "index": 1,
           "text": "But here's the twist I promised.",
-          "start": 695.72,
-          "end": 697.05
+          "start": 711.92,
+          "end": 713.25
         },
         {
           "index": 2,
           "text": "They might also be the reason you own anything made of gold!",
-          "start": 697.45,
-          "end": 699.97
+          "start": 713.65,
+          "end": 716.17
         }
       ]
     },
@@ -1959,26 +1959,26 @@
       "scene": "S65",
       "heading": false,
       "text": "In August 2017, detectors on Earth felt a tiny shiver in space itself. A gravitational wave! It came from two neutron stars in another galaxy, spiralling into each other and crashing together.",
-      "start": 701.67,
-      "end": 713.38,
+      "start": 718.17,
+      "end": 730.68,
       "sentences": [
         {
           "index": 0,
           "text": "In August 2017, detectors on Earth felt a tiny shiver in space itself.",
-          "start": 701.67,
-          "end": 706.31
+          "start": 718.17,
+          "end": 722.81
         },
         {
           "index": 1,
           "text": "A gravitational wave!",
-          "start": 706.71,
-          "end": 707.81
+          "start": 723.21,
+          "end": 724.31
         },
         {
           "index": 2,
           "text": "It came from two neutron stars in another galaxy, spiralling into each other and crashing together.",
-          "start": 708.21,
-          "end": 713.38
+          "start": 724.71,
+          "end": 729.88
         }
       ]
     },
@@ -1988,26 +1988,26 @@
       "scene": "S66",
       "heading": false,
       "text": "Telescopes around the world turned to look. In the glowing cloud from that crash, they found the signs of heavy elements being made. NASA says that single crash forged hundreds of Earths' worth of gold and platinum!",
-      "start": 715.08,
-      "end": 725.99,
+      "start": 731.88,
+      "end": 743.59,
       "sentences": [
         {
           "index": 0,
           "text": "Telescopes around the world turned to look.",
-          "start": 715.08,
-          "end": 717.15
+          "start": 731.88,
+          "end": 733.95
         },
         {
           "index": 1,
           "text": "In the glowing cloud from that crash, they found the signs of heavy elements being made.",
-          "start": 717.55,
-          "end": 721.59
+          "start": 734.35,
+          "end": 738.39
         },
         {
           "index": 2,
           "text": "NASA says that single crash forged hundreds of Earths' worth of gold and platinum!",
-          "start": 721.99,
-          "end": 725.99
+          "start": 738.79,
+          "end": 742.79
         }
       ]
     },
@@ -2017,26 +2017,26 @@
       "scene": "S67",
       "heading": false,
       "text": "Scientists think crashes like this are one of the main ways the universe makes its heavy elements. They're still debating how much comes from neutron stars, and how much from other exploding stars. But it's quite possible that some of the gold in a ring near you was made when two dead stars collided, long before Earth existed!",
-      "start": 727.69,
-      "end": 743.26,
+      "start": 744.79,
+      "end": 761.16,
       "sentences": [
         {
           "index": 0,
           "text": "Scientists think crashes like this are one of the main ways the universe makes its heavy elements.",
-          "start": 727.69,
-          "end": 732.05
+          "start": 744.79,
+          "end": 749.15
         },
         {
           "index": 1,
           "text": "They're still debating how much comes from neutron stars, and how much from other exploding stars.",
-          "start": 732.45,
-          "end": 736.94
+          "start": 749.55,
+          "end": 754.04
         },
         {
           "index": 2,
           "text": "But it's quite possible that some of the gold in a ring near you was made when two dead stars collided, long before Earth existed!",
-          "start": 737.34,
-          "end": 743.26
+          "start": 754.44,
+          "end": 760.36
         }
       ]
     },
@@ -2046,14 +2046,14 @@
       "scene": "S68",
       "heading": false,
       "text": "So the same objects that could tear our planet apart may have helped to build it.",
-      "start": 744.96,
-      "end": 748.41,
+      "start": 762.36,
+      "end": 765.81,
       "sentences": [
         {
           "index": 0,
           "text": "So the same objects that could tear our planet apart may have helped to build it.",
-          "start": 744.96,
-          "end": 748.41
+          "start": 762.36,
+          "end": 765.81
         }
       ]
     },
@@ -2063,32 +2063,32 @@
       "scene": "S69",
       "heading": false,
       "text": "So, what if a neutron star came for Earth? It would steal our orbit, then our Moon, then our oceans, and finally the planet itself. Long before any crash! And right now, we know of no neutron star heading our way.",
-      "start": 753.81,
-      "end": 764.67,
+      "start": 771.21,
+      "end": 782.87,
       "sentences": [
         {
           "index": 0,
           "text": "So, what if a neutron star came for Earth?",
-          "start": 753.81,
-          "end": 755.88
+          "start": 771.21,
+          "end": 773.28
         },
         {
           "index": 1,
           "text": "It would steal our orbit, then our Moon, then our oceans, and finally the planet itself.",
-          "start": 756.28,
-          "end": 760.17
+          "start": 773.68,
+          "end": 777.57
         },
         {
           "index": 2,
           "text": "Long before any crash!",
-          "start": 760.57,
-          "end": 761.69
+          "start": 777.97,
+          "end": 779.09
         },
         {
           "index": 3,
           "text": "And right now, we know of no neutron star heading our way.",
-          "start": 762.09,
-          "end": 764.67
+          "start": 779.49,
+          "end": 782.07
         }
       ]
     },
@@ -2098,26 +2098,26 @@
       "scene": "S70",
       "heading": false,
       "text": "If you enjoyed this, there are more big questions waiting for you in the other videos on this channel. Subscribe so you don't miss the next one! And keep asking the big questions.",
-      "start": 766.37,
-      "end": 774.9,
+      "start": 784.07,
+      "end": 792.6,
       "sentences": [
         {
           "index": 0,
           "text": "If you enjoyed this, there are more big questions waiting for you in the other videos on this channel.",
-          "start": 766.37,
-          "end": 770.73
+          "start": 784.07,
+          "end": 788.43
         },
         {
           "index": 1,
           "text": "Subscribe so you don't miss the next one!",
-          "start": 771.13,
-          "end": 772.9
+          "start": 788.83,
+          "end": 790.6
         },
         {
           "index": 2,
           "text": "And keep asking the big questions.",
-          "start": 773.3,
-          "end": 774.9
+          "start": 791.0,
+          "end": 792.6
         }
       ]
     }

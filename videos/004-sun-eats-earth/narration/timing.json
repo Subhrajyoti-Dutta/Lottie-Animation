@@ -1,2177 +1,2184 @@
 {
- "version": 1,
- "mode": "estimate",
- "time_unit": "seconds",
- "duration": 1056.227,
- "chapters": [
-  {
-   "index": 0,
-   "title": "1. An Elevator to the Future",
-   "start": 0.5,
-   "end": 56.564
+  "version": 1,
+  "script": "narration/script.md",
+  "mode": "draft",
+  "time_unit": "seconds",
+  "note": "Times are on the final audio timeline (same for every output file).",
+  "duration": 825.3,
+  "sample_rate": 48000,
+  "audio": {
+    "narration": "narration.wav",
+    "subtitles": "subtitles.srt"
   },
-  {
-   "index": 1,
-   "title": "2. The Ground Floor",
-   "start": 61.964,
-   "end": 168.095
-  },
-  {
-   "index": 2,
-   "title": "3. The Real Deadline",
-   "start": 173.495,
-   "end": 357.43
-  },
-  {
-   "index": 3,
-   "title": "4. The Quiet Floors",
-   "start": 362.83,
-   "end": 454.347
-  },
-  {
-   "index": 4,
-   "title": "5. The Sun Runs Out",
-   "start": 459.747,
-   "end": 544.115
-  },
-  {
-   "index": 5,
-   "title": "6. Tug of War",
-   "start": 549.515,
-   "end": 627.28
-  },
-  {
-   "index": 6,
-   "title": "7. The Old Answer",
-   "start": 632.68,
-   "end": 695.305
-  },
-  {
-   "index": 7,
-   "title": "8. Caught in the Act",
-   "start": 700.705,
-   "end": 766.152
-  },
-  {
-   "index": 8,
-   "title": "9. The New Answer",
-   "start": 771.552,
-   "end": 909.486
-  },
-  {
-   "index": 9,
-   "title": "10. After the Meal",
-   "start": 914.886,
-   "end": 972.432
-  },
-  {
-   "index": 10,
-   "title": "11. The Whole Ride",
-   "start": 977.832,
-   "end": 1042.727
-  }
- ],
- "paragraphs": [
-  {
-   "index": 0,
-   "chapter": 0,
-   "scene": "S01",
-   "heading": false,
-   "text": "For decades, astronomers gave the same answer. One day, in about seven and a half billion years, the Sun will swallow the Earth!",
-   "start": 0.5,
-   "end": 9.297,
-   "sentences": [
+  "chapters": [
     {
-     "index": 0,
-     "text": "For decades, astronomers gave the same answer.",
-     "start": 0.5,
-     "end": 3.538
+      "index": 0,
+      "title": "1. An Elevator to the Future",
+      "start": 0.5,
+      "end": 44.05
     },
     {
-     "index": 1,
-     "text": "One day, in about seven and a half billion years, the Sun will swallow the Earth!",
-     "start": 4.138,
-     "end": 9.297
+      "index": 1,
+      "title": "2. The Ground Floor",
+      "start": 49.45,
+      "end": 127.2
+    },
+    {
+      "index": 2,
+      "title": "3. The Real Deadline",
+      "start": 132.6,
+      "end": 273.35
+    },
+    {
+      "index": 3,
+      "title": "4. The Quiet Floors",
+      "start": 278.75,
+      "end": 348.91
+    },
+    {
+      "index": 4,
+      "title": "5. The Sun Runs Out",
+      "start": 354.31,
+      "end": 416.74
+    },
+    {
+      "index": 5,
+      "title": "6. Tug of War",
+      "start": 422.14,
+      "end": 482.86
+    },
+    {
+      "index": 6,
+      "title": "7. The Old Answer",
+      "start": 488.26,
+      "end": 537.37
+    },
+    {
+      "index": 7,
+      "title": "8. Caught in the Act",
+      "start": 542.77,
+      "end": 595.54
+    },
+    {
+      "index": 8,
+      "title": "9. The New Answer",
+      "start": 600.94,
+      "end": 709.37
+    },
+    {
+      "index": 9,
+      "title": "10. After the Meal",
+      "start": 714.77,
+      "end": 759.09
+    },
+    {
+      "index": 10,
+      "title": "11. The Whole Ride",
+      "start": 764.49,
+      "end": 811.8
     }
-   ]
-  },
-  {
-   "index": 1,
-   "chapter": 0,
-   "scene": "S02",
-   "heading": false,
-   "text": "Then, in June 2026, a small team, led from Belgium, ran the numbers again. And now? Nobody is sure anymore!",
-   "start": 10.997,
-   "end": 19.311,
-   "sentences": [
+  ],
+  "paragraphs": [
     {
-     "index": 0,
-     "text": "Then, in June 2026, a small team, led from Belgium, ran the numbers again.",
-     "start": 10.997,
-     "end": 15.732
+      "index": 0,
+      "chapter": 0,
+      "scene": "S01",
+      "heading": false,
+      "text": "For decades, astronomers gave the same answer. One day, in about seven and a half billion years, the Sun will swallow the Earth!",
+      "start": 0.5,
+      "end": 7.59,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "For decades, astronomers gave the same answer.",
+          "start": 0.5,
+          "end": 2.73
+        },
+        {
+          "index": 1,
+          "text": "One day, in about seven and a half billion years, the Sun will swallow the Earth!",
+          "start": 3.13,
+          "end": 6.79
+        }
+      ]
     },
     {
-     "index": 1,
-     "text": "And now?",
-     "start": 16.332,
-     "end": 17.067
+      "index": 1,
+      "chapter": 0,
+      "scene": "S02",
+      "heading": false,
+      "text": "Then, in June 2026, a small team, led from Belgium, ran the numbers again. And now? Nobody is sure anymore!",
+      "start": 8.79,
+      "end": 16.56,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Then, in June 2026, a small team, led from Belgium, ran the numbers again.",
+          "start": 8.79,
+          "end": 13.39
+        },
+        {
+          "index": 1,
+          "text": "And now?",
+          "start": 13.79,
+          "end": 14.24
+        },
+        {
+          "index": 2,
+          "text": "Nobody is sure anymore!",
+          "start": 14.64,
+          "end": 15.76
+        }
+      ]
     },
     {
-     "index": 2,
-     "text": "Nobody is sure anymore!",
-     "start": 17.667,
-     "end": 19.311
+      "index": 2,
+      "chapter": 0,
+      "scene": "S03",
+      "heading": false,
+      "text": "But there is one part of this story that nobody is arguing about. Long before the Sun even gets close, Earth stops being a home for anything like us. And that deadline is much, much closer!",
+      "start": 17.76,
+      "end": 29.12,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But there is one part of this story that nobody is arguing about.",
+          "start": 17.76,
+          "end": 20.7
+        },
+        {
+          "index": 1,
+          "text": "Long before the Sun even gets close, Earth stops being a home for anything like us.",
+          "start": 21.1,
+          "end": 25.28
+        },
+        {
+          "index": 2,
+          "text": "And that deadline is much, much closer!",
+          "start": 25.68,
+          "end": 27.52
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "chapter": 0,
+      "scene": "S04",
+      "heading": false,
+      "text": "So today, Ollie is taking an elevator into the future! Every floor is a moment in the Sun's life. We'll ride it all the way to the top, and at every floor, we'll open the doors and see what's happening to our planet. Some of these numbers are rough, and when they are, I'll tell you.",
+      "start": 30.32,
+      "end": 44.05,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So today, Ollie is taking an elevator into the future!",
+          "start": 30.32,
+          "end": 33.12
+        },
+        {
+          "index": 1,
+          "text": "Every floor is a moment in the Sun's life.",
+          "start": 33.52,
+          "end": 35.49
+        },
+        {
+          "index": 2,
+          "text": "We'll ride it all the way to the top, and at every floor, we'll open the doors and see what's happening to our planet.",
+          "start": 35.89,
+          "end": 41.06
+        },
+        {
+          "index": 3,
+          "text": "Some of these numbers are rough, and when they are, I'll tell you.",
+          "start": 41.46,
+          "end": 44.05
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "chapter": 1,
+      "scene": "S05",
+      "heading": false,
+      "text": "Ding! Ground floor. Today. Our Sun is about four and a half billion years old. That's its comfortable middle age. It looks calm. It looks like it will last forever. It won't!",
+      "start": 49.45,
+      "end": 60.8,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Ding!",
+          "start": 49.45,
+          "end": 49.78
+        },
+        {
+          "index": 1,
+          "text": "Ground floor.",
+          "start": 50.18,
+          "end": 50.78
+        },
+        {
+          "index": 2,
+          "text": "Today.",
+          "start": 51.18,
+          "end": 51.55
+        },
+        {
+          "index": 3,
+          "text": "Our Sun is about four and a half billion years old.",
+          "start": 51.95,
+          "end": 54.61
+        },
+        {
+          "index": 4,
+          "text": "That's its comfortable middle age.",
+          "start": 55.01,
+          "end": 56.36
+        },
+        {
+          "index": 5,
+          "text": "It looks calm.",
+          "start": 56.76,
+          "end": 57.38
+        },
+        {
+          "index": 6,
+          "text": "It looks like it will last forever.",
+          "start": 57.78,
+          "end": 59.2
+        },
+        {
+          "index": 7,
+          "text": "It won't!",
+          "start": 59.6,
+          "end": 60.0
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "chapter": 1,
+      "scene": "S06",
+      "heading": false,
+      "text": "Here's a common myth. A lot of people picture the Sun as a giant fire, slowly burning out, getting dimmer like a campfire. But it's not a fire at all! Deep in its core, the Sun crushes hydrogen together into helium. Hundreds of millions of tonnes, every single second!",
+      "start": 62.0,
+      "end": 77.19,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Here's a common myth.",
+          "start": 62.0,
+          "end": 62.71
+        },
+        {
+          "index": 1,
+          "text": "A lot of people picture the Sun as a giant fire, slowly burning out, getting dimmer like a campfire.",
+          "start": 63.11,
+          "end": 68.31
+        },
+        {
+          "index": 2,
+          "text": "But it's not a fire at all!",
+          "start": 68.71,
+          "end": 69.87
+        },
+        {
+          "index": 3,
+          "text": "Deep in its core, the Sun crushes hydrogen together into helium.",
+          "start": 70.27,
+          "end": 73.61
+        },
+        {
+          "index": 4,
+          "text": "Hundreds of millions of tonnes, every single second!",
+          "start": 74.01,
+          "end": 76.39
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "chapter": 1,
+      "scene": "S07",
+      "heading": false,
+      "text": "And in that squeeze, a few million tonnes of matter simply vanish every second! They turn into pure energy. That's the sunlight on your face. Since the start of this video, the Sun has already turned hundreds of millions of tonnes of itself into light!",
+      "start": 78.39,
+      "end": 91.84,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And in that squeeze, a few million tonnes of matter simply vanish every second!",
+          "start": 78.39,
+          "end": 82.05
+        },
+        {
+          "index": 1,
+          "text": "They turn into pure energy.",
+          "start": 82.45,
+          "end": 83.79
+        },
+        {
+          "index": 2,
+          "text": "That's the sunlight on your face.",
+          "start": 84.19,
+          "end": 85.67
+        },
+        {
+          "index": 3,
+          "text": "Since the start of this video, the Sun has already turned hundreds of millions of tonnes of itself into light!",
+          "start": 86.07,
+          "end": 91.04
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "chapter": 1,
+      "scene": "S08",
+      "heading": false,
+      "text": "And here's the strange part. As helium piles up in the core, the core gets packed tighter and hotter, and the reactions speed up. So the Sun doesn't get dimmer. It gets brighter! Slowly, by about a tenth every billion years.",
+      "start": 93.04,
+      "end": 106.06,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And here's the strange part.",
+          "start": 93.04,
+          "end": 94.16
+        },
+        {
+          "index": 1,
+          "text": "As helium piles up in the core, the core gets packed tighter and hotter, and the reactions speed up.",
+          "start": 94.56,
+          "end": 99.59
+        },
+        {
+          "index": 2,
+          "text": "So the Sun doesn't get dimmer.",
+          "start": 99.99,
+          "end": 101.43
+        },
+        {
+          "index": 3,
+          "text": "It gets brighter!",
+          "start": 101.83,
+          "end": 102.51
+        },
+        {
+          "index": 4,
+          "text": "Slowly, by about a tenth every billion years.",
+          "start": 102.91,
+          "end": 105.26
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "chapter": 1,
+      "scene": "S09",
+      "heading": false,
+      "text": "We can see that by rewinding. Four billion years ago, the young Sun was only about three-quarters as bright as it is today. Early Earth should have frozen solid! And yet, the evidence says it had liquid water. How? Scientists are still debating it.",
+      "start": 107.26,
+      "end": 121.32,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "We can see that by rewinding.",
+          "start": 107.26,
+          "end": 108.55
+        },
+        {
+          "index": 1,
+          "text": "Four billion years ago, the young Sun was only about three-quarters as bright as it is today.",
+          "start": 108.95,
+          "end": 113.43
+        },
+        {
+          "index": 2,
+          "text": "Early Earth should have frozen solid!",
+          "start": 113.83,
+          "end": 115.42
+        },
+        {
+          "index": 3,
+          "text": "And yet, the evidence says it had liquid water.",
+          "start": 115.82,
+          "end": 117.88
+        },
+        {
+          "index": 4,
+          "text": "How?",
+          "start": 118.28,
+          "end": 118.59
+        },
+        {
+          "index": 5,
+          "text": "Scientists are still debating it.",
+          "start": 118.99,
+          "end": 120.52
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "chapter": 1,
+      "scene": "S10",
+      "heading": false,
+      "text": "A tenth brighter doesn't sound like much, does it? So let's find out what it does. Going up!",
+      "start": 122.52,
+      "end": 127.2,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "A tenth brighter doesn't sound like much, does it?",
+          "start": 122.52,
+          "end": 124.57
+        },
+        {
+          "index": 1,
+          "text": "So let's find out what it does.",
+          "start": 124.97,
+          "end": 126.37
+        },
+        {
+          "index": 2,
+          "text": "Going up!",
+          "start": 126.77,
+          "end": 127.2
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "chapter": 2,
+      "scene": "S11",
+      "heading": false,
+      "text": "Ding! One billion years from now. The Sun is a little brighter. Ollie looks out. The sky is still blue. The oceans are still there. Nothing looks wrong. But the planet is in trouble! And the trouble is coming from somewhere you'd never guess. Rocks!",
+      "start": 132.6,
+      "end": 148.61,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Ding!",
+          "start": 132.6,
+          "end": 132.93
+        },
+        {
+          "index": 1,
+          "text": "One billion years from now.",
+          "start": 133.33,
+          "end": 134.48
+        },
+        {
+          "index": 2,
+          "text": "The Sun is a little brighter.",
+          "start": 134.88,
+          "end": 136.18
+        },
+        {
+          "index": 3,
+          "text": "Ollie looks out.",
+          "start": 136.58,
+          "end": 137.27
+        },
+        {
+          "index": 4,
+          "text": "The sky is still blue.",
+          "start": 137.67,
+          "end": 138.76
+        },
+        {
+          "index": 5,
+          "text": "The oceans are still there.",
+          "start": 139.16,
+          "end": 140.27
+        },
+        {
+          "index": 6,
+          "text": "Nothing looks wrong.",
+          "start": 140.67,
+          "end": 141.53
+        },
+        {
+          "index": 7,
+          "text": "But the planet is in trouble!",
+          "start": 141.93,
+          "end": 143.08
+        },
+        {
+          "index": 8,
+          "text": "And the trouble is coming from somewhere you'd never guess.",
+          "start": 143.48,
+          "end": 145.96
+        },
+        {
+          "index": 9,
+          "text": "Rocks!",
+          "start": 146.36,
+          "end": 146.81
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "chapter": 2,
+      "scene": "S12",
+      "heading": false,
+      "text": "Earth has a natural thermostat, made of rain and stone. Rain pulls carbon dioxide out of the air and, very slowly, locks it inside rocks. When the planet warms up, that happens faster, and so the planet cools down again.",
+      "start": 149.81,
+      "end": 162.89,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Earth has a natural thermostat, made of rain and stone.",
+          "start": 149.81,
+          "end": 152.48
+        },
+        {
+          "index": 1,
+          "text": "Rain pulls carbon dioxide out of the air and, very slowly, locks it inside rocks.",
+          "start": 152.88,
+          "end": 157.55
+        },
+        {
+          "index": 2,
+          "text": "When the planet warms up, that happens faster, and so the planet cools down again.",
+          "start": 157.95,
+          "end": 162.09
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "chapter": 2,
+      "scene": "S13",
+      "heading": false,
+      "text": "For billions of years, this thermostat has kept Earth livable while the Sun turned up the heat. But it has a limit! As the Sun keeps brightening, the rocks keep pulling carbon dioxide out, until there isn't enough left for plants. And plants need it to make their food.",
+      "start": 164.09,
+      "end": 177.89,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "For billions of years, this thermostat has kept Earth livable while the Sun turned up the heat.",
+          "start": 164.09,
+          "end": 168.47
+        },
+        {
+          "index": 1,
+          "text": "But it has a limit!",
+          "start": 168.87,
+          "end": 169.58
+        },
+        {
+          "index": 2,
+          "text": "As the Sun keeps brightening, the rocks keep pulling carbon dioxide out, until there isn't enough left for plants.",
+          "start": 169.98,
+          "end": 175.17
+        },
+        {
+          "index": 3,
+          "text": "And plants need it to make their food.",
+          "start": 175.57,
+          "end": 177.09
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "chapter": 2,
+      "scene": "S14",
+      "heading": false,
+      "text": "When does that happen? Here, scientists disagree. Older models said plants would hit that wall in about one billion years. A 2024 study says they could adapt, and hang on for almost twice as long! So the honest answer is a range, not a date.",
+      "start": 179.09,
+      "end": 193.37,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "When does that happen?",
+          "start": 179.09,
+          "end": 179.84
+        },
+        {
+          "index": 1,
+          "text": "Here, scientists disagree.",
+          "start": 180.24,
+          "end": 181.69
+        },
+        {
+          "index": 2,
+          "text": "Older models said plants would hit that wall in about one billion years.",
+          "start": 182.09,
+          "end": 185.56
+        },
+        {
+          "index": 3,
+          "text": "A 2024 study says they could adapt, and hang on for almost twice as long!",
+          "start": 185.96,
+          "end": 189.95
+        },
+        {
+          "index": 4,
+          "text": "So the honest answer is a range, not a date.",
+          "start": 190.35,
+          "end": 192.57
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "chapter": 2,
+      "scene": "S15",
+      "heading": false,
+      "text": "And there's a second clock! In 2021, two researchers, Kazumi Ozaki in Japan and Chris Reinhard in the United States, built a model of Earth's future, and ran it hundreds of thousands of times!",
+      "start": 194.57,
+      "end": 205.98,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And there's a second clock!",
+          "start": 194.57,
+          "end": 195.52
+        },
+        {
+          "index": 1,
+          "text": "In 2021, two researchers, Kazumi Ozaki in Japan and Chris Reinhard in the United States, built a model of Earth's future, and ran it hundreds of thousands of times!",
+          "start": 195.92,
+          "end": 205.18
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "chapter": 2,
+      "scene": "S16",
+      "heading": false,
+      "text": "Their answer? The oxygen in our air will probably last about another billion years. And then, it doesn't fade slowly. It crashes! The air would go back to something like early Earth. Lots of methane, very little oxygen, and no ozone layer. A world for microbes that don't need oxygen. Not animals. Not us!",
+      "start": 207.18,
+      "end": 225.88,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Their answer?",
+          "start": 207.18,
+          "end": 207.72
+        },
+        {
+          "index": 1,
+          "text": "The oxygen in our air will probably last about another billion years.",
+          "start": 208.12,
+          "end": 211.61
+        },
+        {
+          "index": 2,
+          "text": "And then, it doesn't fade slowly.",
+          "start": 212.01,
+          "end": 213.55
+        },
+        {
+          "index": 3,
+          "text": "It crashes!",
+          "start": 213.95,
+          "end": 214.61
+        },
+        {
+          "index": 4,
+          "text": "The air would go back to something like early Earth.",
+          "start": 215.01,
+          "end": 217.1
+        },
+        {
+          "index": 5,
+          "text": "Lots of methane, very little oxygen, and no ozone layer.",
+          "start": 217.5,
+          "end": 220.38
+        },
+        {
+          "index": 6,
+          "text": "A world for microbes that don't need oxygen.",
+          "start": 220.78,
+          "end": 223.08
+        },
+        {
+          "index": 7,
+          "text": "Not animals.",
+          "start": 223.48,
+          "end": 224.19
+        },
+        {
+          "index": 8,
+          "text": "Not us!",
+          "start": 224.59,
+          "end": 225.08
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "chapter": 2,
+      "scene": "S17",
+      "heading": false,
+      "text": "And then, the water. As the Sun gets brighter, models suggest the oceans start to evaporate. And water vapour traps heat! So more heat makes more vapour, and more vapour traps more heat.",
+      "start": 227.08,
+      "end": 238.0,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And then, the water.",
+          "start": 227.08,
+          "end": 228.0
+        },
+        {
+          "index": 1,
+          "text": "As the Sun gets brighter, models suggest the oceans start to evaporate.",
+          "start": 228.4,
+          "end": 231.99
+        },
+        {
+          "index": 2,
+          "text": "And water vapour traps heat!",
+          "start": 232.39,
+          "end": 233.7
+        },
+        {
+          "index": 3,
+          "text": "So more heat makes more vapour, and more vapour traps more heat.",
+          "start": 234.1,
+          "end": 237.2
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "chapter": 2,
+      "scene": "S18",
+      "heading": false,
+      "text": "High up in the sky, strong sunlight breaks the water molecules apart, and the water is lost for good. Very slowly, Earth bleeds its oceans away.",
+      "start": 239.2,
+      "end": 247.56,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "High up in the sky, strong sunlight breaks the water molecules apart, and the water is lost for good.",
+          "start": 239.2,
+          "end": 244.3
+        },
+        {
+          "index": 1,
+          "text": "Very slowly, Earth bleeds its oceans away.",
+          "start": 244.7,
+          "end": 246.76
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "chapter": 2,
+      "scene": "S19",
+      "heading": false,
+      "text": "So this is the real twist. Whatever the Sun does later, Earth stops being a home for plants and animals in one or two billion years. The Sun doesn't need to eat us. It only needs to turn up the heat a little!",
+      "start": 248.76,
+      "end": 260.7,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So this is the real twist.",
+          "start": 248.76,
+          "end": 249.96
+        },
+        {
+          "index": 1,
+          "text": "Whatever the Sun does later, Earth stops being a home for plants and animals in one or two billion years.",
+          "start": 250.36,
+          "end": 255.9
+        },
+        {
+          "index": 2,
+          "text": "The Sun doesn't need to eat us.",
+          "start": 256.3,
+          "end": 257.72
+        },
+        {
+          "index": 3,
+          "text": "It only needs to turn up the heat a little!",
+          "start": 258.12,
+          "end": 259.9
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "chapter": 2,
+      "scene": "S20",
+      "heading": false,
+      "text": "Before you panic, our own species has only been around for about three hundred thousand years. A billion years is thousands of times longer than that! So this isn't your problem. It's the planet's problem. Going up!",
+      "start": 261.9,
+      "end": 273.35,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Before you panic, our own species has only been around for about three hundred thousand years.",
+          "start": 261.9,
+          "end": 266.62
+        },
+        {
+          "index": 1,
+          "text": "A billion years is thousands of times longer than that!",
+          "start": 267.02,
+          "end": 269.5
+        },
+        {
+          "index": 2,
+          "text": "So this isn't your problem.",
+          "start": 269.9,
+          "end": 271.06
+        },
+        {
+          "index": 3,
+          "text": "It's the planet's problem.",
+          "start": 271.46,
+          "end": 272.52
+        },
+        {
+          "index": 4,
+          "text": "Going up!",
+          "start": 272.92,
+          "end": 273.35
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "chapter": 3,
+      "scene": "S21",
+      "heading": false,
+      "text": "Ding! About three and a half billion years from now. The oceans are most likely gone, and so are the forests. Earth is probably a hot, dry rock, with little or no life left.",
+      "start": 278.75,
+      "end": 289.44,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Ding!",
+          "start": 278.75,
+          "end": 279.08
+        },
+        {
+          "index": 1,
+          "text": "About three and a half billion years from now.",
+          "start": 279.48,
+          "end": 281.55
+        },
+        {
+          "index": 2,
+          "text": "The oceans are most likely gone, and so are the forests.",
+          "start": 281.95,
+          "end": 284.68
+        },
+        {
+          "index": 3,
+          "text": "Earth is probably a hot, dry rock, with little or no life left.",
+          "start": 285.08,
+          "end": 288.64
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "chapter": 3,
+      "scene": "S22",
+      "heading": false,
+      "text": "And the Sun is at its peak! The European Space Agency's Gaia mission studied huge numbers of stars, and it suggests that our Sun's surface will never be hotter than this. From here on, its surface starts to cool, and the Sun starts to grow.",
+      "start": 290.64,
+      "end": 303.85,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And the Sun is at its peak!",
+          "start": 290.64,
+          "end": 291.77
+        },
+        {
+          "index": 1,
+          "text": "The European Space Agency's Gaia mission studied huge numbers of stars, and it suggests that our Sun's surface will never be hotter than this.",
+          "start": 292.17,
+          "end": 299.45
+        },
+        {
+          "index": 2,
+          "text": "From here on, its surface starts to cool, and the Sun starts to grow.",
+          "start": 299.85,
+          "end": 303.05
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "chapter": 3,
+      "scene": "S23",
+      "heading": false,
+      "text": "Something else has quietly changed. The Moon! Right now, it drifts away from Earth by a few centimetres a year. We know because astronauts left mirrors on the Moon, and scientists still bounce lasers off them! Over billions of years, that adds up. By now, the Moon could be more than a hundred thousand kilometres farther away. In the sky, it would look smaller.",
+      "start": 305.05,
+      "end": 324.68,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Something else has quietly changed.",
+          "start": 305.05,
+          "end": 306.7
+        },
+        {
+          "index": 1,
+          "text": "The Moon!",
+          "start": 307.1,
+          "end": 307.56
+        },
+        {
+          "index": 2,
+          "text": "Right now, it drifts away from Earth by a few centimetres a year.",
+          "start": 307.96,
+          "end": 311.13
+        },
+        {
+          "index": 3,
+          "text": "We know because astronauts left mirrors on the Moon, and scientists still bounce lasers off them!",
+          "start": 311.53,
+          "end": 315.89
+        },
+        {
+          "index": 4,
+          "text": "Over billions of years, that adds up.",
+          "start": 316.29,
+          "end": 317.98
+        },
+        {
+          "index": 5,
+          "text": "By now, the Moon could be more than a hundred thousand kilometres farther away.",
+          "start": 318.38,
+          "end": 321.95
+        },
+        {
+          "index": 6,
+          "text": "In the sky, it would look smaller.",
+          "start": 322.35,
+          "end": 323.88
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "chapter": 3,
+      "scene": "S24",
+      "heading": false,
+      "text": "Now, a quick myth. You may have heard that our galaxy, the Milky Way, will definitely crash into the Andromeda galaxy one day. But in 2025, a new study using the Hubble and Gaia space telescopes found it's closer to a coin flip! They might crash in the next ten billion years. Or they might just miss each other.",
+      "start": 325.88,
+      "end": 343.6,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now, a quick myth.",
+          "start": 325.88,
+          "end": 326.75
+        },
+        {
+          "index": 1,
+          "text": "You may have heard that our galaxy, the Milky Way, will definitely crash into the Andromeda galaxy one day.",
+          "start": 327.15,
+          "end": 332.31
+        },
+        {
+          "index": 2,
+          "text": "But in 2025, a new study using the Hubble and Gaia space telescopes found it's closer to a coin flip!",
+          "start": 332.71,
+          "end": 338.35
+        },
+        {
+          "index": 3,
+          "text": "They might crash in the next ten billion years.",
+          "start": 338.75,
+          "end": 341.04
+        },
+        {
+          "index": 4,
+          "text": "Or they might just miss each other.",
+          "start": 341.44,
+          "end": 342.8
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "chapter": 3,
+      "scene": "S25",
+      "heading": false,
+      "text": "So our galaxy might be fine. The Sun is a different story! Going up!",
+      "start": 344.8,
+      "end": 348.91,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So our galaxy might be fine.",
+          "start": 344.8,
+          "end": 346.37
+        },
+        {
+          "index": 1,
+          "text": "The Sun is a different story!",
+          "start": 346.77,
+          "end": 348.08
+        },
+        {
+          "index": 2,
+          "text": "Going up!",
+          "start": 348.48,
+          "end": 348.91
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "chapter": 4,
+      "scene": "S26",
+      "heading": false,
+      "text": "Ding! Five or six billion years from now. The Sun runs out of hydrogen in its core.",
+      "start": 354.31,
+      "end": 360.13,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Ding!",
+          "start": 354.31,
+          "end": 354.64
+        },
+        {
+          "index": 1,
+          "text": "Five or six billion years from now.",
+          "start": 355.04,
+          "end": 356.83
+        },
+        {
+          "index": 2,
+          "text": "The Sun runs out of hydrogen in its core.",
+          "start": 357.23,
+          "end": 359.33
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "chapter": 4,
+      "scene": "S27",
+      "heading": false,
+      "text": "All that helium has been piling up in the centre, like ash in a fireplace. Now the core is mostly helium, and the hydrogen burns only in a thin shell around it. The core squeezes and heats up. And the outer layers do the opposite. They swell! The Sun becomes a red giant.",
+      "start": 361.33,
+      "end": 376.71,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "All that helium has been piling up in the centre, like ash in a fireplace.",
+          "start": 361.33,
+          "end": 364.88
+        },
+        {
+          "index": 1,
+          "text": "Now the core is mostly helium, and the hydrogen burns only in a thin shell around it.",
+          "start": 365.28,
+          "end": 369.46
+        },
+        {
+          "index": 2,
+          "text": "The core squeezes and heats up.",
+          "start": 369.86,
+          "end": 371.33
+        },
+        {
+          "index": 3,
+          "text": "And the outer layers do the opposite.",
+          "start": 371.73,
+          "end": 373.23
+        },
+        {
+          "index": 4,
+          "text": "They swell!",
+          "start": 373.63,
+          "end": 374.12
+        },
+        {
+          "index": 5,
+          "text": "The Sun becomes a red giant.",
+          "start": 374.52,
+          "end": 375.91
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "chapter": 4,
+      "scene": "S28",
+      "heading": false,
+      "text": "Today, the Sun is small and hot. As it swells, its surface cools, and that's why it glows red. But because it's so much bigger, it pours out far more light in total. At its peak, more than two thousand times more than today!",
+      "start": 377.91,
+      "end": 390.24,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Today, the Sun is small and hot.",
+          "start": 377.91,
+          "end": 379.66
+        },
+        {
+          "index": 1,
+          "text": "As it swells, its surface cools, and that's why it glows red.",
+          "start": 380.06,
+          "end": 382.84
+        },
+        {
+          "index": 2,
+          "text": "But because it's so much bigger, it pours out far more light in total.",
+          "start": 383.24,
+          "end": 386.58
+        },
+        {
+          "index": 3,
+          "text": "At its peak, more than two thousand times more than today!",
+          "start": 386.98,
+          "end": 389.44
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "chapter": 4,
+      "scene": "S29",
+      "heading": false,
+      "text": "And here's the biggest myth of all. The Sun will not explode! Only stars far heavier than the Sun end in a supernova. No explosion. Just a slow, enormous swelling.",
+      "start": 391.44,
+      "end": 401.72,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And here's the biggest myth of all.",
+          "start": 391.44,
+          "end": 392.82
+        },
+        {
+          "index": 1,
+          "text": "The Sun will not explode!",
+          "start": 393.22,
+          "end": 394.32
+        },
+        {
+          "index": 2,
+          "text": "Only stars far heavier than the Sun end in a supernova.",
+          "start": 394.72,
+          "end": 397.7
+        },
+        {
+          "index": 3,
+          "text": "No explosion.",
+          "start": 398.1,
+          "end": 398.96
+        },
+        {
+          "index": 4,
+          "text": "Just a slow, enormous swelling.",
+          "start": 399.36,
+          "end": 400.92
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "chapter": 4,
+      "scene": "S30",
+      "heading": false,
+      "text": "Imagine standing on Earth now. The red Sun fills a huge part of the sky, like a glowing wall! By our own rough calculation, the ground would get hot enough to melt rock. The Sun hasn't touched Earth, and it's already cooking it! Going up. This next floor is the big one!",
+      "start": 402.92,
+      "end": 416.74,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Imagine standing on Earth now.",
+          "start": 402.92,
+          "end": 404.39
+        },
+        {
+          "index": 1,
+          "text": "The red Sun fills a huge part of the sky, like a glowing wall!",
+          "start": 404.79,
+          "end": 407.79
+        },
+        {
+          "index": 2,
+          "text": "By our own rough calculation, the ground would get hot enough to melt rock.",
+          "start": 408.19,
+          "end": 411.5
+        },
+        {
+          "index": 3,
+          "text": "The Sun hasn't touched Earth, and it's already cooking it!",
+          "start": 411.9,
+          "end": 414.11
+        },
+        {
+          "index": 4,
+          "text": "Going up.",
+          "start": 414.51,
+          "end": 414.96
+        },
+        {
+          "index": 5,
+          "text": "This next floor is the big one!",
+          "start": 415.36,
+          "end": 416.74
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "chapter": 5,
+      "scene": "S31",
+      "heading": false,
+      "text": "Ding! Earth is now caught in a tug of war. On one side, the Sun is throwing its own outer layers into space as a strong wind! By the time it reaches its biggest size, it loses about a third of its mass.",
+      "start": 422.14,
+      "end": 434.21,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Ding!",
+          "start": 422.14,
+          "end": 422.47
+        },
+        {
+          "index": 1,
+          "text": "Earth is now caught in a tug of war.",
+          "start": 422.87,
+          "end": 424.56
+        },
+        {
+          "index": 2,
+          "text": "On one side, the Sun is throwing its own outer layers into space as a strong wind!",
+          "start": 424.96,
+          "end": 429.2
+        },
+        {
+          "index": 3,
+          "text": "By the time it reaches its biggest size, it loses about a third of its mass.",
+          "start": 429.6,
+          "end": 433.41
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "chapter": 5,
+      "scene": "S32",
+      "heading": false,
+      "text": "Less mass means weaker gravity. And weaker gravity lets the planets drift outward. So Earth starts to escape!",
+      "start": 435.41,
+      "end": 442.33,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Less mass means weaker gravity.",
+          "start": 435.41,
+          "end": 437.03
+        },
+        {
+          "index": 1,
+          "text": "And weaker gravity lets the planets drift outward.",
+          "start": 437.43,
+          "end": 439.9
+        },
+        {
+          "index": 2,
+          "text": "So Earth starts to escape!",
+          "start": 440.3,
+          "end": 441.53
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "chapter": 5,
+      "scene": "S33",
+      "heading": false,
+      "text": "On the other side, there's the tide. Earth's pull raises a bulge on the swollen Sun, a bit like the Moon raises tides in our oceans. That bulge tugs back on Earth, steals its energy, and drags it inward!",
+      "start": 443.53,
+      "end": 454.86,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "On the other side, there's the tide.",
+          "start": 443.53,
+          "end": 445.17
+        },
+        {
+          "index": 1,
+          "text": "Earth's pull raises a bulge on the swollen Sun, a bit like the Moon raises tides in our oceans.",
+          "start": 445.57,
+          "end": 450.28
+        },
+        {
+          "index": 2,
+          "text": "That bulge tugs back on Earth, steals its energy, and drags it inward!",
+          "start": 450.68,
+          "end": 454.06
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "chapter": 5,
+      "scene": "S34",
+      "heading": false,
+      "text": "So it's escape against drag. Wind against tide! And whichever side wins decides Earth's fate.",
+      "start": 456.06,
+      "end": 461.93,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So it's escape against drag.",
+          "start": 456.06,
+          "end": 457.42
+        },
+        {
+          "index": 1,
+          "text": "Wind against tide!",
+          "start": 457.82,
+          "end": 458.62
+        },
+        {
+          "index": 2,
+          "text": "And whichever side wins decides Earth's fate.",
+          "start": 459.02,
+          "end": 461.13
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "chapter": 5,
+      "scene": "S35",
+      "heading": false,
+      "text": "Meanwhile, the warm zone around the Sun, where water could stay liquid, races outward, far past Neptune! Some scientists think that even Titan, Saturn's giant frozen moon, could thaw for a while. It's speculation. But Kiki is already packing!",
+      "start": 463.13,
+      "end": 477.04,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Meanwhile, the warm zone around the Sun, where water could stay liquid, races outward, far past Neptune!",
+          "start": 463.13,
+          "end": 468.45
+        },
+        {
+          "index": 1,
+          "text": "Some scientists think that even Titan, Saturn's giant frozen moon, could thaw for a while.",
+          "start": 468.85,
+          "end": 473.26
+        },
+        {
+          "index": 2,
+          "text": "It's speculation.",
+          "start": 473.66,
+          "end": 474.52
+        },
+        {
+          "index": 3,
+          "text": "But Kiki is already packing!",
+          "start": 474.92,
+          "end": 476.24
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "chapter": 5,
+      "scene": "S36",
+      "heading": false,
+      "text": "So, who wins the tug of war? For a long time, astronomers thought they knew. Going up!",
+      "start": 478.24,
+      "end": 482.86,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So, who wins the tug of war?",
+          "start": 478.24,
+          "end": 479.61
+        },
+        {
+          "index": 1,
+          "text": "For a long time, astronomers thought they knew.",
+          "start": 480.01,
+          "end": 482.03
+        },
+        {
+          "index": 2,
+          "text": "Going up!",
+          "start": 482.43,
+          "end": 482.86
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "chapter": 6,
+      "scene": "S37",
+      "heading": false,
+      "text": "Ding! About seven and a half billion years from now. In 2008, two astronomers, Klaus-Peter Schröder and Robert Connon Smith, published one of the most detailed answers. In their model, the tide wins!",
+      "start": 488.26,
+      "end": 501.66,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Ding!",
+          "start": 488.26,
+          "end": 488.59
+        },
+        {
+          "index": 1,
+          "text": "About seven and a half billion years from now.",
+          "start": 488.99,
+          "end": 491.15
+        },
+        {
+          "index": 2,
+          "text": "In 2008, two astronomers, Klaus-Peter Schröder and Robert Connon Smith, published one of the most detailed answers.",
+          "start": 491.55,
+          "end": 498.13
+        },
+        {
+          "index": 3,
+          "text": "In their model, the tide wins!",
+          "start": 498.53,
+          "end": 499.86
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "chapter": 6,
+      "scene": "S38",
+      "heading": false,
+      "text": "Mercury goes first, swallowed whole! Then Venus, a few million years later.",
+      "start": 502.86,
+      "end": 507.8,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Mercury goes first, swallowed whole!",
+          "start": 502.86,
+          "end": 504.71
+        },
+        {
+          "index": 1,
+          "text": "Then Venus, a few million years later.",
+          "start": 505.11,
+          "end": 507.0
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "chapter": 6,
+      "scene": "S39",
+      "heading": false,
+      "text": "And then it's our turn. In their model, Earth is caught by the Sun's outer layers, when the Sun is more than two hundred times wider than today!",
+      "start": 509.0,
+      "end": 516.55,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And then it's our turn.",
+          "start": 509.0,
+          "end": 509.91
+        },
+        {
+          "index": 1,
+          "text": "In their model, Earth is caught by the Sun's outer layers, when the Sun is more than two hundred times wider than today!",
+          "start": 510.31,
+          "end": 515.75
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "chapter": 6,
+      "scene": "S40",
+      "heading": false,
+      "text": "You might imagine it happens in a flash. But the outer layers of a red giant are thin gas. Earth would plough through it, slowed down by drag, spiralling deeper and getting hotter, until it breaks apart and becomes part of the Sun!",
+      "start": 517.75,
+      "end": 530.03,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "You might imagine it happens in a flash.",
+          "start": 517.75,
+          "end": 519.54
+        },
+        {
+          "index": 1,
+          "text": "But the outer layers of a red giant are thin gas.",
+          "start": 519.94,
+          "end": 522.38
+        },
+        {
+          "index": 2,
+          "text": "Earth would plough through it, slowed down by drag, spiralling deeper and getting hotter, until it breaks apart and becomes part of the Sun!",
+          "start": 522.78,
+          "end": 529.23
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "chapter": 6,
+      "scene": "S41",
+      "heading": false,
+      "text": "For years, that was the textbook ending. To get away, they found, our planet would have needed to start just a little farther out.",
+      "start": 531.23,
+      "end": 537.37,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "For years, that was the textbook ending.",
+          "start": 531.23,
+          "end": 533.04
+        },
+        {
+          "index": 1,
+          "text": "To get away, they found, our planet would have needed to start just a little farther out.",
+          "start": 533.44,
+          "end": 537.37
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "chapter": 7,
+      "scene": "S42",
+      "heading": false,
+      "text": "And this isn't only theory. Planets really do fall into stars! In 2023, astronomers led by Kishalay De announced they had spotted a star, thousands of light-years away, that suddenly became more than a hundred times brighter, in just days!",
+      "start": 542.77,
+      "end": 556.41,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And this isn't only theory.",
+          "start": 542.77,
+          "end": 544.04
+        },
+        {
+          "index": 1,
+          "text": "Planets really do fall into stars!",
+          "start": 544.44,
+          "end": 546.16
+        },
+        {
+          "index": 2,
+          "text": "In 2023, astronomers led by Kishalay De announced they had spotted a star, thousands of light-years away, that suddenly became more than a hundred times brighter, in just days!",
+          "start": 546.56,
+          "end": 555.61
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "chapter": 7,
+      "scene": "S43",
+      "heading": false,
+      "text": "The best explanation was a planet about the size of Jupiter, diving into its star, and then a long, dusty afterglow. At first, it looked like the star had swollen up and swallowed it.",
+      "start": 557.61,
+      "end": 567.9,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "The best explanation was a planet about the size of Jupiter, diving into its star, and then a long, dusty afterglow.",
+          "start": 557.61,
+          "end": 563.82
+        },
+        {
+          "index": 1,
+          "text": "At first, it looked like the star had swollen up and swallowed it.",
+          "start": 564.22,
+          "end": 567.1
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "chapter": 7,
+      "scene": "S44",
+      "heading": false,
+      "text": "Then, in 2025, a team led by Ryan Lau pointed the James Webb Space Telescope at it. Surprise! The star was not a swollen red giant at all. It was too dim for that. Instead, the planet's orbit had probably shrunk over millions of years, dragged in by tides, until it grazed the star and fell in!",
+      "start": 569.1,
+      "end": 587.14,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Then, in 2025, a team led by Ryan Lau pointed the James Webb Space Telescope at it.",
+          "start": 569.1,
+          "end": 574.3
+        },
+        {
+          "index": 1,
+          "text": "Surprise!",
+          "start": 574.7,
+          "end": 575.35
+        },
+        {
+          "index": 2,
+          "text": "The star was not a swollen red giant at all.",
+          "start": 575.75,
+          "end": 578.01
+        },
+        {
+          "index": 3,
+          "text": "It was too dim for that.",
+          "start": 578.41,
+          "end": 579.35
+        },
+        {
+          "index": 4,
+          "text": "Instead, the planet's orbit had probably shrunk over millions of years, dragged in by tides, until it grazed the star and fell in!",
+          "start": 579.75,
+          "end": 586.34
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "chapter": 7,
+      "scene": "S45",
+      "heading": false,
+      "text": "So tides really can pull a planet to its death. Which makes the next question even more important. How strong are the tides inside our future Sun?",
+      "start": 588.34,
+      "end": 595.54,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So tides really can pull a planet to its death.",
+          "start": 588.34,
+          "end": 590.51
+        },
+        {
+          "index": 1,
+          "text": "Which makes the next question even more important.",
+          "start": 590.91,
+          "end": 593.05
+        },
+        {
+          "index": 2,
+          "text": "How strong are the tides inside our future Sun?",
+          "start": 593.45,
+          "end": 595.54
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "chapter": 8,
+      "scene": "S46",
+      "heading": false,
+      "text": "That's exactly what the new study asked. In June 2026, Mats Esseldeurs at KU Leuven in Belgium, with colleagues in Belgium and France, used a more detailed model of the tides inside giant stars.",
+      "start": 600.94,
+      "end": 613.49,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "That's exactly what the new study asked.",
+          "start": 600.94,
+          "end": 602.85
+        },
+        {
+          "index": 1,
+          "text": "In June 2026, Mats Esseldeurs at KU Leuven in Belgium, with colleagues in Belgium and France, used a more detailed model of the tides inside giant stars.",
+          "start": 603.25,
+          "end": 612.69
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "chapter": 8,
+      "scene": "S47",
+      "heading": false,
+      "text": "And what did they find? The tides inside a giant star are weaker than older models assumed! The drag on Earth is gentler. And that changes everything!",
+      "start": 614.69,
+      "end": 623.42,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And what did they find?",
+          "start": 614.69,
+          "end": 615.57
+        },
+        {
+          "index": 1,
+          "text": "The tides inside a giant star are weaker than older models assumed!",
+          "start": 615.97,
+          "end": 619.29
+        },
+        {
+          "index": 2,
+          "text": "The drag on Earth is gentler.",
+          "start": 619.69,
+          "end": 621.1
+        },
+        {
+          "index": 3,
+          "text": "And that changes everything!",
+          "start": 621.5,
+          "end": 622.62
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "chapter": 8,
+      "scene": "S48",
+      "heading": false,
+      "text": "Now the big question is no longer the tide. It's the wind. How much mass will the Sun lose? Nobody can watch our Sun's future. So the team looked at a star that is living it right now!",
+      "start": 624.62,
+      "end": 635.17,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now the big question is no longer the tide.",
+          "start": 624.62,
+          "end": 626.89
+        },
+        {
+          "index": 1,
+          "text": "It's the wind.",
+          "start": 627.29,
+          "end": 627.91
+        },
+        {
+          "index": 2,
+          "text": "How much mass will the Sun lose?",
+          "start": 628.31,
+          "end": 629.74
+        },
+        {
+          "index": 3,
+          "text": "Nobody can watch our Sun's future.",
+          "start": 630.14,
+          "end": 631.72
+        },
+        {
+          "index": 4,
+          "text": "So the team looked at a star that is living it right now!",
+          "start": 632.12,
+          "end": 634.37
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "chapter": 8,
+      "scene": "S49",
+      "heading": false,
+      "text": "It's called L2 Puppis, an old giant star about two hundred light-years away. Astronomers studied it with ALMA, a giant radio telescope in Chile. It's about ten billion years old. And five billion years ago, it was almost a perfect twin of our Sun!",
+      "start": 636.37,
+      "end": 651.02,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "It's called L2 Puppis, an old giant star about two hundred light-years away.",
+          "start": 636.37,
+          "end": 640.99
+        },
+        {
+          "index": 1,
+          "text": "Astronomers studied it with ALMA, a giant radio telescope in Chile.",
+          "start": 641.39,
+          "end": 644.9
+        },
+        {
+          "index": 2,
+          "text": "It's about ten billion years old.",
+          "start": 645.3,
+          "end": 646.81
+        },
+        {
+          "index": 3,
+          "text": "And five billion years ago, it was almost a perfect twin of our Sun!",
+          "start": 647.21,
+          "end": 650.22
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "chapter": 8,
+      "scene": "S50",
+      "heading": false,
+      "text": "Since then, it has already lost about a third of its mass. And something seems to be orbiting it, most likely a planet! In other words, L2 Puppis is a preview of our own Sun, about five billion years from now.",
+      "start": 652.22,
+      "end": 664.43,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Since then, it has already lost about a third of its mass.",
+          "start": 652.22,
+          "end": 655.01
+        },
+        {
+          "index": 1,
+          "text": "And something seems to be orbiting it, most likely a planet!",
+          "start": 655.41,
+          "end": 657.82
+        },
+        {
+          "index": 2,
+          "text": "In other words, L2 Puppis is a preview of our own Sun, about five billion years from now.",
+          "start": 658.22,
+          "end": 663.63
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "chapter": 8,
+      "scene": "S51",
+      "heading": false,
+      "text": "Using that star as a guide, Earth gets away! If the wind wins, Earth drifts out to a wider orbit and survives. If the Sun loses less mass, the tide wins, and Earth is swallowed. The researchers call Earth's survival likely, but not certain yet.",
+      "start": 665.63,
+      "end": 679.51,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Using that star as a guide, Earth gets away!",
+          "start": 665.63,
+          "end": 667.56
+        },
+        {
+          "index": 1,
+          "text": "If the wind wins, Earth drifts out to a wider orbit and survives.",
+          "start": 667.96,
+          "end": 671.3
+        },
+        {
+          "index": 2,
+          "text": "If the Sun loses less mass, the tide wins, and Earth is swallowed.",
+          "start": 671.7,
+          "end": 675.11
+        },
+        {
+          "index": 3,
+          "text": "The researchers call Earth's survival likely, but not certain yet.",
+          "start": 675.51,
+          "end": 678.71
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "chapter": 8,
+      "scene": "S52",
+      "heading": false,
+      "text": "Either way, Mercury and Venus are still lost. Mars has a good chance of surviving. And even if Earth escapes, it's a scorched, lifeless rock by then.",
+      "start": 680.71,
+      "end": 689.12,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Either way, Mercury and Venus are still lost.",
+          "start": 680.71,
+          "end": 683.01
+        },
+        {
+          "index": 1,
+          "text": "Mars has a good chance of surviving.",
+          "start": 683.41,
+          "end": 684.99
+        },
+        {
+          "index": 2,
+          "text": "And even if Earth escapes, it's a scorched, lifeless rock by then.",
+          "start": 685.39,
+          "end": 688.32
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "chapter": 8,
+      "scene": "S53",
+      "heading": false,
+      "text": "And it wouldn't be the first planet to survive! Astronomers have found a giant planet called Halla, orbiting a star called Baekdu, which already went through its red giant swelling. The star should have grown far beyond the planet, and swallowed it. But the planet is still there! Nobody is sure how. One idea is that two stars merged, and the giant never fully swelled.",
+      "start": 690.32,
+      "end": 709.37,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And it wouldn't be the first planet to survive!",
+          "start": 690.32,
+          "end": 692.21
+        },
+        {
+          "index": 1,
+          "text": "Astronomers have found a giant planet called Halla, orbiting a star called Baekdu, which already went through its red giant swelling.",
+          "start": 692.61,
+          "end": 699.0
+        },
+        {
+          "index": 2,
+          "text": "The star should have grown far beyond the planet, and swallowed it.",
+          "start": 699.4,
+          "end": 702.42
+        },
+        {
+          "index": 3,
+          "text": "But the planet is still there!",
+          "start": 702.82,
+          "end": 703.93
+        },
+        {
+          "index": 4,
+          "text": "Nobody is sure how.",
+          "start": 704.33,
+          "end": 705.32
+        },
+        {
+          "index": 5,
+          "text": "One idea is that two stars merged, and the giant never fully swelled.",
+          "start": 705.72,
+          "end": 709.37
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "chapter": 9,
+      "scene": "S54",
+      "heading": false,
+      "text": "Ding! Top floor. After the Sun reaches its biggest size, its core finally gets hot enough to burn helium. That starts suddenly, in an event called the helium flash! After it, the Sun shrinks back down for a while.",
+      "start": 714.77,
+      "end": 727.21,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Ding!",
+          "start": 714.77,
+          "end": 715.1
+        },
+        {
+          "index": 1,
+          "text": "Top floor.",
+          "start": 715.5,
+          "end": 716.1
+        },
+        {
+          "index": 2,
+          "text": "After the Sun reaches its biggest size, its core finally gets hot enough to burn helium.",
+          "start": 716.5,
+          "end": 720.79
+        },
+        {
+          "index": 3,
+          "text": "That starts suddenly, in an event called the helium flash!",
+          "start": 721.19,
+          "end": 723.73
+        },
+        {
+          "index": 4,
+          "text": "After it, the Sun shrinks back down for a while.",
+          "start": 724.13,
+          "end": 726.41
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "chapter": 9,
+      "scene": "S55",
+      "heading": false,
+      "text": "When the helium runs out too, the Sun swells one last time. Then it lets go! Its outer layers drift away into space. And the hot core may light them up into a glowing ring of gas, called a planetary nebula, shining for about ten thousand years.",
+      "start": 728.41,
+      "end": 742.5,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "When the helium runs out too, the Sun swells one last time.",
+          "start": 728.41,
+          "end": 731.52
+        },
+        {
+          "index": 1,
+          "text": "Then it lets go!",
+          "start": 731.92,
+          "end": 732.58
+        },
+        {
+          "index": 2,
+          "text": "Its outer layers drift away into space.",
+          "start": 732.98,
+          "end": 734.94
+        },
+        {
+          "index": 3,
+          "text": "And the hot core may light them up into a glowing ring of gas, called a planetary nebula, shining for about ten thousand years.",
+          "start": 735.34,
+          "end": 741.7
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "chapter": 9,
+      "scene": "S56",
+      "heading": false,
+      "text": "What's left is a white dwarf: the Sun's dead core, crushed into a ball roughly the size of Earth! In 2021, astronomers found a Jupiter-like planet still circling a white dwarf just like that. So our Jupiter will probably still be there. And maybe, just maybe, a dark, frozen Earth will be too!",
+      "start": 743.7,
+      "end": 759.09,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "What's left is a white dwarf: the Sun's dead core, crushed into a ball roughly the size of Earth!",
+          "start": 743.7,
+          "end": 748.08
+        },
+        {
+          "index": 1,
+          "text": "In 2021, astronomers found a Jupiter-like planet still circling a white dwarf just like that.",
+          "start": 748.48,
+          "end": 753.55
+        },
+        {
+          "index": 2,
+          "text": "So our Jupiter will probably still be there.",
+          "start": 753.95,
+          "end": 755.97
+        },
+        {
+          "index": 3,
+          "text": "And maybe, just maybe, a dark, frozen Earth will be too!",
+          "start": 756.37,
+          "end": 759.09
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "chapter": 10,
+      "scene": "S57",
+      "heading": false,
+      "text": "So let's step out and look at the whole ride at once! Today, a middle-aged Sun, slowly getting brighter. In one or two billion years, oxygen crashes, plants struggle, and the oceans start to vanish. In about three and a half billion years, the hottest Sun. In five or six billion, a red giant. And at around seven and a half billion years, the old answer says Earth is swallowed, and the new answer says it might just escape!",
+      "start": 764.49,
+      "end": 787.26,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So let's step out and look at the whole ride at once!",
+          "start": 764.49,
+          "end": 766.58
+        },
+        {
+          "index": 1,
+          "text": "Today, a middle-aged Sun, slowly getting brighter.",
+          "start": 766.98,
+          "end": 769.36
+        },
+        {
+          "index": 2,
+          "text": "In one or two billion years, oxygen crashes, plants struggle, and the oceans start to vanish.",
+          "start": 769.76,
+          "end": 774.77
+        },
+        {
+          "index": 3,
+          "text": "In about three and a half billion years, the hottest Sun.",
+          "start": 775.17,
+          "end": 777.86
+        },
+        {
+          "index": 4,
+          "text": "In five or six billion, a red giant.",
+          "start": 778.26,
+          "end": 780.32
+        },
+        {
+          "index": 5,
+          "text": "And at around seven and a half billion years, the old answer says Earth is swallowed, and the new answer says it might just escape!",
+          "start": 780.72,
+          "end": 786.46
+        }
+      ]
+    },
+    {
+      "index": 57,
+      "chapter": 10,
+      "scene": "S58",
+      "heading": false,
+      "text": "So will the Sun eat Earth? Maybe! But the real deadline was always the first floor. And right now, we're standing on the ground floor, with roughly a billion years of livable planet still ahead of us. That's a lot of time. Let's not waste it!",
+      "start": 788.46,
+      "end": 802.07,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So will the Sun eat Earth?",
+          "start": 788.46,
+          "end": 789.64
+        },
+        {
+          "index": 1,
+          "text": "Maybe!",
+          "start": 790.04,
+          "end": 790.45
+        },
+        {
+          "index": 2,
+          "text": "But the real deadline was always the first floor.",
+          "start": 790.85,
+          "end": 793.13
+        },
+        {
+          "index": 3,
+          "text": "And right now, we're standing on the ground floor, with roughly a billion years of livable planet still ahead of us.",
+          "start": 793.53,
+          "end": 798.82
+        },
+        {
+          "index": 4,
+          "text": "That's a lot of time.",
+          "start": 799.22,
+          "end": 800.13
+        },
+        {
+          "index": 5,
+          "text": "Let's not waste it!",
+          "start": 800.53,
+          "end": 801.27
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "chapter": 10,
+      "scene": "S59",
+      "heading": false,
+      "text": "If you enjoyed this, there are more big questions waiting for you in the other videos on this channel. Subscribe so you don't miss the next one! And keep asking the big questions.",
+      "start": 803.27,
+      "end": 811.8,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "If you enjoyed this, there are more big questions waiting for you in the other videos on this channel.",
+          "start": 803.27,
+          "end": 807.63
+        },
+        {
+          "index": 1,
+          "text": "Subscribe so you don't miss the next one!",
+          "start": 808.03,
+          "end": 809.8
+        },
+        {
+          "index": 2,
+          "text": "And keep asking the big questions.",
+          "start": 810.2,
+          "end": 811.8
+        }
+      ]
     }
-   ]
-  },
-  {
-   "index": 2,
-   "chapter": 0,
-   "scene": "S03",
-   "heading": false,
-   "text": "But there is one part of this story that nobody is arguing about. Long before the Sun even gets close, Earth stops being a home for anything like us. And that deadline is much, much closer!",
-   "start": 21.011,
-   "end": 34.294,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "But there is one part of this story that nobody is arguing about.",
-     "start": 21.011,
-     "end": 25.2
-    },
-    {
-     "index": 1,
-     "text": "Long before the Sun even gets close, Earth stops being a home for anything like us.",
-     "start": 25.8,
-     "end": 31.08
-    },
-    {
-     "index": 2,
-     "text": "And that deadline is much, much closer!",
-     "start": 31.68,
-     "end": 34.294
-    }
-   ]
-  },
-  {
-   "index": 3,
-   "chapter": 0,
-   "scene": "S04",
-   "heading": false,
-   "text": "So today, Ollie is taking an elevator into the future! Every floor is a moment in the Sun's life. We'll ride it all the way to the top, and at every floor, we'll open the doors and see what's happening to our planet. Some of these numbers are rough, and when they are, I'll tell you.",
-   "start": 36.794,
-   "end": 56.564,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So today, Ollie is taking an elevator into the future!",
-     "start": 36.794,
-     "end": 40.317
-    },
-    {
-     "index": 1,
-     "text": "Every floor is a moment in the Sun's life.",
-     "start": 40.917,
-     "end": 43.712
-    },
-    {
-     "index": 2,
-     "text": "We'll ride it all the way to the top, and at every floor, we'll open the doors and see what's happening to our planet.",
-     "start": 44.312,
-     "end": 51.714
-    },
-    {
-     "index": 3,
-     "text": "Some of these numbers are rough, and when they are, I'll tell you.",
-     "start": 52.314,
-     "end": 56.564
-    }
-   ]
-  },
-  {
-   "index": 4,
-   "chapter": 1,
-   "scene": "S05",
-   "heading": false,
-   "text": "Ding! Ground floor. Today. Our Sun is about four and a half billion years old. That's its comfortable middle age. It looks calm. It looks like it will last forever. It won't!",
-   "start": 61.964,
-   "end": 78.332,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Ding!",
-     "start": 61.964,
-     "end": 62.564
-    },
-    {
-     "index": 1,
-     "text": "Ground floor.",
-     "start": 63.164,
-     "end": 64.202
-    },
-    {
-     "index": 2,
-     "text": "Today.",
-     "start": 64.802,
-     "end": 65.415
-    },
-    {
-     "index": 3,
-     "text": "Our Sun is about four and a half billion years old.",
-     "start": 66.015,
-     "end": 69.356
-    },
-    {
-     "index": 4,
-     "text": "That's its comfortable middle age.",
-     "start": 69.956,
-     "end": 72.267
-    },
-    {
-     "index": 5,
-     "text": "It looks calm.",
-     "start": 72.867,
-     "end": 73.965
-    },
-    {
-     "index": 6,
-     "text": "It looks like it will last forever.",
-     "start": 74.565,
-     "end": 76.936
-    },
-    {
-     "index": 7,
-     "text": "It won't!",
-     "start": 77.536,
-     "end": 78.332
-    }
-   ]
-  },
-  {
-   "index": 5,
-   "chapter": 1,
-   "scene": "S06",
-   "heading": false,
-   "text": "Here's a common myth. A lot of people picture the Sun as a giant fire, slowly burning out, getting dimmer like a campfire. But it's not a fire at all! Deep in its core, the Sun crushes hydrogen together into helium. Hundreds of millions of tonnes, every single second!",
-   "start": 80.032,
-   "end": 99.682,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Here's a common myth.",
-     "start": 80.032,
-     "end": 81.555
-    },
-    {
-     "index": 1,
-     "text": "A lot of people picture the Sun as a giant fire, slowly burning out, getting dimmer like a campfire.",
-     "start": 82.155,
-     "end": 88.465
-    },
-    {
-     "index": 2,
-     "text": "But it's not a fire at all!",
-     "start": 89.065,
-     "end": 90.952
-    },
-    {
-     "index": 3,
-     "text": "Deep in its core, the Sun crushes hydrogen together into helium.",
-     "start": 91.552,
-     "end": 95.68
-    },
-    {
-     "index": 4,
-     "text": "Hundreds of millions of tonnes, every single second!",
-     "start": 96.28,
-     "end": 99.682
-    }
-   ]
-  },
-  {
-   "index": 6,
-   "chapter": 1,
-   "scene": "S07",
-   "heading": false,
-   "text": "And in that squeeze, a few million tonnes of matter simply vanish every second! They turn into pure energy. That's the sunlight on your face. Since the start of this video, the Sun has already turned hundreds of millions of tonnes of itself into light!",
-   "start": 101.382,
-   "end": 119.273,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And in that squeeze, a few million tonnes of matter simply vanish every second!",
-     "start": 101.382,
-     "end": 106.42
-    },
-    {
-     "index": 1,
-     "text": "They turn into pure energy.",
-     "start": 107.02,
-     "end": 108.906
-    },
-    {
-     "index": 2,
-     "text": "That's the sunlight on your face.",
-     "start": 109.506,
-     "end": 111.756
-    },
-    {
-     "index": 3,
-     "text": "Since the start of this video, the Sun has already turned hundreds of millions of tonnes of itself into light!",
-     "start": 112.356,
-     "end": 119.273
-    }
-   ]
-  },
-  {
-   "index": 7,
-   "chapter": 1,
-   "scene": "S08",
-   "heading": false,
-   "text": "And here's the strange part. As helium piles up in the core, the core gets packed tighter and hotter, and the reactions speed up. So the Sun doesn't get dimmer. It gets brighter! Slowly, by about a tenth every billion years.",
-   "start": 120.973,
-   "end": 137.956,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And here's the strange part.",
-     "start": 120.973,
-     "end": 122.92
-    },
-    {
-     "index": 1,
-     "text": "As helium piles up in the core, the core gets packed tighter and hotter, and the reactions speed up.",
-     "start": 123.52,
-     "end": 129.83
-    },
-    {
-     "index": 2,
-     "text": "So the Sun doesn't get dimmer.",
-     "start": 130.43,
-     "end": 132.498
-    },
-    {
-     "index": 3,
-     "text": "It gets brighter!",
-     "start": 133.098,
-     "end": 134.379
-    },
-    {
-     "index": 4,
-     "text": "Slowly, by about a tenth every billion years.",
-     "start": 134.979,
-     "end": 137.956
-    }
-   ]
-  },
-  {
-   "index": 8,
-   "chapter": 1,
-   "scene": "S09",
-   "heading": false,
-   "text": "We can see that by rewinding. Four billion years ago, the young Sun was only about three-quarters as bright as it is today. Early Earth should have frozen solid! And yet, the evidence says it had liquid water. How? Scientists are still debating it.",
-   "start": 139.656,
-   "end": 158.991,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "We can see that by rewinding.",
-     "start": 139.656,
-     "end": 141.664
-    },
-    {
-     "index": 1,
-     "text": "Four billion years ago, the young Sun was only about three-quarters as bright as it is today.",
-     "start": 142.264,
-     "end": 148.15
-    },
-    {
-     "index": 2,
-     "text": "Early Earth should have frozen solid!",
-     "start": 148.75,
-     "end": 151.242
-    },
-    {
-     "index": 3,
-     "text": "And yet, the evidence says it had liquid water.",
-     "start": 151.842,
-     "end": 154.941
-    },
-    {
-     "index": 4,
-     "text": "How?",
-     "start": 155.541,
-     "end": 156.141
-    },
-    {
-     "index": 5,
-     "text": "Scientists are still debating it.",
-     "start": 156.741,
-     "end": 158.991
-    }
-   ]
-  },
-  {
-   "index": 9,
-   "chapter": 1,
-   "scene": "S10",
-   "heading": false,
-   "text": "A tenth brighter doesn't sound like much, does it? So let's find out what it does. Going up!",
-   "start": 160.691,
-   "end": 168.095,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "A tenth brighter doesn't sound like much, does it?",
-     "start": 160.691,
-     "end": 163.971
-    },
-    {
-     "index": 1,
-     "text": "So let's find out what it does.",
-     "start": 164.571,
-     "end": 166.7
-    },
-    {
-     "index": 2,
-     "text": "Going up!",
-     "start": 167.3,
-     "end": 168.095
-    }
-   ]
-  },
-  {
-   "index": 10,
-   "chapter": 2,
-   "scene": "S11",
-   "heading": false,
-   "text": "Ding! One billion years from now. The Sun is a little brighter. Ollie looks out. The sky is still blue. The oceans are still there. Nothing looks wrong. But the planet is in trouble! And the trouble is coming from somewhere you'd never guess. Rocks!",
-   "start": 173.495,
-   "end": 195.988,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Ding!",
-     "start": 173.495,
-     "end": 174.095
-    },
-    {
-     "index": 1,
-     "text": "One billion years from now.",
-     "start": 174.695,
-     "end": 176.582
-    },
-    {
-     "index": 2,
-     "text": "The Sun is a little brighter.",
-     "start": 177.182,
-     "end": 179.189
-    },
-    {
-     "index": 3,
-     "text": "Ollie looks out.",
-     "start": 179.789,
-     "end": 181.009
-    },
-    {
-     "index": 4,
-     "text": "The sky is still blue.",
-     "start": 181.609,
-     "end": 183.192
-    },
-    {
-     "index": 5,
-     "text": "The oceans are still there.",
-     "start": 183.792,
-     "end": 185.679
-    },
-    {
-     "index": 6,
-     "text": "Nothing looks wrong.",
-     "start": 186.279,
-     "end": 187.741
-    },
-    {
-     "index": 7,
-     "text": "But the planet is in trouble!",
-     "start": 188.341,
-     "end": 190.348
-    },
-    {
-     "index": 8,
-     "text": "And the trouble is coming from somewhere you'd never guess.",
-     "start": 190.948,
-     "end": 194.774
-    },
-    {
-     "index": 9,
-     "text": "Rocks!",
-     "start": 195.374,
-     "end": 195.988
-    }
-   ]
-  },
-  {
-   "index": 11,
-   "chapter": 2,
-   "scene": "S12",
-   "heading": false,
-   "text": "Earth has a natural thermostat, made of rain and stone. Rain pulls carbon dioxide out of the air and, very slowly, locks it inside rocks. When the planet warms up, that happens faster, and so the planet cools down again.",
-   "start": 198.688,
-   "end": 213.85,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Earth has a natural thermostat, made of rain and stone.",
-     "start": 198.688,
-     "end": 202.271
-    },
-    {
-     "index": 1,
-     "text": "Rain pulls carbon dioxide out of the air and, very slowly, locks it inside rocks.",
-     "start": 202.871,
-     "end": 208.03
-    },
-    {
-     "index": 2,
-     "text": "When the planet warms up, that happens faster, and so the planet cools down again.",
-     "start": 208.63,
-     "end": 213.85
-    }
-   ]
-  },
-  {
-   "index": 12,
-   "chapter": 2,
-   "scene": "S13",
-   "heading": false,
-   "text": "For billions of years, this thermostat has kept Earth livable while the Sun turned up the heat. But it has a limit! As the Sun keeps brightening, the rocks keep pulling carbon dioxide out, until there isn't enough left for plants. And plants need it to make their food.",
-   "start": 215.55,
-   "end": 234.471,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "For billions of years, this thermostat has kept Earth livable while the Sun turned up the heat.",
-     "start": 215.55,
-     "end": 221.558
-    },
-    {
-     "index": 1,
-     "text": "But it has a limit!",
-     "start": 222.158,
-     "end": 223.559
-    },
-    {
-     "index": 2,
-     "text": "As the Sun keeps brightening, the rocks keep pulling carbon dioxide out, until there isn't enough left for plants.",
-     "start": 224.159,
-     "end": 231.318
-    },
-    {
-     "index": 3,
-     "text": "And plants need it to make their food.",
-     "start": 231.918,
-     "end": 234.471
-    }
-   ]
-  },
-  {
-   "index": 13,
-   "chapter": 2,
-   "scene": "S14",
-   "heading": false,
-   "text": "When does that happen? Here, scientists disagree. Older models said plants would hit that wall in about one billion years. A 2024 study says they could adapt, and hang on for almost twice as long! So the honest answer is a range, not a date.",
-   "start": 236.171,
-   "end": 254.185,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "When does that happen?",
-     "start": 236.171,
-     "end": 237.755
-    },
-    {
-     "index": 1,
-     "text": "Here, scientists disagree.",
-     "start": 238.355,
-     "end": 240.18
-    },
-    {
-     "index": 2,
-     "text": "Older models said plants would hit that wall in about one billion years.",
-     "start": 240.78,
-     "end": 245.394
-    },
-    {
-     "index": 3,
-     "text": "A 2024 study says they could adapt, and hang on for almost twice as long!",
-     "start": 245.994,
-     "end": 250.668
-    },
-    {
-     "index": 4,
-     "text": "So the honest answer is a range, not a date.",
-     "start": 251.268,
-     "end": 254.185
-    }
-   ]
-  },
-  {
-   "index": 14,
-   "chapter": 2,
-   "scene": "S15",
-   "heading": false,
-   "text": "And there's a second clock! In 2021, two researchers, Kazumi Ozaki in Japan and Chris Reinhard in the United States, built a model of Earth's future, and ran it hundreds of thousands of times!",
-   "start": 255.885,
-   "end": 268.561,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And there's a second clock!",
-     "start": 255.885,
-     "end": 257.771
-    },
-    {
-     "index": 1,
-     "text": "In 2021, two researchers, Kazumi Ozaki in Japan and Chris Reinhard in the United States, built a model of Earth's future, and ran it hundreds of thousands of times!",
-     "start": 258.371,
-     "end": 268.561
-    }
-   ]
-  },
-  {
-   "index": 15,
-   "chapter": 2,
-   "scene": "S16",
-   "heading": false,
-   "text": "Their answer? The oxygen in our air will probably last about another billion years. And then, it doesn't fade slowly. It crashes! The air would go back to something like early Earth. Lots of methane, very little oxygen, and no ozone layer. A world for microbes that don't need oxygen. Not animals. Not us!",
-   "start": 270.261,
-   "end": 295.311,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Their answer?",
-     "start": 270.261,
-     "end": 271.298
-    },
-    {
-     "index": 1,
-     "text": "The oxygen in our air will probably last about another billion years.",
-     "start": 271.898,
-     "end": 276.33
-    },
-    {
-     "index": 2,
-     "text": "And then, it doesn't fade slowly.",
-     "start": 276.93,
-     "end": 279.18
-    },
-    {
-     "index": 3,
-     "text": "It crashes!",
-     "start": 279.78,
-     "end": 280.697
-    },
-    {
-     "index": 4,
-     "text": "The air would go back to something like early Earth.",
-     "start": 281.297,
-     "end": 284.698
-    },
-    {
-     "index": 5,
-     "text": "Lots of methane, very little oxygen, and no ozone layer.",
-     "start": 285.298,
-     "end": 288.942
-    },
-    {
-     "index": 6,
-     "text": "A world for microbes that don't need oxygen.",
-     "start": 289.542,
-     "end": 292.459
-    },
-    {
-     "index": 7,
-     "text": "Not animals.",
-     "start": 293.059,
-     "end": 294.036
-    },
-    {
-     "index": 8,
-     "text": "Not us!",
-     "start": 294.636,
-     "end": 295.311
-    }
-   ]
-  },
-  {
-   "index": 16,
-   "chapter": 2,
-   "scene": "S17",
-   "heading": false,
-   "text": "And then, the water. As the Sun gets brighter, models suggest the oceans start to evaporate. And water vapour traps heat! So more heat makes more vapour, and more vapour traps more heat.",
-   "start": 297.011,
-   "end": 310.902,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And then, the water.",
-     "start": 297.011,
-     "end": 298.473
-    },
-    {
-     "index": 1,
-     "text": "As the Sun gets brighter, models suggest the oceans start to evaporate.",
-     "start": 299.073,
-     "end": 303.626
-    },
-    {
-     "index": 2,
-     "text": "And water vapour traps heat!",
-     "start": 304.226,
-     "end": 306.173
-    },
-    {
-     "index": 3,
-     "text": "So more heat makes more vapour, and more vapour traps more heat.",
-     "start": 306.773,
-     "end": 310.902
-    }
-   ]
-  },
-  {
-   "index": 17,
-   "chapter": 2,
-   "scene": "S18",
-   "heading": false,
-   "text": "High up in the sky, strong sunlight breaks the water molecules apart, and the water is lost for good. Very slowly, Earth bleeds its oceans away.",
-   "start": 312.602,
-   "end": 322.368,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "High up in the sky, strong sunlight breaks the water molecules apart, and the water is lost for good.",
-     "start": 312.602,
-     "end": 318.973
-    },
-    {
-     "index": 1,
-     "text": "Very slowly, Earth bleeds its oceans away.",
-     "start": 319.573,
-     "end": 322.368
-    }
-   ]
-  },
-  {
-   "index": 18,
-   "chapter": 2,
-   "scene": "S19",
-   "heading": false,
-   "text": "So this is the real twist. Whatever the Sun does later, Earth stops being a home for plants and animals in one or two billion years. The Sun doesn't need to eat us. It only needs to turn up the heat a little!",
-   "start": 324.068,
-   "end": 339.292,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So this is the real twist.",
-     "start": 324.068,
-     "end": 325.894
-    },
-    {
-     "index": 1,
-     "text": "Whatever the Sun does later, Earth stops being a home for plants and animals in one or two billion years.",
-     "start": 326.494,
-     "end": 333.108
-    },
-    {
-     "index": 2,
-     "text": "The Sun doesn't need to eat us.",
-     "start": 333.708,
-     "end": 335.836
-    },
-    {
-     "index": 3,
-     "text": "It only needs to turn up the heat a little!",
-     "start": 336.436,
-     "end": 339.292
-    }
-   ]
-  },
-  {
-   "index": 19,
-   "chapter": 2,
-   "scene": "S20",
-   "heading": false,
-   "text": "Before you panic, our own species has only been around for about three hundred thousand years. A billion years is thousands of times longer than that! So this isn't your problem. It's the planet's problem. Going up!",
-   "start": 340.992,
-   "end": 357.43,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Before you panic, our own species has only been around for about three hundred thousand years.",
-     "start": 340.992,
-     "end": 346.939
-    },
-    {
-     "index": 1,
-     "text": "A billion years is thousands of times longer than that!",
-     "start": 347.539,
-     "end": 351.123
-    },
-    {
-     "index": 2,
-     "text": "So this isn't your problem.",
-     "start": 351.723,
-     "end": 353.609
-    },
-    {
-     "index": 3,
-     "text": "It's the planet's problem.",
-     "start": 354.209,
-     "end": 356.035
-    },
-    {
-     "index": 4,
-     "text": "Going up!",
-     "start": 356.635,
-     "end": 357.43
-    }
-   ]
-  },
-  {
-   "index": 20,
-   "chapter": 3,
-   "scene": "S21",
-   "heading": false,
-   "text": "Ding! About three and a half billion years from now. The oceans are most likely gone, and so are the forests. Earth is probably a hot, dry rock, with little or no life left.",
-   "start": 362.83,
-   "end": 375.98,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Ding!",
-     "start": 362.83,
-     "end": 363.43
-    },
-    {
-     "index": 1,
-     "text": "About three and a half billion years from now.",
-     "start": 364.03,
-     "end": 367.068
-    },
-    {
-     "index": 2,
-     "text": "The oceans are most likely gone, and so are the forests.",
-     "start": 367.668,
-     "end": 371.312
-    },
-    {
-     "index": 3,
-     "text": "Earth is probably a hot, dry rock, with little or no life left.",
-     "start": 371.912,
-     "end": 375.98
-    }
-   ]
-  },
-  {
-   "index": 21,
-   "chapter": 3,
-   "scene": "S22",
-   "heading": false,
-   "text": "And the Sun is at its peak! The European Space Agency's Gaia mission studied huge numbers of stars, and it suggests that our Sun's surface will never be hotter than this. From here on, its surface starts to cool, and the Sun starts to grow.",
-   "start": 377.68,
-   "end": 394.055,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And the Sun is at its peak!",
-     "start": 377.68,
-     "end": 379.567
-    },
-    {
-     "index": 1,
-     "text": "The European Space Agency's Gaia mission studied huge numbers of stars, and it suggests that our Sun's surface will never be hotter than this.",
-     "start": 380.167,
-     "end": 389.023
-    },
-    {
-     "index": 2,
-     "text": "From here on, its surface starts to cool, and the Sun starts to grow.",
-     "start": 389.623,
-     "end": 394.055
-    }
-   ]
-  },
-  {
-   "index": 22,
-   "chapter": 3,
-   "scene": "S23",
-   "heading": false,
-   "text": "Something else has quietly changed. The Moon! Right now, it drifts away from Earth by a few centimetres a year. We know because astronauts left mirrors on the Moon, and scientists still bounce lasers off them! Over billions of years, that adds up. By now, the Moon could be more than a hundred thousand kilometres farther away. In the sky, it would look smaller.",
-   "start": 395.755,
-   "end": 422.68,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Something else has quietly changed.",
-     "start": 395.755,
-     "end": 398.126
-    },
-    {
-     "index": 1,
-     "text": "The Moon!",
-     "start": 398.726,
-     "end": 399.521
-    },
-    {
-     "index": 2,
-     "text": "Right now, it drifts away from Earth by a few centimetres a year.",
-     "start": 400.121,
-     "end": 404.311
-    },
-    {
-     "index": 3,
-     "text": "We know because astronauts left mirrors on the Moon, and scientists still bounce lasers off them!",
-     "start": 404.911,
-     "end": 411.039
-    },
-    {
-     "index": 4,
-     "text": "Over billions of years, that adds up.",
-     "start": 411.639,
-     "end": 414.132
-    },
-    {
-     "index": 5,
-     "text": "By now, the Moon could be more than a hundred thousand kilometres farther away.",
-     "start": 414.732,
-     "end": 419.77
-    },
-    {
-     "index": 6,
-     "text": "In the sky, it would look smaller.",
-     "start": 420.37,
-     "end": 422.68
-    }
-   ]
-  },
-  {
-   "index": 23,
-   "chapter": 3,
-   "scene": "S24",
-   "heading": false,
-   "text": "Now, a quick myth. You may have heard that our galaxy, the Milky Way, will definitely crash into the Andromeda galaxy one day. But in 2025, a new study using the Hubble and Gaia space telescopes found it's closer to a coin flip! They might crash in the next ten billion years. Or they might just miss each other.",
-   "start": 424.38,
-   "end": 446.697,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Now, a quick myth.",
-     "start": 424.38,
-     "end": 425.721
-    },
-    {
-     "index": 1,
-     "text": "You may have heard that our galaxy, the Milky Way, will definitely crash into the Andromeda galaxy one day.",
-     "start": 426.321,
-     "end": 433.056
-    },
-    {
-     "index": 2,
-     "text": "But in 2025, a new study using the Hubble and Gaia space telescopes found it's closer to a coin flip!",
-     "start": 433.656,
-     "end": 440.027
-    },
-    {
-     "index": 3,
-     "text": "They might crash in the next ten billion years.",
-     "start": 440.627,
-     "end": 443.726
-    },
-    {
-     "index": 4,
-     "text": "Or they might just miss each other.",
-     "start": 444.326,
-     "end": 446.697
-    }
-   ]
-  },
-  {
-   "index": 24,
-   "chapter": 3,
-   "scene": "S25",
-   "heading": false,
-   "text": "So our galaxy might be fine. The Sun is a different story! Going up!",
-   "start": 448.397,
-   "end": 454.347,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So our galaxy might be fine.",
-     "start": 448.397,
-     "end": 450.344
-    },
-    {
-     "index": 1,
-     "text": "The Sun is a different story!",
-     "start": 450.944,
-     "end": 452.952
-    },
-    {
-     "index": 2,
-     "text": "Going up!",
-     "start": 453.552,
-     "end": 454.347
-    }
-   ]
-  },
-  {
-   "index": 25,
-   "chapter": 4,
-   "scene": "S26",
-   "heading": false,
-   "text": "Ding! Five or six billion years from now. The Sun runs out of hydrogen in its core.",
-   "start": 459.747,
-   "end": 466.653,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Ding!",
-     "start": 459.747,
-     "end": 460.347
-    },
-    {
-     "index": 1,
-     "text": "Five or six billion years from now.",
-     "start": 460.947,
-     "end": 463.318
-    },
-    {
-     "index": 2,
-     "text": "The Sun runs out of hydrogen in its core.",
-     "start": 463.918,
-     "end": 466.653
-    }
-   ]
-  },
-  {
-   "index": 26,
-   "chapter": 4,
-   "scene": "S27",
-   "heading": false,
-   "text": "All that helium has been piling up in the centre, like ash in a fireplace. Now the core is mostly helium, and the hydrogen burns only in a thin shell around it. The core squeezes and heats up. And the outer layers do the opposite. They swell! The Sun becomes a red giant.",
-   "start": 468.353,
-   "end": 488.974,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "All that helium has been piling up in the centre, like ash in a fireplace.",
-     "start": 468.353,
-     "end": 473.088
-    },
-    {
-     "index": 1,
-     "text": "Now the core is mostly helium, and the hydrogen burns only in a thin shell around it.",
-     "start": 473.688,
-     "end": 479.089
-    },
-    {
-     "index": 2,
-     "text": "The core squeezes and heats up.",
-     "start": 479.689,
-     "end": 481.818
-    },
-    {
-     "index": 3,
-     "text": "And the outer layers do the opposite.",
-     "start": 482.418,
-     "end": 484.911
-    },
-    {
-     "index": 4,
-     "text": "They swell!",
-     "start": 485.511,
-     "end": 486.427
-    },
-    {
-     "index": 5,
-     "text": "The Sun becomes a red giant.",
-     "start": 487.027,
-     "end": 488.974
-    }
-   ]
-  },
-  {
-   "index": 27,
-   "chapter": 4,
-   "scene": "S28",
-   "heading": false,
-   "text": "Today, the Sun is small and hot. As it swells, its surface cools, and that's why it glows red. But because it's so much bigger, it pours out far more light in total. At its peak, more than two thousand times more than today!",
-   "start": 490.674,
-   "end": 506.868,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Today, the Sun is small and hot.",
-     "start": 490.674,
-     "end": 492.864
-    },
-    {
-     "index": 1,
-     "text": "As it swells, its surface cools, and that's why it glows red.",
-     "start": 493.464,
-     "end": 497.411
-    },
-    {
-     "index": 2,
-     "text": "But because it's so much bigger, it pours out far more light in total.",
-     "start": 498.011,
-     "end": 502.503
-    },
-    {
-     "index": 3,
-     "text": "At its peak, more than two thousand times more than today!",
-     "start": 503.103,
-     "end": 506.868
-    }
-   ]
-  },
-  {
-   "index": 28,
-   "chapter": 4,
-   "scene": "S29",
-   "heading": false,
-   "text": "And here's the biggest myth of all. The Sun will not explode! Only stars far heavier than the Sun end in a supernova. No explosion. Just a slow, enormous swelling.",
-   "start": 508.568,
-   "end": 521.855,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And here's the biggest myth of all.",
-     "start": 508.568,
-     "end": 510.939
-    },
-    {
-     "index": 1,
-     "text": "The Sun will not explode!",
-     "start": 511.539,
-     "end": 513.305
-    },
-    {
-     "index": 2,
-     "text": "Only stars far heavier than the Sun end in a supernova.",
-     "start": 513.905,
-     "end": 517.488
-    },
-    {
-     "index": 3,
-     "text": "No explosion.",
-     "start": 518.088,
-     "end": 519.126
-    },
-    {
-     "index": 4,
-     "text": "Just a slow, enormous swelling.",
-     "start": 519.726,
-     "end": 521.855
-    }
-   ]
-  },
-  {
-   "index": 29,
-   "chapter": 4,
-   "scene": "S30",
-   "heading": false,
-   "text": "Imagine standing on Earth now. The red Sun fills a huge part of the sky, like a glowing wall! By our own rough calculation, the ground would get hot enough to melt rock. The Sun hasn't touched Earth, and it's already cooking it! Going up. This next floor is the big one!",
-   "start": 523.555,
-   "end": 544.115,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Imagine standing on Earth now.",
-     "start": 523.555,
-     "end": 525.623
-    },
-    {
-     "index": 1,
-     "text": "The red Sun fills a huge part of the sky, like a glowing wall!",
-     "start": 526.223,
-     "end": 530.23
-    },
-    {
-     "index": 2,
-     "text": "By our own rough calculation, the ground would get hot enough to melt rock.",
-     "start": 530.83,
-     "end": 535.626
-    },
-    {
-     "index": 3,
-     "text": "The Sun hasn't touched Earth, and it's already cooking it!",
-     "start": 536.226,
-     "end": 539.991
-    },
-    {
-     "index": 4,
-     "text": "Going up.",
-     "start": 540.591,
-     "end": 541.386
-    },
-    {
-     "index": 5,
-     "text": "This next floor is the big one!",
-     "start": 541.986,
-     "end": 544.115
-    }
-   ]
-  },
-  {
-   "index": 30,
-   "chapter": 5,
-   "scene": "S31",
-   "heading": false,
-   "text": "Ding! Earth is now caught in a tug of war. On one side, the Sun is throwing its own outer layers into space as a strong wind! By the time it reaches its biggest size, it loses about a third of its mass.",
-   "start": 549.515,
-   "end": 564.423,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Ding!",
-     "start": 549.515,
-     "end": 550.115
-    },
-    {
-     "index": 1,
-     "text": "Earth is now caught in a tug of war.",
-     "start": 550.715,
-     "end": 553.147
-    },
-    {
-     "index": 2,
-     "text": "On one side, the Sun is throwing its own outer layers into space as a strong wind!",
-     "start": 553.747,
-     "end": 558.967
-    },
-    {
-     "index": 3,
-     "text": "By the time it reaches its biggest size, it loses about a third of its mass.",
-     "start": 559.567,
-     "end": 564.423
-    }
-   ]
-  },
-  {
-   "index": 31,
-   "chapter": 5,
-   "scene": "S32",
-   "heading": false,
-   "text": "Less mass means weaker gravity. And weaker gravity lets the planets drift outward. So Earth starts to escape!",
-   "start": 566.123,
-   "end": 574.558,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Less mass means weaker gravity.",
-     "start": 566.123,
-     "end": 568.252
-    },
-    {
-     "index": 1,
-     "text": "And weaker gravity lets the planets drift outward.",
-     "start": 568.852,
-     "end": 572.132
-    },
-    {
-     "index": 2,
-     "text": "So Earth starts to escape!",
-     "start": 572.732,
-     "end": 574.558
-    }
-   ]
-  },
-  {
-   "index": 32,
-   "chapter": 5,
-   "scene": "S33",
-   "heading": false,
-   "text": "On the other side, there's the tide. Earth's pull raises a bulge on the swollen Sun, a bit like the Moon raises tides in our oceans. That bulge tugs back on Earth, steals its energy, and drags it inward!",
-   "start": 576.258,
-   "end": 590.389,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "On the other side, there's the tide.",
-     "start": 576.258,
-     "end": 578.689
-    },
-    {
-     "index": 1,
-     "text": "Earth's pull raises a bulge on the swollen Sun, a bit like the Moon raises tides in our oceans.",
-     "start": 579.289,
-     "end": 585.297
-    },
-    {
-     "index": 2,
-     "text": "That bulge tugs back on Earth, steals its energy, and drags it inward!",
-     "start": 585.897,
-     "end": 590.389
-    }
-   ]
-  },
-  {
-   "index": 33,
-   "chapter": 5,
-   "scene": "S34",
-   "heading": false,
-   "text": "So it's escape against drag. Wind against tide! And whichever side wins decides Earth's fate.",
-   "start": 592.089,
-   "end": 599.555,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So it's escape against drag.",
-     "start": 592.089,
-     "end": 594.036
-    },
-    {
-     "index": 1,
-     "text": "Wind against tide!",
-     "start": 594.636,
-     "end": 595.977
-    },
-    {
-     "index": 2,
-     "text": "And whichever side wins decides Earth's fate.",
-     "start": 596.577,
-     "end": 599.555
-    }
-   ]
-  },
-  {
-   "index": 34,
-   "chapter": 5,
-   "scene": "S35",
-   "heading": false,
-   "text": "Meanwhile, the warm zone around the Sun, where water could stay liquid, races outward, far past Neptune! Some scientists think that even Titan, Saturn's giant frozen moon, could thaw for a while. It's speculation. But Kiki is already packing!",
-   "start": 601.255,
-   "end": 618.539,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Meanwhile, the warm zone around the Sun, where water could stay liquid, races outward, far past Neptune!",
-     "start": 601.255,
-     "end": 607.808
-    },
-    {
-     "index": 1,
-     "text": "Some scientists think that even Titan, Saturn's giant frozen moon, could thaw for a while.",
-     "start": 608.408,
-     "end": 614.112
-    },
-    {
-     "index": 2,
-     "text": "It's speculation.",
-     "start": 614.712,
-     "end": 615.992
-    },
-    {
-     "index": 3,
-     "text": "But Kiki is already packing!",
-     "start": 616.592,
-     "end": 618.539
-    }
-   ]
-  },
-  {
-   "index": 35,
-   "chapter": 5,
-   "scene": "S36",
-   "heading": false,
-   "text": "So, who wins the tug of war? For a long time, astronomers thought they knew. Going up!",
-   "start": 620.239,
-   "end": 627.28,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So, who wins the tug of war?",
-     "start": 620.239,
-     "end": 622.186
-    },
-    {
-     "index": 1,
-     "text": "For a long time, astronomers thought they knew.",
-     "start": 622.786,
-     "end": 625.885
-    },
-    {
-     "index": 2,
-     "text": "Going up!",
-     "start": 626.485,
-     "end": 627.28
-    }
-   ]
-  },
-  {
-   "index": 36,
-   "chapter": 6,
-   "scene": "S37",
-   "heading": false,
-   "text": "Ding! About seven and a half billion years from now. In 2008, two astronomers, Klaus-Peter Schröder and Robert Connon Smith, published one of the most detailed answers. In their model, the tide wins!",
-   "start": 632.68,
-   "end": 647.406,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Ding!",
-     "start": 632.68,
-     "end": 633.28
-    },
-    {
-     "index": 1,
-     "text": "About seven and a half billion years from now.",
-     "start": 633.88,
-     "end": 636.918
-    },
-    {
-     "index": 2,
-     "text": "In 2008, two astronomers, Klaus-Peter Schröder and Robert Connon Smith, published one of the most detailed answers.",
-     "start": 637.518,
-     "end": 644.738
-    },
-    {
-     "index": 3,
-     "text": "In their model, the tide wins!",
-     "start": 645.338,
-     "end": 647.406
-    }
-   ]
-  },
-  {
-   "index": 37,
-   "chapter": 6,
-   "scene": "S38",
-   "heading": false,
-   "text": "Mercury goes first, swallowed whole! Then Venus, a few million years later.",
-   "start": 650.106,
-   "end": 655.691,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Mercury goes first, swallowed whole!",
-     "start": 650.106,
-     "end": 652.538
-    },
-    {
-     "index": 1,
-     "text": "Then Venus, a few million years later.",
-     "start": 653.138,
-     "end": 655.691
-    }
-   ]
-  },
-  {
-   "index": 38,
-   "chapter": 6,
-   "scene": "S39",
-   "heading": false,
-   "text": "And then it's our turn. In their model, Earth is caught by the Sun's outer layers, when the Sun is more than two hundred times wider than today!",
-   "start": 657.391,
-   "end": 667.158,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And then it's our turn.",
-     "start": 657.391,
-     "end": 659.035
-    },
-    {
-     "index": 1,
-     "text": "In their model, Earth is caught by the Sun's outer layers, when the Sun is more than two hundred times wider than today!",
-     "start": 659.635,
-     "end": 667.158
-    }
-   ]
-  },
-  {
-   "index": 39,
-   "chapter": 6,
-   "scene": "S40",
-   "heading": false,
-   "text": "You might imagine it happens in a flash. But the outer layers of a red giant are thin gas. Earth would plough through it, slowed down by drag, spiralling deeper and getting hotter, until it breaks apart and becomes part of the Sun!",
-   "start": 668.858,
-   "end": 684.686,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "You might imagine it happens in a flash.",
-     "start": 668.858,
-     "end": 671.532
-    },
-    {
-     "index": 1,
-     "text": "But the outer layers of a red giant are thin gas.",
-     "start": 672.132,
-     "end": 675.352
-    },
-    {
-     "index": 2,
-     "text": "Earth would plough through it, slowed down by drag, spiralling deeper and getting hotter, until it breaks apart and becomes part of the Sun!",
-     "start": 675.952,
-     "end": 684.686
-    }
-   ]
-  },
-  {
-   "index": 40,
-   "chapter": 6,
-   "scene": "S41",
-   "heading": false,
-   "text": "For years, that was the textbook ending. To get away, they found, our planet would have needed to start just a little farther out.",
-   "start": 686.386,
-   "end": 695.305,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "For years, that was the textbook ending.",
-     "start": 686.386,
-     "end": 689.061
-    },
-    {
-     "index": 1,
-     "text": "To get away, they found, our planet would have needed to start just a little farther out.",
-     "start": 689.661,
-     "end": 695.305
-    }
-   ]
-  },
-  {
-   "index": 41,
-   "chapter": 7,
-   "scene": "S42",
-   "heading": false,
-   "text": "And this isn't only theory. Planets really do fall into stars! In 2023, astronomers led by Kishalay De announced they had spotted a star, thousands of light-years away, that suddenly became more than a hundred times brighter, in just days!",
-   "start": 700.705,
-   "end": 717.018,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And this isn't only theory.",
-     "start": 700.705,
-     "end": 702.591
-    },
-    {
-     "index": 1,
-     "text": "Planets really do fall into stars!",
-     "start": 703.191,
-     "end": 705.502
-    },
-    {
-     "index": 2,
-     "text": "In 2023, astronomers led by Kishalay De announced they had spotted a star, thousands of light-years away, that suddenly became more than a hundred times brighter, in just days!",
-     "start": 706.102,
-     "end": 717.018
-    }
-   ]
-  },
-  {
-   "index": 42,
-   "chapter": 7,
-   "scene": "S43",
-   "heading": false,
-   "text": "The best explanation was a planet about the size of Jupiter, diving into its star, and then a long, dusty afterglow. At first, it looked like the star had swollen up and swallowed it.",
-   "start": 718.718,
-   "end": 730.848,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "The best explanation was a planet about the size of Jupiter, diving into its star, and then a long, dusty afterglow.",
-     "start": 718.718,
-     "end": 725.998
-    },
-    {
-     "index": 1,
-     "text": "At first, it looked like the star had swollen up and swallowed it.",
-     "start": 726.598,
-     "end": 730.848
-    }
-   ]
-  },
-  {
-   "index": 43,
-   "chapter": 7,
-   "scene": "S44",
-   "heading": false,
-   "text": "Then, in 2025, a team led by Ryan Lau pointed the James Webb Space Telescope at it. Surprise! The star was not a swollen red giant at all. It was too dim for that. Instead, the planet's orbit had probably shrunk over millions of years, dragged in by tides, until it grazed the star and fell in!",
-   "start": 732.548,
-   "end": 753.774,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Then, in 2025, a team led by Ryan Lau pointed the James Webb Space Telescope at it.",
-     "start": 732.548,
-     "end": 737.829
-    },
-    {
-     "index": 1,
-     "text": "Surprise!",
-     "start": 738.429,
-     "end": 739.224
-    },
-    {
-     "index": 2,
-     "text": "The star was not a swollen red giant at all.",
-     "start": 739.824,
-     "end": 742.741
-    },
-    {
-     "index": 3,
-     "text": "It was too dim for that.",
-     "start": 743.341,
-     "end": 745.045
-    },
-    {
-     "index": 4,
-     "text": "Instead, the planet's orbit had probably shrunk over millions of years, dragged in by tides, until it grazed the star and fell in!",
-     "start": 745.645,
-     "end": 753.774
-    }
-   ]
-  },
-  {
-   "index": 44,
-   "chapter": 7,
-   "scene": "S45",
-   "heading": false,
-   "text": "So tides really can pull a planet to its death. Which makes the next question even more important. How strong are the tides inside our future Sun?",
-   "start": 755.474,
-   "end": 766.152,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So tides really can pull a planet to its death.",
-     "start": 755.474,
-     "end": 758.573
-    },
-    {
-     "index": 1,
-     "text": "Which makes the next question even more important.",
-     "start": 759.173,
-     "end": 762.453
-    },
-    {
-     "index": 2,
-     "text": "How strong are the tides inside our future Sun?",
-     "start": 763.053,
-     "end": 766.152
-    }
-   ]
-  },
-  {
-   "index": 45,
-   "chapter": 8,
-   "scene": "S46",
-   "heading": false,
-   "text": "That's exactly what the new study asked. In June 2026, Mats Esseldeurs at KU Leuven in Belgium, with colleagues in Belgium and France, used a more detailed model of the tides inside giant stars.",
-   "start": 771.552,
-   "end": 784.348,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "That's exactly what the new study asked.",
-     "start": 771.552,
-     "end": 774.226
-    },
-    {
-     "index": 1,
-     "text": "In June 2026, Mats Esseldeurs at KU Leuven in Belgium, with colleagues in Belgium and France, used a more detailed model of the tides inside giant stars.",
-     "start": 774.826,
-     "end": 784.348
-    }
-   ]
-  },
-  {
-   "index": 46,
-   "chapter": 8,
-   "scene": "S47",
-   "heading": false,
-   "text": "And what did they find? The tides inside a giant star are weaker than older models assumed! The drag on Earth is gentler. And that changes everything!",
-   "start": 786.048,
-   "end": 797.758,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And what did they find?",
-     "start": 786.048,
-     "end": 787.692
-    },
-    {
-     "index": 1,
-     "text": "The tides inside a giant star are weaker than older models assumed!",
-     "start": 788.292,
-     "end": 792.603
-    },
-    {
-     "index": 2,
-     "text": "The drag on Earth is gentler.",
-     "start": 793.203,
-     "end": 795.211
-    },
-    {
-     "index": 3,
-     "text": "And that changes everything!",
-     "start": 795.811,
-     "end": 797.758
-    }
-   ]
-  },
-  {
-   "index": 47,
-   "chapter": 8,
-   "scene": "S48",
-   "heading": false,
-   "text": "Now the big question is no longer the tide. It's the wind. How much mass will the Sun lose? Nobody can watch our Sun's future. So the team looked at a star that is living it right now!",
-   "start": 799.458,
-   "end": 814.017,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Now the big question is no longer the tide.",
-     "start": 799.458,
-     "end": 802.314
-    },
-    {
-     "index": 1,
-     "text": "It's the wind.",
-     "start": 802.914,
-     "end": 804.012
-    },
-    {
-     "index": 2,
-     "text": "How much mass will the Sun lose?",
-     "start": 804.612,
-     "end": 806.802
-    },
-    {
-     "index": 3,
-     "text": "Nobody can watch our Sun's future.",
-     "start": 807.402,
-     "end": 809.712
-    },
-    {
-     "index": 4,
-     "text": "So the team looked at a star that is living it right now!",
-     "start": 810.312,
-     "end": 814.017
-    }
-   ]
-  },
-  {
-   "index": 48,
-   "chapter": 8,
-   "scene": "S49",
-   "heading": false,
-   "text": "It's called L2 Puppis, an old giant star about two hundred light-years away. Astronomers studied it with ALMA, a giant radio telescope in Chile. It's about ten billion years old. And five billion years ago, it was almost a perfect twin of our Sun!",
-   "start": 815.717,
-   "end": 833.305,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "It's called L2 Puppis, an old giant star about two hundred light-years away.",
-     "start": 815.717,
-     "end": 820.573
-    },
-    {
-     "index": 1,
-     "text": "Astronomers studied it with ALMA, a giant radio telescope in Chile.",
-     "start": 821.173,
-     "end": 825.483
-    },
-    {
-     "index": 2,
-     "text": "It's about ten billion years old.",
-     "start": 826.083,
-     "end": 828.333
-    },
-    {
-     "index": 3,
-     "text": "And five billion years ago, it was almost a perfect twin of our Sun!",
-     "start": 828.933,
-     "end": 833.305
-    }
-   ]
-  },
-  {
-   "index": 49,
-   "chapter": 8,
-   "scene": "S50",
-   "heading": false,
-   "text": "Since then, it has already lost about a third of its mass. And something seems to be orbiting it, most likely a planet! In other words, L2 Puppis is a preview of our own Sun, about five billion years from now.",
-   "start": 835.005,
-   "end": 849.5,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Since then, it has already lost about a third of its mass.",
-     "start": 835.005,
-     "end": 838.77
-    },
-    {
-     "index": 1,
-     "text": "And something seems to be orbiting it, most likely a planet!",
-     "start": 839.37,
-     "end": 843.256
-    },
-    {
-     "index": 2,
-     "text": "In other words, L2 Puppis is a preview of our own Sun, about five billion years from now.",
-     "start": 843.856,
-     "end": 849.5
-    }
-   ]
-  },
-  {
-   "index": 50,
-   "chapter": 8,
-   "scene": "S51",
-   "heading": false,
-   "text": "Using that star as a guide, Earth gets away! If the wind wins, Earth drifts out to a wider orbit and survives. If the Sun loses less mass, the tide wins, and Earth is swallowed. The researchers call Earth's survival likely, but not certain yet.",
-   "start": 851.2,
-   "end": 868.606,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Using that star as a guide, Earth gets away!",
-     "start": 851.2,
-     "end": 854.117
-    },
-    {
-     "index": 1,
-     "text": "If the wind wins, Earth drifts out to a wider orbit and survives.",
-     "start": 854.717,
-     "end": 858.906
-    },
-    {
-     "index": 2,
-     "text": "If the Sun loses less mass, the tide wins, and Earth is swallowed.",
-     "start": 859.506,
-     "end": 863.756
-    },
-    {
-     "index": 3,
-     "text": "The researchers call Earth's survival likely, but not certain yet.",
-     "start": 864.356,
-     "end": 868.606
-    }
-   ]
-  },
-  {
-   "index": 51,
-   "chapter": 8,
-   "scene": "S52",
-   "heading": false,
-   "text": "Either way, Mercury and Venus are still lost. Mars has a good chance of surviving. And even if Earth escapes, it's a scorched, lifeless rock by then.",
-   "start": 870.306,
-   "end": 881.165,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Either way, Mercury and Venus are still lost.",
-     "start": 870.306,
-     "end": 873.283
-    },
-    {
-     "index": 1,
-     "text": "Mars has a good chance of surviving.",
-     "start": 873.883,
-     "end": 876.315
-    },
-    {
-     "index": 2,
-     "text": "And even if Earth escapes, it's a scorched, lifeless rock by then.",
-     "start": 876.915,
-     "end": 881.165
-    }
-   ]
-  },
-  {
-   "index": 52,
-   "chapter": 8,
-   "scene": "S53",
-   "heading": false,
-   "text": "And it wouldn't be the first planet to survive! Astronomers have found a giant planet called Halla, orbiting a star called Baekdu, which already went through its red giant swelling. The star should have grown far beyond the planet, and swallowed it. But the planet is still there! Nobody is sure how. One idea is that two stars merged, and the giant never fully swelled.",
-   "start": 882.865,
-   "end": 909.486,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "And it wouldn't be the first planet to survive!",
-     "start": 882.865,
-     "end": 885.964
-    },
-    {
-     "index": 1,
-     "text": "Astronomers have found a giant planet called Halla, orbiting a star called Baekdu, which already went through its red giant swelling.",
-     "start": 886.564,
-     "end": 894.874
-    },
-    {
-     "index": 2,
-     "text": "The star should have grown far beyond the planet, and swallowed it.",
-     "start": 895.474,
-     "end": 899.785
-    },
-    {
-     "index": 3,
-     "text": "But the planet is still there!",
-     "start": 900.385,
-     "end": 902.453
-    },
-    {
-     "index": 4,
-     "text": "Nobody is sure how.",
-     "start": 903.053,
-     "end": 904.455
-    },
-    {
-     "index": 5,
-     "text": "One idea is that two stars merged, and the giant never fully swelled.",
-     "start": 905.055,
-     "end": 909.486
-    }
-   ]
-  },
-  {
-   "index": 53,
-   "chapter": 9,
-   "scene": "S54",
-   "heading": false,
-   "text": "Ding! Top floor. After the Sun reaches its biggest size, its core finally gets hot enough to burn helium. That starts suddenly, in an event called the helium flash! After it, the Sun shrinks back down for a while.",
-   "start": 914.886,
-   "end": 931.25,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "Ding!",
-     "start": 914.886,
-     "end": 915.486
-    },
-    {
-     "index": 1,
-     "text": "Top floor.",
-     "start": 916.086,
-     "end": 916.942
-    },
-    {
-     "index": 2,
-     "text": "After the Sun reaches its biggest size, its core finally gets hot enough to burn helium.",
-     "start": 917.542,
-     "end": 923.126
-    },
-    {
-     "index": 3,
-     "text": "That starts suddenly, in an event called the helium flash!",
-     "start": 923.726,
-     "end": 927.491
-    },
-    {
-     "index": 4,
-     "text": "After it, the Sun shrinks back down for a while.",
-     "start": 928.091,
-     "end": 931.25
-    }
-   ]
-  },
-  {
-   "index": 54,
-   "chapter": 9,
-   "scene": "S55",
-   "heading": false,
-   "text": "When the helium runs out too, the Sun swells one last time. Then it lets go! Its outer layers drift away into space. And the hot core may light them up into a glowing ring of gas, called a planetary nebula, shining for about ten thousand years.",
-   "start": 932.95,
-   "end": 950.356,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "When the helium runs out too, the Sun swells one last time.",
-     "start": 932.95,
-     "end": 936.776
-    },
-    {
-     "index": 1,
-     "text": "Then it lets go!",
-     "start": 937.376,
-     "end": 938.595
-    },
-    {
-     "index": 2,
-     "text": "Its outer layers drift away into space.",
-     "start": 939.195,
-     "end": 941.809
-    },
-    {
-     "index": 3,
-     "text": "And the hot core may light them up into a glowing ring of gas, called a planetary nebula, shining for about ten thousand years.",
-     "start": 942.409,
-     "end": 950.356
-    }
-   ]
-  },
-  {
-   "index": 55,
-   "chapter": 9,
-   "scene": "S56",
-   "heading": false,
-   "text": "What's left is a white dwarf: the Sun's dead core, crushed into a ball roughly the size of Earth! In 2021, astronomers found a Jupiter-like planet still circling a white dwarf just like that. So our Jupiter will probably still be there. And maybe, just maybe, a dark, frozen Earth will be too!",
-   "start": 952.056,
-   "end": 972.432,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "What's left is a white dwarf: the Sun's dead core, crushed into a ball roughly the size of Earth!",
-     "start": 952.056,
-     "end": 958.185
-    },
-    {
-     "index": 1,
-     "text": "In 2021, astronomers found a Jupiter-like planet still circling a white dwarf just like that.",
-     "start": 958.785,
-     "end": 964.671
-    },
-    {
-     "index": 2,
-     "text": "So our Jupiter will probably still be there.",
-     "start": 965.271,
-     "end": 968.188
-    },
-    {
-     "index": 3,
-     "text": "And maybe, just maybe, a dark, frozen Earth will be too!",
-     "start": 968.788,
-     "end": 972.432
-    }
-   ]
-  },
-  {
-   "index": 56,
-   "chapter": 10,
-   "scene": "S57",
-   "heading": false,
-   "text": "So let's step out and look at the whole ride at once! Today, a middle-aged Sun, slowly getting brighter. In one or two billion years, oxygen crashes, plants struggle, and the oceans start to vanish. In about three and a half billion years, the hottest Sun. In five or six billion, a red giant. And at around seven and a half billion years, the old answer says Earth is swallowed, and the new answer says it might just escape!",
-   "start": 977.832,
-   "end": 1007.786,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So let's step out and look at the whole ride at once!",
-     "start": 977.832,
-     "end": 981.294
-    },
-    {
-     "index": 1,
-     "text": "Today, a middle-aged Sun, slowly getting brighter.",
-     "start": 981.894,
-     "end": 985.174
-    },
-    {
-     "index": 2,
-     "text": "In one or two billion years, oxygen crashes, plants struggle, and the oceans start to vanish.",
-     "start": 985.774,
-     "end": 991.661
-    },
-    {
-     "index": 3,
-     "text": "In about three and a half billion years, the hottest Sun.",
-     "start": 992.261,
-     "end": 995.965
-    },
-    {
-     "index": 4,
-     "text": "In five or six billion, a red giant.",
-     "start": 996.565,
-     "end": 998.997
-    },
-    {
-     "index": 5,
-     "text": "And at around seven and a half billion years, the old answer says Earth is swallowed, and the new answer says it might just escape!",
-     "start": 999.597,
-     "end": 1007.786
-    }
-   ]
-  },
-  {
-   "index": 57,
-   "chapter": 10,
-   "scene": "S58",
-   "heading": false,
-   "text": "So will the Sun eat Earth? Maybe! But the real deadline was always the first floor. And right now, we're standing on the ground floor, with roughly a billion years of livable planet still ahead of us. That's a lot of time. Let's not waste it!",
-   "start": 1009.486,
-   "end": 1028.35,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "So will the Sun eat Earth?",
-     "start": 1009.486,
-     "end": 1011.312
-    },
-    {
-     "index": 1,
-     "text": "Maybe!",
-     "start": 1011.912,
-     "end": 1012.526
-    },
-    {
-     "index": 2,
-     "text": "But the real deadline was always the first floor.",
-     "start": 1013.126,
-     "end": 1016.345
-    },
-    {
-     "index": 3,
-     "text": "And right now, we're standing on the ground floor, with roughly a billion years of livable planet still ahead of us.",
-     "start": 1016.945,
-     "end": 1024.226
-    },
-    {
-     "index": 4,
-     "text": "That's a lot of time.",
-     "start": 1024.826,
-     "end": 1026.348
-    },
-    {
-     "index": 5,
-     "text": "Let's not waste it!",
-     "start": 1026.948,
-     "end": 1028.35
-    }
-   ]
-  },
-  {
-   "index": 58,
-   "chapter": 10,
-   "scene": "S59",
-   "heading": false,
-   "text": "If you enjoyed this, there are more big questions waiting for you in the other videos on this channel. Subscribe so you don't miss the next one! And keep asking the big questions.",
-   "start": 1030.05,
-   "end": 1042.727,
-   "sentences": [
-    {
-     "index": 0,
-     "text": "If you enjoyed this, there are more big questions waiting for you in the other videos on this channel.",
-     "start": 1030.05,
-     "end": 1036.482
-    },
-    {
-     "index": 1,
-     "text": "Subscribe so you don't miss the next one!",
-     "start": 1037.082,
-     "end": 1039.817
-    },
-    {
-     "index": 2,
-     "text": "And keep asking the big questions.",
-     "start": 1040.417,
-     "end": 1042.727
-    }
-   ]
-  }
- ]
+  ]
 }
