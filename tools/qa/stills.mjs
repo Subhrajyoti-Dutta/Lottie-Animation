@@ -2,6 +2,7 @@
 //   node tools/qa/stills.mjs 003                    three moments of every scene, contact sheets of 4 x 5
 //   node tools/qa/stills.mjs 003 S10 S14            only these scenes, six moments each
 //   node tools/qa/stills.mjs 003 S10@0.4 S14@0.9    exact moments (scene fraction), larger pictures
+//   node tools/qa/stills.mjs 003 thumbs         the video's thumbnails, thumb-K.jpg
 //   QA_Q=0.05,0.95 node tools/qa/stills.mjs 003     other moments of every scene (0.05 = the opening)
 // Output: .tmp/stills/NNN/sheet-*.jpg (each picture is labelled with its scene and fraction). QA_CONC = browser tabs (4).
 import { bundle } from '@remotion/bundler';
@@ -33,6 +34,11 @@ P.forEach((p, i) => {
   for (const w of want) { const [s, q] = w.split('@'); if (s !== p.scene) continue;
     for (const v of q ? [Number(q)] : [0.08, 0.25, 0.42, 0.6, 0.78, 0.96]) jobs.push([p.scene, v, at(i, v)]); }
 });
+if (want[0] === 'thumbs') { // the thumbnails instead of scenes
+  const browser = await openBrowser('chrome');
+  for (let k = 1; k <= JSON.parse(fs.readFileSync(`videos/${dir}/thumbs.json`)).length; k++) await renderStill({ serveUrl, composition: await selectComposition({ serveUrl, id: `V${vid}-thumb${k}`, puppeteerInstance: browser }), imageFormat: 'jpeg', puppeteerInstance: browser, output: path.join(work, `thumb-${k}.jpg`) });
+  await browser.close({ silent: true }); fs.rmSync(path.join(work, 'bundle'), { recursive: true, force: true }); fs.rmSync(pub, { recursive: true, force: true }); process.exit(0);
+}
 const scale = exact ? 0.5 : 0.25; const conc = Number(process.env.QA_CONC ?? 4);
 const browser = await openBrowser('chrome'); const comp = await selectComposition({ serveUrl, id: 'V' + vid, puppeteerInstance: browser });
 let n = 0; await Promise.all(Array.from({ length: conc }, async () => { while (n < jobs.length) { const k = n++; const [s, q, f] = jobs[k];

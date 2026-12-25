@@ -1,5 +1,108 @@
 [
- {"scene": "S63", "p": 0.45, "title": "Is It Back?", "sub": "The Woolly Mammoth", "color": "lemon", "titleY": 860},
- {"scene": "S02", "p": 0.6, "title": "Woolly Mice Are Real", "sub": "Is the Mammoth Next?", "color": "lemon", "titleY": 860},
- {"scene": "S30", "p": 0.2, "title": "It Died Out Twice", "sub": "The Goat That Came Back", "color": "paper", "titleY": 860}
+ {
+  "scene": "S63",
+  "p": 0.45,
+  "title": "Is It Back?",
+  "sub": "The Woolly Mammoth",
+  "color": "lemon",
+  "titleY": 880,
+  "els": [
+   {
+    "t": "x014_steppe",
+    "x": 960,
+    "y": 540,
+    "ident": "place-a",
+    "enter": "iris",
+    "warm": 0,
+    "items": [
+     "snowfall"
+    ]
+   },
+   {
+    "t": "x014_beast",
+    "x": 1240,
+    "y": 960,
+    "kind": "elephant",
+    "s": 235,
+    "coat": 1,
+    "seed": 2
+   },
+   {
+    "t": "char",
+    "who": "ollie",
+    "x": 400,
+    "y": 800,
+    "h": 420,
+    "expr": "amazed",
+    "pose": "armsUp"
+   }
+  ]
+ },
+ {
+  "scene": "S02",
+  "p": 0.6,
+  "title": "Woolly Mice Are Real",
+  "sub": "Is the Mammoth Next?",
+  "color": "lemon",
+  "titleY": 880,
+  "els": [
+   {
+    "t": "x008_lab",
+    "x": 960,
+    "y": 540,
+    "ident": "place-a",
+    "enter": "iris",
+    "items": [
+     "window",
+     "shelf"
+    ]
+   },
+   {
+    "t": "char",
+    "who": "bo",
+    "x": 960,
+    "y": 790,
+    "h": 600,
+    "expr": "shocked",
+    "pose": "armsUp",
+    "hat": false,
+    "wear": [
+     {
+      "t": "x014_mouse",
+      "at": "head",
+      "behind": true,
+      "seed": 1,
+      "shake": 0.6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "scene": "S30",
+  "p": 0.2,
+  "title": "It Died Out Twice",
+  "sub": "The Goat That Came Back",
+  "color": "paper",
+  "titleY": 880,
+  "els": [
+   {
+    "t": "x014_peaks",
+    "x": 960,
+    "y": 540,
+    "ident": "place-a",
+    "enter": "iris",
+    "goat": 0
+   },
+   {
+    "t": "x014_beast",
+    "x": 800,
+    "y": 790,
+    "kind": "ibex",
+    "s": 230,
+    "c": "#C99A6C",
+    "seed": 5
+   }
+  ]
+ }
 ]
