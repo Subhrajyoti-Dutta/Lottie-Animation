@@ -36,6 +36,11 @@ def assemble(chapters: list[Chapter], clips: list[Clip], sr: int, pauses: dict) 
             if not first:
                 gap = pauses["chapter"] if j == 0 else pauses["paragraph"]
                 gap += para_rows[-1]["_extra"]
+                if j > 0:
+                    # The picture of the finished paragraph holds a little before the next one starts.
+                    # Only the paragraph's "end" moves; sentence times and the silence stay the same.
+                    held = min(pauses.get("hold", 0.0) + para_rows[-1]["_extra"], gap) if pauses.get("hold") else 0.0
+                    para_rows[-1]["end"] += held
                 pieces.append(A.silence(gap, sr))
                 t += len(pieces[-1]) / sr
             first = False

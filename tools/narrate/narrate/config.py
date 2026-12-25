@@ -28,6 +28,7 @@ DEFAULTS: dict = {
     "pauses": {
         "sentence": 0.4,
         "paragraph": 1.0,
+        "hold": 0.0,
         "chapter": 2.0,
         "lead_in": 0.5,
         "tail": 1.5,

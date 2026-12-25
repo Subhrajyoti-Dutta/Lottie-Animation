@@ -7,7 +7,7 @@
 # "edge" is the free Microsoft Edge endpoint (no commercial licence). Add other backends in narrate/tts/.
 [tts]
 backend = "edge"
-voice = "en-US-AndrewNeural"   # the liveliest male voice of the seven tried (25 Dec 2026)
+voice = "en-US-BrianNeural"   # the creator's pick from seven samples, "Brian livelier" (25 Dec 2026)
 rate = "+4%"
 pitch = "+6Hz"
 volume = "+0%"
@@ -27,8 +27,9 @@ question_rate = 2
 question_pitch = 5
 
 [pauses]
-sentence = 0.45        # quick, but every sentence still lands
-paragraph = 1.7        # each scene holds for a breath before the next
+sentence = 0.4         # quick, but every sentence still lands
+paragraph = 2.0        # each scene holds for a breath before the next
+hold = 0.8             # part of that pause that still belongs to the old scene, so its last words can be read
 chapter = 5.4          # the last picture holds and fades (1.2 s), then room for the chapter title card
 lead_in = 0.5
 tail = 1.5
