@@ -170,6 +170,51 @@ export function drawX002(el: El, p: number, t: number, lt: number, sceneSec: num
       );
     }
 
+    /**
+     * The photo archive: a steel filing cabinet with eight drawers, each with a year card and a handle. (0,0) = floor
+     * under its middle. open 0..1 pulls out one drawer, full of photo plates.
+     */
+    case 'x002_cabinet': {
+      const open = ez(c01(K(el.open, 0)));
+      const W = 460, H = 540, dw = 206, dh = 112;
+      const body = mix(C.cobalt, C.deep, 0.35), face = mix(C.cobalt, C.paper, 0.12), edge = mix(C.cobalt, C.deep, 0.6);
+      const years = ['1998', '2002', '1999', '2003', '2000', '2004', '2001', '2005'];
+      const front = (i: number) => (
+        <>
+          <rect x={-dw / 2} y={-dh / 2} width={dw} height={dh} rx={10} fill={face} />
+          <path d={`M${-dw / 2},${dh / 2 - 16} h${dw} v6 a10,10 0 0 1 -10,10 h${-(dw - 20)} a10,10 0 0 1 -10,-10z`} fill={edge} opacity={0.45} />
+          <rect x={-46} y={-42} width={92} height={38} rx={5} fill={C.paper} />
+          <text x={0} y={-14} textAnchor="middle" fontFamily="Inter" fontWeight={700} fontSize={26} fill={C.ink}>{years[i]}</text>
+          <path d="M-36,14 v8 q0,12 12,12 h48 q12,0 12,-12 v-8" fill="none" stroke={C.paper} strokeWidth={8} strokeLinecap="round" />
+        </>
+      );
+      const at = (i: number): [number, number] => [(i % 2 ? 1 : -1) * 109, -H + 76 + Math.floor(i / 2) * 124];
+      const OPEN = 5; // the 2004 drawer
+      const [ox, oy] = at(OPEN);
+      return S(
+        <g>
+          {[-1, 1].map((q) => <rect key={q} x={q * 185 - 22} y={-14} width={44} height={16} rx={4} fill={edge} />)}
+          <rect x={-W / 2} y={-H} width={W} height={H - 10} rx={18} fill={body} />
+          <rect x={-W / 2 - 8} y={-H - 10} width={W + 16} height={24} rx={10} fill={edge} />
+          {years.map((_, i) => i === OPEN && open > 0 ? null : <g key={i} transform={`translate(${at(i).join(',')})`}>{front(i)}</g>)}
+          {open > 0 && (
+            <g transform={`translate(${ox},${oy})`}>
+              <rect x={-dw / 2} y={-dh / 2} width={dw} height={dh} rx={10} fill={C.deep} />
+              {/* photo plates standing in the drawer, seen over its front as it slides out towards us */}
+              {[0, 1, 2, 3].map((j) => (
+                <g key={j} transform={`translate(${(j - 1.5) * 10},${open * (8 + j * 12)}) rotate(${(j - 1.5) * 2 + Math.sin(t * 1.4 + j) * 0.8})`} opacity={open}>
+                  <rect x={-80} y={-62} width={160} height={84} rx={6} fill={mix(C.ink, C.paper, 0.08)} stroke={C.paper} strokeWidth={3} />
+                  {[0, 1, 2, 3, 4, 5].map((q) => <circle key={q} cx={(rnd(q, j + 91) - 0.5) * 130} cy={-50 + rnd(q, j + 95) * 22} r={2.2} fill={C.paper} />)}
+                </g>
+              ))}
+              <path d={`M${-dw / 2},${-dh / 2} L${-dw / 2 * (1 + 0.14 * open)},${-dh / 2 + 62 * open} V${dh / 2 + 62 * open} H${dw / 2 * (1 + 0.14 * open)} V${-dh / 2 + 62 * open} L${dw / 2},${-dh / 2} V${dh / 2} H${-dw / 2}Z`} fill={edge} />
+              <g transform={`translate(0,${62 * open}) scale(${1 + 0.14 * open})`}>{front(OPEN)}</g>
+            </g>
+          )}
+        </g>,
+      );
+    }
+
     /** Stack of old photo plates. flip 0..n flips through them; the last shows a faint dot. mag 0..1 = magnifier. */
     case 'x002_plates': {
       const n = el.n ?? 5;
@@ -183,7 +228,7 @@ export function drawX002(el: El, p: number, t: number, lt: number, sceneSec: num
           <g key={i} transform={`translate(${-i * 4},${i * 4}) rotate(${-flipped * 25}) translate(${-flipped * 380},${-flipped * 40})`} opacity={1 - flipped * 0.9}>
             <rect x={-170} y={-120} width={340} height={240} rx={10} fill={mix(C.ink, C.paper, 0.08)} stroke={C.paper} strokeWidth={4} />
             {Array.from({ length: 14 }, (_, j) => <circle key={j} cx={(rnd(j, i + 50) - 0.5) * 300} cy={(rnd(j, i + 60) - 0.5) * 200} r={1.5 + 2 * rnd(j, i + 70)} fill={C.paper} opacity={0.7} />)}
-            {i === n - 1 && <text x={0} y={100} textAnchor="middle" fontFamily="Inter" fontWeight={600} fontSize={26} fill={C.paper}>{el.date ?? '15 March 2004'}</text>}
+            {i === n - 1 && <text x={0} y={100} textAnchor="middle" fontFamily="Inter" fontWeight={600} fontSize={26} fill={C.paper}>{el.date ?? 'March 2004'}</text>}
           </g>
         );
       };
@@ -247,7 +292,7 @@ export function drawX002(el: El, p: number, t: number, lt: number, sceneSec: num
 
 export default drawX002;
 
-for (const type of ["x002_rock", "x002_tube", "x002_keyhole", "x002_torino", "x002_elevator", "x002_plates", "x002_craft", "x002_dots"])
+for (const type of ["x002_rock", "x002_tube", "x002_keyhole", "x002_torino", "x002_elevator", "x002_plates", "x002_cabinet", "x002_craft", "x002_dots"])
   registerElement(type, drawX002);
 
 // ---------------------------------------------------------------- more video 002 props (draft 4 scenes)

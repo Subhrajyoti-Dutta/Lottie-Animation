@@ -56,7 +56,23 @@ most cautious figure. Notes below say where.
 - "More than two thousand times Chelyabinsk": 1,200 Mt / 0.5 Mt = 2,400 (2,700 using 440 kt).
 - "About 30 times wider than Apophis": 10 km / 0.34 km = 29.
 - "More than the width of the full Moon every minute": 42 degrees per hour = 0.7 degrees per minute; the full Moon is about 0.5 degrees wide.
-- "97 percent chance of a miss": 100% minus 2.7%.
+- "Very likely a miss": 100% minus 2.7%.
+
+### Rounded wording in draft 5 (25 Dec 2026: "vague enough that it is not wrong")
+
+- "At least as tall as the Eiffel Tower", "hundreds of metres across": long axis at least 450 m, tower 330 m (F7).
+- "A little faster than Earth" / "a little slower" afterwards: 0.9 and 1.2 years (F7). "Every eight or so years": ESA says 7 to 8 (F8), passes in 2004, 2013, 2021, 2029.
+- Satellites "almost a hundred times higher" than the Space Station: 35,786 / 400 km = 89. Moon "about ten times farther out than the satellites": 384,400 / 35,786 = 10.7.
+- "Underneath those satellites": about 32,000 km against 35,786 km (F1, F10).
+- "Far faster than a bullet": about 7.4 km/s (F3).
+- "Almost nothing" for 2036: about 7 in a billion (F16). "Tiny" for 2068: about 1 in 150,000 (F17).
+- "More than a football field every year": about 170 m (F18).
+- "More than forty times farther away than the Moon": 44 (F19).
+- "More than twenty times" the biggest bomb: 24. "Thousands of times" Chelyabinsk: 2,400 to 2,700. "As big as a six storey building": 17 to 20 m (F22).
+- "Asteroids half its size": the 140 m line, against 340 m (F24).
+- "Late in the evening in Europe": 21:46 UT is 23:46 in Central Europe (F3).
+- "Most of humanity might get a chance": up to 90 percent (F26).
+- "About one in thirty" for 2024 YR4: 3.1% (F35). DART "about half an hour": 32 minutes (F38).
 
 ## Known number differences between sources
 

@@ -577,7 +577,7 @@ const drift = (el: El, p: number, _t: number, lt: number) => {
       <defs><linearGradient id="x002drift" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.flamingo} stopOpacity={0.35} /><stop offset="1" stopColor={C.flamingo} stopOpacity={0.03} /></linearGradient></defs>
       <Axes w={w} h={h} />
       <line x1={-w / 2} y1={yKey} x2={w / 2} y2={yKey} stroke={C.lemon} strokeWidth={4} strokeDasharray="14 12" />
-      {txt('Keyhole: Less Than 1 km', -w / 2 + 24, yKey - 18, 30, C.lemon, 'start')}
+      {txt('Width of the Keyhole', -w / 2 + 24, yKey - 18, 30, C.lemon, 'start')}
       {txt('2020', -w / 2, h / 2 + 42, 30)}
       {txt('2068', w / 2, h / 2 + 42, 30)}
       {txt('Drift', -w / 2 - 20, -h / 2 + 10, 30, C.paper, 'end')}
@@ -588,7 +588,7 @@ const drift = (el: El, p: number, _t: number, lt: number) => {
 };
 const YR4 = bell(0.62, 0.21, 0.115);
 const OLD = bell(0.38, 0.14, 0.1);
-/** Impact odds of 2024 YR4 rising to 3.1% and falling to almost zero (k); ghost: Apophis did the same in 2004. */
+/** Impact odds of 2024 YR4 rising to about 1 in 30 and falling to almost zero (k); ghost: Apophis did the same in 2004. */
 const odds = (el: El, p: number, _t: number, lt: number) => {
   const w = el.w ?? 900, h = el.h ?? 420;
   const k = c01(kf(el.k, p, 0)), gh = c01(kf(el.ghost, p, 0));
@@ -602,7 +602,7 @@ const odds = (el: El, p: number, _t: number, lt: number) => {
       <GraphLine f={f(OLD, 0.78)} k={gh} color={C.lemon} width={6} dash="4 13" opacity={0.9} tip={false} />
       {gh > 0.42 && txt('Apophis, 2004', -w / 2 + 0.36 * w, h / 2 - 0.78 * h - 24, 30, C.lemon, 'middle', ez((gh - 0.42) / 0.12))}
       <GraphLine f={f(YR4, 0.92)} k={k} color={C.flamingo} width={9} />
-      {k > 0.55 && txt('3.1%', -w / 2 + 0.62 * w, h / 2 - 0.92 * h - 26, 44, C.flamingo, 'middle', ez((k - 0.55) / 0.07))}
+      {k > 0.55 && txt('About 1 in 30', -w / 2 + 0.62 * w, h / 2 - 0.92 * h - 26, 44, C.flamingo, 'middle', ez((k - 0.55) / 0.07))}
     </g>,
   );
 };

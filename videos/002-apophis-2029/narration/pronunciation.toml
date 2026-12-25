@@ -6,21 +6,22 @@
 # took 0.93 s instead of 0.51 s and Whisper heard "apaf ISS". RULE: one joined word, no hyphens, no capitals
 # inside, and no respelling at all when he already says the word well.
 # Left as written on purpose: Yarkovsky, Chelyabinsk, Torino, Subaru, geostationary, CubeSats, DART, Spacewatch,
-# Wiegert, Tucson, Fabrizio Bernardi, Ramses, Bennu, Dimorphos, ESA.
-reviewed = ["Ollie", "Kiki", "Tess", "Stella", "Reggie", "Bo", "Tucson", "Goldstone", "Binzel", "Yarkovsky", "Chelyabinsk", "Torino", "Subaru", "Fabrizio", "Bernardi", "Wiegert", "Ramses", "Bennu", "Dimorphos", "geostationary", "Spacewatch", "CubeSats", "DART"]
+# Wiegert, Tucson, Fabrizio Bernardi, Ramses, Dimorphos, ESA.
+reviewed = ["Ollie", "Kiki", "Tess", "Stella", "Reggie", "Bo", "Tucson", "Goldstone", "Binzel", "Yarkovsky", "Chelyabinsk", "Torino", "Subaru", "Fabrizio", "Bernardi", "Wiegert", "Ramses", "Dimorphos", "geostationary", "Spacewatch", "CubeSats", "DART"]
 
 [words]
-# As written Brian says "APP-uh-fiss"; the asteroid is "uh-POFF-iss" (stress on the second syllable).
+# Checked with the new voice (Andrew) on 25 Dec 2026: one test clip per spelling, Whisper, and for Apophis where the
+# loud part of the word sits. As written he says "APP-uh-fiss"; the asteroid is "uh-POFF-iss".
 "Apophis" = "Apoffis"
-# After "If" the first vowel was swallowed ("a puffy flew"); this spelling keeps it clear there.
-"If Apophis" = "If Uhpoffiss"
 # As written it sounds like "a pet".
-"Apep" = "Ahpep"
+"Apep" = "Ah-pep"
 # "TOE-len", not "THAL-en".
 "Tholen" = "Tohlen"
 "Descour" = "Descoor"
+# As written it comes out as "Binya".
+"Bennu" = "Bennoo"
 # As written "REx" comes out as the letters R, X.
 "OSIRIS-REx" = "Osiris Rex"
 "OSIRIS-APEX" = "Osiris Apex"
 # As written it runs together into "wire four".
-"YR4" = "Y R-4"
+"YR4" = "Y. R. 4"
