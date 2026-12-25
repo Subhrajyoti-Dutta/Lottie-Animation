@@ -14,6 +14,7 @@ import { clamp, ease, kf, step } from './kf';
 import { drawProp } from './props';
 import { drawProp2, lin } from './props2';
 import { drawRegistered } from './registry';
+import { EDGE_SLACK, GroundContext, GroundShadow, floorEdge, onRound } from './ground';
 import { EXIT_FRAMES_EACH, T_ANCHOR_IN, T_ANCHOR_OUT } from './transitions';
 
 export type El = Record<string, any> & { t: string };
@@ -24,6 +25,8 @@ export type SceneData = {
   lensAt?: [number, number];
   /** ask for a shape morph between non-carried pieces even when something carries over */
   morph?: boolean;
+  /** false: no ground in this scene (it floats in space or brings its own, like a giant Earth); see ground.tsx */
+  floor?: boolean;
   els: El[];
 };
 
@@ -50,7 +53,7 @@ export type Morph = { x: number; y: number; size?: number; o: number; src?: El; 
 export type SceneTiming = { t0: number; sec: number };
 const endState = (e: El, tm?: SceneTiming): Morph => {
   const k = SIZE_KEY[e.t];
-  const m: Morph = { x: kf(e.x, 1, W / 2), y: kf(e.y, 1, H / 2), size: k && e[k] !== undefined ? kf(e[k], 1, 0) : undefined, o: kf(e.opacity, 1, 1) };
+  const m: Morph = { x: kf(e.x, 1, W / 2), y: e.on ? onRound(kf(e.x, 1, W / 2), e.on).y : kf(e.y, 1, H / 2), size: k && e[k] !== undefined ? kf(e[k], 1, 0) : undefined, o: kf(e.opacity, 1, 1) };
   if (e.t === 'char') { m.src = e; m.srcSec = tm?.sec ?? 10; }
   if (e.t === 'bh') m.lens = e.lens === false ? 0 : 1;
   return m;
@@ -167,6 +170,7 @@ export const Scene: React.FC<{ data: SceneData; durationInFrames: number; len?: 
 };
 
 const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: number; dur: number; idx: number; carryIn?: boolean; carryOut?: boolean; morph?: Morph; overlap?: boolean; enterDelay?: number; exitDelay?: number; anchor?: 'in' | 'out' }> = ({ el: el0, p, t, frame, fps, dur, idx, carryIn, carryOut, morph, overlap, enterDelay = 0, exitDelay = 0, anchor }) => {
+  const ground = React.useContext(GroundContext);
   let el = el0;
   const at = el.at ?? 0;
   const until = el.until ?? 1.01;
@@ -178,7 +182,7 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
     const m = Easing.inOut(Easing.cubic)(Math.max(0, frame) / MORPH_FRAMES);
     const L = (a: number, b: number) => a + (b - a) * m;
     const k = SIZE_KEY[el.t];
-    el = { ...el, x: L(morph.x, kf(el.x, p, W / 2)), y: L(morph.y, kf(el.y, p, H / 2)), opacity: L(morph.o, kf(el.opacity, p, 1)) };
+    el = { ...el, x: L(morph.x, kf(el.x, p, W / 2)), y: L(morph.y, el.on ? onRound(kf(el.x, p, W / 2), el.on).y : kf(el.y, p, H / 2)), opacity: L(morph.o, kf(el.opacity, p, 1)) };
     if (k && morph.size !== undefined && el0[k] !== undefined) el[k] = L(morph.size, kf(el0[k], p, morph.size));
     if (el.t === 'bh' && morph.lens !== undefined) el.lens = L(morph.lens, Array.isArray(el0.lens) ? kf(el0.lens, p, 1) : el0.lens === false ? 0 : 1);
   }
@@ -221,10 +225,15 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
     }
   } else if (!carryOut) op *= interpolate(frame, [dur - EXIT_FRAMES, dur - 1], [1, 0], clamp);
   op *= kf(el.opacity, p, 1);
+  // on real ground the cast fades where it stands: no rising out of, or sinking into, the floor
+  if (ground && el.t === 'char') dy = 0;
   // position, with optional keyframes
   let x = kf(el.x, p, W / 2);
-  let y = kf(el.y, p, H / 2) + dy;
-  let rot = kf(el.rot, p, 0);
+  // a cast member on a round surface: feet on the curve wherever they are, leaning with it (ground.tsx)
+  const round = el.t === 'char' && el.on ? onRound(x, el.on) : null;
+  const gliding = !!morph && frame < MORPH_FRAMES;
+  let y = (round && !gliding ? round.y : kf(el.y, p, H / 2)) + dy;
+  let rot = kf(el.rot, p, 0) + (round ? round.tilt : 0);
   let sx = kf(el.scale, p, 1);
   let sy = sx;
   let filter = '';
@@ -263,7 +272,7 @@ const Element: React.FC<{ el: El; p: number; t: number; frame: number; fps: numb
     position: 'absolute', left: x, top: y, width: 0, height: 0, opacity: op,
     transform: `rotate(${rot}deg) scale(${sx * sc}, ${sy * sc})`, transformOrigin: '0 0', filter: filter || undefined,
   };
-  return <div style={style}>{el.t === 'char' ? drawChar(el, p, t, dur / fps, idx, morph, Math.max(0, frame) / fps) : draw(el, p, t, carryIn ? lt + 60 : lt, dur / fps)}</div>;
+  return <div style={style}>{el.t === 'char' ? drawChar(el, p, t, dur / fps, idx, morph, Math.max(0, frame) / fps, ground ? (round || el.shadow === true || (ground.floor && y >= floorEdge(x) - EDGE_SLACK) ? 'on' : 'off') : 'old') : draw(el, p, t, carryIn ? lt + 60 : lt, dur / fps)}</div>;
 };
 
 /** Keyframed value with the previous value and the seconds since it changed (for smooth blends). */
@@ -328,7 +337,7 @@ export function charRig(el: El, p: number, t: number, sceneSec: number, entry?: 
   return { r, E: Ef, seed };
 }
 
-function drawChar(el: El, p: number, t: number, sceneSec: number, idx: number, entry?: Morph, inScene = 99) {
+function drawChar(el: El, p: number, t: number, sceneSec: number, idx: number, entry?: Morph, inScene = 99, shade: 'on' | 'off' | 'old' = 'old') {
   const { r, E, seed } = charRig(el, p, t, sceneSec, entry, inScene);
   // el.lid (number or keyframes, 0..1): closes both upper lids that fraction of the way
   // (0 = the face's own lids, 1 = fully shut), so tiredness can creep up slowly without changing faces
@@ -355,12 +364,14 @@ function drawChar(el: El, p: number, t: number, sceneSec: number, idx: number, e
       </div>
     );
   });
+  const wantShadow = Array.isArray(el.shadow) ? !!step<boolean>(el.shadow, p, true) : el.shadow !== false;
   return (
     <>
+      {shade === 'on' && wantShadow && <GroundShadow h={hh} dx={r.dx ?? 0} lift={-(r.dy ?? 0)} />}
       {wearLayer(true)}
       <Character who={el.who} height={hh} hat={el.hat ?? true} E={Ef} arms={r.arms} feet={r.feet ?? [[0, 0], [0, 0]]}
         gaze={gaze} blink={el.blink === false ? 0 : blinkAt(t, seed)} mouth={r.mouth}
-        dx={r.dx} dy={r.dy} rot={r.rot} sx={r.sx} sy={r.sy} shadow={Array.isArray(el.shadow) ? !!step<boolean>(el.shadow, p, true) : el.shadow !== false} />
+        dx={r.dx} dy={r.dy} rot={r.rot} sx={r.sx} sy={r.sy} shadow={shade === 'old' && wantShadow} />
       {el.helmet && svgLayer(
         <circle cx={0} cy={-hh * 0.6 + (r.dy ?? 0) * (hh / 338)} r={hh * 0.5} fill={C.paper} fillOpacity={0.12} stroke={C.paper} strokeWidth={4} strokeOpacity={0.8} />,
       )}

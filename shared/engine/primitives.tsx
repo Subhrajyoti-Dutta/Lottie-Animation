@@ -12,8 +12,8 @@ const rnd = (i: number, k = 1) => {
 };
 
 /** Navy world: slow-drifting grid, particles, 2 parallax wave layers. Optional stars. */
-export const Background: React.FC<{ t: number; stars?: boolean; lens?: number; lensX?: number; lensY?: number; grid?: boolean }> = ({
-  t, stars, lens = 0, lensX = W / 2, lensY = H / 2, grid = true,
+export const Background: React.FC<{ t: number; stars?: boolean; lens?: number; lensX?: number; lensY?: number; grid?: boolean; waves?: boolean }> = ({
+  t, stars, lens = 0, lensX = W / 2, lensY = H / 2, grid = true, waves = true,
 }) => {
   const off = (t * 6) % 48;
   const starList = stars
@@ -70,8 +70,9 @@ export const Background: React.FC<{ t: number; stars?: boolean; lens?: number; l
           fill={C.paper} opacity={0.12 + rnd(i, 10) * 0.25} />
       ))}
       {stars && shooting(t)}
-      <path d={wave(H - 120, 40, t * 20, 0.004)} fill={C.grid} opacity={0.55} />
-      <path d={wave(H - 70, 30, -t * 35, 0.006)} fill={C.deep} opacity={0.55} />
+      {/* far hills; with a real ground (ground.tsx) they sit behind it and only one layer is left */}
+      {waves ? <path d={wave(H - 120, 40, t * 20, 0.004)} fill={C.grid} opacity={0.55} /> : <path d={wave(H - 200, 26, t * 12, 0.004)} fill={C.grid} opacity={0.5} />}
+      {waves && <path d={wave(H - 70, 30, -t * 35, 0.006)} fill={C.deep} opacity={0.55} />}
     </svg>
   );
 };

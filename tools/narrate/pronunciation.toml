@@ -7,10 +7,10 @@
 # its respelling (whole word, any capitals, longest phrases first). The script,
 # subtitles and timing keep the REAL spelling. Only the voice hears this.
 #
-# How to write a respelling: plain English sounds, hyphens between syllables,
-# CAPITALS on the stressed syllable. If Brian ignores the capitals or spells a
-# capital syllable out as letters, try spaces instead of hyphens, or split it
-# into real words ("spa getty fication"). People's names: the pronunciation in
+# How to write a respelling: ONE joined word in plain English sounds ("Apoffis"),
+# no hyphens and no capitals inside. Brian reads each hyphenated piece as its own
+# word with its own stress ("uh-poff-iss" came out as "apaf ISS", video 002).
+# First test the word as written: he often says it well, and then it needs no entry. People's names: the pronunciation in
 # their own language.
 #
 # Workflow for a new script:
@@ -46,7 +46,7 @@ reviewed = ["Hawking", "Physicists", "Interstellar", "Milky", "Suns", "Sagittari
 "Poincaré" = "pwan-kah-RAY"
 "Chandrasekhar" = "chun-druh-SAY-kar"
 # Other videos
-"Apophis" = "uh-POF-iss"
+"Apophis" = "Apoffis"
 "Toxoplasma" = "tox-oh-PLAZ-muh"
 
 [words_exact]

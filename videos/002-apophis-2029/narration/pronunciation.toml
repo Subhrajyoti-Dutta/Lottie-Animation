@@ -1,30 +1,26 @@
 # Video 002 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
 # is loaded too; entries here win. Subtitles keep the real spelling.
-# Rule from 001: plain lowercase sounds with hyphens, never capital syllables.
-reviewed = ["Ollie", "Kiki", "Tess", "Stella", "Reggie", "Bo", "Tucson", "Goldstone", "Binzel"]
+#
+# 25 Dec 2026, after the creator's review of draft v1 (words sounded wrong): the first set used hyphens
+# ("uh-poff-iss"). Brian reads a hyphenated respelling as separate words, each with its own stress: "Apophis"
+# took 0.93 s instead of 0.51 s and Whisper heard "apaf ISS". RULE: one joined word, no hyphens, no capitals
+# inside, and no respelling at all when he already says the word well.
+# Left as written on purpose: Yarkovsky, Chelyabinsk, Torino, Subaru, geostationary, CubeSats, DART, Spacewatch,
+# Wiegert, Tucson, Fabrizio Bernardi, Ramses, Bennu, Dimorphos, ESA.
+reviewed = ["Ollie", "Kiki", "Tess", "Stella", "Reggie", "Bo", "Tucson", "Goldstone", "Binzel", "Yarkovsky", "Chelyabinsk", "Torino", "Subaru", "Fabrizio", "Bernardi", "Wiegert", "Ramses", "Bennu", "Dimorphos", "geostationary", "Spacewatch", "CubeSats", "DART"]
 
 [words]
-# Greek form of the Egyptian name; the shared entry uses capitals, so override it.
-"Apophis" = "uh-poff-iss"
-"Apep" = "ah-pep"
-# People, in their own language
-"Tholen" = "toe-len"
-"Fabrizio" = "fah-breet-see-oh"
-"Bernardi" = "bair-nar-dee"
-"Descour" = "day-skoor"
-"Wiegert" = "wee-gurt"
-# Places and things
-"Torino" = "toe-ree-no"
-"Yarkovsky" = "yar-koff-skee"
-"Chelyabinsk" = "chel-yah-binsk"
-"Subaru" = "soo-bah-roo"
-"Ramses" = "ram-seez"
-"OSIRIS-REx" = "oh-sigh-riss rex"
-"OSIRIS-APEX" = "oh-sigh-riss ay-pex"
-"Bennu" = "ben-oo"
-"Dimorphos" = "dye-mor-fuss"
-"DART" = "dart"
-"CubeSats" = "cube sats"
-"YR4" = "Y R four"
-"geostationary" = "jee-oh-stationary"
-"Spacewatch" = "space watch"
+# As written Brian says "APP-uh-fiss"; the asteroid is "uh-POFF-iss" (stress on the second syllable).
+"Apophis" = "Apoffis"
+# After "If" the first vowel was swallowed ("a puffy flew"); this spelling keeps it clear there.
+"If Apophis" = "If Uhpoffiss"
+# As written it sounds like "a pet".
+"Apep" = "Ahpep"
+# "TOE-len", not "THAL-en".
+"Tholen" = "Tohlen"
+"Descour" = "Descoor"
+# As written "REx" comes out as the letters R, X.
+"OSIRIS-REx" = "Osiris Rex"
+"OSIRIS-APEX" = "Osiris Apex"
+# As written it runs together into "wire four".
+"YR4" = "Y R-4"

@@ -535,7 +535,7 @@ export function drawX002b(el: El, p: number, t: number, lt: number, sceneSec: nu
       const op = c01(K(el.open, 1));
       return S(
         <g transform={`scale(${s})`}>
-          <ellipse cx={0} cy={130} rx={420} ry={110} fill={mix(C.grid, C.deep, 0.3)} />
+          {/* stands on the shared ground (y + 110 = its foot), no hill of its own */}
           <rect x={-110} y={-10} width={220} height={120} fill={C.paper} />
           <rect x={-110} y={60} width={220} height={50} fill={mix(C.paper, C.deep, 0.25)} />
           <path d="M-120,-10 A120,120 0 0 1 120,-10Z" fill={C.paper} />

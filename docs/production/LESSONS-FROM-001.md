@@ -30,10 +30,13 @@ video 001. Each rule is a standing rule for every video. Where a rule says
 7. **Pronunciation** (user, 2026-12-21): only the text sent to the voice is
    respelled; script and subtitles keep the real spelling. Shared dictionary
    tools/narrate/pronunciation.toml, per video
-   videos/NNN/narration/pronunciation.toml (video wins). Respell with plain
-   lowercase sounds and hyphens ("Eyen-shtine"). NEVER capital syllables:
-   Brian spells them as letters. Coined words: split into real words
-   ("spaghetti fication"). People's names in their own language. Check every
+   videos/NNN/narration/pronunciation.toml (video wins). First test the word
+   as written: Brian often says it well and then it needs no entry. If not,
+   respell as ONE joined word in plain sounds ("Apoffis"). No hyphens: he reads
+   each piece as its own word ("uh-poff-iss" came out as "apaf ISS", user
+   feedback on 002, 2026-12-25). NEVER capital syllables: Brian spells them as
+   letters. A transcript with the right name does not prove the right stress.
+   Coined words: split into real words ("spaghetti fication"). People's names in their own language. Check every
    rare word with `--test-words --whisper`, then the whole narration with
    `--whisper`.
 8. **Myths named and corrected, estimates labelled** (an "estimate" badge on
@@ -105,3 +108,14 @@ video 001. Each rule is a standing rule for every video. Where a rule says
 30. Before any render: frame-by-frame QA (at least one frame per second, plus
     every transition and every cast entrance frame by frame).
 31. Subtitles are never burned in; the .srt from narrate is uploaded.
+32. **Feet on the ground, shadows on the ground** (user, 2026-12-25, video 002).
+    The engine draws one solid ground from about y 902 down; stand the cast at
+    y 900 to 1000. On a round surface give the character `on={cx, cy, r}` and
+    mark the surface `isGround` (it then leaves the scene after the cast).
+    Scenes in the air or in space, or with their own landscape: `floor=False`.
+    On a table or a roof: `shadow=True`. Signs, telescopes, houses and dishes
+    stand on the same ground; keep text clear of the horizon line (y 870 to
+    940). Details: shared/engine/ground.tsx. Videos 003 to 015 were laid out
+    before this: check every scene in stills before their first draft (seen so
+    far: 009 needs `floor=False` in the falling scenes, 012 S17 has cast in the
+    air).

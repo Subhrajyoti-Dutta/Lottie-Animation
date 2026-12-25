@@ -3,10 +3,11 @@
 // A video folder only provides scenes.json, narration/timing.json, a music plan and its own props.
 // Subtitles are NOT burned in; upload narrate's subtitles.srt separately.
 import React from 'react';
-import { AbsoluteFill, Audio, Sequence, interpolate, staticFile } from 'remotion';
+import { AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile } from 'remotion';
 import { BASE_FPS, useBaseFrame, useK, toReal } from './time';
 import { Scene, SceneData, continuity, camera, sceneLens, OVERLAP_FRAMES as XF } from './Engine';
 import { Background } from './primitives';
+import { GroundContext, GroundPlane } from './ground';
 import { MorphBridge, planTransition, EXIT_STAGGER, ENTER_STAGGER, T_LEN, T_MORPH_END } from './transitions';
 import { ChapterCard } from './ChapterCard';
 import { SoundLayer, MusicName, Cue } from '../audio/SoundLayer';
@@ -30,6 +31,8 @@ export type VideoConfig = {
   /** narration file under public/, default '<id>/narration.wav' */
   narration?: string;
   thumbs?: Thumb[];
+  /** false: no drawn ground and the old painted-on shadows (default: real ground, see ground.tsx) */
+  ground?: boolean;
 };
 
 export type BuiltVideo = {
@@ -46,6 +49,7 @@ export type BuiltVideo = {
 
 export const makeVideo = (cfg: VideoConfig): BuiltVideo => {
 const scenes = cfg.scenes;
+const GROUND = cfg.ground !== false;
 const T = cfg.timing as unknown as { duration: number; paragraphs: Para[]; chapters: Chap[] };
 const MUSIC: Record<number, MusicName> = Object.fromEntries(T.chapters.map((_, i) => [i, cfg.music?.[i] ?? (i === T.chapters.length - 1 ? 'outro' : 'wonder')]));
 const NARRATION = cfg.narration ?? `${cfg.id}/narration.wav`;
@@ -97,14 +101,21 @@ const BackgroundTrack: React.FC<{ L: ReturnType<typeof layout> }> = ({ L }) => {
     const d = byId[l.id] ?? { id: l.id, els: [] };
     const s = startAtOf(l);
     const p = Math.max(0, Math.min(1, (f - l.from - s) / Math.max(1, l.len - s - 1)));
-    return <Background t={t} stars={d.bg === 'space'} lens={sceneLens(d, p)} lensX={d.lensAt?.[0]} lensY={d.lensAt?.[1]} />;
+    return <Background t={t} stars={d.bg === 'space'} lens={sceneLens(d, p)} lensX={d.lensAt?.[0]} lensY={d.lensAt?.[1]} waves={!GROUND} />;
   };
+  const hasFloor = (n: number) => (byId[L[n]?.id]?.floor === false ? 0 : 1);
   const into = frame - L[i].from;
   const k = interpolate(into, [0, XF], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
     <AbsoluteFill>
       {i > 0 && k < 1 && bgAt(i - 1, frame)}
       <AbsoluteFill style={{ opacity: i > 0 ? k : 1 }}>{bgAt(i, frame)}</AbsoluteFill>
+      {GROUND && (() => {
+        // the ground slides up from below, or back down, when the next scene has another kind of ground
+        const a = i > 0 ? hasFloor(i - 1) : hasFloor(i);
+        const g = interpolate(into, [0, 26], [a, hasFloor(i)], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) });
+        return g > 0 && <AbsoluteFill style={{ transform: `translateY(${((1 - g) * 230).toFixed(1)}px)` }}><GroundPlane /></AbsoluteFill>;
+      })()}
     </AbsoluteFill>
   );
 };
@@ -138,28 +149,30 @@ const Full: React.FC = () => {
         const pout = next ? planTransition(cur, next, continuity(cur, next, undefined).carryIn, c.carryOut) : undefined;
         // leaving pieces go one by one, in reading order
         let n = 0;
-        const exitDelay = cur.els.map((e, k) => (c.carryOut[k] || k === pout?.anchorOut ? 0 : Math.min(9, EXIT_STAGGER * n++)));
+        // (what the cast stands on, isGround, goes last: nobody is ever left hanging in the air)
+        const exitDelay = cur.els.map((e, k) => (c.carryOut[k] || k === pout?.anchorOut ? 0 : e.isGround ? 24 : Math.min(9, EXIT_STAGGER * n++)));
         // arriving pieces wait for the old ones to clear (and for the morph to land), then come one by one
         let m = 0;
         const base = prev ? (pin.anchorIn >= 0 ? T_MORPH_END - 10 : 22) : 0;
         const enterDelay = cur.els.map((e, k) => ((e.at ?? 0) <= 0.01 && !c.carryIn[k] && k !== pin.anchorIn && prev ? base + Math.min(24, ENTER_STAGGER * m++) : 0));
         // inside a chapter each scene stays on into the next while its pieces leave
         const seqLen = l.len + (nextInChapter ? T_LEN : 0);
+        const ground = GROUND ? { floor: cur.floor !== false } : null;
         return (
           <React.Fragment key={l.id}>
             {/* the older scene sits ABOVE the newer one: during the overlap it only holds its fading, leaving
                 pieces, which must not be covered at once by a carried panel or veil in the new scene (011 QA) */}
             <Sequence from={R(l.from)} durationInFrames={R(l.from + seqLen) - R(l.from)} name={l.id} style={{ zIndex: 2 * (L.length - i) + 2 }}>
-              <Scene data={cur} durationInFrames={seqLen} len={l.len} t0={l.from / FPS} startAt={startAtOf(l)}
+              <GroundContext.Provider value={ground}><Scene data={cur} durationInFrames={seqLen} len={l.len} t0={l.from / FPS} startAt={startAtOf(l)}
                 carryIn={c.carryIn} carryOut={c.carryOut} morph={c.morph} ownBg={false} ownCamera={false}
-                enterDelay={enterDelay} exitDelay={exitDelay} anchorIn={pin.anchorIn} anchorOut={pout?.anchorOut ?? -1} layer="above" />
+                enterDelay={enterDelay} exitDelay={exitDelay} anchorIn={pin.anchorIn} anchorOut={pout?.anchorOut ?? -1} layer="above" /></GroundContext.Provider>
             </Sequence>
             {nextInChapter && (
               // leaving pieces that sat under a carried piece go under the next scene (011 QA)
               <Sequence from={R(l.from)} durationInFrames={R(l.from + seqLen) - R(l.from)} name={l.id + ' (under next)'} style={{ zIndex: 2 * (L.length - i) - 1 }}>
-                <Scene data={cur} durationInFrames={seqLen} len={l.len} t0={l.from / FPS} startAt={startAtOf(l)}
+                <GroundContext.Provider value={ground}><Scene data={cur} durationInFrames={seqLen} len={l.len} t0={l.from / FPS} startAt={startAtOf(l)}
                   carryIn={c.carryIn} carryOut={c.carryOut} morph={c.morph} ownBg={false} ownCamera={false}
-                  enterDelay={enterDelay} exitDelay={exitDelay} anchorIn={pin.anchorIn} anchorOut={pout?.anchorOut ?? -1} layer="below" />
+                  enterDelay={enterDelay} exitDelay={exitDelay} anchorIn={pin.anchorIn} anchorOut={pout?.anchorOut ?? -1} layer="below" /></GroundContext.Provider>
               </Sequence>
             )}
             {pin.from && pin.to && (

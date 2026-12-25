@@ -62,9 +62,9 @@ const smoothPath = (pts: [number, number][], n = 80): [number, number][] => {
 
 // ---------------------------------------------------------------- components (need ids)
 
-export const Globe: React.FC<{ r: number; t: number; dark: number }> = ({ r, t, dark }) => {
+export const Globe: React.FC<{ r: number; t: number; dark: number; spin?: number }> = ({ r, t, dark, spin = 1 }) => {
   const id = React.useId().replace(/:/g, '');
-  const shift = (t * 0.04) % 1;
+  const shift = (t * 0.04 * spin) % 1;
   const land = [
     'M-30,-22 Q-12,-36 6,-22 Q2,-2 -22,4 Q-36,-8 -30,-22Z',
     'M10,8 Q30,2 36,20 Q22,36 6,26 Q2,14 10,8Z',
@@ -256,7 +256,7 @@ export function drawProp(el: El, p: number, t: number, lt: number, sceneSec: num
 
     /** Earth with drifting continents and clouds. r and dark. */
     case 'globe':
-      return <Globe r={K(el.r, 200)} t={t} dark={K(el.dark, 0)} />;
+      return <Globe r={K(el.r, 200)} t={t} dark={K(el.dark, 0)} spin={el.spin} />;
 
     /** A measuring line with end ticks and a label above. w = width in px. */
     case 'ruler': {

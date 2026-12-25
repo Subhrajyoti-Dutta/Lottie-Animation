@@ -126,10 +126,12 @@ reviewed = ["Stella", "Kiki"]   # checked by ear, fine as written: --scan skips 
 "Bo" = "Boh"
 ```
 
-Hyphens split syllables and capitals mark the stress. If Brian spells a
-capital syllable out as letters or ignores it, try spaces instead of hyphens,
-or real words ("spa getty fication"). Names: the pronunciation in the person's
-own language.
+Write one joined word ("Apoffis"), without hyphens or capitals inside: Brian reads
+every hyphenated piece as its own word with its own stress, so "uh-poff-iss" came
+out as "apaf ISS" (video 002). Test the word as written first; he often says it
+well and then it needs no entry. Whisper writing the right name is not proof of the
+right stress ("Apophis" as written is said "APP-uh-fiss"). Names: the pronunciation
+in the person's own language.
 
 Workflow (needs `pip install -e '.[check]'` for the word list and Whisper):
 

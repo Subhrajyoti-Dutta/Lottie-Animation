@@ -90,3 +90,13 @@ cast, anything in the bottom-right corner (the logo watermark goes there), "Outr
 - S58: "3.1%" was stuck half faded for 10 s. S03/S61: the cast stands on the curved horizon (`hill(x)`), no floating feet.
 - S61/S62: Stella and Ollie no longer pass through each other on the way to the end screen.
 - Still open: sparse stretches without cast (S39, S42, S58); each chapter card starts on an empty stage by design.
+
+## Round 6 (25 Dec 2026, user feedback on v1 up to 0:43; fixes are in v2)
+- Pronunciation: the hyphenated respellings were the fault (Brian reads each piece as a word). Now Apoffis, Ahpep, Tohlen,
+  Descoor, Osiris Rex, Osiris Apex, Y R-4; all other names are said as written. Every paragraph transcribed on its own:
+  no other word misheard. Tholen and Descour have no source for how the people say them.
+- Floating feet: the engine now draws a solid ground; on the giant Earth (S02, S03, S45, S46, S61) feet follow the curve and
+  the body leans with it. The Earth is wider and flatter so six characters fit.
+- Shadows: drawn on the ground under the feet, not on the body. None on the elevator (S10 to S12).
+- Signs, telescopes, town, observatory, dishes and the scale line stand on the ground too; text moved off the horizon line.
+- S40: Bo and Ollie walk in (they used to pop up through the ground). The Earth leaves a scene after the cast.

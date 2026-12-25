@@ -76,8 +76,8 @@ check a sha256 after writing).
 3. Write `narration/script.md` in the 001 format (one paragraph per scene,
    `[scene Sxx]` labels, `## N. Title` chapters), `narration/voice.toml`
    copied from 001's (rate -15%, pauses 0.75 / 2.2 / 4.5), and
-   `narration/pronunciation.toml` (names in their own language, lowercase
-   hyphen respellings, never capital syllables). Update screenplay.md to match
+   `narration/pronunciation.toml` (names in their own language, one joined
+   lowercase word per respelling, no hyphens, never capital syllables). Update screenplay.md to match
    (scene ids must match).
 
 ### B. Narration with pronunciation checks (laptop queue)
