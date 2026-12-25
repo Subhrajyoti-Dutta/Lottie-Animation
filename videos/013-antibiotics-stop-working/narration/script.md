@@ -2,228 +2,227 @@
 
 ---
 
-## 1. Hook
+## 1. The Blister
 
 [scene S01]
-On the thirtieth of June, 1924, a sixteen-year-old boy played tennis on the White House courts. He wore his tennis shoes without socks, and he got a blister on his toe. [S1]
+Look at Kiki! She's playing tennis. New shoes, no socks, and... ouch! A blister. No big deal, right?
 
 [scene S02]
-Seven days later, he was dead. [S1]
+A hundred years ago, a boy called Calvin got a blister just like that. He was sixteen. He was playing tennis. And one week later, he was dead.
 
 [scene S03]
-His name was Calvin Coolidge Junior. His father was the President of the United States. The most powerful man in the country, and he could not save his son from a blister.
+His father was the President of the United States! The most powerful man in the country. And he couldn't save his son from a blister.
 
 [scene S04]
-The blister got infected. Bacteria called Staphylococcus aureus got into his blood. [S2] Today, a doctor would give him antibiotics, and he would very likely be fine. [S2]
+Why? Because bacteria had got into Calvin's blood. Today, a doctor would give him antibiotics. And he would very likely be fine!
 
 [scene S05]
-So here is today's question. What if we woke up tomorrow, and antibiotics simply stopped working? All of them. Everywhere. At the same time.
+So here's a scary question. What if we woke up tomorrow, and antibiotics just... stopped working? All of them. Everywhere!
 
 ## 2. The Rules of the Game
 
 [scene S06]
-Let's be honest from the start. This will not happen overnight. Antibiotics are not going to switch off on a Tuesday morning.
+First, who are we fighting? Bacteria! They're tiny living things, and they're everywhere. On your phone. In your nose. And most of them are harmless. Hello!
 
 [scene S07]
-But this thought experiment is useful, because a slow, real version of it is already happening. Stay to the end, because one man was saved, in part, by viruses found in sewage. Really.
+But some are trouble. And antibiotics are the drugs that stop them.
 
 [scene S08]
-First, the rules. Antibiotics fight bacteria. They never worked against viruses, like the flu or a cold, so nothing changes there. Vaccines still work. Soap still works. Clean water still works. Remember that. It matters at the end.
+They never worked on viruses, though. So a cold, or the flu? Nothing changes there!
 
 [scene S09]
-Now, let's switch them off.
-
-## 3. Day One: The Hospital
+And soap still works. Vaccines still work. Clean water still works. Remember that! It matters at the end.
 
 [scene S10]
-Day one, six in the morning. The first place to feel it is the hospital. A surgeon is getting ready for a hip replacement.
+Ready? Then let's switch the antibiotics off. Click!
+
+## 3. Day 1: The Hospital
 
 [scene S11]
-Before the first cut, the patient gets a dose of antibiotics. Doctors call this prophylaxis. It simply means prevention: kill the bacteria before they get a chance to start an infection. Today, that dose does nothing.
+Day one. Bo needs a new hip. It's a normal operation. Doctors do it all the time!
 
 [scene S12]
-The operation goes perfectly. The danger comes after. Every cut in the skin is an open door, and bacteria live everywhere: on our skin, in our noses, in our guts.
+But every cut in the skin is an open door. So before the first cut, Bo gets antibiotics. They're like a guard at the door.
 
 [scene S13]
-In 2015, researchers asked: what if the preventive antibiotics used in surgery and cancer care in the United States lost just thirty percent of their power? Their answer: about 120,000 extra infections, and 6,300 extra deaths, every year. (estimate) [S3]
+Today, the guard is asleep. The operation goes perfectly! And Bo can still get very sick afterwards.
 
 [scene S14]
-That was thirty percent. In our world, it is one hundred.
+So the hospital does the sensible thing. It cancels! New hips? Cancelled. New knees? Cancelled. Anything that can wait has to wait.
 
 [scene S15]
-So hospitals do the logical thing. They cancel. Hip replacements: on hold. Knee surgery: on hold. Anything that can wait, waits.
+And it gets worse. Some cancer treatments make your body's own defences weak. Antibiotics are the backup. And if you get a new heart? Same story!
 
 [scene S16]
-Then there is cancer. Chemotherapy kills cells that grow fast. Cancer cells grow fast, but so do the cells of your immune system. So during chemo, the body's defences drop very low, and antibiotics are the safety net. Even today, about one in four infections after chemo for blood cancers already resists the standard drugs. [S3]
+It's like a circus act, high up in the air, and somebody took away the net. The tricks still work. Until one goes wrong!
+
+## 4. Week 1: At Home
 
 [scene S17]
-Without that net, every round of chemo becomes a gamble.
+Outside the hospital, everything feels normal. For a few days.
 
 [scene S18]
-Organ transplants have the same problem. So do caesarean sections, the operation used to deliver many babies. [S3]
+Then Stella gets a sore throat. Most of the time, that's nothing! But some sore throats, if nobody treats them, can hurt your heart.
 
 [scene S19]
-Notice the pattern. The operation is not the problem. The infection afterwards is. Without antibiotics, a lot of modern medicine is like a trapeze act with the safety net taken away. The tricks still work. Until one goes wrong.
-
-## 4. Week One: Ordinary Life
+A scraped knee. A cat scratch. A blister from new shoes! Suddenly, every little cut is a little gamble.
 
 [scene S20]
-Outside the hospital, things feel normal. For a few days.
+And an old monster gets stronger. Tuberculosis! It still kills more than a million people every year. And that's with medicine that works.
 
 [scene S21]
-A child gets a sore throat. Some sore throats are caused by bacteria called strep. When strep throat is not treated properly, it can lead to rheumatic fever, and that can damage the valves of the heart. [S4]
+And what about farms? Yes, them too! Animals get sick, just like us. Every year, farms use a mountain of these drugs.
+
+## 5. We've Been Here Before
 
 [scene S22]
-Someone gets a urinary tract infection. Infections in the urinary tract, the lungs, the skin and the gut are the ones that most often lead to sepsis, when the body's reaction to an infection starts to damage its own organs. [S5]
+So how bad would it get? We don't have to guess. We just have to look back!
 
 [scene S23]
-A scraped knee. A cat scratch. A blister from new shoes. Suddenly, every small wound is a small bet. We are back with Calvin on the tennis court.
+In nineteen hundred, the biggest killers in America weren't heart attacks, or cancer. They were infections! And a lot of the victims were little children.
 
 [scene S24]
-And then there are the old killers. Tuberculosis killed about 1.25 million people in 2023, in a world with working drugs. [S6] About 400,000 people that year developed a form of TB that resists the most important TB drugs. [S6] Tomorrow, every case would be worse than that.
+Clean water, better food and vaccines changed a lot of that. But some infections still won. And doctors could only watch.
 
 [scene S25]
-Even farms change. In 2020, farm animals around the world were given an estimated 99,500 tonnes of antimicrobial drugs. (estimate) [S7]
-
-## 5. We Have Been Here Before
+Then, in nineteen twenty-eight, a scientist came back from his holiday. Reggie is playing him. This is Alexander Fleming. And his lab is a mess!
 
 [scene S26]
-How bad would it get? We don't have to guess. We just have to remember.
+Something is growing in one of his dishes. Mould! Yuck. But look closer. All around the mould, the bacteria are dead!
 
 [scene S27]
-In the year 1900, the three biggest killers in the United States were pneumonia, tuberculosis, and diarrhoea. Together with diphtheria, they caused one in every three deaths. And about forty percent of those deaths were children under five. [S8]
+The mould was making something that kills bacteria. He called it penicillin. And it would change the world! Just... not yet.
+
+## 6. The First Patient
 
 [scene S28]
-To be fair, antibiotics are not the only reason that changed. Clean water, better food and vaccines did a huge amount too. [S8] But some infections only really became beatable once these drugs arrived.
+For more than ten years, nobody could make enough of it. Then a team in Oxford finally did it. Well, a tiny bit of it.
 
 [scene S29]
-Take childbirth. A fever after giving birth, called puerperal fever, killed huge numbers of new mothers, and there was no real treatment. Then, in the mid-1930s, a London hospital began using the first antibacterial drugs, and deaths fell sharply. By the 1950s, it was rare in richer countries. [S9]
+Their first patient was a policeman, Albert Alexander. Bo is playing him. The infection was spreading, and he was dying.
 
 [scene S30]
-The drug most people know arrived around the same time. By accident.
+They gave him penicillin. And within a day, his fever dropped. He was eating again!
 
 [scene S31]
-On the third of September, 1928, a Scottish scientist called Alexander Fleming came back from holiday to his London lab. He started sorting through old dishes of bacteria, and in one of them he saw something odd: a patch of mould, and around it, a clear ring where the bacteria had died. [S10]
+But there was a problem. They were running out! So they collected his pee, to get the penicillin back out. Really!
 
 [scene S32]
-That mould made penicillin. But for over ten years, nobody could make enough of it to treat anyone. Then, from 1939, a team in Oxford led by Howard Florey and Ernst Chain finally purified it. [S10]
+It wasn't enough. After five days, the penicillin was gone. The infection came back. And Albert died.
 
 [scene S33]
-Their first patient was a policeman called Albert Alexander. You may have heard he was scratched by a rose thorn. That is the popular story. Historians think his wounds more likely came from a bombing raid. [S11]
+The medicine worked! There just wasn't enough of it.
 
 [scene S34]
-By early 1941, he was dangerously ill with an infection that was spreading. On the twelfth of February, he got his first dose of penicillin. Within a day, his fever dropped, and he started to eat again. [S11]
+So America built giant tanks, full of mould. And one of the best moulds came from... a rotten melon! Just three years later, there were millions of doses.
+
+## 7. How Bacteria Fight Back
 
 [scene S35]
-But there was so little penicillin that the team collected his urine to extract the drug and use it again. After five days, it was gone. The infection came back, and Albert Alexander died on the fifteenth of March, 1941. [S11]
+So, can bacteria really beat it? The man who found penicillin said yes. He warned us, back in nineteen forty-five!
 
 [scene S36]
-He did not die because penicillin failed. He died because there was not enough of it.
+Here's how it works. Imagine a huge crowd of bacteria. In come the antibiotics! And almost all of them are gone.
 
 [scene S37]
-Three years later, the story had flipped. American factories were growing the mould in huge tanks, partly thanks to a strain found on a mouldy melon in Peoria, Illinois. [S12] Before D-Day in 1944, about 2.3 million doses were ready. [S12]
-
-## 6. How Bacteria Fight Back
+Almost. One of them is a little bit different. By pure luck, it survives!
 
 [scene S38]
-So, could antibiotics really stop working? The man who discovered penicillin saw it coming, very early.
+Now it has the whole place to itself. So it makes a copy. And another. And another! And every copy has the same lucky trick.
 
 [scene S39]
-In December 1945, when Fleming accepted his Nobel Prize, he gave a warning. The time may come, he said, when penicillin can be bought by anyone in the shops. And then, "the ignorant man may easily underdose himself, and by exposing his microbes to non-lethal quantities of the drug, make them resistant." [S13]
+And they're fast! In a perfect spot, some bacteria can double every twenty minutes. One at breakfast. Millions by dinner!
 
 [scene S40]
-Here is what he meant. Imagine a crowd of a billion bacteria. You take an antibiotic, and it kills almost all of them. But a few have a tiny random change in their genes, a mutation, that lets them survive. Now they have the whole place to themselves. They multiply. And their children carry the same protection.
+And they share! They can hand the trick to each other. Imagine you shake somebody's hand, and suddenly you can play the piano!
 
 [scene S41]
-That is evolution, and for bacteria it is very fast. In perfect lab conditions, a common gut bacterium called E. coli can double its numbers in about twenty minutes. [S14] For humans, one generation takes decades.
+And here's the weird part. The trick is ancient! Scientists found it in ground that had been frozen for thirty thousand years.
 
 [scene S42]
-And bacteria have another trick. They can share. Many resistance genes sit on small loops of DNA called plasmids, and bacteria can pass these loops to each other by direct contact. [S15] Sometimes to a completely different species. [S16] Imagine if you could learn a skill just by shaking someone's hand.
+Because we didn't start this war. Moulds and bacteria have been fighting each other forever. We just joined in!
+
+## 8. It's Already Happening
 
 [scene S43]
-Here is the strangest part. Resistance is not new. In 2011, scientists studied DNA from ground that had been frozen in the Canadian permafrost for about 30,000 years. They found working genes for resistance to several kinds of antibiotics. [S17] Most antibiotics come from nature in the first place, made by moulds and bacteria to fight each other. We did not start this war. We just joined it.
+So, what if antibiotics stopped working tomorrow? For one woman in America, they already had.
 
 [scene S44]
-And bacteria learn fast. In 1959, a new drug called methicillin was introduced. Within about a year, staph bacteria that resisted it were found. That is MRSA. [S18] Genetic studies later showed the gene behind it had appeared as early as the mid-1940s, years before methicillin even existed. [S18]
+In twenty sixteen, doctors in Nevada tested one antibiotic after another. Twenty-six of them! And not one could stop her infection.
 
 [scene S45]
-Colistin is an old antibiotic that doctors keep as a last resort. In 2015, scientists in China found a gene that protects bacteria against it. It sat on a plasmid, so it could spread. They found it in one in five farm animals they tested, in raw meat, and even in hospital patients. [S19]
+She died. Cases like hers are very rare. But it was a warning.
 
 [scene S46]
-Every time we use an antibiotic, we give the survivors a chance. Using them when they are not needed, or the wrong way, gives them more chances. The World Health Organization calls this misuse and overuse a main driver of resistance. [S20]
-
-## 7. It Is Already Happening
+Because around the world, it adds up. Every year, infections like these kill more than a million people. That's more than malaria!
 
 [scene S47]
-So let's go back to our question. What if antibiotics stopped working tomorrow? For one woman in Nevada, they already had.
+So here's the real answer. They won't all stop tomorrow. They're stopping one by one. Like the lights in a house, going out room by room.
+
+## 9. Why Not Just Make New Ones?
 
 [scene S48]
-In August 2016, a woman in her seventies was admitted to a hospital in Reno. She had recently been treated in hospitals in India. She had an infection caused by bacteria called Klebsiella pneumoniae. Tests showed it was resistant to 26 different antibiotics. That included colistin, the last-resort drug we just met. [S21] Reports at the time described it as resistant to every antibiotic available in the United States. [S22] She died in early September. [S21]
+Easy! Let's just make new antibiotics! Well, that used to work. For about forty years, scientists kept finding new kinds. And then they almost stopped finding them.
 
 [scene S49]
-Her case was rare. But it was a preview.
+And there's a strange problem. Money! Imagine Reggie invents the best antibiotic in the world. Hooray!
 
 [scene S50]
-Researchers have tried to count the cost. In 2019, infections resistant to antibiotics directly caused an estimated 1.27 million deaths. That is more than HIV and AIDS, at about 860,000, or malaria, at about 640,000, in the same year. (estimate) [S23]
+But doctors lock it away. They save it for emergencies, so bacteria can't learn to beat it. That's smart!
 
 [scene S51]
-A newer study looked ahead. If nothing changes, deaths directly caused by resistant infections could rise from about 1.14 million in 2021 to almost 2 million a year by 2050. That adds up to about 39 million deaths between 2025 and 2050. (estimate) [S24]
+But now nobody's buying it! One real company got its new antibiotic approved. Less than a year later, it was bankrupt.
+
+## 10. Saved by a Virus
+
+[scene S52]
+So, is it hopeless? No! And this is where it gets really strange.
 
 [scene S53]
-And in 2025, the World Health Organization reported that about one in six lab-confirmed bacterial infections in 2023 was resistant to antibiotics. [S33]
+Tom Patterson, an American professor, got sick on holiday in Egypt. Almost no drug could stop his infection. And he fell into a coma.
 
 [scene S54]
-So here is the real answer. Antibiotics are not going to stop working tomorrow. They are stopping one at a time. One bug, one drug, one hospital at a time. It is the slow-motion version of our thought experiment, and we are already living in it.
-
-## 8. Why Not Just Make New Ones?
+But his wife, Steffanie, studies diseases. And she had a wild idea. What if we send in a virus?
 
 [scene S55]
-So why don't we just make new antibiotics? From the 1940s to the 1980s, scientists found new families of antibiotics again and again. Then the discoveries dried up. One major review found no new class successfully discovered since 1987. [S25]
+A virus?! Yes! Some viruses only attack bacteria. They're called phages. They look like tiny moon landers! And they leave our own cells alone.
+
+[scene S56]
+So labs went hunting for the right ones. And where do you find viruses that eat bacteria? In sewage! Yuck. But perfect.
 
 [scene S57]
-The bigger problem is money. When a company makes a great new antibiotic, doctors should use it as little as possible, and save it for the worst cases, so bacteria don't learn to resist it. That is good medicine. But it is terrible business.
+They gave Tom the phages. And within three days, he woke up!
 
 [scene S58]
-In June 2018, a company called Achaogen got approval in the United States for a new antibiotic called plazomicin. [S27] Less than a year later, in April 2019, the company filed for bankruptcy. [S27]
+It's still an experiment. But it shows there's more than one way to beat a bacterium!
 
-## 9. The Fightback
+## 11. The Fightback
 
 [scene S59]
-So, is it hopeless? No. And this is where the story gets strange.
+And computers are helping! An AI looked through more than a hundred million molecules, in about three days. And one of its finds kills even tough bacteria, in the lab.
 
 [scene S60]
-In late 2015, an American professor called Tom Patterson fell ill on a holiday in Egypt. He was infected with Acinetobacter baumannii, a bacterium that resisted almost every drug. For most of two months, he was in a coma. [S28]
+New drugs are arriving, too. In twenty twenty-five, America approved a new kind of antibiotic pill for bladder infections. The first new kind in almost thirty years!
 
 [scene S61]
-His wife, Steffanie Strathdee, is an expert in infectious disease. She pushed for an experimental idea: phages. Phages are viruses that infect bacteria, and only bacteria. Labs, including a US Navy research lab, hunted for phages that could kill his exact strain. Some of them came from sewage. [S28]
+England even has a trick for the money problem. For some new antibiotics, it pays the company every year, however little they're used. Like a subscription!
 
 [scene S62]
-Within three days of getting the phages, he woke up. In August 2016, he went home. [S28] Phage therapy is still experimental. But it shows there is more than one way to kill a bacterium.
+And you? Take antibiotics exactly the way your doctor tells you. Don't ask for them when you have a cold. And never share them!
 
 [scene S63]
-Artificial intelligence is helping too. In 2020, researchers at MIT trained a computer model to spot molecules that might kill bacteria. It searched more than 100 million molecules in about three days. One of its finds, named halicin after the computer HAL in the film 2001, killed many resistant bacteria in lab tests. [S29] It is not approved yet.
+And remember our list? Soap! Vaccines! Clean water! Every infection you don't catch is one less chance for bacteria to learn.
+
+## 12. The Lucky Ones
 
 [scene S64]
-And genuinely new drugs are coming. In 2024, scientists described zosurabalpin, a new class of antibiotic that attacks drug-resistant Acinetobacter in a completely new way. It is still in trials. [S30] And in 2025, the United States approved gepotidacin, the first new class of antibiotic tablet for bladder infections in nearly 30 years. [S34]
+So, what if antibiotics stopped working tomorrow? Operations would be scary. A sore throat would be scary. Even a blister would be scary!
 
 [scene S65]
-People are also fixing the money problem. In England, the health service pays companies a fixed yearly fee for certain new antibiotics, no matter how much is used. Some call it the Netflix model. A subscription, not a pay-per-pill. [S31]
+That's the world Calvin lived in. We're the lucky ones, who got to leave it.
 
 [scene S66]
-And in September 2024, world leaders at the United Nations agreed on a target: to cut the deaths linked to resistant bacteria by ten percent by 2030. [S32]
-
-## 10. What You Can Do
+We won't lose them all in one night. But we could lose them slowly. Or we could save them! And this time, everybody can help.
 
 [scene S67]
-Remember the rules? Vaccines, soap and clean water still work. Every infection we prevent is an infection that does not need an antibiotic, and every antibiotic we don't need is one less chance for bacteria to learn.
-
-[scene S68]
-So, the simple version. If you are prescribed antibiotics, take them exactly as your doctor says. Don't ask for them for a cold or the flu. They will not help. Don't save leftovers, and don't share them. Keep up with your vaccines. And wash your hands. It sounds boring. It works. [S20]
-
-[scene S69]
-In 1924, a president's son died from a blister. In 1941, a policeman died because the world did not have enough penicillin. We are the lucky generations who live between those stories and whatever comes next. Antibiotics will not stop working tomorrow. But whether they still work for our grandchildren depends a lot on what we do today.
-
-## 11. Outro
-
-[scene S70]
-If you enjoyed this, next time we ask whether scientists can really bring back the woolly mammoth. Subscribe so you don't miss it. And keep asking the big questions.
+So, if antibiotics stopped tomorrow, what would worry you the most? Tell us in the comments! And if you like big what ifs, we have many more videos for you. Subscribe, and keep asking the big questions!

@@ -112,9 +112,9 @@ scene('S04', [
 a = A('S05')
 OT = a('At the other', -0.1)
 scene('S05', [
-    place('shore', low=ramp(a('the sea is'), OT), until=OT + 0.1, sfx=[[a('the sea is'), 'move', 3]]), place('hotel', salt=ramp(OT, min(1, a('the hotels', 0.4))), at=OT, sfx=[[a('trying to'), 'glide_up', 3]]),
+    place('shore', low=ramp(a('the sea is'), OT), until=min(1, OT + 1.7 / a.sec), sfx=[[a('the sea is'), 'move', 3]]), place('hotel', salt=ramp(OT, min(1, a('the hotels', 0.4))), at=OT, sfx=[[a('trying to'), 'glide_up', 3]]),
     ch('bo', [[0, 760], [a('the sea is'), 760], [OT, 1000]], G, 320, [[0, 'happy'], [a('running away'), 'shocked']], pose=[[0, 'wave'], [a('running away'), 'reach']], at=a(0.1), until=OT + 0.02),
-    ch('kiki', 1720, 706, 220, [[OT, 'happy'], [a('trying to'), 'shocked']], pose=[[OT, 'wave'], [a('trying to'), 'armsUp']], at=OT + 0.06),
+    ch('kiki', 1805, 706, 220, [[OT, 'happy'], [a('trying to'), 'shocked']], pose=[[OT, 'wave'], [a('trying to'), 'armsUp']], at=OT + 0.9 / a.sec),
     head('One End Runs Away...', a('At one end', -0.1), 'paper', 92, until=OT - 0.005), head('...the Other Floods the Hotels!', OT, size=84),
 ], **OUT)
 a = A('S06')
@@ -131,7 +131,7 @@ LK, CR, JO = a("It's a lake", -0.1), a('It sits in', -0.1), a('with Jordan', -0.
 scene('S07', [
     place('basin', river=0.4, vapor=0.2, crack=ramp(CR, a('in the Earth', 0.4)), sfx=[[CR, 'rumble', 4]]),
     small('Jordan', 1700, 800, JO, 60), small('Israel and\nthe West Bank', 270, 800, a('and Israel', -0.1), 56),
-    ch('kiki', BL, BY, 150, [[0, 'happy'], [LK, 'confused'], [CR, 'shocked']], pose=[[0, 'wave'], [LK, 'shrug'], [CR, 'armsUp']], at=a(0.1)),
+    ch('kiki', BL, BY, 210, [[0, 'happy'], [LK, 'confused'], [CR, 'shocked']], pose=[[0, 'wave'], [LK, 'shrug'], [CR, 'armsUp']], at=a(0.1)),
     head("The Dead Sea Isn't a Sea!", a("The Dead Sea isn't", -0.1), 'paper', 84, until=CR - 0.005), head('A Lake in a Deep Crack', CR, size=92),
 ], **OUT)
 a = A('S08')
@@ -139,14 +139,14 @@ TP = a('The tip of', -0.1)
 scene('S08', [
     place('basin', river=0.4, vapor=0.2, tower=ramp(a('Imagine', -0.1), a('standing on', 0.4)), ocean=ramp(TP, a('only just', 0.4)), sfx=[[a('Imagine'), 'rise', 4], [a('level of the ocean'), 'reveal', 4]]),
     small('Ocean Level', 620, 268, TP + 0.03, 46, 'navy'),
-    ch('kiki', BL, BY, 150, [[0, 'happy'], [a('Imagine'), 'amazed'], [TP, 'shocked']], pose=[[0, None], [a('Imagine'), 'point'], [TP, 'armsUp']], entrance='none'),
+    ch('kiki', BL, BY, 210, [[0, 'happy'], [a('Imagine'), 'amazed'], [TP, 'shocked']], pose=[[0, None], [a('Imagine'), 'point'], [TP, 'armsUp']], entrance='none'),
     head('Really, Really Low', a("it's really", -0.1), 'paper', 92, until=a('Imagine', -0.1) - 0.005), head('The Empire State Building...', a('Imagine', -0.1), 'paper', 84, until=TP - 0.005), head('...Only Just Reaches the Ocean!', TP, size=80),
 ], **OUT)
 a = A('S09')
 scene('S09', [
     place('basin', river=0.4, vapor=0.2, tower=ramp(0, a('lowest'), 1, 0), ocean=1), small('Ocean Level', 620, 268, 0, 46, 'navy'),
     dict(t='arrow', x=BL + 170, y=330, dx=0, dy=230, color='flamingo', w=18, at=a('the lowest', -0.1), sfx=[[a('the lowest'), 'glide_down', 4]]),
-    ch('kiki', BL, BY, 150, [[0, 'happy'], [a('the lowest'), 'proud']], pose=[[0, 'point'], [a('the lowest'), 'armsUp']], entrance='none'),
+    ch('kiki', BL, BY, 210, [[0, 'happy'], [a('the lowest'), 'proud']], pose=[[0, 'point'], [a('the lowest'), 'armsUp']], entrance='none'),
     head('The Lowest Dry Land on Earth!', a('is the lowest', -0.1), size=84), source('About 440 m below the ocean', a('the lowest')),
 ], **OUT)
 a = A('S10')
@@ -180,14 +180,14 @@ a = A('S13')
 RF = a('A river flows', -0.1)
 scene('S13', [
     place('basin', river=ramp(RF, a('flows in', 0.5)), vapor=0, salt=ramp(a('and it brings', -0.1), 1, 0, 0.16), sfx=[[RF, 'move', 4]]),
-    ch('tess', BR, BY, 160, [[0, 'thinking'], [RF, 'happy']], pose=[[0, 'chin'], [RF, 'pointL']], at=a(0.1), **DOC),
+    ch('tess', BR, BY, 210, [[0, 'thinking'], [RF, 'happy']], pose=[[0, 'chin'], [RF, 'pointL']], at=a(0.1), **DOC),
     head('Watch the Water', a('Watch the', -0.1), 'paper', 96, until=a('and it brings', -0.1) - 0.005), head('A Tiny Bit of Salt', a('and it brings', -0.1), size=92),
 ], **OUT)
 a = A('S14')
 BT = a("It's the bottom", -0.1)
 scene('S14', [
     place('basin', river=1, vapor=0, salt=0.16),
-    ch('tess', BR, BY, 160, [[0, 'worried'], [BT, 'amazed']], pose=[[0, 'shrug'], [BT, 'armsUp']], entrance='none', **DOC),
+    ch('tess', BR, BY, 210, [[0, 'worried'], [BT, 'amazed']], pose=[[0, 'shrug'], [BT, 'armsUp']], entrance='none', **DOC),
     dict(t='arrow', x=1150, y=700, dx=230, dy=-30, color='flamingo', w=16, at=a('No river', -0.1), until=BT), dict(strike(1290, 680, 150, a('No river', 0.4)), until=BT),
     head('No Way Out!', a("there's no way", -0.1), 'flamingo', 110, until=BT - 0.005), head('The Bottom of the World', BT, size=92),
 ], **OUT)
@@ -195,14 +195,14 @@ a = A('S15')
 SU, SA = a('The desert sun', -0.1), a("But salt can't", -0.1)
 scene('S15', [
     place('basin', river=1, vapor=ramp(SU, a('it floats away')), salt=ramp(0, 1, 0.16, 0.2), sfx=[[SU, 'glide_up', 4]]),
-    ch('tess', BR, BY, 160, [[0, 'happy'], [SU, 'amazed'], [SA, 'confused']], pose=[[0, None], [SU, 'armsUp'], [SA, 'shrug']], entrance='none', **DOC),
+    ch('tess', BR, BY, 210, [[0, 'happy'], [SU, 'amazed'], [SA, 'confused']], pose=[[0, None], [SU, 'armsUp'], [SA, 'shrug']], entrance='none', **DOC),
     head('The Only Exit Is Up', a('The only exit', -0.1), 'paper', 96, until=SA - 0.005), head("But Salt Can't Fly!", SA, size=104),
 ], **OUT)
 a = A('S16')
 MO = a('More water in', -0.1)
 scene('S16', [
     place('basin', river=1, vapor=1, salt=ramp(a('for thousands', -0.1), 1, 0.2, 0.9), sfx=[[MO, 'rise', 4]]),
-    ch('tess', BR, BY, 160, [[0, 'thinking'], [MO, 'excited']], pose=[[0, 'chin'], [MO, 'pointL']], entrance='none', **DOC),
+    ch('tess', BR, BY, 210, [[0, 'thinking'], [MO, 'excited']], pose=[[0, 'chin'], [MO, 'pointL']], entrance='none', **DOC),
     head('For Thousands of Years...', a('for thousands', -0.1), 'paper', 88, until=MO - 0.005), head('A Little More Salt, Every Time!', MO, size=80),
 ], **OUT)
 a = A('S17')
@@ -268,7 +268,7 @@ scene('S24', [
 a = A('S25')
 MN = a('The Dead Sea is full', -0.1); PT = a("It's called", -0.1)
 scene('S25', [
-    place('ponds', pump=0), thing('sack', 1130, 640, 170, at=MN, sfx=[[MN, 'appear', 4]]),
+    place('ponds', pump=0), thing('sack', 1130, 750, 160, at=MN, sfx=[[MN, 'appear', 4]]),
     ch('bo', 560, G, 330, [[0, 'shocked'], [MN, 'happy'], [PT, 'excited']], pose=[[0, 'armsUp'], [MN, 'point'], [PT, 'wave']], at=a(0.05), **FARMER),
     head('A Second Thief!', a('But wait', -0.1), 'flamingo', 110, until=MN - 0.005), head('Minerals: Great Plant Food', MN, 'paper', 84, until=PT - 0.005), head('Potash', PT, size=120),
 ], **OUT)
@@ -306,14 +306,14 @@ a = A('S30')
 PI_, CR = a('In those southern', -0.1), a('So the water', -0.1)
 scene('S30', [
     place('hotel', salt=ramp(PI_, min(1, a('the hotels', 0.3))), sfx=[[PI_, 'fall', 4], [CR, 'glide_up', 4]]),
-    ch('kiki', 1760, 706, 230, [[0, 'happy'], [CR, 'shocked'], [a('the hotels'), 'scared']], pose=[[0, 'wave'], [CR, 'armsUp']], at=a(0.1)),
+    ch('kiki', 1805, 706, 230, [[0, 'happy'], [CR, 'shocked'], [a('the hotels'), 'scared']], pose=[[0, 'wave'], [CR, 'armsUp']], at=a(0.1)),
     head('The Crazy Part...', a("here's the crazy", -0.1), 'paper', 96, until=PI_ - 0.005), head('Salt Piles Up on the Floor', PI_, 'paper', 84, until=CR - 0.005), head('So the Water Rises!', CR, 'flamingo', 100), source('ICL salt harvesting report (2018)', CR),
 ], **OUT)
 a = A('S31')
 OE, WE = a('The other end', -0.1), a('Welcome', -0.1)
 scene('S31', [
-    place('shore', low=ramp(0, OE, 0.3, 1), until=OE + 0.12), place('hotel', salt=ramp(OE, 1, 0.5, 1), at=OE, sfx=[[OE, 'glide_up', 3]]),
-    ch('bo', [[0, 700], [OE, 980]], G, 320, [[0, 'shocked']], pose=[[0, 'reach']], at=0.03, until=OE + 0.02), ch('kiki', 1760, 706, 230, [[OE, 'scared'], [WE, 'happy']], pose=[[OE, 'armsUp'], [WE, 'wave']], at=OE + 0.05),
+    place('shore', low=ramp(0, OE, 0.3, 1), until=min(1, OE + 1.7 / a.sec)), place('hotel', salt=ramp(OE, 1, 0.5, 1), at=OE, sfx=[[OE, 'glide_up', 3]]),
+    ch('bo', [[0, 700], [OE, 980]], G, 320, [[0, 'shocked']], pose=[[0, 'reach']], at=0.03, until=OE + 0.02), ch('kiki', 1805, 706, 230, [[OE, 'scared'], [WE, 'happy']], pose=[[OE, 'armsUp'], [WE, 'wave']], at=OE + 0.9 / a.sec),
     head('One End Runs Away...', a('One end runs', -0.1), 'paper', 92, until=OE - 0.005), head('...the Other Wants Your Room!', OE, 'paper', 80, until=WE - 0.005), head('Welcome to the Dead Sea!', WE, size=92),
 ], **OUT)
 
@@ -322,17 +322,17 @@ a = A('S32')
 NS, TO = a('In nineteen seventy', -0.1), a('Today', -0.1)
 scene('S32', [
     place('shore', '-', low=0.8), X('floors', 1190, 930, k=ramp(TO, min(1, a('on the street', 0.2))), at=a('Picture', -0.1), sfx=[[a('Picture'), 'rise', 4], [TO, 'glide_down', 5]]),
-    small('1970', 720, 350, NS, 70), small('Today', 720, 900, a('on the street', -0.3), 70),
+    small('1970', 720, 350, NS, 70, 'navy'), small('Today', 720, 900, a('on the street', -0.3), 70, 'navy'),
     ch('kiki', 430, G, 320, [[0, 'thinking'], [a('Picture'), 'amazed'], [TO, 'shocked']], pose=[[0, 'chin'], [a('Picture'), 'point'], [TO, 'armsUp']], at=a(0.05)),
     head('How Fast Is It Falling?', a('How fast', -0.1), 'paper', 92, until=a('Picture', -0.1) - 0.005), head('15 Floors in 1 Lifetime!', a('Picture', -0.1), size=92),
 ], **OUT)
 a = A('S33')
 Y1, Y2 = a('One year later', -0.1), a('And one more', -0.1)
-def mark(s, v, q): return [dict(t='rect', x=1480, y=WL(v), w=260, h=9, rx=4, fill='flamingo', at=q, nokey=True, sfx=[[q, 'tick', 4]]), small(s, 1480, WL(v) - 14, q, 46, 'ink')]
+def mark(s, v, q): return [dict(t='rect', x=1480, y=WL(v), w=260, h=9, rx=4, fill='flamingo', at=q, nokey=True, sfx=[[q, 'tick', 4]]), small(s, 1480, WL(v) - 34, q, 42, 'ink')]
 scene('S33', [
     place('float', lvl=[[0, 1], [Y1, 1], [a('One year later', 1.0), 0.66], [Y2, 0.66], [min(1, a('Down there', 0.3)), 0.32]], sfx=[[Y1, 'glide_down', 4], [Y2, 'glide_down', 5]]),
     *mark('Start', 1, a('makes a mark')), *mark('1 Year', 0.66, a('is down here')), *mark('2 Years', 0.32, a('Down there')),
-    ch('kiki', 72, 545, 240, [[0, 'happy'], [Y1, 'shocked'], [Y2, 'worried']], pose=[[0, 'point'], [Y1, 'armsUp'], [Y2, 'reach']], at=a(0.05)),
+    ch('kiki', 96, 550, 200, [[0, 'happy'], [Y1, 'shocked'], [Y2, 'worried']], pose=[[0, 'point'], [Y1, 'armsUp'], [Y2, 'reach']], at=a(0.05)),
     head('Kiki Makes a Mark', a('Kiki makes', -0.1), 'paper', 96, until=Y1 - 0.005), head('1 Year Later: Down Here', Y1, 'paper', 88, until=Y2 - 0.005), head('And Down Again!', Y2, size=100),
 ], **OUT)
 a = A('S34')
@@ -436,9 +436,9 @@ scene('S46', [
 a = A('S47')
 GI, WA = a('All over the world', -0.1), a('And this is one', -0.1)
 scene('S47', [
-    place('under', snow=1, pile=1, until=GI + 0.12), place('ground', lake=0, at=GI, until=WA + 0.12), place('under', snow=1, pile=1, at=WA, ident='place-under2'),
-    ch('stella', 560, G - 50, 320, [[0, 'love']], pose='armsUp', motion='float', entrance='none', until=GI + 0.02, **DIVER), ch('tess', 380, 468, 200, [[GI, 'amazed']], pose='point', at=GI + 0.05, until=WA + 0.02, **DOC),
-    ch('stella', 700, G - 50, 320, [[WA, 'excited']], pose='armsUp', motion='float', at=WA + 0.05, ident='stella2', **DIVER),
+    place('under', snow=1, pile=1, until=min(1, GI + 1.7 / a.sec)), place('ground', lake=0, at=GI, until=min(1, WA + 1.7 / a.sec)), place('under', snow=1, pile=1, at=WA, ident='place-under2'),
+    ch('stella', 560, G - 50, 320, [[0, 'love']], pose='armsUp', motion='float', entrance='none', until=GI + 0.02, **DIVER), ch('tess', 380, 468, 200, [[GI, 'amazed']], pose='point', at=GI + 0.9 / a.sec, until=WA + 0.02, **DOC),
+    ch('stella', 700, G - 50, 320, [[WA, 'excited']], pose='armsUp', motion='float', at=WA + 0.9 / a.sec, ident='stella2', **DIVER),
     head('Scientists Love This', a('Scientists love', -0.1), 'paper', 96, until=GI - 0.005), head('Giant Salt Layers Everywhere', GI, 'paper', 80, until=WA - 0.005), head('Watch One Being Made!', WA, size=92),
 ], **OUT)
 a = A('S48')
@@ -468,7 +468,7 @@ a = A('S51')
 DP = a('almost three hundred', -0.1)
 scene('S51', [
     place('basin', river=1, vapor=0, salt=0.1, m=ramp(a('this whole valley', -0.1), a('giant lake', 0.7), 440, 160), ice=ramp(0, a('Ice Age', 0.4)), ghost=440, ghostO=ramp(DP, a('three hundred', 0.4)), sfx=[[a('this whole valley'), 'rise', 5]]),
-    small('Today', 960, 622, DP + 0.02, 60, 'navy'), dict(t='arrow', x=1130, y=624, dx=0, dy=-180, color='flamingo', w=16, at=DP),
+    small('Today', 960, 596, DP + 0.02, 60, 'navy'), dict(t='arrow', x=1130, y=624, dx=0, dy=-180, color='flamingo', w=16, at=DP),
     head('The Last Ice Age', a('In the last', -0.1), 'navy', 100, until=a('this whole valley', -0.1) - 0.005), head('1 Giant Lake!', a('this whole valley', -0.1), 'navy', 104, until=DP - 0.005), head('Almost 300 Metres Deeper!', DP, 'navy', 84),
 ], **OUT)
 a = A('S52')
@@ -489,7 +489,7 @@ a = A('S54')
 DR = a('The Dead Sea had', -0.1)
 scene('S54', [
     place('basin', river=ramp(0, a('this was a beach'), 0.5, 0), vapor=ramp(0, DR, 1, 0.3), salt=0.45, m=ramp(a('years ago', -0.4), a('dried up', 0.6), 440, 690), sfx=[[a('years ago', -0.4), 'glide_down', 5]]),
-    ch('ollie', BL, BY, 160, [[0, 'happy'], [DR, 'shocked']], pose=[[0, 'point'], [DR, 'armsUp']], at=a(0.2)),
+    ch('ollie', BL, BY, 210, [[0, 'happy'], [DR, 'shocked']], pose=[[0, 'point'], [DR, 'armsUp']], at=a(0.2)),
     head('120,000 Years Ago', a('So about', -0.1), 'paper', 96, until=DR - 0.005), head('It Dried Up, Almost Completely!', DR, size=80), source('Stein et al. / LDEO drill core', DR),
 ], **OUT)
 a = A('S55')
@@ -526,22 +526,22 @@ a = A('S59')
 OD, BL_ = a('And one day', -0.1), a('The piggy bank', -0.1)
 scene('S59', [
     place('basin', river=0.3, vapor=ramp(0, OD, 1, 0.35), salt=0.5, m=ramp(0, OD, 440, 540), sfx=[[a('So the lake'), 'glide_down', 3]]),
-    ch('reggie', BR, BY, 160, [[0, 'worried'], [OD, 'happy'], [BL_, 'love']], pose=[[0, 'chin'], [OD, 'pointL'], [BL_, 'armsUp']], at=a(0.1)),
+    ch('reggie', BR, BY, 210, [[0, 'worried'], [OD, 'happy'], [BL_, 'love']], pose=[[0, 'chin'], [OD, 'pointL'], [BL_, 'armsUp']], at=a(0.1)),
     head('Slower and Slower...', a('So the lake', -0.1), 'paper', 96, until=OD - 0.005), head('A Little Water Is Enough', OD, 'paper', 88, until=BL_ - 0.005), head('Balanced Again!', BL_, size=110),
 ], **OUT)
 a = A('S60')
 LW, NE, BM = a('And by then', -0.1), a('Not everybody', -0.1), a('But most of', -0.1)
 scene('S60', [
     place('basin', river=0.3, vapor=0.35, salt=ramp(0, 1, 0.5, 0.55), m=ramp(LW, a('or even more', 0.2), 540, 560), ghost=440, ghostO=ramp(LW, a('hundred metres', 0.3)), sfx=[[LW, 'glide_down', 3]]),
-    small('Today', 960, 622, LW + 0.02, 60, 'navy'), dict(t='arrow', x=1130, y=640, dx=0, dy=80, color='flamingo', w=16, at=LW),
-    ch('reggie', BR, BY, 160, [[0, 'happy'], [LW, 'amazed'], [NE, 'confused'], [BM, 'proud']], pose=[[0, None], [LW, 'pointL'], [NE, 'shrug'], [BM, 'hips']], entrance='none'),
+    small('Today', 960, 596, LW + 0.02, 60, 'navy'), dict(t='arrow', x=1130, y=640, dx=0, dy=80, color='flamingo', w=16, at=LW),
+    ch('reggie', BR, BY, 210, [[0, 'happy'], [LW, 'amazed'], [NE, 'confused'], [BM, 'proud']], pose=[[0, None], [LW, 'pointL'], [NE, 'shrug'], [BM, 'hips']], entrance='none'),
     head('Hundreds of Years', a('Scientists think', -0.1), 'paper', 96, until=LW - 0.005), head('100 Metres Lower, or More', LW, 'paper', 84, until=NE - 0.005), head("Most Think It Won't Vanish", NE, size=84), badge(1200, 200, at=LW + 0.03), source('Yechieli et al. (1998); Krumgalz et al. (2000)', LW),
 ], **OUT)
 a = A('S61')
 FD, EV = a('It will be a small', -0.1), a('And everything', -0.1)
 scene('S61', [
-    place('basin', river=0.3, vapor=0.35, salt=0.55, m=560, until=EV + 0.12), place('shore', 'palms', 'spa', low=1, holes=ramp(EV, 1, 1, 4), at=EV, sfx=[[EV, 'rumble', 3]]),
-    ch('reggie', BR, BY, 160, [[0, 'neutral'], [FD, 'thinking']], pose=[[0, 'shrug'], [FD, 'pointL']], entrance='none', until=EV + 0.02), ch('bo', 760, G, 320, [[EV, 'worried']], pose=[[EV, 'shrug']], at=EV + 0.05),
+    place('basin', river=0.3, vapor=0.35, salt=0.55, m=560, until=min(1, EV + 1.7 / a.sec)), place('shore', 'palms', 'spa', low=1, holes=ramp(EV, 1, 1, 4), at=EV, sfx=[[EV, 'rumble', 3]]),
+    ch('reggie', BR, BY, 210, [[0, 'neutral'], [FD, 'thinking']], pose=[[0, 'shrug'], [FD, 'pointL']], entrance='none', until=EV + 0.02), ch('bo', 760, G, 320, [[EV, 'worried']], pose=[[EV, 'shrug']], at=EV + 0.9 / a.sec),
     head('Not an Empty Hole', a("So it won't", -0.1), 'paper', 100, until=FD - 0.005), head('Small, Salty, and Far Down', FD, size=84),
 ], **OUT)
 
@@ -549,7 +549,7 @@ scene('S61', [
 a = A('S62')
 HI, PP = a('People had', -0.1), a('A pipe', -0.1)
 scene('S62', [
-    place('pipe', pipe=ramp(PP, min(1, a('from the Red Sea', 0.7))), sfx=[[PP, 'stretch', 5]]), small('Red Sea', 170, 780, a('from the Red Sea', -0.3), 54), small('Dead Sea', 1690, 800, PP, 54, 'navy'),
+    place('pipe', pipe=ramp(PP, min(1, a('from the Red Sea', 0.7))), sfx=[[PP, 'stretch', 5]]), small('Red Sea', 150, 748, a('from the Red Sea', -0.3), 44), small('Dead Sea', 1690, 800, PP, 54, 'navy'),
     ch('kiki', 900, G, 310, [[0, 'thinking'], [HI, 'excited'], [PP, 'amazed']], pose=[[0, 'shrug'], [HI, 'armsUp'], [PP, 'pointL']], at=a(0.1)),
     head("Can't We Fill It Up Again?", a("can't we", -0.1), 'paper', 84, until=PP - 0.005), head('A Pipe From the Red Sea!', PP, size=92),
 ], **OUT)
@@ -557,7 +557,7 @@ a = A('S63')
 WH, AL, JD = a('What if the mix', -0.1), a('or full of', -0.1), a('In the end', -0.1)
 scene('S63', [
     place('pipe', pipe=1, mix=[[0, 0], [WH, 0], [a('lake white', 0.4), 1], [AL, 1], [a('algae', 0.3), 0.1], [1, 0]], algae=[[0, 0], [AL, 0], [a('algae', 0.3), 1], [JD, 1], [a('dropped the plan'), 0]], off=ramp(a('dropped the plan', -0.2), 1), sfx=[[WH, 'fear', 3], [a('dropped the plan', -0.2), 'fall', 5]]),
-    small('Red Sea', 170, 780, 0, 54), small('Dead Sea', 1690, 800, 0, 54, 'navy'),
+    small('Red Sea', 150, 748, 0, 44), small('Dead Sea', 1690, 800, 0, 54, 'navy'),
     ch('kiki', 900, G, 310, [[0, 'worried'], [WH, 'shocked'], [JD, 'sad']], pose=[[0, 'shrug'], [WH, 'point'], [JD, 'hug']], entrance='none'),
     head('Expensive and Complicated', a('But it was', -0.1), 'paper', 84, until=WH - 0.005), head('White Water? Algae?', WH, 'paper', 96, until=JD - 0.005), head('Jordan Dropped the Plan', JD, 'flamingo', 88), source('Times of Israel (2021)', JD),
 ], **OUT)
@@ -588,14 +588,14 @@ a = A('S67')
 SK_, SP_ = a('It will sink', -0.1), a('until the salt', -0.1)
 scene('S67', [
     place('basin', river=0.3, vapor=ramp(SK_, SP_, 1, 0.3), salt=0.55, m=ramp(SK_, SP_, 440, 560), sfx=[[SK_, 'glide_down', 5]]), X('stamp', 985, 560, lib='x011_', s='Stop!', c='red', r=-7, at=a('says stop'), sfx=[[a('says stop'), 'impact', 5]]),
-    ch('kiki', BR, BY, 160, [[0, 'happy'], [SK_, 'worried'], [a('says stop'), 'proud']], pose=[[0, None], [SK_, 'pointL'], [a('says stop'), 'armsUp']], at=a(0.1)),
+    ch('kiki', BR, BY, 210, [[0, 'happy'], [SK_, 'worried'], [a('says stop'), 'proud']], pose=[[0, None], [SK_, 'pointL'], [a('says stop'), 'armsUp']], at=a(0.1)),
     head("It Probably Won't Disappear", a("it probably won't", -0.1), 'paper', 84, until=SK_ - 0.005), head('Until the Salt Says Stop!', SK_, size=88),
 ], **OUT)
 a = A('S68')
 scene('S68', [
     place('shore', 'palms', 'spa', low=ramp(a('how much', -0.2), 1, 0.2, 1), holes=ramp(a('do we lose'), 1, 0, 3), sfx=[[a('do we lose'), 'fear', 4]]),
     ch('kiki', 860, G, 310, [[0, 'thinking'], [a('how much'), 'sad']], pose=[[0, 'chin'], [a('how much'), 'shrug']], at=a(0.1)),
-    head('How Much Do We Lose\non the Way Down?', a('how much', -0.1), size=80, y=110),
+    head('How Much Do We Lose\non the Way Down?', a('how much', -0.1), size=78, y=135),
 ], **OUT)
 end_screen('S69', who=('stella', 'bo'), videos='strange places', first=[(None, 'What Would\nYou Choose?'), ('Tell us', 'Tell Us\nin the Comments!')])
 end_sky()

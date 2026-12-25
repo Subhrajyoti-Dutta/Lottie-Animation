@@ -1,10 +1,12 @@
-# Credits for the video description (video 012)
+# Credits: video 012 (Why the Dead Sea Is Dying)
 
-Paste this block into the YouTube description.
+## Images
+- None from outside. Every picture is drawn in code from flat shapes (places.tsx, props.tsx, the cast). The maps are simple drawings, not to scale; the cut-open valley (x012_basin) is to scale: 0.8 px per metre.
+- Real people are played by the cast with name tags (Bo = Gidon Bromberg); no portraits are used.
+- The headline on the phone is made up for the video, not a copy of anybody's page.
 
-    Images: all drawn for this channel (no photos, no maps from other sources).
-    Sound and music: original, made for this channel.
+## Voice
+- Narration: Microsoft Edge TTS voice en-US-BrianNeural, made with `tools/narrate` (the channel's own tool). Check the voice terms before monetising (see the channel's narrate notes).
 
-No outside images are used. The maps are simple drawings made for this video
-(schematic, not to scale). If a NASA or Landsat view of the shrinking lake is
-added later (screenplay S29 idea), add its credit here.
+## Music and sound effects
+- All music beds and sound effects are synthesised from code by `tools/sound/make_sounds.py`: original, no third-party samples (see `shared/audio/LICENSES.md`).

@@ -1,8 +1,7 @@
 # 012 Upload kit: Why the Dead Sea is dying
 
-Made 2026-12-21 while you were away. **Disclaimer: Claude picked the title, the
-thumbnail order, the tags and the settings below on its own, as you asked.**
-Change anything you like before posting.
+Status: script, voice and scenes of the simpler version (December 2026). The chapter times are written by
+`tools/qa/upload_chapters.py 012` from the recorded narration.
 
 ## Title options (pick: 1)
 
@@ -17,31 +16,29 @@ Avoid "gone by 2050" in any title: the video calls that a myth.
 
 ## Thumbnails
 
-Rendered by the queue's `thumbs` job from `thumbs.json` (1280x720):
-1. Sinkhole opening in front of Ollie, "The Ground Is Opening" (pick)
-2. Stella floating, "1 Metre Lower Every Year"
-3. Salt snow underwater with Kiki, "It Snows Salt Here"
+`thumbs.json` has three (1280x720):
+1. Sinkhole, "The Ground Is Opening" (pick)
+2. Stella floating, "She Can't Sink!"
+3. Salt snow underwater, "It Snows Salt Here"
 
 ## Description (paste)
-
-Chapter times below come from the draft narration. **Before posting, copy the
-times from the final render's report** (`out/012/vN/`), because the
-release narration can shift them by a second or two.
 
 ```
 The Dead Sea drops about a metre every year. Holes are opening along its shore, it snows salt underwater, and at one end the shrinking sea is threatening to flood hotels. So why is it dying, and will it really disappear?
 
-0:00 Hook
-0:55 The Strangest Lake on Earth
-3:16 Who Turned Off the Tap?
-6:10 Watching a Sea Fall
-7:57 The Ground Bites Back
-9:39 It Snows Salt
-11:51 It Almost Died Before
-13:59 Will It Disappear?
-16:05 Can It Be Saved?
-18:12 Down, but Not Gone
-18:49 Outro
+Chapters
+0:00 The Sea You Can't Sink In
+0:41 The Strangest Lake on Earth
+1:35 Where Does the Salt Come From?
+2:22 Who Turned Off the Tap?
+3:17 One Lake, Two Ends
+4:18 Watching It Fall
+5:02 The Ground Bites Back
+6:00 It Snows Salt
+6:54 It Almost Died Before
+7:46 Will It Disappear?
+8:39 Can We Save It?
+9:17 Down, but Not Gone
 
 Estimates are labelled as estimates in the video. Real people are played by our cartoon cast with name tags; their words come from the reports listed below.
 
@@ -83,8 +80,7 @@ explained, pop science, geology, water crisis, middle east water, animated scien
 
 ## Captions
 
-Upload the `.srt` that the `final` job copies next to the video in
-`out/012/vN/` (never burned in). Language: English.
+Upload the `.srt` that the `final` job copies next to the video (never burned in). Language: English.
 
 ## YouTube settings checklist
 
@@ -93,7 +89,7 @@ Upload the `.srt` that the `final` job copies next to the video in
 - Category: Education. Language: English. Caption certification: none needed.
 - Altered or synthetic content: No. The cartoon is clearly not real, and the voice is a stock text-to-speech voice that does not imitate a real person. (Claude's choice; check YouTube's current wording before you tick it.)
 - Chapters: the timestamps in the description (first one must be 0:00).
-- End screen: next video (013 antibiotics) and subscribe, last 8 seconds.
+- End screen: two video slots on the right (YouTube picks them), subscribe on the left.
 - Cards: none.
 - Comments: on, held for review: off.
 - Paid promotion: none.

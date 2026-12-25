@@ -105,7 +105,7 @@ scene('S03', [
 a = A('S04')
 IT, CN, IR = a('Italy saw', -0.1), a('China had', -0.1), a('And in Ireland', -0.1); FB = a('failure of', -0.1)
 scene('S04', [
-    place('forum', 'hills', dim=1, shade=0, until=CN + 0.12), place('china', snow=ramp(CN, a('snow in', 0.4)), at=CN, until=IR + 0.12), place('den', 'lamp', at=IR),
+    place('forum', 'hills', dim=1, shade=0, until=min(1, CN + 1.7 / a.sec)), place('china', snow=ramp(CN, a('snow in', 0.4)), at=CN, until=min(1, IR + 1.7 / a.sec)), place('den', 'lamp', at=IR),
     X('scroll', 1060, 580, open=ramp(IR + 0.03, FB), lines=['failure', 'of bread'], w=760, h=430, size=96, at=IR + 0.03, sfx=[[IR, 'card', 4]]),
     head('The Year Was 536', a('The year was', -0.1), size=100, until=IT - 0.005), head('Italy: a Sun With No Strength', IT, 'paper', until=CN - 0.005), head('China: Snow in Summer', CN, 'paper', 88, until=IR - 0.005), head('Ireland: Just 3 Words', IR, 'paper', 88),
     source('Cassiodorus; Annals of Ulster', IT),
@@ -293,7 +293,7 @@ scene('S27', [
 a = A('S28')
 CC, NW, TR_ = a('The case went cold', -0.1), a('Then a new', -0.1), a('A tree!', -0.1)
 scene('S28', [
-    place('den', until=TR_ + 0.12), pin('letter', 'Letters', 1190, 330, 0, s=1.35, r=-2, until=TR_), X('stamp', 1190, 640, s='Cold Case', c='cobalt', r=-6, at=CC, until=TR_, sfx=[[CC, 'impact', 3]]), place('woods', at=TR_, sfx=[[TR_, 'reveal', 3]]),
+    place('den', until=min(1, TR_ + 1.7 / a.sec)), pin('letter', 'Letters', 1190, 330, 0, s=1.35, r=-2, until=TR_), X('stamp', 1190, 640, s='Cold Case', c='cobalt', r=-6, at=CC, until=TR_, sfx=[[CC, 'impact', 3]]), place('woods', at=TR_, sfx=[[TR_, 'reveal', 3]]),
     ch('ollie', 340, G, 330, [[0, 'neutral'], [CC, 'sad'], [NW, 'happy'], [TR_, 'amazed']], pose=[[0, 'point'], [CC, 'hug'], [NW, 'reach'], [TR_, 'armsUp']], at=a(0.05), **SLEUTH),
     head('Just a Spooky Story?', a('a dim Sun', -0.1), 'paper', 88, until=CC - 0.005), head('The Case Went Cold', CC, 'paper', 88, until=NW - 0.005), head('Then a New Witness...', NW, 'paper', 88, until=TR_ - 0.005), head('A Tree!', TR_, size=130),
 ], **OUT)
@@ -334,10 +334,10 @@ scene('S32', [
 a = A('S33')
 LU, ICE_ = a('Luckily', -0.1), a("And it's made", -0.1)
 scene('S33', [
-    place('den', until=LU + 0.12), pin('q', 'Who?', 1190, 330, 0, s=1.4, until=LU), place('ice', 'tent', 'snow', at=LU, sfx=[[LU, 'reveal', 3]]),
+    place('den', until=min(1, LU + 1.7 / a.sec)), pin('q', 'Who?', 1190, 330, 0, s=1.4, until=LU), place('ice', 'tent', 'snow', at=LU, sfx=[[LU, 'reveal', 3]]),
     ch('ollie', 340, G, 330, [[0, 'thinking']], pose=[[0, 'chin']], entrance='none', until=LU + 0.06, **SLEUTH),
-    ch('stella', 760, TOP, 190, [[0, 'excited'], [ICE_, 'proud']], pose=[[0, 'wave'], [ICE_, 'armsUp']], at=LU + 0.1, **ICE),
-    head('We Need a Time Machine', a('we need', -0.1), 'paper', 84, until=LU - 0.005), head('Earth Has One!', LU + 0.1, 'ink', 100, until=ICE_ - 0.005), head('Made of Ice', ICE_, 'ink', 110),
+    ch('stella', 760, TOP, 190, [[0, 'excited'], [ICE_, 'proud']], pose=[[0, 'wave'], [ICE_, 'armsUp']], at=LU + 0.9 / a.sec, **ICE),
+    head('We Need a Time Machine', a('we need', -0.1), 'paper', 84, until=LU - 0.005), head('Earth Has One!', LU + 1.2 / a.sec, 'ink', 100, until=ICE_ - 0.005), head('Made of Ice', ICE_, 'ink', 110),
 ], **OUT)
 a = A('S34')
 NS, SQ, DR = a('Every year', -0.1), a('and squeezes', -0.1), a('Drill down', -0.1)
@@ -391,8 +391,8 @@ scene('S40', [
 a = A('S41')
 BU, MK, LN = a('Around the year', -0.1), a('It left a mark', -0.1), a('So the two marks', -0.1)
 scene('S41', [
-    lab(until=BU + 0.1), cores(slide=0, fp=1, join=1, until=BU + 0.02, ident='cores'),
-    place('orbit', lib='x010_', at=BU, until=MK + 0.12), X('burst', 960, 540, k=ramp(a('a burst of', -0.2), a('whole Earth', 0.8)), at=a('a burst of', -0.2), until=MK + 0.05, nokey=True, sfx=[[a('a burst of', -0.2), 'zap', 4]]),
+    lab(until=min(1, BU + 1.7 / a.sec)), cores(slide=0, fp=1, join=1, until=BU + 0.02, ident='cores'),
+    place('orbit', lib='x010_', at=BU, until=min(1, MK + 1.7 / a.sec)), X('burst', 960, 540, k=ramp(a('a burst of', -0.2), a('whole Earth', 0.8)), at=a('a burst of', -0.2), until=MK + 0.05, nokey=True, sfx=[[a('a burst of', -0.2), 'zap', 4]]),
     lab(at=MK, ident='place-lab2'), cores(slide=0, fp=1, m=ramp(MK + 0.03, a('in the ice', 0.3)), join=ramp(LN, a('line up', 0.2)), at=MK + 0.03, sfx=[[a('in the trees'), 'tick', 4], [a('in the ice'), 'tick', 4]], ident='cores2'),
     head('How Did They Notice?', a('How did', -0.1), 'paper', 88, until=BU - 0.005), head('774: a Burst From Space!', BU, size=84, until=MK - 0.005), head('It Marked Trees and Ice', MK, 'paper', 84, until=LN - 0.005), head('These 2 Must Line Up!', LN, size=88),
 ], **OUT)
@@ -440,7 +440,7 @@ scene('S46', [
 a = A('S47')
 TH, MB, T3 = a('the glass came', -0.1), a("So maybe it wasn't", -0.1), a('Maybe it was three', -0.1)
 scene('S47', [
-    place('lab', '-', lib='x008_', until=MB + 0.1), X('lens', 960, 560, s=150, sort=ramp(TH, a('different kinds', 0.3)), ident='lens-big', at=0.02, until=MB, sfx=[[TH, 'move', 3]]),
+    place('lab', '-', lib='x008_', until=min(1, MB + 1.7 / a.sec)), X('lens', 960, 560, s=150, sort=ramp(TH, a('different kinds', 0.3)), ident='lens-big', at=0.02, until=MB, sfx=[[TH, 'move', 3]]),
     ch('stella', 380, G, 320, [[0, 'confused'], [TH, 'amazed']], pose=[[0, 'chin'], [TH, 'point']], at=a(0.05), until=MB, **ICE),
     place('village', '-', dim=0.8, at=MB),
     *[X('suspect', x, y, k='iceland', ph=i * 2, ident=f'v{i}', at=q, sfx=[[q, 'big', 3]]) for i, (x, y, q) in enumerate([(960, 900, MB + 0.05), (480, 900, T3 + 0.03), (1440, 900, T3 + 0.07)])],
@@ -603,7 +603,7 @@ scene('S66', [
 a = A('S67')
 SEE, KN, FD, RD = a("We'd see it", -0.1), a("We'd know", -0.1), a('And we can', -0.1), a('We just have', -0.1)
 scene('S67', [
-    place('watch', lib='x010_', until=FD + 0.12), place('harbour', '-', city=1, dim=0, at=FD, ident='place-port'),
+    place('watch', lib='x010_', until=min(1, FD + 1.7 / a.sec)), place('harbour', '-', city=1, dim=0, at=FD, ident='place-port'),
     X('cargo', [[FD, 1700], [1, 900]], 760, at=FD + 0.02, enter='fade', sfx=[[FD, 'move', 3]]), X('cargo', [[FD, 2300], [1, 1450]], 830, at=FD + 0.02, enter='fade', ident='cargo2'),
     ch('stella', 480, G, 330, [[0, 'happy'], [SEE, 'thinking'], [KN, 'proud'], [RD, 'excited']], pose=[[0, 'wave'], [SEE, 'point'], [KN, 'hips'], [RD, 'armsUp']], at=a(0.1)),
     head("We're Not in 536 Anymore", a("But we're", -0.1), 'paper', 84, until=SEE - 0.005), head("We'd See It Coming", SEE, 'paper', 92, until=FD - 0.005), head('And Share Our Food', FD, 'paper', 92, until=RD - 0.005), head('We Just Have to Be Ready!', RD, size=84),

@@ -1,5 +1,5 @@
 [
- {"scene": "S30", "p": 0.85, "title": "Who Dimmed the Sun?", "sub": "The 536 Mystery", "color": "lemon", "titleY": 860},
- {"scene": "S10", "p": 0.8, "title": "A Year Without Sunshine", "sub": "AD 536", "color": "flamingo", "titleY": 860},
- {"scene": "S48", "p": 0.9, "title": "The Suspect Keeps Changing", "color": "lemon", "titleY": 860}
+ {"scene": "S02", "p": 0.9, "title": "Who Dimmed the Sun?", "sub": "The 536 Mystery", "color": "lemon", "titleY": 860},
+ {"scene": "S12", "p": 0.6, "title": "No Shadows at Noon", "sub": "AD 536", "color": "flamingo", "titleY": 860},
+ {"scene": "S44", "p": 0.6, "title": "3 Suspects", "sub": "1 Dimmed Sun", "color": "lemon", "titleY": 860}
 ]
