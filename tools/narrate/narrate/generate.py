@@ -171,11 +171,33 @@ def build_paragraph_audio(raw: np.ndarray, sr: int, sentences: list[str],
     return out, timings
 
 
+def sentence_style(sentence: str, tts_cfg: dict, delivery: dict) -> dict:
+    """The [tts] settings for one sentence: exclamations and questions get their own
+    rate (percent) and pitch (Hz) on top of the base, so the read rises and falls."""
+    end = sentence.rstrip().rstrip("\"'\u201d\u2019)")[-1:]
+    kind = {"!": "exclaim", "?": "question"}.get(end)
+    if kind is None:
+        return dict(tts_cfg)
+    rate = int(tts_cfg["rate"].rstrip("%")) + int(delivery[f"{kind}_rate"])
+    pitch = int(tts_cfg["pitch"].removesuffix("Hz")) + int(delivery[f"{kind}_pitch"])
+    return {**tts_cfg, "rate": f"{rate:+d}%", "pitch": f"{pitch:+d}Hz"}
+
+
 async def synthesize_all(chapters: list[Chapter], backend: TTSBackend,
                          pronounce: Pronouncer, cfg: dict, cache_dir: Path,
                          log=print) -> list[Clip]:
     tts_cfg, pauses = cfg["tts"], cfg["pauses"]
     cache = ClipCache(cache_dir, backend)
+    delivery = cfg.get("delivery", {})
+    directed = bool(delivery.get("per_sentence"))
+    retries = int(tts_cfg.get("retries", 3))
+
+    async def sentence_clip(real: str, spoken: str) -> tuple[Path, list[WordMark]]:
+        if not directed:
+            return await cache.get(spoken, retries)
+        styled = type(backend)(sentence_style(real, tts_cfg, delivery))
+        return await ClipCache(cache_dir, styled).get(spoken, retries)
+
     sem = asyncio.Semaphore(max(1, int(tts_cfg.get("concurrency", 3))))
     paragraphs = [p for ch in chapters for p in ch.paragraphs]
     total = len(paragraphs)
@@ -185,11 +207,14 @@ async def synthesize_all(chapters: list[Chapter], backend: TTSBackend,
         nonlocal done
         spoken = [pronounce(s) for s in p.sentences]
         async with sem:
-            path, marks = await cache.get(" ".join(spoken), int(tts_cfg.get("retries", 3)))
-            if not marks and len(spoken) > 1:
-                # Backend gave no timings: one clip per sentence, joined here.
-                parts = [await cache.get(s, int(tts_cfg.get("retries", 3))) for s in spoken]
-        if not marks and len(spoken) > 1:
+            by_sentence = directed
+            if not directed:
+                path, marks = await cache.get(" ".join(spoken), retries)
+                by_sentence = not marks and len(spoken) > 1   # backend gave no timings
+            if by_sentence:
+                # One clip per sentence, joined here.
+                parts = [await sentence_clip(r, s) for r, s in zip(p.sentences, spoken)]
+        if by_sentence:
             audio_parts, timings, t = [], [], 0.0
             for i, (ppath, _) in enumerate(parts):
                 seg, _ = A.trim_silence(A.read_audio(ppath, WORK_SR), WORK_SR)

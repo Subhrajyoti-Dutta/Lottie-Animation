@@ -1,9 +1,23 @@
-# Video 002 overrides (everything else comes from tools/narrate/voice.toml).
-# Same pacing as video 001 (standing rule: every video feels the same).
+# Channel voice since 25 Dec 2026 (creator: "enthusiastic, high energetic", not calm and monotone).
+# This file is used INSTEAD of tools/narrate/voice.toml, so it has every value that matters.
 [tts]
-rate = "-15%"
+backend = "edge"
+voice = "en-US-AndrewNeural"   # the liveliest male voice of the seven tried (25 Dec 2026)
+rate = "+4%"
+pitch = "+6Hz"
+concurrency = 1        # one request at a time: Edge drops the connection when pushed
+retries = 6
+
+[delivery]
+# One clip per sentence, so the read rises and falls. Added on top of rate and pitch above.
+# Write "!" where the narrator should sound excited.
+per_sentence = true
+exclaim_rate = 4       # percent
+exclaim_pitch = 10     # Hz
+question_rate = 2
+question_pitch = 5
 
 [pauses]
-sentence = 0.75   # let each sentence land
-paragraph = 2.2   # each scene holds for a breath before the next
-chapter = 5.4     # the last picture holds and fades (1.2 s), then room for the chapter title card
+sentence = 0.45        # quick, but every sentence still lands
+paragraph = 1.7        # each scene holds for a breath before the next
+chapter = 5.4          # the last picture holds and fades (1.2 s), then room for the chapter title card

@@ -40,3 +40,13 @@ def test_long_natural_gap_is_left_alone():
     marks = [WordMark("A", 0, 1), WordMark("B", 1.6, 2.6)]
     out, _ = build_paragraph_audio(raw, sr, ["A.", "B."], ["A.", "B."], marks, 0.4)
     assert abs(len(out) / sr - 2.6) < 0.05
+
+
+def test_sentence_style_lifts_exclamations_and_questions():
+    from narrate.generate import sentence_style
+    tts = {"voice": "v", "rate": "+4%", "pitch": "+6Hz"}
+    d = {"exclaim_rate": 4, "exclaim_pitch": 10, "question_rate": 2, "question_pitch": 5}
+    assert sentence_style("It is a rock.", tts, d) == tts
+    assert sentence_style("Past us!", tts, d)["pitch"] == "+16Hz"
+    assert sentence_style("Past us!", tts, d)["rate"] == "+8%"
+    assert sentence_style("Would you?", tts, {**d, "question_rate": -10})["rate"] == "-6%"

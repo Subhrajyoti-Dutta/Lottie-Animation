@@ -1,31 +1,37 @@
 # Narration settings for `narrate`.
-# Every key is optional: anything left out falls back to the default shown here.
+# Every key is optional: anything left out falls back to DEFAULTS in narrate/config.py.
+# A voice.toml next to the script replaces this file completely.
 # `narrate` looks for voice.toml next to the script first, then in the current
 # folder, then here (tools/narrate/voice.toml). Use --config to pick a file.
 
+# "edge" is the free Microsoft Edge endpoint (no commercial licence). Add other backends in narrate/tts/.
 [tts]
-# Which text-to-speech backend to use. "edge" is the free Microsoft Edge
-# endpoint (no commercial licence). Add other backends in narrate/tts/.
 backend = "edge"
-voice = "en-US-BrianNeural"
-rate = "-12%"          # slower, calmer
-pitch = "+0Hz"         # default pitch
+voice = "en-US-AndrewNeural"   # the liveliest male voice of the seven tried (25 Dec 2026)
+rate = "+4%"
+pitch = "+6Hz"
 volume = "+0%"
 # The best format the free Edge endpoint accepts. 48 kHz, 160 kbps and PCM
 # formats are refused. edge-tts hardcodes 48 kbps; narrate patches it.
 output_format = "audio-24khz-96kbitrate-mono-mp3"
-# Parallel requests to the TTS service. Keep this low to be polite.
-concurrency = 3
-retries = 3
+concurrency = 1        # one request at a time: Edge drops the connection when pushed
+retries = 6
+
+[delivery]
+# One clip per sentence, so the read rises and falls. Added on top of rate and pitch above.
+# Write "!" where the narrator should sound excited.
+per_sentence = true
+exclaim_rate = 4       # percent
+exclaim_pitch = 10     # Hz
+question_rate = 2
+question_pitch = 5
 
 [pauses]
-# Silence in seconds. Edge adds almost nothing between paragraphs, so narrate
-# inserts real silence itself.
-sentence = 0.4         # minimum gap after a sentence (inside a paragraph)
-paragraph = 1.0        # gap after a paragraph (0.8 to 1.2 works well)
-chapter = 2.0          # gap before a new chapter (a markdown heading)
-lead_in = 0.5          # silence at the very start
-tail = 1.5             # silence at the very end
+sentence = 0.45        # quick, but every sentence still lands
+paragraph = 1.7        # each scene holds for a breath before the next
+chapter = 5.4          # the last picture holds and fades (1.2 s), then room for the chapter title card
+lead_in = 0.5
+tail = 1.5
 
 [script]
 # Read headings aloud? Usually not: they are for you, not the viewer.

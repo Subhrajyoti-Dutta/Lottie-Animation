@@ -20,6 +20,11 @@ DEFAULTS: dict = {
         "concurrency": 3,
         "retries": 3,
     },
+    "delivery": {
+        "per_sentence": False,
+        "exclaim_rate": 0, "exclaim_pitch": 0,
+        "question_rate": 0, "question_pitch": 0,
+    },
     "pauses": {
         "sentence": 0.4,
         "paragraph": 1.0,
