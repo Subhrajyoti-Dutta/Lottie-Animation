@@ -2,6 +2,7 @@
 // no faces on props, no blur. Each prop acts out one idea; keyframed values (k, f, ...) let the
 // scene data land the action on the narrator's words.
 import React from 'react';
+import './places';
 import { registerElement } from '../../shared/engine/registry';
 import { kf, step } from '../../shared/engine/kf';
 import { C, col } from '../../shared/brand/palette';

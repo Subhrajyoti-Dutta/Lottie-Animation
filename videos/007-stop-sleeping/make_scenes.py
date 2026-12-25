@@ -11,7 +11,7 @@ from scenekit import *
 import scenekit as sk
 from channel import end_screen, finish_checked
 from captions import fit_captions
-from places import finish_places
+from places import finish_places, end_sky
 init(__file__)
 
 
@@ -56,7 +56,7 @@ def X(name, x, y, **k): return dict(t='x007_' + name, x=x, y=y, enter=k.pop('ent
 def place(name, *items, **k):
     """A full-frame place; items: the furniture to draw (none given = the place's usual furniture, '-' = none)."""
     if items: k['items'] = [i for i in items if i != '-']
-    return X(name, 960, 540, ident='place-' + name, enter='iris', **k)
+    return X(name, 960, 540, ident=k.pop('ident', 'place-' + name), enter='iris', **k)
 def small(s, x, y, at=0, size=42, color='paper', **k): return tx(s, x, y, size, color, at=at, **k)
 def head(s, at=0, color='lemon', size=64, y=120, **k):
     """Heading, kept clear of the chapter label on the left and the Awake Clock on the right."""
@@ -148,11 +148,11 @@ scene('S09', [
     awake(9),
     ollie(400, [[0, 'happy'], [a('gives you energy'), 'excited'], [a("It doesn't"), 'shocked'], [a("can't feel"), 'happy']], h=300, wear=[dict(t='x007_food', kind='mug', at='body', dx=95, dy=-5, scale=0.55)]),
     head('Coffee Gives You Energy?', a('coffee', -0.2), 'paper', until=CF), dict(badge(960, 210, at=a("It doesn't"), s='myth'), until=CF),
-    food('mug', 1060, 520, 260, at=a('coffee', -0.2), until=CF), icon('cross', 1060, 520, 230, at=a("It doesn't"), until=CF, sfx=[[a("It doesn't"), 'impact', 2]]),
+    food('mug', 1060, 520, 260, at=0.03, until=CF), icon('cross', 1060, 520, 230, at=a("It doesn't"), until=CF, sfx=[[a("It doesn't"), 'impact', 2]]),
     head('It Just Blocks the Sand', a('just blocks', -0.1), until=a('So the sand', -0.1)), head("Still Piling Up. You Can't Feel It!", a('still piling', -0.2), 'flamingo', size=56),
     X('sockets', 1060, 640, s=1, cap=ramp(a('just blocks', -0.2), a('would land')), plug=ramp(a('would land', -0.2), a("can't feel")), scale=1.35, at=CF + 0.01),
     small('Caffeine', 1060, 830, a('just blocks'), 44, 'tangerine', until=a('still piling', -0.1)), small('Sand', 1060, 390, a('still piling', 0.3), 44, 'lemon'),
-], **OUT)
+], morph=True, **OUT)
 a = A('S10')
 scene('S10', [
     place('street', mx=1300, day=[[0, 0.9], [a('once a day'), 0.9], [a("doesn't care", 0.4), 0], [a('When morning'), 0], [a('a little', 0.2), 0.95]]),
@@ -257,15 +257,16 @@ scene('S21', [
     ch('tess', 1480, 905, 230, [[0, 'happy'], [a('even seeing'), 'shocked']], at=a('someone step', -0.2)),
     X('cone', 760, 790, L=560, fill=ramp(a('even seeing'), a.end), at=a('even seeing', -0.3)),
     ollie(560, [[0, 'tired'], [a('takes longer'), 'shocked']], y=852, h=250, lid=0.5, at=DR + 0.02, entrance='none'),
-    X('car', 560, 860, s=1.7, roll=ramp(DR, 1, 0, 2600), color='tangerine', at=DR + 0.02),
+    X('car', 560, 860, s=1.7, roll=ramp(DR, 1, 0, 2600), color='tangerine', ident='car', at=DR + 0.02),
 ], **OUT)
 a = A('S22')
 MS = a('your brain is', -0.2)
+CX22 = [[0, 560], [min(0.4, a(1.6)), 960], [1, 960]]
 scene('S22', [
     place('motorway', dist=ramp(0, 1, 2600, 8600)),
     head('A Microsleep', a('a microsleep', -0.2), size=80, until=MS), head('Brain: Gone', MS, 'flamingo', 88, until=a('Sometimes', -0.1)), head('Eyes Wide Open!', a('wide open', -0.5), size=80, until=a("don't even", -0.1)), head("You Don't Even Notice", a("don't even"), 'paper', 72),
-    ollie(960, [[0, 'tired'], [MS, 'neutral'], [a('Sometimes'), 'amazed']], y=852, h=250, lid=[[0, 0.4], [MS, 0.9], [a('Sometimes'), 0.9], [a('wide open'), 0]], entrance='none'),
-    X('car', 960, [[0, 860], [MS, 860], [a('wide open'), 885], [1, 870]], s=1.7, roll=ramp(0, 1, 2600, 8600), color='tangerine'),
+    ollie(CX22, [[0, 'tired'], [MS, 'neutral'], [a('Sometimes'), 'amazed']], y=852, h=250, lid=[[0, 0.4], [MS, 0.9], [a('Sometimes'), 0.9], [a('wide open'), 0]], entrance='none'),
+    X('car', CX22, [[0, 860], [MS, 860], [a('wide open'), 885], [1, 870]], s=1.7, roll=ramp(0, 1, 2600, 8600), color='tangerine', ident='car'),
     X('zzz', 1080, 500, on=[[MS, 0], [MS + 0.03, 1], [a("don't even"), 1], [a("don't even", 0.6), 0]], at=MS),
 ], **OUT)
 a = A('S23')
@@ -275,7 +276,7 @@ scene('S23', [
     head('A Few Seconds? Harmless!', a('sounds harmless', -0.6), 'paper', until=a('Until', -0.1)), head('3 Seconds = Almost a Football Pitch', D3, size=60, until=a('With nobody', -0.1)), head('With Nobody Driving!', a('With nobody'), 'flamingo', 80), badge(1560, 210, at=a('football', 0.3)),
     X('pitch', 940, 440, w=1080, h=260, k=ramp(D3, a('football pitch', 0.7)), at=a('At that speed', -0.2), sfx=[[D3, 'fast', 3]]),
     ollie([[0, 960], [D3, 520], [a('football pitch', 0.6), 1400], [1, 1440]], [[0, 'happy'], [a('Until'), 'asleep']], y=852, h=250, entrance='none'),
-    X('car', [[0, 960], [D3, 520], [a('football pitch', 0.6), 1400], [1, 1440]], 860, s=1.7, roll=[[0, 8600], [D3, 9660], [a('football pitch', 0.6), 14240], [1, 15580]], color='tangerine'),
+    X('car', [[0, 960], [D3, 520], [a('football pitch', 0.6), 1400], [1, 1440]], 860, s=1.7, roll=[[0, 8600], [D3, 9660], [a('football pitch', 0.6), 14240], [1, 15580]], color='tangerine', ident='car'),
 ], **OUT)
 a = A('S24')
 ES = a('Their estimate', -0.2)
@@ -601,17 +602,17 @@ scene('S61', [
 a = A('S62')
 scene('S62', [
     place('lab', '-'),
-    X('lapses', 900, 500, w=880, h=400, k=ramp(a('after two weeks'), a('six hours', 0.6)), hi='6h', level=ramp(a('stayed up', -0.4), a('night or two')), at=a(-0.2), sfx=[[a('night or two'), 'reveal', 2]]),
+    X('lapses', 900, 500, w=880, h=400, k=ramp(a('after two weeks'), a('six hours', 0.6)), hi='6h', level=ramp(a('stayed up', -0.4), a('night or two')), at=0.03, sfx=[[a('night or two'), 'reveal', 2]]),
     head('6 Hours a Night, for 2 Weeks...', a('two weeks', -0.2), size=60, until=a('as people who', -0.1)), head('...as Bad as 1 or 2 Nights Awake!', a('as people who'), 'flamingo', size=60),
     ch('bo', 1640, G, 290, [[0, 'neutral'], [a('as badly'), 'worried'], [a('night or two'), 'shocked']], lid=0.25),
-], **OUT)
+], morph=True, **OUT)
 a = A('S63')
 scene('S63', [
     place('lab', '-'),
-    X('trap', 900, 500, w=980, h=400, kFelt=ramp(a('They felt'), a('got used to it', 0.4)), kScore=ramp(a('But their scores'), a.end), gap=ramp(a('and worse', 0, 0), a.end), at=a('They thought', -0.6), sfx=[[a('But their scores'), 'glide_down', 3]]),
+    X('trap', 900, 500, w=980, h=400, kFelt=ramp(a('They felt'), a('got used to it', 0.4)), kScore=ramp(a('But their scores'), a.end), gap=ramp(a('and worse', 0, 0), a.end), at=0.03, sfx=[[a('But their scores'), 'glide_down', 3]]),
     head('"We\'re Fine!"', a('were fine', -0.3), 'aqua', 84, until=a('But their scores', -0.1)), head('Worse, and Worse, and Worse', a('getting worse', -0.1), 'flamingo'),
     ch('bo', 1660, G, 290, [[0, 'worried'], [a('were fine'), 'proud'], [a('They felt'), 'happy'], [a('getting worse'), 'happy']], lid=0.25),
-], **OUT)
+], morph=True, **OUT)
 a = A('S64')
 scene('S64', [
     place('head', off=ramp(a('But your brain'), a.end, 0, 0.6)),
@@ -638,7 +639,7 @@ scene('S66', [
 ], **OUT)
 a = A('S67')
 scene('S67', [
-    place('street', day=[[0, 0.85], [1, 0.95]]),
+    place('street', ident='place-street2', day=[[0, 0.85], [1, 0.95]]),
     head('How Much Do You Need?', a('how much', -0.1), until=a('Health experts', -0.1)), head('At Least 7 Hours', a('at least seven', -0.2), 'aqua', 92, until=a('And in the', -0.1)), head("3 in 10 Don't Get It", a('three in ten', -0.2), 'flamingo', 84),
     dict(t='clock', x=960, y=460, r=170, speed=0.8, color='aqua', at=a('how much'), until=a('And in the', 0.1)),
     X('crowd', 960, 1000, n=10, gap=96, s=1.7, dim=ramp(a('three in ten'), a.end, 0, 3), at=a('And in the', -0.2)), ollie(960, [[0, 'thinking'], [a('at least seven'), 'happy']], until=a('And in the', -0.1)),
@@ -667,18 +668,18 @@ scene('S70', [
     place('flat', 'window', 'bed', 'lamp', bx=1180, day=[[0, 0.4], [a('So, Ollie'), 0]], lamp=[[0, 1], [BD, 1], [1, 0.4]]),
     X('hourglass', 1500, 430, s=280, sand=0.95, flip=ramp(a('does its repairs', -0.5), a('does its repairs', 0.9)), flow=[[0, 1], [a('does its repairs', -0.5), 0], [a('does its repairs', 1.0), 0], [a('So, Ollie'), 1]], at=a("isn't wasted", 0.2), until=a('So, Ollie', 0.6), sfx=[[a('does its repairs'), 'stretch', 3]]),
     head("Sleep Isn't Wasted Time", a("isn't wasted", -0.2), until=a("It's when", -0.1)), head("It's Repair Time!", a('does its repairs', -0.4), 'aqua', 80, until=a('So, Ollie', -0.1)), head('Bed, Ollie!', a('You can go', -0.2), size=88),
-    ollie(700, [[0, 'tired'], [a('So, Ollie'), 'happy'], [a('You can go'), 'love']], h=300, lid=0.4, until=BD), sleeper('ollie', 1225, 690, 300, at=BD + 0.03, ident='sleeping'), X('blanket', 1255, 706, w=215, scale=1.35, k=ramp(BD + 0.04, BD + 0.14), at=BD + 0.04),
+    ollie(700, [[0, 'tired'], [a('So, Ollie'), 'happy'], [a('You can go'), 'love']], h=300, lid=0.4, until=BD), sleeper('ollie', 1225, 690, 300, at=BD + 0.03, ident='sleeping'), X('blanket', 1255, 706, ident='blanket', w=215, scale=1.35, k=ramp(BD + 0.04, BD + 0.14), at=BD + 0.04),
 ], **OUT)
 a = A('S71')
 scene('S71', [
     place('flat', 'window', 'bed', 'lamp', bx=1180, day=0, lamp=[[0, 0.4], [a('Go to sleep'), 0.4], [a('Go to sleep', 0.8), 0]]),
-    sleeper('ollie', 1225, 690, 300, ident='sleeping'), X('blanket', 1255, 706, w=215, scale=1.35, k=1), X('zzz', 1090, 480),
+    sleeper('ollie', 1225, 690, 300, ident='sleeping'), X('blanket', 1255, 706, ident='blanket', w=215, scale=1.35, k=1), X('zzz', 1090, 480),
     X('phone', 785, 560, s=300, dim=ramp(a('Go to sleep', 0.2), a('Go to sleep', 1.0)), at=a("watching this", -0.3)),
     head('Watching at 2 in the Morning?', a('at two in', -0.4), 'paper', until=a('Go to sleep', -0.1)), head('Go to Sleep!', a('Go to sleep'), size=92),
 ], **OUT)
 end_screen('S72', who=('stella', 'reggie'))
 sk.S[-1]['els'][-1]['entrance'] = 'peek'
-sk.S[-1]['els'].insert(0, dict(t='x000_sky', x=960, y=540, tint='violet', gr=1, ident='sky', enter='fade', nokey=True)); sk.S[-1]['floor'] = False
+end_sky()
 
 finish_places()
 fit_captions()

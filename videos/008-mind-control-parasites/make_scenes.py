@@ -10,7 +10,7 @@ from scenekit import *
 import scenekit as sk
 from channel import end_screen, finish_checked
 from captions import fit_captions, merge_captions
-from places import finish_places
+from places import finish_places, end_sky
 init(__file__)
 
 
@@ -721,7 +721,7 @@ scene('S68', [
 ], **OUT)
 end_screen('S69', who=('stella', 'kiki'))
 sk.S[-1]['els'][-1]['entrance'] = 'peek'
-sk.S[-1]['els'].insert(0, dict(t='x000_sky', x=960, y=540, tint='violet', gr=1, ident='sky', enter='fade', nokey=True)); sk.S[-1]['floor'] = False
+end_sky()
 
 finish_places()
 merge_captions([

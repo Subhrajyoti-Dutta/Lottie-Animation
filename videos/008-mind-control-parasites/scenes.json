@@ -16330,14 +16330,32 @@
   "bg": "space",
   "els": [
    {
+    "t": "x008_meadow",
+    "x": 960,
+    "y": 540,
+    "enter": "iris",
+    "ident": "place-meadow",
+    "sx": 1690,
+    "day": 0.62,
+    "items": [],
+    "until": 0.0852,
+    "backdrop": true
+   },
+   {
     "t": "x000_sky",
     "x": 960,
     "y": 540,
     "tint": "violet",
     "gr": 1,
-    "ident": "sky",
-    "enter": "fade",
+    "ident": "place-sky",
+    "iris": 1,
+    "enter": "iris",
     "nokey": true,
+    "from": [
+     860,
+     780
+    ],
+    "at": 0.0045,
     "backdrop": true
    },
    {
@@ -16347,7 +16365,7 @@
     "y": 190,
     "size": 66,
     "color": "lemon",
-    "at": 0,
+    "at": 0.0628,
     "until": 0.3179
    },
    {
@@ -16462,7 +16480,7 @@
      ],
      [
       0.226,
-      "think"
+      "bounce"
      ],
      [
       0.3067,
@@ -16494,7 +16512,7 @@
      ],
      [
       0.6617,
-      "bounce"
+      "nod"
      ],
      [
       0.7424,
@@ -16558,7 +16576,7 @@
      ],
      [
       0.0543,
-      "bounce"
+      "nod"
      ],
      [
       0.135,
@@ -16582,7 +16600,7 @@
      ],
      [
       0.6617,
-      "nod"
+      "bounce"
      ],
      [
       0.7424,

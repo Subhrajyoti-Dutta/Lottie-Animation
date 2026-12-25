@@ -4,7 +4,7 @@ import React from 'react';
 import { registerElement } from './registry';
 import { kf } from './kf';
 import { C } from '../brand/palette';
-import { S, c01, rnd, mix } from './props';
+import { S, c01, rnd, mix, ez } from './props';
 
 const K = (v: any, p: number, d = 0) => (v === undefined ? d : kf(v, p, d));
 const wave = (y0: number, y1: number, step: number, f: (x: number) => number) => { let d = `M-1100,${y1}`; for (let x = -1100; x <= 1100; x += step) d += ` L${x},${f(x).toFixed(1)}`; return `${d} L1100,${y1}Z`; };
@@ -16,12 +16,13 @@ const TINT: Record<string, string[]> = {
 };
 /** x000_sky: deep space with the Milky Way, glowing gas and twinkling stars. tint: a TINT name.
  *  gr 0..1 raises a pale moon landscape the cast stands on (top at y 900). */
-registerElement('x000_sky', (el, p, t) => {
+/** ident 'place-sky' + iris: the sky opens like a circle out of `from` (screen coordinates), as the drawn places do. */
+registerElement('x000_sky', (el, p, t, lt) => {
   const c = TINT[el.tint ?? 'blue'], id = 'sky' + (el.tint ?? 'blue'), gr = c01(K(el.gr, p, 0)), up = (1 - gr) * 330;
   const far = '#343C80', mid = '#414B96', near = '#525DAE', rim = '#98A3EA';
   const top = (x: number) => 362 + 7 * Math.sin(x * 0.0043 + 0.6) + 3 * Math.sin(x * 0.013 + 2);
   const hills = (x: number) => 318 - (46 * Math.pow(Math.abs(Math.sin(x * 0.0031 + 0.8)), 1.6) + 20 * Math.abs(Math.sin(x * 0.0083 + 2)));
-  return S(
+  const all = (
     <g>
       <defs>
         <linearGradient id={id} x1={0} y1={0} x2={0.25} y2={1}><stop offset={0} stopColor={c[0]} /><stop offset={0.6} stopColor={c[1]} /><stop offset={1} stopColor={c[2]} /></linearGradient>
@@ -49,6 +50,9 @@ registerElement('x000_sky', (el, p, t) => {
           {[[-960, 384, 40], [-340, 380, 26], [420, 379, 24], [968, 382, 44]].map(([x, y, w], i) => <g key={i} transform={`translate(${x},${y})`}><path d={`M${-w},6 L${-w * 0.8},${-w * 0.5} L${-w * 0.1},${-w * 0.85} L${w * 0.7},${-w * 0.5} L${w},6Z`} fill={mid} /><path d={`M${-w * 0.1},${-w * 0.85} L${w * 0.7},${-w * 0.5} L${w},6 L${w * 0.15},6Z`} fill={rim} opacity={0.75} /></g>)}
         </g>
       )}
-    </g>,
+    </g>
   );
+  if (!el.iris || lt >= 0.95) return S(all);
+  const [fx, fy] = el.from ?? [960, 520], r = 1500 * ez(c01(lt / 0.95)) ** 1.25;
+  return S(<g><defs><clipPath id="skyiris"><circle cx={fx - 960} cy={fy - 540} r={Math.max(0.1, r)} /></clipPath></defs><g clipPath="url(#skyiris)">{all}</g><circle cx={fx - 960} cy={fy - 540} r={r} fill="none" stroke={C.lemon} strokeWidth={14 * (1 - lt / 0.95)} /></g>);
 });

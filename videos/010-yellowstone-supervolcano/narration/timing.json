@@ -1,1 +1,2263 @@
-{"duration": 10, "paragraphs": [{"scene": "S01", "start": 0.5, "end": 9, "chapter": 0, "text": "", "sentences": []}], "chapters": [{"title": "1. Hook", "start": 0, "end": 10}]}
+{
+ "version": 1,
+ "mode": "estimate",
+ "time_unit": "seconds",
+ "duration": 932.037,
+ "chapters": [
+  {
+   "index": 0,
+   "title": "1. The Thing Under Her Feet",
+   "start": 0.5,
+   "end": 57.925
+  },
+  {
+   "index": 1,
+   "title": "2. The Volcano You Can't See",
+   "start": 63.325,
+   "end": 143.475
+  },
+  {
+   "index": 2,
+   "title": "3. Three Giant Eruptions",
+   "start": 148.875,
+   "end": 216.738
+  },
+  {
+   "index": 3,
+   "title": "4. What Is Really Down There",
+   "start": 222.138,
+   "end": 306.763
+  },
+  {
+   "index": 4,
+   "title": "5. Three Myths",
+   "start": 312.163,
+   "end": 412.725
+  },
+  {
+   "index": 5,
+   "title": "6. What If It Woke Up?",
+   "start": 418.125,
+   "end": 483.15
+  },
+  {
+   "index": 6,
+   "title": "7. The Ash",
+   "start": 488.55,
+   "end": 586.025
+  },
+  {
+   "index": 7,
+   "title": "8. The Cold Years",
+   "start": 591.425,
+   "end": 680.962
+  },
+  {
+   "index": 8,
+   "title": "9. Is It the End of Us?",
+   "start": 686.362,
+   "end": 746.337
+  },
+  {
+   "index": 9,
+   "title": "10. What Is Really Coming",
+   "start": 751.737,
+   "end": 834.362
+  },
+  {
+   "index": 10,
+   "title": "11. Can We Switch It Off?",
+   "start": 839.762,
+   "end": 876.662
+  },
+  {
+   "index": 11,
+   "title": "12. Asleep, and Breathing",
+   "start": 882.062,
+   "end": 930.537
+  }
+ ],
+ "paragraphs": [
+  {
+   "index": 0,
+   "chapter": 0,
+   "scene": "S01",
+   "heading": false,
+   "text": "Kiki is on holiday! She's in Yellowstone, the famous park in America, taking a photo of a beautiful blue pool. And the pool is steaming.",
+   "start": 0.5,
+   "end": 10.725,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Kiki is on holiday!",
+     "start": 0.5,
+     "end": 1.938
+    },
+    {
+     "index": 1,
+     "text": "She's in Yellowstone, the famous park in America, taking a photo of a beautiful blue pool.",
+     "start": 2.487,
+     "end": 8.363
+    },
+    {
+     "index": 2,
+     "text": "And the pool is steaming.",
+     "start": 8.913,
+     "end": 10.725
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "chapter": 0,
+   "scene": "S02",
+   "heading": false,
+   "text": "But look what's under her feet. A few kilometres down, there's a giant sponge of hot rock. Some of it is melted. And it breathes!",
+   "start": 12.725,
+   "end": 23.25,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But look what's under her feet.",
+     "start": 12.725,
+     "end": 14.913
+    },
+    {
+     "index": 1,
+     "text": "A few kilometres down, there's a giant sponge of hot rock.",
+     "start": 15.463,
+     "end": 19.338
+    },
+    {
+     "index": 2,
+     "text": "Some of it is melted.",
+     "start": 19.888,
+     "end": 21.45
+    },
+    {
+     "index": 3,
+     "text": "And it breathes!",
+     "start": 22.0,
+     "end": 23.25
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "chapter": 0,
+   "scene": "S03",
+   "heading": false,
+   "text": "The last time this thing really woke up, it threw out enough rock and ash to bury a whole American state. As deep as a twenty storey building!",
+   "start": 25.25,
+   "end": 35.112,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "The last time this thing really woke up, it threw out enough rock and ash to bury a whole American state.",
+     "start": 25.25,
+     "end": 32.062
+    },
+    {
+     "index": 1,
+     "text": "As deep as a twenty storey building!",
+     "start": 32.612,
+     "end": 35.112
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "chapter": 0,
+   "scene": "S04",
+   "heading": false,
+   "text": "And every year or two, the internet says it's about to happen again. The animals are running away! The ground is swelling! It's overdue!",
+   "start": 37.112,
+   "end": 48.075,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And every year or two, the internet says it's about to happen again.",
+     "start": 37.112,
+     "end": 41.612
+    },
+    {
+     "index": 1,
+     "text": "The animals are running away!",
+     "start": 42.162,
+     "end": 44.225
+    },
+    {
+     "index": 2,
+     "text": "The ground is swelling!",
+     "start": 44.775,
+     "end": 46.462
+    },
+    {
+     "index": 3,
+     "text": "It's overdue!",
+     "start": 47.012,
+     "end": 48.075
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "chapter": 0,
+   "scene": "S05",
+   "heading": false,
+   "text": "So, is Yellowstone really about to blow? And if it did, would it be the end of us? Let's find out!",
+   "start": 50.075,
+   "end": 57.925,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So, is Yellowstone really about to blow?",
+     "start": 50.075,
+     "end": 52.825
+    },
+    {
+     "index": 1,
+     "text": "And if it did, would it be the end of us?",
+     "start": 53.375,
+     "end": 56.187
+    },
+    {
+     "index": 2,
+     "text": "Let's find out!",
+     "start": 56.737,
+     "end": 57.925
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "chapter": 1,
+   "scene": "S06",
+   "heading": false,
+   "text": "Here's the first surprise. You can't climb this volcano! There's no mountain, and no smoking top.",
+   "start": 63.325,
+   "end": 71.112,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Here's the first surprise.",
+     "start": 63.325,
+     "end": 65.2
+    },
+    {
+     "index": 1,
+     "text": "You can't climb this volcano!",
+     "start": 65.75,
+     "end": 67.812
+    },
+    {
+     "index": 2,
+     "text": "There's no mountain, and no smoking top.",
+     "start": 68.362,
+     "end": 71.112
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "chapter": 1,
+   "scene": "S07",
+   "heading": false,
+   "text": "Instead, there's a hole. A huge, old bowl in the ground, so wide that a car needs about an hour to drive across it. Millions of people visit every year, and most of them never notice!",
+   "start": 73.112,
+   "end": 86.275,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Instead, there's a hole.",
+     "start": 73.112,
+     "end": 74.862
+    },
+    {
+     "index": 1,
+     "text": "A huge, old bowl in the ground, so wide that a car needs about an hour to drive across it.",
+     "start": 75.412,
+     "end": 81.287
+    },
+    {
+     "index": 2,
+     "text": "Millions of people visit every year, and most of them never notice!",
+     "start": 81.837,
+     "end": 86.275
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "chapter": 1,
+   "scene": "S08",
+   "heading": false,
+   "text": "How do you get a hole that big? A volcano empties itself so fast that the ground above it falls in. It's less like a mountain, and more like a cake that sinks in the middle!",
+   "start": 88.275,
+   "end": 100.812,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "How do you get a hole that big?",
+     "start": 88.275,
+     "end": 90.462
+    },
+    {
+     "index": 1,
+     "text": "A volcano empties itself so fast that the ground above it falls in.",
+     "start": 91.012,
+     "end": 95.45
+    },
+    {
+     "index": 2,
+     "text": "It's less like a mountain, and more like a cake that sinks in the middle!",
+     "start": 96.0,
+     "end": 100.812
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "chapter": 1,
+   "scene": "S09",
+   "heading": false,
+   "text": "But why is there a volcano here at all? Because deep below, there's a hot spot. A patch of extra hot rock, rising from inside the Earth. And it hardly moves.",
+   "start": 102.812,
+   "end": 115.087,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But why is there a volcano here at all?",
+     "start": 102.812,
+     "end": 105.5
+    },
+    {
+     "index": 1,
+     "text": "Because deep below, there's a hot spot.",
+     "start": 106.05,
+     "end": 108.737
+    },
+    {
+     "index": 2,
+     "text": "A patch of extra hot rock, rising from inside the Earth.",
+     "start": 109.287,
+     "end": 113.037
+    },
+    {
+     "index": 3,
+     "text": "And it hardly moves.",
+     "start": 113.587,
+     "end": 115.087
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "chapter": 1,
+   "scene": "S10",
+   "heading": false,
+   "text": "But the ground above it does! America slides along, about as fast as your fingernails grow. So the hot spot burns a trail, like a candle under a sheet of paper that someone keeps pulling.",
+   "start": 117.087,
+   "end": 130.5,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But the ground above it does!",
+     "start": 117.087,
+     "end": 119.15
+    },
+    {
+     "index": 1,
+     "text": "America slides along, about as fast as your fingernails grow.",
+     "start": 119.7,
+     "end": 123.762
+    },
+    {
+     "index": 2,
+     "text": "So the hot spot burns a trail, like a candle under a sheet of paper that someone keeps pulling.",
+     "start": 124.312,
+     "end": 130.5
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "chapter": 1,
+   "scene": "S11",
+   "heading": false,
+   "text": "And you can still see the burn marks! A long line of old volcanoes, all the way across Idaho. Yellowstone is just where the candle is burning today.",
+   "start": 132.5,
+   "end": 143.475,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And you can still see the burn marks!",
+     "start": 132.5,
+     "end": 135.062
+    },
+    {
+     "index": 1,
+     "text": "A long line of old volcanoes, all the way across Idaho.",
+     "start": 135.612,
+     "end": 139.3
+    },
+    {
+     "index": 2,
+     "text": "Yellowstone is just where the candle is burning today.",
+     "start": 139.85,
+     "end": 143.475
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "chapter": 2,
+   "scene": "S12",
+   "heading": false,
+   "text": "In the last two million years, Yellowstone has had three giant eruptions. And the first one was a monster!",
+   "start": 148.875,
+   "end": 156.487,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "In the last two million years, Yellowstone has had three giant eruptions.",
+     "start": 148.875,
+     "end": 153.687
+    },
+    {
+     "index": 1,
+     "text": "And the first one was a monster!",
+     "start": 154.237,
+     "end": 156.487
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "chapter": 2,
+   "scene": "S13",
+   "heading": false,
+   "text": "How big? Well, meet Mount Saint Helens. In 1980, it blew the side off a whole mountain! It was a terrible day, and fifty-seven people died.",
+   "start": 158.487,
+   "end": 169.638,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "How big?",
+     "start": 158.487,
+     "end": 159.237
+    },
+    {
+     "index": 1,
+     "text": "Well, meet Mount Saint Helens.",
+     "start": 159.787,
+     "end": 161.912
+    },
+    {
+     "index": 2,
+     "text": "In 1980, it blew the side off a whole mountain!",
+     "start": 162.463,
+     "end": 165.65
+    },
+    {
+     "index": 3,
+     "text": "It was a terrible day, and fifty-seven people died.",
+     "start": 166.2,
+     "end": 169.638
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "chapter": 2,
+   "scene": "S14",
+   "heading": false,
+   "text": "Now, let that blast be one small box. Yellowstone's first eruption was about two thousand of those boxes!",
+   "start": 171.638,
+   "end": 179.188,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Now, let that blast be one small box.",
+     "start": 171.638,
+     "end": 174.2
+    },
+    {
+     "index": 1,
+     "text": "Yellowstone's first eruption was about two thousand of those boxes!",
+     "start": 174.75,
+     "end": 179.188
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "chapter": 2,
+   "scene": "S15",
+   "heading": false,
+   "text": "The second one was smaller. And the third one, about 630,000 years ago, made the bowl that people drive through today.",
+   "start": 181.188,
+   "end": 189.55,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "The second one was smaller.",
+     "start": 181.188,
+     "end": 183.125
+    },
+    {
+     "index": 1,
+     "text": "And the third one, about 630,000 years ago, made the bowl that people drive through today.",
+     "start": 183.675,
+     "end": 189.55
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "chapter": 2,
+   "scene": "S16",
+   "heading": false,
+   "text": "Scientists have a name for the very biggest ones. Super eruptions! Yellowstone has had two.",
+   "start": 191.55,
+   "end": 198.963,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Scientists have a name for the very biggest ones.",
+     "start": 191.55,
+     "end": 194.863
+    },
+    {
+     "index": 1,
+     "text": "Super eruptions!",
+     "start": 195.413,
+     "end": 196.663
+    },
+    {
+     "index": 2,
+     "text": "Yellowstone has had two.",
+     "start": 197.213,
+     "end": 198.963
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "chapter": 2,
+   "scene": "S17",
+   "heading": false,
+   "text": "But it isn't even the champion. About 74,000 years ago, a volcano called Toba, in Indonesia, was about five times bigger than Yellowstone's last one! So remember Toba. It comes back later, and it brings good news.",
+   "start": 200.963,
+   "end": 216.738,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But it isn't even the champion.",
+     "start": 200.963,
+     "end": 203.15
+    },
+    {
+     "index": 1,
+     "text": "About 74,000 years ago, a volcano called Toba, in Indonesia, was about five times bigger than Yellowstone's last one!",
+     "start": 203.7,
+     "end": 211.263
+    },
+    {
+     "index": 2,
+     "text": "So remember Toba.",
+     "start": 211.813,
+     "end": 213.125
+    },
+    {
+     "index": 3,
+     "text": "It comes back later, and it brings good news.",
+     "start": 213.675,
+     "end": 216.738
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "chapter": 3,
+   "scene": "S18",
+   "heading": false,
+   "text": "So what does it look like inside? Most people picture a giant lake of glowing lava. And that picture is wrong!",
+   "start": 222.138,
+   "end": 230.738,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So what does it look like inside?",
+     "start": 222.138,
+     "end": 224.45
+    },
+    {
+     "index": 1,
+     "text": "Most people picture a giant lake of glowing lava.",
+     "start": 225.0,
+     "end": 228.313
+    },
+    {
+     "index": 2,
+     "text": "And that picture is wrong!",
+     "start": 228.863,
+     "end": 230.738
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "chapter": 3,
+   "scene": "S19",
+   "heading": false,
+   "text": "Scientists can look inside, a bit like a doctor scans a body. They send waves through the ground. And in melted rock, the waves slow down.",
+   "start": 232.738,
+   "end": 243.088,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Scientists can look inside, a bit like a doctor scans a body.",
+     "start": 232.738,
+     "end": 236.8
+    },
+    {
+     "index": 1,
+     "text": "They send waves through the ground.",
+     "start": 237.35,
+     "end": 239.788
+    },
+    {
+     "index": 2,
+     "text": "And in melted rock, the waves slow down.",
+     "start": 240.338,
+     "end": 243.088
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "chapter": 3,
+   "scene": "S20",
+   "heading": false,
+   "text": "And what did they find? It's mostly solid! It's like a wet sponge. Hot rock, with a little bit of liquid in the holes. Even in the richest spot, only about a fifth of it is melted.",
+   "start": 245.088,
+   "end": 259.538,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And what did they find?",
+     "start": 245.088,
+     "end": 246.775
+    },
+    {
+     "index": 1,
+     "text": "It's mostly solid!",
+     "start": 247.325,
+     "end": 248.7
+    },
+    {
+     "index": 2,
+     "text": "It's like a wet sponge.",
+     "start": 249.25,
+     "end": 250.938
+    },
+    {
+     "index": 3,
+     "text": "Hot rock, with a little bit of liquid in the holes.",
+     "start": 251.488,
+     "end": 254.925
+    },
+    {
+     "index": 4,
+     "text": "Even in the richest spot, only about a fifth of it is melted.",
+     "start": 255.475,
+     "end": 259.538
+    }
+   ]
+  },
+  {
+   "index": 20,
+   "chapter": 3,
+   "scene": "S21",
+   "heading": false,
+   "text": "And to erupt, a volcano usually needs a lot more liquid than that. So it shows no sign of getting ready!",
+   "start": 261.538,
+   "end": 269.025,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And to erupt, a volcano usually needs a lot more liquid than that.",
+     "start": 261.538,
+     "end": 265.913
+    },
+    {
+     "index": 1,
+     "text": "So it shows no sign of getting ready!",
+     "start": 266.463,
+     "end": 269.025
+    }
+   ]
+  },
+  {
+   "index": 21,
+   "chapter": 3,
+   "scene": "S22",
+   "heading": false,
+   "text": "Then, scientists drove a giant shaking truck through the park, at night! Boom, boom, boom. And hundreds of little sensors listened to the echoes.",
+   "start": 271.025,
+   "end": 281.813,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Then, scientists drove a giant shaking truck through the park, at night!",
+     "start": 271.025,
+     "end": 275.775
+    },
+    {
+     "index": 1,
+     "text": "Boom, boom, boom.",
+     "start": 276.325,
+     "end": 277.638
+    },
+    {
+     "index": 2,
+     "text": "And hundreds of little sensors listened to the echoes.",
+     "start": 278.188,
+     "end": 281.813
+    }
+   ]
+  },
+  {
+   "index": 22,
+   "chapter": 3,
+   "scene": "S23",
+   "heading": false,
+   "text": "And they found the lid. It sits a few kilometres down, and gas is slowly leaking out through the cracks. So the pressure doesn't build up. One scientist called it steady breathing!",
+   "start": 283.813,
+   "end": 297.525,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And they found the lid.",
+     "start": 283.813,
+     "end": 285.5
+    },
+    {
+     "index": 1,
+     "text": "It sits a few kilometres down, and gas is slowly leaking out through the cracks.",
+     "start": 286.05,
+     "end": 291.3
+    },
+    {
+     "index": 2,
+     "text": "So the pressure doesn't build up.",
+     "start": 291.85,
+     "end": 294.163
+    },
+    {
+     "index": 3,
+     "text": "One scientist called it steady breathing!",
+     "start": 294.713,
+     "end": 297.525
+    }
+   ]
+  },
+  {
+   "index": 23,
+   "chapter": 3,
+   "scene": "S24",
+   "heading": false,
+   "text": "So it's not a bomb with a burning fuse. It's more like a big animal, asleep under a blanket of rock.",
+   "start": 299.525,
+   "end": 306.763,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So it's not a bomb with a burning fuse.",
+     "start": 299.525,
+     "end": 302.213
+    },
+    {
+     "index": 1,
+     "text": "It's more like a big animal, asleep under a blanket of rock.",
+     "start": 302.763,
+     "end": 306.763
+    }
+   ]
+  },
+  {
+   "index": 24,
+   "chapter": 4,
+   "scene": "S25",
+   "heading": false,
+   "text": "Now, the rumours! Myth number one. Yellowstone is overdue.",
+   "start": 312.163,
+   "end": 317.513,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Now, the rumours!",
+     "start": 312.163,
+     "end": 313.475
+    },
+    {
+     "index": 1,
+     "text": "Myth number one.",
+     "start": 314.025,
+     "end": 315.275
+    },
+    {
+     "index": 2,
+     "text": "Yellowstone is overdue.",
+     "start": 315.825,
+     "end": 317.513
+    }
+   ]
+  },
+  {
+   "index": 25,
+   "chapter": 4,
+   "scene": "S26",
+   "heading": false,
+   "text": "People look at the three big eruptions, and they see a clock. And they say, time's up! But volcanoes don't have a clock. And three eruptions are far too few to see a pattern.",
+   "start": 319.513,
+   "end": 332.85,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "People look at the three big eruptions, and they see a clock.",
+     "start": 319.513,
+     "end": 323.575
+    },
+    {
+     "index": 1,
+     "text": "And they say, time's up!",
+     "start": 324.125,
+     "end": 325.875
+    },
+    {
+     "index": 2,
+     "text": "But volcanoes don't have a clock.",
+     "start": 326.425,
+     "end": 328.738
+    },
+    {
+     "index": 3,
+     "text": "And three eruptions are far too few to see a pattern.",
+     "start": 329.288,
+     "end": 332.85
+    }
+   ]
+  },
+  {
+   "index": 26,
+   "chapter": 4,
+   "scene": "S27",
+   "heading": false,
+   "text": "Imagine your phone rings on Monday, on Wednesday, and on Friday. Would you bet your house that it rings on Sunday?",
+   "start": 334.85,
+   "end": 342.963,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Imagine your phone rings on Monday, on Wednesday, and on Friday.",
+     "start": 334.85,
+     "end": 339.1
+    },
+    {
+     "index": 1,
+     "text": "Would you bet your house that it rings on Sunday?",
+     "start": 339.65,
+     "end": 342.963
+    }
+   ]
+  },
+  {
+   "index": 27,
+   "chapter": 4,
+   "scene": "S28",
+   "heading": false,
+   "text": "The real chance of a super eruption is tiny. Every year, it's about the same as the chance of a giant asteroid hitting the Earth!",
+   "start": 344.963,
+   "end": 354.013,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "The real chance of a super eruption is tiny.",
+     "start": 344.963,
+     "end": 347.963
+    },
+    {
+     "index": 1,
+     "text": "Every year, it's about the same as the chance of a giant asteroid hitting the Earth!",
+     "start": 348.513,
+     "end": 354.013
+    }
+   ]
+  },
+  {
+   "index": 28,
+   "chapter": 4,
+   "scene": "S29",
+   "heading": false,
+   "text": "Myth number two. The animals are running away! In 2014, a video of running bison went around the whole world. But the bison were running deeper into the park!",
+   "start": 356.013,
+   "end": 368.35,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Myth number two.",
+     "start": 356.013,
+     "end": 357.263
+    },
+    {
+     "index": 1,
+     "text": "The animals are running away!",
+     "start": 357.813,
+     "end": 359.875
+    },
+    {
+     "index": 2,
+     "text": "In 2014, a video of running bison went around the whole world.",
+     "start": 360.425,
+     "end": 364.55
+    },
+    {
+     "index": 3,
+     "text": "But the bison were running deeper into the park!",
+     "start": 365.1,
+     "end": 368.35
+    }
+   ]
+  },
+  {
+   "index": 29,
+   "chapter": 4,
+   "scene": "S30",
+   "heading": false,
+   "text": "And in 2025, there were videos of hundreds of mountain lions, leaving Yellowstone. But the park only has about forty! And in the video, they walked through snow. In July!",
+   "start": 370.35,
+   "end": 383.438,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And in 2025, there were videos of hundreds of mountain lions, leaving Yellowstone.",
+     "start": 370.35,
+     "end": 375.725
+    },
+    {
+     "index": 1,
+     "text": "But the park only has about forty!",
+     "start": 376.275,
+     "end": 378.65
+    },
+    {
+     "index": 2,
+     "text": "And in the video, they walked through snow.",
+     "start": 379.2,
+     "end": 382.138
+    },
+    {
+     "index": 3,
+     "text": "In July!",
+     "start": 382.688,
+     "end": 383.438
+    }
+   ]
+  },
+  {
+   "index": 30,
+   "chapter": 4,
+   "scene": "S31",
+   "heading": false,
+   "text": "Myth number three. The ground is swelling! And that one is true. But it goes up, and it goes down, and it goes up again. It has always done that. It's breathing!",
+   "start": 385.438,
+   "end": 399.438,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Myth number three.",
+     "start": 385.438,
+     "end": 386.813
+    },
+    {
+     "index": 1,
+     "text": "The ground is swelling!",
+     "start": 387.363,
+     "end": 389.05
+    },
+    {
+     "index": 2,
+     "text": "And that one is true.",
+     "start": 389.6,
+     "end": 391.163
+    },
+    {
+     "index": 3,
+     "text": "But it goes up, and it goes down, and it goes up again.",
+     "start": 391.713,
+     "end": 395.4
+    },
+    {
+     "index": 4,
+     "text": "It has always done that.",
+     "start": 395.95,
+     "end": 397.7
+    },
+    {
+     "index": 5,
+     "text": "It's breathing!",
+     "start": 398.25,
+     "end": 399.438
+    }
+   ]
+  },
+  {
+   "index": 31,
+   "chapter": 4,
+   "scene": "S32",
+   "heading": false,
+   "text": "And the earthquakes? There are around two thousand of them in a normal year, and most are so small that nobody feels them. That's completely normal here!",
+   "start": 401.438,
+   "end": 412.725,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And the earthquakes?",
+     "start": 401.438,
+     "end": 402.938
+    },
+    {
+     "index": 1,
+     "text": "There are around two thousand of them in a normal year, and most are so small that nobody feels them.",
+     "start": 403.488,
+     "end": 410.05
+    },
+    {
+     "index": 2,
+     "text": "That's completely normal here!",
+     "start": 410.6,
+     "end": 412.725
+    }
+   ]
+  },
+  {
+   "index": 32,
+   "chapter": 5,
+   "scene": "S33",
+   "heading": false,
+   "text": "So, it's not overdue. The animals are fine. And the ground is just breathing. But let's play the game anyway! Let's say that Yellowstone wakes up.",
+   "start": 418.125,
+   "end": 430.45,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So, it's not overdue.",
+     "start": 418.125,
+     "end": 419.688
+    },
+    {
+     "index": 1,
+     "text": "The animals are fine.",
+     "start": 420.238,
+     "end": 421.8
+    },
+    {
+     "index": 2,
+     "text": "And the ground is just breathing.",
+     "start": 422.35,
+     "end": 424.663
+    },
+    {
+     "index": 3,
+     "text": "But let's play the game anyway!",
+     "start": 425.213,
+     "end": 427.4
+    },
+    {
+     "index": 4,
+     "text": "Let's say that Yellowstone wakes up.",
+     "start": 427.95,
+     "end": 430.45
+    }
+   ]
+  },
+  {
+   "index": 33,
+   "chapter": 5,
+   "scene": "S34",
+   "heading": false,
+   "text": "First, it wouldn't be a surprise. There would be strong earthquakes, and the ground would move fast, for weeks, or months, or maybe even years before. And hundreds of instruments are watching! So people would have time to leave.",
+   "start": 432.45,
+   "end": 449.163,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "First, it wouldn't be a surprise.",
+     "start": 432.45,
+     "end": 434.763
+    },
+    {
+     "index": 1,
+     "text": "There would be strong earthquakes, and the ground would move fast, for weeks, or months, or maybe even years before.",
+     "start": 435.313,
+     "end": 442.813
+    },
+    {
+     "index": 2,
+     "text": "And hundreds of instruments are watching!",
+     "start": 443.363,
+     "end": 446.175
+    },
+    {
+     "index": 3,
+     "text": "So people would have time to leave.",
+     "start": 446.725,
+     "end": 449.163
+    }
+   ]
+  },
+  {
+   "index": 34,
+   "chapter": 5,
+   "scene": "S35",
+   "heading": false,
+   "text": "And second, it might not be one big bang! In the old ash, scientists found signs of rain, snow and hail, in between the layers. So there were breaks.",
+   "start": 451.163,
+   "end": 462.2,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And second, it might not be one big bang!",
+     "start": 451.163,
+     "end": 453.975
+    },
+    {
+     "index": 1,
+     "text": "In the old ash, scientists found signs of rain, snow and hail, in between the layers.",
+     "start": 454.525,
+     "end": 460.088
+    },
+    {
+     "index": 2,
+     "text": "So there were breaks.",
+     "start": 460.638,
+     "end": 462.2
+    }
+   ]
+  },
+  {
+   "index": 35,
+   "chapter": 5,
+   "scene": "S36",
+   "heading": false,
+   "text": "A blast. Then a break of weeks or months. Then another blast. And then, maybe, a break of many years!",
+   "start": 464.2,
+   "end": 472.975,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "A blast.",
+     "start": 464.2,
+     "end": 464.95
+    },
+    {
+     "index": 1,
+     "text": "Then a break of weeks or months.",
+     "start": 465.5,
+     "end": 467.75
+    },
+    {
+     "index": 2,
+     "text": "Then another blast.",
+     "start": 468.3,
+     "end": 469.738
+    },
+    {
+     "index": 3,
+     "text": "And then, maybe, a break of many years!",
+     "start": 470.288,
+     "end": 472.975
+    }
+   ]
+  },
+  {
+   "index": 36,
+   "chapter": 5,
+   "scene": "S37",
+   "heading": false,
+   "text": "So a super eruption might be less like one explosion, and more like a terrible season. Or even a terrible lifetime.",
+   "start": 474.975,
+   "end": 483.15,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So a super eruption might be less like one explosion, and more like a terrible season.",
+     "start": 474.975,
+     "end": 480.6
+    },
+    {
+     "index": 1,
+     "text": "Or even a terrible lifetime.",
+     "start": 481.15,
+     "end": 483.15
+    }
+   ]
+  },
+  {
+   "index": 37,
+   "chapter": 6,
+   "scene": "S38",
+   "heading": false,
+   "text": "And the deadliest part isn't the lava. It's a cloud of hot gas, ash and rock. It's so heavy that it can't rise. So it races along the ground, faster than a car in the city!",
+   "start": 488.55,
+   "end": 501.763,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And the deadliest part isn't the lava.",
+     "start": 488.55,
+     "end": 491.175
+    },
+    {
+     "index": 1,
+     "text": "It's a cloud of hot gas, ash and rock.",
+     "start": 491.725,
+     "end": 494.35
+    },
+    {
+     "index": 2,
+     "text": "It's so heavy that it can't rise.",
+     "start": 494.9,
+     "end": 497.213
+    },
+    {
+     "index": 3,
+     "text": "So it races along the ground, faster than a car in the city!",
+     "start": 497.763,
+     "end": 501.763
+    }
+   ]
+  },
+  {
+   "index": 38,
+   "chapter": 6,
+   "scene": "S39",
+   "heading": false,
+   "text": "Nobody inside that zone would survive. That's why the warning matters so much. But this part stays close to the park. The big story is the ash.",
+   "start": 503.763,
+   "end": 515.163,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Nobody inside that zone would survive.",
+     "start": 503.763,
+     "end": 506.388
+    },
+    {
+     "index": 1,
+     "text": "That's why the warning matters so much.",
+     "start": 506.938,
+     "end": 509.625
+    },
+    {
+     "index": 2,
+     "text": "But this part stays close to the park.",
+     "start": 510.175,
+     "end": 512.8
+    },
+    {
+     "index": 3,
+     "text": "The big story is the ash.",
+     "start": 513.35,
+     "end": 515.163
+    }
+   ]
+  },
+  {
+   "index": 39,
+   "chapter": 6,
+   "scene": "S40",
+   "heading": false,
+   "text": "Normally, the wind blows the ash away in one long fan. But a super eruption is so big that it makes its own wind! The cloud opens up like a giant umbrella, in every direction.",
+   "start": 517.163,
+   "end": 529.825,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Normally, the wind blows the ash away in one long fan.",
+     "start": 517.163,
+     "end": 520.788
+    },
+    {
+     "index": 1,
+     "text": "But a super eruption is so big that it makes its own wind!",
+     "start": 521.338,
+     "end": 525.213
+    },
+    {
+     "index": 2,
+     "text": "The cloud opens up like a giant umbrella, in every direction.",
+     "start": 525.763,
+     "end": 529.825
+    }
+   ]
+  },
+  {
+   "index": 40,
+   "chapter": 6,
+   "scene": "S41",
+   "heading": false,
+   "text": "So scientists let a computer work out where the ash would fall. And it looks like a target, with Yellowstone in the middle!",
+   "start": 531.825,
+   "end": 540.5,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So scientists let a computer work out where the ash would fall.",
+     "start": 531.825,
+     "end": 536.013
+    },
+    {
+     "index": 1,
+     "text": "And it looks like a target, with Yellowstone in the middle!",
+     "start": 536.563,
+     "end": 540.5
+    }
+   ]
+  },
+  {
+   "index": 41,
+   "chapter": 6,
+   "scene": "S42",
+   "heading": false,
+   "text": "Close to the park, it could be more than a metre deep. In Seattle, maybe a few centimetres. And in New York, just a thin layer of dust.",
+   "start": 542.5,
+   "end": 552.663,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Close to the park, it could be more than a metre deep.",
+     "start": 542.5,
+     "end": 546.125
+    },
+    {
+     "index": 1,
+     "text": "In Seattle, maybe a few centimetres.",
+     "start": 546.675,
+     "end": 549.175
+    },
+    {
+     "index": 2,
+     "text": "And in New York, just a thin layer of dust.",
+     "start": 549.725,
+     "end": 552.663
+    }
+   ]
+  },
+  {
+   "index": 42,
+   "chapter": 6,
+   "scene": "S43",
+   "heading": false,
+   "text": "And that doesn't sound so bad, does it? But volcanic ash isn't soft! It's made of tiny pieces of rock and glass. And when it gets wet, it gets really heavy.",
+   "start": 554.663,
+   "end": 566.875,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And that doesn't sound so bad, does it?",
+     "start": 554.663,
+     "end": 557.35
+    },
+    {
+     "index": 1,
+     "text": "But volcanic ash isn't soft!",
+     "start": 557.9,
+     "end": 559.9
+    },
+    {
+     "index": 2,
+     "text": "It's made of tiny pieces of rock and glass.",
+     "start": 560.45,
+     "end": 563.388
+    },
+    {
+     "index": 3,
+     "text": "And when it gets wet, it gets really heavy.",
+     "start": 563.938,
+     "end": 566.875
+    }
+   ]
+  },
+  {
+   "index": 43,
+   "chapter": 6,
+   "scene": "S44",
+   "heading": false,
+   "text": "It can break roofs. It can cut the power. And it can close roads and airports.",
+   "start": 568.875,
+   "end": 575.475,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "It can break roofs.",
+     "start": 568.875,
+     "end": 570.313
+    },
+    {
+     "index": 1,
+     "text": "It can cut the power.",
+     "start": 570.863,
+     "end": 572.425
+    },
+    {
+     "index": 2,
+     "text": "And it can close roads and airports.",
+     "start": 572.975,
+     "end": 575.475
+    }
+   ]
+  },
+  {
+   "index": 44,
+   "chapter": 6,
+   "scene": "S45",
+   "heading": false,
+   "text": "And right in the middle of that target are some of America's most important farms. Under a grey blanket, maybe for years!",
+   "start": 577.475,
+   "end": 586.025,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And right in the middle of that target are some of America's most important farms.",
+     "start": 577.475,
+     "end": 582.85
+    },
+    {
+     "index": 1,
+     "text": "Under a grey blanket, maybe for years!",
+     "start": 583.4,
+     "end": 586.025
+    }
+   ]
+  },
+  {
+   "index": 45,
+   "chapter": 7,
+   "scene": "S46",
+   "heading": false,
+   "text": "And then, the disaster leaves America. High up in the sky, gas from the volcano turns into a thin, bright haze. It throws some of the sunlight back into space. And the whole world gets colder!",
+   "start": 591.425,
+   "end": 605.887,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And then, the disaster leaves America.",
+     "start": 591.425,
+     "end": 594.05
+    },
+    {
+     "index": 1,
+     "text": "High up in the sky, gas from the volcano turns into a thin, bright haze.",
+     "start": 594.6,
+     "end": 599.35
+    },
+    {
+     "index": 2,
+     "text": "It throws some of the sunlight back into space.",
+     "start": 599.9,
+     "end": 603.087
+    },
+    {
+     "index": 3,
+     "text": "And the whole world gets colder!",
+     "start": 603.637,
+     "end": 605.887
+    }
+   ]
+  },
+  {
+   "index": 46,
+   "chapter": 7,
+   "scene": "S47",
+   "heading": false,
+   "text": "We've seen this before. In 1991, a volcano called Pinatubo erupted in the Philippines. It was tiny, next to Yellowstone! And still, the whole world cooled down for a few years.",
+   "start": 607.887,
+   "end": 621.35,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "We've seen this before.",
+     "start": 607.887,
+     "end": 609.575
+    },
+    {
+     "index": 1,
+     "text": "In 1991, a volcano called Pinatubo erupted in the Philippines.",
+     "start": 610.125,
+     "end": 614.25
+    },
+    {
+     "index": 2,
+     "text": "It was tiny, next to Yellowstone!",
+     "start": 614.8,
+     "end": 617.112
+    },
+    {
+     "index": 3,
+     "text": "And still, the whole world cooled down for a few years.",
+     "start": 617.662,
+     "end": 621.35
+    }
+   ]
+  },
+  {
+   "index": 47,
+   "chapter": 7,
+   "scene": "S48",
+   "heading": false,
+   "text": "And in 1815, there was a bigger one. Tambora, in Indonesia. The next year became the year without a summer! There was frost in June. And harvests failed, from America to China.",
+   "start": 623.35,
+   "end": 637.55,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And in 1815, there was a bigger one.",
+     "start": 623.35,
+     "end": 625.85
+    },
+    {
+     "index": 1,
+     "text": "Tambora, in Indonesia.",
+     "start": 626.4,
+     "end": 628.025
+    },
+    {
+     "index": 2,
+     "text": "The next year became the year without a summer!",
+     "start": 628.575,
+     "end": 631.762
+    },
+    {
+     "index": 3,
+     "text": "There was frost in June.",
+     "start": 632.312,
+     "end": 634.062
+    },
+    {
+     "index": 4,
+     "text": "And harvests failed, from America to China.",
+     "start": 634.612,
+     "end": 637.55
+    }
+   ]
+  },
+  {
+   "index": 48,
+   "chapter": 7,
+   "scene": "S49",
+   "heading": false,
+   "text": "So what would Yellowstone do? Honestly, nobody knows for sure! Some old studies said it could be terribly cold.",
+   "start": 639.55,
+   "end": 648.212,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So what would Yellowstone do?",
+     "start": 639.55,
+     "end": 641.612
+    },
+    {
+     "index": 1,
+     "text": "Honestly, nobody knows for sure!",
+     "start": 642.162,
+     "end": 644.412
+    },
+    {
+     "index": 2,
+     "text": "Some old studies said it could be terribly cold.",
+     "start": 644.962,
+     "end": 648.212
+    }
+   ]
+  },
+  {
+   "index": 49,
+   "chapter": 7,
+   "scene": "S50",
+   "heading": false,
+   "text": "But a new one, from 2024, says something different. In a giant eruption, the tiny drops in the haze stick together. And big drops are bad at blocking the Sun! So maybe it would only be two or three times worse than that year without a summer.",
+   "start": 650.212,
+   "end": 667.8,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But a new one, from 2024, says something different.",
+     "start": 650.212,
+     "end": 653.65
+    },
+    {
+     "index": 1,
+     "text": "In a giant eruption, the tiny drops in the haze stick together.",
+     "start": 654.2,
+     "end": 658.387
+    },
+    {
+     "index": 2,
+     "text": "And big drops are bad at blocking the Sun!",
+     "start": 658.937,
+     "end": 661.812
+    },
+    {
+     "index": 3,
+     "text": "So maybe it would only be two or three times worse than that year without a summer.",
+     "start": 662.362,
+     "end": 667.8
+    }
+   ]
+  },
+  {
+   "index": 50,
+   "chapter": 7,
+   "scene": "S51",
+   "heading": false,
+   "text": "And that's still really bad. There would be failed harvests, expensive food, and real hunger. For the whole world, those would be some very hard years.",
+   "start": 669.8,
+   "end": 680.962,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And that's still really bad.",
+     "start": 669.8,
+     "end": 671.8
+    },
+    {
+     "index": 1,
+     "text": "There would be failed harvests, expensive food, and real hunger.",
+     "start": 672.35,
+     "end": 676.6
+    },
+    {
+     "index": 2,
+     "text": "For the whole world, those would be some very hard years.",
+     "start": 677.15,
+     "end": 680.962
+    }
+   ]
+  },
+  {
+   "index": 51,
+   "chapter": 8,
+   "scene": "S52",
+   "heading": false,
+   "text": "But would it be the end of us? Remember Toba! The giant one. For years, some scientists thought that it almost wiped out all humans.",
+   "start": 686.362,
+   "end": 697.075,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But would it be the end of us?",
+     "start": 686.362,
+     "end": 688.487
+    },
+    {
+     "index": 1,
+     "text": "Remember Toba!",
+     "start": 689.037,
+     "end": 690.162
+    },
+    {
+     "index": 2,
+     "text": "The giant one.",
+     "start": 690.712,
+     "end": 691.837
+    },
+    {
+     "index": 3,
+     "text": "For years, some scientists thought that it almost wiped out all humans.",
+     "start": 692.387,
+     "end": 697.075
+    }
+   ]
+  },
+  {
+   "index": 52,
+   "chapter": 8,
+   "scene": "S53",
+   "heading": false,
+   "text": "Then, in South Africa, researchers dug into the ground beside the sea. And they found tiny pieces of glass from Toba. From a volcano on the other side of an ocean!",
+   "start": 699.075,
+   "end": 710.987,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Then, in South Africa, researchers dug into the ground beside the sea.",
+     "start": 699.075,
+     "end": 703.7
+    },
+    {
+     "index": 1,
+     "text": "And they found tiny pieces of glass from Toba.",
+     "start": 704.25,
+     "end": 707.375
+    },
+    {
+     "index": 2,
+     "text": "From a volcano on the other side of an ocean!",
+     "start": 707.925,
+     "end": 710.987
+    }
+   ]
+  },
+  {
+   "index": 53,
+   "chapter": 8,
+   "scene": "S54",
+   "heading": false,
+   "text": "And all around that glass, there were stone tools. Below it. Inside it. And above it!",
+   "start": 712.987,
+   "end": 720.762,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And all around that glass, there were stone tools.",
+     "start": 712.987,
+     "end": 716.362
+    },
+    {
+     "index": 1,
+     "text": "Below it.",
+     "start": 716.912,
+     "end": 717.725
+    },
+    {
+     "index": 2,
+     "text": "Inside it.",
+     "start": 718.275,
+     "end": 719.15
+    },
+    {
+     "index": 3,
+     "text": "And above it!",
+     "start": 719.7,
+     "end": 720.762
+    }
+   ]
+  },
+  {
+   "index": 54,
+   "chapter": 8,
+   "scene": "S55",
+   "heading": false,
+   "text": "So the people there didn't die out. They kept going! They even invented new tools.",
+   "start": 722.762,
+   "end": 729.612,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So the people there didn't die out.",
+     "start": 722.762,
+     "end": 725.2
+    },
+    {
+     "index": 1,
+     "text": "They kept going!",
+     "start": 725.75,
+     "end": 727.0
+    },
+    {
+     "index": 2,
+     "text": "They even invented new tools.",
+     "start": 727.55,
+     "end": 729.612
+    }
+   ]
+  },
+  {
+   "index": 55,
+   "chapter": 8,
+   "scene": "S56",
+   "heading": false,
+   "text": "So, how bad would it be? For the land around the park, a catastrophe. For America, a disaster for years. For the world, some very hard years. But the end of humanity? No!",
+   "start": 731.612,
+   "end": 746.337,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So, how bad would it be?",
+     "start": 731.612,
+     "end": 733.362
+    },
+    {
+     "index": 1,
+     "text": "For the land around the park, a catastrophe.",
+     "start": 733.912,
+     "end": 736.912
+    },
+    {
+     "index": 2,
+     "text": "For America, a disaster for years.",
+     "start": 737.462,
+     "end": 739.837
+    },
+    {
+     "index": 3,
+     "text": "For the world, some very hard years.",
+     "start": 740.387,
+     "end": 742.887
+    },
+    {
+     "index": 4,
+     "text": "But the end of humanity?",
+     "start": 743.437,
+     "end": 745.187
+    },
+    {
+     "index": 5,
+     "text": "No!",
+     "start": 745.737,
+     "end": 746.337
+    }
+   ]
+  },
+  {
+   "index": 56,
+   "chapter": 9,
+   "scene": "S57",
+   "heading": false,
+   "text": "So what should you really expect from Yellowstone? Smaller things. And much more often!",
+   "start": 751.737,
+   "end": 758.9,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So what should you really expect from Yellowstone?",
+     "start": 751.737,
+     "end": 755.112
+    },
+    {
+     "index": 1,
+     "text": "Smaller things.",
+     "start": 755.662,
+     "end": 756.85
+    },
+    {
+     "index": 2,
+     "text": "And much more often!",
+     "start": 757.4,
+     "end": 758.9
+    }
+   ]
+  },
+  {
+   "index": 57,
+   "chapter": 9,
+   "scene": "S58",
+   "heading": false,
+   "text": "Since the last giant eruption, there have been dozens of smaller ones. And most of them were slow, thick lava that just crawls along. The last one was about 70,000 years ago!",
+   "start": 760.9,
+   "end": 773.5,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Since the last giant eruption, there have been dozens of smaller ones.",
+     "start": 760.9,
+     "end": 765.525
+    },
+    {
+     "index": 1,
+     "text": "And most of them were slow, thick lava that just crawls along.",
+     "start": 766.075,
+     "end": 770.2
+    },
+    {
+     "index": 2,
+     "text": "The last one was about 70,000 years ago!",
+     "start": 770.75,
+     "end": 773.5
+    }
+   ]
+  },
+  {
+   "index": 58,
+   "chapter": 9,
+   "scene": "S59",
+   "heading": false,
+   "text": "Then there are earthquakes. In 1959, a strong one hit right next to the park, in the middle of the night. The side of a mountain slid down, and it blocked a river. And that made a brand new lake! It's still there. They call it Quake Lake.",
+   "start": 775.5,
+   "end": 794.312,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "Then there are earthquakes.",
+     "start": 775.5,
+     "end": 777.437
+    },
+    {
+     "index": 1,
+     "text": "In 1959, a strong one hit right next to the park, in the middle of the night.",
+     "start": 777.987,
+     "end": 783.05
+    },
+    {
+     "index": 2,
+     "text": "The side of a mountain slid down, and it blocked a river.",
+     "start": 783.6,
+     "end": 787.412
+    },
+    {
+     "index": 3,
+     "text": "And that made a brand new lake!",
+     "start": 787.962,
+     "end": 790.15
+    },
+    {
+     "index": 4,
+     "text": "It's still there.",
+     "start": 790.7,
+     "end": 792.012
+    },
+    {
+     "index": 5,
+     "text": "They call it Quake Lake.",
+     "start": 792.562,
+     "end": 794.312
+    }
+   ]
+  },
+  {
+   "index": 59,
+   "chapter": 9,
+   "scene": "S60",
+   "heading": false,
+   "text": "And the closest danger of all? Steam! In July 2024, a quiet pool suddenly exploded, right in front of the tourists! Rocks and hot water flew higher than a thirty storey building. And luckily, nobody was hurt!",
+   "start": 796.312,
+   "end": 812.512,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And the closest danger of all?",
+     "start": 796.312,
+     "end": 798.437
+    },
+    {
+     "index": 1,
+     "text": "Steam!",
+     "start": 798.987,
+     "end": 799.612
+    },
+    {
+     "index": 2,
+     "text": "In July 2024, a quiet pool suddenly exploded, right in front of the tourists!",
+     "start": 800.162,
+     "end": 805.225
+    },
+    {
+     "index": 3,
+     "text": "Rocks and hot water flew higher than a thirty storey building.",
+     "start": 805.775,
+     "end": 809.9
+    },
+    {
+     "index": 4,
+     "text": "And luckily, nobody was hurt!",
+     "start": 810.45,
+     "end": 812.512
+    }
+   ]
+  },
+  {
+   "index": 60,
+   "chapter": 9,
+   "scene": "S61",
+   "heading": false,
+   "text": "It works like a pot with a tight lid. Hot water gets trapped under the ground. And then, suddenly, it all turns into steam. Boom! Small ones happen every year.",
+   "start": 814.512,
+   "end": 827.687,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "It works like a pot with a tight lid.",
+     "start": 814.512,
+     "end": 817.075
+    },
+    {
+     "index": 1,
+     "text": "Hot water gets trapped under the ground.",
+     "start": 817.625,
+     "end": 820.375
+    },
+    {
+     "index": 2,
+     "text": "And then, suddenly, it all turns into steam.",
+     "start": 820.925,
+     "end": 823.925
+    },
+    {
+     "index": 3,
+     "text": "Boom!",
+     "start": 824.475,
+     "end": 825.075
+    },
+    {
+     "index": 4,
+     "text": "Small ones happen every year.",
+     "start": 825.625,
+     "end": 827.687
+    }
+   ]
+  },
+  {
+   "index": 61,
+   "chapter": 9,
+   "scene": "S62",
+   "heading": false,
+   "text": "So the best advice is really boring. Stay on the boardwalk!",
+   "start": 829.687,
+   "end": 834.362,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So the best advice is really boring.",
+     "start": 829.687,
+     "end": 832.187
+    },
+    {
+     "index": 1,
+     "text": "Stay on the boardwalk!",
+     "start": 832.737,
+     "end": 834.362
+    }
+   ]
+  },
+  {
+   "index": 62,
+   "chapter": 10,
+   "scene": "S63",
+   "heading": false,
+   "text": "One last question. If the heat is the problem, can we just cool it down? A NASA engineer really thought about it! Drill deep holes, pump in cold water, and take the heat out. You could even make electricity!",
+   "start": 839.762,
+   "end": 855.9,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "One last question.",
+     "start": 839.762,
+     "end": 841.137
+    },
+    {
+     "index": 1,
+     "text": "If the heat is the problem, can we just cool it down?",
+     "start": 841.687,
+     "end": 845.25
+    },
+    {
+     "index": 2,
+     "text": "A NASA engineer really thought about it!",
+     "start": 845.8,
+     "end": 848.55
+    },
+    {
+     "index": 3,
+     "text": "Drill deep holes, pump in cold water, and take the heat out.",
+     "start": 849.1,
+     "end": 853.1
+    },
+    {
+     "index": 4,
+     "text": "You could even make electricity!",
+     "start": 853.65,
+     "end": 855.9
+    }
+   ]
+  },
+  {
+   "index": 63,
+   "chapter": 10,
+   "scene": "S64",
+   "heading": false,
+   "text": "But there's a catch. It would take thousands of years! And if you drill in the wrong place, you might start the very thing that you want to stop.",
+   "start": 857.9,
+   "end": 868.687,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "But there's a catch.",
+     "start": 857.9,
+     "end": 859.4
+    },
+    {
+     "index": 1,
+     "text": "It would take thousands of years!",
+     "start": 859.95,
+     "end": 862.262
+    },
+    {
+     "index": 2,
+     "text": "And if you drill in the wrong place, you might start the very thing that you want to stop.",
+     "start": 862.812,
+     "end": 868.687
+    }
+   ]
+  },
+  {
+   "index": 64,
+   "chapter": 10,
+   "scene": "S65",
+   "heading": false,
+   "text": "So for now, we do the smartest thing. We watch it! Every single day.",
+   "start": 870.687,
+   "end": 876.662,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So for now, we do the smartest thing.",
+     "start": 870.687,
+     "end": 873.25
+    },
+    {
+     "index": 1,
+     "text": "We watch it!",
+     "start": 873.8,
+     "end": 874.8
+    },
+    {
+     "index": 2,
+     "text": "Every single day.",
+     "start": 875.35,
+     "end": 876.662
+    }
+   ]
+  },
+  {
+   "index": 65,
+   "chapter": 11,
+   "scene": "S66",
+   "heading": false,
+   "text": "So, is Yellowstone about to blow? No! It isn't overdue. It's mostly solid. And it's slowly breathing out.",
+   "start": 882.062,
+   "end": 891.987,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So, is Yellowstone about to blow?",
+     "start": 882.062,
+     "end": 884.375
+    },
+    {
+     "index": 1,
+     "text": "No!",
+     "start": 884.925,
+     "end": 885.525
+    },
+    {
+     "index": 2,
+     "text": "It isn't overdue.",
+     "start": 886.075,
+     "end": 887.387
+    },
+    {
+     "index": 3,
+     "text": "It's mostly solid.",
+     "start": 887.937,
+     "end": 889.312
+    },
+    {
+     "index": 4,
+     "text": "And it's slowly breathing out.",
+     "start": 889.862,
+     "end": 891.987
+    }
+   ]
+  },
+  {
+   "index": 66,
+   "chapter": 11,
+   "scene": "S67",
+   "heading": false,
+   "text": "And if it ever did wake up, it would be awful. But we would see it coming. And people have lived through an even bigger one before!",
+   "start": 893.987,
+   "end": 903.9,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "And if it ever did wake up, it would be awful.",
+     "start": 893.987,
+     "end": 897.112
+    },
+    {
+     "index": 1,
+     "text": "But we would see it coming.",
+     "start": 897.662,
+     "end": 899.6
+    },
+    {
+     "index": 2,
+     "text": "And people have lived through an even bigger one before!",
+     "start": 900.15,
+     "end": 903.9
+    }
+   ]
+  },
+  {
+   "index": 67,
+   "chapter": 11,
+   "scene": "S68",
+   "heading": false,
+   "text": "So the most dangerous thing at Yellowstone today isn't the super volcano. It's the boiling water, one step off the boardwalk. Kiki, stay on the path!",
+   "start": 905.9,
+   "end": 916.937,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "So the most dangerous thing at Yellowstone today isn't the super volcano.",
+     "start": 905.9,
+     "end": 910.712
+    },
+    {
+     "index": 1,
+     "text": "It's the boiling water, one step off the boardwalk.",
+     "start": 911.262,
+     "end": 914.7
+    },
+    {
+     "index": 2,
+     "text": "Kiki, stay on the path!",
+     "start": 915.25,
+     "end": 916.937
+    }
+   ]
+  },
+  {
+   "index": 68,
+   "chapter": 11,
+   "scene": "S69",
+   "heading": false,
+   "text": "There are more big questions waiting for you in the other videos on this channel. Subscribe so you don't miss the next one! And keep asking the big questions.",
+   "start": 918.937,
+   "end": 930.537,
+   "sentences": [
+    {
+     "index": 0,
+     "text": "There are more big questions waiting for you in the other videos on this channel.",
+     "start": 918.937,
+     "end": 924.25
+    },
+    {
+     "index": 1,
+     "text": "Subscribe so you don't miss the next one!",
+     "start": 924.8,
+     "end": 927.612
+    },
+    {
+     "index": 2,
+     "text": "And keep asking the big questions.",
+     "start": 928.162,
+     "end": 930.537
+    }
+   ]
+  }
+ ]
+}

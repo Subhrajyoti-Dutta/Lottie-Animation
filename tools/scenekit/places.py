@@ -15,6 +15,12 @@ def _place(sc): return next((e for e in sc['els'] if str(e.get('ident', '')).sta
 def _last_place(sc): return next((e for e in sc['els'][::-1] if str(e.get('ident', '')).startswith('place-') and (e.get('until') or 1) >= 1), None)   # never the old place this step put in
 
 
+def end_sky(tint='violet'):
+    """The night sky behind the end screen, opening like the places do. Call right after end_screen()."""
+    SK.S[-1]['els'].insert(0, dict(t='x000_sky', x=960, y=540, tint=tint, gr=1, ident='place-sky', iris=1, enter='iris', nokey=True))
+    SK.S[-1]['floor'] = False
+
+
 def finish_places():
     for s in SK.S:
         s['els'] = [e for e in s['els'] if e]

@@ -10,7 +10,7 @@ from scenekit import *
 import scenekit as sk
 from channel import end_screen, finish_checked
 from captions import fit_captions
-from places import finish_places
+from places import finish_places, end_sky
 init(__file__)
 
 
@@ -684,7 +684,7 @@ scene('S68', [
     head('Call Your Grandparents!', a('call your', -0.2), 'paper', 84, until=LV - 0.005), head('Tell Them You Love Them', LV, 'paper', 80, until=RGQ - 0.005), head('...and Ask About That Rug', RGQ, size=80),
 ], **OUT)
 end_screen('S69', who=('stella', 'ollie', 'bo'))
-sk.S[-1]['els'].insert(0, dict(t='x000_sky', x=960, y=540, tint='violet', gr=1, ident='sky', enter='fade', nokey=True)); sk.S[-1]['floor'] = False
+end_sky()
 
 # ---------------------------------------------------------------- write
 finish_places()
