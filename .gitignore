@@ -1,5 +1,11 @@
 node_modules/
 out/
+# links to the secondary drive (tools/storage/storage.py), so no trailing slash
+.tmp
+.qa
+/public
+*.narration
+*.moving
 .tmp/
 logs/
 # Media stays on the laptop, never in Git

@@ -8,6 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 VID="$1"; shift || true
+python3 tools/storage/storage.py ensure --lenient >/dev/null   # on the laptop big files go to the secondary drive; a cloud container has no links
 BX="${BX:-$(ls -d /opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)}"
 bash tools/video/select.sh "$VID" >/dev/null
 # media are not in Git: make the sound library, and a silent narration if the real one is not here

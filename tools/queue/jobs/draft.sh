@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 480p30 DRAFT of one video into ~/Videos/<NNN Title>/ (layout: tools/outputs/layout.py). Safe to run again:
+# 480p30 DRAFT of one video into Animation Channel/<NNN Title>/ (layout: tools/outputs/layout.py). Safe to run again:
 #  1. draft narration (Edge TTS, no enhance, Whisper check) -> voice/vN.flac (+ .srt, whisper check)
 #  2. timing.json + narration.wav into the video, make_scenes.py, type check
 #  3. each chapter whose scenes, timing, voice or engine code changed -> "chapter K"/vN.mp4 (480p30);
@@ -106,7 +106,7 @@ PY
 fi
 result video="$FV" chapters="${FV%.mp4}-chapters.txt" srt="${FV%.mp4}.srt"
 
-# 5. checks (QA stills stay in the git folder's .tmp, not next to the videos)
+# 5. checks (QA stills go to .tmp on the secondary drive, not next to the videos)
 DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$FV")"
 EXP="$(python3 -c "import json;print(json.load(open('$VDIR/narration/timing.json'))['duration'])")"
 LOUD="$(ffmpeg -nostats -i "$FV" -filter_complex ebur128=peak=true -f null - 2>&1 | grep -A12 Summary | tr -s ' ' | grep -E 'I:|Peak:' | tr '\n' ' ')"

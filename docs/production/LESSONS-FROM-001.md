@@ -101,7 +101,7 @@ video 001. Each rule is a standing rule for every video. Where a rule says
 ## Production
 
 28. Drafts 480p30 per chapter; finals 1080p60 and 8K60 on a 30 fps base clock
-    (shared/engine/time.ts). Never overwrite a version. Name every version plainly v1, v2, v3 (no "final-v1"); keep only the newest two. Outputs go to ~/Videos/<NNN Title>/ (docs/production/OUTPUTS.md).
+    (shared/engine/time.ts). Never overwrite a version. Name every version plainly v1, v2, v3 (no "final-v1"); keep only the newest two. Outputs go to Animation Channel/<NNN Title>/ on the secondary drive (docs/production/OUTPUTS.md).
 29. Renders only on the laptop, one memory-heavy job at a time, at most 12
     cores. Media never goes to GitHub. Commits stay local until the user says
     "push".

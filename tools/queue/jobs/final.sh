@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# FINAL 1080p60 of one video, only after the user has approved its 480p draft. Makes ~/Videos/<NNN Title>/final/:
+# FINAL 1080p60 of one video, only after the user has approved its 480p draft. Makes Animation Channel/<NNN Title>/final/:
 #   <slug>-1080p60-vN.mp4, <slug>-vN.srt, youtube-upload/ (UPLOAD.md, chapters.txt, .srt, thumbnails)
 # N = the approved draft's full version number. Steps:
 #  1. release narration with Resemble Enhance (falls back to no enhance if it fails, and says so) -> voice/vM.flac
@@ -91,7 +91,7 @@ cp "$VDIR/UPLOAD.md" "$U/" 2>/dev/null; [ -d "$VDIR/upload" ] && cp "$VDIR"/uplo
 cp "$FIN/$SLUG-v$n.srt" "$U/$SLUG.srt"
 TH="$($L latest "$O/thumbnails")"; [ -n "$TH" ] && cp "$TH"/*.png "$U/" 2>/dev/null
 
-# 4. checks (QA stills stay in the git folder's .tmp)
+# 4. checks (QA stills go to .tmp on the secondary drive)
 DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$F")"
 EXP="$(python3 -c "import json;print(json.load(open('$VDIR/narration/timing.json'))['duration'])")"
 LOUD="$(ffmpeg -nostats -i "$F" -filter_complex ebur128=peak=true -f null - 2>&1 | grep -A12 Summary | tr -s ' ' | grep -E 'I:|Peak:' | tr '\n' ' ')"

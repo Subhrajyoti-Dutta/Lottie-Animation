@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -58,6 +59,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--list-voices", action="store_true", help="list English Edge voices")
     p.add_argument("--version", action="version", version=f"narrate {__version__}")
     return p
+
+
+def project_storage(script: Path) -> bool:
+    """In the video project recordings live on the secondary drive (tools/storage/storage.py): make this video's
+    link, or stop when the drive is not connected. True for any script outside that project."""
+    for p in script.resolve().parents:
+        tool = p / "tools" / "storage" / "storage.py"
+        if tool.is_file():
+            return subprocess.run([sys.executable, str(tool), "ensure", "--lenient"],
+                                  stdout=subprocess.DEVNULL).returncode == 0
+    return True
 
 
 def next_version_dir(base: Path) -> Path:
@@ -145,6 +157,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     out_root = args.out or args.script.resolve().parent / f"{args.script.stem}.narration"
+    if not args.out and not project_storage(args.script):
+        return 1
 
     if args.scan or args.test_words is not None:
         from . import words as W

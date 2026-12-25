@@ -12,6 +12,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 const [vid, ...want] = process.argv.slice(2);
 const root = process.cwd();
+try { execFileSync('python3', ['tools/storage/storage.py', 'ensure', '--lenient'], { stdio: ['ignore', 'ignore', 'inherit'] }); } catch { process.exit(1); } // big files go to the secondary drive
 const dir = fs.readdirSync('videos').find((d) => d.startsWith(vid + '-'));
 const work = path.join(root, '.tmp/stills', vid); fs.rmSync(work, { recursive: true, force: true }); fs.mkdirSync(work, { recursive: true });
 const act = path.join(work, 'active.ts'); fs.writeFileSync(act, `export { video } from '${root}/videos/${dir}/index';\n`);

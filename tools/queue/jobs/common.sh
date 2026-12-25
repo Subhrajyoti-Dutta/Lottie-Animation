@@ -9,6 +9,9 @@ command -v node >/dev/null 2>&1 || export PATH="$HOME/.local/node/bin:$PATH"
 [ -x "${NARRATE_BIN:-}" ] || NARRATE_BIN="$HOME/.venvs/narrate/bin/narrate"
 [ -d "${NARRATE_ENHANCE_VENV:-}" ] || export NARRATE_ENHANCE_VENV="$HOME/.venvs/resemble-enhance"
 [ -d "${NARRATE_ENHANCE_MODEL:-}" ] || export NARRATE_ENHANCE_MODEL="$HOME/.cache/narrate/resemble-enhance/enhancer_stage2"
+# Everything big lives in "Animation Channel" on the secondary drive (tools/storage/storage.py). Without the drive the
+# job stops here with a clear message; it never writes to the main disk instead.
+STORE="$(python3 tools/storage/storage.py ensure)" || { echo "ERROR: job not started, see the message above"; exit 1; }
 # Temp files on disk, not in /tmp: on the laptop /tmp is a 7.7 GB RAM tmpfs with a per-user quota, and a long
 # render's temp files overflow it ("Disk quota exceeded" at the audio merge, seen in 001's 1080p60 render).
 export TMPDIR="$REPO/.tmp/queue-tmp"; mkdir -p "$TMPDIR"
@@ -39,7 +42,7 @@ comps() { npx remotion compositions src/index.ts --quiet 2>/dev/null | tail -1 |
 select_video() { bash tools/video/select.sh "$1" || die "select.sh $1 failed"; }
 # Wait (never fail) while the disk is nearly full, so a full disk pauses the queue instead of breaking a render.
 # Free space to wait for: MIN_FREE_GB (default 6). Logs once per 30 min while waiting.
-free_gb() { df -BG --output=avail "$REPO" | tail -1 | tr -dc 0-9; }
+free_gb() { df -BG --output=avail "$STORE" | tail -1 | tr -dc 0-9; }
 wait_disk() { local need="${1:-${MIN_FREE_GB:-6}}" n=0
   while [ "$(free_gb)" -lt "$need" ]; do
     [ $((n % 6)) = 0 ] && log "WAITING: only $(free_gb) GB free, need $need GB. Free some space and this job continues by itself."

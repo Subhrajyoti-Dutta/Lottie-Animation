@@ -59,6 +59,7 @@ def main():
     force = '--force' in sys.argv
     only = [a for a in sys.argv[1:] if not a.startswith('--')]
     items = json.load(open(os.path.join(ROOT, 'shared', 'images', 'images.json')))
+    if subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'storage', 'storage.py'), 'ensure', '--lenient'], stdout=subprocess.DEVNULL).returncode: sys.exit(1)
     os.makedirs(OUT, exist_ok=True)
     failed = 0
     for it in items:

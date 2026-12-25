@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Thumbnails (designed at 1280x720, saved at 3840x2160 = YouTube's recommended size, checked 2026-12-24) from videos/NNN-*/thumbs.json -> ~/Videos/<NNN Title>/thumbnails/vN/ (newest two kept)
+# Thumbnails (designed at 1280x720, saved at 3840x2160 = YouTube's recommended size, checked 2026-12-24) from videos/NNN-*/thumbs.json -> Animation Channel/<NNN Title>/thumbnails/vN/ (newest two kept)
 . "$(dirname "$0")/common.sh"
 [ -n "$VDIR" ] || die "no folder for video $VID"
 L="python3 tools/outputs/layout.py"

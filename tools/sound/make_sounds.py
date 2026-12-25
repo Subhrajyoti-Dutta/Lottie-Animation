@@ -452,6 +452,8 @@ def main():
     ap.add_argument('--out', default=os.path.join(os.path.dirname(__file__), '..', '..', 'public'))
     ap.add_argument('--only', default='')
     a = ap.parse_args()
+    if os.path.islink(os.path.normpath(a.out)) and not os.path.isdir(a.out):
+        raise SystemExit('STOPPED: the secondary drive is not connected (public/ lives there). Nothing was written.')
     only = set(a.only.split(',')) - {''}
     for name, fn in SFX.items():
         if only and name not in only: continue

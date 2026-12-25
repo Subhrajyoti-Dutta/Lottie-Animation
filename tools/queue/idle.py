@@ -13,6 +13,7 @@ A draft starts only when ALL of these are true, and stops cleanly as soon as one
   - it runs on mains power;
   - no other render or heavy job is running (Apophis, Goedel, anything that uses several cores);
   - enough free memory: MEM_START_GB to start, and never below MEM_STOP_GB while running;
+  - the secondary drive with "Animation Channel" is connected (nothing is ever written to the main disk instead);
   - the draft is not paused.
 Stopping ends the render's processes, so its memory is given back at once (a frozen render would keep it).
 The draft starts again later from the first chapter that is not finished yet.
@@ -24,6 +25,8 @@ import json, os, re, shutil, signal, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools' / 'storage'))
+import storage
 Q = ROOT / '.queue' / 'idle'
 LIST, STATE, PAUSE, LOGS = Q / 'videos.json', Q / 'state.json', Q / 'pause', Q / 'logs'
 SNAP = ROOT / '.tmp' / 'idle'
@@ -142,6 +145,8 @@ class Watch:
 def blocked(w, running=None):
     """Why a draft may not start (or go on); None when the laptop is free."""
     if PAUSE.exists(): return 'paused'
+    try: storage.root()
+    except storage.StorageMissing: return 'the secondary drive with "Animation Channel" is not connected'
     f = w.foreign(running)
     if f: return f
     if not on_mains(): return 'on battery'
@@ -156,10 +161,10 @@ def blocked(w, running=None):
 
 # ---------- the work ----------
 def snapshot(vid):
-    """Fresh copy of the project for this draft (code, this video, media). node_modules is shared by a link."""
+    """Fresh copy of the project's code for this draft. Media, recordings and node_modules are shared by links."""
+    storage.ensure()
     d = SNAP / vid; d.mkdir(parents=True, exist_ok=True)
-    others = [f'/public/{p.name}/' for p in (ROOT / 'public').glob('[0-9][0-9][0-9]') if p.name not in (vid, '001')]
-    ex = ['/.git', '/.tmp', '/.queue', '/node_modules', '/local-files', '/docs', '/src/active.generated.ts', '__pycache__', '.qa', 'script.narration/.cache', 'script.narration/word-tests'] + others
+    ex = ['/.git', '/.tmp', '/.queue', '/node_modules', '/local-files', '/docs', '/src/active.generated.ts', '__pycache__', '.qa', 'script.narration/.cache', 'script.narration/word-tests']
     ex += [f'/videos/{p.name}/narration/script.narration' for p in (ROOT / 'videos').glob('[0-9]*') if not p.name.startswith(vid)]      # recordings of the other videos: gigabytes nobody reads here
     subprocess.run(['rsync', '-a', '--delete', *[f'--exclude={e}' for e in ex], f'{ROOT}/', f'{d}/'], check=True)
     if not (d / 'node_modules').exists(): (d / 'node_modules').symlink_to(ROOT / 'node_modules')

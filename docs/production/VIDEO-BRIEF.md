@@ -112,7 +112,7 @@ check a sha256 after writing).
    re-runs make_scenes.py on the release timing, type-checks, renders
    1080p60 per chapter, joins, measures loudness, copies the .srt, commits
    locally, and writes a report. Output folder:
-   `~/Videos/<NNN Title>/` (draft: "chapter K"/vN.mp4 and full/vN.mp4 at 480p30; final/ only after the user approves; see docs/production/OUTPUTS.md). Read the report;
+   `Animation Channel/<NNN Title>/` on the secondary drive (draft: "chapter K"/vN.mp4 and full/vN.mp4 at 480p30; final/ only after the user approves; see docs/production/OUTPUTS.md). Read the report;
    fix and re-request if anything is off.
 8. Upload kit in `videos/NNN-name/UPLOAD.md`: 3 to 5 title options with a
    pick, description with chapter timestamps (from the release timing.json),

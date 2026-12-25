@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Output layout for every video, outside the git folder (user rule, 2026-12-24).
+"""Output layout for every video, on the secondary drive (user rule, 2026-12-25; tools/storage/storage.py).
 
-    ~/Videos/<NNN Title>/
+    <drive>/Videos/Animation Channel/<NNN Title>/
         chapter 1/v1.mp4, v2.mp4      each chapter's own versions (1080p60, newest two kept)
         chapter 2/...
         full/v1.mp4 (+ v1.srt, v1-chapters.txt)   the latest version of every chapter stitched together
@@ -21,7 +21,20 @@ import hashlib, json, os, re, shutil, sys, time, wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-VIDEOS = Path(os.environ.get('VIDEOS_ROOT', '~/Videos')).expanduser()
+sys.path.insert(0, str(ROOT / 'tools' / 'storage'))
+import storage
+
+
+def videos_root() -> Path:
+    """The Animation Channel folder. Stops with a clear message when the drive is not connected."""
+    if os.environ.get('VIDEOS_ROOT'):
+        return Path(os.environ['VIDEOS_ROOT']).expanduser()
+    try:
+        return storage.root()
+    except storage.StorageMissing as e:
+        sys.exit(str(e))
+
+
 KEEP = 2
 VN = re.compile(r'^v(\d+)(\..+)?$')
 
@@ -41,7 +54,7 @@ def title(vid: str) -> str:
 
 
 def outdir(vid: str) -> Path:
-    d = VIDEOS / f'{vid} {title(vid)}'
+    d = videos_root() / f'{vid} {title(vid)}'
     d.mkdir(parents=True, exist_ok=True)
     return d
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 8K60 for one video, ONLY when the user asks for it. Makes ~/Videos/<NNN Title>/final/:
+# 8K60 for one video, ONLY when the user asks for it. Makes Animation Channel/<NNN Title>/final/:
 #   <slug>-8k60-vN.mp4 next to the final <slug>-1080p60-vN.mp4 it is made from (audio copied from it). Skips cleanly (exit 3) when the estimated size would leave less than
 # 10 GB free. Resumable per chapter (8K chapter parts are scratch in final/.8k-parts-vN, removed after the join).
 . "$(dirname "$0")/common.sh"

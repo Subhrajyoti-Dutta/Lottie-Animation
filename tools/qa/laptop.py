@@ -12,6 +12,8 @@ import os, re, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools' / 'storage'))
+import storage
 os.environ['PATH'] = f"{Path.home()}/.local/node/bin:{os.environ['PATH']}"
 OTHER = re.compile(r'remotion.* render |\bmanim\b')
 
@@ -30,9 +32,11 @@ def on_battery():
 
 
 def main(vid, *chapters):
+    try: storage.ensure()                              # copies, temp files and reports go to the secondary drive
+    except storage.StorageMissing as e: raise SystemExit(str(e))
+    tmp = ROOT / '.tmp' / 'qa-tmp'; tmp.mkdir(parents=True, exist_ok=True); os.environ['TMPDIR'] = str(tmp)
     d = ROOT / '.tmp' / 'qa' / vid; d.mkdir(parents=True, exist_ok=True)
-    skip = [f'/public/{p.name}/' for p in (ROOT / 'public').glob('[0-9][0-9][0-9]') if p.name not in (vid, '001')]
-    ex = ['/.git', '/.tmp', '/.queue', '/node_modules', '/local-files', '/docs', '/src/active.generated.ts', '__pycache__', '.qa', 'script.narration/.cache', 'script.narration/word-tests'] + skip
+    ex = ['/.git', '/.tmp', '/.queue', '/node_modules', '/local-files', '/docs', '/src/active.generated.ts', '__pycache__', '.qa', 'script.narration/.cache', 'script.narration/word-tests']
     ex += [f'/videos/{p.name}/narration/script.narration' for p in (ROOT / 'videos').glob('[0-9]*') if not p.name.startswith(vid)]      # recordings of the other videos: gigabytes nobody reads here
     r = subprocess.run(['rsync', '-a', '--delete', *[f'--exclude={e}' for e in ex], f'{ROOT}/', f'{d}/'])
     if r.returncode not in (0, 24): raise SystemExit(f'rsync failed: {r.returncode}')      # 24: a scratch file vanished meanwhile, harmless

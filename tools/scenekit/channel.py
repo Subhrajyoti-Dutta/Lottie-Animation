@@ -30,16 +30,18 @@ def phrase_time(sid):
     return T
 
 
-def end_screen(sid, who=('ollie', 'stella')):
+def end_screen(sid, who=('ollie', 'stella'), videos='other videos', first=None):
     """YouTube end screen (last 5 to 20 s): two 640 x 360 video slots on the right, a subscribe circle on the left.
     The scene's words: "... the other videos on this channel. Subscribe so ... And keep asking the big questions."
-    followed by [pause 12]. Never names the next video, never says "Outro"."""
+    followed by [pause 12]. Never names the next video, never says "Outro".
+    videos = the words on which the video slots appear; first = [(phrase or None, heading), ...] in place of "Thanks for Watching"."""
     T = phrase_time(sid); tx, ch = SK.tx, SK.ch
+    first = first or [(None, 'Thanks for Watching')]
     SK.scene(sid, [
-        tx('Thanks for Watching', 460, 190, 66, 'lemon', at=T(None, 0.2), until=T('keep asking', -0.3)),
+        *[tx(s, 460, 190 if '\n' not in s else 210, 66 if '\n' not in s else 58, 'lemon', at=T(None, 0.2) if q is None else T(q, -0.1), until=T('keep asking', -0.3) if i == len(first) - 1 else T(first[i + 1][0], -0.13)) for i, (q, s) in enumerate(first)],
         tx('Keep Asking\nthe Big Questions', 460, 210, 58, 'lemon', at=T('keep asking')),
-        dict(t='endslot', kind='video', x=1390, y=335, w=640, at=T('other videos', -0.4), sfx=[[T('other videos'), 'reveal', 3]]),
-        dict(t='endslot', kind='video', x=1390, y=755, w=640, phase=0.8, at=T('other videos', 0.3)),
+        dict(t='endslot', kind='video', x=1390, y=335, w=640, at=T(videos, -0.4), sfx=[[T(videos), 'reveal', 3]]),
+        dict(t='endslot', kind='video', x=1390, y=755, w=640, phase=0.8, at=T(videos, 0.3)),
         dict(t='endslot', kind='subscribe', x=460, y=560, w=300, color='lemon', at=T('Subscribe', -0.2), sfx=[[T('Subscribe'), 'reveal', 3]]),
         ch(who[0], 690, 1000, 280, [[0, 'happy'], [T('keep asking'), 'excited']], pose=[[0, 'wave'], [T('Subscribe'), 'point'], [T('keep asking', -0.4), 'wave']]),
         ch(who[1], 240, 1000, 280, [[0, 'happy'], [T('Subscribe'), 'excited']], pose=[[0, None], [T('Subscribe'), 'point'], [T('keep asking', -0.4), None]]),
