@@ -30,6 +30,20 @@ def _same_spot(a, b):
     return abs(y - Y) < h + H and abs(x - X) < w + W
 
 
+def merge_captions(rows):
+    """Two captions that follow each other too fast become one: rows of (scene, start of A, start of B, new text)."""
+    for sid, a, b, new in rows:
+        sc = next(x for x in SK.S if x['id'] == sid)
+        T = [e for e in sc['els'] if e['t'] == 'text' and isinstance(e.get('s'), str)]
+        A = next((e for e in T if e['s'].startswith(a)), None); B = next((e for e in T if e is not A and e['s'].startswith(b)), None)
+        if not A or not B: raise SystemExit(f'merge_captions {sid}: {a!r} or {b!r} not found')
+        A['s'] = new; A['size'] = min(_last(A.get('size', 72)), int(900 / (0.53 * max(map(len, new.split(chr(10)))))))
+        if B.get('until') is None: A.pop('until', None)
+        else: A['until'] = B['until']
+        if B.get('sfx') and not A.get('sfx'): A['sfx'] = B['sfx']
+        sc['els'].remove(B)
+
+
 def fit_captions(skip=()):
     moved = 0
     for sc in SK.S:
@@ -61,6 +75,15 @@ def fit_captions(skip=()):
                 lack = need[i] - (en[i] - st[i])
                 if lack > 0 and i + 1 < n:        # the next one waits a little
                     d = min(lack, LATE); st[i + 1] = max(st[i + 1], min(s0[i + 1] + d, en[i + 1] - 0.8)); en[i] = max(en[i], st[i + 1] - GAP)
+            for _ in range(3):                    # neighbours share what is left, so none of them only flashes
+                for i in range(n - 1):
+                    if en[i] < st[i + 1] - 0.6: continue
+                    va, vb = en[i] - st[i] - FADE, en[i + 1] - st[i + 1] - FADE
+                    ra, rb = va / (need[i] - FADE), vb / (need[i + 1] - FADE)
+                    if min(ra, rb) >= 0.8 or abs(ra - rb) < 0.12: continue
+                    d = (va * (need[i + 1] - FADE) - vb * (need[i] - FADE)) / (need[i] + need[i + 1] - 2 * FADE)   # >0: the second one comes earlier
+                    new = min(max(st[i + 1] - d, s0[i + 1] - EARLY), s0[i + 1] + LATE)
+                    st[i + 1] = new; en[i] = new - GAP
             for e, a, b, a0, b0 in zip(r, st, en, s0, e0):
                 if abs(a - a0) > 0.02: e['at'] = round(max(0.0, a / L), 4); moved += 1
                 if abs(b - b0) > 0.02: e['until'] = round(min(1.0, b / L), 4)

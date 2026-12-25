@@ -24,6 +24,16 @@
 
     Chapters
     0:00 The Cricket and the Pond
+    0:44 Why a Parasite Wants You Dead
+    1:39 Level One: The Nudge
+    2:41 Level Two: The Timetable
+    3:55 Level Three: The Leash
+    5:13 Level Four: The Puppet
+    6:31 Level Five: The Surgeon
+    7:34 Level Six: One Gene
+    8:32 The Cat Parasite
+    9:51 Is It Steering You?
+    11:04 Who Is Really in Control?
 
     Sources
     - Lafferty & Morris 1996, Ecology 77(5): killifish and birds

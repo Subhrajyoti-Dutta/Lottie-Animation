@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'tools', 
 from scenekit import *
 import scenekit as sk
 from channel import end_screen, finish_checked
-from captions import fit_captions
+from captions import fit_captions, merge_captions
 from places import finish_places
 init(__file__)
 
@@ -724,5 +724,29 @@ sk.S[-1]['els'][-1]['entrance'] = 'peek'
 sk.S[-1]['els'].insert(0, dict(t='x000_sky', x=960, y=540, tint='violet', gr=1, ident='sky', enter='fade', nokey=True)); sk.S[-1]['floor'] = False
 
 finish_places()
+merge_captions([
+    ('S01', 'Ollie Is a Cricket', 'A Pond', 'Ollie the Cricket Finds a Pond'),
+    ('S03', "He's Going in", 'Not Because He', "He's Going In... but Not to Drink!"),
+    ('S09', 'Wrong Place', '...Wrong Time', 'Wrong Place, Wrong Time!'),
+    ('S10', 'A Gentle Nudge', '...or the Steering', 'A Gentle Nudge... or the Wheel!'),
+    ('S16', 'Just a Nudge', 'A Nudge Is Enough', 'Just a Nudge, and It Is Enough!'),
+    ('S19', '...but It Needs', "Cows Don't Eat", 'But It Needs a Cow... and Cows Eat Grass!'),
+    ('S23', 'Not a Mistake', '...a Timetable', "It's a Timetable!"),
+    ('S25', '...Inside Your', 'Sorry About That', '...Inside Your Belly! (Sorry)'),
+    ('S26', 'It Needs a Ride', 'Splash', 'It Needs a Ride... Splash!'),
+    ('S28', 'Not Thirst', '...Light', 'Not Thirst... Light!'),
+    ('S39', 'But Inside the Brain', 'Nothing', 'Inside the Brain? Nothing!'),
+    ('S41', 'Sting 2', '...Into the Brain', 'Sting 2: Into the Brain!'),
+    ('S42', 'It Can Still Walk', '...and Run', 'It Can Still Walk and Run!'),
+    ('S43', 'By the Antenna', '...and Home', 'Home by the Antenna'),
+    ('S43', 'Like a Dog', 'Almost a Real', 'Like a Dog on a Leash!'),
+    ('S52', 'Babies: Only', 'Cats', 'Babies: Only in Cats!'),
+    ('S53', 'In the Muscles', 'Waiting', 'Hidden, Waiting... for a Cat'),
+    ('S56', 'More Likely to Leave', '...or to Lead', 'They Leave Home, or Lead the Pack!'),
+    ('S61', 'Which Causes', 'Nobody Knows', 'Which Causes Which? Nobody Knows!'),
+    ('S64', 'Almost Certainly', 'Probably', 'Almost Certainly Not a Zombie. Probably.'),
+    ('S67', 'The Most Private', 'Even That', 'Even Your Wishes Can Be Hijacked!'),
+    ('S68', 'Just an Ant', '...or Not', 'Just an Ant... or Not in Charge!'),
+])
 fit_captions()
 finish_checked(expect=[f'S{i:02d}' for i in range(1, 70)])
