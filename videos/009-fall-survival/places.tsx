@@ -25,7 +25,7 @@ const fallen = (v: number, m: any, p: number, t: number, sec: number) => {
 // from below (kind: 'fields' | 'snow' | 'jungle' | 'valley'); items: mountain (Everest's height), sun
 reg('x009_air2', (el, p, t, lt) => {
   const d = c01(N(el.day, p, 1)), [a, b] = skyAt(d), h = has(el, ['sun']), L = c01(N(el.land, p, 0)), sec = el.sec ?? 8;
-  const off = fallen(el.v ?? 300, el.m, p, t, sec), ly = 1320 - 560 * ez(L), k = el.kind ?? 'fields';
+  const off = (el.o0 ?? 0) + fallen(el.v ?? 300, el.m, p, t, sec), tc = t + (el.t0 ?? 0), ly = 1320 - 560 * ez(L), k = el.kind ?? 'fields';
   const W = 2500, H = 1700;
   const near = [mix('#2C3E7C', '#79C06F', d), mix('#34508C', '#A6D27A', d), mix('#2A4A80', '#E8D27C', d), mix('#355A8C', '#5FB070', d)];
   return P(el, lt, <g>
@@ -40,9 +40,9 @@ reg('x009_air2', (el, p, t, lt) => {
       {k === 'jungle' && <g><rect x={-120} y={ly + 20} width={2160} height={700} fill={mix('#1E5A54', '#2F8A58', d)} />{Array.from({ length: 34 }, (_, i) => { const r = Math.floor(i / 12), x = -120 + (i % 12) * 190 + r * 80 + 40 * rnd(i, 44), y = ly + 30 + r * 100; return <g key={i}><circle cx={x + 3 * Math.sin(t + i)} cy={y} r={96 + 30 * rnd(i, 45)} fill={mix(['#2F8A58', '#3FA060', '#4DB46C'][(i + r) % 3], '#1C3A5C', (1 - d) * 0.5)} /><circle cx={x + 26} cy={y - 34} r={34} fill="#A8E08A" opacity={0.25} /></g>; })}</g>}
       {k === 'valley' && <g><path d={`M-120,${ly - 90} L240,${ly - 230} L520,${ly - 70} L880,${ly - 260} L1240,${ly - 80} L1620,${ly - 240} L2040,${ly - 60} V1300 H-120Z`} fill={mix('#3F4F96', '#8CB4D0', d)} /><path d={`M-120,${ly} Q500,${ly - 70} 1000,${ly - 10} T2040,${ly - 30} V1300 H-120Z`} fill={mix('#316E86', '#6FBE74', d)} /><path d={`M900,${ly - 10} Q1080,${ly + 60} 960,${ly + 130} T1140,1300 H1010 Q880,${ly + 230} 900,${ly + 140} T860,${ly}Z`} fill={mix('#3C6FB4', '#6CC4EA', d)} /></g>}
     </g>}
-    {Array.from({ length: el.n ?? 11 }, (_, i) => {
+    {Array.from({ length: 11 }, (_, i) => {
       const z = rnd(i, 46), s = 0.8 + 1.7 * z, sp = 0.45 + 0.9 * z; const y = H - 260 - ((((off * sp + rnd(i, 47) * H) % H) + H) % H);
-      return <Cloud key={i} x={((((-200 + (i / (el.n ?? 11)) * W + 130 * rnd(i, 48) + 6 * t * z) % W) + W) % W) - 300} y={y} s={s} o={(0.34 + 0.4 * z) * (0.35 + 0.65 * d) * (y < 260 ? 0.55 : 1)} />;
+      return <Cloud key={i} x={((((-200 + (i / 11) * W + 130 * rnd(i, 48) + 6 * tc * z) % W) + W) % W) - 300} y={y} s={s} o={(0.34 + 0.4 * z) * (0.35 + 0.65 * d) * (0.5 + 0.5 * c01((y - 170) / 260))} />;
     })}
   </g>);
 });

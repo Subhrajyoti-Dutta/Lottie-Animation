@@ -368,6 +368,7 @@ function drawChar(el: El, p: number, t: number, sceneSec: number, idx: number, e
   const gaze: [number, number] = el.look ? el.look : [E.gaze[0] + lookAround(t, seed)[0], 0];
   const hh = kf(el.h, p, 300);
   // Costume props worn by the cast (wear=[{t:'x008_antennae', at:'head', scale:1, dx:0, dy:0, wrot:0, flip:false, behind:false}];
+  // show (keyframes 0..1) puts it on or takes it off softly;
   // k works as the type too, and t:'icon' + k:'rock' draws a shared icon):
   // drawn inside the character's own body transform, so they bob, lean and squash with it.
   // Units are the character's view box (260 x 338, feet at y 318); anchors: head, face, body, back, feet.
@@ -379,7 +380,7 @@ function drawChar(el: El, p: number, t: number, sceneSec: number, idx: number, e
       <div key={(behind ? 'b' : 'f') + i} style={{ position: 'absolute', left: -130 * sc, top: -318 * sc, width: 260 * sc, height: 338 * sc, pointerEvents: 'none' }}>
         <div style={{ position: 'absolute', width: 260, height: 338, transformOrigin: '0 0',
           transform: `scale(${sc}) translate(${r.dx ?? 0}px, ${r.dy ?? 0}px) translate(130px, 318px) rotate(${r.rot ?? 0}deg) scale(${r.sx ?? 1}, ${r.sy ?? 1}) translate(-130px, -318px)` }}>
-          <div style={{ position: 'absolute', left: ax + (w.dx ?? 0), top: ay + (w.dy ?? 0), transform: `scale(${(w.scale ?? 1) * (w.flip ? -1 : 1)}, ${w.scale ?? 1}) rotate(${w.wrot ?? 0}deg)` }}>
+          <div style={{ position: 'absolute', opacity: w.show === undefined ? 1 : kf(w.show, p, 1), marginTop: w.show === undefined ? 0 : -34 * (1 - kf(w.show, p, 1)), left: ax + (w.dx ?? 0), top: ay + (w.dy ?? 0), transform: `scale(${(w.scale ?? 1) * (w.flip ? -1 : 1)}, ${w.scale ?? 1}) rotate(${w.wrot ?? 0}deg)` }}>
             {draw({ ...w, t: w.t ?? w.k }, p, t, t, sceneSec)}
           </div>
         </div>

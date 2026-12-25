@@ -5,6 +5,7 @@ import scenes from './scenes.json';
 import timing from './narration/timing.json';
 import thumbs from './thumbs.json';
 import './props';
+import '../../shared/engine/skies';
 
 /** Music bed per chapter, index from 0: 'wonder' | 'tension' | 'mystery' | 'outro' (last chapter defaults to outro). */
 const music: Record<number, MusicName> = {

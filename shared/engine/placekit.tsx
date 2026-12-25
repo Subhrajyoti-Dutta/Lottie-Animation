@@ -17,11 +17,21 @@ export const P = (el: any, lt: number, kids: React.ReactNode) => {
   const [fx, fy] = el.from ?? [960, 520]; const r = irisReach(fx, fy) * ez(c01(lt / IRIS)) ** 1.25; const id = `iris6${el.t}`;
   return S(<g transform="translate(-960,-540)"><defs><clipPath id={id}><circle cx={fx} cy={fy} r={Math.max(0.1, r)} /></clipPath></defs><g clipPath={`url(#${id})`}>{kids}</g><circle cx={fx} cy={fy} r={r} fill="none" stroke={C.lemon} strokeWidth={14 * (1 - lt / IRIS)} opacity={0.7} /></g>);
 };
-/** Registers a place. When the same place carries over with other furniture (`was` = the old items, `swap` 0..1), the
+/** Registers a place. When the same place carries over with other furniture (`was` = the old items, '*' = the usual ones, `swap` 0..1), the
  *  furniture blends from one set to the other instead of popping. */
-export const regPlace = (name: string, fn: (el: any, p: number, t: number, lt: number) => React.ReactNode) => registerElement(name, (el, p, t, lt) => {
+// Two copies of the same place on screen at once (an old one leaving, a new one opening) must not share their colour
+// blends: SVG looks an id up in the whole page, so the copy marked `dup` gets ids of its own.
+const ownIds = (n: any): any => {
+  if (Array.isArray(n)) return n.map(ownIds);
+  if (!React.isValidElement(n)) return n;
+  const q: any = {};
+  for (const [k, v] of Object.entries(n.props as any)) q[k] = k === 'children' ? (typeof v === 'function' ? v : ownIds(v)) : k === 'id' ? `${v}-dup` : typeof v === 'string' && v.startsWith('url(#') ? v.replace(')', '-dup)') : v;
+  return { ...(n as any), props: q };
+};
+export const regPlace = (name: string, draw: (el: any, p: number, t: number, lt: number) => React.ReactNode) => registerElement(name, (el, p, t, lt) => {
+  const fn = (e: any, ...r: [number, number, number]) => (el.dup ? ownIds(draw(e, ...r)) : draw(e, ...r));
   const k = el.was ? c01(kf(el.swap, p, 1)) : 1;
-  return k >= 1 ? fn(el, p, t, lt) : S(<g><g>{fn({ ...el, items: el.was }, p, t, lt)}</g><g opacity={ez(k)}>{fn(el, p, t, lt)}</g></g>);
+  return k >= 1 ? fn(el, p, t, lt) : S(<g><g>{fn({ ...el, items: el.was === '*' ? undefined : el.was }, p, t, lt)}</g><g opacity={ez(k)}>{fn(el, p, t, lt)}</g></g>);
 });
 export const sh = (c: string, m = 0.3) => mix(c, C.deep, m);
 export const T: React.FC<{ x: number; y: number; s: number; c?: string; a?: any; f?: string; o?: number; children: React.ReactNode }> = ({ x, y, s, c = C.paper, a = 'middle', f = 'Fredoka', o = 1, children }) => (

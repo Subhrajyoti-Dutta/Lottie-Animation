@@ -10,7 +10,7 @@ from scenekit import *
 import scenekit as sk
 from channel import end_screen, finish_checked
 from captions import fit_captions, merge_captions
-from places import finish_places, end_sky
+from places import finish_places, settle, end_sky
 init(__file__)
 
 
@@ -601,6 +601,7 @@ end_screen('S69', who=('stella', 'bo'), videos='strange places', first=[(None, '
 end_sky()
 
 # ---------------------------------------------------------------- write
+settle(('S08', 'crack'), ('S61', 'ghostO'))
 finish_places()
 merge_captions([  # two captions that would each be gone too fast become one
     ('S24', 'Not Broke', '...but', 'Broke... One Day'), ('S39', 'But Why', 'A Thick', 'Why? A Layer of Old Salt!'), ('S51', 'The Last', '1 Giant', 'Ice Age: 1 Giant Lake!'),

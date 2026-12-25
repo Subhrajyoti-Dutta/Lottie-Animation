@@ -21,7 +21,36 @@ def end_sky(tint='violet'):
     SK.S[-1]['floor'] = False
 
 
+def fade_wear():
+    """A cast member who carries over puts a new hat or glasses on (or takes them off) in half a second, never in one frame."""
+    key = lambda w: (w.get('t'), w.get('k'), w.get('at'))
+    for prev, cur in zip(SK.S, SK.S[1:]):
+        if SK.WIN[cur['id']]['first']: continue
+        f = round(0.5 / SK.secs(cur['id']), 4)
+        for e in cur['els']:
+            if e.get('t') != 'char' or _num(e.get('at')) > 0.06: continue
+            o = next((q for q in prev['els'] if q.get('t') == 'char' and q.get('who') == e.get('who') and (q.get('until') or 1) >= 1), None)
+            if not o: continue
+            A, B = o.get('wear') or [], e.get('wear') or []
+            ka, kb = [key(w) for w in A], [key(w) for w in B]
+            if ka == kb: continue
+            e['wear'] = [w if key(w) in ka else dict(w, show=[[0, 0], [f, 1]]) for w in B] + [dict({k: v for k, v in w.items() if k != 'show'}, show=[[0, 1], [f, 0]]) for w in A if key(w) not in kb]
+
+
+def _num(v): return v if isinstance(v, (int, float)) else 0
+
+
+def settle(*items, secs=0.8):
+    """A setting of a place that the next scene no longer uses goes back to rest smoothly instead of in one frame.
+    items: (scene, setting) or (scene, setting, resting value). Call before finish_places()."""
+    for sid, key, *to in items:
+        i = next(i for i, s in enumerate(SK.S) if s['id'] == sid); po, pn = _last_place(SK.S[i - 1]), _place(SK.S[i])
+        assert po and pn and po['ident'] == pn['ident'] and key not in pn, (sid, key)
+        pn[key] = [[0, _last(po[key])], [round(secs / SK.secs(sid), 4), to[0] if to else 0]]
+
+
 def finish_places():
+    fade_wear()
     for s in SK.S:
         s['els'] = [e for e in s['els'] if e]
         for e in s['els']:
@@ -32,8 +61,8 @@ def finish_places():
         po, pn = _last_place(prev), _place(cur)
         if not po or not pn: continue
         if po['ident'] == pn['ident']:
-            if po.get('items') != pn.get('items') and 'items' in po and 'items' in pn:
-                pn['was'] = po['items']; pn['swap'] = [[0, 0], [round(0.9 / SK.secs(cur['id']), 4), 1]]
+            if po.get('items') != pn.get('items'):
+                pn['was'] = po.get('items', '*'); pn['swap'] = [[0, 0], [round(0.9 / SK.secs(cur['id']), 4), 1]]
             continue
         m = next((e for e in prev['els'] if e['t'] == 'char' and e['who'] in {c.get('who') for c in cur['els']} and (e.get('until') or 1) >= 1), None)
         if not m: m = next((e for e in prev['els'][::-1] if e['t'] == 'char' and (e.get('until') or 1) >= 1), None)
@@ -42,6 +71,10 @@ def finish_places():
         old = {k: (_last(v) if k != 'items' else v) for k, v in po.items() if k not in ('from', 'at', 'was', 'swap')}
         old['until'] = round(1.9 * f, 4); pn['at'] = round(0.1 * f, 4)
         cur['els'].insert(0, old)
+    for s in SK.S:                                   # the same place twice in one scene: the first gets colour blends of its own
+        pl = [e for e in s['els'] if str(e.get('ident', '')).startswith('place-')]
+        for i, e in enumerate(pl):
+            if any(o['t'] == e['t'] for o in pl[i + 1:]): e['dup'] = 1
 
 
 def finish_sky(tints, default='blue', own=()):

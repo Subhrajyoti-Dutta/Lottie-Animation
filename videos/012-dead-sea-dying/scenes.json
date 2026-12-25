@@ -1473,6 +1473,16 @@
       4
      ]
     ],
+    "crack": [
+     [
+      0,
+      1
+     ],
+     [
+      0.083,
+      0
+     ]
+    ],
     "backdrop": true
    },
    {
@@ -5453,6 +5463,7 @@
     "salt": 1,
     "sfx": "glide_up",
     "until": 0.2415,
+    "dup": 1,
     "backdrop": true
    },
    {
@@ -6268,6 +6279,7 @@
      "umbrella"
     ],
     "until": 0.208,
+    "dup": 1,
     "backdrop": true
    },
    {
@@ -6437,6 +6449,7 @@
      "palms"
     ],
     "until": 0.2395,
+    "dup": 1,
     "backdrop": true
    },
    {
@@ -8527,6 +8540,7 @@
     "snow": 1,
     "pile": 1,
     "until": 0.4330685618729097,
+    "dup": 1,
     "backdrop": true
    },
    {
@@ -8760,6 +8774,7 @@
     "snow": 1,
     "pile": 1,
     "until": 0.2218,
+    "dup": 1,
     "backdrop": true
    },
    {
@@ -10924,6 +10939,16 @@
     "salt": 0.55,
     "m": 560,
     "until": 0.8661532374100719,
+    "ghostO": [
+     [
+      0,
+      1
+     ],
+     [
+      0.0863,
+      0
+     ]
+    ],
     "backdrop": true
    },
    {
@@ -11474,6 +11499,7 @@
     "off": 1,
     "sfx": "fall",
     "until": 0.1993,
+    "dup": 1,
     "backdrop": true
    },
    {

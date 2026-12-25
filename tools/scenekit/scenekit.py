@@ -39,7 +39,7 @@ LN = math.log
 
 # ---------------------------------------------------------------- text helpers
 SMALL = {'a', 'an', 'and', 'the', 'of', 'to', 'in', 'on', 'or', 'not', 'for', 'at', 'by', 'is', 'vs', 'as', 'but', 'from', 'into'}
-KEEP = {'TB': 'TB', 'NASA': 'NASA', 'ESA': 'ESA', 'DNA': 'DNA', 'USGS': 'USGS', 'WHO': 'WHO', 'SETI': 'SETI', 'AD': 'AD', 'BC': 'BC',
+KEEP = {'TB': 'TB', 'AI': 'AI', 'NASA': 'NASA', 'ESA': 'ESA', 'DNA': 'DNA', 'USGS': 'USGS', 'WHO': 'WHO', 'SETI': 'SETI', 'AD': 'AD', 'BC': 'BC',
         'UK': 'UK', 'US': 'US', 'USA': 'USA', 'CO2': 'CO2', 'REM': 'REM', 'HSAM': 'HSAM', 'MRSA': 'MRSA', 'GPS': 'GPS', 'TV': 'TV',
         'DART': 'DART', 'NEO': 'NEO', 'JPL': 'JPL', 'MIT': 'MIT', 'UN': 'UN', 'EU': 'EU', 'CDC': 'CDC', 'NIH': 'NIH',
         'LIGO': 'LIGO', 'GW': 'GW', 'UV': 'UV', 'ICU': 'ICU', 'AMR': 'AMR', 'NPS': 'NPS', 'VEI': 'VEI', 'ESO': 'ESO'}
@@ -315,7 +315,7 @@ LEAD_SKIP = {'char', 'cap', 'line', 'arrow', 'burst'}
 
 
 _SIZE = dict(ship='s', icon='s', sun='r', globe='r', photo='s', bh='r')  # sizes the engine carries over by itself
-_NOT_LOOK = {'x', 'y', 't', 'at', 'until', 'enter', 'sfx', 'ident', 'morphKey', 'nokey', 'isGround', 'secs', 'fadeEnd', 'swapType', 'exit', 'on', 'idx'}
+_NOT_LOOK = {'dup', 'x', 'y', 't', 'at', 'until', 'enter', 'sfx', 'ident', 'morphKey', 'nokey', 'isGround', 'secs', 'fadeEnd', 'swapType', 'exit', 'on', 'idx'}
 
 
 def _edge(v, last):
@@ -342,6 +342,8 @@ def carry_jumps(a, b):
                     if sorted(va) == sorted(vb): continue
                 if k in ('from', 'to') and 'v' in eb: continue
                 if vb is True and va not in (None, False): continue  # a cue that has happened by now
+                # a place's setting that is left out falls back to its usual value (nearly always 0)
+                if str(eb.get('ident', '')).startswith('place-') and k != 'swap' and isinstance(ea.get(k, eb.get(k)), list) and (va is None) != (vb is None) and isinstance(va if vb is None else vb, (int, float)) and (va or vb): out.append(f"carry UNSET {a['id']} -> {b['id']}: {eb['t']} {k}: {va} then {vb}")
                 if va != vb and va is not None and vb is not None: out.append(f"carry JUMP {a['id']} -> {b['id']}: {eb['t']} {k}: {str(va)[:40]} then {str(vb)[:40]}")
             break
     return out

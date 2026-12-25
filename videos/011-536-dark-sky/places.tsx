@@ -196,7 +196,7 @@ reg('x011_lineupwall', (el, p, t, lt) => { const X = [560, 1080, 1600], O = [K1(
 /** A paper card pinned to the board. k: letter | tree | ice | sun | volcano | bread | q | snow | phone. */
 registerElement('x011_pin', (el, p, t, lt) => {
   const k = el.k, a = ez(c01(lt / 0.55)), sw = 1.4 * Math.sin(t * 1.1 + (el.ph ?? 0));
-  return S(<g transform={`rotate(${(el.r ?? 0) + sw + 14 * (1 - a)}) scale(${(el.s ?? 1) * (0.5 + 0.5 * a)})`}><g transform="translate(0,130)">
+  return S(<g transform={`rotate(${(el.r ?? 0) + sw + 14 * (1 - a)}) scale(${(el.s ?? 1) * (0.5 + 0.5 * a)})`} opacity={c01(lt / 0.25)}><g transform="translate(0,130)">
     <rect x={-120} y={-130} width={240} height={270} rx={8} fill="#FFFBF0" /><rect x={-100} y={-110} width={200} height={176} rx={6} fill={{ letter: '#E8D6AE', tree: '#BFE4C0', ice: '#BFE0F4', sun: '#A9B8D2', volcano: '#D9C2D8', bread: '#F6DDB0', q: '#D7D0F0', snow: '#C9DCF2' }[k as string] ?? '#DDE4F4'} />
     {k === 'letter' && <g><path d="M-62,-80 H62 V36 H-62Z" fill="#FFF6DC" /><path d="M-62,-80 Q-74,-66 -62,-52 M62,36 Q76,24 62,12" fill="none" stroke="#C9A86A" strokeWidth={8} />{[0, 1, 2, 3].map((i) => <path key={i} d={`M-44,${-56 + i * 24} q12,-8 22,0 t22,0 t22,0 ${i < 3 ? 't16,0' : ''}`} fill="none" stroke="#8A6A4A" strokeWidth={5} />)}</g>}
     {k === 'tree' && <g transform="translate(0,-22)">{[72, 58, 46, 40, 24, 10].map((r, i) => <circle key={i} r={r} fill={i % 2 ? '#F0B66C' : '#D9924C'} />)}<circle r={43} fill="none" stroke={C.red} strokeWidth={5} /></g>}

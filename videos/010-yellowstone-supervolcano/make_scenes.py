@@ -10,7 +10,7 @@ from scenekit import *
 import scenekit as sk
 from channel import end_screen, finish_checked
 from captions import fit_captions
-from places import finish_places, end_sky
+from places import finish_places, settle, end_sky
 init(__file__)
 
 
@@ -134,7 +134,7 @@ scene('S07', [
 a = A('S08')
 EM, FA, CK = a('A volcano empties', -0.1), a('the ground above', -0.1), a("It's less like", -0.1)
 scene('S08', [
-    place('sinks', erupt=[[0, 0], [EM, 0.05], [a('so fast'), 1], [a('falls in', 0.8), 1], [CK, 0.4]], drain=ramp(EM, FA), fall=ramp(FA, a('falls in', 0.7)), sfx=[[EM, 'big', 3], [FA, 'fall', 4]], until=CK + 0.12),
+    place('sinks', erupt=[[0, 0], [EM, 0.05], [a('so fast'), 1], [a('falls in', 0.1), 1], [CK + 0.1, 0.4]], drain=ramp(EM, FA), fall=ramp(FA, a('falls in', 0.7)), sfx=[[EM, 'big', 3], [FA, 'fall', 4]], until=CK + 0.12),
     home('lamp', 'window', at=CK), X('cake', 1100, 640, s=165, k=ramp(a('sinks', -0.3), min(1, a('middle', 0.3))), at=CK + 0.03, sfx=[[a('sinks', -0.2), 'glide_down', 4]]), ch('ollie', 420, G, 320, [[CK, 'happy'], [a('sinks', -0.2), 'shocked']], pose=[[CK, 'reach'], [a('sinks', -0.2), 'armsUp']], at=min(0.97, CK + 0.11)),
     head('How Do You Get a Hole?', a('How do you', -0.1), 'paper', 84, until=EM - 0.005), head('It Empties Itself...', EM, 'paper', 88, until=FA - 0.005), head('...and the Ground Falls In!', FA, 'paper', 84, until=CK - 0.005), head('Like a Cake That Sinks!', CK, size=88),
 ], **OUT)
@@ -217,7 +217,7 @@ scene('S17', [
 a = A('S18')
 LK, WR = a('a giant lake', -0.1), a('And that picture', -0.1)
 scene('S18', [
-    place('under', lava=ramp(LK, a('glowing lava', 0.2)), show=ramp(LK - 0.03, LK + 0.03)),
+    place('under', lava=ramp(LK, a('glowing lava', 0.2)), show=ramp(LK - 0.03, LK + 0.09)),
     ch('ollie', 420, TOP, 160, [[0, 'happy'], [LK, 'scared'], [WR, 'confused']], pose=[[0, 'chin'], [LK, 'armsUp'], [WR, 'shrug']], at=a(0.1)),
     dict(t='strike', x=960, y=800, s=520, at=WR, sfx=[[WR, 'impact', 4]]),
     head('What Does It Look Like Inside?', a('what does it', -0.1), 'paper', 76, until=LK - 0.005), head('A Giant Lake of Lava?', LK, 'paper', 88, until=WR - 0.005), head('Wrong!', WR, 'flamingo', 120),
@@ -618,9 +618,12 @@ scene('S68', [
     head('The Real Danger Today?', a('So the most', -0.1), 'paper', 84, until=BW_ - 0.005), head('The Boiling Water!', BW_, 'flamingo', 100, until=KS - 0.005), head('Kiki, Stay on the Path!', KS, size=92),
 ], **OUT)
 end_screen('S69', who=('kiki', 'reggie'))
+for e in sk.S[-1]['els']:                             # the hats of the walk come off smoothly, no party hats pop on
+    if e['t'] == 'char': e['hat'] = False
 end_sky()
 
 # ---------------------------------------------------------------- write
+settle(('S19', 'lava'), ('S20', 'waves'))
 finish_places()
 fit_captions()
 finish_checked(expect=[f'S{i:02d}' for i in range(1, 70)])

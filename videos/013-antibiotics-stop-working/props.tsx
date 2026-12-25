@@ -32,7 +32,7 @@ const germCap = (r: number, k: number, wob: number) => k > 0 && (
  * One faceless germ centred on (0,0). shape: 'rod' (E. coli, Klebsiella), 'ball' (staph: a grape cluster)
  * or 'comma'. capped 0..1 grows the resistance cap. dead 0..1 shrinks, greys and fades it with a small pop.
  */
-const germ = (r: number, color: string, shape: string, capped: number, dead: number, t: number, i: number) => {
+export const germ = (r: number, color: string, shape: string, capped: number, dead: number, t: number, i: number) => {
   const c = mix(col(color), GREY, dead);
   const hi = mix(c, '#FFFFFF', 0.35);
   const wob = Math.sin(t * 3.1 + i * 1.7);
@@ -143,7 +143,7 @@ registerElement('x013_crowd', (el, p, t) => {
 // ---------------------------------------------------------------- pills, vials, dishes
 
 /** A capsule of half-length s (two colours). dead 0..1 greys it out and cracks it. */
-const pillShape = (s: number, dead: number, color = 'flamingo') => {
+export const pillShape = (s: number, dead: number, color = 'flamingo') => {
   const a = mix(col(color), GREY, dead);
   const b = mix(C.paper, LIGHT, dead);
   const crack = ez((dead - 0.4) / 0.4);
@@ -809,9 +809,11 @@ registerElement('x013_gown', () => S(
 /** A white lab coat collar (two lapels) worn over the body. */
 registerElement('x013_coat', () => S(
   <g>
-    <path d="M-50,-30 L-8,30 L-20,90 L-70,90 L-74,-10Z" fill={C.paper} />
-    <path d="M50,-30 L8,30 L20,90 L70,90 L74,-10Z" fill={C.paper} />
-    <path d="M-50,-30 L-8,30 M50,-30 L8,30" stroke={LIGHT} strokeWidth={4} />
+    <path d="M-72,-34 L-34,-34 L0,22 L34,-34 L72,-34 Q80,16 82,66 Q0,76 -82,66 Q-80,16 -72,-34Z" fill={C.paper} />
+    <path d="M-34,-34 L0,22 L-26,16 L-50,-12Z M34,-34 L0,22 L26,16 L50,-12Z" fill={mix(C.paper, LIGHT, 0.55)} />
+    <path d="M0,22 V70" stroke={LIGHT} strokeWidth={4} />
+    <circle cx={10} cy={38} r={4} fill={C.cobalt} /><circle cx={10} cy={56} r={4} fill={C.cobalt} />
+    <path d="M-62,34 h30 v20 q-15,6 -30,0Z" fill="none" stroke={LIGHT} strokeWidth={4} strokeLinejoin="round" />
   </g>,
 ));
 

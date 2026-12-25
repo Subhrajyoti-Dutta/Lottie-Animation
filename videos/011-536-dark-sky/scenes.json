@@ -782,6 +782,19 @@
     "y": 540,
     "ident": "place-den",
     "enter": "iris",
+    "was": [
+     "lamp"
+    ],
+    "swap": [
+     [
+      0,
+      0
+     ],
+     [
+      0.0816,
+      1
+     ]
+    ],
     "backdrop": true
    },
    {
@@ -1721,6 +1734,7 @@
      "camp"
     ],
     "until": 0.2327,
+    "dup": 1,
     "backdrop": true
    },
    {
@@ -3384,6 +3398,16 @@
      "cypress",
      "village"
     ],
+    "veil": [
+     [
+      0,
+      1
+     ],
+     [
+      0.127,
+      0
+     ]
+    ],
     "backdrop": true
    },
    {
@@ -3572,6 +3596,7 @@
      "cypress",
      "village"
     ],
+    "veil": 0,
     "until": 0.2627,
     "backdrop": true
    },
@@ -5776,6 +5801,17 @@
     "ident": "place-woods",
     "enter": "iris",
     "items": [],
+    "was": "*",
+    "swap": [
+     [
+      0,
+      0
+     ],
+     [
+      0.0993,
+      1
+     ]
+    ],
     "backdrop": true
    },
    {
@@ -6160,6 +6196,7 @@
     "gold": 0.7,
     "items": [],
     "until": 0.2603,
+    "dup": 1,
     "backdrop": true
    },
    {
@@ -6249,7 +6286,17 @@
       "k": "hood",
       "at": "head",
       "dx": 0,
-      "dy": -6
+      "dy": -6,
+      "show": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0685,
+        1
+       ]
+      ]
      }
     ],
     "motion": [
@@ -8085,6 +8132,7 @@
     "enter": "iris",
     "until": 0.33881428571428573,
     "items": [],
+    "dup": 1,
     "backdrop": true
    },
    {
@@ -9859,12 +9907,30 @@
     "enter": "iris",
     "on3": [
      [
+      0,
+      0
+     ],
+     [
+      0.07079646017699115,
+      1
+     ],
+     [
       0.6882,
       1
      ],
      [
       0.8903,
       0.2
+     ]
+    ],
+    "on2": [
+     [
+      0,
+      0.3
+     ],
+     [
+      0.0708,
+      0
      ]
     ],
     "backdrop": true
@@ -10088,6 +10154,7 @@
     "ident": "place-lineupwall",
     "enter": "iris",
     "on3": 0.2,
+    "on2": 0,
     "until": 0.1959,
     "backdrop": true
    },
@@ -10825,7 +10892,7 @@
     "who": "kiki",
     "x": 1020,
     "y": 960,
-    "h": 306,
+    "h": 170,
     "expr": [
      [
       0,
@@ -10836,6 +10903,7 @@
       "scared"
      ]
     ],
+    "scale": 1.8,
     "pose": [
      [
       0,
@@ -11137,6 +11205,7 @@
      "ship"
     ],
     "until": 0.1792,
+    "dup": 1,
     "backdrop": true
    },
    {
@@ -14478,6 +14547,25 @@
       0.7218,
       "wave"
      ]
+    ],
+    "wear": [
+     {
+      "t": "x011_garb",
+      "k": "sleuth",
+      "at": "head",
+      "dx": 0,
+      "dy": 10,
+      "show": [
+       [
+        0,
+        1
+       ],
+       [
+        0.0413,
+        0
+       ]
+      ]
+     }
     ],
     "motion": [
      [

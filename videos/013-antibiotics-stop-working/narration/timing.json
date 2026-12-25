@@ -1,1 +1,2266 @@
-{"duration": 10, "paragraphs": [{"scene": "S01", "start": 0.5, "end": 9, "chapter": 0, "text": "", "sentences": []}], "chapters": [{"title": "1. Hook", "start": 0, "end": 10}]}
+{
+  "version": 1,
+  "script": "narration/script.md",
+  "mode": "draft",
+  "time_unit": "seconds",
+  "note": "Times are on the final audio timeline (same for every output file).",
+  "duration": 590.6,
+  "sample_rate": 48000,
+  "audio": {
+    "narration": "narration.wav",
+    "subtitles": "subtitles.srt"
+  },
+  "chapters": [
+    {
+      "index": 0,
+      "title": "1. The Blister",
+      "start": 0.5,
+      "end": 43.95
+    },
+    {
+      "index": 1,
+      "title": "2. The Rules of the Game",
+      "start": 49.35,
+      "end": 83.7
+    },
+    {
+      "index": 2,
+      "title": "3. Day 1: The Hospital",
+      "start": 89.1,
+      "end": 138.07
+    },
+    {
+      "index": 3,
+      "title": "4. Week 1: At Home",
+      "start": 143.47,
+      "end": 181.07
+    },
+    {
+      "index": 4,
+      "title": "5. We've Been Here Before",
+      "start": 186.47,
+      "end": 235.6
+    },
+    {
+      "index": 5,
+      "title": "6. The First Patient",
+      "start": 241.0,
+      "end": 290.85
+    },
+    {
+      "index": 6,
+      "title": "7. How Bacteria Fight Back",
+      "start": 296.25,
+      "end": 358.29
+    },
+    {
+      "index": 7,
+      "title": "8. It's Already Happening",
+      "start": 363.69,
+      "end": 401.4
+    },
+    {
+      "index": 8,
+      "title": "9. Why Not Just Make New Ones?",
+      "start": 406.8,
+      "end": 439.87
+    },
+    {
+      "index": 9,
+      "title": "10. Saved by a Virus",
+      "start": 445.27,
+      "end": 497.45
+    },
+    {
+      "index": 10,
+      "title": "11. The Fightback",
+      "start": 502.85,
+      "end": 550.49
+    },
+    {
+      "index": 11,
+      "title": "12. The Lucky Ones",
+      "start": 555.89,
+      "end": 589.1
+    }
+  ],
+  "paragraphs": [
+    {
+      "index": 0,
+      "chapter": 0,
+      "scene": "S01",
+      "heading": false,
+      "text": "Look at Kiki! She's playing tennis. New shoes, no socks, and... ouch! A blister. No big deal, right?",
+      "start": 0.5,
+      "end": 8.33,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Look at Kiki!",
+          "start": 0.5,
+          "end": 1.17
+        },
+        {
+          "index": 1,
+          "text": "She's playing tennis.",
+          "start": 1.57,
+          "end": 2.6
+        },
+        {
+          "index": 2,
+          "text": "New shoes, no socks, and... ouch!",
+          "start": 3.0,
+          "end": 5.04
+        },
+        {
+          "index": 3,
+          "text": "A blister.",
+          "start": 5.44,
+          "end": 6.03
+        },
+        {
+          "index": 4,
+          "text": "No big deal, right?",
+          "start": 6.43,
+          "end": 7.53
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "chapter": 0,
+      "scene": "S02",
+      "heading": false,
+      "text": "A hundred years ago, a boy called Calvin got a blister just like that. He was sixteen. He was playing tennis. And one week later, he was dead.",
+      "start": 9.53,
+      "end": 18.2,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "A hundred years ago, a boy called Calvin got a blister just like that.",
+          "start": 9.53,
+          "end": 12.86
+        },
+        {
+          "index": 1,
+          "text": "He was sixteen.",
+          "start": 13.26,
+          "end": 14.06
+        },
+        {
+          "index": 2,
+          "text": "He was playing tennis.",
+          "start": 14.46,
+          "end": 15.44
+        },
+        {
+          "index": 3,
+          "text": "And one week later, he was dead.",
+          "start": 15.84,
+          "end": 17.4
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "chapter": 0,
+      "scene": "S03",
+      "heading": false,
+      "text": "His father was the President of the United States! The most powerful man in the country. And he couldn't save his son from a blister.",
+      "start": 19.4,
+      "end": 26.66,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "His father was the President of the United States!",
+          "start": 19.4,
+          "end": 21.56
+        },
+        {
+          "index": 1,
+          "text": "The most powerful man in the country.",
+          "start": 21.96,
+          "end": 23.65
+        },
+        {
+          "index": 2,
+          "text": "And he couldn't save his son from a blister.",
+          "start": 24.05,
+          "end": 25.86
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "chapter": 0,
+      "scene": "S04",
+      "heading": false,
+      "text": "Why? Because bacteria had got into Calvin's blood. Today, a doctor would give him antibiotics. And he would very likely be fine!",
+      "start": 27.86,
+      "end": 36.23,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Why?",
+          "start": 27.86,
+          "end": 28.23
+        },
+        {
+          "index": 1,
+          "text": "Because bacteria had got into Calvin's blood.",
+          "start": 28.63,
+          "end": 30.82
+        },
+        {
+          "index": 2,
+          "text": "Today, a doctor would give him antibiotics.",
+          "start": 31.22,
+          "end": 33.5
+        },
+        {
+          "index": 3,
+          "text": "And he would very likely be fine!",
+          "start": 33.9,
+          "end": 35.43
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "chapter": 0,
+      "scene": "S05",
+      "heading": false,
+      "text": "So here's a scary question. What if we woke up tomorrow, and antibiotics just... stopped working? All of them. Everywhere!",
+      "start": 37.43,
+      "end": 43.95,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So here's a scary question.",
+          "start": 37.43,
+          "end": 38.76
+        },
+        {
+          "index": 1,
+          "text": "What if we woke up tomorrow, and antibiotics just... stopped working?",
+          "start": 39.16,
+          "end": 42.18
+        },
+        {
+          "index": 2,
+          "text": "All of them.",
+          "start": 42.58,
+          "end": 43.05
+        },
+        {
+          "index": 3,
+          "text": "Everywhere!",
+          "start": 43.45,
+          "end": 43.95
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "chapter": 1,
+      "scene": "S06",
+      "heading": false,
+      "text": "First, who are we fighting? Bacteria! They're tiny living things, and they're everywhere. On your phone. In your nose. And most of them are harmless. Hello!",
+      "start": 49.35,
+      "end": 58.95,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "First, who are we fighting?",
+          "start": 49.35,
+          "end": 50.54
+        },
+        {
+          "index": 1,
+          "text": "Bacteria!",
+          "start": 50.94,
+          "end": 51.56
+        },
+        {
+          "index": 2,
+          "text": "They're tiny living things, and they're everywhere.",
+          "start": 51.96,
+          "end": 53.71
+        },
+        {
+          "index": 3,
+          "text": "On your phone.",
+          "start": 54.11,
+          "end": 54.73
+        },
+        {
+          "index": 4,
+          "text": "In your nose.",
+          "start": 55.13,
+          "end": 55.76
+        },
+        {
+          "index": 5,
+          "text": "And most of them are harmless.",
+          "start": 56.16,
+          "end": 57.39
+        },
+        {
+          "index": 6,
+          "text": "Hello!",
+          "start": 57.79,
+          "end": 58.15
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "chapter": 1,
+      "scene": "S07",
+      "heading": false,
+      "text": "But some are trouble. And antibiotics are the drugs that stop them.",
+      "start": 60.15,
+      "end": 64.32,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But some are trouble.",
+          "start": 60.15,
+          "end": 60.9
+        },
+        {
+          "index": 1,
+          "text": "And antibiotics are the drugs that stop them.",
+          "start": 61.3,
+          "end": 63.52
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "chapter": 1,
+      "scene": "S08",
+      "heading": false,
+      "text": "They never worked on viruses, though. So a cold, or the flu? Nothing changes there!",
+      "start": 65.52,
+      "end": 70.88,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "They never worked on viruses, though.",
+          "start": 65.52,
+          "end": 67.07
+        },
+        {
+          "index": 1,
+          "text": "So a cold, or the flu?",
+          "start": 67.47,
+          "end": 68.79
+        },
+        {
+          "index": 2,
+          "text": "Nothing changes there!",
+          "start": 69.19,
+          "end": 70.08
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "chapter": 1,
+      "scene": "S09",
+      "heading": false,
+      "text": "And soap still works. Vaccines still work. Clean water still works. Remember that! It matters at the end.",
+      "start": 72.08,
+      "end": 79.26,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And soap still works.",
+          "start": 72.08,
+          "end": 73.06
+        },
+        {
+          "index": 1,
+          "text": "Vaccines still work.",
+          "start": 73.46,
+          "end": 74.48
+        },
+        {
+          "index": 2,
+          "text": "Clean water still works.",
+          "start": 74.88,
+          "end": 76.1
+        },
+        {
+          "index": 3,
+          "text": "Remember that!",
+          "start": 76.5,
+          "end": 77.05
+        },
+        {
+          "index": 4,
+          "text": "It matters at the end.",
+          "start": 77.45,
+          "end": 78.46
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "chapter": 1,
+      "scene": "S10",
+      "heading": false,
+      "text": "Ready? Then let's switch the antibiotics off. Click!",
+      "start": 80.46,
+      "end": 83.7,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Ready?",
+          "start": 80.46,
+          "end": 80.82
+        },
+        {
+          "index": 1,
+          "text": "Then let's switch the antibiotics off.",
+          "start": 81.22,
+          "end": 82.97
+        },
+        {
+          "index": 2,
+          "text": "Click!",
+          "start": 83.37,
+          "end": 83.7
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "chapter": 2,
+      "scene": "S11",
+      "heading": false,
+      "text": "Day one. Bo needs a new hip. It's a normal operation. Doctors do it all the time!",
+      "start": 89.1,
+      "end": 94.8,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Day one.",
+          "start": 89.1,
+          "end": 89.67
+        },
+        {
+          "index": 1,
+          "text": "Bo needs a new hip.",
+          "start": 90.07,
+          "end": 90.81
+        },
+        {
+          "index": 2,
+          "text": "It's a normal operation.",
+          "start": 91.21,
+          "end": 92.43
+        },
+        {
+          "index": 3,
+          "text": "Doctors do it all the time!",
+          "start": 92.83,
+          "end": 94.0
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "chapter": 2,
+      "scene": "S12",
+      "heading": false,
+      "text": "But every cut in the skin is an open door. So before the first cut, Bo gets antibiotics. They're like a guard at the door.",
+      "start": 96.0,
+      "end": 103.29,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But every cut in the skin is an open door.",
+          "start": 96.0,
+          "end": 98.08
+        },
+        {
+          "index": 1,
+          "text": "So before the first cut, Bo gets antibiotics.",
+          "start": 98.48,
+          "end": 101.02
+        },
+        {
+          "index": 2,
+          "text": "They're like a guard at the door.",
+          "start": 101.42,
+          "end": 102.49
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "chapter": 2,
+      "scene": "S13",
+      "heading": false,
+      "text": "Today, the guard is asleep. The operation goes perfectly! And Bo can still get very sick afterwards.",
+      "start": 104.49,
+      "end": 110.85,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Today, the guard is asleep.",
+          "start": 104.49,
+          "end": 105.85
+        },
+        {
+          "index": 1,
+          "text": "The operation goes perfectly!",
+          "start": 106.25,
+          "end": 107.67
+        },
+        {
+          "index": 2,
+          "text": "And Bo can still get very sick afterwards.",
+          "start": 108.07,
+          "end": 110.05
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "chapter": 2,
+      "scene": "S14",
+      "heading": false,
+      "text": "So the hospital does the sensible thing. It cancels! New hips? Cancelled. New knees? Cancelled. Anything that can wait has to wait.",
+      "start": 112.05,
+      "end": 121.0,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So the hospital does the sensible thing.",
+          "start": 112.05,
+          "end": 113.86
+        },
+        {
+          "index": 1,
+          "text": "It cancels!",
+          "start": 114.26,
+          "end": 114.89
+        },
+        {
+          "index": 2,
+          "text": "New hips?",
+          "start": 115.29,
+          "end": 115.78
+        },
+        {
+          "index": 3,
+          "text": "Cancelled.",
+          "start": 116.18,
+          "end": 116.64
+        },
+        {
+          "index": 4,
+          "text": "New knees?",
+          "start": 117.04,
+          "end": 117.56
+        },
+        {
+          "index": 5,
+          "text": "Cancelled.",
+          "start": 117.96,
+          "end": 118.42
+        },
+        {
+          "index": 6,
+          "text": "Anything that can wait has to wait.",
+          "start": 118.82,
+          "end": 120.2
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "chapter": 2,
+      "scene": "S15",
+      "heading": false,
+      "text": "And it gets worse. Some cancer treatments make your body's own defences weak. Antibiotics are the backup. And if you get a new heart? Same story!",
+      "start": 122.2,
+      "end": 130.97,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And it gets worse.",
+          "start": 122.2,
+          "end": 123.01
+        },
+        {
+          "index": 1,
+          "text": "Some cancer treatments make your body's own defences weak.",
+          "start": 123.41,
+          "end": 126.08
+        },
+        {
+          "index": 2,
+          "text": "Antibiotics are the backup.",
+          "start": 126.48,
+          "end": 127.86
+        },
+        {
+          "index": 3,
+          "text": "And if you get a new heart?",
+          "start": 128.26,
+          "end": 129.12
+        },
+        {
+          "index": 4,
+          "text": "Same story!",
+          "start": 129.52,
+          "end": 130.17
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "chapter": 2,
+      "scene": "S16",
+      "heading": false,
+      "text": "It's like a circus act, high up in the air, and somebody took away the net. The tricks still work. Until one goes wrong!",
+      "start": 132.17,
+      "end": 138.07,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "It's like a circus act, high up in the air, and somebody took away the net.",
+          "start": 132.17,
+          "end": 135.29
+        },
+        {
+          "index": 1,
+          "text": "The tricks still work.",
+          "start": 135.69,
+          "end": 136.61
+        },
+        {
+          "index": 2,
+          "text": "Until one goes wrong!",
+          "start": 137.01,
+          "end": 138.07
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "chapter": 3,
+      "scene": "S17",
+      "heading": false,
+      "text": "Outside the hospital, everything feels normal. For a few days.",
+      "start": 143.47,
+      "end": 147.58,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Outside the hospital, everything feels normal.",
+          "start": 143.47,
+          "end": 145.63
+        },
+        {
+          "index": 1,
+          "text": "For a few days.",
+          "start": 146.03,
+          "end": 146.78
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "chapter": 3,
+      "scene": "S18",
+      "heading": false,
+      "text": "Then Stella gets a sore throat. Most of the time, that's nothing! But some sore throats, if nobody treats them, can hurt your heart.",
+      "start": 148.78,
+      "end": 155.72,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Then Stella gets a sore throat.",
+          "start": 148.78,
+          "end": 150.12
+        },
+        {
+          "index": 1,
+          "text": "Most of the time, that's nothing!",
+          "start": 150.52,
+          "end": 151.8
+        },
+        {
+          "index": 2,
+          "text": "But some sore throats, if nobody treats them, can hurt your heart.",
+          "start": 152.2,
+          "end": 154.92
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "chapter": 3,
+      "scene": "S19",
+      "heading": false,
+      "text": "A scraped knee. A cat scratch. A blister from new shoes! Suddenly, every little cut is a little gamble.",
+      "start": 156.92,
+      "end": 163.74,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "A scraped knee.",
+          "start": 156.92,
+          "end": 157.53
+        },
+        {
+          "index": 1,
+          "text": "A cat scratch.",
+          "start": 157.93,
+          "end": 158.72
+        },
+        {
+          "index": 2,
+          "text": "A blister from new shoes!",
+          "start": 159.12,
+          "end": 160.33
+        },
+        {
+          "index": 3,
+          "text": "Suddenly, every little cut is a little gamble.",
+          "start": 160.73,
+          "end": 162.94
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "chapter": 3,
+      "scene": "S20",
+      "heading": false,
+      "text": "And an old monster gets stronger. Tuberculosis! It still kills more than a million people every year. And that's with medicine that works.",
+      "start": 164.94,
+      "end": 172.99,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And an old monster gets stronger.",
+          "start": 164.94,
+          "end": 166.48
+        },
+        {
+          "index": 1,
+          "text": "Tuberculosis!",
+          "start": 166.88,
+          "end": 167.64
+        },
+        {
+          "index": 2,
+          "text": "It still kills more than a million people every year.",
+          "start": 168.04,
+          "end": 170.43
+        },
+        {
+          "index": 3,
+          "text": "And that's with medicine that works.",
+          "start": 170.83,
+          "end": 172.19
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "chapter": 3,
+      "scene": "S21",
+      "heading": false,
+      "text": "And what about farms? Yes, them too! Animals get sick, just like us. Every year, farms use a mountain of these drugs.",
+      "start": 174.19,
+      "end": 181.07,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And what about farms?",
+          "start": 174.19,
+          "end": 175.11
+        },
+        {
+          "index": 1,
+          "text": "Yes, them too!",
+          "start": 175.51,
+          "end": 176.39
+        },
+        {
+          "index": 2,
+          "text": "Animals get sick, just like us.",
+          "start": 176.79,
+          "end": 178.4
+        },
+        {
+          "index": 3,
+          "text": "Every year, farms use a mountain of these drugs.",
+          "start": 178.8,
+          "end": 181.07
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "chapter": 4,
+      "scene": "S22",
+      "heading": false,
+      "text": "So how bad would it get? We don't have to guess. We just have to look back!",
+      "start": 186.47,
+      "end": 190.82,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So how bad would it get?",
+          "start": 186.47,
+          "end": 187.47
+        },
+        {
+          "index": 1,
+          "text": "We don't have to guess.",
+          "start": 187.87,
+          "end": 188.74
+        },
+        {
+          "index": 2,
+          "text": "We just have to look back!",
+          "start": 189.14,
+          "end": 190.02
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "chapter": 4,
+      "scene": "S23",
+      "heading": false,
+      "text": "In nineteen hundred, the biggest killers in America weren't heart attacks, or cancer. They were infections! And a lot of the victims were little children.",
+      "start": 192.02,
+      "end": 200.54,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "In nineteen hundred, the biggest killers in America weren't heart attacks, or cancer.",
+          "start": 192.02,
+          "end": 196.29
+        },
+        {
+          "index": 1,
+          "text": "They were infections!",
+          "start": 196.69,
+          "end": 197.54
+        },
+        {
+          "index": 2,
+          "text": "And a lot of the victims were little children.",
+          "start": 197.94,
+          "end": 199.74
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "chapter": 4,
+      "scene": "S24",
+      "heading": false,
+      "text": "Clean water, better food and vaccines changed a lot of that. But some infections still won. And doctors could only watch.",
+      "start": 201.74,
+      "end": 209.23,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Clean water, better food and vaccines changed a lot of that.",
+          "start": 201.74,
+          "end": 204.76
+        },
+        {
+          "index": 1,
+          "text": "But some infections still won.",
+          "start": 205.16,
+          "end": 206.57
+        },
+        {
+          "index": 2,
+          "text": "And doctors could only watch.",
+          "start": 206.97,
+          "end": 208.43
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "chapter": 4,
+      "scene": "S25",
+      "heading": false,
+      "text": "Then, in nineteen twenty-eight, a scientist came back from his holiday. Reggie is playing him. This is Alexander Fleming. And his lab is a mess!",
+      "start": 210.43,
+      "end": 219.18,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Then, in nineteen twenty-eight, a scientist came back from his holiday.",
+          "start": 210.43,
+          "end": 213.85
+        },
+        {
+          "index": 1,
+          "text": "Reggie is playing him.",
+          "start": 214.25,
+          "end": 215.18
+        },
+        {
+          "index": 2,
+          "text": "This is Alexander Fleming.",
+          "start": 215.58,
+          "end": 216.91
+        },
+        {
+          "index": 3,
+          "text": "And his lab is a mess!",
+          "start": 217.31,
+          "end": 218.38
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "chapter": 4,
+      "scene": "S26",
+      "heading": false,
+      "text": "Something is growing in one of his dishes. Mould! Yuck. But look closer. All around the mould, the bacteria are dead!",
+      "start": 220.38,
+      "end": 227.86,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Something is growing in one of his dishes.",
+          "start": 220.38,
+          "end": 222.17
+        },
+        {
+          "index": 1,
+          "text": "Mould!",
+          "start": 222.57,
+          "end": 222.91
+        },
+        {
+          "index": 2,
+          "text": "Yuck.",
+          "start": 223.31,
+          "end": 223.67
+        },
+        {
+          "index": 3,
+          "text": "But look closer.",
+          "start": 224.07,
+          "end": 224.82
+        },
+        {
+          "index": 4,
+          "text": "All around the mould, the bacteria are dead!",
+          "start": 225.22,
+          "end": 227.06
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "chapter": 4,
+      "scene": "S27",
+      "heading": false,
+      "text": "The mould was making something that kills bacteria. He called it penicillin. And it would change the world! Just... not yet.",
+      "start": 229.06,
+      "end": 235.6,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "The mould was making something that kills bacteria.",
+          "start": 229.06,
+          "end": 231.47
+        },
+        {
+          "index": 1,
+          "text": "He called it penicillin.",
+          "start": 231.87,
+          "end": 232.89
+        },
+        {
+          "index": 2,
+          "text": "And it would change the world!",
+          "start": 233.29,
+          "end": 234.36
+        },
+        {
+          "index": 3,
+          "text": "Just... not yet.",
+          "start": 234.76,
+          "end": 235.6
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "chapter": 5,
+      "scene": "S28",
+      "heading": false,
+      "text": "For more than ten years, nobody could make enough of it. Then a team in Oxford finally did it. Well, a tiny bit of it.",
+      "start": 241.0,
+      "end": 247.57,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "For more than ten years, nobody could make enough of it.",
+          "start": 241.0,
+          "end": 243.16
+        },
+        {
+          "index": 1,
+          "text": "Then a team in Oxford finally did it.",
+          "start": 243.56,
+          "end": 245.29
+        },
+        {
+          "index": 2,
+          "text": "Well, a tiny bit of it.",
+          "start": 245.69,
+          "end": 246.77
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "chapter": 5,
+      "scene": "S29",
+      "heading": false,
+      "text": "Their first patient was a policeman, Albert Alexander. Bo is playing him. The infection was spreading, and he was dying.",
+      "start": 248.77,
+      "end": 255.84,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Their first patient was a policeman, Albert Alexander.",
+          "start": 248.77,
+          "end": 251.49
+        },
+        {
+          "index": 1,
+          "text": "Bo is playing him.",
+          "start": 251.89,
+          "end": 252.65
+        },
+        {
+          "index": 2,
+          "text": "The infection was spreading, and he was dying.",
+          "start": 253.05,
+          "end": 255.04
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "chapter": 5,
+      "scene": "S30",
+      "heading": false,
+      "text": "They gave him penicillin. And within a day, his fever dropped. He was eating again!",
+      "start": 257.04,
+      "end": 262.02,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "They gave him penicillin.",
+          "start": 257.04,
+          "end": 258.05
+        },
+        {
+          "index": 1,
+          "text": "And within a day, his fever dropped.",
+          "start": 258.45,
+          "end": 260.05
+        },
+        {
+          "index": 2,
+          "text": "He was eating again!",
+          "start": 260.45,
+          "end": 261.22
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "chapter": 5,
+      "scene": "S31",
+      "heading": false,
+      "text": "But there was a problem. They were running out! So they collected his pee, to get the penicillin back out. Really!",
+      "start": 263.22,
+      "end": 269.88,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But there was a problem.",
+          "start": 263.22,
+          "end": 264.15
+        },
+        {
+          "index": 1,
+          "text": "They were running out!",
+          "start": 264.55,
+          "end": 265.2
+        },
+        {
+          "index": 2,
+          "text": "So they collected his pee, to get the penicillin back out.",
+          "start": 265.6,
+          "end": 268.29
+        },
+        {
+          "index": 3,
+          "text": "Really!",
+          "start": 268.69,
+          "end": 269.08
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "chapter": 5,
+      "scene": "S32",
+      "heading": false,
+      "text": "It wasn't enough. After five days, the penicillin was gone. The infection came back. And Albert died.",
+      "start": 271.08,
+      "end": 277.9,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "It wasn't enough.",
+          "start": 271.08,
+          "end": 271.75
+        },
+        {
+          "index": 1,
+          "text": "After five days, the penicillin was gone.",
+          "start": 272.15,
+          "end": 274.39
+        },
+        {
+          "index": 2,
+          "text": "The infection came back.",
+          "start": 274.79,
+          "end": 275.88
+        },
+        {
+          "index": 3,
+          "text": "And Albert died.",
+          "start": 276.28,
+          "end": 277.1
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "chapter": 5,
+      "scene": "S33",
+      "heading": false,
+      "text": "The medicine worked! There just wasn't enough of it.",
+      "start": 279.1,
+      "end": 282.1,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "The medicine worked!",
+          "start": 279.1,
+          "end": 279.89
+        },
+        {
+          "index": 1,
+          "text": "There just wasn't enough of it.",
+          "start": 280.29,
+          "end": 281.3
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "chapter": 5,
+      "scene": "S34",
+      "heading": false,
+      "text": "So America built giant tanks, full of mould. And one of the best moulds came from... a rotten melon! Just three years later, there were millions of doses.",
+      "start": 283.3,
+      "end": 290.85,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So America built giant tanks, full of mould.",
+          "start": 283.3,
+          "end": 285.65
+        },
+        {
+          "index": 1,
+          "text": "And one of the best moulds came from... a rotten melon!",
+          "start": 286.05,
+          "end": 288.26
+        },
+        {
+          "index": 2,
+          "text": "Just three years later, there were millions of doses.",
+          "start": 288.66,
+          "end": 290.85
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "chapter": 6,
+      "scene": "S35",
+      "heading": false,
+      "text": "So, can bacteria really beat it? The man who found penicillin said yes. He warned us, back in nineteen forty-five!",
+      "start": 296.25,
+      "end": 303.45,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So, can bacteria really beat it?",
+          "start": 296.25,
+          "end": 297.97
+        },
+        {
+          "index": 1,
+          "text": "The man who found penicillin said yes.",
+          "start": 298.37,
+          "end": 300.24
+        },
+        {
+          "index": 2,
+          "text": "He warned us, back in nineteen forty-five!",
+          "start": 300.64,
+          "end": 302.65
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "chapter": 6,
+      "scene": "S36",
+      "heading": false,
+      "text": "Here's how it works. Imagine a huge crowd of bacteria. In come the antibiotics! And almost all of them are gone.",
+      "start": 304.65,
+      "end": 311.92,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Here's how it works.",
+          "start": 304.65,
+          "end": 305.45
+        },
+        {
+          "index": 1,
+          "text": "Imagine a huge crowd of bacteria.",
+          "start": 305.85,
+          "end": 307.79
+        },
+        {
+          "index": 2,
+          "text": "In come the antibiotics!",
+          "start": 308.19,
+          "end": 309.36
+        },
+        {
+          "index": 3,
+          "text": "And almost all of them are gone.",
+          "start": 309.76,
+          "end": 311.12
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "chapter": 6,
+      "scene": "S37",
+      "heading": false,
+      "text": "Almost. One of them is a little bit different. By pure luck, it survives!",
+      "start": 313.12,
+      "end": 317.95,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Almost.",
+          "start": 313.12,
+          "end": 313.62
+        },
+        {
+          "index": 1,
+          "text": "One of them is a little bit different.",
+          "start": 314.02,
+          "end": 315.4
+        },
+        {
+          "index": 2,
+          "text": "By pure luck, it survives!",
+          "start": 315.8,
+          "end": 317.15
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "chapter": 6,
+      "scene": "S38",
+      "heading": false,
+      "text": "Now it has the whole place to itself. So it makes a copy. And another. And another! And every copy has the same lucky trick.",
+      "start": 319.15,
+      "end": 326.99,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Now it has the whole place to itself.",
+          "start": 319.15,
+          "end": 320.75
+        },
+        {
+          "index": 1,
+          "text": "So it makes a copy.",
+          "start": 321.15,
+          "end": 322.13
+        },
+        {
+          "index": 2,
+          "text": "And another.",
+          "start": 322.53,
+          "end": 323.06
+        },
+        {
+          "index": 3,
+          "text": "And another!",
+          "start": 323.46,
+          "end": 323.97
+        },
+        {
+          "index": 4,
+          "text": "And every copy has the same lucky trick.",
+          "start": 324.37,
+          "end": 326.19
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "chapter": 6,
+      "scene": "S39",
+      "heading": false,
+      "text": "And they're fast! In a perfect spot, some bacteria can double every twenty minutes. One at breakfast. Millions by dinner!",
+      "start": 328.19,
+      "end": 335.66,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And they're fast!",
+          "start": 328.19,
+          "end": 328.88
+        },
+        {
+          "index": 1,
+          "text": "In a perfect spot, some bacteria can double every twenty minutes.",
+          "start": 329.28,
+          "end": 332.51
+        },
+        {
+          "index": 2,
+          "text": "One at breakfast.",
+          "start": 332.91,
+          "end": 333.62
+        },
+        {
+          "index": 3,
+          "text": "Millions by dinner!",
+          "start": 334.02,
+          "end": 334.86
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "chapter": 6,
+      "scene": "S40",
+      "heading": false,
+      "text": "And they share! They can hand the trick to each other. Imagine you shake somebody's hand, and suddenly you can play the piano!",
+      "start": 336.86,
+      "end": 343.37,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And they share!",
+          "start": 336.86,
+          "end": 337.47
+        },
+        {
+          "index": 1,
+          "text": "They can hand the trick to each other.",
+          "start": 337.87,
+          "end": 339.17
+        },
+        {
+          "index": 2,
+          "text": "Imagine you shake somebody's hand, and suddenly you can play the piano!",
+          "start": 339.57,
+          "end": 342.57
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "chapter": 6,
+      "scene": "S41",
+      "heading": false,
+      "text": "And here's the weird part. The trick is ancient! Scientists found it in ground that had been frozen for thirty thousand years.",
+      "start": 344.57,
+      "end": 351.67,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And here's the weird part.",
+          "start": 344.57,
+          "end": 345.57
+        },
+        {
+          "index": 1,
+          "text": "The trick is ancient!",
+          "start": 345.97,
+          "end": 346.76
+        },
+        {
+          "index": 2,
+          "text": "Scientists found it in ground that had been frozen for thirty thousand years.",
+          "start": 347.16,
+          "end": 350.87
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "chapter": 6,
+      "scene": "S42",
+      "heading": false,
+      "text": "Because we didn't start this war. Moulds and bacteria have been fighting each other forever. We just joined in!",
+      "start": 352.87,
+      "end": 358.29,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Because we didn't start this war.",
+          "start": 352.87,
+          "end": 354.23
+        },
+        {
+          "index": 1,
+          "text": "Moulds and bacteria have been fighting each other forever.",
+          "start": 354.63,
+          "end": 357.18
+        },
+        {
+          "index": 2,
+          "text": "We just joined in!",
+          "start": 357.58,
+          "end": 358.29
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "chapter": 7,
+      "scene": "S43",
+      "heading": false,
+      "text": "So, what if antibiotics stopped working tomorrow? For one woman in America, they already had.",
+      "start": 363.69,
+      "end": 369.56,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So, what if antibiotics stopped working tomorrow?",
+          "start": 363.69,
+          "end": 366.16
+        },
+        {
+          "index": 1,
+          "text": "For one woman in America, they already had.",
+          "start": 366.56,
+          "end": 368.76
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "chapter": 7,
+      "scene": "S44",
+      "heading": false,
+      "text": "In twenty sixteen, doctors in Nevada tested one antibiotic after another. Twenty-six of them! And not one could stop her infection.",
+      "start": 370.76,
+      "end": 379.11,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "In twenty sixteen, doctors in Nevada tested one antibiotic after another.",
+          "start": 370.76,
+          "end": 375.16
+        },
+        {
+          "index": 1,
+          "text": "Twenty-six of them!",
+          "start": 375.56,
+          "end": 376.35
+        },
+        {
+          "index": 2,
+          "text": "And not one could stop her infection.",
+          "start": 376.75,
+          "end": 378.31
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "chapter": 7,
+      "scene": "S45",
+      "heading": false,
+      "text": "She died. Cases like hers are very rare. But it was a warning.",
+      "start": 380.31,
+      "end": 384.98,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "She died.",
+          "start": 380.31,
+          "end": 380.92
+        },
+        {
+          "index": 1,
+          "text": "Cases like hers are very rare.",
+          "start": 381.32,
+          "end": 382.96
+        },
+        {
+          "index": 2,
+          "text": "But it was a warning.",
+          "start": 383.36,
+          "end": 384.18
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "chapter": 7,
+      "scene": "S46",
+      "heading": false,
+      "text": "Because around the world, it adds up. Every year, infections like these kill more than a million people. That's more than malaria!",
+      "start": 386.18,
+      "end": 393.24,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Because around the world, it adds up.",
+          "start": 386.18,
+          "end": 387.78
+        },
+        {
+          "index": 1,
+          "text": "Every year, infections like these kill more than a million people.",
+          "start": 388.18,
+          "end": 391.07
+        },
+        {
+          "index": 2,
+          "text": "That's more than malaria!",
+          "start": 391.47,
+          "end": 392.44
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "chapter": 7,
+      "scene": "S47",
+      "heading": false,
+      "text": "So here's the real answer. They won't all stop tomorrow. They're stopping one by one. Like the lights in a house, going out room by room.",
+      "start": 394.44,
+      "end": 401.4,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So here's the real answer.",
+          "start": 394.44,
+          "end": 395.56
+        },
+        {
+          "index": 1,
+          "text": "They won't all stop tomorrow.",
+          "start": 395.96,
+          "end": 397.22
+        },
+        {
+          "index": 2,
+          "text": "They're stopping one by one.",
+          "start": 397.62,
+          "end": 398.8
+        },
+        {
+          "index": 3,
+          "text": "Like the lights in a house, going out room by room.",
+          "start": 399.2,
+          "end": 401.4
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "chapter": 8,
+      "scene": "S48",
+      "heading": false,
+      "text": "Easy! Let's just make new antibiotics! Well, that used to work. For about forty years, scientists kept finding new kinds. And then they almost stopped finding them.",
+      "start": 406.8,
+      "end": 416.94,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Easy!",
+          "start": 406.8,
+          "end": 407.24
+        },
+        {
+          "index": 1,
+          "text": "Let's just make new antibiotics!",
+          "start": 407.64,
+          "end": 409.12
+        },
+        {
+          "index": 2,
+          "text": "Well, that used to work.",
+          "start": 409.52,
+          "end": 410.76
+        },
+        {
+          "index": 3,
+          "text": "For about forty years, scientists kept finding new kinds.",
+          "start": 411.16,
+          "end": 414.07
+        },
+        {
+          "index": 4,
+          "text": "And then they almost stopped finding them.",
+          "start": 414.47,
+          "end": 416.14
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "chapter": 8,
+      "scene": "S49",
+      "heading": false,
+      "text": "And there's a strange problem. Money! Imagine Reggie invents the best antibiotic in the world. Hooray!",
+      "start": 418.14,
+      "end": 425.02,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And there's a strange problem.",
+          "start": 418.14,
+          "end": 419.3
+        },
+        {
+          "index": 1,
+          "text": "Money!",
+          "start": 419.7,
+          "end": 420.04
+        },
+        {
+          "index": 2,
+          "text": "Imagine Reggie invents the best antibiotic in the world.",
+          "start": 420.44,
+          "end": 423.42
+        },
+        {
+          "index": 3,
+          "text": "Hooray!",
+          "start": 423.82,
+          "end": 424.22
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "chapter": 8,
+      "scene": "S50",
+      "heading": false,
+      "text": "But doctors lock it away. They save it for emergencies, so bacteria can't learn to beat it. That's smart!",
+      "start": 426.22,
+      "end": 432.54,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But doctors lock it away.",
+          "start": 426.22,
+          "end": 427.39
+        },
+        {
+          "index": 1,
+          "text": "They save it for emergencies, so bacteria can't learn to beat it.",
+          "start": 427.79,
+          "end": 430.85
+        },
+        {
+          "index": 2,
+          "text": "That's smart!",
+          "start": 431.25,
+          "end": 431.74
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "chapter": 8,
+      "scene": "S51",
+      "heading": false,
+      "text": "But now nobody's buying it! One real company got its new antibiotic approved. Less than a year later, it was bankrupt.",
+      "start": 433.74,
+      "end": 439.87,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But now nobody's buying it!",
+          "start": 433.74,
+          "end": 434.79
+        },
+        {
+          "index": 1,
+          "text": "One real company got its new antibiotic approved.",
+          "start": 435.19,
+          "end": 437.8
+        },
+        {
+          "index": 2,
+          "text": "Less than a year later, it was bankrupt.",
+          "start": 438.2,
+          "end": 439.87
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "chapter": 9,
+      "scene": "S52",
+      "heading": false,
+      "text": "So, is it hopeless? No! And this is where it gets really strange.",
+      "start": 445.27,
+      "end": 450.13,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So, is it hopeless?",
+          "start": 445.27,
+          "end": 446.49
+        },
+        {
+          "index": 1,
+          "text": "No!",
+          "start": 446.89,
+          "end": 447.26
+        },
+        {
+          "index": 2,
+          "text": "And this is where it gets really strange.",
+          "start": 447.66,
+          "end": 449.33
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "chapter": 9,
+      "scene": "S53",
+      "heading": false,
+      "text": "Tom Patterson, an American professor, got sick on holiday in Egypt. Almost no drug could stop his infection. And he fell into a coma.",
+      "start": 451.33,
+      "end": 459.79,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "Tom Patterson, an American professor, got sick on holiday in Egypt.",
+          "start": 451.33,
+          "end": 455.03
+        },
+        {
+          "index": 1,
+          "text": "Almost no drug could stop his infection.",
+          "start": 455.43,
+          "end": 457.41
+        },
+        {
+          "index": 2,
+          "text": "And he fell into a coma.",
+          "start": 457.81,
+          "end": 458.99
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "chapter": 9,
+      "scene": "S54",
+      "heading": false,
+      "text": "But his wife, Steffanie, studies diseases. And she had a wild idea. What if we send in a virus?",
+      "start": 460.99,
+      "end": 467.33,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "But his wife, Steffanie, studies diseases.",
+          "start": 460.99,
+          "end": 463.26
+        },
+        {
+          "index": 1,
+          "text": "And she had a wild idea.",
+          "start": 463.66,
+          "end": 464.92
+        },
+        {
+          "index": 2,
+          "text": "What if we send in a virus?",
+          "start": 465.32,
+          "end": 466.53
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "chapter": 9,
+      "scene": "S55",
+      "heading": false,
+      "text": "A virus?! Yes! Some viruses only attack bacteria. They're called phages. They look like tiny moon landers! And they leave our own cells alone.",
+      "start": 468.53,
+      "end": 478.41,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "A virus?!",
+          "start": 468.53,
+          "end": 469.14
+        },
+        {
+          "index": 1,
+          "text": "Yes!",
+          "start": 469.54,
+          "end": 470.01
+        },
+        {
+          "index": 2,
+          "text": "Some viruses only attack bacteria.",
+          "start": 470.41,
+          "end": 472.46
+        },
+        {
+          "index": 3,
+          "text": "They're called phages.",
+          "start": 472.86,
+          "end": 473.8
+        },
+        {
+          "index": 4,
+          "text": "They look like tiny moon landers!",
+          "start": 474.2,
+          "end": 475.64
+        },
+        {
+          "index": 5,
+          "text": "And they leave our own cells alone.",
+          "start": 476.04,
+          "end": 477.61
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "chapter": 9,
+      "scene": "S56",
+      "heading": false,
+      "text": "So labs went hunting for the right ones. And where do you find viruses that eat bacteria? In sewage! Yuck. But perfect.",
+      "start": 479.61,
+      "end": 487.46,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So labs went hunting for the right ones.",
+          "start": 479.61,
+          "end": 481.39
+        },
+        {
+          "index": 1,
+          "text": "And where do you find viruses that eat bacteria?",
+          "start": 481.79,
+          "end": 483.95
+        },
+        {
+          "index": 2,
+          "text": "In sewage!",
+          "start": 484.35,
+          "end": 484.9
+        },
+        {
+          "index": 3,
+          "text": "Yuck.",
+          "start": 485.3,
+          "end": 485.66
+        },
+        {
+          "index": 4,
+          "text": "But perfect.",
+          "start": 486.06,
+          "end": 486.66
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "chapter": 9,
+      "scene": "S57",
+      "heading": false,
+      "text": "They gave Tom the phages. And within three days, he woke up!",
+      "start": 488.66,
+      "end": 492.48,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "They gave Tom the phages.",
+          "start": 488.66,
+          "end": 489.82
+        },
+        {
+          "index": 1,
+          "text": "And within three days, he woke up!",
+          "start": 490.22,
+          "end": 491.68
+        }
+      ]
+    },
+    {
+      "index": 57,
+      "chapter": 9,
+      "scene": "S58",
+      "heading": false,
+      "text": "It's still an experiment. But it shows there's more than one way to beat a bacterium!",
+      "start": 493.68,
+      "end": 497.45,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "It's still an experiment.",
+          "start": 493.68,
+          "end": 494.67
+        },
+        {
+          "index": 1,
+          "text": "But it shows there's more than one way to beat a bacterium!",
+          "start": 495.07,
+          "end": 497.45
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "chapter": 10,
+      "scene": "S59",
+      "heading": false,
+      "text": "And computers are helping! An AI looked through more than a hundred million molecules, in about three days. And one of its finds kills even tough bacteria, in the lab.",
+      "start": 502.85,
+      "end": 511.96,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And computers are helping!",
+          "start": 502.85,
+          "end": 503.9
+        },
+        {
+          "index": 1,
+          "text": "An AI looked through more than a hundred million molecules, in about three days.",
+          "start": 504.3,
+          "end": 507.98
+        },
+        {
+          "index": 2,
+          "text": "And one of its finds kills even tough bacteria, in the lab.",
+          "start": 508.38,
+          "end": 511.16
+        }
+      ]
+    },
+    {
+      "index": 59,
+      "chapter": 10,
+      "scene": "S60",
+      "heading": false,
+      "text": "New drugs are arriving, too. In twenty twenty-five, America approved a new kind of antibiotic pill for bladder infections. The first new kind in almost thirty years!",
+      "start": 513.16,
+      "end": 523.09,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "New drugs are arriving, too.",
+          "start": 513.16,
+          "end": 514.44
+        },
+        {
+          "index": 1,
+          "text": "In twenty twenty-five, America approved a new kind of antibiotic pill for bladder infections.",
+          "start": 514.84,
+          "end": 519.88
+        },
+        {
+          "index": 2,
+          "text": "The first new kind in almost thirty years!",
+          "start": 520.28,
+          "end": 522.29
+        }
+      ]
+    },
+    {
+      "index": 60,
+      "chapter": 10,
+      "scene": "S61",
+      "heading": false,
+      "text": "England even has a trick for the money problem. For some new antibiotics, it pays the company every year, however little they're used. Like a subscription!",
+      "start": 524.29,
+      "end": 532.89,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "England even has a trick for the money problem.",
+          "start": 524.29,
+          "end": 526.29
+        },
+        {
+          "index": 1,
+          "text": "For some new antibiotics, it pays the company every year, however little they're used.",
+          "start": 526.69,
+          "end": 530.86
+        },
+        {
+          "index": 2,
+          "text": "Like a subscription!",
+          "start": 531.26,
+          "end": 532.09
+        }
+      ]
+    },
+    {
+      "index": 61,
+      "chapter": 10,
+      "scene": "S62",
+      "heading": false,
+      "text": "And you? Take antibiotics exactly the way your doctor tells you. Don't ask for them when you have a cold. And never share them!",
+      "start": 534.09,
+      "end": 541.59,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And you?",
+          "start": 534.09,
+          "end": 534.52
+        },
+        {
+          "index": 1,
+          "text": "Take antibiotics exactly the way your doctor tells you.",
+          "start": 534.92,
+          "end": 537.77
+        },
+        {
+          "index": 2,
+          "text": "Don't ask for them when you have a cold.",
+          "start": 538.17,
+          "end": 539.62
+        },
+        {
+          "index": 3,
+          "text": "And never share them!",
+          "start": 540.02,
+          "end": 540.79
+        }
+      ]
+    },
+    {
+      "index": 62,
+      "chapter": 10,
+      "scene": "S63",
+      "heading": false,
+      "text": "And remember our list? Soap! Vaccines! Clean water! Every infection you don't catch is one less chance for bacteria to learn.",
+      "start": 542.79,
+      "end": 550.49,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "And remember our list?",
+          "start": 542.79,
+          "end": 543.69
+        },
+        {
+          "index": 1,
+          "text": "Soap!",
+          "start": 544.09,
+          "end": 544.46
+        },
+        {
+          "index": 2,
+          "text": "Vaccines!",
+          "start": 544.86,
+          "end": 545.48
+        },
+        {
+          "index": 3,
+          "text": "Clean water!",
+          "start": 545.88,
+          "end": 546.47
+        },
+        {
+          "index": 4,
+          "text": "Every infection you don't catch is one less chance for bacteria to learn.",
+          "start": 546.87,
+          "end": 550.49
+        }
+      ]
+    },
+    {
+      "index": 63,
+      "chapter": 11,
+      "scene": "S64",
+      "heading": false,
+      "text": "So, what if antibiotics stopped working tomorrow? Operations would be scary. A sore throat would be scary. Even a blister would be scary!",
+      "start": 555.89,
+      "end": 564.22,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So, what if antibiotics stopped working tomorrow?",
+          "start": 555.89,
+          "end": 558.36
+        },
+        {
+          "index": 1,
+          "text": "Operations would be scary.",
+          "start": 558.76,
+          "end": 560.09
+        },
+        {
+          "index": 2,
+          "text": "A sore throat would be scary.",
+          "start": 560.49,
+          "end": 561.75
+        },
+        {
+          "index": 3,
+          "text": "Even a blister would be scary!",
+          "start": 562.15,
+          "end": 563.42
+        }
+      ]
+    },
+    {
+      "index": 64,
+      "chapter": 11,
+      "scene": "S65",
+      "heading": false,
+      "text": "That's the world Calvin lived in. We're the lucky ones, who got to leave it.",
+      "start": 565.42,
+      "end": 569.76,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "That's the world Calvin lived in.",
+          "start": 565.42,
+          "end": 566.94
+        },
+        {
+          "index": 1,
+          "text": "We're the lucky ones, who got to leave it.",
+          "start": 567.34,
+          "end": 568.96
+        }
+      ]
+    },
+    {
+      "index": 65,
+      "chapter": 11,
+      "scene": "S66",
+      "heading": false,
+      "text": "We won't lose them all in one night. But we could lose them slowly. Or we could save them! And this time, everybody can help.",
+      "start": 570.96,
+      "end": 577.92,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "We won't lose them all in one night.",
+          "start": 570.96,
+          "end": 572.42
+        },
+        {
+          "index": 1,
+          "text": "But we could lose them slowly.",
+          "start": 572.82,
+          "end": 574.06
+        },
+        {
+          "index": 2,
+          "text": "Or we could save them!",
+          "start": 574.46,
+          "end": 575.32
+        },
+        {
+          "index": 3,
+          "text": "And this time, everybody can help.",
+          "start": 575.72,
+          "end": 577.12
+        }
+      ]
+    },
+    {
+      "index": 66,
+      "chapter": 11,
+      "scene": "S67",
+      "heading": false,
+      "text": "So, if antibiotics stopped tomorrow, what would worry you the most? Tell us in the comments! And if you like big what ifs, we have many more videos for you. Subscribe, and keep asking the big questions!",
+      "start": 579.12,
+      "end": 589.1,
+      "sentences": [
+        {
+          "index": 0,
+          "text": "So, if antibiotics stopped tomorrow, what would worry you the most?",
+          "start": 579.12,
+          "end": 582.18
+        },
+        {
+          "index": 1,
+          "text": "Tell us in the comments!",
+          "start": 582.58,
+          "end": 583.55
+        },
+        {
+          "index": 2,
+          "text": "And if you like big what ifs, we have many more videos for you.",
+          "start": 583.95,
+          "end": 586.5
+        },
+        {
+          "index": 3,
+          "text": "Subscribe, and keep asking the big questions!",
+          "start": 586.9,
+          "end": 589.1
+        }
+      ]
+    }
+  ]
+}

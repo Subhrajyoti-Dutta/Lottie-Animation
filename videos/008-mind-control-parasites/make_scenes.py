@@ -10,7 +10,7 @@ from scenekit import *
 import scenekit as sk
 from channel import end_screen, finish_checked
 from captions import fit_captions, merge_captions
-from places import finish_places, end_sky
+from places import finish_places, settle, end_sky
 init(__file__)
 
 
@@ -724,6 +724,7 @@ end_screen('S69', who=('stella', 'kiki'))
 sk.S[-1]['els'][-1]['entrance'] = 'peek'
 end_sky()
 
+settle(('S03', 'glint', 1))
 finish_places()
 merge_captions([
     ('S01', 'Ollie Is a Cricket', 'A Pond', 'Ollie the Cricket Finds a Pond'),

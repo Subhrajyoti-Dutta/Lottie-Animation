@@ -10,7 +10,7 @@ from scenekit import *
 import scenekit as sk
 from channel import end_screen, finish_checked
 from captions import fit_captions
-from places import finish_places
+from places import finish_places, end_sky
 init(__file__)
 sk.KEEP.update({'AI': 'AI', 'MIT': 'MIT', 'A.J.': 'A.J.'})
 
@@ -185,7 +185,7 @@ scene('S13', [
     place('home', 'window', 'plant'),
     head('What About Real Life?', a('real life', -0.4), until=a('For twenty-four', -0.1)),
     ch('bo', 640, G, 340, [[0, 'happy'], [a('wrote down'), 'thinking'], [a('he opened it'), 'amazed']], at=a('Meet Gert', 0.6), pose=[[0, None], [a('Bo is playing'), 'wave'], [a('wrote down'), None], [a('he opened it'), 'point']]), name_tag('Gert Storms', 640, 1015, at=a('Gert Storms')),
-    X('diary', 1400, 640, s=200, text='Diary', open=ramp(a('he opened it'), a('he opened it', 0.8)), riffle=ramp(a('tested himself', -0.6), a.end), at=a('wrote down', -1.6), sfx=sn([a('he opened it'), 'card', 2])),
+    X('diary', 1400, 640, s=200, text='Diary', open=ramp(a('he opened it', -0.3), a('he opened it', 1.2)), riffle=ramp(a('tested himself', -0.6), a.end), at=a('wrote down', -1.6), sfx=sn([a('he opened it'), 'card', 2])),
     counter(0, 24, 1310, 330, suffix=' Years', at=a('For twenty-four'), secs=1.6, size=96),
 ], **OUT)
 MEM = ['cake', 'dog', 'bike', 'photo', 'car', 'chat', 'gift', 'globe', 'foot']
@@ -549,7 +549,7 @@ scene('S56', [
 a = A('S57')
 scene('S57', [
     place('mind', 'cells'),
-    X('cabinet', 1510, 890, s=135, open=[[a('pulled up', -0.8), 0], [a('pulled up'), 1], [a('save it again', 0.2), 1], [a('save it again', 0.9), 0]], at=a(0.2)),
+    X('cabinet', 1510, 890, s=135, open=[[a('pulled up', -1.4), 0], [a('pulled up'), 1], [a('save it again', 0.2), 1], [a('save it again', 0.9), 0]], at=a(0.2)),
     card([[a('pulled up', -0.4), 1500], [a('pulled up', 0.8), 900], [a('save it again', -0.3), 900], [a('save it again', 0.7), 1500]], [[a('pulled up', -0.4), 590], [a('pulled up', 0.8), 420], [a('save it again', -0.3), 420], [a('save it again', 0.7), 610]], [[0, 'cake'], [a('goes soft', 0.8), 'gift']], [[a('pulled up', -0.4), 90], [a('pulled up', 0.8), 240], [a('save it again', -0.3), 240], [a('save it again', 0.7), 80]],
          soft=[[a('goes soft', -0.2), 0], [a('goes soft', 0.5), 1], [a('save it again', -0.3), 1], [a('save it again', 0.2), 0]], at=a('pulled up', -0.4), until=a('save it again', 0.9), ident='mem'),
     card(770, 430, 'cake', 170, at=a('slightly new', -0.8)), dict(t='arrow', x=920, y=430, dx=70, dy=0, color='lemon', w=12, at=a('slightly new', -0.4)), card(1140, 430, 'gift', 170, at=a('slightly new', -0.1), glow=1),
@@ -634,7 +634,7 @@ scene('S67', [
     place('home', 'window', 'plant'),
     head('1. Bring Them Back', a('Number one', 0.1), size=80),
     ch('ollie', 960, G, 320, [[0, 'happy'], [a('tell the story'), 'excited'], [a('Test yourself'), 'thinking']], at=a(0.2), pose=[[0, None], [a('tell the story'), 'wide'], [a('Test yourself'), 'chin']]), ch('bo', 560, G, 300, [[0, 'happy'], [a('tell the story'), 'excited']], at=a('the diary')), ch('kiki', 1360, G, 300, [[0, 'happy'], [a('tell the story'), 'love']], at=a('talked about', -0.2)),
-    X('diary', 1050, 430, s=170, open=ramp(a('the diary'), a('the diary', 0.8)), at=a('the diary', -0.3), until=a('So tell', -0.1)),
+    X('diary', 1050, 430, s=170, open=ramp(a('the diary', -0.2), a('the diary', 1.2)), at=a('the diary', -0.3), until=a('So tell', -0.1)),
     *[card(690 + 270 * i, 420, ic, 150, at=a(p, -0.2), glow=ramp(a(p), a(p, 0.5)), sfx=sn([a(p), 'card', 1])) for i, (ic, p) in enumerate((('speech', 'tell the story'), ('photo', 'Look at the photo'), ('exam', 'Test yourself')))],
 ], **OUT)
 a = A('S68')
@@ -654,6 +654,7 @@ scene('S69', [
     ch('ollie', 960, G + 20, 290, [[0, 'neutral'], [a('about you', -0.4), 'proud'], [a('cutting room'), 'amazed'], [a('think, learn'), 'excited']]),
 ], **OUT)
 end_screen('S70')
+end_sky()
 
 # ---------------------------------------------------------------- finishing
 finish_places()

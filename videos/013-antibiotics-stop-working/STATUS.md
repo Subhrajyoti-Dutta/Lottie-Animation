@@ -1,10 +1,12 @@
-# Video 013 status (antibiotics)
+# 013 Antibiotics: status
 
-- Phase: C done (animation QA clean after 4 rounds, 2026-12-21). FINAL-READY.
-  Script v5: 68 scenes, 2,349 words; cloud draft narration v3 = 19.4 min.
-- Done in the cloud: props.tsx, make_scenes.py (68 scenes), index.ts music,
-  thumbs.json, UPLOAD.md, CREDITS.md, qa-log.md (rounds 1-4), review-notes.md.
-- narration/script.md and pronunciation.toml on main are current (v5);
-  timing.json on main is older: regenerate it with the final narration.
-- Next (orchestrator, on the laptop): pull main, final narration, re-run make_scenes.py on the final timing, render 1080p60, then thumbs and 8K60.
+| Item | State |
+|---|---|
+| Script | narration/script.md (December 2026): simpler and livelier, 67 scenes, 12 chapters |
+| Narration | recorded with the narrator the user picked ("Brian livelier") |
+| Animation | places.tsx (full drawn places and pictures), props.tsx, make_scenes.py (67 scenes, timed to the narrator's words) |
+| Upload kit | UPLOAD.md, CREDITS.md, thumbs.json (3) |
+| Draft | 480p30 through the idle queue (`tools/queue/idle.py`) |
 
+Run `python3 videos/013-antibiotics-stop-working/make_scenes.py` after any change of the script or timing, then `npx tsc --noEmit -p .`.
+script.md, screenplay.md and README.md in this folder describe the first, longer version; narration/script.md is the one that is used.

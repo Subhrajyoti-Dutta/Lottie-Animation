@@ -1,10 +1,12 @@
-# Credits for the video description (video 013)
+# Credits: video 013 (What If Antibiotics Stopped Working Tomorrow?)
 
-Paste this block into the YouTube description.
+## Images
+- None from outside. Every picture is drawn in code from flat shapes (places.tsx, props.tsx, the cast).
+- Real people are played by the cast with name tags (for example Reggie = Alexander Fleming, Bo = Albert Alexander); no portraits are used.
+- The newspaper page is made up for the video, not a copy of anybody's page.
 
-    Images: all drawings are original, made for this channel. No photos or film footage are used.
-    Real people (Calvin Coolidge Jr., President Calvin Coolidge, Alexander Fleming, Howard Florey,
-    Ernst Chain, Albert Alexander, Tom Patterson, Steffanie Strathdee) are played by the channel's
-    cartoon cast, with name tags. They are not portraits.
+## Voice
+- Narration: Microsoft Edge TTS voice en-US-BrianNeural, made with `tools/narrate` (the channel's own tool). Check the voice terms before monetising (see the channel's narrate notes).
 
-    Sound and music: original, made for this channel.
+## Music and sound effects
+- All music beds and sound effects are synthesised from code by `tools/sound/make_sounds.py`: original, no third-party samples (see `shared/audio/LICENSES.md`).

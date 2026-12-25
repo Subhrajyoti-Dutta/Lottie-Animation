@@ -70,7 +70,7 @@ def X(name, x, y, **k): return dict(t='x009_' + name, x=x, y=y, enter=k.pop('ent
 def place(name, *items, **k):
     """A full-frame place; items: the furniture to draw (none given = the place's usual furniture, '-' = none)."""
     if items: k['items'] = [i for i in items if i != '-']
-    lib = k.pop('lib', 'x009_'); return dict(t=lib + name, x=960, y=540, ident='place-' + name, enter='iris', **k)
+    lib = k.pop('lib', 'x009_'); return dict(t=lib + name, x=960, y=540, ident=k.pop('ident', 'place-' + name), enter='iris', **k)
 def sky(a, *items, **k): return place('air2', *items, sec=round(a.sec, 2), **k)
 def small(s, x, y, at=0, size=46, color='paper', **k): return tx(s, x, y, size, color, at=at, **k)
 def head(s, at=0, color='lemon', size=72, y=120, **k):
@@ -228,7 +228,7 @@ a = A('S17')
 BG = a("But we're big", -0.1)
 scene('S17', [
     sky(a, 'sun', v=200, n=9),
-    X('animal', 620, [[0, 560], [1, 600]], kind='mouse', s=330, at=0, until=BG, ident='mouse'), X('chute', 620, 520, s=100, open=ramp(a('almost like a parachute', -0.2), a('almost like a parachute', 0.5)), at=a('almost like a parachute', -0.2), until=BG, sfx=[[a('almost like a parachute'), 'stretch', 3]]),
+    X('animal', [[0, HX + 90], [a(1.3), 620]], [[0, 928], [a(1.3), 560], [1, 600]], kind='mouse', s=330, scale=[[0, 0.455], [a(1.3), 1]], at=0, until=BG, ident='mouse'), X('chute', 620, 520, s=100, open=ramp(a('almost like a parachute', -0.2), a('almost like a parachute', 0.5)), at=a('almost like a parachute', -0.2), until=BG, sfx=[[a('almost like a parachute'), 'stretch', 3]]),
     *[dict(t='arrow', x=430 + 125 * i, y=830, dx=0, dy=-130, color='aqua', w=16, at=a('the air can hold', 0.1 * i), until=BG) for i in range(4)],
     ch('ollie', 1240, [[0, 700], [BG, 700], [a("and we're heavy"), 700], [1, 1010]], 420, [[0, 'neutral'], [BG, 'worried'], [a("and we're heavy"), 'scared'], [a('So we need'), 'thinking']], pose=[[0, None], [BG, 'wide'], [a('So we need'), 'chin']], motion='float', at=BG + 0.01, entrance='none', sfx=[[BG, 'fast', 3]]), dict(t='arrow', x=1560, y=420, dx=0, dy=330, color='flamingo', w=30, at=a("and we're heavy")),
     head('Lots of Skin, Little Weight', a('a small animal', -0.1), 'paper', until=a('So the air', -0.1)), head('Almost Its Own Parachute!', a('So the air'), 'paper', until=BG - 0.005), head('We Are Big and Heavy', BG, 'flamingo', 80, until=a('So we need', -0.1)), head('We Need Something Else!', a('So we need'), size=80),
@@ -332,7 +332,7 @@ a = A('S29')
 AL = a('And she was all alone', -0.1)
 scene('S29', [
     place('jungle', '-'),
-    ch('kiki', 860, [[0, 1000], [a('She woke up'), 1000], [a('on the ground'), G]], 340, [[0, 'asleep'], [a('She woke up'), 'confused'], [a('She had a broken'), 'worried'], [AL, 'scared']], pose=[[0, None], [a('She had a broken'), 'hug'], [AL, 'shrug']], rot=[[0, 80], [a('She woke up'), 80], [a('on the ground'), 0]], motion=[[0, 'still'], [a('on the ground', 0.2), 'idle']], entrance='none', wear=[specs('kiki', o=[[0, 1], [a("she'd lost"), 1], [a("lost her glasses", 0.5), 0]], drop=[[0, 0], [a("she'd lost"), 0], [a("lost her glasses", 0.5), 190]])]),
+    ch('kiki', 860, [[0, 730], [a(0.7), 1000], [a('She woke up'), 1000], [a('on the ground'), G]], 340, [[0, 'asleep'], [a('She woke up'), 'confused'], [a('She had a broken'), 'worried'], [AL, 'scared']], pose=[[0, None], [a('She had a broken'), 'hug'], [AL, 'shrug']], rot=[[0, 0], [a(0.7), 80], [a('She woke up'), 80], [a('on the ground'), 0]], motion=[[0, 'still'], [a('on the ground', 0.2), 'idle']], entrance='none', wear=[specs('kiki', o=[[0, 1], [a("she'd lost"), 1], [a("lost her glasses", 0.5), 0]], drop=[[0, 0], [a("she'd lost"), 0], [a("lost her glasses", 0.5), 190]])]),
     ico('bandage', 1300, 470, 180, at=a('a broken bone', -0.1), until=AL, sfx=[[a('a broken bone'), 'tick', 2]]),
     head('She Woke Up!', a('She woke up', -0.1), 'paper', 92, until=a('She had', -0.1)), head('A Broken Bone, No Glasses', a('She had'), 'paper', until=AL - 0.005), head('All Alone in a Huge Forest', AL),
 ], **OUT)
@@ -366,7 +366,7 @@ a = A('S33')
 NH, GW = a('Nobody hit', -0.1), a('Every time', -0.1)
 C4 = [('Trees and snow', 'pine', 'Trees and Snow', 'bo', NICK), ('A glass roof', 'glass', 'A Glass Roof', 'reggie', ALAN), ('A thick jungle', 'leaf', 'A Thick Jungle', 'kiki', JULI), ('And a snowy slope', 'slope', 'A Snowy Slope', 'stella', VESNA)]
 scene('S33', [
-    sky(a, '-', v=60, n=9),
+    sky(a, '-', ident='place-air2c', v=60, n=9),
     *[X('card', 330 + 420 * i, 470, k=k, s=170, give=[[0, 0], [GW, 0], [a('or gave way', 0.3), 1]], at=a(p, -0.1), sfx=[[a(p), ['appear', 'reveal', 'tick', 'jump'][i], 3]]) for i, (p, k, s, w, kk) in enumerate(C4)], *[small(s, 330 + 420 * i, 660, a(p), 44) for i, (p, k, s, w, kk) in enumerate(C4)],
     *[ch(w, 330 + 420 * i, 990, 250, [[0, 'happy'], [NH, 'thinking'], [GW, 'excited']], at=a(p, 0.1), motion='float', entrance='float', **kk) for i, (p, k, s, w, kk) in enumerate(C4)],
     head('Did You Spot the Clue?', a('did you spot', -0.2), 'paper', 80, until=NH - 0.005), head('Nobody Hit Hard, Flat Ground!', NH, 'paper', until=GW - 0.005), head('Something Always Gave Way!', GW, size=80),
@@ -383,7 +383,7 @@ scene('S34', [
 a = A('S35')
 WH = a('What hurts', -0.1)
 scene('S35', [
-    sky(a, 'sun', kind='fields', land=[[0, 0.3], [WH, 0.45], [a('not moving', -0.1), 0.6], [a('not moving', 0.2), 1], [1, 1]], v=300, m=[[0, 0.6], [WH, 2], [a('not moving'), 2], [a('not moving', 0.2), 0]], n=11),
+    sky(a, 'sun', ident='place-air2b', kind='fields', land=[[0, 0.3], [WH, 0.45], [a('not moving', -0.1), 0.6], [a('not moving', 0.2), 1], [1, 1]], v=300, m=[[0, 0.6], [WH, 2], [a('not moving'), 2], [a('not moving', 0.2), 0]], n=11),
     *[ch(w, x, [[0, 660 + d], [WH, 660 + d], [a('not moving', 0.2), 950]], 280, [[0, 'happy'], [a('Skydivers'), 'excited'], [WH, 'shocked']], pose=[[0, 'wide'], [a('Skydivers'), 'armsUp'], [WH, 'wide'], [a('not moving', 0.2), 'hug']], motion=[[0, 'float'], [a('not moving', 0.2), 'still']], entrance='none', at=a(0.02), rot=[[0, -10 + d / 6], [WH, 10], [a('not moving', 0.2), 0]]) for w, x, d in (('bo', 420, 0), ('tess', 800, 60), ('kiki', 1180, 20))],
     gauge([[0, 200], [a('not moving', -0.1), 200], [a('not moving', 0.2), 0]], a, y=660, sfx=[[a('not moving', 0.1), 'impact', 4]]),
     head("Falling Doesn't Hurt", a('Falling', -0.1), 'paper', 80, until=a('Skydivers', -0.1)), head('Some Do It for Fun!', a('Skydivers'), 'paper', 80, until=WH - 0.005), head('Very Fast... to Nothing', WH, size=84),
@@ -400,7 +400,7 @@ a = A('S37')
 O1, O2, ST, BB = a('One lands on stone', -0.1), a('And one lands', -0.1), a('The stone stops', -0.1), a('But the pillow', -0.1)
 XA, XB = 620, 1300
 scene('S37', [
-    place('test', 'ruler', rx=130),
+    place('test', 'ruler', rx=1800),
     X('stone', XA, 900, w=420, at=0), X('pillow', XB, 860, w=520, sink=[[0, 0], [BB, 0], [a('bit by bit', 0.3), 1]], at=0),
     X('egg', XA, [[0, 230], [ST, 420], [a('at once'), 740]], s=125, crack=[[0, 0], [a('at once'), 0], [a('at once', 0.2), 1]], at=a('two eggs', -0.2), sfx=[[a('at once'), 'impact', 3]]), X('yolk', XA, 850, k=ramp(a('at once'), a('at once', 0.6)), at=a('at once')),
     X('egg', XB, [[0, 230], [ST, 420], [BB, 590], [a('bit by bit', 0.3), 720]], s=125, at=a('two eggs', 0.1), sfx=[[a('two eggs'), 'fall', 2], [BB, 'glide_down', 2]]),
@@ -410,7 +410,7 @@ scene('S37', [
 a = A('S38')
 HF, DB = a('Half the room', -0.1), a('means twice', -0.1)
 scene('S38', [
-    place('test', 'ruler', rx=130),
+    place('test', 'ruler', rx=1800),
     ch('stella', 380, G, 320, [[0, 'happy'], [HF, 'thinking'], [DB, 'excited']], pose=[[0, None], [HF, 'point'], [DB, 'armsUp']], at=a(0.1)),
     X('barrow', 820, 880, h=[[0, 460], [HF, 460], [a('to stop', 0.0), 230]], color='aqua', at=a('very simple', -0.3)), small('Room to Stop', 820, 960, a('very simple', -0.3), 48),
     X('barrow', 1380, 880, h=[[0, 230], [DB, 230], [a('twice the force', 0.4), 460]], color='flamingo', at=a('very simple', -0.1), sfx=[[DB, 'rise', 4]]), small('Force', 1380, 960, a('very simple', -0.1), 48),
@@ -486,7 +486,7 @@ TP, TT = a('But when you tip', -0.1), a('And the top moves', -0.1)
 scene('S46', [
     place('home', 'window', 'lamp', wx=330),
     X('tree', 1360, 960, h=560, rot=0, at=TP, tilt=[[0, 0], [a('tip over', 0.1), 0], [a('like a tree', 0.9), 20], [TT, 30], [a('the fastest', 0.3), 84]], sfx=[[a('like a tree'), 'stretch', 2], [a('the fastest', 0.3), 'impact', 3]], nokey=True),
-    ch('ollie', 600, G, 340, [[0, 'happy'], [TP, 'shocked'], [TT, 'scared']], pose=[[0, 'shrug'], [TP, 'armsUp']], rot=[[0, 0], [a('tip over', 0.1), 0], [a('like a tree', 0.9), 20], [TT, 30], [a('the fastest', 0.3), 84]], motion=[[0, 'idle'], [TP, 'still']], entrance='none'),
+    ch('ollie', 600, G, 340, [[0, 'happy'], [TP, 'shocked'], [TT, 'scared']], pose=[[0, 'shrug'], [TP, 'armsUp']], rot=[[0, k['rot'][-1][1]], [a(0.8), 0], [a('tip over', 0.1), 0], [a('like a tree', 0.9), 20], [TT, 30], [a('the fastest', 0.3), 84]], motion=[[0, 'idle'], [TP, 'still']], entrance='none'),
     head('It Looks Like Nothing', a('It looks like', -0.1), 'paper', 80, until=TP - 0.005), head('You Tip Over Like a Tree', TP, 'paper', until=TT - 0.005), head('The Top Moves the Fastest!', TT),
 ], **OUT)
 a = A('S47')
@@ -519,7 +519,7 @@ scene('S50', [
     place('test', 'ruler', rx=1800),
     ch('stella', 480, G, 350, [[0, 'thinking'], [LS, 'happy'], [SU, 'excited']], pose=[[0, 'shrug'], [LS, None], [SU, 'armsUp']], at=a(0.1)),
     X('head', 960, 480, s=80, at=a('A head is not', -0.1), until=LS), ico('question', 1400, 480, 150, at=a('and a tiny moment', -0.1), until=LS),
-    X('spring', 1240, 880, s=240, squash=[[0, 0], [SU, 0], [a('suddenly you stop', 0.2), 1]], at=LS + 0.01, flat=[[0, 0], [a('suddenly you stop', 0.2), 0], [a('suddenly you stop', 0.35), 1]], sfx=[[a('suddenly you stop', 0.3), 'impact', 4]]),
+    X('spring', 1240, 880, s=240, squash=[[0, 0], [SU, 0], [a('suddenly you stop', 0.2), 1]], at=LS + 0.01, flat=[[0, 0], [a('suddenly you stop', 0.2), 0], [a('suddenly you stop', 0.9), 1]], sfx=[[a('suddenly you stop', 0.3), 'impact', 4]]),
     head("It Isn't Quite the Same", a('Of course', -0.1), 'paper', until=LS - 0.005), head('Not How Far You Fall...', a("It's not how far", -0.1), 'paper', 80, until=SU - 0.005), head('...How Suddenly You Stop!', SU, size=80),
 ], **OUT)
 a = A('S51')
@@ -600,7 +600,7 @@ a = A('S59')
 P4 = [('Weaker legs', 'legweak', 'Weaker Legs'), ('worse eyes', 'eyechart', 'Worse Eyes'), ('and pills', 'pill', 'Dizzy Pills')]
 MF = a('And more falls', -0.1)
 scene('S59', [
-    place('clinic', '-'),
+    place('clinic', '-', dx=1360),
     ch('ollie', 380, G, 320, [[0, 'worried'], [a('and pills'), 'confused'], [MF, 'scared']], pose=[[0, 'shrug'], [a('and pills'), 'hug'], [MF, 'armsUp']], rot=[[0, 0], [a('make you dizzy', -0.2), 0], [a('make you dizzy', 0.2), 9], [MF, -9], [a('And more falls', 0.6), 7], [1, 0]], at=a(0.1), **GRANDPA),
     *[ico(k, 800 + 380 * i, 480, 180, at=a(p, -0.1), sfx=[[a(p), ['step', 'tick', 'jump'][i], 3]]) for i, (p, k, s) in enumerate(P4)], *[small(s, 800 + 380 * i, 680, a(p), 48) for i, (p, k, s) in enumerate(P4)], X('num', 1720, 300, n=3, s=80, at=a(0.1), sfx=[[a(0.1), 'appear', 2]]),
     head('3: Falling Gets Easier', a('And reason three', -0.1), 'paper', 80, until=MF - 0.005), head('More Falls, More Bad Landings', MF), source('WHO', a('Weaker legs')),
@@ -687,6 +687,35 @@ end_screen('S69', who=('stella', 'ollie', 'bo'))
 end_sky()
 
 # ---------------------------------------------------------------- write
+def sky_flows():
+    """The clouds go on where the last scene left them, and the ground and the daylight move instead of jumping."""
+    E = lambda q: 4 * q ** 3 if q < 0.5 else 1 - (-2 * q + 2) ** 3 / 2
+    def kv(v, p):
+        if not isinstance(v, list): return v
+        if p <= v[0][0]: return v[0][1]
+        for (a0, x), (b0, y) in zip(v, v[1:]):
+            if p <= b0: return x + (y - x) * E((p - a0) / max(1e-6, b0 - a0))
+        return v[-1][1]
+    off = tim = 0; last = None
+    for sc in sk.S:
+        airs = [e for e in sc['els'] if e and e['t'] == 'x009_air2']; sec = sk.secs(sc['id'])
+        for e in airs:
+            if last is not None and e['ident'] == last['ident'] and not sk.WIN[sc['id']]['first'] and not e.get('at'):
+                e['o0'], e['t0'] = round(off), round(tim, 2)
+                for k, d0 in (('land', 0), ('day', 1)):
+                    a0, b0 = kv(last.get(k, d0), 1), kv(e.get(k, d0), 0)
+                    if k == 'land' and a0 and 'land' not in e: e['kind'] = last.get('kind', 'fields')
+                    if abs(a0 - b0) > 0.02 and (k != 'land' or not a0 or last.get('kind', 'fields') == e.get('kind', 'fields')):
+                        q = 1.2 / sec; e[k] = [[0, a0], [round(q, 4), kv(e.get(k, d0), q)]] + ([z for z in e[k] if z[0] > q] if isinstance(e.get(k), list) else [])
+            else: e['o0'], e['t0'] = 0, 0
+        e = airs[-1] if airs else None
+        if e:
+            m = e.get('m', 1); mean = sum(kv(m, (i + 0.5) / 40) for i in range(40)) / 40
+            off, tim = e['o0'] + e.get('v', 300) * sec * mean, e['t0'] + sec
+        last = e if e and (e.get('until') or 1) >= 1 else None
+
+
+sky_flows()
 finish_places()
 merge_captions([
     ('S10', "But That", "He Isn't", "But He Isn't Falling\nThrough Nothing"),

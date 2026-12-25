@@ -10,7 +10,7 @@ from scenekit import *
 import scenekit as sk
 from channel import end_screen, finish_checked
 from captions import fit_captions, merge_captions
-from places import finish_places, end_sky
+from places import finish_places, settle, end_sky
 init(__file__)
 
 
@@ -457,7 +457,7 @@ scene('S48', [
 a = A('S49')
 GR, FU, EV = a('A few scientists', -0.1), a("It's a fun idea", -0.1), a('But the evidence', -0.1)
 scene('S49', [
-    place('lineupwall', on3=ramp(EV, a('stronger'), 1, 0.2)), sus('comet', 2, out=ramp(EV, a('stronger')), at=0.02),
+    place('lineupwall', on3=[[0, 0], [0.8 / a.sec, 1], [EV, 1], [a('stronger'), 0.2]]), sus('comet', 2, out=ramp(EV, a('stronger')), at=0.02),
     X('lens', 1040, 580, s=90, sort=0, at=GR, until=EV, sfx=[[GR, 'appear', 3]]),
     X('link', 1000, 560, k='volcano', s=1, at=EV + 0.02, sfx=[[EV + 0.02, 'reveal', 4]]), small('Much Stronger', 1000, 800, a('much, much'), 64, 'lemon'),
     ch('ollie', 420, G, 320, [[0, 'amazed'], [FU, 'happy'], [EV, 'neutral']], pose=[[0, 'armsUp'], [GR, 'chin'], [FU, 'wave'], [EV, 'point']], entrance='none', **SLEUTH),
@@ -498,7 +498,7 @@ scene('S53', [
 a = A('S54')
 scene('S54', [
     place('village', 'house', 'cypress', dim=1, snow=0.45, dark=[[0, 0], [1, 0.25]]),
-    ch('kiki', 1020, G, 306, [[0, 'sad'], [a('got even'), 'scared']], pose=[[0, 'hug']], entrance='none', **GIRL),
+    ch('kiki', 1020, G, 170, scale=1.8, expr=[[0, 'sad'], [a('got even'), 'scared']], pose=[[0, 'hug']], entrance='none', **GIRL),
     head('And Then, It Got Even Worse', a('And then', -0.1), 'flamingo', 84, sfx=[[a('got even'), 'fear', 4]]),
 ], **OUT)
 
@@ -622,6 +622,7 @@ end_screen('S69', who=('ollie', 'kiki'), videos='mysteries like', first=[(None, 
 end_sky()
 
 # ---------------------------------------------------------------- write
+settle(('S18', 'veil'), ('S49', 'on2'))
 finish_places()
 merge_captions([  # two captions that would each be gone too fast become one
     ('S02', 'The Sun Looks', 'Pale, and', 'The Sun Is Pale and Blue'), ('S08', 'Meet Reggie', 'Procopius, a', 'Reggie Plays Procopius'), ('S09', 'Like the Moon', '...for a', 'Like the Moon, All Year!'),
