@@ -30,17 +30,17 @@ Three options in `thumbs.json` (rendered by the `thumbs` job into the laptop's
     Anything marked "estimate" in the video is our own calculation.
 
     Chapters
-    0:00 Five days from now
-    0:46 A Star That Died
-    2:21 Heavier Than the Sun
-    4:31 Could One Come for Us?
-    6:55 The Countdown
-    9:04 The Tides Arrive
-    10:23 The Last Day
-    11:45 Zero Hour
-    14:25 It Doesn't Even Need to Hit
-    15:55 The Gold Connection
-    17:16 The Whole Story
+    0:00 A Dead Star Is Coming
+    0:35 A Star That Died
+    1:49 Heavier Than the Sun
+    3:22 Could One Come for Us?
+    5:03 The Countdown
+    6:33 The Tides Arrive
+    7:36 The Last Day
+    8:37 Zero Hour
+    10:23 It Doesn't Even Need to Hit
+    11:24 The Gold Connection
+    12:28 The Whole Story
 
     Sources
     - NASA, Roman and the hunt for neutron stars: https://www.nasa.gov/missions/roman-space-telescope/nasas-roman-poised-to-transform-hunt-for-elusive-neutron-stars/

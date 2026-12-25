@@ -4,11 +4,13 @@ import type { MusicName } from '../../shared/audio/SoundLayer';
 import scenes from './scenes.json';
 import timing from './narration/timing.json';
 import thumbs from './thumbs.json';
+import './places';
+import './bodies';
 import './props';
 
 /** Music bed per chapter, index from 0: 'wonder' | 'tension' | 'mystery' | 'outro' (last chapter defaults to outro). */
 const music: Record<number, MusicName> = {
-  0: 'tension', // Hook
+  0: 'tension', // A Dead Star Is Coming
   1: 'wonder', // A Star That Died
   2: 'wonder', // Heavier Than the Sun
   3: 'mystery', // Could One Come for Us?

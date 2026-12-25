@@ -1,21 +1,19 @@
 # Video 004 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
 # is loaded too; entries here win. Subtitles keep the real spelling.
 # Joined respellings, no hyphens (a hyphen makes the voice pause). Check with --test-words --whisper.
-reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Andromeda", "Titan", "Neptune", "Mercury", "Venus", "Hubble", "Webb", "kelvin", "Astronomers", "Saturn", "Ding", "Jupiter", "Jupiter-like", "Telescope", "Mats", "Lau"]
+reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Andromeda", "Titan", "Neptune", "Mercury", "Venus", "Hubble", "Webb", "kelvin", "Astronomers", "Saturn", "Ding", "Jupiter", "Jupiter-like", "Telescope", "Mats", "Lau", "Kishalay", "Leuven"]
 
 [words]
 "Ozaki" = "Ohzahkee"
 "Kazumi" = "Kahzoomee"
 "Reinhard" = "Rinehard"
 # German: Klaus-Peter Schroeder.
-"Klaus-Peter" = "Klowss Payter"
-"Schröder" = "Shrerder"
-"Connon" = "Connun"
+"Klaus-Peter" = "Klaus Payter"
+"Schröder" = "Schroeder"
+"Connon" = "Connan"
 # Bengali name.
-"Kishalay" = "Keeshahlay"
 # Flemish (Belgian Dutch).
 "Esseldeurs" = "Esselders"
-"Leuven" = "Lervun"
 "KU" = "K. U."
 # Latin star name.
 "L2 Puppis" = "L. 2. Puppiss"

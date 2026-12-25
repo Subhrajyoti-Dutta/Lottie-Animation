@@ -2,6 +2,7 @@
 //   node tools/qa/stills.mjs 003                    three moments of every scene, contact sheets of 4 x 5
 //   node tools/qa/stills.mjs 003 S10 S14            only these scenes, six moments each
 //   node tools/qa/stills.mjs 003 S10@0.4 S14@0.9    exact moments (scene fraction), larger pictures
+//   QA_Q=0.05,0.95 node tools/qa/stills.mjs 003     other moments of every scene (0.05 = the opening)
 // Output: .tmp/stills/NNN/sheet-*.jpg (each picture is labelled with its scene and fraction). QA_CONC = browser tabs (4).
 import { bundle } from '@remotion/bundler';
 import { renderStill, selectComposition, openBrowser } from '@remotion/renderer';
@@ -27,7 +28,7 @@ const at = (i, q) => { // the same layout as VideoTemplate.tsx
   return Math.min(to - 1, Math.round(from + s + (to - from - s) * q)); };
 const jobs = []; const exact = want.some((w) => w.includes('@'));
 P.forEach((p, i) => {
-  if (!want.length) for (const q of [0.3, 0.62, 0.95]) jobs.push([p.scene, q, at(i, q)]);
+  if (!want.length) for (const q of (process.env.QA_Q ?? '0.3,0.62,0.95').split(',').map(Number)) jobs.push([p.scene, q, at(i, q)]);
   for (const w of want) { const [s, q] = w.split('@'); if (s !== p.scene) continue;
     for (const v of q ? [Number(q)] : [0.08, 0.25, 0.42, 0.6, 0.78, 0.96]) jobs.push([p.scene, v, at(i, v)]); }
 });

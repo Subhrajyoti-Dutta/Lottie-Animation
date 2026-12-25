@@ -1,19 +1,17 @@
 # Video 005 respellings. The shared dictionary (tools/narrate/pronunciation.toml)
 # is loaded too; entries here win. Subtitles keep the real spelling.
 # Joined, no hyphens (the voice pauses at a hyphen).
-reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Ohio", "Delaware", "Tasmania", "Harvard", "Chicago", "Kipping", "Ellingsen", "Drake", "Morrison", "Garrett", "Sagittarius"]
+reviewed = ["Kiki", "Tess", "Ollie", "Stella", "Reggie", "Bo", "Ohio", "Delaware", "Tasmania", "Harvard", "Chicago", "Kipping", "Ellingsen", "Drake", "Morrison", "Garrett", "Sagittarius", "Cocconi", "Arecibo"]
 
 [words]
 # German-American family name: EE-man
 "Ehman" = "Eeman"
 # Italian: joo-ZEP-peh kok-KOH-nee
 "Giuseppe" = "Joozeppeh"
-"Cocconi" = "Kokkohnee"
 # Spanish names
 "Méndez" = "Mendess"
 "Abel" = "Ahbell"
 "Caballero" = "Kahbahyairo"
-"Arecibo" = "Arrehseebo"
 # Acronym said as a word
 "SETI" = "Setty"
 "Cendes" = "Sendez"
