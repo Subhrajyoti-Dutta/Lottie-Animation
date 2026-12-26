@@ -15,17 +15,30 @@
 Avoided on purpose: "will hit", "could destroy Earth", anything that implies a
 current threat. Apophis will not hit Earth; the video says so early and often.
 
+## Files
+
+Everything to paste or upload is in `final/youtube-upload/`, one file each. The video is one folder up:
+`apophis-2029-2160p60-v7.mp4` (the 1080p60 file next to it is for watching on the laptop).
+
+| What YouTube asks for | File |
+|---|---|
+| Title | title.txt (all options with the pick: title-options.txt) |
+| Description (chapters and sources included) | description.txt |
+| Tags | tags.txt |
+| Subtitles (English) | apophis-2029.srt |
+| Thumbnail | thumb1.png (thumb2.png and thumb3.png are the alternatives) |
+| Pinned comment (optional) | pinned-comment.txt |
+| Settings checklist | settings-checklist.txt |
+| Chapter list on its own (already in the description) | chapters.txt |
+
 ## Thumbnails
 
-Rendered by the `thumbs` job from `thumbs.json` into `~/Videos/002 Apophis 2029/thumbnails/vN/`. Thumbnail text stays clear of the bottom-right corner (YouTube's time badge).
-Pick: thumbnail 1 ("Inside Our Satellites"). The others are alternatives for an A/B test.
+Three posters drawn from the video's own cast and props (thumbs.json), saved at 3840 x 2160. The bottom-right corner stays
+free for YouTube's time badge.
 
-## Description, tags, title, pinned comment
-
-Ready-to-paste files in `upload/` (copied into `final/youtube-upload/` by the final job):
-`title.txt`, `description.txt`, `tags.txt`, `chapters.txt`, `pinned-comment.txt`.
-Chapter times are from the draft narration (19:46). After the draft or final render, replace them with the
-`full/vN-chapters.txt` (or `final/.../chapters.txt`) times, which include the chapter cards.
+1. **"Inside Our Satellites"** (PICK: matches the title)
+2. "1 in 37": the asteroid heading for Earth
+3. "Friday the 13th": the cast looking up at it
 
 Before publishing, re-check (fast-moving facts, noted in sources.md):
 - Ramses launch date (F28, F29) and status. Checked 24 Dec 2026: launch April to May 2028 on a Japanese H3 rocket, arrival February 2029; on-board computer first switched on 21 September 2026.
@@ -34,8 +47,7 @@ Before publishing, re-check (fast-moving facts, noted in sources.md):
 
 ## Captions
 
-`final/` holds the .srt made by the `final` job (the draft's is `full/vN.srt`).
-Upload it as English subtitles. Subtitles are never burned into the picture.
+Upload `apophis-2029.srt` as English subtitles. Subtitles are not burned into the picture.
 
 ## Image credits
 
@@ -45,10 +57,10 @@ None. Every picture in this video is drawn; no photos or third-party images are 
 
 - [ ] Audience: not made for kids.
 - [ ] Category: Science and Technology. Language: English (captions: English).
-- [ ] Upload the .srt; check that it lines up at 0:00, 9:00 and the end.
+- [ ] Upload the .srt; check that it lines up at the start, the middle and the end.
 - [ ] Altered or synthetic content: the narration is a synthetic voice and everything is animated; nothing realistic shows real people or real events. Check YouTube's current rule when uploading and tick the box if it applies.
-- [ ] Chapters: paste the timestamps from `chapters.py` (first one must be 0:00).
-- [ ] End screen (last ~20 s, the narration ends with a 12 s pause): two video elements on the two empty frames on the right (640 x 360 at (1390, 335) and (1390, 755) on a 1920 x 1080 frame), subscribe element on the circle at the left (300 across at (460, 560)). Any two of your videos; the narration names none.
+- [ ] Chapters: already in the description; check that YouTube shows 15 chapters.
+- [ ] End screen (from about 14:41 to the end at 14:56, when all three frames are on screen): two video elements on the two empty frames on the right (640 x 360 at (1390, 335) and (1390, 755) on a 1920 x 1080 frame), subscribe element on the circle at the left (300 across at (460, 560)). Any two of your videos; the narration names none.
 - [ ] Thumbnail: thumbnail 1; keep 2 and 3 for a test.
 - [ ] Watermark: the channel logo sits in the bottom-right corner; the video keeps that corner free of text.
 - [ ] Comments on; pin a comment with the "Apophis will not hit Earth" line and the 2029 viewing tip.

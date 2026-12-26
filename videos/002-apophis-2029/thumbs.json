@@ -1,3 +1,220 @@
-[{"scene":"S11","p":0.8,"title":"Inside Our Satellites","color":"lemon","titleY":740},
- {"scene":"S03","p":0.74,"title":"Most Dangerous Ever?","sub":"Now a Free Sky Show","color":"flamingo","titleY":592},
- {"scene":"S61","p":0.54,"title":"Friday the 13th","color":"lemon","titleY":600}]
+[
+ {
+  "scene": "S11",
+  "p": 0.8,
+  "title": "Inside Our Satellites",
+  "sub": "Friday, 13 April 2029",
+  "color": "lemon",
+  "titleY": 890,
+  "els": [
+   {
+    "t": "globe",
+    "x": 330,
+    "y": 400,
+    "r": 270,
+    "spin": 0.2
+   },
+   {
+    "t": "sats",
+    "x": 330,
+    "y": 400,
+    "r": 700,
+    "flat": 1,
+    "n": 24,
+    "speed": 0.0
+   },
+   {
+    "t": "x002_rock",
+    "ident": "rock",
+    "x": 800,
+    "y": 390,
+    "r": 130,
+    "tumble": 0
+   },
+   {
+    "t": "char",
+    "who": "ollie",
+    "shadow": false,
+    "x": 1480,
+    "y": 700,
+    "h": 520,
+    "expr": "shocked",
+    "pose": "armsUp",
+    "motion": [
+     [
+      0,
+      "still"
+     ]
+    ],
+    "blink": false,
+    "helmet": true,
+    "hat": false,
+    "look": [
+     -1,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "scene": "S03",
+  "p": 0.74,
+  "title": "1 in 37",
+  "sub": "Once the Most Dangerous Asteroid",
+  "color": "flamingo",
+  "titleY": 880,
+  "els": [
+   {
+    "t": "x002_rock",
+    "ident": "rock",
+    "x": 480,
+    "y": 370,
+    "r": 320,
+    "tumble": 0
+   },
+   {
+    "t": "globe",
+    "x": 1590,
+    "y": 380,
+    "r": 235,
+    "spin": 0.2
+   },
+   {
+    "t": "char",
+    "who": "stella",
+    "shadow": false,
+    "x": 1085,
+    "y": 640,
+    "h": 390,
+    "expr": "shocked",
+    "pose": "armsUp",
+    "motion": [
+     [
+      0,
+      "still"
+     ]
+    ],
+    "blink": false,
+    "helmet": true,
+    "hat": false,
+    "look": [
+     -1,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "scene": "S61",
+  "p": 0.54,
+  "title": "Friday the 13th",
+  "sub": "April 2029: Look Up",
+  "color": "lemon",
+  "titleY": 920,
+  "els": [
+   {
+    "t": "globe",
+    "x": 960,
+    "y": 3910,
+    "r": 3200,
+    "spin": 0.2,
+    "isGround": true
+   },
+   {
+    "t": "x002_dipper",
+    "x": 1380,
+    "y": 170,
+    "s": 130
+   },
+   {
+    "t": "x002_star",
+    "ident": "dot",
+    "x": 430,
+    "y": 190,
+    "r": 16
+   },
+   {
+    "t": "char",
+    "who": "stella",
+    "shadow": false,
+    "x": 430,
+    "y": 753,
+    "h": 400,
+    "expr": "amazed",
+    "pose": "point",
+    "motion": [
+     [
+      0,
+      "still"
+     ]
+    ],
+    "blink": false,
+    "look": [
+     0.2,
+     -1
+    ]
+   },
+   {
+    "t": "char",
+    "who": "ollie",
+    "shadow": false,
+    "x": 800,
+    "y": 715,
+    "h": 400,
+    "expr": "excited",
+    "motion": [
+     [
+      0,
+      "still"
+     ]
+    ],
+    "blink": false,
+    "look": [
+     -0.6,
+     -1
+    ]
+   },
+   {
+    "t": "char",
+    "who": "bo",
+    "shadow": false,
+    "x": 1160,
+    "y": 716,
+    "h": 400,
+    "expr": "happy",
+    "pose": "armsUp",
+    "motion": [
+     [
+      0,
+      "still"
+     ]
+    ],
+    "blink": false,
+    "look": [
+     -0.8,
+     -1
+    ]
+   },
+   {
+    "t": "char",
+    "who": "reggie",
+    "shadow": false,
+    "x": 1520,
+    "y": 760,
+    "h": 420,
+    "expr": "amazed",
+    "motion": [
+     [
+      0,
+      "still"
+     ]
+    ],
+    "blink": false,
+    "look": [
+     -1,
+     -1
+    ]
+   }
+  ]
+ }
+]

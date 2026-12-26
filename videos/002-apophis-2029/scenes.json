@@ -222,16 +222,6 @@
     "until": 0.38430000000000003
    },
    {
-    "t": "text",
-    "s": "Not to Scale",
-    "x": 400,
-    "y": 1012,
-    "size": 30,
-    "color": "paper",
-    "font": "body",
-    "at": 0.1199
-   },
-   {
     "t": "icon",
     "k": "moon",
     "x": 1660,
@@ -315,7 +305,7 @@
      ],
      [
       0.7359,
-      "bounce"
+      "think"
      ],
      [
       0.8744,
@@ -390,7 +380,7 @@
      ],
      [
       0.7359,
-      "nod"
+      "bounce"
      ],
      [
       0.8744,
@@ -2136,16 +2126,6 @@
     "size": 64,
     "color": "paper",
     "at": 0.0828
-   },
-   {
-    "t": "text",
-    "s": "Not to Scale",
-    "x": 1540,
-    "y": 1042,
-    "size": 28,
-    "color": "paper",
-    "font": "body",
-    "at": 0.2939
    }
   ],
   "floor": false
@@ -2401,15 +2381,6 @@
     "size": 52,
     "color": "lemon",
     "at": 0.7827
-   },
-   {
-    "t": "text",
-    "s": "Not to Scale",
-    "x": 1540,
-    "y": 1042,
-    "size": 28,
-    "color": "paper",
-    "font": "body"
    }
   ],
   "floor": false

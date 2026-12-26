@@ -85,7 +85,6 @@ scene('S02', [
     dict(t='sats', x=760, y=640, r=340, flat=1, n=9, speed=0.12, at=T('ring'), until=GO2 + T.d(0.4)),
     tx('The Satellite Ring', 760, 230, 52, 'aqua', at=T('It will slip', 0.6), until=GO2),
     rock([[0, 1250], [T('ring'), 1060], [GO2, 280]], [[0, 300], [T('ring'), 330], [GO2, 460]], 46, tumble=8, until=GO2 + T.d(0.3)),
-    label('Not to Scale', 400, 1012, 30, at=T('slip')),
     moon(1660, 250, 90, until=GO2 + T.d(0.3)),
     dict(t='ring', x=760, y=640, r=250, n=34, color='lemon', until=T('ring')),
     ch('stella', 760, hill(760), 250, [[0, 'happy'], [T('own eyes'), 'amazed'], [T('sliding'), 'excited']],
@@ -206,7 +205,6 @@ scene('S10', [
        210, [[0, 'happy'], [T('400'), 'excited'], [T('much higher'), 'amazed']], at=T('Ollie', -1.6), sfx=[[UP1, 'rise', 2]]),
     dict(t='sats', half='front', **RING, at=T('much higher')),
     tx('How Far Is Close?', 1420, 140, 64, 'paper', at=T('To see why', 0.1)),
-    label('Not to Scale', 1540, 1042, 28, at=T('elevator')),
 ], bg='space')
 
 T = words('S11')
@@ -223,7 +221,6 @@ scene('S11', [
        [[0, 'amazed'], [T('Moon'), 'happy'], [T('underneath'), 'worried'], [T('twelve'), 'shocked']], look=[-1, 0.5]),
     dict(t='sats', half='front', **RING),
     tx('12 Times Closer Than the Moon', 1480, 740, 52, 'lemon', at=T("That's about", -0.1)),
-    label('Not to Scale', 1540, 1042, 28),
 ], bg='space')
 
 T = words('S12')
