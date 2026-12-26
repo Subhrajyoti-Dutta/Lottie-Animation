@@ -12,7 +12,9 @@ A draft starts only when ALL of these are true, and stops cleanly as soon as one
   - no video or call is keeping the screen awake;
   - it runs on mains power;
   - no other render or heavy job is running (Apophis, Goedel, anything that uses several cores);
-  - enough free memory: MEM_START_GB to start, and never below MEM_STOP_GB while running;
+  - enough free memory: MEM_START_GB to start, and never below MEM_STOP_GB while running, and the system is not
+    already struggling for memory (the kernel's own pressure figure);
+  - its own memory stays under MEM_MAX: past that the kernel ends the draft alone (tools/queue/capped.sh);
   - the secondary drive with "Animation Channel" is connected (nothing is ever written to the main disk instead);
   - the draft is not paused.
 Stopping ends the render's processes, so its memory is given back at once (a frozen render would keep it).
@@ -33,13 +35,15 @@ SNAP = ROOT / '.tmp' / 'idle'
 
 IDLE_START_S = 5 * 60      # untouched this long before a draft starts
 IDLE_LOST_S = 4            # the laptop was used in the last few seconds: stop
-MEM_START_GB = 5.0
-MEM_STOP_GB = 1.5
+MEM_START_GB = 6.0         # the laptop ran out of memory on 2026-12-25 (15 GB, with a virtual machine and other renders)
+MEM_STOP_GB = 3.0
+MEM_MAX = '5G'             # hard limit for the whole draft
+PRESSURE_MAX = 10.0        # percent of the last 10 s in which some program had to wait for memory
 FOREIGN_CORES = 2.5        # other programs using more cores than this ...
 FOREIGN_FOR_S = 20         # ... for this long count as another heavy job
 MAX_TRIES = 2              # real failures (not stops) before a video is set aside
 CORES = os.environ.get('IDLE_CORES', '0-11')
-CONC = os.environ.get('IDLE_CONCURRENCY', '6')
+CONC = os.environ.get('IDLE_CONCURRENCY', '4')
 HZ = os.sysconf('SC_CLK_TCK')
 RENDERERS = re.compile(r'remotion.* render |tools/queue/jobs/(draft|final|render8k|narrate-release)|resemble|\bmanim\b|narrate .*--release')
 
@@ -95,6 +99,19 @@ def mem_gb():
     return 0.0
 
 
+def pressure():
+    try: return float(re.search(r'some avg10=([\d.]+)', open('/proc/pressure/memory').read()).group(1))
+    except (OSError, AttributeError): return 0.0
+
+
+def memory_low(running=None):
+    """Why there is not enough memory; None when there is. Used by tools/qa/laptop.py as well."""
+    m, q = mem_gb(), pressure()
+    if m < (MEM_STOP_GB if running else MEM_START_GB): return f'only {m:.1f} GB memory free'
+    if q > PRESSURE_MAX: return f'programs are waiting for memory ({q:.0f}%)'
+    return None
+
+
 def procs():
     """pid -> (parent, session, cpu seconds)"""
     d = {}
@@ -145,6 +162,7 @@ class Watch:
 def blocked(w, running=None):
     """Why a draft may not start (or go on); None when the laptop is free."""
     if PAUSE.exists(): return 'paused'
+    if running and (low := memory_low(running)): return low
     try: storage.root()
     except storage.StorageMissing: return 'the secondary drive with "Animation Channel" is not connected'
     f = w.foreign(running)
@@ -154,9 +172,7 @@ def blocked(w, running=None):
     if i is None: return 'cannot tell if the laptop is in use'
     if i < (IDLE_LOST_S if running else IDLE_START_S): return 'the laptop is in use'
     if watching(): return 'something is playing on the laptop'
-    m = mem_gb()
-    if m < (MEM_STOP_GB if running else MEM_START_GB): return f'only {m:.1f} GB memory free'
-    return None
+    return memory_low(running)
 
 
 # ---------- the work ----------
@@ -192,7 +208,7 @@ def draft(vid, w):
     LOGS.mkdir(parents=True, exist_ok=True); log = LOGS / f'{vid}.log'
     res = Q / f'{vid}.result.json'; res.unlink(missing_ok=True)
     env = dict(os.environ, REPO=str(d), JOB_RESULT=str(res), RENDER_CONCURRENCY=CONC, IDLE_DRAFT='1')
-    cmd = ['nice', '-n', '19', 'ionice', '-c', '3', 'taskset', '-c', CORES, 'bash', '-c',
+    cmd = [str(ROOT / 'tools/queue/capped.sh'), MEM_MAX, 'nice', '-n', '19', 'ionice', '-c', '3', 'taskset', '-c', CORES, 'bash', '-c',
            'bash tools/queue/jobs/draft.sh "$1" && if [ -f "$(ls -d videos/"$1"-*)/thumbs.json" ]; then bash tools/queue/jobs/thumbs.sh "$1"; fi', 'idle-draft', vid]
     say('start', vid)
     with open(log, 'a') as lf:
@@ -200,7 +216,7 @@ def draft(vid, w):
         pr = subprocess.Popen(cmd, cwd=d, env=env, stdout=lf, stderr=subprocess.STDOUT, start_new_session=True)
         try:
             while pr.poll() is None:
-                time.sleep(2)
+                time.sleep(1)
                 why = blocked(w, pr.pid)
                 if why:
                     stop(pr); lf.write(f'\n# {now()} stopped: {why}\n'); say('stopped', vid, '-', why); state(None, why)

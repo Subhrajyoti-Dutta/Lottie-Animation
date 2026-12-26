@@ -14,6 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools' / 'storage'))
 import storage
+sys.path.insert(0, str(ROOT / 'tools' / 'queue'))
+import idle                                            # the same memory rules as the idle drafts
 os.environ['PATH'] = f"{Path.home()}/.local/node/bin:{os.environ['PATH']}"
 OTHER = re.compile(r'remotion.* render |\bmanim\b')
 
@@ -31,6 +33,19 @@ def on_battery():
     return bool(P) and all((p / 'online').read_text().strip() == '0' for p in P)
 
 
+def render(cmd, cwd):
+    """True when it finished, False when it was stopped because memory got low."""
+    pr = subprocess.Popen([str(ROOT / 'tools/queue/capped.sh'), idle.MEM_MAX, *cmd], cwd=cwd, start_new_session=True)
+    try:
+        while pr.poll() is None:
+            time.sleep(1)
+            if (low := idle.memory_low(pr.pid)): print('stopped:', low, flush=True); idle.stop(pr); return False
+    except BaseException:
+        idle.stop(pr); raise
+    if pr.returncode: raise SystemExit(f'render failed (exit {pr.returncode})')
+    return True
+
+
 def main(vid, *chapters):
     try: storage.ensure()                              # copies, temp files and reports go to the secondary drive
     except storage.StorageMissing as e: raise SystemExit(str(e))
@@ -42,6 +57,7 @@ def main(vid, *chapters):
     if r.returncode not in (0, 24): raise SystemExit(f'rsync failed: {r.returncode}')      # 24: a scratch file vanished meanwhile, harmless
     if not (d / 'node_modules').exists(): (d / 'node_modules').symlink_to(ROOT / 'node_modules')
     subprocess.run(['bash', 'tools/video/select.sh', vid], cwd=d, check=True, stdout=subprocess.DEVNULL)
+    while (low := idle.memory_low()): print('waiting:', low, flush=True); time.sleep(30)      # before the bundler too
     k = 1
     while (ROOT / '.qa' / vid / f'r{k}').exists(): k += 1
     run = ROOT / '.qa' / vid / f'r{k}'; run.mkdir(parents=True)
@@ -51,9 +67,11 @@ def main(vid, *chapters):
     for c in ids:
         while (o := other_render()): print('waiting for', o, flush=True); time.sleep(20)
         while on_battery(): print('waiting: the laptop runs on battery', flush=True); time.sleep(60)
-        t = time.time()
-        subprocess.run(['nice', '-n', '15', 'npx', 'remotion', 'render', 'src/index.ts', c, str(run / f'{c[-4:]}.mp4'), '--muted', '--scale=0.5',
-                        f"--concurrency={os.environ.get('QA_CONC', '4')}", '--jpeg-quality=75', '--log=error'], cwd=d, check=True)
+        while True:                                    # stops cleanly when memory gets low, and starts the chapter again later
+            while (low := idle.memory_low()): print('waiting:', low, flush=True); time.sleep(30)
+            t = time.time()
+            if render(['nice', '-n', '15', 'npx', 'remotion', 'render', 'src/index.ts', c, str(run / f'{c[-4:]}.mp4'), '--muted', '--scale=0.5',
+                        f"--concurrency={os.environ.get('QA_CONC', '3')}", '--jpeg-quality=75', '--log=error'], d): break
         print(c, f'{time.time() - t:.0f} s', flush=True)
     lib = ROOT / '.tmp' / 'pylib'                      # numpy comes from the narration tool's environment, Pillow from the system
     if not lib.exists():

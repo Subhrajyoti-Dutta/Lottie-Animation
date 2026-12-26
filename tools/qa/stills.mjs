@@ -4,7 +4,7 @@
 //   node tools/qa/stills.mjs 003 S10@0.4 S14@0.9    exact moments (scene fraction), larger pictures
 //   node tools/qa/stills.mjs 003 thumbs         the video's thumbnails, thumb-K.jpg
 //   QA_Q=0.05,0.95 node tools/qa/stills.mjs 003     other moments of every scene (0.05 = the opening)
-// Output: .tmp/stills/NNN/sheet-*.jpg (each picture is labelled with its scene and fraction). QA_CONC = browser tabs (4).
+// Output: .tmp/stills/NNN/sheet-*.jpg (each picture is labelled with its scene and fraction). QA_CONC = browser tabs (2).
 import { bundle } from '@remotion/bundler';
 import { renderStill, selectComposition, openBrowser } from '@remotion/renderer';
 import webpack from 'webpack';
@@ -12,6 +12,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 const [vid, ...want] = process.argv.slice(2);
+// needs about 2 GB: wait until the laptop has memory to spare (it ran out twice on 2026-12-25)
+const freeGb = () => Number(/MemAvailable:\s+(\d+)/.exec(fs.readFileSync('/proc/meminfo', 'utf8'))[1]) / 1048576;
+while (freeGb() < 5) { console.log(`waiting: only ${freeGb().toFixed(1)} GB memory free`); await new Promise((r) => setTimeout(r, 30000)); }
 const root = process.cwd();
 try { execFileSync('python3', ['tools/storage/storage.py', 'ensure', '--lenient'], { stdio: ['ignore', 'ignore', 'inherit'] }); } catch { process.exit(1); } // big files go to the secondary drive
 const dir = fs.readdirSync('videos').find((d) => d.startsWith(vid + '-'));
@@ -39,7 +42,7 @@ if (want[0] === 'thumbs') { // the thumbnails instead of scenes
   for (let k = 1; k <= JSON.parse(fs.readFileSync(`videos/${dir}/thumbs.json`)).length; k++) await renderStill({ serveUrl, composition: await selectComposition({ serveUrl, id: `V${vid}-thumb${k}`, puppeteerInstance: browser }), imageFormat: 'jpeg', puppeteerInstance: browser, output: path.join(work, `thumb-${k}.jpg`) });
   await browser.close({ silent: true }); fs.rmSync(path.join(work, 'bundle'), { recursive: true, force: true }); fs.rmSync(pub, { recursive: true, force: true }); process.exit(0);
 }
-const scale = exact ? 0.5 : 0.25; const conc = Number(process.env.QA_CONC ?? 4);
+const scale = exact ? 0.5 : 0.25; const conc = Number(process.env.QA_CONC ?? 2);
 const browser = await openBrowser('chrome'); const comp = await selectComposition({ serveUrl, id: 'V' + vid, puppeteerInstance: browser });
 let n = 0; await Promise.all(Array.from({ length: conc }, async () => { while (n < jobs.length) { const k = n++; const [s, q, f] = jobs[k];
   await renderStill({ serveUrl, composition: comp, frame: f, scale, imageFormat: 'jpeg', jpegQuality: 85, puppeteerInstance: browser, output: path.join(work, `f${String(k).padStart(4, '0')}_${s}_${q}.jpg`) }); } }));
